@@ -72,6 +72,13 @@ const PAGES = {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
         ogType: "website",
     },
+    // First published on Substack: https://substack.com/home/post/p-218496749
+    "juggernaut.html": {
+        description:
+            "How Jagannath, a Hindu god revered in Odisha, gave English the word juggernaut — a rare non-Biblical, non-European religious figure in the English lexicon.",
+        ogType: "article",
+        article: true,
+    },
     // Placeholder: drop `noindex` once the blog has content.
     "blog.html": {
         description: "Writing by Vimal Vivegananda — coming soon.",

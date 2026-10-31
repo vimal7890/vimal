@@ -27,6 +27,8 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
 - `work.html` — the My Work page
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
+- `juggernaut.html` — an article first published on Substack; report wrapper
+  (`<div class="container article">`) plus a narrower `.essay` reading column
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — placeholder; a `.coming-soon` line and nothing else. It is
