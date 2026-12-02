@@ -41,7 +41,24 @@ const PERSON = {
     name: SITE_NAME,
     url: `${ORIGIN}/`,
     description: "International Politics graduate with an MSc in Social and Geographic Data Science from UCL.",
-    affiliation: { "@type": "CollegeOrUniversity", name: "University College London" },
+    alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "University College London" },
+        { "@type": "CollegeOrUniversity", name: "City, University of London" },
+    ],
+    hasCredential: [
+        {
+            "@type": "EducationalOccupationalCredential",
+            name: "MSc Social and Geographic Data Science",
+            credentialCategory: "Master's degree",
+            recognizedBy: { "@type": "CollegeOrUniversity", name: "University College London" },
+        },
+        {
+            "@type": "EducationalOccupationalCredential",
+            name: "BSc (Hons) International Politics",
+            credentialCategory: "Bachelor's degree",
+            recognizedBy: { "@type": "CollegeOrUniversity", name: "City, University of London" },
+        },
+    ],
     sameAs: ["https://substack.com/@vimal0", "https://www.linkedin.com/in/vimalvivegananda/", "https://github.com/vimal7890"],
 };
 
