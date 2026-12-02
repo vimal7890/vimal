@@ -66,7 +66,7 @@ const PERSON = {
 const PAGES = {
     "index.html": {
         description:
-            "Vimal Vivegananda — International Politics graduate with an MSc in Social & Geographic Data Science from UCL. Data-driven research on censorship, privacy law and political trends.",
+            "Vimal Vivegananda — recent MSc graduate in Social and Geographic Data Science at UCL, after reading International Politics at City, University of London.",
         ogType: "website",
         jsonld: PERSON,
     },
