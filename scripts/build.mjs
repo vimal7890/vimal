@@ -40,7 +40,7 @@ const PERSON = {
     "@type": "Person",
     name: SITE_NAME,
     url: `${ORIGIN}/`,
-    description: "International Politics graduate; MSc Social and Geographic Data Science student at UCL.",
+    description: "International Politics graduate with an MSc in Social and Geographic Data Science from UCL.",
     affiliation: { "@type": "CollegeOrUniversity", name: "University College London" },
     sameAs: ["https://substack.com/@vimal0", "https://www.linkedin.com/in/vimalvivegananda/", "https://github.com/vimal7890"],
 };
@@ -49,7 +49,7 @@ const PERSON = {
 const PAGES = {
     "index.html": {
         description:
-            "Vimal Vivegananda — International Politics graduate and MSc Social & Geographic Data Science student at UCL. Data-driven research on censorship, privacy law, and political trends.",
+            "Vimal Vivegananda — International Politics graduate and MSc Social & Geographic Data Science graduate from UCL. Data-driven research on censorship, privacy law, and political trends.",
         ogType: "website",
         jsonld: PERSON,
     },
