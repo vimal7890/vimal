@@ -40,7 +40,7 @@ const PERSON = {
     "@type": "Person",
     name: SITE_NAME,
     url: `${ORIGIN}/`,
-    description: "International Politics graduate with an MSc in Social and Geographic Data Science from UCL.",
+    description: "Recent MSc graduate in Social and Geographic Data Science at UCL, after reading International Politics at City, University of London.",
     alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University College London" },
         { "@type": "CollegeOrUniversity", name: "City, University of London" },
