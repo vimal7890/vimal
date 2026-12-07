@@ -40,8 +40,25 @@ const PERSON = {
     "@type": "Person",
     name: SITE_NAME,
     url: `${ORIGIN}/`,
-    description: "International Politics graduate; MSc Social and Geographic Data Science student at UCL.",
-    affiliation: { "@type": "CollegeOrUniversity", name: "University College London" },
+    description: "Recent MSc graduate in Social and Geographic Data Science at UCL, after reading International Politics at City, University of London.",
+    alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "University College London" },
+        { "@type": "CollegeOrUniversity", name: "City, University of London" },
+    ],
+    hasCredential: [
+        {
+            "@type": "EducationalOccupationalCredential",
+            name: "MSc Social and Geographic Data Science",
+            credentialCategory: "Master's degree",
+            recognizedBy: { "@type": "CollegeOrUniversity", name: "University College London" },
+        },
+        {
+            "@type": "EducationalOccupationalCredential",
+            name: "BSc (Hons) International Politics",
+            credentialCategory: "Bachelor's degree",
+            recognizedBy: { "@type": "CollegeOrUniversity", name: "City, University of London" },
+        },
+    ],
     sameAs: ["https://substack.com/@vimal0", "https://www.linkedin.com/in/vimalvivegananda/", "https://github.com/vimal7890"],
 };
 
@@ -49,7 +66,7 @@ const PERSON = {
 const PAGES = {
     "index.html": {
         description:
-            "Vimal Vivegananda — International Politics graduate and MSc Social & Geographic Data Science student at UCL. Data-driven research on censorship, privacy law, and political trends.",
+            "Vimal Vivegananda — recent MSc graduate in Social and Geographic Data Science at UCL, after reading International Politics at City, University of London.",
         ogType: "website",
         jsonld: PERSON,
     },

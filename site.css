@@ -360,6 +360,20 @@ img {
     margin-bottom: 24px;
 }
 
+/* A short note under a report's title. */
+.page-note {
+    color: var(--soft);
+    font-size: 0.95em;
+    margin-bottom: 2em;
+}
+
+/* Divider between the two halves of a combined report. */
+.report-divider {
+    border: none;
+    border-top: 3px solid var(--rule);
+    margin: 56px 0;
+}
+
 @media (max-width: 600px) {
     .data-table { font-size: 0.8em; }
 }
@@ -384,9 +398,12 @@ img {
     border-radius: 12px;
 }
 
+/* The line under each embed: a date for the current pick, a note for the archive. */
 .song-description {
+    max-width: 640px;
+    margin: 15px auto 0;
     color: var(--soft);
-    margin-top: 15px;
+    font-size: clamp(0.95rem, 3.4vw, 1rem);
 }
 
 /* ---- Motion -------------------------------------------------------------- */
