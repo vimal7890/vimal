@@ -378,13 +378,71 @@ img {
     .data-table { font-size: 0.8em; }
 }
 
-/* ---- Placeholder page (Blog) ------------------------------------------- */
+/* ---- Blog posts (blog-*.html): .article in a narrower reading column,
+   laid out like the Substack originals — title, subtitle, date, photo, text - */
 
-.coming-soon {
-    margin: clamp(50px, 12vw, 110px) auto;
+.post {
+    max-width: 768px;
+    font-size: clamp(1rem, 3.8vw, 1.125rem);
+}
+
+.post-header {
+    margin-bottom: 28px;
+}
+
+/* The subtitle and the date under the title. */
+.post-header p {
+    margin-bottom: 0;
     color: var(--soft);
-    font-size: clamp(1.05rem, 4vw, 1.25rem);
+}
+
+.post-header .post-subtitle {
+    font-size: 1.2em;
+    line-height: 1.4;
+}
+
+.post-header .post-meta {
+    margin-top: 12px;
+    font-size: 0.85em;
+}
+
+/* Headings inside a post sit one level below its title and drop the report rule. */
+.post h2 {
+    margin: 1.6em 0 0.5em;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 1.6em;
+    line-height: 1.25;
+}
+
+.post ol,
+.post ul {
+    margin-bottom: 1.1em;
+    padding-left: 1.6em;
+}
+
+.post li + li {
+    margin-top: 0.35em;
+}
+
+.post figcaption {
     text-align: center;
+}
+
+/* The invitation to subscribe that closes a post. */
+.post .post-subscribe {
+    margin-top: 2em;
+    color: var(--soft);
+    text-align: center;
+}
+
+/* Where the post first appeared, and the way back to the blog. */
+.post-footer {
+    margin-top: 2.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--border);
+    color: var(--soft);
+    font-size: 0.9em;
 }
 
 /* ---- Song of the Month embeds (song archive page) ----------------------- */
