@@ -19,7 +19,8 @@ python3 -m http.server 8123 --bind 127.0.0.1   # local preview (also .claude/lau
 
 Run the build after adding or renaming a page or editing anything between the
 marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
-(description, og:type, optional Article JSON-LD) or the build fails.
+(description, og:type, optional Article JSON-LD and `published` date) or the
+build fails.
 
 ## Layout
 
@@ -29,14 +30,18 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
   (song-archive also carries the current Song of the Month pick)
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
-- `blog.html` — placeholder; a `.coming-soon` line and nothing else. It is
-  `noindex` in `PAGES`; drop that when it gets content.
+- `blog.html` — the Blog index: one `.post-list` row per post, newest first
+  (title, summary, date, thumbnail); its styles are inline in the page
+- `blog-*.html` — blog posts brought over from Substack (vimal0.substack.com),
+  the author's wording untouched; wrapper is
+  `<div class="container article post">`
 - `report-*.html` — long-form reports; wrapper is `<div class="container article">`
 - `404.html` — GitHub Pages not-found page (root-relative URLs only)
 - `site.css` — the single shared stylesheet: Bagnard @font-face, design tokens
   (CSS custom properties with dark-mode values swapped once), reset, `.container`,
   `.back-link`, the `.site-header` band (name + `.social-links` + `.site-nav`),
-  `.article` typography, `.data-table`, and the Song of the Month widget classes.
+  `.article` typography, the `.post` blog-post layout, `.data-table`, and the
+  Song of the Month widget classes.
   Page-specific rules stay inline in each page.
 - `scripts/build.mjs` — the only tooling. Stamps `<!-- header:start/end -->` —
   the name, the Substack / LinkedIn / Email / GitHub links and the menu bar (in the style
@@ -45,7 +50,9 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
   the `<h1>` on the homepage and a plain `<p>` elsewhere (not a link); menu
   labels, hrefs and the social links all live in that script.
 - `world-map.svg` — minified world map fetched by `mapping-the-papacy.html`
-- `report-images/*.webp`, `assets/og-card.png`, `favicon.svg`
+- `report-images/*.webp`, `blog-images/*.webp` (each post photo at two widths
+  for `srcset`, plus a 3:2 `-thumb` for the index), `assets/og-card.png`,
+  `favicon.svg`
 
 ## Conventions
 
@@ -58,6 +65,15 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
   `page.html` (root-relative `/page.html` on 404.html).
 - CI (`.github/workflows/site-quality.yml`): build freshness check, offline
   internal-link check (lychee), non-blocking Lighthouse.
+
+## Adding a blog post
+
+Copy the newest `blog-*.html` and keep its order: `post-header` (title,
+optional subtitle, date), `figure`, text, `post-footer`. The post title is the
+`<h1>`, so headings in the text start at `<h2>`. Put the photo in
+`blog-images/` at 728px and 1456px wide plus a 360×240 `-thumb`, add a row at
+the top of the list in `blog.html` and an entry in `PAGES` (`article: true`,
+`published`), then run the build.
 
 ## Removed project
 

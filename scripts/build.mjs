@@ -62,7 +62,8 @@ const PERSON = {
     sameAs: ["https://substack.com/@vimal0", "https://www.linkedin.com/in/vimalvivegananda/", "https://github.com/vimal7890"],
 };
 
-/** Per-page metadata. Every page in the repo root must be listed here. */
+/** Per-page metadata. Every page in the repo root must be listed here.
+ *  `article: true` adds Article JSON-LD; `published` (an ISO date) dates it. */
 const PAGES = {
     "index.html": {
         description:
@@ -89,11 +90,32 @@ const PAGES = {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
         ogType: "website",
     },
-    // Placeholder: drop `noindex` once the blog has content.
     "blog.html": {
-        description: "Writing by Vimal Vivegananda — coming soon.",
+        description:
+            "Writing by Vimal Vivegananda — Etymology of the Week, a series on the stories behind everyday words.",
         ogType: "website",
-        noindex: true,
+    },
+    // Blog posts, first published on Substack (vimal0.substack.com). `published` is the Substack post date.
+    "blog-etymology-of-the-week-1.html": {
+        description:
+            "Religious figures in the English lexicon: how Jagannath, a Hindu god revered in Odisha, gave English the word juggernaut.",
+        ogType: "article",
+        article: true,
+        published: "2026-10-02T13:27:41.827Z",
+    },
+    "blog-etymology-of-the-week-2.html": {
+        description:
+            "Try this on your next date: queen traces back through Old English and Proto-Germanic to the Proto-Indo-European word for woman.",
+        ogType: "article",
+        article: true,
+        published: "2026-10-02T13:46:39.582Z",
+    },
+    "blog-etymology-of-the-week-3.html": {
+        description:
+            "Amerindian: a name built from Amerigo Vespucci and Columbus's belief that he had reached India — and why the history of the Americas deserves more attention.",
+        ogType: "article",
+        article: true,
+        published: "2026-10-03T14:17:55.968Z",
     },
     "resume.html": {
         description:
@@ -239,6 +261,7 @@ function seoLines(file, html, meta) {
             description,
             url: canonical,
             image: OG_IMAGE,
+            ...(meta.published ? { datePublished: meta.published } : {}),
             author: { "@type": "Person", name: SITE_NAME, url: `${ORIGIN}/` },
         };
     }
@@ -261,6 +284,7 @@ function seoLines(file, html, meta) {
         `<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">`,
         `<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">`,
     ];
+    if (meta.published) lines.push(`<meta property="article:published_time" content="${escapeAttr(meta.published)}">`);
     if (meta.noindex) lines.push(`<meta name="robots" content="noindex">`);
     if (jsonld) lines.push(`<script type="application/ld+json">${JSON.stringify(jsonld)}</script>`);
     return lines;
