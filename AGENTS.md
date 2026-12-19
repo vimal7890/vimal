@@ -19,15 +19,21 @@ python3 -m http.server 8123 --bind 127.0.0.1   # local preview (also .claude/lau
 
 Run the build after adding or renaming a page or editing anything between the
 marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
-(description, og:type, optional Article JSON-LD and `published` date) or the
-build fails.
+(description, og:type, optional Article JSON-LD and `published` date, optional
+`themeColor` for a page with a palette of its own) or the build fails.
 
 ## Layout
 
 - `index.html` — homepage; this *is* the About Me page (shared header + the bio)
-- `work.html` — the My Work page
+- `work.html` — the My Work page, in two headed groups: Personal (own
+  projects) and Professional (journalism and the UCL reports)
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
+- `kali-yuga-timer.html` — project page counting down the Kali Yuga by the
+  Surya Siddhanta reckoning, in English, Sanskrit and Tamil (switcher top
+  right; each language in its own `data-l` block and its own numerals). The
+  one page with its own palette — blue and gold, the same in light and dark
+  mode — set by re-pointing the site tokens in its inline `:root`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first

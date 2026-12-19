@@ -63,7 +63,9 @@ const PERSON = {
 };
 
 /** Per-page metadata. Every page in the repo root must be listed here.
- *  `article: true` adds Article JSON-LD; `published` (an ISO date) dates it. */
+ *  `article: true` adds Article JSON-LD; `published` (an ISO date) dates it.
+ *  `themeColor` is for a page with a palette of its own: it replaces the
+ *  site's light/dark theme-color pair with that one colour. */
 const PAGES = {
     "index.html": {
         description:
@@ -85,6 +87,13 @@ const PAGES = {
         description:
             "A data visualisation tracing where the last eleven popes were born, and how the papacy's centre of gravity has shifted away from Italy.",
         ogType: "article",
+    },
+    // Blue and gold in light and dark mode alike; themeColor is the page's --bg.
+    "kali-yuga-timer.html": {
+        description:
+            "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
+        ogType: "website",
+        themeColor: "#00005c",
     },
     "song-archive.html": {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
@@ -281,8 +290,12 @@ function seoLines(file, html, meta) {
         `<meta name="twitter:title" content="${escapeAttr(title)}">`,
         `<meta name="twitter:description" content="${escapeAttr(description)}">`,
         `<meta name="twitter:image" content="${OG_IMAGE}">`,
-        `<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">`,
-        `<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">`,
+        ...(meta.themeColor
+            ? [`<meta name="theme-color" content="${escapeAttr(meta.themeColor)}">`]
+            : [
+                  `<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">`,
+                  `<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">`,
+              ]),
     ];
     if (meta.published) lines.push(`<meta property="article:published_time" content="${escapeAttr(meta.published)}">`);
     if (meta.noindex) lines.push(`<meta name="robots" content="noindex">`);
