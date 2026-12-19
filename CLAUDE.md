@@ -34,7 +34,7 @@ build fails.
   (title, summary, date, thumbnail); its styles are inline in the page
 - `blog-*.html` — blog posts brought over from Substack (vimal0.substack.com),
   the author's wording untouched; wrapper is
-  `<div class="container article post">`
+  `<main class="container article post">`
 - `report-*.html` — long-form reports; wrapper is `<div class="container article">`
 - `404.html` — GitHub Pages not-found page (root-relative URLs only)
 - `site.css` — the single shared stylesheet: Bagnard @font-face, design tokens
@@ -71,7 +71,8 @@ build fails.
 Copy the newest `blog-*.html` and keep its order: `post-header` (title,
 optional subtitle, date), `figure`, text, `post-footer`. The post title is the
 `<h1>`, so headings in the text start at `<h2>`. Put the photo in
-`blog-images/` at 728px and 1456px wide plus a 360×240 `-thumb`, add a row at
+`blog-images/` at 728px and 1456px wide (or at its original width if that is
+narrower than 1456px — never upscale) plus a 360×240 `-thumb`, add a row at
 the top of the list in `blog.html` and an entry in `PAGES` (`article: true`,
 `published`), then run the build.
 
