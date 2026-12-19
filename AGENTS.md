@@ -70,7 +70,8 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
 - Canonical URLs are extensionless (`https://vimal.my/polio`); internal links use
   `page.html` (root-relative `/page.html` on 404.html).
 - CI (`.github/workflows/site-quality.yml`): build freshness check, offline
-  internal-link check (lychee), non-blocking Lighthouse.
+  internal-link check (lychee; a link with no extension, like the menu's
+  `/work`, is also tried with `.html`), non-blocking Lighthouse.
 
 ## Adding a blog post
 
