@@ -27,8 +27,8 @@ fails.
 ## Layout
 
 - `index.html` — homepage; this *is* the About Me page (shared header + the bio)
-- `work.html` — the My Work page, in two headed groups: Personal (own
-  projects) and Professional (journalism and the UCL reports)
+- `work.html` — the My Work page, in two headed groups: Professional
+  (journalism and the UCL reports), then Personal (own projects)
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
 - `courant.html` — the Nieuw-Amsterdamsche Courant: an imagined daily bulletin
