@@ -35,9 +35,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # The menu links are extensionless (/work, /blog): GitHub Pages serves
-      # them from work.html, blog.html. --fallback-extensions makes the offline
-      # check resolve them the same way instead of reporting them missing.
+      # GitHub Pages serves /work for work.html, and the menu links that way, so
+      # a link with no extension is also tried with .html.
       - name: Check internal links (offline)
         uses: lycheeverse/lychee-action@v2
         with:

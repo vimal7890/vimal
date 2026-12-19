@@ -19,14 +19,16 @@ python3 -m http.server 8123 --bind 127.0.0.1   # local preview (also .claude/lau
 
 Run the build after adding or renaming a page or editing anything between the
 marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
-(description, og:type, optional Article JSON-LD and `published` date, and
-`standalone: true` for a project that is a site of its own and takes no shared
-header) or the build fails.
+(description, og:type, optional Article JSON-LD and `published` date, optional
+`themeColor` for a page with a palette of its own, and `standalone: true` for a
+project that is a site of its own and takes no shared header) or the build
+fails.
 
 ## Layout
 
 - `index.html` — homepage; this *is* the About Me page (shared header + the bio)
-- `work.html` — the My Work page
+- `work.html` — the My Work page, in two headed groups: Personal (own
+  projects) and Professional (journalism and the UCL reports)
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
 - `courant.html` — the Nieuw-Amsterdamsche Courant: an imagined daily bulletin
@@ -35,6 +37,11 @@ header) or the build fails.
   paper, and its My Work card opens it in a new tab; one credit line at the
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
+- `kali-yuga-timer.html` — project page counting down the Kali Yuga by the
+  Surya Siddhanta reckoning, in English, Sanskrit and Tamil (switcher top
+  right; each language in its own `data-l` block and its own numerals). Its
+  palette — blue and gold, the same in light and dark mode — is set by
+  re-pointing the site tokens in its inline `:root`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first
@@ -74,7 +81,8 @@ header) or the build fails.
 - Canonical URLs are extensionless (`https://vimal.my/polio`); internal links use
   `page.html` (root-relative `/page.html` on 404.html).
 - CI (`.github/workflows/site-quality.yml`): build freshness check, offline
-  internal-link check (lychee), non-blocking Lighthouse.
+  internal-link check (lychee; a link with no extension, like the menu's
+  `/work`, is also tried with `.html`), non-blocking Lighthouse.
 
 ## Adding a blog post
 
