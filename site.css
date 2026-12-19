@@ -307,7 +307,8 @@ img {
     margin-bottom: 1.1em;
 }
 
-.article a {
+/* Links in the text. The back link keeps its own colours. */
+.article a:where(:not(.back-link)) {
     color: var(--link);
 }
 
@@ -406,12 +407,13 @@ img {
     font-size: 0.85em;
 }
 
-/* Headings inside a post sit one level below its title and drop the report rule. */
+/* Headings inside a post sit below its title, on narrow screens too, and drop
+   the report rule. */
 .post h2 {
     margin: 1.6em 0 0.5em;
     padding-bottom: 0;
     border-bottom: 0;
-    font-size: 1.6em;
+    font-size: clamp(1.3em, 3.3vw, 1.6em);
     line-height: 1.25;
 }
 
