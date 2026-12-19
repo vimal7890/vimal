@@ -35,12 +35,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # GitHub Pages serves /work for work.html, and the menu links that way, so
+      # a link with no extension is also tried with .html.
       - name: Check internal links (offline)
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --offline
             --root-dir ${{ github.workspace }}
+            --fallback-extensions html
             --no-progress
             "./*.html"
           fail: true

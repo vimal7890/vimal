@@ -7,11 +7,22 @@
     <title>My Work - Vimal</title>
     <link rel="stylesheet" href="site.css">
     <style>
+        /* Two headed groups: personal projects, then professional and academic work. */
+        .work-section {
+            margin-top: 30px;
+        }
+        .work-section h2 {
+            color: var(--ink-strong);
+            font-size: clamp(1.45rem, 5vw, 1.7rem);
+            line-height: 1.3;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
         .work-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
             gap: clamp(20px, 4vw, 30px);
-            margin-top: 30px;
+            margin-top: 10px;
             margin-bottom: 36px;
         }
         .work-item {
@@ -115,55 +126,69 @@
     <!-- header:end -->
     <div class="container">
         <h1 class="visually-hidden">My Work</h1>
-        <div class="work-grid">
-            <div class="work-item">
-                <h3><a href="https://censorship.my" class="work-title-link" target="_blank" rel="noopener noreferrer">Censorship Tracker</a></h3>
-                <p>Created a simple tracker looking at the censorship of Social Media around the world.</p>
-                <a href="https://censorship.my" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
-            </div>
+        <section class="work-section" aria-labelledby="personal">
+            <h2 id="personal">Personal</h2>
+            <div class="work-grid">
+                <div class="work-item">
+                    <h3><a href="https://censorship.my" class="work-title-link" target="_blank" rel="noopener noreferrer">Censorship Tracker</a></h3>
+                    <p>Created a simple tracker looking at the censorship of Social Media around the world.</p>
+                    <a href="https://censorship.my" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-title-link" target="_blank" rel="noopener noreferrer">Inside Croydon Journalism</a></h3>
-                <p>Explore the work that I did with Inside Croydon below.</p>
-                <a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
-            </div>
+                <div class="work-item">
+                    <h3><a href="mapping-the-papacy.html" class="work-title-link">Mapping the Papacy</a></h3>
+                    <p>Data visualisation tracing where the last eleven popes were born.</p>
+                    <a href="mapping-the-papacy.html" class="work-link">View Project →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="report-calgary-cambridge.html" class="work-title-link">Mining Social &amp; Geographic Datasets</a></h3>
-                <p>Report analysing mobility patterns in Cambridge and machine-learning sentiment classification of Calgary restaurant reviews.</p>
-                <a href="report-calgary-cambridge.html" class="work-link">View Report →</a>
-            </div>
+                <div class="work-item">
+                    <h3><a href="polio.html" class="work-title-link">Polio Tracker</a></h3>
+                    <p>Vaccination campaigns have pushed polio to the brink of eradication, with endemic transmission now limited to just two countries.</p>
+                    <a href="polio.html" class="work-link">View Project →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="report-london-house-prices.html" class="work-title-link">Spatial Deep Learning for House Prices</a></h3>
-                <p>Report using a Graph Neural Network (GraphSAGE) on London's LSOA adjacency graph to predict median house prices, beating non-spatial baselines.</p>
-                <a href="report-london-house-prices.html" class="work-link">View Report →</a>
-            </div>
+                <div class="work-item">
+                    <h3><a href="courant.html" class="work-title-link">Nieuw-Amsterdamsche Courant</a></h3>
+                    <p>The New York Times of 1658: a daily bulletin from New Amsterdam, as Lower Manhattan might have read it. In Dutch, with an English edition.</p>
+                    <a href="courant.html" class="work-link">View Project →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="report-housing-fertility.html" class="work-title-link">Housing Constraints &amp; European Fertility</a></h3>
-                <p>Video brief arguing that housing constraints significantly contribute to Europe's fertility decline through space, affordability, and tenure insecurity, with three policy recommendations.</p>
-                <a href="report-housing-fertility.html" class="work-link">View Report →</a>
+                <div class="work-item">
+                    <h3><a href="kali-yuga-timer.html" class="work-title-link">Kali Yuga Timer</a></h3>
+                    <p>A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, in English, Sanskrit and Tamil.</p>
+                    <a href="kali-yuga-timer.html" class="work-link">View Project →</a>
+                </div>
             </div>
+        </section>
 
-            <div class="work-item">
-                <h3><a href="mapping-the-papacy.html" class="work-title-link">Mapping the Papacy</a></h3>
-                <p>Data visualisation tracing where the last eleven popes were born.</p>
-                <a href="mapping-the-papacy.html" class="work-link">View Project →</a>
-            </div>
+        <section class="work-section" aria-labelledby="professional">
+            <h2 id="professional">Professional</h2>
+            <div class="work-grid">
+                <div class="work-item">
+                    <h3><a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-title-link" target="_blank" rel="noopener noreferrer">Inside Croydon Journalism</a></h3>
+                    <p>Explore the work that I did with Inside Croydon below.</p>
+                    <a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="polio.html" class="work-title-link">Polio Tracker</a></h3>
-                <p>Vaccination campaigns have pushed polio to the brink of eradication, with endemic transmission now limited to just two countries.</p>
-                <a href="polio.html" class="work-link">View Project →</a>
-            </div>
+                <div class="work-item">
+                    <h3><a href="report-calgary-cambridge.html" class="work-title-link">Mining Social &amp; Geographic Datasets</a></h3>
+                    <p>Report analysing mobility patterns in Cambridge and machine-learning sentiment classification of Calgary restaurant reviews.</p>
+                    <a href="report-calgary-cambridge.html" class="work-link">View Report →</a>
+                </div>
 
-            <div class="work-item">
-                <h3><a href="courant.html" class="work-title-link">Nieuw-Amsterdamsche Courant</a></h3>
-                <p>The New York Times of 1658: a daily bulletin from New Amsterdam, as Lower Manhattan might have read it. In Dutch, with an English edition.</p>
-                <a href="courant.html" class="work-link">View Project →</a>
+                <div class="work-item">
+                    <h3><a href="report-london-house-prices.html" class="work-title-link">Spatial Deep Learning for House Prices</a></h3>
+                    <p>Report using a Graph Neural Network (GraphSAGE) on London's LSOA adjacency graph to predict median house prices, beating non-spatial baselines.</p>
+                    <a href="report-london-house-prices.html" class="work-link">View Report →</a>
+                </div>
+
+                <div class="work-item">
+                    <h3><a href="report-housing-fertility.html" class="work-title-link">Housing Constraints &amp; European Fertility</a></h3>
+                    <p>Video brief arguing that housing constraints significantly contribute to Europe's fertility decline through space, affordability, and tenure insecurity, with three policy recommendations.</p>
+                    <a href="report-housing-fertility.html" class="work-link">View Report →</a>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 </body>
 </html>
