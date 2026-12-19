@@ -88,6 +88,11 @@ const PAGES = {
             "A data visualisation tracing where the last eleven popes were born, and how the papacy's centre of gravity has shifted away from Italy.",
         ogType: "article",
     },
+    "courant.html": {
+        description:
+            "Nieuw-Amsterdamsche Courant — a daily bulletin from New Amsterdam in 1658, the newspaper Lower Manhattan might have read. In Dutch, with an English edition.",
+        ogType: "website",
+    },
     // Blue and gold in light and dark mode alike; themeColor is the page's --bg.
     "kali-yuga-timer.html": {
         description:
