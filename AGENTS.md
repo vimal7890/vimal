@@ -19,8 +19,9 @@ python3 -m http.server 8123 --bind 127.0.0.1   # local preview (also .claude/lau
 
 Run the build after adding or renaming a page or editing anything between the
 marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
-(description, og:type, optional Article JSON-LD and `published` date) or the
-build fails.
+(description, og:type, optional Article JSON-LD and `published` date, and
+`standalone: true` for a project that is a site of its own and takes no shared
+header) or the build fails.
 
 ## Layout
 
@@ -29,9 +30,11 @@ build fails.
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
 - `courant.html` — the Nieuw-Amsterdamsche Courant: an imagined daily bulletin
-  from New Amsterdam in 1658, laid out as a broadsheet. Dutch by default with
-  an English switch; its styles and its own paper-and-ink tokens are inline in
-  the page
+  from New Amsterdam in 1658, laid out as a broadsheet. A site of its own:
+  `standalone` in `PAGES`, so it has no shared header, the whole page is the
+  paper, and its My Work card opens it in a new tab; one credit line at the
+  foot links back. Dutch by default with an English switch; its styles and its
+  own paper-and-ink tokens are inline in the page
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first
@@ -49,7 +52,8 @@ build fails.
   Page-specific rules stay inline in each page.
 - `scripts/build.mjs` — the only tooling. Stamps `<!-- header:start/end -->` —
   the name, the Substack / LinkedIn / Email / GitHub links and the menu bar (in the style
-  of aadi.net.in), first thing in `<body>` on every page — and
+  of aadi.net.in), first thing in `<body>` on every page that is not
+  `standalone` — and
   `<!-- seo:start/end -->` (in `<head>`), and writes `sitemap.xml`. The name is
   the `<h1>` on the homepage and a plain `<p>` elsewhere (not a link); menu
   labels, hrefs and the social links all live in that script.

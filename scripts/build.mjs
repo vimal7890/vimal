@@ -9,7 +9,8 @@
  *                                          style of aadi.net.in). Identical on
  *                                          every page apart from the bigger
  *                                          homepage name; always the first
- *                                          thing in <body>.
+ *                                          thing in <body>. Left out of
+ *                                          pages marked `standalone`.
  *   <!-- seo:start --> … <!-- seo:end -->   description, canonical, Open Graph,
  *                                          Twitter card, theme-color, JSON-LD
  *
@@ -63,7 +64,9 @@ const PERSON = {
 };
 
 /** Per-page metadata. Every page in the repo root must be listed here.
- *  `article: true` adds Article JSON-LD; `published` (an ISO date) dates it. */
+ *  `article: true` adds Article JSON-LD; `published` (an ISO date) dates it.
+ *  `standalone: true` is for a project that is a site of its own: it gets the
+ *  SEO block and a sitemap entry, but not the shared header. */
 const PAGES = {
     "index.html": {
         description:
@@ -90,6 +93,7 @@ const PAGES = {
         description:
             "Nieuw-Amsterdamsche Courant — a daily bulletin from New Amsterdam in 1658, the newspaper Lower Manhattan might have read. In Dutch, with an English edition.",
         ogType: "website",
+        standalone: true,
     },
     "song-archive.html": {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
@@ -253,6 +257,11 @@ function stamp(html, marker, lines, indent, insertAt) {
     return `${html.slice(0, at)}${block}\n${html.slice(at)}`;
 }
 
+/** Remove the block between `<!-- marker:start/end -->`, if the page has one. */
+function unstamp(html, marker) {
+    return html.replace(new RegExp(`[ \\t]*<!-- ${marker}:start -->[\\s\\S]*?<!-- ${marker}:end -->\\n?`), "");
+}
+
 function seoLines(file, html, meta) {
     const title = extractTitle(html);
     const canonical = canonicalFor(file);
@@ -378,11 +387,15 @@ function main() {
         const headIndent = (html.match(/\n([ \t]+)<meta charset/i) || [, "    "])[1];
         let next = stamp(html, "seo", seoLines(file, html, meta), headIndent, (h) => h.search(/[ \t]*<\/head>/i));
 
-        const bodyIndent = (next.match(/<body[^>]*>\n([ \t]*)\S/) || [, "    "])[1];
-        next = stamp(next, "header", headerLines(file), bodyIndent, (h) => {
-            const open = h.match(/<body[^>]*>\n?/i);
-            return open ? open.index + open[0].length : -1;
-        });
+        if (meta.standalone) {
+            next = unstamp(next, "header");
+        } else {
+            const bodyIndent = (next.match(/<body[^>]*>\n([ \t]*)\S/) || [, "    "])[1];
+            next = stamp(next, "header", headerLines(file), bodyIndent, (h) => {
+                const open = h.match(/<body[^>]*>\n?/i);
+                return open ? open.index + open[0].length : -1;
+            });
+        }
 
         if (next !== html) {
             changed += 1;

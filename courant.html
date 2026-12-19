@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,8 +17,10 @@
             font-display: swap;
         }
 
-        /* The broadsheet: its own paper-and-ink tokens, swapped once for dark mode. */
-        .courant {
+        /* A site of its own: the page carries no vimal.my header (`standalone` in
+           scripts/build.mjs), so the whole page is the paper. Its paper-and-ink
+           tokens swap once for dark mode. */
+        :root {
             --paper: #faf9f3;
             --paper-low: #f5f4ee;
             --paper-mid: #efeee8;
@@ -31,18 +33,17 @@
             --engraving: none;
             --blackletter: 'UnifrakturMaguntia', 'Old English Text MT', var(--font);
             --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-
-            margin-top: clamp(18px, 4vw, 34px);
-            padding: clamp(14px, 3.2vw, 36px);
+        }
+        body {
             background: var(--paper);
+        }
+        .courant {
+            padding-top: clamp(18px, 3.6vw, 36px);
             color: var(--print);
-            border: 1px solid var(--hairline);
-            border-radius: 2px;
-            box-shadow: var(--shadow);
             line-height: 1.5;
         }
         @media (prefers-color-scheme: dark) {
-            .courant {
+            :root {
                 --paper: #121411;
                 --paper-low: #1b1c19;
                 --paper-mid: #262723;
@@ -384,8 +385,14 @@
         .courant [id] {
             scroll-margin-top: 16px;
         }
-        .courant-back {
-            margin-top: 28px;
+        /* The one way back to vimal.my. */
+        .credit {
+            margin-top: 14px;
+            color: var(--print-soft);
+        }
+        .credit a {
+            color: var(--navy);
+            text-underline-offset: 3px;
         }
 
         @media (max-width: 900px) {
@@ -458,40 +465,8 @@
     <!-- seo:end -->
 </head>
 <body>
-    <!-- header:start -->
-    <header class="site-header">
-        <p class="site-name">Vimal</p>
-        <div class="social-links">
-            <a href="https://substack.com/@vimal0?" class="social-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-                Substack
-            </a>
-            <a href="https://www.linkedin.com/in/vimalvivegananda/" class="social-link linkedin-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-                LinkedIn
-            </a>
-            <a href="mailto:vimal134@pm.me" class="social-link email-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Email
-            </a>
-            <a href="https://github.com/vimal7890" class="social-link github-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                GitHub
-            </a>
-        </div>
-        <nav class="site-nav" aria-label="Site navigation">
-            <ul>
-                <li><a href="/">About Me</a></li>
-                <li><a href="/work">My Work</a></li>
-                <li><a href="/resume">Resume</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/song-archive">Song of the Month</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- header:end -->
-    <main class="container">
-        <div class="courant">
+    <main>
+        <div class="courant container">
             <fieldset class="lang-switch">
                 <legend class="visually-hidden">Taal · Language</legend>
                 <input type="radio" name="lang" id="lang-nl" value="nl" class="visually-hidden" checked>
@@ -506,8 +481,10 @@
                     var wanted = new URLSearchParams(location.search).get('lang');
                     try { wanted = wanted || localStorage.getItem('courant-lang'); } catch (e) {}
                     if (inputs[wanted]) inputs[wanted].checked = true;
+                    document.documentElement.lang = inputs.en.checked ? 'en' : 'nl';
                     Object.keys(inputs).forEach(function (lang) {
                         inputs[lang].addEventListener('change', function () {
+                            document.documentElement.lang = lang;
                             try { localStorage.setItem('courant-lang', lang); } catch (e) {}
                         });
                     });
@@ -589,7 +566,7 @@
                         <span class="en" lang="en">Fluyt “De Gekroonde Liefde” Beats the Ice Home, With Letters for Half the Town</span>
                     </h2>
                     <figure class="plate">
-                        <img src="courant-images/fluyt-at-anchor-1376.webp" srcset="courant-images/fluyt-at-anchor-688.webp 688w, courant-images/fluyt-at-anchor-1376.webp 1376w" sizes="(max-width: 900px) calc(100vw - 72px), 640px" alt="Engraving in the 17th-century manner: a three-masted Dutch fluyt anchoring off a small harbour town with stepped-gable houses, a fort and a windmill, and townspeople gathered on the quay" lang="en" width="1376" height="768" loading="lazy">
+                        <img src="courant-images/fluyt-at-anchor-1376.webp" srcset="courant-images/fluyt-at-anchor-688.webp 688w, courant-images/fluyt-at-anchor-1376.webp 1376w" sizes="(max-width: 900px) calc(100vw - 44px), 640px" alt="Engraving in the 17th-century manner: a three-masted Dutch fluyt anchoring off a small harbour town with stepped-gable houses, a fort and a windmill, and townspeople gathered on the quay" lang="en" width="1376" height="768" loading="lazy">
                         <figcaption>
                             <span class="nl" lang="nl">Fig. I — De driemaster laet het ancker vallen voor de Capske; ter slincker handt ’t Fort Amsterdam ende de molen van de Compagnie.</span>
                             <span class="en" lang="en">Fig. I — The three-master drops anchor off the Capske rocks; at left, Fort Amsterdam and the Company’s windmill.</span>
@@ -721,7 +698,7 @@
                             <span class="nl" lang="nl">Burgers herstellen de palissaden bij de Landtpoort</span>
                             <span class="en" lang="en">Burghers Mend the Palisade by the Land Gate</span>
                         </h3>
-                        <img src="courant-images/palisade-repairs-1200.webp" srcset="courant-images/palisade-repairs-600.webp 600w, courant-images/palisade-repairs-1200.webp 1200w" sizes="(max-width: 600px) calc(100vw - 96px), (max-width: 900px) calc(50vw - 80px), 300px" alt="Woodcut in the 17th-century manner: men in broad hats setting sharpened timbers into a palisade wall beside a town gate, with a church and a windmill behind" lang="en" width="1200" height="896" loading="lazy">
+                        <img src="courant-images/palisade-repairs-1200.webp" srcset="courant-images/palisade-repairs-600.webp 600w, courant-images/palisade-repairs-1200.webp 1200w" sizes="(max-width: 600px) calc(100vw - 60px), (max-width: 900px) calc(50vw - 60px), 320px" alt="Woodcut in the 17th-century manner: men in broad hats setting sharpened timbers into a palisade wall beside a town gate, with a church and a windmill behind" lang="en" width="1200" height="896" loading="lazy">
                         <p class="nl" lang="nl">Burgers ende timmerlieden van de Compagnie, bij het eerste klockgeluy opgeroepen, hebben de eycken palissaden van twaelf voet weder vast gezet, twee dagen eerder dan gereeckent. De Heeren Burgemeesteren schoncken hun daer voor een half vat bier.</p>
                         <p class="en" lang="en">Burghers and Company carpenters, summoned at first bell, have made the twelve-foot oak palisade fast again, two days sooner than reckoned. The Burgomasters stood them a half-barrel of beer.</p>
                     </article>
@@ -861,9 +838,12 @@
                     <span class="en" lang="en">New Amsterdam · New Netherland</span>
                 </span>
             </footer>
-        </div>
 
-        <p class="courant-back"><a href="work.html" class="back-link">← Back to My Work</a></p>
+            <p class="credit label">
+                <span class="nl" lang="nl">Een project van <a href="index.html">Vimal Vivegananda</a></span>
+                <span class="en" lang="en">A project by <a href="index.html">Vimal Vivegananda</a></span>
+            </p>
+        </div>
     </main>
 </body>
 </html>
