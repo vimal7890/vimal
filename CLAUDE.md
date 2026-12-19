@@ -24,11 +24,25 @@ marker comments. New pages must be added to `PAGES` in `scripts/build.mjs`
 project that is a site of its own and takes no shared header) or the build
 fails.
 
+## Publishing
+
+Standing instruction from Vimal, 19 December 2026: when he asks for a change,
+publish it as soon as it is finished and checked, without asking first, unless
+his message says not to. His words were "just push it automatically upon
+completion"; reading "push it" as "get it live on vimal.my" is the agent's,
+from the session in which he said it.
+
+Publishing means: commit, push the working branch, open a pull request into
+`main`, merge it once the checks pass, and confirm the Pages deploy (GitHub
+Pages serves `main` at vimal.my). A red check is fixed first, not merged past.
+This covers what he asked for in that message; anything beyond it still waits
+for him.
+
 ## Layout
 
 - `index.html` — homepage; this *is* the About Me page (shared header + the bio)
-- `work.html` — the My Work page, in two headed groups: Personal (own
-  projects) and Professional (journalism and the UCL reports)
+- `work.html` — the My Work page, in two headed groups: Professional
+  (journalism and the UCL reports), then Personal (own projects)
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
 - `courant.html` — the Nieuw-Amsterdamsche Courant: an imagined daily bulletin
