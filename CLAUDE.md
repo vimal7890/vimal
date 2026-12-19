@@ -28,6 +28,10 @@ build fails.
 - `work.html` — the My Work page
 - `polio.html`, `mapping-the-papacy.html`, `song-archive.html` — project pages
   (song-archive also carries the current Song of the Month pick)
+- `courant.html` — the Nieuw-Amsterdamsche Courant: an imagined daily bulletin
+  from New Amsterdam in 1658, laid out as a broadsheet. Dutch by default with
+  an English switch; its styles and its own paper-and-ink tokens are inline in
+  the page
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first
@@ -51,8 +55,10 @@ build fails.
   labels, hrefs and the social links all live in that script.
 - `world-map.svg` — minified world map fetched by `mapping-the-papacy.html`
 - `report-images/*.webp`, `blog-images/*.webp` (each post photo at two widths
-  for `srcset`, plus a 3:2 `-thumb` for the index), `assets/og-card.png`,
-  `favicon.svg`
+  for `srcset`, plus a 3:2 `-thumb` for the index), `courant-images/*.webp`
+  (each engraving at two widths), `assets/og-card.png`, `favicon.svg`
+- `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
+  for the Courant masthead only
 
 ## Conventions
 
@@ -75,6 +81,29 @@ optional subtitle, date), `figure`, text, `post-footer`. The post title is the
 narrower than 1456px — never upscale) plus a 360×240 `-thumb`, add a row at
 the top of the list in `blog.html` and an entry in `PAGES` (`article: true`,
 `published`), then run the build.
+
+## Adding a Courant story
+
+`courant.html` shows one edition: a lead story, the price list, two council
+cards, the Brief Tidings and an out-of-character reader's guide. For a new day:
+
+1. In `.edition-line`, raise `No.` by one and set the date (same day and month
+   as today, year 1658) in both languages.
+2. Replace everything between `<!-- story:start -->` and `<!-- story:end -->`
+   with the new lead. Move the old lead down into Brief Tidings as a `.card`
+   (kicker, headline, first paragraph) and drop the oldest card there.
+3. Every piece of text is in the page twice: once with `class="nl" lang="nl"`,
+   once with `class="en" lang="en"`. The switch is two radio buttons and a
+   `:has()` rule, so it needs no script; the small script only remembers the
+   choice (`?lang=en` links straight to English). Keep the two in step.
+4. In-character Dutch uses a light 17th-century spelling, kept consistent:
+   `ae` for aa (straet, jaer), `uy` for ui (huys, uyt), `ey` for ei (zeyl),
+   `ck` and `gh` at word ends (oock, dagh), `-dt` (stadt, landt), `-sch`
+   (Amsterdamsche), `ende` for en. The reader's guide at the foot is in
+   today's Dutch.
+5. The news is invented, and the page says so under "About This Paper". Real
+   people keep their real offices; anything presented as fact in the reader's
+   guide must be true.
 
 ## Removed project
 

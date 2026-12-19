@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nieuw-Amsterdamsche Courant — Anno 1658</title>
+    <link rel="stylesheet" href="site.css">
+    <style>
+        /* The masthead's blackletter. UnifrakturMaguntia © j. 'mach' wust and
+           Peter Wiegel, SIL Open Font License 1.1 (assets/fonts/). */
+        @font-face {
+            font-family: 'UnifrakturMaguntia';
+            src: url('assets/fonts/unifraktur-maguntia.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* The broadsheet: its own paper-and-ink tokens, swapped once for dark mode. */
+        .courant {
+            --paper: #faf9f3;
+            --paper-low: #f5f4ee;
+            --paper-mid: #efeee8;
+            --print: #1b1c19;
+            --print-soft: #424750;
+            --hairline: #c3c6d1;
+            --navy: #00376c;
+            --on-navy: #ffffff;
+            --rust: #9c4323;
+            --engraving: none;
+            --blackletter: 'UnifrakturMaguntia', 'Old English Text MT', var(--font);
+            --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+            margin-top: clamp(18px, 4vw, 34px);
+            padding: clamp(14px, 3.2vw, 36px);
+            background: var(--paper);
+            color: var(--print);
+            border: 1px solid var(--hairline);
+            border-radius: 2px;
+            box-shadow: var(--shadow);
+            line-height: 1.5;
+        }
+        @media (prefers-color-scheme: dark) {
+            .courant {
+                --paper: #121411;
+                --paper-low: #1b1c19;
+                --paper-mid: #262723;
+                --print: #e3e3dd;
+                --print-soft: #c3c6d1;
+                --hairline: #424750;
+                --navy: #a7c8ff;
+                --on-navy: #003060;
+                --rust: #ffb59d;
+                --engraving: brightness(0.86);
+            }
+        }
+
+        /* Dutch unless English is chosen: every piece of text is in the page
+           twice, as .nl and .en, and the switch below hides one of them. */
+        .courant .en,
+        .courant:has(#lang-en:checked) .nl {
+            display: none;
+        }
+        .courant:has(#lang-en:checked) .en {
+            display: revert;
+        }
+
+        .courant .label {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .courant .rust { color: var(--rust); }
+        .courant .navy { color: var(--navy); }
+        .courant .soft { color: var(--print-soft); }
+
+        /* ---- Language switch ---- */
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 4px;
+            min-width: 0;
+            border: 0;
+        }
+        .lang-switch label {
+            padding: 5px 12px;
+            border-radius: 2px;
+            color: var(--print-soft);
+            cursor: pointer;
+            transition: background-color 0.12s ease-out, color 0.12s ease-out;
+        }
+        .lang-switch label:hover {
+            background: var(--paper-mid);
+            color: var(--print);
+        }
+        .lang-switch input:checked + label {
+            background: var(--navy);
+            color: var(--on-navy);
+        }
+        .lang-switch input:focus-visible + label {
+            outline: 2px solid var(--navy);
+            outline-offset: 2px;
+        }
+
+        /* ---- Masthead ---- */
+        .masthead {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 8px 20px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .ear {
+            max-width: 172px;
+            padding: 8px 10px;
+            border: 1px solid var(--print);
+            font-size: 0.82rem;
+            line-height: 1.3;
+        }
+        .ear-left { justify-self: start; }
+        .ear-right { justify-self: end; }
+        .nameplate h1 {
+            font-family: var(--blackletter);
+            font-size: clamp(1.7rem, 8.2vw, 3.3rem);
+            font-weight: 400;
+            line-height: 1.12;
+        }
+        .nameplate h1 span {
+            white-space: nowrap;
+        }
+        .nameplate p {
+            margin-top: 6px;
+            color: var(--print-soft);
+        }
+        .edition-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 16px;
+            margin-top: 14px;
+            padding: 7px 2px;
+            border-top: 3px double var(--print);
+            border-bottom: 1px solid var(--print);
+        }
+
+        /* ---- Section strip ---- */
+        .strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px 16px;
+            margin-top: 16px;
+            padding: 8px 10px;
+            background: var(--paper-low);
+            border-radius: 2px;
+        }
+        .strip ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            list-style: none;
+        }
+        .strip a {
+            display: block;
+            padding: 5px 10px;
+            border-radius: 2px;
+            color: var(--print-soft);
+            text-decoration: none;
+            transition: background-color 0.12s ease-out, color 0.12s ease-out;
+        }
+        .strip a:hover,
+        .strip a:focus-visible {
+            background: var(--paper-mid);
+            color: var(--print);
+        }
+        .strip a:focus-visible {
+            outline: 2px solid var(--navy);
+            outline-offset: 2px;
+        }
+        .tide {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 6px;
+            color: var(--print-soft);
+        }
+        .tide svg {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            color: var(--navy);
+        }
+
+        /* ---- Front page: lead story beside the ledger ---- */
+        .front {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            align-items: start;
+            gap: clamp(22px, 3vw, 32px);
+            margin-top: clamp(22px, 3vw, 32px);
+        }
+        .kicker-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2px 12px;
+        }
+        .courant .headline {
+            margin: 10px 0 16px;
+            font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+            font-weight: 700;
+            line-height: 1.16;
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+        }
+        .plate {
+            padding: 8px;
+            background: var(--paper-low);
+            border-radius: 2px;
+        }
+        .courant img {
+            display: block;
+            width: 100%;
+            border-radius: 2px;
+            filter: var(--engraving);
+        }
+        .plate figcaption {
+            padding: 8px 4px 2px;
+            color: var(--print-soft);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            line-height: 1.45;
+        }
+        .lead-text {
+            margin-top: 18px;
+            columns: 2;
+            column-gap: 24px;
+            font-size: 1.08rem;
+            line-height: 1.55;
+        }
+        .lead-text p {
+            margin-bottom: 0.8em;
+            text-wrap: pretty;
+        }
+        .lead-text .dropcap::first-letter {
+            float: left;
+            padding: 0.07em 0.1em 0 0;
+            color: var(--navy);
+            font-size: 3.2em;
+            font-weight: 700;
+            line-height: 0.82;
+        }
+        .lead-text .byline {
+            margin-bottom: 0;
+            color: var(--print-soft);
+        }
+
+        .rail {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(18px, 2.4vw, 24px);
+        }
+        .ledger-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 2px 12px;
+            margin-bottom: 8px;
+        }
+        .courant h2,
+        .courant h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+            text-wrap: balance;
+        }
+        .ledger {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--paper-low);
+        }
+        .ledger th,
+        .ledger td {
+            padding: 8px 14px;
+            text-align: left;
+        }
+        .ledger th {
+            background: var(--paper-mid);
+        }
+        .ledger tbody tr:nth-child(even) {
+            background: var(--paper);
+        }
+        .ledger .amount {
+            color: var(--navy);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .ledger td.amount {
+            text-transform: none;
+        }
+
+        /* ---- Cards ---- */
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: clamp(16px, 2.4vw, 24px);
+            background: var(--paper-low);
+            border-radius: 2px;
+        }
+        .card p {
+            color: var(--print-soft);
+            text-wrap: pretty;
+        }
+        .card .footnote {
+            margin-top: 4px;
+        }
+
+        /* ---- Brief tidings: three columns of short notices ---- */
+        .section-rule {
+            margin-top: clamp(28px, 4vw, 44px);
+            padding-top: 8px;
+            border-top: 3px double var(--print);
+            color: var(--navy);
+            /* A heading that reads as a label; undo the heading size. */
+            font-family: var(--mono);
+        }
+        .tidings {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(16px, 2.4vw, 24px);
+            margin-top: 14px;
+        }
+        .tidings-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .tidings-col > .label {
+            padding-bottom: 2px;
+        }
+
+        /* ---- For today's reader: where the places are now, and what this is ---- */
+        .reader {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            align-items: start;
+            gap: clamp(22px, 3vw, 32px);
+            margin-top: 14px;
+        }
+        .reader h3 {
+            margin-bottom: 8px;
+        }
+        .reader p {
+            color: var(--print-soft);
+        }
+        .reader p + p {
+            margin-top: 0.7em;
+        }
+        .reader td:first-child {
+            white-space: nowrap;
+        }
+
+        .colophon {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 16px;
+            margin-top: clamp(28px, 4vw, 44px);
+            padding-top: 10px;
+            border-top: 1px solid var(--print);
+        }
+
+        .courant [id] {
+            scroll-margin-top: 16px;
+        }
+        .courant-back {
+            margin-top: 28px;
+        }
+
+        @media (max-width: 900px) {
+            .masthead {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .ear {
+                display: none;
+            }
+            .front,
+            .reader {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            /* Two columns, with the last pair of notices side by side underneath. */
+            .tidings {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .tidings-col:last-child {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+            }
+            .tidings-col:last-child > .label {
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 600px) {
+            .lang-switch {
+                justify-content: center;
+            }
+            .edition-line {
+                justify-content: center;
+                text-align: center;
+            }
+            .edition-date {
+                order: -1;
+                flex: 1 1 100%;
+            }
+            .lead-text {
+                columns: 1;
+            }
+            .tidings,
+            .tidings-col:last-child {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .ledger th,
+            .ledger td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+    <!-- seo:start -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
+    <meta name="description" content="Nieuw-Amsterdamsche Courant — a daily bulletin from New Amsterdam in 1658, the newspaper Lower Manhattan might have read. In Dutch, with an English edition.">
+    <link rel="canonical" href="https://vimal.my/courant">
+    <meta property="og:site_name" content="Vimal Vivegananda">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nieuw-Amsterdamsche Courant — Anno 1658">
+    <meta property="og:description" content="Nieuw-Amsterdamsche Courant — a daily bulletin from New Amsterdam in 1658, the newspaper Lower Manhattan might have read. In Dutch, with an English edition.">
+    <meta property="og:url" content="https://vimal.my/courant">
+    <meta property="og:image" content="https://vimal.my/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nieuw-Amsterdamsche Courant — Anno 1658">
+    <meta name="twitter:description" content="Nieuw-Amsterdamsche Courant — a daily bulletin from New Amsterdam in 1658, the newspaper Lower Manhattan might have read. In Dutch, with an English edition.">
+    <meta name="twitter:image" content="https://vimal.my/assets/og-card.png">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+    <!-- seo:end -->
+</head>
+<body>
+    <!-- header:start -->
+    <header class="site-header">
+        <p class="site-name">Vimal</p>
+        <div class="social-links">
+            <a href="https://substack.com/@vimal0?" class="social-link" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                Substack
+            </a>
+            <a href="https://www.linkedin.com/in/vimalvivegananda/" class="social-link linkedin-link" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+                LinkedIn
+            </a>
+            <a href="mailto:vimal134@pm.me" class="social-link email-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                Email
+            </a>
+            <a href="https://github.com/vimal7890" class="social-link github-link" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+            </a>
+        </div>
+        <nav class="site-nav" aria-label="Site navigation">
+            <ul>
+                <li><a href="/">About Me</a></li>
+                <li><a href="/work">My Work</a></li>
+                <li><a href="/resume">Resume</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/song-archive">Song of the Month</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- header:end -->
+    <main class="container">
+        <div class="courant">
+            <fieldset class="lang-switch">
+                <legend class="visually-hidden">Taal · Language</legend>
+                <input type="radio" name="lang" id="lang-nl" value="nl" class="visually-hidden" checked>
+                <label for="lang-nl" class="label" lang="nl">Nederlandsch</label>
+                <input type="radio" name="lang" id="lang-en" value="en" class="visually-hidden">
+                <label for="lang-en" class="label" lang="en">English</label>
+            </fieldset>
+            <script>
+                // Remember the reader's language; ?lang=en or ?lang=nl links straight to one.
+                (function () {
+                    var inputs = { nl: document.getElementById('lang-nl'), en: document.getElementById('lang-en') };
+                    var wanted = new URLSearchParams(location.search).get('lang');
+                    try { wanted = wanted || localStorage.getItem('courant-lang'); } catch (e) {}
+                    if (inputs[wanted]) inputs[wanted].checked = true;
+                    Object.keys(inputs).forEach(function (lang) {
+                        inputs[lang].addEventListener('change', function () {
+                            try { localStorage.setItem('courant-lang', lang); } catch (e) {}
+                        });
+                    });
+                })();
+            </script>
+
+            <header class="masthead">
+                <p class="ear ear-left">
+                    <span class="nl" lang="nl">“Al ’t Nieuws dat het Drucken waerdt is”</span>
+                    <span class="en" lang="en">“All the News That’s Worth the Printing”</span>
+                </p>
+                <div class="nameplate">
+                    <h1 lang="nl"><span>Nieuw-Amsterdamsche</span> Courant</h1>
+                    <p class="label">
+                        <span class="nl" lang="nl">Dagelijcksche Tijdingen van ’t Eylandt Manhatans · Uytgegeven aen ’t Water</span>
+                        <span class="en" lang="en">Daily Tidings From the Island of Manhattan · Published at ’t Water</span>
+                    </p>
+                </div>
+                <p class="ear ear-right">
+                    <span class="nl" lang="nl"><strong>’t Weder.</strong> Helder ende koudt; eerste ijs op de Heere Gracht.</span>
+                    <span class="en" lang="en"><strong>The Weather.</strong> Clear and cold; first ice on the Heere Gracht.</span>
+                </p>
+            </header>
+
+            <!-- The edition: number, date and price. A new day's story takes the next number. -->
+            <div class="edition-line label">
+                <span>No. 1</span>
+                <span class="edition-date">
+                    <span class="nl" lang="nl">Donderdagh den 19 December, Anno 1658</span>
+                    <span class="en" lang="en">Thursday, December 19, Anno 1658</span>
+                </span>
+                <span>
+                    <span class="nl" lang="nl">Prijs: één stuyver</span>
+                    <span class="en" lang="en">Price: one stuiver</span>
+                </span>
+            </div>
+
+            <nav class="strip label" aria-label="Courant sections">
+                <ul>
+                    <li><a href="#haven">
+                        <span class="nl" lang="nl">Haven ende Handel</span>
+                        <span class="en" lang="en">Harbor &amp; Trade</span>
+                    </a></li>
+                    <li><a href="#raedt">
+                        <span class="nl" lang="nl">Raedt ende Stadt</span>
+                        <span class="en" lang="en">Council &amp; Town</span>
+                    </a></li>
+                    <li><a href="#tijdingen">
+                        <span class="nl" lang="nl">Korte Tijdingen</span>
+                        <span class="en" lang="en">Brief Tidings</span>
+                    </a></li>
+                    <li><a href="#nu">
+                        <span class="nl" lang="nl">Waar is dat nu?</span>
+                        <span class="en" lang="en">Where Is That Now?</span>
+                    </a></li>
+                </ul>
+                <p class="tide">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2.5v12.5H4.5L11 2.5Zm2 3 6.5 9.5H13V5.5ZM2.5 17h19l-2.3 3.3a1.7 1.7 0 0 1-1.4.7H6.2a1.7 1.7 0 0 1-1.4-.7L2.5 17Z"/></svg>
+                    <span class="nl" lang="nl">Hoogh water 7 uren 40 · Wint N.W.</span>
+                    <span class="en" lang="en">High tide 7:40 · Wind N.W.</span>
+                </p>
+            </nav>
+
+            <div class="front">
+                <!-- story:start — the day's lead story. See "Adding a Courant story" in CLAUDE.md. -->
+                <article class="lead">
+                    <div class="kicker-row">
+                        <p class="label rust">
+                            <span class="nl" lang="nl">Aenkomst · ’t Water</span>
+                            <span class="en" lang="en">Harbor Arrival · ’t Water</span>
+                        </p>
+                        <p class="label soft">
+                            <span class="nl" lang="nl">54 dagen uyt Texel</span>
+                            <span class="en" lang="en">54 days from Texel</span>
+                        </p>
+                    </div>
+                    <h2 class="headline">
+                        <span class="nl" lang="nl">Fluytschip “De Gekroonde Liefde” is het ijs vóór ende brenght brieven voor half de stadt</span>
+                        <span class="en" lang="en">Fluyt “De Gekroonde Liefde” Beats the Ice Home, With Letters for Half the Town</span>
+                    </h2>
+                    <figure class="plate">
+                        <img src="courant-images/fluyt-at-anchor-1376.webp" srcset="courant-images/fluyt-at-anchor-688.webp 688w, courant-images/fluyt-at-anchor-1376.webp 1376w" sizes="(max-width: 900px) calc(100vw - 72px), 640px" alt="Engraving in the 17th-century manner: a three-masted Dutch fluyt anchoring off a small harbour town with stepped-gable houses, a fort and a windmill, and townspeople gathered on the quay" lang="en" width="1376" height="768" loading="lazy">
+                        <figcaption>
+                            <span class="nl" lang="nl">Fig. I — De driemaster laet het ancker vallen voor de Capske; ter slincker handt ’t Fort Amsterdam ende de molen van de Compagnie.</span>
+                            <span class="en" lang="en">Fig. I — The three-master drops anchor off the Capske rocks; at left, Fort Amsterdam and the Company’s windmill.</span>
+                        </figcaption>
+                    </figure>
+                    <div class="lead-text">
+                        <p class="nl dropcap" lang="nl">Met het morgentij van heden, ende geen dagh te vroegh, is het fluytschip <i>De Gekroonde Liefde</i> van de Compagnie de baey opgekomen, ende heeft drie eerschoten gedaen voor ’t Fort. Op de Heere Gracht leyt alreede dun ijs, zoo dat zij wel het laetste schip uyt Patria zal wezen dat wij vóór het voorjaer zien.</p>
+                        <p class="nl" lang="nl">Schipper Cornelis van der Veen telt vier-en-vijftigh dagen uyt Texel, met goeden wint voorbij de Vlaemsche Eylanden ende, Godt zij gelooft, zonder één ziel te verliezen. Het schip brenght zelfs één passagier meer aen landt dan er scheep gingen: een dochterken, op zee geboren uyt een boerinne die naer Breuckelen gaet, ende dat aenstaenden Zondagh in de Kerck in ’t Fort gedoopt zal worden.</p>
+                        <p class="nl" lang="nl">In ’t ruym leggen twee-en-veertigh kisten met Delfts porceleyn ende lijnwaet, Edammer kazen, ende tulpebollen voor het voorjaer. Doch de ladingh daer het meest naer verlanght werdt, was de brievezack, met brieven uyt Patria voor half de stadt. Binnen de ure werden zij op de kaey overluyt voorgelezen.</p>
+                        <p class="nl" lang="nl">De tappers langs ’t Water melden goede neringh; de backer in de Brouwer Straet gaf een koeckje aen yeder kint dat de naem van ’t schip wist te noemen; ende de Heeren Burgemeesteren hebben belast dat men op den middagh de klock zal luyden tot danckzegginge. De stadt maeckt zich op voor een vrolijck Nieuwjaer.</p>
+                        <p class="nl label byline" lang="nl">Door H. Bogardus, aen de Haven</p>
+
+                        <p class="en dropcap" lang="en">On this morning’s tide, and not a day too soon, the Company’s fluyt <i lang="nl">De Gekroonde Liefde</i> came up the bay and fired three salutes before the Fort. Thin ice already lies on the Heere Gracht, and she is like to be the last ship out of Patria that we shall see before spring.</p>
+                        <p class="en" lang="en">Skipper Cornelis van der Veen counts fifty-four days from Texel, with fair winds past the Azores and, God be praised, not a soul lost. She even lands one passenger more than she sailed with: a daughter, born at sea to a farmer’s wife bound for Breuckelen, who is to be christened on Sunday in the church in the Fort.</p>
+                        <p class="en" lang="en">In her hold lie forty-two crates of Delftware and linen, Edam cheeses, and tulip bulbs for the spring. But the cargo most longed for was the mail bag, with letters from home for half the town. Within the hour they were being read aloud upon the quay.</p>
+                        <p class="en" lang="en">The tapsters along ’t Water report brisk trade; the baker in the Brouwer Straet gave a <i lang="nl">koeckje</i> to every child who could name the ship; and the Burgomasters have ordered the bell rung at noon in thanksgiving. The town makes ready for a merry New Year.</p>
+                        <p class="en label byline" lang="en">By H. Bogardus, Harbor Desk</p>
+                    </div>
+                </article>
+                <!-- story:end -->
+
+                <aside class="rail">
+                    <section id="haven">
+                        <div class="ledger-head">
+                            <h2>
+                                <span class="nl" lang="nl">Prijs-Courant</span>
+                                <span class="en" lang="en">Harbor &amp; Exchange Ledger</span>
+                            </h2>
+                            <p class="label navy">
+                                <span class="nl" lang="nl">Koersen in ’t Waeghhuys</span>
+                                <span class="en" lang="en">Rates at the Weigh-House</span>
+                            </p>
+                        </div>
+                        <table class="ledger">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="label">
+                                        <span class="nl" lang="nl">Koopmanschap</span>
+                                        <span class="en" lang="en">Commodity</span>
+                                    </th>
+                                    <th scope="col" class="label amount">
+                                        <span class="nl" lang="nl">Prijs (guldens)</span>
+                                        <span class="en" lang="en">Rate (guilders)</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="nl" lang="nl">Bevervel, heel ende goedt</span>
+                                        <span class="en" lang="en">Beaver pelt, whole and good</span>
+                                    </td>
+                                    <td class="label amount">8 fl. 00 st.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="nl" lang="nl">Wit zeewant (per vadem)</span>
+                                        <span class="en" lang="en">White seawan (per fathom)</span>
+                                    </td>
+                                    <td class="label amount">2 fl. 15 st.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="nl" lang="nl">Virginische taback (per pondt)</span>
+                                        <span class="en" lang="en">Virginia leaf (per pound)</span>
+                                    </td>
+                                    <td class="label amount">0 fl. 06 st.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="nl" lang="nl">Tarwe van Rensselaerswijck (per schepel)</span>
+                                        <span class="en" lang="en">Rensselaerswyck wheat (per schepel)</span>
+                                    </td>
+                                    <td class="label amount">3 fl. 00 st.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <article class="card" id="raedt">
+                        <p class="label rust">
+                            <span class="nl" lang="nl">Raedt ende Stadt · Brouwer Straet</span>
+                            <span class="en" lang="en">Council &amp; Town · Brouwer Straet</span>
+                        </p>
+                        <h2>
+                            <span class="nl" lang="nl">De Brouwer Straet een weeck onder de keyen</span>
+                            <span class="en" lang="en">Brouwer Straet, One Week Under Cobbles</span>
+                        </h2>
+                        <p class="nl" lang="nl">De eerste bestrate straet van ’t Eylandt heeft haer eerste weeck van karren ende winterslijck wel doorstaen. De brouwers die daerom verzochten, ende het zelf betaelden, gaen nu met droge voeten ter kercke; ende de Heeren Burgemeesteren melden dat andere straten alreede om ’t zelfde vragen.</p>
+                        <p class="en" lang="en">The first paved street on the island has come through its first week of carts and winter mud. The brewers who petitioned for it, and paid for it themselves, now walk to church with dry feet; and the Burgomasters report that other streets are already asking for the same.</p>
+                        <p class="label soft footnote">
+                            <span class="nl" lang="nl">Bestraet den 12 December 1658</span>
+                            <span class="en" lang="en">Paved December 12, 1658</span>
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <p class="label rust">
+                            <span class="nl" lang="nl">Besluyt van den Raedt · Publicatie</span>
+                            <span class="en" lang="en">Council Decree · Publick Notice</span>
+                        </p>
+                        <h2>
+                            <span class="nl" lang="nl">Ordonnantie op het schoorsteenvegen ende de brandt-emmers</span>
+                            <span class="en" lang="en">Ordinance on Chimney Sweeping &amp; Fire Buckets</span>
+                        </h2>
+                        <p class="nl" lang="nl">Yeder huys aen de Heere Straet ende de Paerel Straet zal vóór Nieuwjaersdagh drie leeren emmers, wel gewast, bij de stoep hebben hangen, op de boete van zes guldens ten behoeve van de ratelwacht.</p>
+                        <p class="en" lang="en">Every dwelling along the Heere Straet and the Paerel Straet shall hang three waxed leather buckets by the front stoop before New Year’s Day, under penalty of six guilders to the rattle watch.</p>
+                        <p class="label soft footnote">
+                            <span class="nl" lang="nl">Was geteyckent: P. Stuyvesant, Dir.-Gen.</span>
+                            <span class="en" lang="en">Signed P. Stuyvesant, Dir.-Gen.</span>
+                        </p>
+                    </article>
+                </aside>
+            </div>
+
+            <h2 class="section-rule label" id="tijdingen">
+                <span class="nl" lang="nl">Korte Tijdingen</span>
+                <span class="en" lang="en">Brief Tidings</span>
+            </h2>
+            <div class="tidings">
+                <div class="tidings-col">
+                    <p class="label navy">
+                        <span class="nl" lang="nl">Stadt ende Wal</span>
+                        <span class="en" lang="en">Town &amp; Wall</span>
+                    </p>
+                    <article class="card">
+                        <p class="label rust">’t Cingel</p>
+                        <h3>
+                            <span class="nl" lang="nl">Burgers herstellen de palissaden bij de Landtpoort</span>
+                            <span class="en" lang="en">Burghers Mend the Palisade by the Land Gate</span>
+                        </h3>
+                        <img src="courant-images/palisade-repairs-1200.webp" srcset="courant-images/palisade-repairs-600.webp 600w, courant-images/palisade-repairs-1200.webp 1200w" sizes="(max-width: 600px) calc(100vw - 96px), (max-width: 900px) calc(50vw - 80px), 300px" alt="Woodcut in the 17th-century manner: men in broad hats setting sharpened timbers into a palisade wall beside a town gate, with a church and a windmill behind" lang="en" width="1200" height="896" loading="lazy">
+                        <p class="nl" lang="nl">Burgers ende timmerlieden van de Compagnie, bij het eerste klockgeluy opgeroepen, hebben de eycken palissaden van twaelf voet weder vast gezet, twee dagen eerder dan gereeckent. De Heeren Burgemeesteren schoncken hun daer voor een half vat bier.</p>
+                        <p class="en" lang="en">Burghers and Company carpenters, summoned at first bell, have made the twelve-foot oak palisade fast again, two days sooner than reckoned. The Burgomasters stood them a half-barrel of beer.</p>
+                    </article>
+                </div>
+
+                <div class="tidings-col">
+                    <p class="label navy">
+                        <span class="nl" lang="nl">Handel ende Rivier</span>
+                        <span class="en" lang="en">Trade &amp; River</span>
+                    </p>
+                    <article class="card">
+                        <p class="label rust">
+                            <span class="nl" lang="nl">Fort Orangie</span>
+                            <span class="en" lang="en">Fort Orange</span>
+                        </p>
+                        <h3>
+                            <span class="nl" lang="nl">Laetste bevervloot vóór het ijs binnen</span>
+                            <span class="en" lang="en">Last Beaver Fleet Down Before the Ice</span>
+                        </h3>
+                        <p class="nl" lang="nl">Drie jachten, geladen met 4.200 beste bevervellen, zijn met den dagheraet de Noort Rivier afgekomen ende leggen aen ’t Water; ’t welck het winter-credit in ’t Waeghhuys verlicht.</p>
+                        <p class="en" lang="en">Three sloops laden with 4,200 prime pelts came down the North River at dawn and lie at ’t Water, easing winter credit at the Weigh-House.</p>
+                    </article>
+                    <article class="card">
+                        <p class="label navy">
+                            <span class="nl" lang="nl">Veer-Bericht</span>
+                            <span class="en" lang="en">Ferry Notice</span>
+                        </p>
+                        <h3>
+                            <span class="nl" lang="nl">Het veer op Breuckelen vaert zoo langh het ijs het toelaet</span>
+                            <span class="en" lang="en">Breuckelen Ferry Runs While the Ice Allows</span>
+                        </h3>
+                        <p class="nl" lang="nl">Veerman Egbert van Borsum zet dagelijcks over van de Smits Vly, zoo langh de rivier open blijft; doch niet wanneer de molen om den storm haer zeylen heeft ingenomen.</p>
+                        <p class="en" lang="en">Ferryman Egbert van Borsum crosses daily from the Smits Vly so long as the river stays open, though not when the windmill has taken in her sails for a storm.</p>
+                    </article>
+                </div>
+
+                <div class="tidings-col">
+                    <p class="label navy">
+                        <span class="nl" lang="nl">Zee ende Colonie</span>
+                        <span class="en" lang="en">Atlantic &amp; Colony</span>
+                    </p>
+                    <article class="card">
+                        <p class="label rust">Curaçao</p>
+                        <h3>
+                            <span class="nl" lang="nl">Zoutvloot onder zeyl met convoy</span>
+                            <span class="en" lang="en">Salt Fleet Sails Under Escort</span>
+                        </h3>
+                        <p class="nl" lang="nl">Twee barcken van de Compagnie, geladen met grof zout ende verfhout, zijn van Bonaire uytgezeylt naer de Manhatans, voor het inzouten van den winter.</p>
+                        <p class="en" lang="en">Two Company barques, laden with coarse salt and dyewood, have cleared Bonaire for the Manhatans to supply the winter curing.</p>
+                    </article>
+                    <article class="card">
+                        <p class="label navy">Heere Gracht</p>
+                        <h3>
+                            <span class="nl" lang="nl">Een Latijnsche school voor de stadt</span>
+                            <span class="en" lang="en">A Latin School for the Town</span>
+                        </h3>
+                        <p class="nl" lang="nl">Brieven met de <i>Liefde</i> melden dat de Heeren Bewinthebberen het verzoeck van Burgemeesteren gunstigh aenzien, ende in ’t voorjaer een Latijnschen schoolmeester hopen over te zenden.</p>
+                        <p class="en" lang="en">Letters by the <i lang="nl">Liefde</i> say the Lords Directors look kindly on the Burgomasters’ request and hope to send out a Latin schoolmaster in the spring.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Out of character from here: a reader's guide, in today's Dutch and English. -->
+            <h2 class="section-rule label" id="nu">
+                <span class="nl" lang="nl">Voor de lezer van nu</span>
+                <span class="en" lang="en">For Today’s Reader</span>
+            </h2>
+            <div class="reader">
+                <section>
+                    <h3>
+                        <span class="nl" lang="nl">Waar is dat nu?</span>
+                        <span class="en" lang="en">Where Is That Now?</span>
+                    </h3>
+                    <table class="ledger">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="label">Anno 1658</th>
+                                <th scope="col" class="label">
+                                    <span class="nl" lang="nl">Vandaag</span>
+                                    <span class="en" lang="en">Today</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td lang="nl">’t Water</td>
+                                <td>
+                                    <span class="nl" lang="nl">Pearl Street, van Whitehall Street tot Broad Street</span>
+                                    <span class="en" lang="en">Pearl Street, Whitehall Street to Broad Street</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td lang="nl">Heere Straet</td>
+                                <td>Broadway</td>
+                            </tr>
+                            <tr>
+                                <td lang="nl">Heere Gracht</td>
+                                <td>Broad Street</td>
+                            </tr>
+                            <tr>
+                                <td lang="nl">’t Cingel</td>
+                                <td>Wall Street</td>
+                            </tr>
+                            <tr>
+                                <td lang="nl">Brouwer Straet</td>
+                                <td>Stone Street</td>
+                            </tr>
+                            <tr>
+                                <td lang="nl">Fort Amsterdam</td>
+                                <td>
+                                    <span class="nl" lang="nl">Bowling Green, waar nu het oude douanekantoor staat</span>
+                                    <span class="en" lang="en">Bowling Green, where the old Custom House now stands</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section>
+                    <h3>
+                        <span class="nl" lang="nl">Over deze courant</span>
+                        <span class="en" lang="en">About This Paper</span>
+                    </h3>
+                    <p class="nl" lang="nl">Een verzonnen krant. Nieuw-Amsterdam heeft nooit een eigen krant gehad, en de eerste drukpers kwam pas in 1693 naar New York. Dit is het dagelijkse bulletin dat Lower Manhattan in 1658 had kunnen lezen.</p>
+                    <p class="nl" lang="nl">De plaatsen en enkele namen komen uit de archieven; het nieuws is verzonnen, en de gravures zijn moderne, door de computer gemaakte imitaties. Wel echt: de Brouwer Straet, nu Stone Street, kreeg in december 1658 als eerste straat van de stad keien.</p>
+                    <p class="en" lang="en">A work of imagination. New Amsterdam never had a newspaper of its own, and New York’s first printing press did not arrive until 1693. This is the daily bulletin Lower Manhattan might have read in 1658.</p>
+                    <p class="en" lang="en">The places and a few of the names come from the records; the news is invented, and the engravings are modern, computer-made imitations. Among the true things: Brouwer Straet, today’s Stone Street, became the town’s first cobbled street in December 1658.</p>
+                </section>
+            </div>
+
+            <footer class="colophon label">
+                <span class="soft">
+                    <span class="nl" lang="nl">Gedruckt in de Vergulde Druckpers aen de Paerel Straet · Anno 1658</span>
+                    <span class="en" lang="en">Printed at the Sign of the Golden Press, Paerel Straet · Anno 1658</span>
+                </span>
+                <span class="navy">
+                    <span class="nl" lang="nl">Nieuw-Amsterdam · Nieuw-Nederlandt</span>
+                    <span class="en" lang="en">New Amsterdam · New Netherland</span>
+                </span>
+            </footer>
+        </div>
+
+        <p class="courant-back"><a href="work.html" class="back-link">← Back to My Work</a></p>
+    </main>
+</body>
+</html>
