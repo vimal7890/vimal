@@ -7,21 +7,48 @@
     <title>Kali Yuga Timer</title>
     <link rel="stylesheet" href="site.css">
     <style>
-        /* This page keeps one palette in light and dark mode alike: the blue
-           ground and gold type of bhagavad-gita.org. The site tokens are
+        /* This page keeps one palette in light and dark mode alike: the colours
+           of bhagavad-gita.org, read from its source. The site tokens are
            re-pointed here, so the shared header and menu follow without rules of
            their own. (The blue is repeated as themeColor in scripts/build.mjs.) */
         :root {
             color-scheme: dark;
-            --bg: #00005c;
-            --ink: #f2c14e;
-            --ink-strong: #ffd76a;
-            --muted: #c9a64a;
-            --soft: #c9a64a;
-            --accent: #fff3c4;
-            --link: #ffd76a;
-            --border: rgba(242, 193, 78, 0.3);
-            --rule: rgba(242, 193, 78, 0.3);
+            --bg: #000066;           /* its bgcolor */
+            --ink: #f8e7cd;          /* its text */
+            --ink-strong: #fae5ae;   /* the gold of its title lettering */
+            --muted: #d1c195;        /* the same lettering in shade */
+            --soft: #d1c195;
+            --accent: #e8e7fd;       /* its links */
+            --link: #e8e7fd;
+            --border: rgba(250, 229, 174, 0.3);
+            --rule: rgba(250, 229, 174, 0.3);
+            /* The bevel of its title: pale gold falling to shaded gold. */
+            --gilt: linear-gradient(#fae5ae 30%, #e5d6a8 55%, #b39f72 95%);
+        }
+        /* The ground is that site's navy under a starfield drawn for this page
+           (its own tiled star image is not ours to reuse). Faint points run
+           everywhere; the brighter stars keep to the margins beside the column
+           and below the header, so none sits under a word. Each tile is a
+           different size, so together they do not fall into a grid. */
+        body {
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='263'%3E%3Cg fill='none' stroke='%23eef0ff' stroke-linecap='round'%3E%3Cpath stroke-width='1' opacity='.3' d='M83 82h.01M166 102h.01M27 145h.01M196 246h.01M249 218h.01M153 140h.01M107 209h.01M232 125h.01M136 173h.01M26 60h.01M239 50h.01M170 20h.01M66 234h.01'/%3E%3Cpath stroke-width='1.4' opacity='.45' d='M198 164h.01M81 128h.01M32 190h.01M60 11h.01M117 43h.01M152 236h.01'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 17rem 0 0;
+            z-index: -1;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='541'%3E%3Cpath fill='%23eef0ff' opacity='.85' d='M476 287Q476 294 483 294Q476 294 476 301Q476 294 469 294Q476 294 476 287Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='479' height='727'%3E%3Cpath fill='%23eef0ff' opacity='.8' d='M47 233.5Q47 239 52.5 239Q47 239 47 244.5Q47 239 41.5 239Q47 239 47 233.5Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='397' height='397'%3E%3Cpath fill='none' stroke='%23eef0ff' stroke-linecap='round' stroke-width='2' opacity='.8' d='M204 220h.01M148 30h.01M79 129h.01M384 211h.01M144 290h.01M365 377h.01'/%3E%3C/svg%3E");
+            background-position: 40px 0, 0 120px, 0 0;
+            -webkit-mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
+            mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
+        }
+        .site-nav {
+            background: none;
         }
         /* The header's brand colours would sink into the blue. */
         .social-link {
@@ -88,18 +115,17 @@
         }
         .mala .beads {
             fill: none;
-            stroke: var(--ink);
+            stroke: #8d784c;   /* that lettering at its darkest */
             stroke-width: 2.8;
             stroke-linecap: round;
-            stroke-dasharray: 0 1;
-            opacity: 0.55;
+            stroke-dasharray: 0 4.88693;   /* 2π × 84 / 108: one dot a bead */
         }
         .mala .told,
-        .mala .guru,
-        .mala .om {
+        .mala .guru {
             fill: var(--ink-strong);
         }
         .mala .om {
+            fill: url(#kali-gilt);
             filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ink-strong) 50%, transparent));
         }
         .mala .tassel {
@@ -136,6 +162,25 @@
             line-height: 1.1;
             white-space: nowrap;
         }
+        /* The figures are gilded like that site's title lettering. A gradient
+           clipped to text stops at the edge of its box, and the ticking digits
+           overhang their cells, so each of those carries its own gilding. */
+        @supports (background-clip: text) or (-webkit-background-clip: text) {
+            .num:not(.cells),
+            .cells span {
+                background: var(--gilt);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+        @media (forced-colors: active) {
+            .num:not(.cells),
+            .cells span {
+                background: none;
+                -webkit-text-fill-color: currentColor;
+            }
+        }
         .years .num {
             display: block;
             font-size: calc(clamp(3.3rem, 18vw, 7.2rem) * var(--fit, 1));
@@ -169,8 +214,9 @@
         }
         .label [data-l="en"],
         .kali h2 [data-l="en"] {
-            margin-right: -0.18em;
-            letter-spacing: 0.18em;
+            --track: clamp(0.06em, 0.35vw, 0.18em);
+            margin-right: calc(-1 * var(--track));
+            letter-spacing: var(--track);
             text-transform: uppercase;
         }
         .gone {
@@ -293,7 +339,7 @@
     <meta name="twitter:title" content="Kali Yuga Timer">
     <meta name="twitter:description" content="A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.">
     <meta name="twitter:image" content="https://vimal.my/assets/og-card.png">
-    <meta name="theme-color" content="#00005c">
+    <meta name="theme-color" content="#000066">
     <!-- seo:end -->
 </head>
 <body>
@@ -341,7 +387,12 @@
              age is on (until the Kali year 8000). The guru bead and its tassel
              sit at the top. Om outline: Tiro Devanagari Sanskrit (SIL OFL 1.1). -->
         <svg class="mala" viewBox="-100 -104 200 204" aria-hidden="true" focusable="false">
-            <circle class="beads" r="84" pathLength="108" transform="rotate(-88.3333)"/>
+            <linearGradient id="kali-gilt" x2="0" y1="1" y2="0">
+                <stop offset=".3" stop-color="#fae5ae"/>
+                <stop offset=".55" stop-color="#e5d6a8"/>
+                <stop offset=".95" stop-color="#b39f72"/>
+            </linearGradient>
+            <circle class="beads" r="84" transform="rotate(-88.3333)"/>
             <circle class="told" cx="2.44" cy="-83.96" r="2.1"/>
             <circle class="now" cx="7.32" cy="-83.68" r="2.1"/>
             <circle class="guru" cy="-91.5" r="2.4"/>

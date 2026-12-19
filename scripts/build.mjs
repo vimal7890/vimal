@@ -93,7 +93,7 @@ const PAGES = {
         description:
             "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         ogType: "website",
-        themeColor: "#00005c",
+        themeColor: "#000066",
     },
     "song-archive.html": {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
