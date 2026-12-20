@@ -1546,6 +1546,15 @@ body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"] {
     color: inherit;
 }
 
+.listen .verse-audio-hint,
+.listen .audio-status {
+    font-size: 0.88rem;
+}
+
+.listen .audio-status:empty {
+    display: none;
+}
+
 .verse-list,
 .chapter-list {
     display: grid;
@@ -1691,6 +1700,16 @@ body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"] {
     color: var(--ink);
     font-style: italic;
     line-height: 1.6;
+}
+
+.bhp-chapter.hears .chant-word {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.bhp-chapter.hears .chant-word:hover,
+.bhp-chapter .chant-word.on {
+    color: var(--accent);
 }
 
 .bv-en p {

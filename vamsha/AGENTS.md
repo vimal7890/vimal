@@ -91,10 +91,13 @@ included.
   a second verse GRETIL gives the same number), with the Sanskrit and its
   transliteration beside the English where there is room; "Choose what to show"
   and the book, chapter and verse menus are handled by `bhagavata.js`, which
-  remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
-  from the Internet Archive (CC BY-NC-ND 3.0, so the file is played whole, as
-  published). A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
-  the chapter (and verse); the Kali Yuga Tracker's verse links to 12.2.33.
+  remembers the choice. Every chapter streams Manda Kulkarni's recording from
+  the Internet Archive (CC BY-NC-ND 3.0). Chapters with word timings also have
+  a separate player for Dr. M. V. R. Sharma's PDM-marked Internet Archive
+  recording; clicking a word seeks and pauses at the verse end. The uploader's
+  rights mark is unverified; see `attributions.html`. A citation
+  `BhP b.c` or `BhP b.c.v` anywhere in the data links to the chapter (and
+  verse); the Kali Yuga Tracker's verse links to 12.2.33.
 - `data/bhagavata/`: `text-NN.json` per book, made by
   `scripts/import-bhagavata.mjs` from GRETIL's text (CC BY-NC-SA 4.0, under
   revision there: the import mends only verses tagged with the wrong chapter,
@@ -103,7 +106,10 @@ included.
   Claude (an AI model) verse by verse from that Sanskrit and labelled as such on
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
-  the recording's file for each chapter.
+  the original chapter recordings; `verse-audio.json`, eligible alternative
+  sources and generated word timings. The optional
+  `scripts/align-bhagavata-audio.py` creates timing data offline and requires
+  separate Python/NeMo dependencies; the site build does not.
 - `attributions.html`: where everything comes from and on what terms, and what
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
