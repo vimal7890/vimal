@@ -54,7 +54,8 @@ function besantChapter(n) {
         .replace(/<div class="ws-noexport[\s\S]*?<\/div>/g, "");
     // footnotes: <li id="cite_note-K"> … <span class="reference-text">…</span>
     const notes = {};
-    for (const m of h.matchAll(/<li id="cite_note-([\w-]+)"[^>]*>([\s\S]*?)<\/li>/g)) {
+    // Wikisource writes the ids with an encoded underscore: cite&#95;note-1
+    for (const m of h.matchAll(/<li id="cite(?:_|&#95;)note-([\w-]+)"[^>]*>([\s\S]*?)<\/li>/g)) {
         const body = (m[2].match(/<span class="reference-text">([\s\S]*?)<\/span>\s*$/) || [, m[2]])[1];
         notes[m[1]] = text(body);
     }
