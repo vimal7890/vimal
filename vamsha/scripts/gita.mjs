@@ -282,7 +282,7 @@ ${SANKARA_EN.intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
         };
         const body = `<main class="page gita-index">
 <h1>Bhagavad Gītā <span class="name-sa" lang="sa">श्रीमद्भगवद्गीता</span></h1>
-<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters. Each verse here has its Sanskrit, a transliteration, Annie Besant's English translation, and the Sanskrit commentaries of ${COMMENTARIES.map((c) => c.name).slice(0, -1).join(", ")} and ${COMMENTARIES[COMMENTARIES.length - 1].name}${HAS_SANKARA_EN ? ", with Śaṅkara's also in English, translated for this site by Claude, an AI model" : ""}. Choose which to show on any verse; the choice is remembered.</p>
+<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters.</p>
 <ol class="chapter-list">
 ${cards}
 </ol>

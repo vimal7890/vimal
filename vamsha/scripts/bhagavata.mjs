@@ -48,7 +48,6 @@ export function bhagavataPages({ esc, seoLines, headerLines, footerLines }) {
     const audio = read("audio.json");
     const pages = {};
     const allChapters = books.flatMap((bk) => bk.chapters.map((ch) => ({ b: bk.n, ch })));
-    const enBooks = books.filter((bk) => bk.chapters.some((ch) => ch.en)).map((bk) => bk.n);
     const total = allChapters.reduce((a, { ch }) => a + ch.verses.length, 0);
 
     const page = (file, { title, description, body, bodyClass = "" }) => {
@@ -204,10 +203,9 @@ ${items}
             const done = bk.chapters.filter((ch) => ch.en).length;
             return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
         }).join("\n");
-        const enList = enBooks.length ? enBooks.join(", ").replace(/, (\d+)$/, " and $1") : "";
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
-<p class="lede">The Purāṇa of the Lord's devotees, told by Śuka to King Parīkṣit on the banks of the Gaṅgā: the creation, the avatāras, the lines of kings, the life of Kṛṣṇa in its tenth book, and, in its twelfth, the coming of the Kali Yuga. ${num(total)} verses in twelve books and ${allChapters.length} chapters, in Sanskrit and transliteration, each chapter chanted aloud${allChapters.every(({ ch }) => ch.en) ? ", and every verse in English" : enList ? `, and in English for book${enBooks.length > 1 ? "s" : ""} ${enList}, with the rest to follow` : ""}.</p>
+<p class="lede">The Purāṇa of the Lord's devotees, told by Śuka to King Parīkṣit on the banks of the Gaṅgā: the creation, the avatāras, the lines of kings, the life of Kṛṣṇa in its tenth book, and, in its twelfth, the coming of the Kali Yuga.</p>
 <ol class="chapter-list bhp-books">
 ${cards}
 </ol>
