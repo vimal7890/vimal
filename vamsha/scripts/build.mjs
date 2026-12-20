@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitaPages } from "./gita.mjs";
+import { gitaPages, gitaSearchRows } from "./gita.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -57,6 +57,11 @@ const PAGES = {
         title: "Kali Yuga Tracker · Vaṃśa",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
+    },
+    "search.html": {
+        title: "Search · Vaṃśa",
+        description: "Search Vaṃśa: the people of the family trees, the works of the corpus, and every verse of the Bhagavad Gītā.",
+        nav: "search.html",
     },
     "attributions.html": {
         title: "Attributions · Vaṃśa",
@@ -511,9 +516,17 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
         ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
+        `            <li class="menu-search">`,
+        `                <form class="site-search" role="search" action="${up}search.html">`,
+        `                    <label class="visually-hidden" for="site-q">Search texts and people</label>`,
+        `                    <input id="site-q" name="q" type="search" placeholder="Search texts and people…" autocomplete="off" spellcheck="false">`,
+        `                    <button type="submit" class="visually-hidden">Search</button>`,
+        `                </form>`,
+        `            </li>`,
         `        </ul>`,
         `    </nav>`,
         `</header>`,
+        `<script src="${up}search.js" defer></script>`,
     ];
 }
 
@@ -581,6 +594,33 @@ if (fs.existsSync(path.join(root, "gita"))) {
         const rel = path.relative(root, f).split(path.sep).join("/");
         if (!gita[rel]) fail(`${rel} is not made by the build any more: delete it`);
     }
+}
+
+/* The site search's index: one row per person, work, tree, Gītā chapter and verse,
+   and page — [kind, name, Devanagari, other names, description, url, more words]. */
+const searchRows = [];
+for (const [id, p] of Object.entries(people)) {
+    searchRows.push(["p", p.en, p.sa || "", (p.aka || []).join("; "), p.note || "", `people.html#p-${id}`, ""]);
+}
+const workRows = (list) => {
+    for (const w of list || []) {
+        if (w && w.id && w.en) searchRows.push(["w", w.en, w.sa || w.ta || "", "", [w.gloss && `‘${w.gloss}’`, w.about].filter(Boolean).join(" "), `works.html#${w.id}`, w.parts || ""]);
+    }
+};
+for (const sec of sections) {
+    workRows(sec.works);
+    for (const g of sec.groups || []) workRows(g.works);
+}
+for (const t of trees) searchRows.push(["t", `Family tree: ${t.title}`, "", "", t.intro || "", `family-trees.html#tree-${t.id}`, ""]);
+searchRows.push(...gitaSearchRows());
+for (const [file, page] of Object.entries(PAGES)) {
+    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Vaṃśa$/, ""), "", "", page.description, file, ""]);
+}
+const searchJSON = JSON.stringify({ about: "Vaṃśa's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
+const searchPath = path.join(root, "search.json");
+if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== searchJSON) {
+    changed++;
+    if (!checkMode) fs.writeFileSync(searchPath, searchJSON, "utf8");
 }
 
 const sitemap = [
