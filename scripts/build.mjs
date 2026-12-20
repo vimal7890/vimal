@@ -97,12 +97,13 @@ const PAGES = {
         ogType: "website",
         standalone: true,
     },
-    // Blue and gold in light and dark mode alike; themeColor is the page's --bg.
+    // The timer moved into Vaṃśa (vamsha/, a site of its own with its own
+    // build); this page only redirects old links there.
     "kali-yuga-timer.html": {
-        description:
-            "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
+        description: "The Kali Yuga timer has moved to Vaṃśa, at vimal.my/vamsha/kali-yuga.",
         ogType: "website",
-        themeColor: "#000066",
+        standalone: true,
+        noindex: true,
     },
     "song-archive.html": {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",

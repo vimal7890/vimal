@@ -1,0 +1,175 @@
+{
+  "_about": "The works, in sections and groups. A work has an id, en (name), sa (Devanagari) or ta (Tamil script), gloss (what the name means), size, about, parts, people ([{r: role, p: [ids]}], ids from people.json) and see ([{href, text}]). In a compact group, works are listed in a table: veda or verses fill the second column.",
+  "sections": [
+    {
+      "id": "shruti", "en": "Śruti", "sa": "श्रुति", "gloss": "What was heard",
+      "intro": "The Veda: texts held to have been heard by the seers (ṛṣis), not made by anyone, and handed down by recitation from teacher to pupil long before they were written. Vyāsa, 'the arranger', divided the one Veda into four and gave each to a pupil (Bhāgavata 1.4.19–22). Each Veda has layers: the Saṃhitā of hymns or formulas, the Brāhmaṇas on the rites, the Āraṇyakas or 'forest' texts, and the Upaniṣads, its philosophy, also called Vedānta, 'the end of the Veda'.",
+      "see": [{"href": "family-trees.html#tree-vyasa", "text": "Vyāsa and the pupils who received the Veda"}],
+      "groups": [
+        {"title": "The four Vedas", "works": [
+          {"id": "rigveda", "en": "Ṛgveda", "sa": "ऋग्वेद", "gloss": "the Veda of verses", "size": "10 books (maṇḍalas), 1,028 hymns",
+           "about": "Hymns of praise to the gods, Agni the fire, Indra and Soma among them, and the oldest of the four. It holds the Gāyatrī mantra of the seer Viśvāmitra (3.62.10), the hymn of the cosmic person, the Puruṣa Sūkta (10.90), and the hymn of creation that wonders whether even the highest knows how the world began (10.129). Books 2 to 7 each belong to one family of seers.",
+           "parts": "Brāhmaṇas: Aitareya, Kauṣītaki. Upaniṣads: Aitareya, Kauṣītaki.",
+           "people": [{"r": "Book 7 is the family book of", "p": ["vasishtha"]}, {"r": "Hymn 10.95 is a dialogue of", "p": ["pururavas"]}, {"r": "Received from Vyāsa by", "p": ["paila"]}]},
+          {"id": "yajurveda", "en": "Yajurveda", "sa": "यजुर्वेद", "gloss": "the Veda of sacrificial formulas", "size": "two schools, Black and White",
+           "about": "Prose formulas (yajus) and verses for the priest who performs the rites. The Black (Kṛṣṇa) Yajurveda mixes the formulas with their explanation, as in the Taittirīya Saṃhitā; the White (Śukla) Yajurveda keeps them apart, in the Vājasaneyī Saṃhitā, which tradition says the Sun revealed to the sage Yājñavalkya.",
+           "parts": "Brāhmaṇas: Taittirīya (Black); Śatapatha (White). Upaniṣads: Taittirīya, Kaṭha, Śvetāśvatara, Maitrī (Black); Bṛhadāraṇyaka, Īśa (White).",
+           "people": [{"r": "Received from Vyāsa by", "p": ["vaishampayana"]}]},
+          {"id": "samaveda", "en": "Sāmaveda", "sa": "सामवेद", "gloss": "the Veda of chants", "size": "about 1,875 verses",
+           "about": "Verses, nearly all taken from the Ṛgveda, set to melodies (sāman) for the singers at the Soma sacrifice. In the Gītā Kṛṣṇa says, 'Of the Vedas, I am the Sāmaveda' (10.22).",
+           "parts": "Brāhmaṇas: Pañcaviṃśa (Tāṇḍya), Jaiminīya. Upaniṣads: Chāndogya, Kena.",
+           "people": [{"r": "Received from Vyāsa by", "p": ["jaimini"]}]},
+          {"id": "atharvaveda", "en": "Atharvaveda", "sa": "अथर्ववेद", "gloss": "the Veda of the Atharvan priests", "size": "20 books",
+           "about": "Hymns and charms for everyday life, for healing, protection, marriage, the house and the dead, alongside speculation on the world and the self.",
+           "parts": "Brāhmaṇa: Gopatha. Upaniṣads: Muṇḍaka, Māṇḍūkya, Praśna.",
+           "people": [{"r": "Received from Vyāsa by", "p": ["sumantu"]}]}
+        ]},
+        {"title": "The principal Upaniṣads", "compact": true, "head": ["Upaniṣad", "Veda", ""], "works": [
+          {"id": "isha", "en": "Īśa", "sa": "ईश", "veda": "White Yajurveda", "about": "Eighteen verses that open, 'All this is to be dwelt in by the Lord' (īśāvāsyam idaṃ sarvam)."},
+          {"id": "kena", "en": "Kena", "sa": "केन", "veda": "Sāmaveda", "about": "Asks by whom (kena) the mind, the eye and speech are set moving."},
+          {"id": "katha", "en": "Kaṭha", "sa": "कठ", "veda": "Black Yajurveda", "about": "The boy Naciketas questions Death (Yama) about what lies beyond."},
+          {"id": "prashna", "en": "Praśna", "sa": "प्रश्न", "veda": "Atharvaveda", "about": "Six questions (praśna) put to the sage Pippalāda."},
+          {"id": "mundaka", "en": "Muṇḍaka", "sa": "मुण्डक", "veda": "Atharvaveda", "about": "The higher and the lower knowledge. Its 'truth alone triumphs' (satyam eva jayate, 3.1.6) is India's national motto."},
+          {"id": "mandukya", "en": "Māṇḍūkya", "sa": "माण्डूक्य", "veda": "Atharvaveda", "about": "Twelve verses on the syllable Om and the four states of the self: waking, dream, deep sleep and the fourth (turīya)."},
+          {"id": "taittiriya", "en": "Taittirīya", "sa": "तैत्तिरीय", "veda": "Black Yajurveda", "about": "The self in five sheaths (kośa), from food to bliss; and the parting words to a student, 'treat the guest as a god' (atithidevo bhava)."},
+          {"id": "aitareya", "en": "Aitareya", "sa": "ऐतरेय", "veda": "Ṛgveda", "about": "The making of the world and of the person; 'consciousness is Brahman' (prajñānaṃ brahma, 3.3)."},
+          {"id": "chandogya", "en": "Chāndogya", "sa": "छान्दोग्य", "veda": "Sāmaveda", "about": "Uddālaka teaches his son Śvetaketu, 'you are that' (tat tvam asi, 6.8.7)."},
+          {"id": "brihadaranyaka", "en": "Bṛhadāraṇyaka", "sa": "बृहदारण्यक", "veda": "White Yajurveda", "about": "The longest, with the sage Yājñavalkya and his wife Maitreyī; 'I am Brahman' (ahaṃ brahmāsmi, 1.4.10). Three of its chapters end with a vaṃśa, the line of teachers who handed it down.", "see": [{"href": "family-trees.html#tree-vyasa", "text": "a line of teachers"}]},
+          {"id": "shvetashvatara", "en": "Śvetāśvatara", "sa": "श्वेताश्वतर", "veda": "Black Yajurveda", "about": "Praises Rudra-Śiva as the one God behind the world."},
+          {"id": "kaushitaki", "en": "Kauṣītaki", "sa": "कौषीतकि", "veda": "Ṛgveda", "about": "The journey of the self after death, and breath (prāṇa) as Brahman."},
+          {"id": "maitri", "en": "Maitrī", "sa": "मैत्री", "veda": "Black Yajurveda", "about": "King Bṛhadratha asks the sage Śākāyanya about the self."}
+        ]}
+      ]
+    },
+    {
+      "id": "vedanga", "en": "Vedāṅga", "sa": "वेदाङ्ग", "gloss": "The limbs of the Veda",
+      "intro": "Six sciences for reciting, understanding and using the Veda correctly. Each began as a help to the Veda and grew into a discipline of its own.",
+      "groups": [
+        {"works": [
+          {"id": "shiksha", "en": "Śikṣā", "sa": "शिक्षा", "gloss": "phonetics", "about": "How each sound of the Veda is to be pronounced, accented and joined. The Prātiśākhyas record this for each school."},
+          {"id": "chandas", "en": "Chandas", "sa": "छन्दस्", "gloss": "metre", "about": "The metres of the hymns, such as the Gāyatrī of three lines of eight syllables. The classic work is Piṅgala's Chandaḥśāstra."},
+          {"id": "vyakarana", "en": "Vyākaraṇa", "sa": "व्याकरण", "gloss": "grammar", "about": "Pāṇini's Aṣṭādhyāyī, 'eight chapters', describes the whole of Sanskrit in about 4,000 short rules (sūtras)."},
+          {"id": "nirukta", "en": "Nirukta", "sa": "निरुक्त", "gloss": "etymology", "about": "Yāska's Nirukta explains the hard words of the Veda by tracing where they come from."},
+          {"id": "kalpa", "en": "Kalpa", "sa": "कल्प", "gloss": "ritual", "about": "Manuals in sūtra form for the great public rites (Śrauta), the household rites (Gṛhya) and conduct (Dharma). The Śulba Sūtras, on building the fire altars, contain early geometry."},
+          {"id": "jyotisha", "en": "Jyotiṣa", "sa": "ज्योतिष", "gloss": "astronomy and the reckoning of time", "about": "The Vedāṅga Jyotiṣa, ascribed to Lagadha, times the rites by the sun and moon. Later astronomy grew from it, among it the Sūrya Siddhānta, whose reckoning of the ages the Kali Yuga timer follows.", "see": [{"href": "kali-yuga.html", "text": "The Kali Yuga timer"}]}
+        ]}
+      ]
+    },
+    {
+      "id": "itihasa", "en": "Itihāsa", "sa": "इतिहास", "gloss": "So indeed it was",
+      "intro": "The two epics, told as history. The Chāndogya Upaniṣad (7.1.2) and the Bhāgavata (1.4.20) call itihāsa and purāṇa together the fifth Veda.",
+      "groups": [
+        {"works": [
+          {"id": "ramayana", "en": "Rāmāyaṇa", "sa": "रामायण", "gloss": "Rāma's journey", "size": "7 books (kāṇḍas), about 24,000 verses",
+           "about": "The story of Rāma: his exile from Ayodhyā, the abduction of Sītā by Rāvaṇa, king of Laṅkā, and her rescue. It is called the first poem (ādikāvya).",
+           "people": [{"r": "Composed by", "p": ["valmiki"]}, {"r": "First sung by", "p": ["kusha", "lava"]}, {"r": "The story of", "p": ["rama", "sita"]}],
+           "see": [{"href": "family-trees.html#tree-ikshvakus", "text": "The Ikṣvākus"}, {"href": "family-trees.html#tree-videha", "text": "The kings of Videha"}]},
+          {"id": "mahabharata", "en": "Mahābhārata", "sa": "महाभारत", "gloss": "the great story of the Bhāratas", "size": "18 books (parvans), about 100,000 verses with the Harivaṃśa",
+           "about": "The quarrel of two branches of the Kuru family, the Kauravas and the Pāṇḍavas, over the throne of Hastināpura, ending in eighteen days of war at Kurukṣetra, with philosophy, law and hundreds of other stories woven around it. It is told in layers: Vaiśampāyana recites it to King Janamejaya at his snake sacrifice, and Ugraśravas, who heard him, retells it to the sages of the Naimiṣa forest.",
+           "people": [{"r": "Composed by", "p": ["vyasa"]}, {"r": "Recited by", "p": ["vaishampayana"]}, {"r": "to", "p": ["janamejaya"]}, {"r": "Retold by", "p": ["ugrashravas"]}],
+           "see": [{"href": "family-trees.html#tree-kurus", "text": "The Kurus"}]},
+          {"id": "gita", "en": "Bhagavad Gītā", "sa": "भगवद्गीता", "gloss": "the song of the Lord", "size": "700 verses in 18 chapters",
+           "about": "On the field of Kurukṣetra, as the armies wait, Arjuna will not fight his own kin; Kṛṣṇa answers him with a teaching on duty, the self and devotion. It is part of the Mahābhārata (Bhīṣma Parva, chapters 25 to 42), and is relayed to the blind king Dhṛtarāṣṭra by his charioteer Sañjaya.",
+           "people": [{"r": "Spoken by", "p": ["krishna"]}, {"r": "to", "p": ["arjuna"]}, {"r": "Relayed to", "p": ["dhritarashtra"]}],
+           "see": [{"href": "family-trees.html#tree-yadavas", "text": "The Yādavas"}]},
+          {"id": "harivamsha", "en": "Harivaṃśa", "sa": "हरिवंश", "gloss": "the lineage of Hari", "size": "a supplement (khila) to the Mahābhārata",
+           "about": "Kṛṣṇa's family and his life, from his birth at Mathurā to his city of Dvārakā.",
+           "people": [{"r": "The story of", "p": ["krishna"]}],
+           "see": [{"href": "family-trees.html#tree-yadavas", "text": "The Yādavas"}]}
+        ]}
+      ]
+    },
+    {
+      "id": "purana", "en": "Purāṇa", "sa": "पुराण", "gloss": "Ancient lore",
+      "intro": "Eighteen great Purāṇas (Mahāpurāṇas), and many lesser ones. A Purāṇa is said to have five subjects: creation, its renewal after each dissolution, the genealogies of gods and sages (vaṃśa), the ages of the Manus, and the histories of the royal lines. The trees on this site are the vaṃśa. Tradition makes Vyāsa their compiler and his pupil Romaharṣaṇa their first teller. The Bhāgavata lists all eighteen with their lengths (12.13.4–9): 400,000 verses in all.",
+      "see": [{"href": "family-trees.html", "text": "The family trees"}],
+      "groups": [
+        {"title": "Two that tell the lines", "works": [
+          {"id": "bhagavata", "en": "Bhāgavata Purāṇa", "sa": "भागवतपुराण", "gloss": "the Purāṇa of the Lord", "size": "12 books (skandhas), 18,000 verses",
+           "about": "The lives of Viṣṇu's avatars, the tenth book given to Kṛṣṇa's life at Vraja and Dvārakā, with both royal lines in the ninth. Śuka tells it to King Parīkṣit in the last seven days of the king's life. Book 12 describes the Kali Yuga, and its verse 12.2.33 says when the age began.",
+           "people": [{"r": "Told by", "p": ["shuka"]}, {"r": "to", "p": ["parikshit"]}, {"r": "Retold by", "p": ["ugrashravas"]}],
+           "see": [{"href": "kali-yuga.html", "text": "The Kali Yuga timer and verse 12.2.33"}]},
+          {"id": "vishnu-purana", "en": "Viṣṇu Purāṇa", "sa": "विष्णुपुराण", "gloss": "the Purāṇa of Viṣṇu", "size": "6 books (aṃśas), 23,000 verses by the traditional count",
+           "about": "One of the oldest Purāṇas, with long genealogies of the royal lines in its fourth book. Parāśara tells it to his pupil Maitreya.",
+           "people": [{"r": "Told by", "p": ["parashara"]}]}
+        ]},
+        {"title": "The eighteen", "compact": true, "head": ["Purāṇa", "Verses", ""], "works": [
+          {"id": "brahma-purana", "en": "Brahma", "sa": "ब्रह्म", "verses": "10,000", "about": "Often listed first, and so also called the Ādi ('first') Purāṇa."},
+          {"id": "padma-purana", "en": "Padma", "sa": "पद्म", "verses": "55,000", "about": "The second longest, in books (khaṇḍas), mostly devoted to Viṣṇu."},
+          {"id": "vishnu-purana-2", "en": "Viṣṇu", "sa": "विष्णु", "verses": "23,000", "about": "Told by Parāśara to Maitreya.", "ref": "vishnu-purana"},
+          {"id": "shiva-purana", "en": "Śiva", "sa": "शिव", "verses": "24,000", "about": "Śiva, Pārvatī and their sons, and the worship of the liṅga."},
+          {"id": "bhagavata-2", "en": "Bhāgavata", "sa": "भागवत", "verses": "18,000", "about": "Told by Śuka to Parīkṣit.", "ref": "bhagavata"},
+          {"id": "narada-purana", "en": "Nārada", "sa": "नारद", "verses": "25,000", "about": "Summarises all eighteen Purāṇas."},
+          {"id": "markandeya-purana", "en": "Mārkaṇḍeya", "sa": "मार्कण्डेय", "verses": "9,000", "about": "Contains the Devī Māhātmya, the great hymn to the Goddess recited at Navarātri."},
+          {"id": "agni-purana", "en": "Agni", "sa": "अग्नि", "verses": "15,400", "about": "An encyclopaedia, from ritual and medicine to statecraft and grammar."},
+          {"id": "bhavishya-purana", "en": "Bhaviṣya", "sa": "भविष्य", "verses": "14,500", "about": "'Of the future': the kings and ages to come."},
+          {"id": "brahmavaivarta-purana", "en": "Brahmavaivarta", "sa": "ब्रह्मवैवर्त", "verses": "18,000", "about": "Kṛṣṇa and Rādhā as the supreme."},
+          {"id": "linga-purana", "en": "Liṅga", "sa": "लिङ्ग", "verses": "11,000", "about": "The liṅga of Śiva, first seen as a pillar of fire without end."},
+          {"id": "varaha-purana", "en": "Varāha", "sa": "वराह", "verses": "24,000", "about": "Told by Viṣṇu as the boar (Varāha) to the Earth."},
+          {"id": "skanda-purana", "en": "Skanda", "sa": "स्कन्द", "verses": "81,100", "about": "The longest, named for Śiva's son Skanda; much of it a guide to holy places."},
+          {"id": "vamana-purana", "en": "Vāmana", "sa": "वामन", "verses": "10,000", "about": "Named for Viṣṇu's avatar as a dwarf."},
+          {"id": "kurma-purana", "en": "Kūrma", "sa": "कूर्म", "verses": "17,000", "about": "Told by Viṣṇu as the tortoise (Kūrma); it honours Viṣṇu and Śiva together."},
+          {"id": "matsya-purana", "en": "Matsya", "sa": "मत्स्य", "verses": "14,000", "about": "Opens with Viṣṇu as a fish (Matsya) saving Manu from the flood."},
+          {"id": "garuda-purana", "en": "Garuḍa", "sa": "गरुड", "verses": "19,000", "about": "Viṣṇu's teaching to his eagle Garuḍa; its part on death and the afterlife is read after a death in the family."},
+          {"id": "brahmanda-purana", "en": "Brahmāṇḍa", "sa": "ब्रह्माण्ड", "verses": "12,000", "about": "'Of the cosmic egg'; it contains the Lalitā Sahasranāma."}
+        ]}
+      ]
+    },
+    {
+      "id": "dharmashastra", "en": "Dharmaśāstra", "sa": "धर्मशास्त्र", "gloss": "The teaching on dharma",
+      "intro": "Texts on dharma: duty, conduct, law, and the rites that mark a life.",
+      "groups": [
+        {"works": [
+          {"id": "manusmriti", "en": "Manusmṛti", "sa": "मनुस्मृति", "gloss": "the remembered teaching of Manu", "size": "12 chapters, about 2,700 verses",
+           "about": "Ascribed to Svāyambhuva Manu, the first Manu, not Vaivasvata, whose children began the royal lines, and recited by his pupil Bhṛgu. The most cited of the law books."},
+          {"id": "yajnavalkya-smriti", "en": "Yājñavalkya Smṛti", "sa": "याज्ञवल्क्यस्मृति", "size": "3 books, about 1,000 verses",
+           "about": "On conduct, on law and procedure, and on penance. Through its commentary, the Mitākṣarā, it became a main source of Hindu law in the courts of British India."},
+          {"id": "parashara-smriti", "en": "Parāśara Smṛti", "sa": "पराशरस्मृति",
+           "about": "It names itself the law for the Kali Yuga: Manu's laws were for the first age, it says, and Parāśara's are for this one.",
+           "people": [{"r": "Ascribed to", "p": ["parashara"]}],
+           "see": [{"href": "kali-yuga.html", "text": "The Kali Yuga timer"}]}
+        ]}
+      ]
+    },
+    {
+      "id": "darshana", "en": "Darśana", "sa": "दर्शन", "gloss": "Ways of seeing",
+      "intro": "The six schools of philosophy that accept the authority of the Veda. Each rests on a sūtra, a text of short aphorisms meant to be learned by heart and explained by a teacher.",
+      "groups": [
+        {"works": [
+          {"id": "nyaya", "en": "Nyāya", "sa": "न्याय", "gloss": "logic", "about": "How we come to know anything: by perception, inference, comparison and testimony. The Nyāya Sūtra of Gautama (Akṣapāda)."},
+          {"id": "vaisheshika", "en": "Vaiśeṣika", "sa": "वैशेषिक", "gloss": "the school of particulars", "about": "The world as made of atoms and divided into categories (padārtha). The Vaiśeṣika Sūtra of Kaṇāda."},
+          {"id": "samkhya", "en": "Sāṃkhya", "sa": "साङ्ख्य", "gloss": "enumeration", "about": "Spirit (puruṣa) and matter (prakṛti), and the twenty-five principles of the world. Founded by the sage Kapila; its oldest surviving text is the Sāṃkhya Kārikā of Īśvarakṛṣṇa."},
+          {"id": "yoga", "en": "Yoga", "sa": "योग", "gloss": "discipline", "about": "The eight limbs (aṣṭāṅga) of practice for stilling the mind. The Yoga Sūtra of Patañjali, 196 sūtras in four books."},
+          {"id": "mimamsa", "en": "Mīmāṃsā", "sa": "मीमांसा", "gloss": "inquiry", "about": "How the commands of the Veda are to be read and its rites performed. The Mīmāṃsā Sūtra of Jaimini, whom tradition identifies with Vyāsa's pupil.", "people": [{"r": "Ascribed to", "p": ["jaimini"]}]},
+          {"id": "vedanta", "en": "Vedānta", "sa": "वेदान्त", "gloss": "the end of the Veda", "about": "The teaching of the Upaniṣads on Brahman and the self. Its root text is the Brahma Sūtra of Bādarāyaṇa, 555 sūtras; tradition identifies Bādarāyaṇa with Vyāsa. With the Upaniṣads and the Gītā it makes the three foundations (prasthānatrayī) on which Śaṅkara, Rāmānuja and Madhva wrote their commentaries.", "people": [{"r": "Bādarāyaṇa, by tradition", "p": ["vyasa"]}]}
+        ]}
+      ]
+    },
+    {
+      "id": "agama", "en": "Āgama", "sa": "आगम", "gloss": "What has come down",
+      "intro": "Scriptures of temple worship, image, mantra and devotion, each tradition with its own.",
+      "groups": [
+        {"works": [
+          {"id": "vaishnava-agamas", "en": "Pāñcarātra and Vaikhānasa Āgamas", "sa": "पाञ्चरात्र, वैखानस", "about": "The Vaiṣṇava Āgamas, which govern worship in Viṣṇu's temples; the Vaikhānasa rites are those followed at Tirumala."},
+          {"id": "shaiva-agamas", "en": "Śaiva Āgamas", "sa": "शैवागम", "about": "Twenty-eight Āgamas, the basis of Śaiva Siddhānta and of worship in the great Śiva temples of Tamil Nadu."},
+          {"id": "shakta-tantras", "en": "Śākta Tantras", "sa": "शाक्ततन्त्र", "about": "Texts of the Goddess and her worship."}
+        ]}
+      ]
+    },
+    {
+      "id": "tamil", "en": "In Tamil", "ta": "தமிழ்", "gloss": "Hindu scripture in Tamil",
+      "intro": "The hymns of the Nāyaṉmār saints to Śiva and of the Āḻvār saints to Viṣṇu, still sung in the temples, and Kamban's Rāmāyaṇa.",
+      "groups": [
+        {"works": [
+          {"id": "tirumurai", "en": "Tirumuṟai", "ta": "திருமுறை", "gloss": "the sacred books", "size": "12 books",
+           "about": "The Śaiva canon. Its first seven books are the Tēvāram, the hymns of Appar, Sambandar and Sundarar (7th to 8th century); the eighth includes Māṇikkavācakar's Tiruvācakam; the twelfth is Sēkkiḻār's Periya Purāṇam, the lives of the sixty-three Nāyaṉmār."},
+          {"id": "divya-prabandham", "en": "Nālāyira Divya Prabandham", "ta": "நாலாயிரத் திவ்வியப் பிரபந்தம்", "gloss": "the four thousand sacred verses", "size": "about 4,000 verses",
+           "about": "The hymns of the twelve Āḻvārs to Viṣṇu, gathered by Nāthamuni in the tenth century. Among them is Āṇṭāḷ's Tiruppāvai, thirty verses sung at dawn through the month of Mārkaḻi, from mid-December to mid-January."},
+          {"id": "kamba-ramayanam", "en": "Kamba Rāmāyaṇam", "ta": "கம்பராமாயணம்", "gloss": "Kamban's Rāmāyaṇa", "size": "6 books (kāṇṭams)",
+           "about": "Kamban's Tamil retelling of the Rāmāyaṇa, the Irāmāvatāram, from the twelfth century.",
+           "see": [{"href": "family-trees.html#tree-ikshvakus", "text": "The Ikṣvākus"}]}
+        ]}
+      ]
+    }
+  ]
+}

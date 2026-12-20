@@ -28,6 +28,10 @@ jobs:
       - name: Verify stamped blocks and sitemap
         run: node scripts/build.mjs --check
 
+      # Vaṃśa (vamsha/) is a site of its own with its own build and data.
+      - name: Verify Vaṃśa's data, generated pages and sitemap
+        run: node vamsha/scripts/build.mjs --check
+
   internal-links:
     name: Internal link check
     runs-on: ubuntu-latest
@@ -46,6 +50,19 @@ jobs:
             --fallback-extensions html
             --no-progress
             "./*.html"
+          fail: true
+
+      # Vaṃśa's pages link to people and trees by #fragment, so those are checked too.
+      - name: Check Vaṃśa's internal links and fragments (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline
+            --root-dir ${{ github.workspace }}
+            --fallback-extensions html
+            --include-fragments
+            --no-progress
+            "./vamsha/*.html"
           fail: true
 
   lighthouse:

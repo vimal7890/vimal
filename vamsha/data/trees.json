@@ -1,0 +1,334 @@
+{
+  "_about": "The family trees. Each tree has an optional 'line' (the ancestors above its root, shown as a list) and a 'root' person. A person is {p: id} and may have: by (the father when he is not the person the child is drawn under: a god, or Vyāsa standing in for a dead husband), byText (how to name him on the card, if not by his name), before (born before the mother's marriage to that person), go (id of the tree where this person's own family is drawn), tag (a short label), link ({href, text}), u (unions) and t (pupils). A union is {w: the spouse's id, or '~text' when the text gives no name, or null when no mother is named; c: the children; k: 'niyoga' when it was not a marriage, as when Vyāsa fathered sons for his dead half-brother, or 'found' for a child who was found, not born}. In a line, w lists wives (ids or '~text') and also lists other children not drawn. A {gap: '~text'} entry stands for generations the sources do not agree on.",
+  "trees": [
+    {
+      "id": "beginnings",
+      "title": "Sun and Moon",
+      "sub": "How the two royal lines begin",
+      "intro": "Every king in these trees descends from Manu, son of Vivasvat, the Sun. Manu's son Ikṣvāku begins the line of the Sun, which leads to Rāma. His child Ilā begins the line called the Moon's, which divides at Yayāti: Yadu's descendants are the Yādavas, Kṛṣṇa's people; Pūru's are the Kurus of the Mahābhārata.",
+      "sources": ["VR 1.70", "MBh 1.95"],
+      "root": {"p": "brahma", "u": [{"w": null, "c": [
+        {"p": "marici", "u": [{"w": null, "c": [
+          {"p": "kashyapa", "u": [{"w": "aditi", "c": [
+            {"p": "vivasvat", "u": [{"w": null, "c": [
+              {"p": "manu", "u": [{"w": null, "c": [
+                {"p": "ikshvaku", "go": "ikshvakus", "tag": "the line of the Sun"},
+                {"p": "ila", "u": [{"w": null, "c": [
+                  {"p": "pururavas", "u": [{"w": null, "c": [
+                    {"p": "ayu", "u": [{"w": null, "c": [
+                      {"p": "nahusha", "u": [{"w": null, "c": [
+                        {"p": "yayati", "u": [
+                          {"w": "devayani", "c": [
+                            {"p": "yadu", "go": "yadavas", "tag": "the Yādavas"},
+                            {"p": "turvasu"}
+                          ]},
+                          {"w": "sharmishtha", "c": [
+                            {"p": "druhyu"},
+                            {"p": "anu"},
+                            {"p": "puru", "go": "kurus", "tag": "the Kurus"}
+                          ]}
+                        ]}
+                      ]}]}
+                    ]}]}
+                  ]}]}
+                ]}]}
+              ]}]},
+              {"p": "tapati", "go": "kurus", "tag": "married into the Kurus"}
+            ]}]}
+          ]}]}
+        ]}]}
+      ]}]}
+    },
+
+    {
+      "id": "kurus",
+      "title": "The Kurus",
+      "sub": "The family of the Mahābhārata",
+      "intro": "From Śantanu, king at Hastināpura, to the great-grandsons of Arjuna. Nearly all of it, and the whole line of kings above Śantanu, is given in a single chapter of the epic (Ādi Parva 95), recited to Janamejaya, who appears at the foot of the tree.",
+      "sources": ["MBh 1.95", "MBh 1.67", "MBh 1.63"],
+      "line": [
+        {"p": "brahma"},
+        {"p": "marici"},
+        {"p": "kashyapa", "w": ["aditi"]},
+        {"p": "vivasvat", "also": ["tapati"]},
+        {"p": "manu", "also": ["ikshvaku"]},
+        {"p": "ila"},
+        {"p": "pururavas"},
+        {"p": "ayu"},
+        {"p": "nahusha"},
+        {"p": "yayati", "w": ["devayani", "sharmishtha"], "also": ["yadu", "turvasu", "druhyu", "anu"]},
+        {"p": "puru", "w": ["~Kausalyā"]},
+        {"p": "janamejaya-1", "w": ["~Anantā, daughter of Mādhava"]},
+        {"p": "pracinvat", "w": ["~Aśmakī, a Yādava"]},
+        {"p": "samyati", "w": ["~Varāṅgī, daughter of Dṛṣadvat"]},
+        {"p": "ahamyati", "w": ["~Bhānumatī, daughter of Kṛtavīrya"]},
+        {"p": "sarvabhauma", "w": ["~Sunandā, princess of Kekaya"]},
+        {"p": "jayatsena", "w": ["~Suśravā, princess of Vidarbha"]},
+        {"p": "avacina", "w": ["~Maryādā, princess of Vidarbha"]},
+        {"p": "arihan-1", "w": ["~Āṅgī"]},
+        {"p": "mahabhauma", "w": ["~Suyajñā, daughter of Prasenajit"]},
+        {"p": "ayutanayin", "w": ["~Kāmā, daughter of Pṛthuśravas"]},
+        {"p": "akrodhana", "w": ["~Karambhā, princess of Kaliṅga"]},
+        {"p": "devatithi", "w": ["~Maryādā, princess of Videha"]},
+        {"p": "arihan-2", "w": ["~Sudevā, princess of Aṅga"]},
+        {"p": "riksha", "w": ["~Jvālā, daughter of the serpent Takṣaka"]},
+        {"p": "matinara", "w": ["~the goddess Sarasvatī"]},
+        {"p": "tamsu", "w": ["~Kāliṅgī"]},
+        {"p": "ilina", "w": ["~Rathantarī"]},
+        {"p": "dushyanta", "w": ["shakuntala"]},
+        {"p": "bharata-k", "w": ["~Sunandā, daughter of Sarvasena of Kāśī"]},
+        {"p": "bhumanyu", "w": ["~Vijayā, daughter of Daśārha"]},
+        {"p": "suhotra-k", "w": ["~Suvarṇā, an Ikṣvāku princess"]},
+        {"p": "hastin", "w": ["~Yaśodharā, princess of Trigarta"]},
+        {"p": "vikunthana", "w": ["~Sudevā, princess of Daśārha"]},
+        {"p": "ajamidha", "w": ["~Raikeyī, Gāndhārī, Viśālā and Ṛkṣā"]},
+        {"p": "samvarana", "w": ["tapati"]},
+        {"p": "kuru", "w": ["~Śubhāṅgī, princess of Daśārha"]},
+        {"p": "viduratha", "w": ["~Supriyā, of the Mādhavas"]},
+        {"p": "anashvan", "w": ["~Amṛtā, of the Mādhavas"]},
+        {"p": "parikshit-1", "w": ["~Suvāsā"]},
+        {"p": "bhimasena-1", "w": ["~Kumārī, princess of Kekaya"]},
+        {"p": "pratishravas"},
+        {"p": "pratipa", "w": ["~Sunandā, daughter of Śibi"], "also": ["devapi", "bahlika"]}
+      ],
+      "root": {"p": "shantanu", "u": [
+        {"w": "ganga", "c": [{"p": "bhishma"}]},
+        {"w": "satyavati", "c": [
+          {"p": "vyasa", "by": "parashara", "before": true, "go": "vyasa", "u": [
+            {"w": "~a maid of the palace", "k": "niyoga", "c": [{"p": "vidura"}]},
+            {"w": null, "c": [{"p": "shuka"}]}
+          ]},
+          {"p": "chitrangada"},
+          {"p": "vichitravirya", "u": [
+            {"w": "ambika", "c": [
+              {"p": "dhritarashtra", "by": "vyasa", "u": [
+                {"w": "gandhari", "c": [
+                  {"p": "duryodhana"},
+                  {"p": "duhshasana"},
+                  {"p": "vikarna"},
+                  {"p": "kauravas"},
+                  {"p": "duhshala"}
+                ]},
+                {"w": "~a Vaiśya woman", "c": [{"p": "yuyutsu"}]}
+              ]}
+            ]},
+            {"w": "ambalika", "c": [
+              {"p": "pandu", "by": "vyasa", "u": [
+                {"w": "kunti", "c": [
+                  {"p": "karna", "by": "vivasvat", "byText": "the Sun", "before": true},
+                  {"p": "yudhishthira", "by": "dharma", "u": [
+                    {"w": "draupadi", "c": [{"p": "prativindhya"}]},
+                    {"w": "devika", "c": [{"p": "yaudheya"}]}
+                  ]},
+                  {"p": "bhima", "by": "vayu", "u": [
+                    {"w": "draupadi", "c": [{"p": "sutasoma"}]},
+                    {"w": "hidimba", "c": [{"p": "ghatotkacha"}]},
+                    {"w": "balandhara", "c": [{"p": "sarvaga"}]}
+                  ]},
+                  {"p": "arjuna", "by": "indra", "u": [
+                    {"w": "draupadi", "c": [{"p": "shrutakirti-a"}]},
+                    {"w": "subhadra", "c": [
+                      {"p": "abhimanyu", "u": [
+                        {"w": "uttara", "c": [
+                          {"p": "parikshit", "link": {"href": "kali-yuga.html", "text": "Kali Yuga"}, "u": [
+                            {"w": "madravati", "c": [
+                              {"p": "janamejaya", "u": [
+                                {"w": "vapushtama", "c": [
+                                  {"p": "shatanika-j", "u": [
+                                    {"w": "~a princess of Videha", "c": [{"p": "ashvamedhadatta"}]}
+                                  ]},
+                                  {"p": "shankukarna"}
+                                ]}
+                              ]}
+                            ]}
+                          ]}
+                        ]}
+                      ]}
+                    ]}
+                  ]}
+                ]},
+                {"w": "madri", "c": [
+                  {"p": "nakula", "by": "ashvins", "u": [
+                    {"w": "draupadi", "c": [{"p": "shatanika-n"}]},
+                    {"w": "karenumati", "c": [{"p": "niramitra"}]}
+                  ]},
+                  {"p": "sahadeva", "by": "ashvins", "u": [
+                    {"w": "draupadi", "c": [{"p": "shrutakarman"}]},
+                    {"w": "vijaya", "c": [{"p": "suhotra"}]}
+                  ]}
+                ]}
+              ]}
+            ]}
+          ]}
+        ]}
+      ]}
+    },
+
+    {
+      "id": "yadavas",
+      "title": "The Yādavas",
+      "sub": "The family of Kṛṣṇa",
+      "intro": "Yadu's descendants. Śūra's daughter Pṛthā, given away as a child, became Kuntī, mother of the Pāṇḍavas; his granddaughter Subhadrā married Arjuna. So Kṛṣṇa was cousin to the Pāṇḍavas, and uncle to Abhimanyu.",
+      "sources": ["MBh 1.67", "MBh 1.221", "BhP 10.2", "BhP 10.3"],
+      "line": [
+        {"p": "brahma"},
+        {"p": "marici"},
+        {"p": "kashyapa", "w": ["aditi"]},
+        {"p": "vivasvat"},
+        {"p": "manu", "also": ["ikshvaku"]},
+        {"p": "ila"},
+        {"p": "pururavas"},
+        {"p": "ayu"},
+        {"p": "nahusha"},
+        {"p": "yayati", "w": ["devayani", "sharmishtha"], "also": ["puru", "turvasu", "druhyu", "anu"]},
+        {"p": "yadu"},
+        {"gap": "~The Purāṇas list the generations between Yadu and Śūra; their lists do not agree."}
+      ],
+      "root": {"p": "shura", "u": [{"w": null, "c": [
+        {"p": "vasudeva", "u": [
+          {"w": "devaki", "c": [
+            {"p": "krishna", "link": {"href": "kali-yuga.html", "text": "Kali Yuga"}, "u": [
+              {"w": "rukmini", "c": [
+                {"p": "pradyumna", "u": [{"w": null, "c": [
+                  {"p": "aniruddha", "u": [{"w": null, "c": [{"p": "vajra"}]}]}
+                ]}]}
+              ]}
+            ]}
+          ]},
+          {"w": "rohini", "c": [
+            {"p": "balarama"},
+            {"p": "subhadra", "go": "kurus"}
+          ]}
+        ]},
+        {"p": "kunti", "go": "kurus"}
+      ]}]}
+    },
+
+    {
+      "id": "ikshvakus",
+      "title": "The Ikṣvākus",
+      "sub": "The family of the Rāmāyaṇa",
+      "intro": "The line of the Sun, as Vasiṣṭha recites it at the wedding of Daśaratha's four sons to the daughters of Janaka and his brother Kuśadhvaja: from Brahmā to Daśaratha, king of Ayodhyā.",
+      "sources": ["VR 1.70", "VR 1.18", "VR 1.73"],
+      "line": [
+        {"p": "brahma"},
+        {"p": "marici"},
+        {"p": "kashyapa", "w": ["aditi"]},
+        {"p": "vivasvat"},
+        {"p": "manu", "also": ["ila"]},
+        {"p": "ikshvaku"},
+        {"p": "kukshi"},
+        {"p": "vikukshi"},
+        {"p": "bana"},
+        {"p": "anaranya"},
+        {"p": "prithu"},
+        {"p": "trishanku"},
+        {"p": "dhundhumara"},
+        {"p": "yuvanashva"},
+        {"p": "mandhatri"},
+        {"p": "susandhi", "also": ["prasenajit"]},
+        {"p": "dhruvasandhi"},
+        {"p": "bharata-s"},
+        {"p": "asita", "w": ["~two queens; Sagara's mother was Kālindī"]},
+        {"p": "sagara"},
+        {"p": "asamanja"},
+        {"p": "amshuman"},
+        {"p": "dilipa"},
+        {"p": "bhagiratha"},
+        {"p": "kakutstha"},
+        {"p": "raghu"},
+        {"p": "kalmashapada"},
+        {"p": "shankhana"},
+        {"p": "sudarshana"},
+        {"p": "agnivarna"},
+        {"p": "shighraga"},
+        {"p": "maru"},
+        {"p": "prashushruka"},
+        {"p": "ambarisha"},
+        {"p": "nahusha-s"},
+        {"p": "yayati-s"},
+        {"p": "nabhaga"},
+        {"p": "aja"}
+      ],
+      "root": {"p": "dasharatha", "u": [
+        {"w": "kausalya", "c": [
+          {"p": "rama", "u": [{"w": "sita", "c": [{"p": "kusha"}, {"p": "lava"}]}]}
+        ]},
+        {"w": "kaikeyi", "c": [
+          {"p": "bharata", "u": [{"w": "mandavi", "c": [{"p": "taksha"}, {"p": "pushkala"}]}]}
+        ]},
+        {"w": "sumitra", "c": [
+          {"p": "lakshmana", "u": [{"w": "urmila", "c": [{"p": "angada-l"}, {"p": "chandraketu"}]}]},
+          {"p": "shatrughna", "u": [{"w": "shrutakirti", "c": [{"p": "subahu"}, {"p": "shatrughatin"}]}]}
+        ]}
+      ]}
+    },
+
+    {
+      "id": "videha",
+      "title": "The kings of Videha",
+      "sub": "The family of Sītā",
+      "intro": "Janaka gives his own line to Vasiṣṭha before the wedding, from Nimi, the first king of Videha. Its four daughters married the four sons of Daśaratha.",
+      "sources": ["VR 1.71", "VR 1.66", "VR 1.73"],
+      "line": [
+        {"p": "nimi"},
+        {"p": "mithi"},
+        {"p": "janaka-1"},
+        {"p": "udavasu"},
+        {"p": "nandivardhana"},
+        {"p": "suketu"},
+        {"p": "devarata"},
+        {"p": "brihadratha"},
+        {"p": "mahavira"},
+        {"p": "sudhriti"},
+        {"p": "dhrishtaketu"},
+        {"p": "haryashva"},
+        {"p": "maru-v"},
+        {"p": "pratindhaka"},
+        {"p": "kirtiratha"},
+        {"p": "devamidha"},
+        {"p": "vibudha"},
+        {"p": "mahidhraka"},
+        {"p": "kirtirata"},
+        {"p": "maharoman"},
+        {"p": "svarnaroman"}
+      ],
+      "root": {"p": "hrasvaroman", "u": [{"w": null, "c": [
+        {"p": "janaka", "u": [
+          {"w": "~found beneath the plough", "k": "found", "c": [{"p": "sita", "go": "ikshvakus"}]},
+          {"w": null, "c": [{"p": "urmila", "go": "ikshvakus"}]}
+        ]},
+        {"p": "kushadhvaja", "u": [{"w": null, "c": [
+          {"p": "mandavi", "go": "ikshvakus"},
+          {"p": "shrutakirti", "go": "ikshvakus"}
+        ]}]}
+      ]}]}
+    },
+
+    {
+      "id": "vyasa",
+      "title": "The line of Vyāsa",
+      "sub": "His family, and the pupils who received the Veda",
+      "intro": "In the Vedic tradition a vaṃśa is a family line and also the line of teachers who hand a text down. Vyāsa stands in both: he descends from Vasiṣṭha, fathered the Kuru princes, and divided the Veda among four pupils, giving the Itihāsa and Purāṇas to a fifth.",
+      "sources": ["MBh 1.178", "MBh 1.180", "MBh 1.95", "BhP 1.4.21", "BhP 1.4.22"],
+      "root": {"p": "vasishtha", "u": [{"w": null, "c": [
+        {"p": "shakti", "u": [{"w": "adrishyanti", "c": [
+          {"p": "parashara", "u": [{"w": "satyavati", "c": [
+            {"p": "vyasa", "u": [
+              {"w": "ambika", "k": "niyoga", "c": [{"p": "dhritarashtra", "go": "kurus"}]},
+              {"w": "ambalika", "k": "niyoga", "c": [{"p": "pandu", "go": "kurus"}]},
+              {"w": "~a maid of the palace", "k": "niyoga", "c": [{"p": "vidura", "go": "kurus"}]},
+              {"w": null, "c": [{"p": "shuka"}]}
+            ], "t": [
+              {"p": "paila", "tag": "the Ṛgveda"},
+              {"p": "vaishampayana", "tag": "the Yajurveda"},
+              {"p": "jaimini", "tag": "the Sāmaveda"},
+              {"p": "sumantu", "tag": "the Atharvaveda"},
+              {"p": "romaharshana", "tag": "the Itihāsa and Purāṇas", "u": [{"w": null, "c": [{"p": "ugrashravas"}]}]}
+            ]}
+          ]}]}
+        ]}]}
+      ]}]}
+    }
+  ]
+}
