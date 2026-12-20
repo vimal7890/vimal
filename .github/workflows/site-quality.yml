@@ -64,6 +64,7 @@ jobs:
             --no-progress
             "./vamsha/*.html"
             "./vamsha/gita/**/*.html"
+            "./vamsha/people/*.html"
           fail: true
 
   lighthouse:

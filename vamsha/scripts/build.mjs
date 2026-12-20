@@ -92,6 +92,10 @@ const people = read("data/people.json");
 delete people._about;
 const { trees } = read("data/trees.json");
 const { sections } = read("data/works.json");
+/* data/lives.json: what a person's own page adds to the directory: an image with
+   its credit, abodes and a longer life, each with sources (see its _about). */
+const lives = fs.existsSync(path.join(root, "data/lives.json")) ? read("data/lives.json") : {};
+delete lives._about;
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -248,7 +252,9 @@ const ROLE = {
 
 const tree = (id) => trees.find((t) => t.id === id);
 const nameHTML = (id) => esc(people[id]?.en ?? id);
-const whoLink = (id, page = "people.html") => `<a href="${page}#p-${id}" data-p="${id}">${nameHTML(id)}</a>`;
+/** A person's name, linking to their page; `up` climbs out of a folder ("../" from people/). */
+const whoLinkUp = (id, up) => whoLink(id, up);
+const whoLink = (id, up = "") => `<a href="${up}people/${id}.html" data-p="${id}">${nameHTML(id)}</a>`;
 
 /* ---- The trees ---------------------------------------------------------------- */
 
@@ -262,7 +268,7 @@ function card(node, t) {
     if (node.go) extra.push(`<a class="go" href="#tree-${node.go}">${esc(tree(node.go).title)} ↗</a>`);
     if (node.link) extra.push(`<a class="go" href="${esc(node.link.href)}">${esc(node.link.text)} ↗</a>`);
     return (
-        `<a class="${cls}" id="t-${t.id}-${node.p}" href="people.html#p-${node.p}" data-p="${node.p}">` +
+        `<a class="${cls}" id="t-${t.id}-${node.p}" href="people/${node.p}.html" data-p="${node.p}">` +
         `<b>${esc(p.en)}</b>` +
         (p.kind === "group" ? "" : `<span lang="sa">${esc(p.sa)}</span>`) +
         notes.map((n) => `<i>${n}</i>`).join("") +
@@ -280,7 +286,7 @@ function chip(u, t) {
     const pre = u.k === "niyoga" ? "with " : "⚭ ";
     const id = chipSeen.has(u.w) ? "" : ` id="c-${t.id}-${u.w}"`;
     chipSeen.add(u.w);
-    return `<a class="chip"${id} href="people.html#p-${u.w}" data-p="${u.w}">${pre}${nameHTML(u.w)}</a>`;
+    return `<a class="chip"${id} href="people/${u.w}.html" data-p="${u.w}">${pre}${nameHTML(u.w)}</a>`;
 }
 
 function node(n, t, extraClass = "") {
@@ -314,7 +320,7 @@ function lineHTML(t) {
             return whoLink(a) + (other ? ` <a class="go" href="#tree-${other.id}">${esc(other.title)} ↗</a>` : "");
         });
         return (
-            `<li id="l-${t.id}-${e.p}"><a class="ln" href="people.html#p-${e.p}" data-p="${e.p}">${esc(p.en)}</a> <span lang="sa">${esc(p.sa)}</span>` +
+            `<li id="l-${t.id}-${e.p}"><a class="ln" href="people/${e.p}.html" data-p="${e.p}">${esc(p.en)}</a> <span lang="sa">${esc(p.sa)}</span>` +
             (wives.length ? `<span class="w">⚭ ${plural(wives)}</span>` : "") +
             (also.length ? `<span class="also">also the ${p.g === "f" ? "mother" : "father"} of ${plural(also)}</span>` : "") +
             `</li>`
@@ -366,7 +372,8 @@ function treesHTML() {
 
 /* ---- The who's who ---------------------------------------------------------- */
 
-function parentsLine(id) {
+function parentsLine(id, up = "") {
+    const whoLink = (x) => whoLinkUp(x, up);
     const r = rel[id];
     if (!r) return "";
     const p = people[id];
@@ -398,7 +405,7 @@ function whoEntry(id) {
     add("Sources", (p.src || []).map(cite));
     return (
         `<article class="who" id="p-${id}">` +
-        `<h3>${esc(p.en)}${p.kind === "group" ? "" : ` <span lang="sa">${esc(p.sa)}</span>`}</h3>` +
+        `<h3><a href="people/${id}.html">${esc(p.en)}</a>${p.kind === "group" ? "" : ` <span lang="sa">${esc(p.sa)}</span>`}</h3>` +
         (p.aka?.length ? `<p class="aka">Also called ${plural(p.aka.map(esc), "or")}</p>` : "") +
         (p.note ? `<p>${esc(p.note)}</p>` : "") +
         `<dl>${rows.join("")}</dl></article>`
@@ -553,7 +560,94 @@ function stamp(html, marker, lines, file) {
     return html.replace(m[0], () => block);
 }
 
+
+/* ---- A page for every person ---------------------------------------------------- */
+
+const sortedIds = () => Object.keys(people).sort((a, b) => sortKey(people[a]).localeCompare(sortKey(people[b])) || a.localeCompare(b));
+
+function personPage(id, order) {
+    const file = `people/${id}.html`;
+    const up = "../";
+    const p = people[id], r = R(id), life = lives[id] || {};
+    const link = (x) => whoLink(x, up);
+    const sibs = new Set();
+    // brothers and sisters through either parent, or through a father by law (Pāṇḍu's five sons)
+    for (const par of [...r.fathers, ...r.mothers, ...r.legal]) for (const c of R(par).children) if (c !== id) sibs.add(c);
+    const rows = [];
+    const add = (dt, html) => { if (html) rows.push(`<dt>${dt}</dt><dd>${html}</dd>`); };
+    if (p.kind !== "group") add("Sanskrit", `<span lang="sa">${esc(p.sa)}</span>`);
+    add("Also called", (p.aka || []).map(esc).join(", "));
+    add("Parents", parentsLine(id, up));
+    add("Married", [...r.spouses].map(link).join(", "));
+    add("Children", [...r.children].map(link).join(", "));
+    add("Brothers and sisters", [...sibs].map(link).join(", "));
+    add("Teacher", [...r.teachers].map(link).join(", "));
+    add("Pupils", [...r.pupils].map(link).join(", "));
+    add("Abode", (life.abode || []).map((a) => `${esc(a.place)} <span class="src">(${(a.src || []).map(cite).join("; ")})</span>`).join("<br>"));
+    add("Family trees", [...r.trees].map(([t, anchor]) => `<a href="${up}family-trees.html#${anchor}">${esc(tree(t).title)}</a>`).join(", "));
+    const img = life.image
+        ? `<figure class="portrait"><img src="${up}${esc(life.image.file)}" width="${life.image.w}" height="${life.image.h}" alt="${esc(life.image.alt)}"><figcaption><i>${esc(life.image.title)}</i>, ${esc(life.image.artist)}${life.image.date ? `, ${esc(life.image.date)}` : ""}. ${esc(life.image.licence)}; <a href="${esc(life.image.source)}">Wikimedia Commons</a>.</figcaption></figure>`
+        : "";
+    const lifeHTML = (life.life || []).length
+        ? `<section aria-labelledby="life-h"><h2 id="life-h">Life</h2>${life.life.map((para) => `<p>${esc(para.text)} <span class="src">(${para.src.map(cite).join("; ")})</span></p>`).join("")}</section>`
+        : "";
+    const works = r.works.length
+        ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
+        : "";
+    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${(p.src || []).map((c) => `<li>${esc(cite(c))}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
+    const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
+    const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
+    const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
+    const title = `${p.en} · Vaṃśa`;
+    const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
+    return [
+        `<!DOCTYPE html>`,
+        `<html lang="en">`,
+        `<head>`,
+        `    <meta charset="UTF-8">`,
+        `    <meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+        `    <title>${esc(title)}</title>`,
+        `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
+        `    <link rel="stylesheet" href="${up}site.css">`,
+        ind(seoLines(file, title, description), 4),
+        `</head>`,
+        `<body>`,
+        ind(headerLines(file, "people.html"), 4),
+        `<main class="page person">`,
+        `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}people.html">Directory</a> › ${esc(p.en)}</nav>`,
+        `<div class="person-grid">`,
+        `<article class="person-main">`,
+        `<h1>${esc(p.en)}${p.kind === "group" ? "" : ` <span class="name-sa" lang="sa">${esc(p.sa)}</span>`}</h1>`,
+        p.aka?.length ? `<p class="aka">Also called ${plural(p.aka.map(esc), "or")}</p>` : "",
+        p.note ? `<p class="lead">${esc(p.note)}</p>` : "",
+        lifeHTML,
+        works,
+        sources,
+        pager,
+        `</article>`,
+        `<aside class="infobox" aria-label="At a glance">`,
+        img,
+        `<dl>${rows.join("")}</dl>`,
+        `</aside>`,
+        `</div>`,
+        `</main>`,
+        ind(footerLines(file), 4),
+        `</body>`,
+        `</html>`,
+        ``,
+    ].filter((l) => l !== "").join("\n") + "\n";
+}
+
 /* ---- Write ---------------------------------------------------------------------- */
+
+for (const id of Object.keys(lives)) if (!people[id]) fail(`data/lives.json: unknown person "${id}"`);
+for (const [id, l] of Object.entries(lives)) {
+    for (const part of [...(l.life || []), ...(l.abode || [])]) {
+        if (!Array.isArray(part.src) || !part.src.length) fail(`data/lives.json: ${id}: every abode and paragraph needs src`);
+        for (const c of part.src || []) if (!/^(MBh|VR|BhP) [\d.]+$/.test(c)) fail(`data/lives.json: ${id}: unreadable source "${c}"`);
+    }
+    if (l.image) for (const k of ["file", "w", "h", "alt", "title", "artist", "licence", "source"]) if (!l.image[k]) fail(`data/lives.json: ${id}: image needs ${k}`);
+}
 
 const generated = {
     "family-trees.html": { trees: treesHTML() },
@@ -587,6 +681,18 @@ for (const [file, html] of Object.entries(gita)) {
         if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
     }
 }
+const order = sortedIds();
+const personPages = Object.fromEntries(order.map((id) => [`people/${id}.html`, personPage(id, order)]));
+for (const [file, html] of Object.entries(personPages)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
+if (fs.existsSync(path.join(root, "people"))) {
+    for (const f of fs.readdirSync(path.join(root, "people"))) if (!personPages[`people/${f}`]) fail(`people/${f} is not made by the build any more: delete it`);
+}
 // a page under gita/ that the build no longer makes is stale
 const walkDir = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walkDir(path.join(dir, d.name)) : [path.join(dir, d.name)]));
 if (fs.existsSync(path.join(root, "gita"))) {
@@ -600,7 +706,7 @@ if (fs.existsSync(path.join(root, "gita"))) {
    and page — [kind, name, Devanagari, other names, description, url, more words]. */
 const searchRows = [];
 for (const [id, p] of Object.entries(people)) {
-    searchRows.push(["p", p.en, p.sa || "", (p.aka || []).join("; "), p.note || "", `people.html#p-${id}`, ""]);
+    searchRows.push(["p", p.en, p.sa || "", (p.aka || []).join("; "), p.note || "", `people/${id}.html`, ""]);
 }
 const workRows = (list) => {
     for (const w of list || []) {
@@ -626,7 +732,7 @@ if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== search
 const sitemap = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...[...Object.keys(PAGES), ...Object.keys(gita)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
+    ...[...Object.keys(PAGES), ...Object.keys(gita), ...Object.keys(personPages)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
     `</urlset>`,
     ``,
 ].join("\n");
@@ -644,6 +750,6 @@ const count = Object.keys(people).length;
 console.log(
     checkMode
         ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} works.`
-        : `Built ${Object.keys(PAGES).length} pages and ${Object.keys(gita).length} Gītā pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
+        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
 );
 if (checkMode && changed) process.exit(1);
