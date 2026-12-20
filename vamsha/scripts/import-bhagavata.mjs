@@ -126,6 +126,11 @@ for (const book of books) {
             ch.notes.unshift(`GRETIL numbers ${range} as if in ${tag}; ${vs.length > 1 ? "they stand" : "it stands"} in this chapter and ${vs.length > 1 ? "are" : "is"} shown here.`);
             delete ch.moved;
         }
+        // a verse that only repeats the one before it (10.89.56) is kept, and said so
+        ch.verses.forEach((vs, k) => {
+            const before = ch.verses[k - 1];
+            if (before && vs.l.join("|") === before.l.join("|")) ch.notes.push(`GRETIL's verse ${vs.v} repeats verse ${before.v} word for word; the verse usually numbered ${vs.v} is missing from its text.`);
+        });
         const nums = ch.verses.map((x) => +x.v);
         const top = Math.max(...nums);
         const missing = [];
