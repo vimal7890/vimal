@@ -1,0 +1,96 @@
+{
+  "_about": "What a person's own page (people/<id>.html) adds beyond data/people.json, keyed by person id. image: a freely licensed picture kept in people-images/ (file, w, h, alt, title, artist, date, licence, source = its Commons page); credited on the page and in attributions.html. abode: [{place, src}]. life: [{text, src}]: short paragraphs saying only what the cited chapters say. src uses the same citations as people.json: MBh book.section (Ganguli's own numbering), VR book.canto (Griffith).",
+  "bhishma": {
+    "image": {"file": "people-images/bhishma.webp", "w": 500, "h": 669, "alt": "Bhīṣma, in white, raising his hand as he swears his vow before the chief of the fishermen, Satyavatī's father", "title": "Bhishma's Resolve", "artist": "Raja Ravi Varma", "date": "print of 1907", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Bhishma%27s_Resolve_-_Raja_Ravi_Varma.jpg"},
+    "life": [
+      {"text": "He was the eighth son of King Śantanu and the river Gaṅgā. She threw each of their sons into the river as soon as he was born; when Śantanu stopped her at the eighth, she went away with the child, and later brought him back to his father grown.", "src": ["MBh 1.98", "MBh 1.100"]},
+      {"text": "When Śantanu wished to marry Satyavatī, her father, a chief of the fishermen, asked that her son should be king. Devavrata gave up the throne and swore never to marry, and the gods, raining flowers on him, called him Bhīṣma, “the terrible”.", "src": ["MBh 1.100"]},
+      {"text": "He won the three daughters of the king of Kāśī as brides for his half-brother Vicitravīrya.", "src": ["MBh 1.102"]},
+      {"text": "In the war he fell from his chariot a little before sunset, pierced all over by Arjuna's arrows. He gave up his life only when the sun had turned to its northern course.", "src": ["MBh 6.120", "MBh 14.60"]}
+    ]
+  },
+  "ganga": {
+    "image": {"file": "people-images/ganga.webp", "w": 500, "h": 698, "alt": "Gaṅgā in a red sari striding into the river with a baby, while Śantanu calls after her from the bank", "title": "Ganga and Shantanu", "artist": "Raja Ravi Varma", "date": "1890", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Ganga_and_Shantanu_(1890).jpg"},
+    "life": [
+      {"text": "The river goddess became the wife of King Śantanu. As each of their sons was born she threw him into the river, saying it was for his good. The sons were the Vasus, born as men under a curse, and so released from it.", "src": ["MBh 1.98", "MBh 1.99"]},
+      {"text": "When Śantanu tried to save the eighth, she left him, taking the child. Years later she brought the boy, Devavrata, back to his father: the one afterwards called Bhīṣma.", "src": ["MBh 1.98", "MBh 1.100", "MBh 1.95"]}
+    ]
+  },
+  "shantanu": {
+    "image": {"file": "people-images/shantanu.webp", "w": 330, "h": 487, "alt": "King Śantanu, holding a bow, beside Satyavatī as she stands in the river by her ferry boat", "title": "Shantanu and Satyavati", "artist": "Raja Ravi Varma", "date": "1890", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Shantanu_and_Satyavati.jpg"},
+    "abode": [{"place": "Hastināpura", "src": ["MBh 1.100"]}],
+    "life": [
+      {"text": "A king of the Kuru line, he married the river goddess Gaṅgā, who bore him Devavrata, afterwards called Bhīṣma.", "src": ["MBh 1.95"]},
+      {"text": "Later he longed to marry Satyavatī, the daughter of a chief of the fishermen, and went back to Hastināpura in sorrow when her father asked that her son should be king. Bhīṣma's vow made the marriage possible, and she bore Śantanu Citrāṅgada and Vicitravīrya.", "src": ["MBh 1.100", "MBh 1.101"]}
+    ]
+  },
+  "satyavati": {
+    "image": {"file": "people-images/satyavati.webp", "w": 330, "h": 453, "alt": "Satyavatī standing in the river by her ferry boat, with King Śantanu seated beside her", "title": "Shantanu and Matsyagandhi (oleograph)", "artist": "Raja Ravi Varma", "date": "before 1910", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Shantanu_and_Matsyagandhi_(Oleograph).jpg"},
+    "life": [
+      {"text": "The daughter of a chief of the fishermen, she married King Śantanu after Bhīṣma swore to give up the throne for her sons, and bore him Citrāṅgada and Vicitravīrya.", "src": ["MBh 1.100", "MBh 1.101"]},
+      {"text": "When Vicitravīrya died childless she thought of her elder son, the sage Dvaipāyana, born to her on an island before her marriage, and asked him to raise sons for the line.", "src": ["MBh 1.95", "MBh 1.105"]}
+    ]
+  },
+  "vyasa": {
+    "life": [
+      {"text": "The son of the sage Parāśara and Satyavatī, he was born on an island and so called Dvaipāyana, “the island-born”. He divided the Veda into four parts, and so is called Vyāsa, “the divider”.", "src": ["MBh 1.1", "MBh 1.105"]},
+      {"text": "At his mother's wish he fathered Dhṛtarāṣṭra and Pāṇḍu on the two widows of Vicitravīrya, and Vidura besides.", "src": ["MBh 1.1"]},
+      {"text": "He composed the Mahābhārata, which his pupil Vaiśampāyana recited in full at King Janamejaya's snake sacrifice.", "src": ["MBh 1.1"]}
+    ]
+  },
+  "draupadi": {
+    "image": {"file": "people-images/draupadi.webp", "w": 500, "h": 748, "alt": "Draupadī as the maid Sairandhrī, in a pink sari, carrying a golden vessel through a palace doorway with a hand raised to her head", "title": "Sairandhri", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Sairandhri,_by_Raja_Ravi_Varma.jpg"},
+    "life": [
+      {"text": "At King Drupada's sacrifice she rose from the centre of the sacrificial platform, and was called Pāñcālī, the princess of Pāñcāla.", "src": ["MBh 1.169"]},
+      {"text": "Arjuna won her at her choosing of a husband, by piercing the mark set up in the arena.", "src": ["MBh 1.1"]},
+      {"text": "After the game of dice she was seized by the hair and dragged into the assembly hall, as she reminded Kṛṣṇa when he set out to make peace with the Kauravas.", "src": ["MBh 5.82"]}
+    ]
+  },
+  "karna": {
+    "life": [
+      {"text": "He was born to Kuntī in her maidenhood, by the Sun, and came from the womb wearing a natural coat of mail, his face bright with earrings.", "src": ["MBh 1.63"]},
+      {"text": "Set afloat in a box, he was found on the Gaṅgā by Adhiratha, a charioteer, and raised by him and his wife.", "src": ["MBh 3.307"]},
+      {"text": "When Arjuna would not fight one who was not a king, Duryodhana made him king of Aṅga.", "src": ["MBh 1.138"]}
+    ]
+  },
+  "kunti": {
+    "life": [
+      {"text": "Born Pṛthā, the daughter of Śūra, she was given as his firstborn to his childless cousin Kuntibhoja, who raised her as his own.", "src": ["MBh 1.67"]},
+      {"text": "In her maidenhood she bore Karṇa to the Sun. As Pāṇḍu's wife she bore Yudhiṣṭhira, Bhīma and Arjuna by the gods Dharma, Vāyu and Indra.", "src": ["MBh 1.63", "MBh 1.1"]}
+    ]
+  },
+  "arjuna": {
+    "image": {"file": "people-images/arjuna-and-subhadra.webp", "w": 330, "h": 501, "alt": "Arjuna, dressed as an ascetic, and Subhadrā in an embrace", "title": "Arjuna and Subhadra", "artist": "Raja Ravi Varma", "date": "1890", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Arjuna_and_Subhadra.jpg"},
+    "life": [
+      {"text": "Kuntī's son by Indra. He won Draupadī at her choosing of a husband by piercing the mark in the arena, and he married Subhadrā of the race of Madhu after seizing her by force.", "src": ["MBh 1.1"]},
+      {"text": "In the war it was he who brought down Bhīṣma, with Śikhaṇḍin placed before him in his chariot.", "src": ["MBh 1.1", "MBh 6.120"]}
+    ]
+  },
+  "subhadra": {
+    "image": {"file": "people-images/arjuna-and-subhadra.webp", "w": 330, "h": 501, "alt": "Arjuna, dressed as an ascetic, and Subhadrā in an embrace", "title": "Arjuna and Subhadra", "artist": "Raja Ravi Varma", "date": "1890", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Arjuna_and_Subhadra.jpg"}
+  },
+  "krishna": {
+    "image": {"file": "people-images/krishna.webp", "w": 330, "h": 473, "alt": "Yaśodā hanging a necklace on the child Kṛṣṇa", "title": "Yasoda adorning Krishna", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Yasoda_Adorning_Krishna.jpg"}
+  },
+  "shakuntala": {
+    "image": {"file": "people-images/shakuntala.webp", "w": 500, "h": 708, "alt": "Śakuntalā seated in the forest with her two companions", "title": "Shakuntala", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Shakuntala.jpg"}
+  },
+  "rama": {
+    "image": {"file": "people-images/rama.webp", "w": 500, "h": 767, "alt": "Rāma bending and breaking the great bow in Janaka's court", "title": "Rama breaking the bow", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Rama-breaking-bow.jpg"},
+    "abode": [{"place": "Ayodhyā", "src": ["VR 1.5"]}],
+    "life": [
+      {"text": "At Janaka's court in Mithilā he lifted and broke the great bow that no king had been able to string, and so won Sītā, whom he married.", "src": ["VR 1.66", "VR 1.67", "VR 1.73"]},
+      {"text": "When Queen Kaikeyī demanded it, Rāma promised to go to the forest and spend fourteen years there.", "src": ["VR 2.19"]},
+      {"text": "Rāvaṇa carried Sītā away. Rāma slew him in battle and was reunited with her.", "src": ["VR 3.49", "VR 6.110", "VR 6.116"]}
+    ]
+  },
+  "sita": {
+    "life": [
+      {"text": "Janaka called her his daughter “not of woman born”, and promised her to whoever could string the great bow. Rāma broke it, and married her.", "src": ["VR 1.66", "VR 1.67", "VR 1.73"]},
+      {"text": "Rāvaṇa carried her away; after Rāma had slain him, she was brought back to him.", "src": ["VR 3.49", "VR 6.110", "VR 6.116"]}
+    ]
+  },
+  "janaka": {
+    "abode": [{"place": "Mithilā", "src": ["VR 1.49"]}]
+  }
+}

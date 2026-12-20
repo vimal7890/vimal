@@ -1743,7 +1743,7 @@ table.data th {
     font-size: 0.92rem;
 }
 
-/* ---- A person's page: the text, and an infobox beside it (above it on phones) -- */
+/* ---- A person's page: the text, and an infobox beside it (after the name on phones) */
 
 .person-grid {
     display: grid;
@@ -1770,23 +1770,33 @@ table.data th {
     }
 }
 
-.person-main h1 {
+.person-head {
+    margin-top: 10px;
+}
+
+.person-head h1 {
     text-align: left;
 }
 
-.person-main h1 .name-sa {
+.person-head h1 .name-sa {
     margin-left: 8px;
     color: var(--muted);
     font-size: 0.65em;
 }
 
-.person-main .aka {
+.person-head .aka {
     color: var(--muted);
 }
 
 .person-main .lead {
-    margin-top: 12px;
     font-size: 1.12rem;
+}
+
+@media (max-width: 899px) {
+    .portrait {
+        max-width: min(100%, 22rem);
+        margin: 0 auto;
+    }
 }
 
 .person-main section {

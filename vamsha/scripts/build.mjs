@@ -594,7 +594,9 @@ function personPage(id, order) {
     const works = r.works.length
         ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
         : "";
-    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${(p.src || []).map((c) => `<li>${esc(cite(c))}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
+    // every citation on the page: the directory's, then those of the life and abodes
+    const allSrc = [...new Set([...(p.src || []), ...(life.life || []).flatMap((x) => x.src), ...(life.abode || []).flatMap((x) => x.src)])];
+    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${esc(cite(c))}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
@@ -615,20 +617,24 @@ function personPage(id, order) {
         ind(headerLines(file, "people.html"), 4),
         `<main class="page person">`,
         `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}people.html">Directory</a> › ${esc(p.en)}</nav>`,
-        `<div class="person-grid">`,
-        `<article class="person-main">`,
+        // the name first, then (in the markup) the infobox, so on a phone the picture and
+        // facts come straight after the name; on a wide screen the infobox sits on the right
+        `<header class="person-head">`,
         `<h1>${esc(p.en)}${p.kind === "group" ? "" : ` <span class="name-sa" lang="sa">${esc(p.sa)}</span>`}</h1>`,
         p.aka?.length ? `<p class="aka">Also called ${plural(p.aka.map(esc), "or")}</p>` : "",
+        `</header>`,
+        `<div class="person-grid">`,
+        `<aside class="infobox" aria-label="At a glance">`,
+        img,
+        `<dl>${rows.join("")}</dl>`,
+        `</aside>`,
+        `<article class="person-main">`,
         p.note ? `<p class="lead">${esc(p.note)}</p>` : "",
         lifeHTML,
         works,
         sources,
         pager,
         `</article>`,
-        `<aside class="infobox" aria-label="At a glance">`,
-        img,
-        `<dl>${rows.join("")}</dl>`,
-        `</aside>`,
         `</div>`,
         `</main>`,
         ind(footerLines(file), 4),
