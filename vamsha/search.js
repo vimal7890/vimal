@@ -7,9 +7,9 @@
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, g: 5 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, g: 6 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -118,6 +118,18 @@
             return hits;
         }
         var hits = run(false);
+        // book.chapter.verse (12.2.33, or bhp 12.2.33) goes straight to that verse of the Bhāgavata
+        var ref = /^(?:(?:srimad\s*)?bhagavat(?:a|am)?(?:\s*purana)?|bhp|sb)?\s*(\d{1,2})\.(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (ref) {
+            var name = 'Bhāgavata Purāṇa ' + (+ref[1]) + '.' + (+ref[2]);
+            var chap = items.filter(function (it) { return it.kind === 'b' && it.name === name; })[0];
+            if (chap) {
+                var verse = {}; for (var k in chap) verse[k] = chap[k];
+                verse.name = name + '.' + (+ref[3]);
+                verse.url = chap.url + '#v' + (+ref[3]);
+                hits = [{ it: verse, s: 200 }].concat(hits.filter(function (h) { return h.it !== chap; }));
+            }
+        }
         if (!hits.length) return { hits: run(true), loose: true };
         return { hits: hits, loose: false };
     }

@@ -1,0 +1,149 @@
+/* Builds data/bhagavata/text-NN.json, one file per book (skandha), from GRETIL's
+ * e-text of the Bhāgavata Purāṇa. Run by hand, not in CI:
+ *
+ *   node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR
+ *
+ * SOURCE_DIR must hold sa_bhAgavatapurANa.xml, from
+ * gretil.sub.uni-goettingen.de/gretil/corpustei/: all twelve books, data entry
+ * by Ulrich Stiehl, CC BY-NC-SA 4.0. GRETIL marks it "under revision", and its
+ * verse numbers have slips. The import mends only what cannot be meant:
+ *
+ *   - a verse tagged with the wrong chapter in the middle of another chapter
+ *     (8.7.3 is tagged 8.8.3, and 3.31.22–48 are tagged 3.32) goes with the
+ *     chapter it stands in;
+ *   - a verse split in two (5.17.17_1 and _2) is joined;
+ *   - a half-line typed twice in a row is kept once.
+ *
+ * Otherwise the numbers are GRETIL's: where it skips a number, so does the
+ * reader, and where it gives two verses one number, both are kept, the second
+ * with its own anchor. Each chapter lists what was mended or is missing, and
+ * the page says so. The text stays in IAST, as GRETIL has it; the build shows
+ * it in Devanagari too. The import stops if a book does not come to its known
+ * number of chapters or a chapter does not begin at verse 1. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const src = process.argv[2];
+if (!src) { console.error("usage: node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR"); process.exit(1); }
+const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "bhagavata");
+fs.mkdirSync(out, { recursive: true });
+
+// chapters in each book, as every edition divides them (335 in all)
+const CHAPTERS = [19, 10, 33, 31, 26, 19, 15, 24, 24, 90, 31, 13];
+
+const xml = fs.readFileSync(path.join(src, "sa_bhAgavatapurANa.xml"), "utf8");
+const body = xml.slice(xml.indexOf("<body"), xml.indexOf("</body>"));
+// GRETIL encodes some of its marks twice (&amp;amp;), so decode until nothing changes
+const decode = (s) => {
+    for (let prev = ""; prev !== s;) { prev = s; s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"); }
+    return s;
+};
+const plain = decode(body.replace(/<\/?(?:body|lg|p|l)\b[^>]*>/g, "\n"));
+
+const SPEAKER = /^BhP_(\d\d)\.(\d\d)\.(\d\d\d)\/0\s+(.+)$/;
+// the tag ends a verse: "… // BhP_01.01.004 //", once with an extra "//" after it (1.2.13)
+const TAG = /\s*(?:\/\/|\/\d\/)\s*BhP_(\d\d)\.(\d\d)\.(\d\d\d)(?:_(\d))?\*?\s*\/\/(?:_\*)?(?:\s*\/\/)*\s*$/;
+
+/* A line as it will be shown: the metre's marks ($ % # between quarters, & and
+   \ at the end of a half) and the daṇḍas go, since the page sets its own. */
+const clean = (s) => s
+    .replace(/[$%#]/g, " ")
+    .replace(/[&\\]\s*$/, "")
+    .replace(/\s*\/+\s*$/, "")
+    .replace(/-\s+/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const books = CHAPTERS.map((n, i) => ({ n: i + 1, chapters: [] }));
+let speaker = "", lines = [], chapter = null, mended = 0;
+const log = [];
+
+for (const raw of plain.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    let m = SPEAKER.exec(line);
+    if (m) { speaker = clean(m[4]); continue; }
+    m = TAG.exec(line);
+    if (!m) { lines.push(clean(line)); continue; }
+    const head = clean(line.slice(0, m.index));
+    if (head) lines.push(head);
+    let [s, c, v] = [+m[1], +m[2], +m[3]];
+    const part = m[4] ? +m[4] : 0;
+    // a new chapter begins only at its verse 1; any other tag belongs where it stands
+    if (!chapter || chapter.s !== s || chapter.c !== c) {
+        if (v === 1 && part <= 1) {
+            chapter = { s, c, n: c, verses: [], notes: [] };
+            if (!books[s - 1]) throw new Error(`no book ${s}`);
+            books[s - 1].chapters.push(chapter);
+        } else {
+            const was = `${s}.${c}.${v}`;
+            s = chapter.s; c = chapter.c;
+            (chapter.moved ||= []).push([was, v]);
+            log.push(`relabelled ${was} -> ${s}.${c}.${v}`);
+            mended++;
+        }
+    }
+    // drop a half-line typed twice in a row
+    const kept = lines.filter((l, i) => l && l !== lines[i - 1]);
+    if (kept.length < lines.filter(Boolean).length) { log.push(`dropped a repeated half-line in ${s}.${c}.${v}`); mended++; }
+    const prev = chapter.verses[chapter.verses.length - 1];
+    if (part === 2 && prev && prev.v === String(v)) {
+        prev.l.push(...kept);
+        chapter.notes.push(`GRETIL splits verse ${v} in two; it is shown whole.`);
+        log.push(`joined ${s}.${c}.${v}`);
+        mended++;
+    } else {
+        const verse = { v: String(v), l: kept };
+        if (speaker) verse.sp = speaker;
+        if (kept.length === 1 && kept[0].length > 120) verse.prose = true;
+        chapter.verses.push(verse);
+    }
+    speaker = ""; lines = [];
+}
+if (lines.filter(Boolean).length) throw new Error(`text after the last verse: ${lines.join(" | ").slice(0, 200)}`);
+
+/* Anchors, repeated numbers and gaps. */
+let verses = 0;
+for (const book of books) {
+    if (book.chapters.length !== CHAPTERS[book.n - 1]) throw new Error(`book ${book.n}: ${book.chapters.length} chapters, expected ${CHAPTERS[book.n - 1]}`);
+    book.chapters.forEach((ch, i) => {
+        if (ch.n !== i + 1) throw new Error(`book ${book.n}: chapter ${ch.n} where ${i + 1} was expected`);
+        if (ch.verses[0].v !== "1") throw new Error(`${book.n}.${ch.n} begins at verse ${ch.verses[0].v}`);
+        const seen = new Map();
+        for (const vs of ch.verses) {
+            const k = (seen.get(vs.v) || 0) + 1;
+            seen.set(vs.v, k);
+            vs.id = k === 1 ? `v${vs.v}` : `v${vs.v}-${k}`;
+            if (k === 2) ch.notes.push(`GRETIL numbers two verses ${vs.v}; both are shown, in its order.`);
+            if (!vs.l.length) throw new Error(`${book.n}.${ch.n}.${vs.v} is empty`);
+        }
+        if (ch.moved) {
+            // one note for a run of verses tagged with another chapter's number
+            const vs = ch.moved.map((m) => m[1]);
+            const range = vs.length > 1 ? `verses ${vs[0]}–${vs[vs.length - 1]}` : `verse ${vs[0]}`;
+            const tag = ch.moved[0][0].split(".").slice(0, 2).join(".");
+            ch.notes.unshift(`GRETIL numbers ${range} as if in ${tag}; ${vs.length > 1 ? "they stand" : "it stands"} in this chapter and ${vs.length > 1 ? "are" : "is"} shown here.`);
+            delete ch.moved;
+        }
+        const nums = ch.verses.map((x) => +x.v);
+        const top = Math.max(...nums);
+        const missing = [];
+        for (let n = 1; n <= top; n++) if (!seen.has(String(n))) missing.push(n);
+        if (missing.length) ch.notes.push(`GRETIL's text has no verse numbered ${missing.join(", ")} here.`);
+        verses += ch.verses.length;
+        delete ch.s; delete ch.c;
+        if (!ch.notes.length) delete ch.notes;
+    });
+}
+
+for (const book of books) {
+    const file = path.join(out, `text-${String(book.n).padStart(2, "0")}.json`);
+    fs.writeFileSync(file, JSON.stringify({
+        _about: `Bhāgavata Purāṇa, book ${book.n}: the Sanskrit in IAST from GRETIL (data entry Ulrich Stiehl), CC BY-NC-SA 4.0. Written by scripts/import-bhagavata.mjs; do not edit by hand. Each verse: v (GRETIL's number), id (its anchor), sp (who speaks, when the text names a speaker before it), l (its half-lines), prose (a prose passage).`,
+        book: book.n,
+        chapters: book.chapters,
+    }, null, 1) + "\n");
+}
+console.log(`${books.reduce((a, b) => a + b.chapters.length, 0)} chapters, ${verses} verses; ${mended} mended:`);
+for (const l of log) console.log("  " + l);

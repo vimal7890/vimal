@@ -25,14 +25,16 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Bhagavad Gītā, Family Trees, Directory, Kali Yuga Tracker,
-Attributions; the footer is one link, Attributions, and the Kali Yuga Tracker
-has no footer at all.
+reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Family Trees, Directory, Kali
+Yuga Tracker, Attributions, then the search glass; the footer is one link,
+Attributions, and the Kali Yuga Tracker has no footer at all.
 
-The Gītā's data is made once, by hand, from downloaded sources:
+The readers' data is made by hand, from downloaded sources:
 
 ```bash
-node vamsha/scripts/import-gita.mjs SOURCE_DIR   # writes vamsha/data/gita/*.json; see the comment at its top
+node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/*.json; see the comment at its top
+node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
+node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 ```
 
 ## Publishing
@@ -63,8 +65,10 @@ included.
   `seo`, `header` and `footer` blocks on every page, and writes the Gītā reader.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
-  chapter (`gita/<c>/index.html`, with the LibriVox reading of Arnold's
-  translation) and a page per verse (`gita/<c>/<v>.html`). Each verse page has
+  chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
+  `data/gita/chant.json`, CC BY-NC-ND 4.0 and so streamed whole from the
+  Internet Archive, and the LibriVox reading of Arnold's translation) and a
+  page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
@@ -75,6 +79,26 @@ included.
   in IAST; `scripts/translit.mjs` turns them into Devanagari. The import matches
   each commentary passage to Besant's verse by its words, and stops on anything
   it cannot place. `audio.json` lists the LibriVox chapters and readers.
+- `bhagavata/` (generated, do not edit): the Bhāgavata Purāṇa reader, written
+  by `scripts/bhagavata.mjs`: `bhagavata/index.html`, a page per book
+  (`bhagavata/<b>/index.html`) and a page per chapter (`bhagavata/<b>/<c>.html`,
+  335 of them). A chapter page has every verse, anchored `#v<n>` (`#v<n>-2` for
+  a second verse GRETIL gives the same number), with the Sanskrit and its
+  transliteration beside the English where there is room; "Choose what to show"
+  and the book, chapter and verse menus are handled by `bhagavata.js`, which
+  remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
+  from the Internet Archive (CC BY-NC-ND 3.0, so the file is played whole, as
+  published). A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
+  the chapter (and verse); the Kali Yuga Tracker's verse links to 12.2.33.
+- `data/bhagavata/`: `text-NN.json` per book, made by
+  `scripts/import-bhagavata.mjs` from GRETIL's text (CC BY-NC-SA 4.0, under
+  revision there: the import mends only verses tagged with the wrong chapter,
+  split verses and half-lines typed twice, and notes skipped or repeated
+  numbers on the chapter); `en-NN.json`, the English, made for the site by
+  Claude (an AI model) verse by verse from that Sanskrit and labelled as such on
+  every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
+  which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
+  the recording's file for each chapter.
 - `attributions.html`: where everything comes from and on what terms, and what
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
