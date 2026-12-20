@@ -141,7 +141,6 @@ ${showPanel()}
     <label>Chapter <select name="c"></select></label>
     <label>Verse <select name="v"></select></label>
 </div>
-<p class="side-links"><a href="index.html">All chapters of book ${b}</a><br><a href="${up}attributions.html#bhagavata">Attributions</a></p>
 </aside>
 <article class="reader-main">
 <header class="verse-head">
@@ -158,7 +157,6 @@ ${verses}
 <p class="lic">${saCredit}</p>
 ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 </footer>
-${pager("Chapters, again")}
 </article>
 </div>
 </main>`;
