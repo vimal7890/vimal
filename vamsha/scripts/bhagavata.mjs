@@ -208,7 +208,6 @@ ${items}
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
 <p class="lede">The Purāṇa of the Lord's devotees, told by Śuka to King Parīkṣit on the banks of the Gaṅgā: the creation, the avatāras, the lines of kings, the life of Kṛṣṇa in its tenth book, and, in its twelfth, the coming of the Kali Yuga. ${num(total)} verses in twelve books and ${allChapters.length} chapters, in Sanskrit and transliteration, each chapter chanted aloud${allChapters.every(({ ch }) => ch.en) ? ", and every verse in English" : enList ? `, and in English for book${enBooks.length > 1 ? "s" : ""} ${enList}, with the rest to follow` : ""}.</p>
-<nav class="pager" aria-label="Start"><span class="prev"></span><a class="up" href="1/1.html">Begin with 1.1</a><span class="next"></span></nav>
 <ol class="chapter-list bhp-books">
 ${cards}
 </ol>
