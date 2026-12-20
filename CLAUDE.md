@@ -55,7 +55,9 @@ for him.
   Surya Siddhanta reckoning, in English, Sanskrit and Tamil (switcher top
   right; each language in its own `data-l` block and its own numerals). Its
   palette — blue and gold, the same in light and dark mode — is set by
-  re-pointing the site tokens in its inline `:root`
+  re-pointing the site tokens in its inline `:root`. Its verse can be heard:
+  each word carries `data-w` (1 to 12, in chanting order) and `STARTS` in the
+  page's script gives the second at which each begins in the recording
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first
@@ -84,6 +86,11 @@ for him.
   (each engraving at two widths), `assets/og-card.png`, `favicon.svg`
 - `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
   for the Courant masthead only
+- `assets/audio/` — the chanted chapter (Bhagavata Purana 12.2) that the timer
+  page plays its verse from, with `CREDITS.txt` (reciter, source, checksum). It
+  is CC BY-NC-ND 3.0: keep the file byte for byte, never cut or re-encode it,
+  keep the credit line on the page, and keep the site non-commercial while it
+  is here
 
 ## Conventions
 
