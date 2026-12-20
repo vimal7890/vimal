@@ -32,13 +32,7 @@
                 <li><a href="people.html">Directory</a></li>
                 <li><a href="kali-yuga.html">Kali Yuga Tracker</a></li>
                 <li><a href="attributions.html">Attributions</a></li>
-                <li class="menu-search">
-                    <form class="site-search" role="search" action="search.html">
-                        <label class="visually-hidden" for="site-q">Search texts and people</label>
-                        <input id="site-q" name="q" type="search" placeholder="Search texts and people…" autocomplete="off" spellcheck="false">
-                        <button type="submit" class="visually-hidden">Search</button>
-                    </form>
-                </li>
+                <li class="menu-search"><a class="search-open" href="search.html" title="Search (/)" aria-label="Search texts and people" aria-current="page"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
             </ul>
         </nav>
     </header>
@@ -48,10 +42,10 @@
         <h1>Search</h1>
         <form class="search-big" role="search" action="search.html">
             <label class="visually-hidden" for="search-q">Search texts and people</label>
-            <input id="search-q" name="q" type="search" placeholder="A person, a work, a verse or a word…" autocomplete="off" spellcheck="false">
-            <button type="submit">Search</button>
+            <input id="search-q" class="field with-glass" name="q" type="search" placeholder="A person, a work, a verse or a word…" autocomplete="off" spellcheck="false">
+            <button type="submit" class="visually-hidden">Search</button>
         </form>
-        <p class="lede">Names are found however they are spelt: Kṛṣṇa, Krsna or Krishna; and, when nothing matches, one letter off. Words from Besant's translation and the Sanskrit of each verse find the Gītā's verses.</p>
+        <p class="lede">Names are found however they are spelt: Kṛṣṇa, Krsna or Krishna; and, when nothing matches, one letter off. Words from Besant's translation and the Sanskrit of each verse find the Gītā's verses, and so does a number: 2.47. Results appear as you type.</p>
         <div id="search-results" class="search-results" aria-live="polite">
             <noscript><p>Search needs JavaScript. The <a href="people.html">Directory</a>, the <a href="works.html">Corpus</a> and the <a href="gita/index.html">Bhagavad Gītā</a> can be browsed without it.</p></noscript>
         </div>

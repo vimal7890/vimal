@@ -523,13 +523,9 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
         ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
-        `            <li class="menu-search">`,
-        `                <form class="site-search" role="search" action="${up}search.html">`,
-        `                    <label class="visually-hidden" for="site-q">Search texts and people</label>`,
-        `                    <input id="site-q" name="q" type="search" placeholder="Search texts and people…" autocomplete="off" spellcheck="false">`,
-        `                    <button type="submit" class="visually-hidden">Search</button>`,
-        `                </form>`,
-        `            </li>`,
+        // a magnifying glass: search.js opens the search panel from it (or on / or
+        // Ctrl+K); without the script it is a link to the search page
+        `            <li class="menu-search"><a class="search-open" href="${up}search.html" title="Search (/)" aria-label="Search texts and people"${file === "search.html" ? ` aria-current="page"` : ""}><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>`,
         `        </ul>`,
         `    </nav>`,
         `</header>`,
