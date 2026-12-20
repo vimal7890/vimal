@@ -53,6 +53,9 @@ for him.
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
 - `vamsha/` — Vaṃśa, the corpus and family trees of Hinduism, with the
+  Bhāgavata Purāṇa reader (`vamsha/bhagavata/`, generated: GRETIL's Sanskrit,
+  an English translation made for the site by Claude and labelled as such, and
+  each chapter chanted), the
   Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
   translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial) and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,

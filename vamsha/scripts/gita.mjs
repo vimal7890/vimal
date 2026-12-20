@@ -44,6 +44,8 @@ export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) 
     const chapters = read("verses.json").chapters;
     const besant = read("besant.json");
     const audio = read("audio.json");
+    const chant = read("chant.json");
+    const chantFile = (f) => `https://archive.org/download/${chant.item}/${encodeURIComponent(f)}`;
     const comm = Object.fromEntries(COMMENTARIES.map((c) => [c.key, read(`${c.key}.json`)]));
     const counts = chapters.map((c) => c.verses.length);
     const pages = {};
@@ -217,6 +219,9 @@ ${pager.replace('aria-label="Verses"', 'aria-label="Verses, again"')}
 <nav class="pager" aria-label="Chapters">${prevC}<a class="up" href="${1}.html">Begin reading</a>${nextC}</nav>
 <section class="listen" aria-labelledby="h-listen">
 <h2 id="h-listen">Listen</h2>
+<p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
+<audio controls preload="none" src="${chantFile(chant.chapters[String(c)].file)}"></audio>
+<p class="lic">Recording from the <a href="https://archive.org/details/${chant.item}">Internet Archive</a>, <a href="${chant.licenseurl}">${esc(chant.licence)}</a>, played as published.</p>
 <p>Chapter ${c} of Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read for LibriVox by ${esc(a.reader)} (${esc(a.length)}). It follows Arnold's English, not the Sanskrit verse by verse.</p>
 <audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>, from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>.</p>
@@ -228,7 +233,7 @@ ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
             title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Vaṃśa`,
-            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation, six Sanskrit commentaries, and Arnold's translation read aloud.`,
+            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
         });
@@ -267,7 +272,7 @@ ${introBlock("ramanuja")}
 <h2 id="h-listen">Listen</h2>
 <p>Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read in full for LibriVox; each chapter page has its own part. The introductory note is read by ${esc(a0.reader)} (${esc(a0.length)}).</p>
 <audio controls preload="none" src="https://archive.org/download/${audio.item}/${a0.file}"></audio>
-<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>. A chanting of the Sanskrit with a licence that allows it here has not been found yet; see <a href="../attributions.html#gita">Attributions</a>.</p>
+<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>. Each chapter page also has the chapter chanted in Sanskrit by ${esc(chant.reader)}; see <a href="../attributions.html#gita">Attributions</a>.</p>
 </section>
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {

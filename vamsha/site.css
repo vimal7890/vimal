@@ -1560,6 +1560,7 @@ body:has(#show-baladeva:not(:checked)) [data-show="baladeva"] {
 }
 
 .verse-list .en,
+.verse-list .count,
 .chapter-list .en,
 .chapter-list .count {
     display: block;
@@ -1580,6 +1581,128 @@ body:has(#show-baladeva:not(:checked)) [data-show="baladeva"] {
 
 .colophon p + p {
     margin-top: 6px;
+}
+
+/* ---- The Bhāgavata reader ----------------------------------------------------
+   A chapter page is its verses in order: the number, then the Sanskrit and its
+   transliteration beside the English where the screen is wide enough, one verse
+   to a row, so nothing runs ragged; on phones they follow one another. */
+
+.ch-sub {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.ch-notes {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.bverses {
+    display: grid;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.bv {
+    display: grid;
+    grid-template-columns: 4.8rem minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: start;
+    padding: 8px 10px;
+    border-radius: 6px;
+    scroll-margin-top: 16px;
+}
+
+.bv:target {
+    background: rgba(250, 229, 174, 0.08);
+}
+
+.bv-n {
+    padding-top: 0.3em;
+    font-size: 0.85rem;
+}
+
+.bv-n a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.bv-n a:hover,
+.bv-n a:focus-visible,
+.bv:target .bv-n a {
+    color: var(--ink-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.bv-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 8px 36px;
+    align-items: start;
+    overflow-wrap: anywhere;
+}
+
+.bv .speaker {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.bv .speaker[data-show="iast"] {
+    font-style: italic;
+}
+
+.bv .sloka {
+    color: var(--ink-strong);
+    font-size: clamp(1.15rem, 2.1vw, 1.35rem);
+    line-height: 1.7;
+}
+
+.bv.prose .sloka {
+    font-size: 1.1rem;
+}
+
+.bv .iast {
+    margin-top: 4px;
+    color: var(--ink);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.bv-en p {
+    line-height: 1.7;
+}
+
+.bv-en .sp {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.bhp-credits {
+    margin-top: 28px;
+}
+
+.bhp-credits .lic {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.bhp-credits .lic a {
+    color: inherit;
+}
+
+body:has(#show-en:not(:checked)) [data-show="en"] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .bv {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 6px 0;
+    }
 }
 
 /* ---- Attributions ----------------------------------------------------------- */

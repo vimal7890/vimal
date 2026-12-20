@@ -20,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gitaPages, gitaSearchRows } from "./gita.mjs";
+import { bhagavataPages, bhagavataSearchRows } from "./bhagavata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -60,12 +61,12 @@ const PAGES = {
     },
     "search.html": {
         title: "Search · Vaṃśa",
-        description: "Search Vaṃśa: the people of the family trees, the works of the corpus, and every verse of the Bhagavad Gītā.",
+        description: "Search Vaṃśa: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā and every chapter of the Bhāgavata Purāṇa.",
         nav: "search.html",
     },
     "attributions.html": {
         title: "Attributions · Vaṃśa",
-        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the Gītā's texts, translation and commentaries, the recordings and the fonts.",
+        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā and the Bhāgavata, the recordings and the fonts.",
         nav: "attributions.html",
     },
 };
@@ -73,6 +74,7 @@ const PAGES = {
 const NAV = [
     { href: "works.html", label: "Corpus" },
     { href: "gita/index.html", label: "Bhagavad Gītā" },
+    { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
     { href: "family-trees.html", label: "Family Trees" },
     { href: "people.html", label: "Directory" },
     { href: "kali-yuga.html", label: "Kali Yuga Tracker" },
@@ -83,7 +85,7 @@ const NAV = [
 const SOURCES = {
     MBh: { name: "Mahābhārata", about: "Kisari Mohan Ganguli's English translation (1883–1896): book and section, as numbered there.", href: "https://archive.org/details/TheMahabharataOfKrishna-dwaipayanaVyasa" },
     VR: { name: "Rāmāyaṇa", about: "Vālmīki's Rāmāyaṇa in Ralph T. H. Griffith's verse translation (1870–1874): book and canto. Griffith covers Book 7 in summary only.", href: "https://archive.org/details/thermyanofvlmkit24869gut" },
-    BhP: { name: "Bhāgavata Purāṇa", about: "Book, chapter and verse." },
+    BhP: { name: "Bhāgavata Purāṇa", about: "Book, chapter and verse, as numbered in GRETIL's Sanskrit text; each links to the chapter in this site's reader." },
 };
 
 /* ---- Data -------------------------------------------------------------------- */
@@ -111,6 +113,14 @@ const plain = (w) => w.slice(1);
 const cite = (c) => {
     const m = /^(\w+) (.+)$/.exec(c);
     return m && SOURCES[m[1]] ? `${SOURCES[m[1]].name} ${m[2]}` : c;
+};
+/* A citation as HTML: a Bhāgavata reference links to its chapter (and verse) in
+   the reader; `up` leads from the page's folder back to the site's root. */
+const citeHTML = (c, up = "") => {
+    const m = /^BhP (\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(c);
+    if (!m) return esc(cite(c));
+    const href = m[2] ? `${up}bhagavata/${m[1]}/${m[2]}.html${m[3] ? `#v${m[3]}` : ""}` : `${up}bhagavata/${m[1]}/index.html`;
+    return `<a href="${href}">${esc(cite(c))}</a>`;
 };
 const sortKey = (p) =>
     p.en.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^the /i, "").replace(/^\d+ more sons$/, "Kauravas").toLowerCase();
@@ -360,7 +370,7 @@ function treesHTML() {
             `<section class="family" id="tree-${t.id}" aria-labelledby="tree-${t.id}-h">` +
             `<h2 id="tree-${t.id}-h">${esc(t.title)} <span>${esc(t.sub)}</span></h2>` +
             `<p class="intro">${esc(t.intro)}</p>` +
-            `<p class="src">Sources: ${t.sources.map(cite).join(", ")}</p>` +
+            `<p class="src">Sources: ${t.sources.map((c) => citeHTML(c)).join(", ")}</p>` +
             `<div class="tools" hidden><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>` +
             `<section class="scroll" tabindex="0" aria-label="${esc(t.title)}, family tree"><div class="tree">` +
             lineHTML(t) +
@@ -402,7 +412,7 @@ function whoEntry(id) {
     add("Pupils", [...r.pupils].map((x) => whoLink(x)));
     add("Works", r.works.map(({ work, role }) => `<a href="works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span>`));
     add("In the trees", [...r.trees].map(([t, anchor]) => `<a href="family-trees.html#${anchor}">${esc(tree(t).title)}</a>`));
-    add("Sources", (p.src || []).map(cite));
+    add("Sources", (p.src || []).map((c) => citeHTML(c)));
     return (
         `<article class="who" id="p-${id}">` +
         `<h3><a href="people/${id}.html">${esc(p.en)}</a>${p.kind === "group" ? "" : ` <span lang="sa">${esc(p.sa)}</span>`}</h3>` +
@@ -579,20 +589,20 @@ function personPage(id, order) {
     add("Brothers and sisters", [...sibs].map(link).join(", "));
     add("Teacher", [...r.teachers].map(link).join(", "));
     add("Pupils", [...r.pupils].map(link).join(", "));
-    add("Abode", (life.abode || []).map((a) => `${esc(a.place)} <span class="src">(${(a.src || []).map(cite).join("; ")})</span>`).join("<br>"));
+    add("Abode", (life.abode || []).map((a) => `${esc(a.place)} <span class="src">(${(a.src || []).map((c) => citeHTML(c, up)).join("; ")})</span>`).join("<br>"));
     add("Family trees", [...r.trees].map(([t, anchor]) => `<a href="${up}family-trees.html#${anchor}">${esc(tree(t).title)}</a>`).join(", "));
     const img = life.image
         ? `<figure class="portrait"><img src="${up}${esc(life.image.file)}" width="${life.image.w}" height="${life.image.h}" alt="${esc(life.image.alt)}"><figcaption><i>${esc(life.image.title)}</i>, ${esc(life.image.artist)}${life.image.date ? `, ${esc(life.image.date)}` : ""}. ${esc(life.image.licence)}; <a href="${esc(life.image.source)}">Wikimedia Commons</a>.</figcaption></figure>`
         : "";
     const lifeHTML = (life.life || []).length
-        ? `<section aria-labelledby="life-h"><h2 id="life-h">Life</h2>${life.life.map((para) => `<p>${esc(para.text)} <span class="src">(${para.src.map(cite).join("; ")})</span></p>`).join("")}</section>`
+        ? `<section aria-labelledby="life-h"><h2 id="life-h">Life</h2>${life.life.map((para) => `<p>${esc(para.text)} <span class="src">(${para.src.map((c) => citeHTML(c, up)).join("; ")})</span></p>`).join("")}</section>`
         : "";
     const works = r.works.length
         ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
         : "";
     // every citation on the page: the directory's, then those of the life and abodes
     const allSrc = [...new Set([...(p.src || []), ...(life.life || []).flatMap((x) => x.src), ...(life.abode || []).flatMap((x) => x.src)])];
-    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${esc(cite(c))}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
+    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${citeHTML(c, up)}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
@@ -683,6 +693,14 @@ for (const [file, html] of Object.entries(gita)) {
         if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
     }
 }
+const bhagavata = bhagavataPages({ esc, seoLines, headerLines, footerLines });
+for (const [file, html] of Object.entries(bhagavata)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
 const order = sortedIds();
 const personPages = Object.fromEntries(order.map((id) => [`people/${id}.html`, personPage(id, order)]));
 for (const [file, html] of Object.entries(personPages)) {
@@ -697,10 +715,11 @@ if (fs.existsSync(path.join(root, "people"))) {
 }
 // a page under gita/ that the build no longer makes is stale
 const walkDir = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walkDir(path.join(dir, d.name)) : [path.join(dir, d.name)]));
-if (fs.existsSync(path.join(root, "gita"))) {
-    for (const f of walkDir(path.join(root, "gita"))) {
+for (const [dir, made] of [["gita", gita], ["bhagavata", bhagavata]]) {
+    if (!fs.existsSync(path.join(root, dir))) continue;
+    for (const f of walkDir(path.join(root, dir))) {
         const rel = path.relative(root, f).split(path.sep).join("/");
-        if (!gita[rel]) fail(`${rel} is not made by the build any more: delete it`);
+        if (!made[rel]) fail(`${rel} is not made by the build any more: delete it`);
     }
 }
 
@@ -721,6 +740,7 @@ for (const sec of sections) {
 }
 for (const t of trees) searchRows.push(["t", `Family tree: ${t.title}`, "", "", t.intro || "", `family-trees.html#tree-${t.id}`, ""]);
 searchRows.push(...gitaSearchRows());
+searchRows.push(...bhagavataSearchRows());
 for (const [file, page] of Object.entries(PAGES)) {
     if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Vaṃśa$/, ""), "", "", page.description, file, ""]);
 }
@@ -734,7 +754,7 @@ if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== search
 const sitemap = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...[...Object.keys(PAGES), ...Object.keys(gita), ...Object.keys(personPages)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
+    ...[...Object.keys(PAGES), ...Object.keys(gita), ...Object.keys(bhagavata), ...Object.keys(personPages)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
     `</urlset>`,
     ``,
 ].join("\n");
@@ -752,6 +772,6 @@ const count = Object.keys(people).length;
 console.log(
     checkMode
         ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} works.`
-        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
+        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages, ${Object.keys(bhagavata).length} Bhāgavata pages and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
 );
 if (checkMode && changed) process.exit(1);
