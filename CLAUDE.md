@@ -86,11 +86,12 @@ for him.
   (each engraving at two widths), `assets/og-card.png`, `favicon.svg`
 - `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
   for the Courant masthead only
-- `assets/audio/` — the chanted chapter (Bhagavata Purana 12.2) that the timer
-  page plays its verse from, with `CREDITS.txt` (reciter, source, checksum). It
-  is CC BY-NC-ND 3.0: keep the file byte for byte, never cut or re-encode it,
-  keep the credit line on the page, and keep the site non-commercial while it
-  is here
+- `assets/audio/` — the timer page's verse (Bhagavata Purana 12.2.33), chanted
+  by Jaya Ramamurthy and cut from a recording of the whole chapter, with
+  `CREDITS.txt` (source, where it was cut, checksum). The uploader marked the
+  recording public domain, which could not be confirmed: keep the credit line
+  on the page, and if a rights holder objects, take the clip down
+  (`CREDITS.txt` names the licensed fallbacks and their terms)
 
 ## Conventions
 
