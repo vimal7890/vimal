@@ -42,6 +42,7 @@ const decode = (s) => {
 const plain = decode(body.replace(/<\/?(?:body|lg|p|l)\b[^>]*>/g, "\n"));
 
 const SPEAKER = /^BhP_(\d\d)\.(\d\d)\.(\d\d\d)\/0\s+(.+)$/;
+const BARE_SPEAKER = /^BhP_\d\d\.\d\d\.\d\d\d\/0$/; // the speaker's tag alone, the name on the next line (5.15.1)
 // the tag ends a verse: "… // BhP_01.01.004 //", once with an extra "//" after it (1.2.13)
 const TAG = /\s*(?:\/\/|\/\d\/)\s*BhP_(\d\d)\.(\d\d)\.(\d\d\d)(?:_(\d))?\*?\s*\/\/(?:_\*)?(?:\s*\/\/)*\s*$/;
 
@@ -56,12 +57,14 @@ const clean = (s) => s
     .trim();
 
 const books = CHAPTERS.map((n, i) => ({ n: i + 1, chapters: [] }));
-let speaker = "", lines = [], chapter = null, mended = 0;
+let speaker = "", lines = [], chapter = null, mended = 0, nextIsSpeaker = false;
 const log = [];
 
 for (const raw of plain.split("\n")) {
     const line = raw.trim();
     if (!line) continue;
+    if (nextIsSpeaker) { speaker = clean(line); nextIsSpeaker = false; continue; }
+    if (BARE_SPEAKER.test(line)) { nextIsSpeaker = true; continue; }
     let m = SPEAKER.exec(line);
     if (m) { speaker = clean(m[4]); continue; }
     m = TAG.exec(line);
