@@ -1,0 +1,43 @@
+# Vaṃśa
+
+The works and family trees of Hinduism: the scriptures and how they fit
+together, the families of the Mahābhārata and the Rāmāyaṇa, and a live
+Kali Yuga timer. Every line in the trees cites the chapter it comes from.
+
+In the Vedic tradition a *vaṃśa* is a family line, and also the line of
+teachers who hand a text down. The site follows both.
+
+## Pages
+
+- `index.html`: home
+- `works.html`: the catalogue of the scriptures
+- `family-trees.html`: six trees, from the beginnings of the two royal lines to the families of the epics
+- `people.html`: who's who, with parents, marriages, children, works and sources for everyone in the trees
+- `kali-yuga.html`: the Kali Yuga timer, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
+
+## Building
+
+Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
+the who's who are generated from `data/*.json`:
+
+Vaṃśa lives in the `vamsha/` folder of the vimal.my repository and is served
+at https://vimal.my/vamsha/. From the repository root:
+
+```bash
+node vamsha/scripts/build.mjs           # check the data and regenerate the pages
+node vamsha/scripts/build.mjs --check   # fail if anything is inconsistent or out of date (CI)
+python3 -m http.server 8123 --bind 127.0.0.1   # preview at http://127.0.0.1:8123/vamsha/
+```
+
+## Sources
+
+The family lines come from Kisari Mohan Ganguli's translation of the
+Mahābhārata and Ralph T. H. Griffith's translation of the Rāmāyaṇa, both in
+the public domain, with the Bhāgavata Purāṇa for Kṛṣṇa's family. See the
+sources section of the who's who.
+
+The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
+Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its
+uploader marked public domain; see `assets/audio/CREDITS.txt`.
+
+By [Vimal Vivegananda](https://vimal.my).

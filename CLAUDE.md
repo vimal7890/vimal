@@ -14,6 +14,7 @@ repository root.
 ```bash
 node scripts/build.mjs           # stamp the shared menu + SEO head block into every page, regenerate sitemap.xml
 node scripts/build.mjs --check   # exit 1 if any page or sitemap.xml is out of date (runs in CI)
+node vamsha/scripts/build.mjs [--check]   # the same for Vaṃśa, which has a build of its own
 python3 -m http.server 8123 --bind 127.0.0.1   # local preview (also .claude/launch.json "site")
 ```
 
@@ -51,13 +52,15 @@ for him.
   paper, and its My Work card opens it in a new tab; one credit line at the
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
-- `kali-yuga-timer.html` — project page counting down the Kali Yuga by the
-  Surya Siddhanta reckoning, in English, Sanskrit and Tamil (switcher top
-  right; each language in its own `data-l` block and its own numerals). Its
-  palette — blue and gold, the same in light and dark mode — is set by
-  re-pointing the site tokens in its inline `:root`. Its verse can be heard:
-  each word carries `data-w` (1 to 12, in chanting order) and `STARTS` in the
-  page's script gives the second at which each begins in the recording
+- `vamsha/` — Vaṃśa, the works and family trees of Hinduism, with the Kali
+  Yuga timer (`vamsha/kali-yuga.html`, in English, Sanskrit and Tamil, with
+  its verse chanted word by word). A site of its own, served at /vamsha/: it
+  has its own build (`node vamsha/scripts/build.mjs`, which reads
+  `vamsha/data/*.json`), styles, header and sitemap, and the root build does
+  not touch it (it only stamps pages in the root). Its My Work card opens it in
+  a new tab. See `vamsha/CLAUDE.md`, including the rights note on its audio
+- `kali-yuga-timer.html` — only redirects old links to `vamsha/kali-yuga.html`
+  (keeping `?lang=` and any fragment); `standalone` and `noindex` in `PAGES`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first
@@ -86,12 +89,6 @@ for him.
   (each engraving at two widths), `assets/og-card.png`, `favicon.svg`
 - `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
   for the Courant masthead only
-- `assets/audio/` — the timer page's verse (Bhagavata Purana 12.2.33), chanted
-  by Jaya Ramamurthy and cut from a recording of the whole chapter, with
-  `CREDITS.txt` (source, where it was cut, checksum). The uploader marked the
-  recording public domain, which could not be confirmed: keep the credit line
-  on the page, and if a rights holder objects, take the clip down
-  (`CREDITS.txt` names the licensed fallbacks and their terms)
 
 ## Conventions
 
@@ -102,9 +99,10 @@ for him.
   as `.webp` with explicit `width`/`height` and `loading="lazy"`.
 - Canonical URLs are extensionless (`https://vimal.my/polio`); internal links use
   `page.html` (root-relative `/page.html` on 404.html).
-- CI (`.github/workflows/site-quality.yml`): build freshness check, offline
-  internal-link check (lychee; a link with no extension, like the menu's
-  `/work`, is also tried with `.html`), non-blocking Lighthouse.
+- CI (`.github/workflows/site-quality.yml`): build freshness check (root and
+  Vaṃśa), offline internal-link check (lychee; a link with no extension, like
+  the menu's `/work`, is also tried with `.html`; Vaṃśa's `#fragment` links
+  are checked too), non-blocking Lighthouse.
 
 ## Adding a blog post
 

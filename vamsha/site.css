@@ -1,0 +1,1127 @@
+/* Vaṃśa: the shared stylesheet. Design tokens, the starfield, the header and
+   menu, and the components of each page: the works, the family trees and the
+   who's who. The Kali Yuga page keeps its own rules inline. */
+
+@font-face {
+    font-family: 'Bagnard';
+    src: url('https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ---- Tokens: the colours of bhagavad-gita.org, read from its source -------- */
+
+:root {
+    color-scheme: dark;
+    --font: 'Bagnard', Georgia, 'Times New Roman', serif;
+    --bg: #000066;           /* its bgcolor */
+    --ink: #f8e7cd;          /* its text */
+    --ink-strong: #fae5ae;   /* the gold of its title lettering */
+    --muted: #d1c195;        /* the same lettering in shade */
+    --soft: #d1c195;
+    --accent: #e8e7fd;       /* its links */
+    --link: #e8e7fd;
+    --border: rgba(250, 229, 174, 0.3);
+    --rule: rgba(250, 229, 174, 0.3);
+    --line: rgba(250, 229, 174, 0.5);
+    --panel: #0a0a58;
+    --card: rgba(0, 0, 40, 0.55);
+    --gilt: linear-gradient(#fae5ae 30%, #e5d6a8 55%, #b39f72 95%);
+}
+
+/* ---- Base ----------------------------------------------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 16px;
+}
+
+/* A starfield drawn for this site: faint points everywhere, and brighter stars
+   kept to the margins below the header, clear of the text. */
+body {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='263'%3E%3Cg fill='none' stroke='%23eef0ff' stroke-linecap='round'%3E%3Cpath stroke-width='1' opacity='.3' d='M83 82h.01M166 102h.01M27 145h.01M196 246h.01M249 218h.01M153 140h.01M107 209h.01M232 125h.01M136 173h.01M26 60h.01M239 50h.01M170 20h.01M66 234h.01'/%3E%3Cpath stroke-width='1.4' opacity='.45' d='M198 164h.01M81 128h.01M32 190h.01M60 11h.01M117 43h.01M152 236h.01'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.6;
+}
+
+body::before {
+            content: "";
+            position: absolute;
+            inset: 14rem 0 0;
+            z-index: -1;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='541'%3E%3Cpath fill='%23eef0ff' opacity='.85' d='M476 287Q476 294 483 294Q476 294 476 301Q476 294 469 294Q476 294 476 287Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='479' height='727'%3E%3Cpath fill='%23eef0ff' opacity='.8' d='M47 233.5Q47 239 52.5 239Q47 239 47 244.5Q47 239 41.5 239Q47 239 47 233.5Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='397' height='397'%3E%3Cpath fill='none' stroke='%23eef0ff' stroke-linecap='round' stroke-width='2' opacity='.8' d='M204 220h.01M148 30h.01M79 129h.01M384 211h.01M144 290h.01M365 377h.01'/%3E%3C/svg%3E");
+            background-position: 40px 0, 0 120px, 0 0;
+            -webkit-mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
+            mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
+}
+
+img, svg {
+    max-width: 100%;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.16em;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--ink-strong);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+[lang="sa"],
+[lang="ta"] {
+    line-height: 1.5;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.page {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(18px, 4vw, 32px) clamp(14px, 3.8vw, 24px) clamp(40px, 8vw, 72px);
+}
+
+h1 {
+    color: var(--ink-strong);
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.lede {
+    max-width: 40rem;
+    margin: 10px auto 0;
+    color: var(--muted);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+/* ---- Header and menu (stamped by scripts/build.mjs) ------------------------- */
+
+.top {
+    padding: clamp(22px, 5vw, 36px) 14px 0;
+    text-align: center;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    color: var(--ink-strong);
+    text-decoration: none;
+}
+
+.brand-en {
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.brand-sa {
+    color: var(--muted);
+    font-size: clamp(1.3rem, 4.6vw, 1.6rem);
+}
+
+.tagline {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px clamp(16px, 4vw, 34px);
+    margin-top: 14px;
+    list-style: none;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 6px 2px;
+    color: var(--ink);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current] {
+    color: var(--ink-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+.foot {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.foot a {
+    color: inherit;
+}
+
+/* A hairline with a diamond at its centre. */
+.rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 20rem;
+    margin: clamp(30px, 7vw, 48px) auto;
+}
+
+.rule::before,
+.rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.rule span {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--ink);
+    transform: rotate(45deg);
+}
+
+/* Index chips: the trees, the kinds of work. */
+.tree-index ul,
+.shelves ul,
+.letters ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 22px auto 0;
+    list-style: none;
+}
+
+.tree-index a,
+.shelves a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--ink-strong);
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.tree-index a span,
+.shelves a span {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.tree-index a:hover,
+.shelves a:hover {
+    border-color: var(--ink-strong);
+}
+
+/* ---- Home ---------------------------------------------------------------- */
+
+.mala {
+    display: block;
+    width: clamp(130px, 38vw, 190px);
+    height: auto;
+    margin: 0 auto clamp(14px, 3vw, 22px);
+    overflow: visible;
+}
+
+.mala .beads {
+    fill: none;
+    stroke: #8d784c;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-dasharray: 0 4.88693;
+}
+
+.mala .told,
+.mala .guru {
+    fill: var(--ink-strong);
+}
+
+.mala .om {
+    fill: url(#home-gilt);
+    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ink-strong) 50%, transparent));
+}
+
+.mala .tassel {
+    stroke: var(--ink-strong);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.mala .now {
+    fill: var(--accent);
+}
+
+.doors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin-top: clamp(26px, 6vw, 40px);
+}
+
+.door {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 20px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.door:hover,
+.door:focus-visible {
+    border-color: var(--ink-strong);
+    color: var(--ink);
+}
+
+.door h2 {
+    color: var(--ink-strong);
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.door h2 span {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.door p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.door .count {
+    color: var(--ink-strong);
+    font-size: 1.05rem;
+}
+
+.home-note {
+    max-width: 40rem;
+    margin: 28px auto 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---- The works -------------------------------------------------------------- */
+
+.shelf {
+    margin-top: clamp(40px, 8vw, 64px);
+}
+
+.shelf > h2 {
+    color: var(--ink-strong);
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.shelf > h2 [lang] {
+    color: var(--muted);
+    font-size: 0.8em;
+}
+
+.shelf > h2 .gloss {
+    display: block;
+    color: var(--muted);
+    font-size: 0.55em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.shelf .intro {
+    max-width: 46rem;
+    margin-top: 10px;
+}
+
+.shelf h3 {
+    margin: 28px 0 12px;
+    color: var(--ink-strong);
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.see {
+    margin-top: 8px;
+    font-size: 0.92rem;
+}
+
+.works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.work {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+}
+
+.work:target,
+.list tr:target {
+    outline: 1px solid var(--ink-strong);
+}
+
+.work h4 {
+    color: var(--ink-strong);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.work h4 [lang] {
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.work p {
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+.work .facts,
+.work .parts,
+.work .by {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.list {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.list th,
+.list td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.list thead th {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.list tbody th {
+    color: var(--ink-strong);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.list tbody th [lang] {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.list td:nth-child(2) {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---- The family trees ------------------------------------------------------- */
+
+.family {
+    margin-top: clamp(44px, 9vw, 72px);
+}
+
+.family > h2 {
+    color: var(--ink-strong);
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.family > h2 span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.55em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.family .intro {
+    max-width: 46rem;
+    margin-top: 10px;
+}
+
+.family .src {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.tools[hidden] {
+    display: none;
+}
+
+.tools button {
+    min-width: 40px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: none;
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.tools button:hover {
+    border-color: var(--ink-strong);
+}
+
+/* The tree scrolls sideways inside its frame; the page does not. */
+.scroll {
+    margin-top: 10px;
+    padding: 18px 0 24px;
+    overflow: auto;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overscroll-behavior-x: contain;
+}
+
+.tree {
+    zoom: var(--zoom, 1);
+    width: max-content;
+    min-width: 100%;
+    padding: 0 16px;
+}
+
+/* The ancestors above the root, folded away until asked for. */
+.line {
+    width: max-content;
+    max-width: min(30rem, 92vw);
+    margin: 0 auto;
+    padding: 8px 14px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    font-size: 0.9rem;
+}
+
+.line summary {
+    color: var(--ink-strong);
+    cursor: pointer;
+}
+
+.line summary span {
+    margin-right: 4px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.line ol {
+    margin-top: 8px;
+    padding-left: 1.6em;
+}
+
+.line li {
+    padding: 2px 0;
+}
+
+.line li [lang] {
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.line .w,
+.line .also {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.line .gap {
+    color: var(--muted);
+    font-style: italic;
+    list-style: none;
+}
+
+.line a.ln {
+    color: var(--ink-strong);
+    text-decoration: none;
+}
+
+.line a.ln:hover {
+    text-decoration: underline;
+}
+
+.line::after {
+    content: none;
+}
+
+.line + .top {
+    position: relative;
+    padding-top: 22px;
+}
+
+.line + .top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 22px;
+    border-left: 1px dashed var(--line);
+}
+
+/* The tree itself: nested lists, each drawing its own connectors. */
+.tree ul {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    padding-top: 20px;
+    list-style: none;
+}
+
+.tree ul.top {
+    padding-top: 0;
+}
+
+.tree li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px 5px 0;
+    text-align: center;
+}
+
+.tree ul.top > li {
+    padding-top: 0;
+}
+
+/* --ls is the line style: solid, or dashed for a child born before the
+   marriage and for pupils. */
+.tree li::before,
+.tree li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 50%;
+    width: 50%;
+    height: 20px;
+    border-top: 1px var(--ls, solid) var(--line);
+}
+
+.tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 1px var(--ls, solid) var(--line);
+}
+
+.tree li:only-child::before,
+.tree li:only-child::after {
+    display: none;
+}
+
+.tree li:only-child {
+    padding-top: 0;
+}
+
+.tree li:first-child::before,
+.tree li:last-child::after {
+    border: 0 none;
+}
+
+.tree li:last-child::before {
+    border-right: 1px var(--ls, solid) var(--line);
+    border-radius: 0 8px 0 0;
+}
+
+.tree li:first-child::after {
+    border-radius: 8px 0 0 0;
+}
+
+.tree ul ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 20px;
+    border-left: 1px solid var(--line);
+}
+
+.tree ul.top::before {
+    content: none;
+}
+
+.tree li.before,
+.tree li.pupil {
+    --ls: dashed;
+}
+
+/* The line down from a parent stays solid. */
+.tree li.before > ul,
+.tree li.pupil > ul {
+    --ls: solid;
+}
+
+.card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 86px;
+    max-width: 150px;
+    padding: 6px 10px 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #050562;
+    color: var(--ink-strong);
+    line-height: 1.25;
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card b {
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.card [lang="sa"] {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.card i {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-style: normal;
+}
+
+.card.god {
+    border-style: double;
+    border-width: 3px;
+}
+
+.card.grp {
+    border-style: dashed;
+}
+
+.card:hover,
+.card:focus-visible,
+.card.lit {
+    border-color: var(--ink-strong);
+    box-shadow: 0 0 0 3px rgba(250, 229, 174, 0.18);
+    color: var(--ink-strong);
+}
+
+.card.lit {
+    animation: lit 1.6s ease-out 2;
+}
+
+@keyframes lit {
+    50% { box-shadow: 0 0 0 8px rgba(250, 229, 174, 0.35); }
+}
+
+.chip {
+    display: inline-block;
+    max-width: 150px;
+    padding: 1px 9px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #050562;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+a.chip:hover,
+a.chip:focus-visible,
+.chip.lit {
+    border-color: var(--ink-strong);
+    color: var(--ink-strong);
+}
+
+.chip.dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border-color: var(--line);
+    background: var(--line);
+}
+
+.un.taught > .chip {
+    border-style: dashed;
+}
+
+.go {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+/* On a phone a wide tree would be mostly empty space, so each tree becomes an
+   indented outline: children on their own lines under their parent, with
+   elbow lines. The same lists, styled differently; no zooming needed. */
+@media (max-width: 640px) {
+    .tools {
+        display: none !important;
+    }
+    .scroll {
+        padding: 12px 0 16px;
+        overflow: visible;
+    }
+    .tree {
+        zoom: 1 !important;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
+    .line {
+        width: auto;
+        max-width: none;
+        margin: 0 0 10px;
+    }
+    .line + .top {
+        padding-top: 0;
+    }
+    .line + .top::before {
+        content: none;
+    }
+    /* About 24px of indent per generation (a person and their marriage), so
+       even the eighth generation fits a 320px screen. */
+    .tree ul {
+        display: block;
+        padding: 0;
+    }
+    .tree ul.top {
+        padding-left: 0;
+    }
+    .tree li,
+    .tree li:only-child {
+        display: block;
+        padding: 6px 0 0 12px;
+        text-align: left;
+    }
+    .tree li li {
+        margin-left: 0;
+    }
+    .tree ul.top > li {
+        padding: 0;
+    }
+    /* An elbow from the line on the left to each child... */
+    .tree li::before,
+    .tree li:only-child::before,
+    .tree li:first-child::before,
+    .tree li:last-child::before {
+        display: block;
+        top: 0;
+        right: auto;
+        left: 0;
+        width: 9px;
+        height: 20px;
+        border: 0;
+        border-left: 1px var(--ls, solid) var(--line);
+        border-bottom: 1px var(--ls, solid) var(--line);
+        border-radius: 0 0 0 6px;
+    }
+    /* ...and the line carrying on down to the next. */
+    .tree li::after,
+    .tree li:only-child::after,
+    .tree li:first-child::after {
+        display: block;
+        top: 20px;
+        right: auto;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: auto;
+        border: 0;
+        border-left: 1px solid var(--line);
+        border-radius: 0;
+    }
+    .tree li:last-child::after,
+    .tree ul.top > li::before,
+    .tree ul.top > li::after,
+    .tree ul ul::before {
+        display: none;
+    }
+    .card {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 8px;
+        min-width: 0;
+        max-width: 100%;
+        padding: 3px 8px;
+        text-align: left;
+    }
+    .card i {
+        flex-basis: 100%;
+    }
+    .chip {
+        max-width: 100%;
+        margin-top: 2px;
+    }
+    .chip.dot {
+        display: none;
+    }
+    .go {
+        display: inline-block;
+        margin: 0 0 0 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    .tree li,
+    .tree li:only-child {
+        padding-left: 9px;
+    }
+    .tree li::before,
+    .tree li:only-child::before,
+    .tree li:first-child::before,
+    .tree li:last-child::before {
+        width: 7px;
+    }
+}
+
+/* The details panel on the trees page. */
+.panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    width: min(26rem, 100%);
+    padding: 18px 20px 28px;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+    background: var(--panel);
+    box-shadow: -18px 0 40px rgba(0, 0, 20, 0.5);
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.panel .close {
+    float: right;
+    width: 38px;
+    height: 38px;
+    margin: -6px -8px 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .panel {
+        top: auto;
+        max-height: 70vh;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+        border-radius: 14px 14px 0 0;
+    }
+}
+
+.find {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.find input {
+    width: min(18rem, 70vw);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink-strong);
+    font: inherit;
+}
+
+.find input::placeholder {
+    color: var(--muted);
+}
+
+/* ---- The who's who ---------------------------------------------------------- */
+
+.letters a {
+    display: inline-block;
+    min-width: 32px;
+    padding: 4px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--ink-strong);
+    text-align: center;
+    text-decoration: none;
+}
+
+.letter {
+    margin-top: 34px;
+}
+
+.letter > h2 {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-strong);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.who {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(250, 229, 174, 0.12);
+}
+
+.who:target {
+    outline: 1px solid var(--ink-strong);
+    outline-offset: 6px;
+}
+
+.who h3 {
+    color: var(--ink-strong);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.who h3 [lang] {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.who .aka {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.who > p {
+    margin-top: 4px;
+}
+
+.who dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 3px 14px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.who dt {
+    color: var(--muted);
+}
+
+.who .role {
+    color: var(--muted);
+}
+
+@media (max-width: 520px) {
+    .who dl {
+        grid-template-columns: 1fr;
+    }
+    .who dd {
+        margin-bottom: 4px;
+    }
+}
+
+.sources {
+    margin-top: 48px;
+}
+
+.sources h2 {
+    color: var(--ink-strong);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.sources p,
+.sources dl {
+    margin-top: 10px;
+}
+
+.sources dt {
+    margin-top: 10px;
+    color: var(--ink-strong);
+}
+
+.sources dd {
+    color: var(--muted);
+}
+
+/* ---- Motion ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
