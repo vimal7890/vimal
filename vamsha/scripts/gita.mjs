@@ -20,10 +20,18 @@ export const COMMENTARIES = [
     { key: "visvanatha", name: "Viśvanātha Cakravartī", work: "Sārārthavarṣiṇī", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
     { key: "baladeva", name: "Baladeva Vidyābhūṣaṇa", work: "Gītābhūṣaṇa", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
 ];
+/* Śaṅkara's commentary in English, translated for the site by Claude (an AI model),
+ * passage by passage, keyed "chapter.from-to" as in sankara.json, plus "intro".
+ * Added by scripts/merge-sankara-en.mjs; empty until it has been made. */
+const SANKARA_EN_FILE = path.join(root, "data", "gita", "sankara-en.json");
+const SANKARA_EN = fs.existsSync(SANKARA_EN_FILE) ? JSON.parse(fs.readFileSync(SANKARA_EN_FILE, "utf8")).passages : {};
+const HAS_SANKARA_EN = Object.keys(SANKARA_EN).length > 0;
+
 export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
+    ...(HAS_SANKARA_EN ? [{ key: "sankara-en", label: "Śaṅkara, in English", group: "English translation", on: true }] : []),
     ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: c.key === "sankara" })),
 ];
 
@@ -156,6 +164,20 @@ export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) 
                     `    <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>`,
                     `</section>`,
                 ].join("\n"));
+                // Śaṅkara in English, right after his Sanskrit, by the same rules for long passages
+                const en = cm.key === "sankara" && rec && SANKARA_EN[`${c}.${rec.from}-${rec.to}`];
+                if (en) {
+                    const body = rec.to - rec.from + 1 > 8 && v !== rec.to
+                        ? `<p class="none">Śaṅkara comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
+                        : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
+                    blocks.push([
+                        `<section class="text" data-show="sankara-en" aria-labelledby="h-sankara-en">`,
+                        `    <h2 id="h-sankara-en">Śaṅkara, in English <span class="by">Gītābhāṣya, translated by Claude</span></h2>`,
+                        body,
+                        `    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#gita">About the translation</a>.</p>`,
+                        `</section>`,
+                    ].join("\n"));
+                }
             }
             const sa = [
                 vs.speaker ? `<p class="speaker" lang="sa">${esc(vs.speaker)}</p>` : "",
@@ -252,12 +274,17 @@ ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${
 <div class="comm" lang="sa">
 ${paras(intros[key])}
 </div>
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>${key === "sankara" && SANKARA_EN.intro ? `
+<h4 class="intro-en-h">In English</h4>
+<div class="comm comm-en">
+${SANKARA_EN.intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
+</div>
+<p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>` : ""}
 </details>`;
         };
         const body = `<main class="page gita-index">
 <h1>Bhagavad Gītā <span class="name-sa" lang="sa">श्रीमद्भगवद्गीता</span></h1>
-<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters. Each verse here has its Sanskrit, a transliteration, Annie Besant's English translation, and the Sanskrit commentaries of ${COMMENTARIES.map((c) => c.name).slice(0, -1).join(", ")} and ${COMMENTARIES[COMMENTARIES.length - 1].name}. Choose which to show on any verse; the choice is remembered.</p>
+<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters. Each verse here has its Sanskrit, a transliteration, Annie Besant's English translation, and the Sanskrit commentaries of ${COMMENTARIES.map((c) => c.name).slice(0, -1).join(", ")} and ${COMMENTARIES[COMMENTARIES.length - 1].name}${HAS_SANKARA_EN ? ", with Śaṅkara's also in English, translated for this site by Claude, an AI model" : ""}. Choose which to show on any verse; the choice is remembered.</p>
 <nav class="pager" aria-label="Start"><span class="prev"></span><a class="up" href="1/1.html">Begin with 1.1</a><span class="next"></span></nav>
 <ol class="chapter-list">
 ${cards}

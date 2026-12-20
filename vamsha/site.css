@@ -1435,6 +1435,23 @@ a.chip:focus-visible,
     line-height: 1.75;
 }
 
+/* a commentary in English reads as prose, not at the Sanskrit's larger size */
+.comm-en {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.comm-en p + p {
+    margin-top: 10px;
+}
+
+.intro-en-h {
+    margin-top: 14px;
+    color: var(--ink-strong);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
 .comm .q {
     padding-left: 1em;
     color: var(--ink-strong);
@@ -1449,7 +1466,8 @@ body:has(#show-ramanuja:not(:checked)) [data-show="ramanuja"],
 body:has(#show-sridhara:not(:checked)) [data-show="sridhara"],
 body:has(#show-madhusudana:not(:checked)) [data-show="madhusudana"],
 body:has(#show-visvanatha:not(:checked)) [data-show="visvanatha"],
-body:has(#show-baladeva:not(:checked)) [data-show="baladeva"] {
+body:has(#show-baladeva:not(:checked)) [data-show="baladeva"],
+body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"] {
     display: none;
 }
 

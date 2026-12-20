@@ -72,6 +72,11 @@ included.
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
+  "Śaṅkara, in English" is a translation made for the site by Claude (an AI
+  model), `data/gita/sankara-en.json`, keyed chapter.from-to like
+  `sankara.json` plus `intro`, one string per Sanskrit paragraph; it is added
+  by `scripts/merge-sankara-en.mjs`, which refuses a passage whose paragraphs
+  do not match the Sanskrit.
   Verse numbers are Besant's (701 verses: he counts the extra verse at the
   start of chapter 13).
 - `data/gita/`: made by `scripts/import-gita.mjs` from Besant's translation on
