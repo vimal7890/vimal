@@ -98,8 +98,8 @@ included.
 - `data/bhagavata/`: `text-NN.json` per book, made by
   `scripts/import-bhagavata.mjs` from GRETIL's text (CC BY-NC-SA 4.0, under
   revision there: the import mends only verses tagged with the wrong chapter,
-  split verses and half-lines typed twice, and notes skipped or repeated
-  numbers on the chapter); `en-NN.json`, the English, made for the site by
+  split verses, half-lines typed twice and a lost ṝ (pit-n for pitṝn), and
+  notes skipped or repeated numbers on the chapter); `en-NN.json`, the English, made for the site by
   Claude (an AI model) verse by verse from that Sanskrit and labelled as such on
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
