@@ -1,5 +1,6 @@
-/* Vaṃśa's search: the box at the end of the menu on every page, and the results
-   on search.html. The index (search.json, written by scripts/build.mjs) is fetched
+/* Vaṃśa's search: the magnifying glass at the end of the menu on every page,
+   which opens the search panel (so do / and Ctrl+K or ⌘K), and the results on
+   search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
    Bheeshma), typed in Devanagari, or, when nothing matches, one letter off. */
@@ -7,6 +8,7 @@
     var script = document.currentScript;
     var base = new URL('.', script.src);
     var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', g: 'Page' };
     var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, g: 5 };
 
     /* ---- reading names the forgiving way ---- */
@@ -17,9 +19,11 @@
             .replace(/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/g, function (c) { return EN[c]; })
             .replace(/c(?!h)/g, 'ch');
     };
+    /* numbers stay, with the dot between them, so 2.47 finds that verse */
     var plain = function (s) {
         return s.replace(/aa/g, 'a').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u')
-            .replace(/w/g, 'v').replace(/x/g, 'ksh').replace(/[^a-z]+/g, ' ').trim();
+            .replace(/w/g, 'v').replace(/x/g, 'ksh').replace(/[^a-z0-9.]+/g, ' ')
+            .replace(/(^|\s)\.+/g, '$1').replace(/\.+(\s|$)/g, '$1').trim();
     };
     /* Devanagari typed in the box is read as IAST, so अर्जुन finds Arjuna */
     var CONS = { 'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ṅ', 'च': 'c', 'छ': 'ch', 'ज': 'j', 'झ': 'jh', 'ञ': 'ñ', 'ट': 'ṭ', 'ठ': 'ṭh', 'ड': 'ḍ', 'ढ': 'ḍh', 'ण': 'ṇ', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n', 'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h', 'ळ': 'ḻ' };
@@ -86,8 +90,9 @@
         if (!raw) return { hits: [], loose: false };
         var q = plain(bare(/[\u0900-\u097f]/.test(raw) ? iast(raw) : raw));
         var words = q ? q.split(' ') : [];
-        // in a phrase, words of one or two letters ("is", "of") are not looked for
-        var longer = words.filter(function (w) { return w.length >= 3; });
+        // in a phrase, words of one or two letters ("is", "of") are not looked for;
+        // numbers always are
+        var longer = words.filter(function (w) { return w.length >= 3 || /\d/.test(w); });
         if (longer.length) words = longer;
         function score(it, fuzzy) {
             if (it.raw.indexOf(raw) !== -1) return 100;
@@ -118,89 +123,127 @@
     }
     var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-    /* ---- the box in the menu: suggestions as you type ---- */
-    var form = document.querySelector('.site-search');
-    if (form) {
-        var input = form.querySelector('input');
-        var list = document.createElement('ul');
-        list.className = 'site-results';
-        list.id = 'site-results';
-        list.setAttribute('role', 'listbox');
-        list.setAttribute('aria-label', 'Suggestions');
-        list.hidden = true;
-        form.appendChild(list);
-        input.setAttribute('role', 'combobox');
-        input.setAttribute('aria-autocomplete', 'list');
-        input.setAttribute('aria-controls', 'site-results');
-        input.setAttribute('aria-expanded', 'false');
-        var active = -1, shown = [];
-        var close = function () { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
-        var mark = function (i) {
-            active = i;
-            [].forEach.call(list.children, function (li, k) { li.setAttribute('aria-selected', String(k === i)); });
-            if (i >= 0 && list.children[i]) input.setAttribute('aria-activedescendant', list.children[i].id);
-        };
-        var render = function () {
-            var r = search(input.value);
-            shown = r.hits.slice(0, 8);
-            list.innerHTML = '';
-            if (!input.value.trim()) { close(); return; }
-            shown.forEach(function (h, i) {
-                var li = document.createElement('li');
-                li.id = 'site-opt-' + i;
-                li.setAttribute('role', 'option');
-                li.innerHTML = '<a href="' + esc(h.it.url) + '"><span class="r-kind">' + KINDS[h.it.kind] + '</span> <span class="r-name">' + esc(h.it.name) + '</span>' +
-                    (h.it.sa ? ' <span class="r-sa" lang="sa">' + esc(h.it.sa) + '</span>' : '') + '</a>';
-                list.appendChild(li);
-            });
-            var more = document.createElement('li');
-            more.id = 'site-opt-' + shown.length;
-            more.setAttribute('role', 'option');
-            more.className = 'r-all';
-            more.innerHTML = '<a href="' + esc(new URL('search.html?q=' + encodeURIComponent(input.value.trim()), base).href) + '">' +
-                (shown.length ? (r.loose ? 'No exact match; these are one letter off. ' : '') + 'All results for “' + esc(input.value.trim()) + '”' : 'Nothing found for “' + esc(input.value.trim()) + '”') + '</a>';
-            list.appendChild(more);
-            list.hidden = false;
-            input.setAttribute('aria-expanded', 'true');
-            mark(-1);
-        };
-        input.addEventListener('focus', function () { load(); });
+    /* ---- the search panel, opened from the magnifying glass ---- */
+    var GLASS = '<svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+    var opener = document.querySelector('.search-open');
+    var dialog = null, input, list, tip, active = -1;
+    var row = function (it, i) {
+        return '<li id="sd-opt-' + i + '" role="option" aria-selected="false"><a href="' + esc(it.url) + '" tabindex="-1">' +
+            '<span class="r-top"><span class="r-name">' + esc(it.name) + '</span> ' +
+            (it.sa ? '<span class="r-sa" lang="sa">' + esc(it.sa) + '</span> ' : '') +
+            '<span class="r-kind">' + KIND[it.kind] + '</span></span> ' +
+            (it.desc ? '<span class="r-desc">' + esc(it.desc) + '</span>' : '') + '</a></li>';
+    };
+    function mark(i) {
+        active = i;
+        [].forEach.call(list.children, function (li, k) { li.setAttribute('aria-selected', String(k === i)); });
+        if (i >= 0 && list.children[i]) {
+            input.setAttribute('aria-activedescendant', list.children[i].id);
+            list.children[i].scrollIntoView({ block: 'nearest' });
+        } else input.removeAttribute('aria-activedescendant');
+    }
+    function render() {
+        var q = input.value.trim();
+        tip.hidden = !!q;
+        if (!q) { list.hidden = true; list.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); mark(-1); return; }
+        var r = search(q), shown = r.hits.slice(0, 8);
+        var all = esc(new URL('search.html?q=' + encodeURIComponent(q), base).href);
+        list.innerHTML = shown.map(function (h, i) { return row(h.it, i); }).join('') +
+            '<li id="sd-opt-' + shown.length + '" role="option" aria-selected="false" class="r-all"><a href="' + all + '" tabindex="-1">' +
+            (shown.length ? (r.loose ? 'No exact match; these are one letter off. ' : '') +
+                (r.hits.length > shown.length ? 'All ' + r.hits.length + ' results for “' + esc(q) + '” →' : 'Open these on the search page →')
+                : 'Nothing found for “' + esc(q) + '”') + '</a></li>';
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        mark(shown.length ? 0 : -1);
+    }
+    function build() {
+        dialog = document.createElement('dialog');
+        dialog.className = 'search-dialog';
+        dialog.setAttribute('aria-label', 'Search');
+        dialog.innerHTML =
+            '<form class="search-bar" role="search" action="' + esc(new URL('search.html', base).href) + '">' + GLASS +
+            '<label class="visually-hidden" for="sd-q">Search texts and people</label>' +
+            '<input id="sd-q" name="q" type="search" placeholder="Search people, works and verses…" autocomplete="off" spellcheck="false" enterkeyhint="go"' +
+            ' role="combobox" aria-autocomplete="list" aria-controls="sd-list" aria-expanded="false">' +
+            '<button type="button" class="search-close" aria-label="Close search">Close</button></form>' +
+            '<ul id="sd-list" class="search-list" role="listbox" aria-label="Results" hidden></ul>' +
+            '<p class="search-tip">Names are found however they are spelt: Krishna, Krsna or Kṛṣṇa, and one letter off. Try Bhishma, Sita, dharma or 2.47.</p>' +
+            '<p class="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>';
+        document.body.appendChild(dialog);
+        input = dialog.querySelector('input');
+        list = dialog.querySelector('.search-list');
+        tip = dialog.querySelector('.search-tip');
         input.addEventListener('input', function () { load().then(render); });
         input.addEventListener('keydown', function (e) {
-            if (list.hidden) return;
-            var n = list.children.length;
-            if (e.key === 'ArrowDown') { e.preventDefault(); mark((active + 1) % n); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); mark((active - 1 + n) % n); }
-            else if (e.key === 'Escape') { close(); }
-            else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); location.href = list.children[active].querySelector('a').href; }
+            var n = list.hidden ? 0 : list.children.length;
+            if (e.key === 'ArrowDown' && n) { e.preventDefault(); mark((active + 1) % n); }
+            else if (e.key === 'ArrowUp' && n) { e.preventDefault(); mark((active - 1 + n) % n); }
+            else if (e.key === 'Enter' && active >= 0 && n) { e.preventDefault(); location.href = list.children[active].querySelector('a').href; }
+            // one Escape closes the panel, even with text in the field
+            else if (e.key === 'Escape') { e.preventDefault(); dialog.close(); }
         });
-        document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+        list.addEventListener('mousemove', function (e) {
+            var li = e.target.closest('li');
+            if (li && li.parentNode === list) mark([].indexOf.call(list.children, li));
+        });
+        dialog.querySelector('.search-close').addEventListener('click', function () { dialog.close(); });
+        // a click on the dimmed page around the panel closes it
+        dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    }
+    function openSearch() {
+        if (!dialog) build();
+        if (!dialog.open) dialog.showModal();
+        input.focus();
+        input.select();
+        load();
+    }
+    if (opener) {
+        opener.setAttribute('aria-haspopup', 'dialog');
+        opener.addEventListener('click', function (e) {
+            if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
+            e.preventDefault();
+            openSearch();
+        });
+        document.addEventListener('keydown', function (e) {
+            var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
+            if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey && window.HTMLDialogElement) { e.preventDefault(); openSearch(); }
+            else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && window.HTMLDialogElement) { e.preventDefault(); openSearch(); }
+        });
     }
 
-    /* ---- search.html: every result, grouped ---- */
+    /* ---- search.html: every result, grouped, as you type ---- */
     var page = document.getElementById('search-results');
     if (page) {
-        var q = new URLSearchParams(location.search).get('q') || '';
         var big = document.getElementById('search-q');
-        big.value = q;
-        if (form) form.querySelector('input').value = q;
-        if (q.trim()) {
-            load().then(function () {
-                var r = search(q);
-                if (!r.hits.length) { page.innerHTML = '<p class="none">Nothing found for “' + esc(q) + '”.</p>'; return; }
-                var groups = {};
-                r.hits.forEach(function (h) { var k = KINDS[h.it.kind]; (groups[k] = groups[k] || []).push(h.it); });
-                var html = r.loose ? '<p class="none">No exact match; these are one letter off.</p>' : '';
-                html += '<p class="count">' + r.hits.length + ' result' + (r.hits.length === 1 ? '' : 's') + ' for “' + esc(q) + '”</p>';
-                Object.keys(groups).forEach(function (k) {
-                    var g = groups[k];
-                    html += '<section class="r-group"><h2>' + k + ' <span class="r-n">' + g.length + '</span></h2><ol>' + g.slice(0, 200).map(function (it) {
-                        return '<li><a href="' + esc(it.url) + '">' + esc(it.name) + '</a>' + (it.sa ? ' <span class="r-sa" lang="sa">' + esc(it.sa) + '</span>' : '') +
-                            (it.aka ? ' <span class="r-aka">also ' + esc(it.aka) + '</span>' : '') + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</li>';
-                    }).join('') + '</ol></section>';
-                });
-                page.innerHTML = html;
+        var show = function (q) {
+            if (!q.trim()) { page.innerHTML = ''; return; }
+            var r = search(q);
+            if (!r.hits.length) { page.innerHTML = '<p class="none">Nothing found for “' + esc(q) + '”.</p>'; return; }
+            var groups = {};
+            r.hits.forEach(function (h) { var k = KINDS[h.it.kind]; (groups[k] = groups[k] || []).push(h.it); });
+            var html = r.loose ? '<p class="none">No exact match; these are one letter off.</p>' : '';
+            html += '<p class="count">' + r.hits.length + ' result' + (r.hits.length === 1 ? '' : 's') + ' for “' + esc(q) + '”</p>';
+            Object.keys(groups).forEach(function (k) {
+                var g = groups[k];
+                html += '<section class="r-group"><h2>' + k + ' <span class="r-n">' + g.length + '</span></h2><ol>' + g.slice(0, 200).map(function (it) {
+                    return '<li><a href="' + esc(it.url) + '">' + esc(it.name) + '</a>' + (it.sa ? ' <span class="r-sa" lang="sa">' + esc(it.sa) + '</span>' : '') +
+                        (it.aka ? ' <span class="r-aka">also ' + esc(it.aka) + '</span>' : '') + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</li>';
+                }).join('') + '</ol></section>';
             });
-        }
+            page.innerHTML = html;
+        };
+        var update = function () {
+            var q = big.value;
+            var url = new URL(location.href);
+            if (q.trim()) url.searchParams.set('q', q.trim()); else url.searchParams.delete('q');
+            history.replaceState(null, '', url);
+            load().then(function () { show(q); });
+        };
+        big.value = new URLSearchParams(location.search).get('q') || '';
+        if (big.value.trim()) load().then(function () { show(big.value); });
+        var timer = 0;
+        big.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(update, 120); });
+        big.form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); update(); });
     }
 })();

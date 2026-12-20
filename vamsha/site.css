@@ -127,6 +127,7 @@ h1 {
 /* ---- Header and menu (stamped by scripts/build.mjs) ------------------------- */
 
 .top {
+    position: relative;
     padding: clamp(22px, 5vw, 36px) 14px 0;
     text-align: center;
 }
@@ -222,14 +223,16 @@ h1 {
     transform: rotate(45deg);
 }
 
-/* Index chips: the trees, the kinds of work. */
+/* Index links: the trees, the kinds of work, the letters. Plain gold words, no
+   outline; the one under the pointer is underlined. */
 .tree-index ul,
 .shelves ul,
 .letters ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    align-items: baseline;
+    gap: 12px 30px;
     margin: 22px auto 0;
     list-style: none;
 }
@@ -239,9 +242,7 @@ h1 {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    padding: 2px 0;
     color: var(--ink-strong);
     line-height: 1.3;
     text-decoration: none;
@@ -254,8 +255,16 @@ h1 {
 }
 
 .tree-index a:hover,
-.shelves a:hover {
-    border-color: var(--ink-strong);
+.tree-index a:focus-visible,
+.shelves a:hover,
+.shelves a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.tree-index a:hover span,
+.shelves a:hover span {
+    text-decoration: none;
 }
 
 /* ---- Home ---------------------------------------------------------------- */
@@ -489,20 +498,26 @@ h1 {
 }
 
 .tools button {
-    min-width: 40px;
+    min-width: 36px;
     height: 34px;
-    padding: 0 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    padding: 0 6px;
+    border: 0;
     background: none;
     color: var(--ink-strong);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
+    line-height: 1;
     cursor: pointer;
 }
 
+.tools button[data-zoom="in"],
+.tools button[data-zoom="out"] {
+    font-size: 1.35rem;
+}
+
 .tools button:hover {
-    border-color: var(--ink-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 /* The tree scrolls sideways inside its frame; the page does not. */
@@ -979,30 +994,70 @@ a.chip:focus-visible,
 }
 
 .find input {
-    width: min(18rem, 70vw);
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--ink-strong);
-    font: inherit;
+    width: min(22rem, 80vw);
 }
 
-.find input::placeholder {
+/* ---- Fields: an underline, not a box ----------------------------------------
+   The finders, the search page and the search panel share one look: gold text
+   on a hairline that turns gold and thicker while the field is in use, with a
+   magnifying glass at the start of a search field. */
+
+.field {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2.5rem;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.field.with-glass {
+    padding-left: 30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23d1c195' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 4px 50%;
+}
+
+.field::placeholder {
     color: var(--muted);
+    opacity: 1;
+}
+
+.field:focus,
+.field:focus-visible {
+    border-bottom-color: var(--ink-strong);
+    outline: none;
+    box-shadow: 0 1px 0 var(--ink-strong);
+}
+
+.field::-webkit-search-decoration {
+    -webkit-appearance: none;
 }
 
 /* ---- The directory ---------------------------------------------------------- */
 
+.letters ul {
+    gap: 6px 18px;
+}
+
 .letters a {
     display: inline-block;
-    min-width: 32px;
-    padding: 4px 6px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    min-width: 1.2em;
+    padding: 2px 0;
     color: var(--ink-strong);
+    font-size: 1.1rem;
     text-align: center;
     text-decoration: none;
+}
+
+.letters a:hover,
+.letters a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 /* The entries run on in columns, without dividers, so wide screens are used. */
@@ -1197,28 +1252,48 @@ a.chip:focus-visible,
 .jump {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: baseline;
+    gap: 8px 22px;
 }
 
 .jump[hidden] {
     display: none;
 }
 
+/* The label and its menu share one size and one baseline, so they line up. */
 .jump label {
-    display: flex;
-    gap: 6px;
-    align-items: center;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .jump select {
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 3.2em;
+    padding: 0 20px 2px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fae5ae' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px top 40%;
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.jump select:focus-visible {
+    border-bottom-color: var(--ink-strong);
+    outline: none;
+    box-shadow: 0 1px 0 var(--ink-strong);
+}
+
+.jump option {
     background: var(--panel);
     color: var(--ink);
-    font: inherit;
 }
 
 .side-links {
@@ -1245,25 +1320,26 @@ a.chip:focus-visible,
     font-size: 0.7em;
 }
 
+/* Previous, up and next: plain gold words, no outline. */
 .pager {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+    gap: 6px 26px;
+    align-items: baseline;
     justify-content: space-between;
 }
 
 .pager a {
-    padding: 4px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    padding: 4px 0;
     color: var(--ink-strong);
     text-decoration: none;
     white-space: nowrap;
 }
 
-.pager a:hover {
-    border-color: var(--ink-strong);
+.pager a:hover,
+.pager a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 .reader-main > .pager,
@@ -1299,12 +1375,11 @@ a.chip:focus-visible,
     font-style: italic;
 }
 
-/* Every text chosen sits side by side where the screen is wide enough. */
+/* The texts chosen follow one another down the page, each the full width, in
+   the order of the list: however many are ticked, nothing is left ragged. */
 .texts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
     gap: 16px;
-    align-items: start;
     margin-top: 18px;
 }
 
@@ -1513,17 +1588,21 @@ body:has(#show-baladeva:not(:checked)) [data-show="baladeva"] {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 6px 28px;
     margin-top: 18px;
     list-style: none;
 }
 
 .toc a {
-    padding: 4px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    padding: 2px 0;
     color: var(--ink-strong);
     text-decoration: none;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 .attr-grid {
@@ -1580,111 +1659,239 @@ table.data th {
     font-weight: 400;
 }
 
-/* ---- Search: the box at the end of the menu, and search.html ---------------- */
+/* ---- Search: a magnifying glass at the end of the menu opens the search panel;
+   search.html lists every result. ------------------------------------------- */
 
-.menu-search,
-.site-search {
-    position: relative;
+.icon-glass {
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
 }
 
-.site-search input,
-.search-big input {
+.menu .search-open {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    padding: 6px 4px;
+}
+
+/* On phones the glass sits in the top right corner, level with the name,
+   rather than on a line of its own under the menu. */
+@media (max-width: 640px) {
+    .menu .menu-search {
+        position: absolute;
+        top: clamp(22px, 5vw, 36px);
+        right: 6px;
+    }
+
+    .menu .search-open {
+        padding: 10px;
+    }
+}
+
+/* The panel: a native dialog, so focus stays in it and Escape closes it. */
+html:has(.search-dialog[open]) {
+    overflow: hidden;
+}
+
+.search-dialog {
+    width: min(46rem, calc(100% - 24px));
+    max-width: none;
+    max-height: min(78vh, 42rem);
+    margin: clamp(12px, 9vh, 90px) auto auto;
+    padding: 0;
+    overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--ink-strong);
-    font: inherit;
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 24px 64px rgba(0, 0, 20, 0.75);
 }
 
-.site-search input {
-    width: clamp(12rem, 18vw, 16rem);
-    margin-top: 2px;
-    padding: 5px 12px;
-    font-size: 0.95rem;
+.search-dialog[open] {
+    display: flex;
+    flex-direction: column;
 }
 
-.site-search input::placeholder,
-.search-big input::placeholder {
+.search-dialog::backdrop {
+    background: rgba(0, 0, 25, 0.7);
+}
+
+.search-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-bar .icon-glass {
+    flex: none;
     color: var(--muted);
 }
 
-.site-results {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 50%;
-    z-index: 20;
-    width: min(28rem, 92vw);
-    max-height: 70vh;
-    overflow-y: auto;
-    padding: 6px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--panel);
-    box-shadow: 0 12px 30px rgba(0, 0, 30, 0.6);
-    list-style: none;
-    text-align: left;
-    transform: translateX(-50%);
+.search-bar input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 3.4rem;
+    border: 0;
+    background: none;
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: 1.25rem;
+    outline: none;
 }
 
-.site-results[hidden] {
+.search-bar input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.search-bar input::-webkit-search-decoration,
+.search-bar input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.search-close {
+    flex: none;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.search-close:hover {
+    color: var(--ink-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.search-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0;
+    list-style: none;
+}
+
+.search-list[hidden],
+.search-tip[hidden] {
     display: none;
 }
 
-.menu .site-results a {
+.search-list a {
     display: block;
-    padding: 6px 10px;
-    border-radius: 6px;
+    padding: 8px 18px;
     color: var(--ink);
     text-decoration: none;
 }
 
-.menu .site-results li[aria-selected="true"] a,
-.menu .site-results a:hover {
-    background: rgba(250, 229, 174, 0.12);
-    color: var(--ink-strong);
-    text-decoration: none;
+/* one row is lit at a time: the pointer moves the choice, as the arrow keys do */
+.search-list li[aria-selected="true"] a {
+    background: rgba(250, 229, 174, 0.1);
+    color: var(--ink);
 }
 
-.site-results .r-kind {
-    display: block;
+.search-list .r-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.search-list .r-name {
+    flex: none;
+    max-width: 70%;
+    overflow: hidden;
+    color: var(--ink-strong);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-list .r-sa {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-list .r-kind {
+    flex: none;
+    margin-left: auto;
     color: var(--muted);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
-.site-results .r-sa {
-    margin-left: 4px;
+.search-list .r-desc {
+    display: block;
+    overflow: hidden;
     color: var(--muted);
+    font-size: 0.88rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.menu .site-results .r-all a {
+.search-list .r-all a {
     color: var(--ink-strong);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
 }
 
+.search-tip,
+.search-keys {
+    flex: none;
+    padding: 12px 18px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.search-keys {
+    padding: 8px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+}
+
+.search-keys kbd {
+    font: inherit;
+    color: var(--ink);
+}
+
+@media (hover: none) {
+    .search-keys {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .search-dialog {
+        width: 100%;
+        max-height: 100dvh;
+        margin: 0 auto auto;
+        border-width: 0 0 1px;
+        border-radius: 0;
+    }
+}
+
+/* search.html */
 .search-big {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
     margin-top: 16px;
 }
 
 .search-big input {
-    width: min(36rem, 90vw);
-    padding: 10px 16px;
-    font-size: 1.1rem;
-}
-
-.search-big button {
-    padding: 8px 18px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--panel);
-    color: var(--ink-strong);
-    font: inherit;
-    cursor: pointer;
+    width: min(40rem, 100%);
+    height: 3rem;
+    font-size: 1.2rem;
 }
 
 .search-results {
@@ -1698,7 +1905,7 @@ table.data th {
 }
 
 .r-group {
-    margin-top: 22px;
+    margin-top: 26px;
 }
 
 .r-group h2 {
@@ -1712,19 +1919,13 @@ table.data th {
     font-size: 0.8em;
 }
 
+/* Results in even rows: a name line and at most two lines about it. */
 .r-group ol {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-    gap: 10px;
+    gap: 16px 36px;
     margin-top: 10px;
     list-style: none;
-}
-
-.r-group li {
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
 }
 
 .r-group li a {
@@ -1739,8 +1940,13 @@ table.data th {
 }
 
 .r-group li p {
-    margin-top: 4px;
+    display: -webkit-box;
+    margin-top: 2px;
+    overflow: hidden;
     font-size: 0.92rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 /* ---- A person's page: the text, and an infobox beside it (after the name on phones) */

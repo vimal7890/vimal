@@ -67,8 +67,9 @@ included.
   translation) and a page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
-  unticked. Verse numbers are Besant's (701 verses: he counts the extra verse at
-  the start of chapter 13).
+  unticked, and what is ticked follows one another down the page, full width.
+  Verse numbers are Besant's (701 verses: he counts the extra verse at the
+  start of chapter 13).
 - `data/gita/`: made by `scripts/import-gita.mjs` from Besant's translation on
   Wikisource (public domain) and GRETIL's commentaries (CC BY-NC-SA 4.0), kept
   in IAST; `scripts/translit.mjs` turns them into Devanagari. The import matches
@@ -93,11 +94,17 @@ included.
   credited on the page and in attributions.html. `abode` [{place, src}] and
   `life` [{text, src}]: each claim cited like `src` in people.json, and only
   what the cited chapter says.
-- `search.js`, `search.json` (generated) and `search.html`: the search box at
-  the end of the menu and its results page.
+- `search.js`, `search.json` (generated) and `search.html`: search. The menu
+  ends in a magnifying glass (top right on phones) that opens the search
+  panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
+  too, and without the script the glass is a link to `search.html`, which
+  also shows results as you type. A number (2.47) finds its verse.
 - `site.css`: tokens (the blue and gold of bhagavad-gita.org), the starfield,
   and every component. On screens up to 640px the trees become indented
-  outlines instead of wide charts.
+  outlines instead of wide charts. Controls share one look: fields are an
+  underline (`.field`, `.with-glass` for a search field), and buttons and
+  button-like links (pagers, letters, contents, the trees' index) are plain
+  gold words with no outline; boxes are kept for content only.
 - `trees.js`: zoom, the details panel (it borrows entries from people.html),
   the name finder, and lighting up a person linked to by `#t-`, `#c-` or `#l-`.
 - `kali-yuga.html`: the timer, with its own inline styles and script; see the
