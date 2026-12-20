@@ -12,7 +12,9 @@
  *     (8.7.3 is tagged 8.8.3, and 3.31.22–48 are tagged 3.32) goes with the
  *     chapter it stands in;
  *   - a verse split in two (5.17.17_1 and _2) is joined;
- *   - a half-line typed twice in a row is kept once.
+ *   - a half-line typed twice in a row is kept once;
+ *   - a long ṝ lost from a noun like pitṛ, leaving a hyphen (pit-n, n-ṇāṃ,
+ *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back.
  *
  * Otherwise the numbers are GRETIL's: where it skips a number, so does the
  * reader, and where it gives two verses one number, both are kept, the second
@@ -48,6 +50,8 @@ const TAG = /\s*(?:\/\/|\/\d\/)\s*BhP_(\d\d)\.(\d\d)\.(\d\d\d)(?:_(\d))?\*?\s*\/
 
 /* A line as it will be shown: the metre's marks ($ % # between quarters, & and
    \ at the end of a half) and the daṇḍas go, since the page sets its own. */
+/* pit-n -> pitṝn: GRETIL lost the ṝ of these ṛ-stems in places, leaving a hyphen before the ending. */
+const LOST_RR = /(?:(?<![a-zāīūṛḷṃḥṅñṭḍṇśṣ])n|pit|bhrāt|duhit|napt|svas)-(?=ṇā|ṃs|ḥ|[nr](?![a-zāīūṛḷṝṃḥṅñṭḍṇśṣ]))/g;
 const clean = (s) => s
     .replace(/[$%#]/g, " ")
     .replace(/[&\\]\s*$/, "")
@@ -90,6 +94,10 @@ for (const raw of plain.split("\n")) {
     // drop a half-line typed twice in a row
     const kept = lines.filter((l, i) => l && l !== lines[i - 1]);
     if (kept.length < lines.filter(Boolean).length) { log.push(`dropped a repeated half-line in ${s}.${c}.${v}`); mended++; }
+    kept.forEach((l, i) => {
+        const fixed = l.replace(LOST_RR, (m) => m.slice(0, -1) + "ṝ");
+        if (fixed !== l) { kept[i] = fixed; log.push(`restored ṝ in ${s}.${c}.${v}`); mended++; }
+    });
     const prev = chapter.verses[chapter.verses.length - 1];
     if (part === 2 && prev && prev.v === String(v)) {
         prev.l.push(...kept);
