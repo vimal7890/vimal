@@ -279,3 +279,21 @@ ${introBlock("ramanuja")}
     }
     return pages;
 }
+
+/** Rows for the site search: [kind, name, Devanagari, other names, description, url, more words].
+ *  Chapters ("c") and verses ("v"); the verse's IAST goes in "more words" so a
+ *  Sanskrit word finds it in Roman letters. */
+export function gitaSearchRows() {
+    const chapters = read("verses.json").chapters;
+    const besant = read("besant.json");
+    const rows = [];
+    for (const ch of chapters) {
+        rows.push(["c", `Bhagavad Gītā, chapter ${ch.n}: ${NAMES[ch.n - 1][1]}`, NAMES[ch.n - 1][0], "", `${ch.title}. ${ch.verses.length} verses.`, `gita/${ch.n}/index.html`, ""]);
+        for (const vs of ch.verses) {
+            const b = besant[`${ch.n}.${vs.v}`];
+            const en = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ");
+            rows.push(["v", `Bhagavad Gītā ${ch.n}.${vs.v}`, vs.sa[0], "", en.length > 240 ? en.slice(0, 240).replace(/\s\S*$/, "") + "…" : en, `gita/${ch.n}/${vs.v}.html`, vs.sa.map((l) => toIAST(l)).join(" ")]);
+        }
+    }
+    return rows;
+}

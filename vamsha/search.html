@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search · Vaṃśa</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+    <!-- seo:start -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
+    <meta name="description" content="Search Vaṃśa: the people of the family trees, the works of the corpus, and every verse of the Bhagavad Gītā.">
+    <link rel="canonical" href="https://vimal.my/vamsha/search">
+    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Search · Vaṃśa">
+    <meta property="og:description" content="Search Vaṃśa: the people of the family trees, the works of the corpus, and every verse of the Bhagavad Gītā.">
+    <meta property="og:url" content="https://vimal.my/vamsha/search">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#000066">
+    <!-- seo:end -->
+</head>
+<body>
+    <!-- header:start -->
+    <header class="top">
+        <a class="brand" href="index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
+        <p class="tagline">The Corpus and Family Trees of Hinduism</p>
+        <nav class="menu" aria-label="Site">
+            <ul>
+                <li><a href="works.html">Corpus</a></li>
+                <li><a href="gita/index.html">Bhagavad Gītā</a></li>
+                <li><a href="family-trees.html">Family Trees</a></li>
+                <li><a href="people.html">Directory</a></li>
+                <li><a href="kali-yuga.html">Kali Yuga Tracker</a></li>
+                <li><a href="attributions.html">Attributions</a></li>
+                <li class="menu-search">
+                    <form class="site-search" role="search" action="search.html">
+                        <label class="visually-hidden" for="site-q">Search texts and people</label>
+                        <input id="site-q" name="q" type="search" placeholder="Search texts and people…" autocomplete="off" spellcheck="false">
+                        <button type="submit" class="visually-hidden">Search</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <script src="search.js" defer></script>
+    <!-- header:end -->
+    <main class="page search-page">
+        <h1>Search</h1>
+        <form class="search-big" role="search" action="search.html">
+            <label class="visually-hidden" for="search-q">Search texts and people</label>
+            <input id="search-q" name="q" type="search" placeholder="A person, a work, a verse or a word…" autocomplete="off" spellcheck="false">
+            <button type="submit">Search</button>
+        </form>
+        <p class="lede">Names are found however they are spelt: Kṛṣṇa, Krsna or Krishna; and, when nothing matches, one letter off. Words from Besant's translation and the Sanskrit of each verse find the Gītā's verses.</p>
+        <div id="search-results" class="search-results" aria-live="polite">
+            <noscript><p>Search needs JavaScript. The <a href="people.html">Directory</a>, the <a href="works.html">Corpus</a> and the <a href="gita/index.html">Bhagavad Gītā</a> can be browsed without it.</p></noscript>
+        </div>
+    </main>
+    <!-- footer:start -->
+    <footer class="foot">
+        <p class="foot-attr"><a href="attributions.html">Attributions</a></p>
+    </footer>
+    <!-- footer:end -->
+</body>
+</html>
