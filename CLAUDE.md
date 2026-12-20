@@ -52,8 +52,10 @@ for him.
   paper, and its My Work card opens it in a new tab; one credit line at the
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
-- `vamsha/` — Vaṃśa, the works and family trees of Hinduism, with the Kali
-  Yuga timer (`vamsha/kali-yuga.html`, in English, Sanskrit and Tamil, with
+- `vamsha/` — Vaṃśa, the corpus and family trees of Hinduism, with the
+  Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
+  translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
+  stays non-commercial) and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does

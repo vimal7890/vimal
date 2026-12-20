@@ -1,0 +1,281 @@
+/* The Bhagavad Gītā reader: gita/index.html, a page per chapter (gita/<c>/index.html)
+ * and a page per verse (gita/<c>/<v>.html), all generated from data/gita/*.json
+ * (made by scripts/import-gita.mjs). scripts/build.mjs calls gitaPages() and writes
+ * or checks what it returns, as it does for the other generated blocks. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { toDevanagari, toIAST } from "./translit.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "data", "gita", f), "utf8"));
+
+/* The commentaries, in the order the options panel lists them. The Sanskrit texts are
+ * GRETIL's (CC BY-NC-SA 4.0); see attributions.html. */
+export const COMMENTARIES = [
+    { key: "sankara", name: "Śaṅkara", work: "Gītābhāṣya", school: "Advaita", gretil: "sa_bhagavadgItA-comm.xml", input: "Gaudiya Grantha Mandira", note: "the commentary ascribed to Śaṅkara; GRETIL's text covers chapters 1–17" },
+    { key: "ramanuja", name: "Rāmānuja", work: "Gītābhāṣya", school: "Viśiṣṭādvaita", gretil: "sa_rAmAnuja-bhagavadgItAbhASya.xml", input: "Sadanori Ishitobi" },
+    { key: "sridhara", name: "Śrīdhara Svāmī", work: "Subodhinī", school: "", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
+    { key: "madhusudana", name: "Madhusūdana Sarasvatī", work: "Gūḍhārthadīpikā", school: "Advaita", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira", note: "missing from GRETIL's text for most of chapters 1 and 18" },
+    { key: "visvanatha", name: "Viśvanātha Cakravartī", work: "Sārārthavarṣiṇī", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
+    { key: "baladeva", name: "Baladeva Vidyābhūṣaṇa", work: "Gītābhūṣaṇa", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
+];
+export const SHOW = [
+    { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
+    { key: "iast", label: "Transliteration", group: "The verse", on: true },
+    { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
+    ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: c.key === "sankara" })),
+];
+
+/* The chapter names as Besant's colophons print them. */
+const NAMES = [
+    ["अर्जुनविषादयोगः", "Arjunaviṣādayoga"], ["साङ्ख्ययोगः", "Sāṅkhyayoga"], ["कर्मयोगः", "Karmayoga"],
+    ["ज्ञानविभागयोगः", "Jñānavibhāgayoga"], ["संन्यासयोगः", "Saṃnyāsayoga"], ["अध्यात्मयोगः", "Adhyātmayoga"],
+    ["ज्ञानयोगः", "Jñānayoga"], ["अक्षरब्रह्मयोगः", "Akṣarabrahmayoga"], ["राजविद्याराजगुह्ययोगः", "Rājavidyārājaguhyayoga"],
+    ["विभूतियोगः", "Vibhūtiyoga"], ["विश्वरूपदर्शनयोगः", "Viśvarūpadarśanayoga"], ["भक्तियोगः", "Bhaktiyoga"],
+    ["क्षेत्रक्षेत्रज्ञविभागयोगः", "Kṣetrakṣetrajñavibhāgayoga"], ["गुणत्रयविभागयोगः", "Guṇatrayavibhāgayoga"],
+    ["पुरुषोत्तमयोगः", "Puruṣottamayoga"], ["दैवासुरसम्पद्विभागयोगः", "Daivāsurasampadvibhāgayoga"],
+    ["श्रद्धात्रयविभागयोगः", "Śraddhātrayavibhāgayoga"], ["संन्यासयोगः", "Saṃnyāsayoga"],
+];
+const DEV = "०१२३४५६७८९";
+const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
+
+export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) {
+    const chapters = read("verses.json").chapters;
+    const besant = read("besant.json");
+    const audio = read("audio.json");
+    const comm = Object.fromEntries(COMMENTARIES.map((c) => [c.key, read(`${c.key}.json`)]));
+    const counts = chapters.map((c) => c.verses.length);
+    const pages = {};
+
+    const order = [];
+    for (const c of chapters) for (const v of c.verses) order.push([c.n, v.v]);
+    const at = new Map(order.map(([c, v], i) => [`${c}.${v}`, i]));
+
+    const page = (file, { title, description, current, body, bodyClass = "" }) => {
+        const up = "../".repeat(file.split("/").length - 1);
+        const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
+        return [
+            `<!DOCTYPE html>`,
+            `<html lang="en">`,
+            `<head>`,
+            `    <meta charset="UTF-8">`,
+            `    <meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+            `    <title>${esc(title)}</title>`,
+            `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
+            `    <link rel="stylesheet" href="${up}site.css">`,
+            ind(seoLines(file, title, description), 4),
+            `    <script src="${up}gita.js" defer></script>`,
+            `</head>`,
+            `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
+            ind(headerLines(file, current), 4),
+            body,
+            ind(footerLines(file), 4),
+            `</body>`,
+            `</html>`,
+            ``,
+        ].join("\n");
+    };
+
+    /* ---- pieces ---- */
+    const paras = (iast) => iast.split(/\n\n+/).map((p) => {
+        const lines = p.split("\n").map((l) => esc(toDevanagari(l.trim()))).filter(Boolean);
+        return lines.length > 1 ? `<p class="q">${lines.join("<br>")}</p>` : `<p>${lines[0] || ""}</p>`;
+    }).join("\n");
+    const besantText = (rec, id) => {
+        const body = rec.text.split(/\n\n+/).map((p) => `<p>${esc(p).replace(/\[(\d+)\]/g, (m, n) => `<sup><a href="#${id}-n${n}" id="${id}-r${n}">${n}</a></sup>`)}</p>`).join("\n");
+        const notes = rec.notes.length
+            ? `\n<ol class="notes">${rec.notes.map((n, i) => `<li id="${id}-n${i + 1}">${esc(n)} <a href="#${id}-r${i + 1}" aria-label="Back to the text">↩</a></li>`).join("")}</ol>`
+            : "";
+        return body + notes;
+    };
+    const verseLink = (c, v, label) => `<a href="${c === this_c ? "" : `../${c}/`}${v}.html">${label}</a>`;
+    let this_c = 0;
+
+    const showPanel = () => {
+        const groups = [...new Set(SHOW.map((s) => s.group))];
+        return [
+            `<details class="show">`,
+            `    <summary>Choose what to show</summary>`,
+            `    <div class="show-form" role="group" aria-label="What to show">`,
+            ...groups.map((g) => [
+                `        <fieldset>`,
+                `            <legend>${g}</legend>`,
+                ...SHOW.filter((s) => s.group === g).map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
+                `        </fieldset>`,
+            ].join("\n")),
+            `    </div>`,
+            `</details>`,
+        ].join("\n");
+    };
+    const jump = (c, v) => `<div class="jump" role="group" data-counts="${counts.join(",")}" data-chapter="${c}" data-verse="${v || ""}" aria-label="Go to a verse" hidden>
+    <label>Chapter <select name="c"></select></label>
+    <label>Verse <select name="v"></select></label>
+</div>`;
+
+    /* ---- verse pages ---- */
+    for (const ch of chapters) {
+        this_c = ch.n;
+        for (const vs of ch.verses) {
+            const c = ch.n, v = vs.v, id = `${c}.${v}`;
+            const i = at.get(id);
+            const prev = order[i - 1], next = order[i + 1];
+            const link = (cv, rel, arrow) => cv
+                ? `<a class="${rel}" rel="${rel}" href="${cv[0] === c ? "" : `../${cv[0]}/`}${cv[1]}.html">${rel === "prev" ? "← " : ""}${cv[0]}.${cv[1]}${rel === "next" ? " →" : ""}</a>`
+                : `<span class="${rel}"></span>`;
+            const pager = `<nav class="pager" aria-label="Verses">${link(prev, "prev")}<a class="up" href="index.html">Chapter ${c}</a>${link(next, "next")}</nav>`;
+            const b = besant[id];
+            const blocks = [];
+            blocks.push([
+                `<section class="text" data-show="besant" aria-labelledby="h-besant">`,
+                `    <h2 id="h-besant">English translation <span class="by">Annie Besant, 1922</span></h2>`,
+                b.from !== b.to ? `    <p class="range">Verses ${c}.${b.from}–${b.to}, translated together</p>` : "",
+                b.speaker ? `    <p class="speaker">${esc(b.speaker)}</p>` : "",
+                besantText(b, "besant"),
+                `    <p class="lic">Public domain. Text from <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)/Discourse_${c}">Wikisource</a>.</p>`,
+                `</section>`,
+            ].filter(Boolean).join("\n"));
+            for (const cm of COMMENTARIES) {
+                const rec = comm[cm.key][id];
+                let inner;
+                if (!rec) {
+                    const why = cm.key === "sankara" && c === 18 ? "GRETIL's text of this commentary ends with chapter 17." : "No comment on this verse in GRETIL's text.";
+                    inner = `<p class="none">${why}</p>`;
+                } else if (rec.to - rec.from + 1 > 8 && v !== rec.to) {
+                    inner = `<p class="none">${cm.name} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`;
+                } else {
+                    inner = (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "")
+                        + `<div class="comm" lang="sa">\n${paras(rec.text)}\n</div>`;
+                }
+                blocks.push([
+                    `<section class="text" data-show="${cm.key}" aria-labelledby="h-${cm.key}">`,
+                    `    <h2 id="h-${cm.key}">${esc(cm.name)} <span class="by">${esc(cm.work)}</span></h2>`,
+                    inner,
+                    `    <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>`,
+                    `</section>`,
+                ].join("\n"));
+            }
+            const sa = [
+                vs.speaker ? `<p class="speaker" lang="sa">${esc(vs.speaker)}</p>` : "",
+                `<p class="sloka" lang="sa">${vs.sa.map(esc).join("<br>")}</p>`,
+            ].filter(Boolean).join("\n");
+            const iast = [
+                vs.speaker ? `<p class="speaker">${esc(toIAST(vs.speaker))}</p>` : "",
+                `<p class="sloka">${vs.sa.map((l) => esc(toIAST(l))).join("<br>")}</p>`,
+            ].filter(Boolean).join("\n");
+            const snippet = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ").slice(0, 150).replace(/\s\S*$/, "") + "…";
+            const body = `<main class="page reader">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter ${c}: ${esc(NAMES[c - 1][1])}</a> › Verse ${v}</nav>
+<div class="reader-grid">
+<aside class="reader-side">
+${showPanel()}
+${jump(c, v)}
+<p class="side-links"><a href="index.html">All verses of chapter ${c}</a><br><a href="../../attributions.html#gita">Attributions</a></p>
+</aside>
+<article class="reader-main">
+<header class="verse-head">
+<h1>Bhagavad Gītā <span class="ref">${c}.${v}</span> <span class="ref-sa" lang="sa">${devNum(c)}.${devNum(v)}</span></h1>
+${pager}
+</header>
+<section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
+${sa}
+</section>
+<section class="verse verse-iast" data-show="iast" lang="sa-Latn" aria-label="The verse in transliteration">
+${iast}
+</section>
+<div class="texts">
+${blocks.join("\n")}
+</div>
+${pager.replace('aria-label="Verses"', 'aria-label="Verses, again"')}
+</article>
+</div>
+</main>`;
+            pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
+                title: `Bhagavad Gītā ${id} · Vaṃśa`,
+                description: `Bhagavad Gītā ${id} in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
+                current: "gita/index.html",
+                body,
+                bodyClass: "reader-page",
+            });
+        }
+    }
+
+    /* ---- chapter pages ---- */
+    for (const ch of chapters) {
+        const c = ch.n, a = audio.chapters[String(c)];
+        const items = ch.verses.map((vs) => {
+            const b = besant[`${c}.${vs.v}`];
+            const en = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ");
+            return `<li><a href="${vs.v}.html"><span class="n">${c}.${vs.v}</span> <span class="first" lang="sa">${esc(vs.sa[0])}</span> <span class="en">${esc(en.length > 110 ? en.slice(0, 110).replace(/\s\S*$/, "") + "…" : en)}</span></a></li>`;
+        }).join("\n");
+        const prevC = c > 1 ? `<a class="prev" rel="prev" href="../${c - 1}/index.html">← Chapter ${c - 1}</a>` : `<span class="prev"></span>`;
+        const nextC = c < 18 ? `<a class="next" rel="next" href="../${c + 1}/index.html">Chapter ${c + 1} →</a>` : `<span class="next"></span>`;
+        const body = `<main class="page chapter-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › Chapter ${c}</nav>
+<h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
+<p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
+<nav class="pager" aria-label="Chapters">${prevC}<a class="up" href="${1}.html">Begin reading</a>${nextC}</nav>
+<section class="listen" aria-labelledby="h-listen">
+<h2 id="h-listen">Listen</h2>
+<p>Chapter ${c} of Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read for LibriVox by ${esc(a.reader)} (${esc(a.length)}). It follows Arnold's English, not the Sanskrit verse by verse.</p>
+<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
+<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>, from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>.</p>
+</section>
+<ol class="verse-list">
+${items}
+</ol>
+${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : ""}
+</main>`;
+        pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
+            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Vaṃśa`,
+            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation, six Sanskrit commentaries, and Arnold's translation read aloud.`,
+            current: "gita/index.html",
+            body,
+        });
+    }
+
+    /* ---- the index ---- */
+    {
+        const cards = chapters.map((ch) => `<li><a href="${ch.n}/index.html"><span class="n">${ch.n}</span> <span class="name-sa" lang="sa">${esc(NAMES[ch.n - 1][0])}</span> <span class="name">${esc(NAMES[ch.n - 1][1])}</span> <span class="en">${esc(ch.title)}</span> <span class="count">${ch.verses.length} verses</span></a></li>`).join("\n");
+        const total = counts.reduce((a, b) => a + b, 0);
+        const a0 = audio.chapters["0"];
+        const intros = read("intros.json");
+        const introBlock = (key) => {
+            const cm = COMMENTARIES.find((c) => c.key === key);
+            return `<details class="text intro" lang="en">
+<summary><h3>${esc(cm.name)} <span class="by">the introduction to his ${esc(cm.work)}</span></h3></summary>
+<div class="comm" lang="sa">
+${paras(intros[key])}
+</div>
+<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</details>`;
+        };
+        const body = `<main class="page gita-index">
+<h1>Bhagavad Gītā <span class="name-sa" lang="sa">श्रीमद्भगवद्गीता</span></h1>
+<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters. Each verse here has its Sanskrit, a transliteration, Annie Besant's English translation, and the Sanskrit commentaries of ${COMMENTARIES.map((c) => c.name).slice(0, -1).join(", ")} and ${COMMENTARIES[COMMENTARIES.length - 1].name}. Choose which to show on any verse; the choice is remembered.</p>
+<nav class="pager" aria-label="Start"><span class="prev"></span><a class="up" href="1/1.html">Begin with 1.1</a><span class="next"></span></nav>
+<ol class="chapter-list">
+${cards}
+</ol>
+<section class="intros" aria-labelledby="h-intros">
+<h2 id="h-intros">The commentators' introductions</h2>
+<p>Before the first verse, Śaṅkara and Rāmānuja each set out what the Gītā is for. Open either to read it in Sanskrit.</p>
+${introBlock("sankara")}
+${introBlock("ramanuja")}
+</section>
+<section class="listen" aria-labelledby="h-listen">
+<h2 id="h-listen">Listen</h2>
+<p>Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read in full for LibriVox; each chapter page has its own part. The introductory note is read by ${esc(a0.reader)} (${esc(a0.length)}).</p>
+<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a0.file}"></audio>
+<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>. A chanting of the Sanskrit with a licence that allows it here has not been found yet; see <a href="../attributions.html#gita">Attributions</a>.</p>
+</section>
+</main>`;
+        pages["gita/index.html"] = page("gita/index.html", {
+            title: "Bhagavad Gītā · Vaṃśa",
+            description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
+            current: "gita/index.html",
+            body,
+        });
+    }
+    return pages;
+}

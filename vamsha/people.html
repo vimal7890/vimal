@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who's who · Vaṃśa</title>
+    <title>Directory · Vaṃśa</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="site.css">
     <!-- seo:start -->
@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://vimal.my/vamsha/people">
     <meta property="og:site_name" content="Vaṃśa">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Who's who · Vaṃśa">
+    <meta property="og:title" content="Directory · Vaṃśa">
     <meta property="og:description" content="Everyone in the family trees, from Brahmā to Janamejaya: parents, marriages, children, the works linked to them, and the chapters that say so.">
     <meta property="og:url" content="https://vimal.my/vamsha/people">
     <meta name="twitter:card" content="summary">
@@ -23,23 +23,26 @@
     <!-- header:start -->
     <header class="top">
         <a class="brand" href="index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">The works and family trees of Hinduism</p>
+        <p class="tagline">The Corpus and Family Trees of Hinduism</p>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="works.html">The works</a></li>
-                <li><a href="family-trees.html">Family trees</a></li>
-                <li><a href="people.html" aria-current="page">Who's who</a></li>
-                <li><a href="kali-yuga.html">Kali Yuga</a></li>
+                <li><a href="works.html">Corpus</a></li>
+                <li><a href="gita/index.html">Bhagavad Gītā</a></li>
+                <li><a href="family-trees.html">Family Trees</a></li>
+                <li><a href="people.html" aria-current="page">Directory</a></li>
+                <li><a href="kali-yuga.html">Kali Yuga Tracker</a></li>
+                <li><a href="attributions.html">Attributions</a></li>
             </ul>
         </nav>
     </header>
     <!-- header:end -->
     <main class="page">
-        <h1>Who's who</h1>
+        <h1>Directory</h1>
         <p class="lede">Everyone in the family trees, A to Z, with what the sources say about them.</p>
         <form class="find" role="search" hidden>
             <label class="visually-hidden" for="filter">Filter the list</label>
             <input id="filter" type="search" placeholder="Filter by name…" autocomplete="off">
+            <p class="find-note" aria-live="polite"></p>
             <button type="submit" class="visually-hidden">Filter</button>
         </form>
         <!-- people:start -->
@@ -68,23 +71,74 @@
     </main>
     <!-- footer:start -->
     <footer class="foot">
-        <p>Made by <a href="https://vimal.my">Vimal Vivegananda</a>. Every family line is sourced; see <a href="people.html#sources">the sources</a>.</p>
+        <p class="foot-attr"><a href="attributions.html">Attributions</a></p>
     </footer>
     <!-- footer:end -->
 <script>
-/* Narrow the list as you type, ignoring accents: "krsna" finds Kṛṣṇa. */
+/* Narrow the list as you type. A name is found however it is spelt: with or
+   without its accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
+   Bheeshma, Laxman), or, when nothing matches, one letter off (Krihsna). */
 (function () {
     var form = document.querySelector('.find');
     var input = document.getElementById('filter');
-    var fold = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var note = form.querySelector('.find-note');
+    var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
+    /* the letters alone: Kṛṣṇa → krsna */
+    var bare = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    /* the usual English spelling: Kṛṣṇa → krishna, Śiva → shiva, Candra → chandra */
+    var english = function (s) {
+        return s.normalize('NFC').toLowerCase()
+            .replace(/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/g, function (c) { return EN[c]; })
+            .replace(/c(?!h)/g, 'ch');
+    };
+    /* read the same on both sides: doubled vowels are long ones, w is v, x is kṣ */
+    var plain = function (s) {
+        return s.replace(/aa/g, 'a').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u')
+            .replace(/w/g, 'v').replace(/x/g, 'ksh').replace(/[^a-z\u0900-\u097f]+/g, ' ').trim();
+    };
+    /* Is q within one letter (wrong, missing, extra, or two swapped) of part of text? */
+    function near(q, text) {
+        var m = q.length, i, j, a = [], b = [], c = [], t;
+        for (j = 0; j <= m; j++) b[j] = j;
+        for (i = 1; i <= text.length; i++) {
+            c[0] = 0; // a match may start anywhere in the name
+            for (j = 1; j <= m; j++) {
+                c[j] = Math.min(b[j] + 1, c[j - 1] + 1, b[j - 1] + (text[i - 1] === q[j - 1] ? 0 : 1));
+                if (i > 1 && j > 1 && text[i - 1] === q[j - 2] && text[i - 2] === q[j - 1]) c[j] = Math.min(c[j], a[j - 2] + 1);
+            }
+            if (c[m] <= 1) return true;
+            t = a; a = b; b = c; c = t;
+        }
+        return false;
+    }
     var entries = [].slice.call(document.querySelectorAll('.who'));
-    var keys = entries.map(function (e) { return fold(e.querySelector('h3').textContent + ' ' + (e.querySelector('.aka') || { textContent: '' }).textContent); });
+    var keys = entries.map(function (e) {
+        var h = e.querySelector('h3'), aka = e.querySelector('.aka');
+        var names = (h.firstChild ? h.firstChild.textContent : h.textContent) + ' ' +
+            (aka ? aka.textContent.replace(/^\s*also called\s*/i, '').replace(/\s+or\s+/g, ' ') : '');
+        return [plain(bare(names)), plain(english(names)), h.textContent.toLowerCase()];
+    });
     form.hidden = false;
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     input.addEventListener('input', function () {
-        var q = fold(input.value.trim());
-        entries.forEach(function (e, i) { e.hidden = q !== '' && keys[i].indexOf(q) === -1; });
+        var raw = input.value.trim().toLowerCase();
+        var q = plain(bare(raw));
+        var show = function (test) {
+            var n = 0;
+            entries.forEach(function (e, i) { e.hidden = !test(keys[i]); if (!e.hidden) n++; });
+            return n;
+        };
+        var found = 0, loose = false;
+        if (!raw) found = show(function () { return true; });
+        else {
+            found = show(function (k) { return (q && (k[0].indexOf(q) !== -1 || k[1].indexOf(q) !== -1)) || k[2].indexOf(raw) !== -1; });
+            if (!found && q.length >= 4) {
+                loose = true;
+                found = show(function (k) { return near(q, k[0]) || near(q, k[1]); });
+            }
+        }
         document.querySelectorAll('.letter').forEach(function (s) { s.hidden = !s.querySelector('.who:not([hidden])'); });
+        note.textContent = !raw ? '' : !found ? 'No one by that name.' : loose ? 'No exact match; these are one letter off.' : '';
     });
 })();
 </script>

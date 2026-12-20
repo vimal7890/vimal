@@ -63,6 +63,7 @@ jobs:
             --include-fragments
             --no-progress
             "./vamsha/*.html"
+            "./vamsha/gita/**/*.html"
           fail: true
 
   lighthouse:
