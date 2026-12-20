@@ -1,6 +1,6 @@
 /* The family trees page: zooming each tree, the details panel, finding a
    person, and lighting up a person someone has linked to. Without this
-   script the page still works: every name is a link to the who's who. */
+   script the page still works: every name is a link to the person's page. */
 (function () {
     var panel = document.getElementById('who-panel');
     var body = panel.querySelector('.who-body');
@@ -42,7 +42,7 @@
         centre();
     });
 
-    /* ---- The panel: a person's entry, borrowed from the who's who ---- */
+    /* ---- The panel: a person's entry, borrowed from the directory ---- */
     function load() {
         if (!people) {
             people = fetch('people.html').then(function (response) {
@@ -68,14 +68,14 @@
             body.appendChild(copy);
             var more = document.createElement('p');
             more.className = 'see';
-            more.innerHTML = '<a href="people.html#p-' + id + '">Open in the who\u2019s who</a>';
+            more.innerHTML = '<a href="people/' + id + '.html">Open their page</a>';
             body.appendChild(more);
             opener = from || opener;
             panel.hidden = false;
             panel.scrollTop = 0;
             closeButton.focus();
         }).catch(function () {
-            location.href = 'people.html#p-' + id;
+            location.href = 'people/' + id + '.html';
         });
     }
     function hide() {

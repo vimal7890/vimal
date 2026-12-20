@@ -80,7 +80,21 @@ included.
   pages that show them carry their licence line.
 - `people.html`: the directory. Its search matches names with or without
   accents, in the usual English spelling (Krishna, Shiva) and, when nothing
-  matches, one letter off.
+  matches, one letter off. Each name links to the person's own page.
+- `people/<id>.html` (generated, do not edit): a page for every person, from
+  `data/people.json` and the trees: the note, an infobox (Sanskrit, other names,
+  parents, marriages, children, brothers and sisters, teachers, pupils, abode,
+  trees), works and sources, and A to Z paging. Every link to a person (trees,
+  directory, works, search) goes there; in the trees a click still opens the
+  panel, whose last link opens the page.
+- `data/lives.json` (optional, keyed by person id): what a page adds beyond
+  the directory. `image` {file, w, h, alt, title, artist, date, licence,
+  source}: only a freely licensed picture, kept in `people-images/` as WebP,
+  credited on the page and in attributions.html. `abode` [{place, src}] and
+  `life` [{text, src}]: each claim cited like `src` in people.json, and only
+  what the cited chapter says.
+- `search.js`, `search.json` (generated) and `search.html`: the search box at
+  the end of the menu and its results page.
 - `site.css`: tokens (the blue and gold of bhagavad-gita.org), the starfield,
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts.
