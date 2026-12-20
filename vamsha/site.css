@@ -1470,6 +1470,11 @@ body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"] {
     display: none;
 }
 
+    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)) .verse-head h1,
+    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)) .jump {
+        display: none;
+    }
+
 .intros {
     margin-top: 24px;
 }
