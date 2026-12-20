@@ -31,8 +31,8 @@ export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
-    ...(HAS_SANKARA_EN ? [{ key: "sankara-en", label: "Śaṅkara, in English", group: "English translation", on: true }] : []),
-    ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: c.key === "sankara" })),
+    ...(HAS_SANKARA_EN ? [{ key: "sankara-en", label: "Śaṅkara, in English", group: "English commentaries", on: false }] : []),
+    ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
 ];
 
 /* The chapter names as Besant's colophons print them. */

@@ -1366,7 +1366,6 @@ a.chip:focus-visible,
 
 .verse-iast {
     margin-top: 10px;
-    background: transparent;
 }
 
 .verse-iast .sloka {
@@ -1748,10 +1747,10 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
 
 .attr-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
-    gap: 18px;
+    grid-template-columns: 1fr;
+    gap: 12px;
     align-items: start;
-    margin-top: 26px;
+    margin-top: 18px;
 }
 
 .attr-grid > section {
