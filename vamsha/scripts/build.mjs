@@ -529,7 +529,7 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     return [
         `<header class="top">`,
         `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span> <span class="brand-sa" lang="sa">वंश</span></a>`,
-        `    <p class="tagline">The Corpus and Family Trees of Hinduism</p>`,
+        `    <p class="tagline">A Wiki on Hinduism</p>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
         ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
