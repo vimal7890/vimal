@@ -297,6 +297,72 @@
             font-size: 0.85rem;
             font-style: normal;
         }
+        /* The verse can be heard, and each word is a way in. The words only look
+           pressable once the script is there to answer (.hears). */
+        .hear {
+            margin-top: 14px;
+            margin-bottom: 14px;
+        }
+        .hear button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px 7px 13px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: none;
+            color: var(--ink-strong);
+            font: inherit;
+            font-size: 0.9rem;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .hear button:hover,
+        .hear button[aria-pressed="true"] {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .hear button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .hear svg {
+            width: 0.7em;
+            height: 0.7em;
+            fill: currentColor;
+        }
+        .hear .halt,
+        .hear [aria-pressed="true"] .go {
+            display: none;
+        }
+        .hear [aria-pressed="true"] .halt {
+            display: inline;
+        }
+        .hears .w {
+            cursor: pointer;
+            transition: color 0.15s ease, opacity 0.15s ease;
+        }
+        .hears .w:hover,
+        .w.on {
+            color: var(--accent);
+        }
+        /* While it plays, the word being chanted stands out from the rest. */
+        .playing .w:not(.on) {
+            opacity: 0.5;
+        }
+        .verse .chanted {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        .chanted a {
+            color: inherit;
+        }
+        .chanted a:hover,
+        .chanted a:focus-visible {
+            color: var(--accent);
+        }
 
         .coords {
             display: inline-block;
@@ -322,7 +388,7 @@
             margin-top: 28px;
         }
     </style>
-    <noscript><style>.row { display: none; }</style></noscript>
+    <noscript><style>.row, .hear, .chanted { display: none; }</style></noscript>
     <!-- seo:start -->
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.">
@@ -445,15 +511,29 @@
 
         <section aria-labelledby="kali-began">
             <h2 id="kali-began"><span data-l="en">How the age began</span><span data-l="sa" lang="sa">युगारम्भः</span><span data-l="ta" lang="ta">யுகத்தின் தொடக்கம்</span></h2>
-            <blockquote class="verse">
-                <p class="shloka" lang="sa">यस्मिन् कृष्णो दिवं यातस्तस्मिन्नेव तदाहनि ।<br>प्रतिपन्नं कलियुगमिति प्राहुः पुराविदः ॥</p>
-                <p class="sounded" data-l="en" lang="sa-Latn">yasmin kṛṣṇo divaṁ yātas tasminn eva tadāhani<br>pratipannaṁ kali-yugam iti prāhuḥ purā-vidaḥ</p>
-                <p class="sounded" data-l="ta" lang="sa-Taml">யஸ்மின் க்ருஷ்ணோ திவம் யாதஸ் தஸ்மின்னேவ ததாஹனி<br>ப்ரதிபன்னம் கலியுகம் இதி ப்ராஹு: புராவித:</p>
+            <!-- The chant is one unaltered file of the whole chapter (see
+                 assets/audio/CREDITS.txt), and the script seeks within it. data-w
+                 numbers the verse's twelve words as they are chanted; a written
+                 word that joins several of them also carries data-to. -->
+            <blockquote class="verse" id="kali-verse">
+                <p class="shloka" lang="sa"><span class="w" data-w="1">यस्मिन्</span> <span class="w" data-w="2">कृष्णो</span> <span class="w" data-w="3">दिवं</span> <span class="w" data-w="4" data-to="6">यातस्तस्मिन्नेव</span> <span class="w" data-w="7">तदाहनि</span> ।<br><span class="w" data-w="8">प्रतिपन्नं</span> <span class="w" data-w="9" data-to="10">कलियुगमिति</span> <span class="w" data-w="11">प्राहुः</span> <span class="w" data-w="12">पुराविदः</span> ॥</p>
+                <p class="sounded" data-l="en" lang="sa-Latn"><span class="w" data-w="1">yasmin</span> <span class="w" data-w="2">kṛṣṇo</span> <span class="w" data-w="3">divaṁ</span> <span class="w" data-w="4">yātas</span> <span class="w" data-w="5">tasminn</span> <span class="w" data-w="6">eva</span> <span class="w" data-w="7">tadāhani</span><br><span class="w" data-w="8">pratipannaṁ</span> <span class="w" data-w="9">kali-yugam</span> <span class="w" data-w="10">iti</span> <span class="w" data-w="11">prāhuḥ</span> <span class="w" data-w="12">purā-vidaḥ</span></p>
+                <p class="sounded" data-l="ta" lang="sa-Taml"><span class="w" data-w="1">யஸ்மின்</span> <span class="w" data-w="2">க்ருஷ்ணோ</span> <span class="w" data-w="3">திவம்</span> <span class="w" data-w="4">யாதஸ்</span> <span class="w" data-w="5" data-to="6">தஸ்மின்னேவ</span> <span class="w" data-w="7">ததாஹனி</span><br><span class="w" data-w="8">ப்ரதிபன்னம்</span> <span class="w" data-w="9">கலியுகம்</span> <span class="w" data-w="10">இதி</span> <span class="w" data-w="11">ப்ராஹு:</span> <span class="w" data-w="12">புராவித:</span></p>
+                <p class="hear">
+                    <button type="button" id="kali-hear" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight">
+                        <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="go" d="M2 1l9 5-9 5z"/><path class="halt" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>
+                        <span data-l="en">Listen</span><span data-l="sa" lang="sa">शृणुत</span><span data-l="ta" lang="ta">கேளுங்கள்</span>
+                    </button>
+                </p>
                 <p data-l="en">“On the very day that Krishna departed for heaven, the Kali Yuga began: so say those who know the past.”</p>
                 <p data-l="ta" lang="ta">“கிருஷ்ணர் விண்ணுலகம் சென்ற அதே நாளில் கலியுகம் தொடங்கியது என்று பண்டைய வரலாற்றை அறிந்தவர்கள் கூறுகின்றனர்.”</p>
                 <cite data-l="en">Bhagavata Purana 12.2.33</cite>
                 <cite data-l="sa" lang="sa">श्रीमद्भागवतम् १२.२.३३</cite>
                 <cite data-l="ta" lang="ta">ஸ்ரீமத் பாகவதம் ௧௨.௨.௩௩</cite>
+                <p class="chanted" data-l="en">Chanted by Mrs. Manda Kulkarni. Source: <a href="https://archive.org/details/Shrimad-Bhagawat-Samhita-sanskrit" target="_blank" rel="noopener noreferrer">Shrimad Bhagawat Samhita</a> on the Internet Archive; licence: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 3.0</a>. Press any word to hear the verse from there.</p>
+                <p class="chanted" data-l="sa" lang="sa">पाठः — श्रीमती मन्दा कुलकर्णी। मूलम् — Internet Archive इत्यत्र <a href="https://archive.org/details/Shrimad-Bhagawat-Samhita-sanskrit" target="_blank" rel="noopener noreferrer">श्रीमद्भागवतसंहिता</a>; अनुज्ञापत्रम् — <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener noreferrer" lang="en">CC BY-NC-ND 3.0</a>। यं कमपि शब्दं स्पृशत, ततः आरभ्य श्लोकः श्रूयते।</p>
+                <p class="chanted" data-l="ta" lang="ta">ஓதியவர்: திருமதி மந்தா குல்கர்னி. மூலம்: Internet Archive-இல் உள்ள <a href="https://archive.org/details/Shrimad-Bhagawat-Samhita-sanskrit" target="_blank" rel="noopener noreferrer">ஸ்ரீமத் பாகவத ஸம்ஹிதை</a>; உரிமம்: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener noreferrer" lang="en">CC BY-NC-ND 3.0</a>. எந்தச் சொல்லைத் தொட்டாலும், அங்கிருந்து ஸ்லோகத்தைக் கேட்கலாம்.</p>
+                <audio id="kali-chant" preload="none" src="assets/audio/bhagavata-12-02-manda-kulkarni.mp3"></audio>
             </blockquote>
             <p data-l="en">The Puranas hold that the Kali Yuga began on the very day Shri Krishna left the earth. In the thirty-sixth year after the Kurukshetra war he sat in meditation beneath a pipal tree at Prabhasa, where a hunter named Jara took his foot for a deer and struck it with an arrow. Krishna then gave up this world and returned to his own abode, Vaikuntha. By the reckoning of the Surya Siddhanta, that was midnight on 18 February 3102 BCE.</p>
             <p data-l="sa" lang="sa">यस्मिन् दिने श्रीकृष्णः पृथिवीं त्यक्तवान्, तस्मिन् एव दिने कलियुगं प्रारब्धम् इति पुराणानि वदन्ति। कुरुक्षेत्रयुद्धात् परं षट्त्रिंशे वर्षे सः प्रभासक्षेत्रे अश्वत्थवृक्षस्य अधः ध्याने उपविष्टः आसीत्। तत्र जरा नाम व्याधः तस्य पादं मृगं मत्वा बाणेन अविध्यत्। ततः श्रीकृष्णः इमं लोकं त्यक्त्वा स्वं धाम वैकुण्ठं प्राविशत्। सूर्यसिद्धान्तस्य गणनानुसारं तत् क्रि.पू. ३१०२ तमे वर्षे फेब्रवरीमासस्य १८ दिनाङ्के अर्धरात्रे अभवत्।</p>
@@ -608,6 +688,104 @@
     run();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', fit);
+
+    /* The verse, chanted. The recording is the whole chapter in one file, which
+       its licence lets us share but not alter, so the verse is played by
+       seeking within it. STARTS are the seconds at which each of its twelve
+       words begins, read off the waveform. */
+    var STARTS = [457.74, 458.50, 459.25, 459.95, 460.84, 461.66, 462.22, 463.97, 465.19, 466.00, 466.87, 467.69];
+    var VERSE_ENDS = 469.10;
+    var LEAD = 0.05;                                        // begin a breath early
+    var chant = document.getElementById('kali-chant');
+    var hear = document.getElementById('kali-hear');
+    var verse = document.getElementById('kali-verse');
+    var words = verse.querySelectorAll('.w');
+    var want = null;                                        // where a seek is headed
+    var frame = 0;
+
+    /* Which of the twelve words holds this moment (0 before the first). */
+    function wordAt(t) {
+        var n = STARTS.length;
+        while (n > 0 && t < STARTS[n - 1]) n--;
+        return n;
+    }
+    function mark(n) {
+        var i, from, to;
+        for (i = 0; i < words.length; i++) {
+            from = +words[i].getAttribute('data-w');
+            to = +(words[i].getAttribute('data-to') || from);
+            words[i].classList.toggle('on', n >= from && n <= to);
+        }
+    }
+    /* Until the file is at the right place it stays silent, so a slow start
+       never plays the opening of the chapter instead. */
+    function seek(t) {
+        want = t;
+        chant.muted = chant.readyState < 1;
+        try { chant.currentTime = t; } catch (e) { /* not loaded yet: applied when it is */ }
+    }
+    function playFrom(n) {
+        var started;
+        seek(STARTS[n - 1] - LEAD);
+        started = chant.play();
+        if (started && started.catch) started.catch(function () { /* the press was withdrawn */ });
+    }
+    function rewind() {
+        chant.pause();
+        seek(STARTS[0] - LEAD);
+        mark(0);
+    }
+    function inVerse(t) {
+        return t > STARTS[0] - 1 && t < VERSE_ENDS;
+    }
+    /* Runs while the chant plays: light the word, stop at the end of the verse. */
+    function follow() {
+        var t = chant.currentTime;
+        if (inVerse(t)) {
+            chant.muted = false;
+            mark(wordAt(t));
+        } else if (!chant.muted) {
+            rewind();
+            return;
+        }
+        frame = requestAnimationFrame(follow);
+    }
+
+    chant.addEventListener('loadedmetadata', function () {
+        if (want !== null) chant.currentTime = want;
+    });
+    chant.addEventListener('play', function () {
+        verse.classList.add('playing');
+        hear.setAttribute('aria-pressed', 'true');
+        cancelAnimationFrame(frame);
+        follow();
+    });
+    chant.addEventListener('pause', function () {
+        verse.classList.remove('playing');
+        hear.setAttribute('aria-pressed', 'false');
+        cancelAnimationFrame(frame);
+    });
+    /* Frames stop in a hidden tab; this keeps the end of the verse the end. */
+    chant.addEventListener('timeupdate', function () {
+        if (!chant.paused && !chant.muted && !inVerse(chant.currentTime)) rewind();
+    });
+    hear.addEventListener('click', function () {
+        if (!chant.paused) chant.pause();
+        else if (inVerse(chant.currentTime) && chant.currentTime > STARTS[0]) chant.play();
+        else playFrom(1);
+    });
+    /* Left and right step through the words. */
+    hear.addEventListener('keydown', function (event) {
+        var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        playFrom(Math.min(STARTS.length, Math.max(1, wordAt(chant.currentTime) + step)));
+    });
+    verse.addEventListener('click', function (event) {
+        var w = event.target.closest('.w');
+        if (w) playFrom(+w.getAttribute('data-w'));
+    });
+    verse.classList.add('hears');
 })();
 </script>
 </body>
