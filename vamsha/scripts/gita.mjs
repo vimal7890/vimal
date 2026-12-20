@@ -194,7 +194,6 @@ export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) 
 <aside class="reader-side">
 ${showPanel()}
 ${jump(c, v)}
-<p class="side-links"><a href="index.html">All verses of chapter ${c}</a><br><a href="../../attributions.html#gita">Attributions</a></p>
 </aside>
 <article class="reader-main">
 <header class="verse-head">
@@ -210,7 +209,6 @@ ${iast}
 <div class="texts">
 ${blocks.join("\n")}
 </div>
-${pager.replace('aria-label="Verses"', 'aria-label="Verses, again"')}
 </article>
 </div>
 </main>`;
