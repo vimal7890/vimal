@@ -4,7 +4,7 @@ Guidance for Codex and other coding agents working in this repository.
 
 ## What this is
 
-Vaṃśa: the works and family trees of Hinduism, by Vimal Vivegananda. It is a
+Vaṃśa: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
 site of its own inside the vimal.my repository (vimal7890/vimal), in the
 `vamsha/` folder, and GitHub Pages serves it at https://vimal.my/vamsha/ with
 the rest of vimal.my. It has its own build, styles, header and sitemap;
@@ -24,7 +24,16 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 ```
 
 Run the build after any change to `data/` or to anything between marker
-comments. A new page must be added to `PAGES` in `scripts/build.mjs`.
+comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
+reads Corpus, Bhagavad Gītā, Family Trees, Directory, Kali Yuga Tracker,
+Attributions; the footer is one link, Attributions, and the Kali Yuga Tracker
+has no footer at all.
+
+The Gītā's data is made once, by hand, from downloaded sources:
+
+```bash
+node vamsha/scripts/import-gita.mjs SOURCE_DIR   # writes vamsha/data/gita/*.json; see the comment at its top
+```
 
 ## Publishing
 
@@ -46,12 +55,32 @@ included.
   The `_about` key in the file explains every field.
 - `data/works.json`: the catalogue, in sections and groups. `people` links a
   work to people by role.
-- `scripts/build.mjs`: the only tooling. Validates the data (unknown ids, two
+- `scripts/build.mjs`: the build. Validates the data (unknown ids, two
   fathers or mothers for anyone, people in no tree, missing sources), works out
   everyone's parents, spouses and children from the trees, and writes the trees,
-  the catalogue and the who's who into the pages between `<!-- trees -->`,
+  the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo`, `header` and `footer` blocks on every page.
+  `seo`, `header` and `footer` blocks on every page, and writes the Gītā reader.
+- `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
+  `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
+  chapter (`gita/<c>/index.html`, with the LibriVox reading of Arnold's
+  translation) and a page per verse (`gita/<c>/<v>.html`). Each verse page has
+  "Choose what to show" (the verse, the transliteration, Besant's translation,
+  six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
+  unticked. Verse numbers are Besant's (701 verses: he counts the extra verse at
+  the start of chapter 13).
+- `data/gita/`: made by `scripts/import-gita.mjs` from Besant's translation on
+  Wikisource (public domain) and GRETIL's commentaries (CC BY-NC-SA 4.0), kept
+  in IAST; `scripts/translit.mjs` turns them into Devanagari. The import matches
+  each commentary passage to Besant's verse by its words, and stops on anything
+  it cannot place. `audio.json` lists the LibriVox chapters and readers.
+- `attributions.html`: where everything comes from and on what terms, and what
+  was left out and why. Keep it up to date with any new source. Because the
+  commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
+  pages that show them carry their licence line.
+- `people.html`: the directory. Its search matches names with or without
+  accents, in the usual English spelling (Krishna, Shiva) and, when nothing
+  matches, one letter off.
 - `site.css`: tokens (the blue and gold of bhagavad-gita.org), the starfield,
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts.

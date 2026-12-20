@@ -5,12 +5,13 @@
  *
  *   <!-- seo:start/end -->      every page: description, canonical, Open Graph
  *   <!-- header:start/end -->   every page: the name, the tagline and the menu
- *   <!-- footer:start/end -->   every page: credit and sources link
+ *   <!-- footer:start/end -->   every page: the link to the attributions
  *   <!-- trees:start/end -->    family-trees.html: every tree
  *   <!-- works:start/end -->    works.html: the catalogue
- *   <!-- people:start/end -->   people.html: the who's who
+ *   <!-- people:start/end -->   people.html: the directory of people
  *
- * and regenerates sitemap.xml. Nothing outside the markers is touched.
+ * It also writes the Bhagavad Gītā reader (gita/**, from data/gita/*.json; see
+ * scripts/gita.mjs) and regenerates sitemap.xml. Nothing else is touched.
  *
  *   node scripts/build.mjs          # write the pages
  *   node scripts/build.mjs --check  # exit 1 if anything is out of date or the data is inconsistent (CI)
@@ -18,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitaPages } from "./gita.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -33,36 +35,43 @@ const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {
     "index.html": {
-        title: "Vaṃśa: the works and family trees of Hinduism",
+        title: "Vaṃśa: the corpus and family trees of Hinduism",
         description: "The scriptures of Hinduism and the family trees of its epics: the Kurus of the Mahābhārata, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, with sources for every line.",
     },
     "works.html": {
-        title: "The works · Vaṃśa",
+        title: "Corpus · Vaṃśa",
         description: "The scriptures of Hinduism, from the four Vedas and the Upaniṣads to the epics, the eighteen Purāṇas, the six schools and the Tamil hymns, with who composed, recited and heard each.",
         nav: "works.html",
     },
     "family-trees.html": {
-        title: "Family trees · Vaṃśa",
+        title: "Family Trees · Vaṃśa",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and Pāṇḍavas, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, Sītā's kings of Videha, and Vyāsa's line, each sourced chapter by chapter.",
         nav: "family-trees.html",
     },
     "people.html": {
-        title: "Who's who · Vaṃśa",
+        title: "Directory · Vaṃśa",
         description: "Everyone in the family trees, from Brahmā to Janamejaya: parents, marriages, children, the works linked to them, and the chapters that say so.",
         nav: "people.html",
     },
     "kali-yuga.html": {
-        title: "Kali Yuga Timer · Vaṃśa",
+        title: "Kali Yuga Tracker · Vaṃśa",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
+    },
+    "attributions.html": {
+        title: "Attributions · Vaṃśa",
+        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the Gītā's texts, translation and commentaries, the recordings and the fonts.",
+        nav: "attributions.html",
     },
 };
 
 const NAV = [
-    { href: "works.html", label: "The works" },
-    { href: "family-trees.html", label: "Family trees" },
-    { href: "people.html", label: "Who's who" },
-    { href: "kali-yuga.html", label: "Kali Yuga" },
+    { href: "works.html", label: "Corpus" },
+    { href: "gita/index.html", label: "Bhagavad Gītā" },
+    { href: "family-trees.html", label: "Family Trees" },
+    { href: "people.html", label: "Directory" },
+    { href: "kali-yuga.html", label: "Kali Yuga Tracker" },
+    { href: "attributions.html", label: "Attributions" },
 ];
 
 /* How citations are written in the data, and how they read on the page. */
@@ -472,42 +481,48 @@ function worksHTML() {
 
 /* ---- Shared blocks ------------------------------------------------------------ */
 
-function seoLines(file) {
-    const page = PAGES[file];
-    const canonical = file === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${file.replace(/\.html$/, "")}`;
+/** Canonical URLs are extensionless; a folder's index.html is the folder. */
+const canonicalFor = (file) => `${SITE_URL}/${file.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "")}`;
+/** "../" once for each folder a page is in, so links work from gita/<c>/<v>.html too. */
+const upFrom = (file) => "../".repeat(file.split("/").length - 1);
+
+function seoLines(file, title = PAGES[file].title, description = PAGES[file].description) {
+    const canonical = canonicalFor(file);
     return [
         `<link rel="preload" href="${FONT_URL}" as="font" type="font/otf" crossorigin>`,
-        `<meta name="description" content="${esc(page.description)}">`,
+        `<meta name="description" content="${esc(description)}">`,
         `<link rel="canonical" href="${canonical}">`,
         `<meta property="og:site_name" content="${SITE_NAME}">`,
         `<meta property="og:type" content="website">`,
-        `<meta property="og:title" content="${esc(page.title)}">`,
-        `<meta property="og:description" content="${esc(page.description)}">`,
+        `<meta property="og:title" content="${esc(title)}">`,
+        `<meta property="og:description" content="${esc(description)}">`,
         `<meta property="og:url" content="${canonical}">`,
         `<meta name="twitter:card" content="summary">`,
         `<meta name="theme-color" content="${THEME}">`,
     ];
 }
 
-function headerLines(file) {
-    const current = PAGES[file].nav;
+function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
+    const up = upFrom(file);
     return [
         `<header class="top">`,
-        `    <a class="brand" href="index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span> <span class="brand-sa" lang="sa">वंश</span></a>`,
-        `    <p class="tagline">The works and family trees of Hinduism</p>`,
+        `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span> <span class="brand-sa" lang="sa">वंश</span></a>`,
+        `    <p class="tagline">The Corpus and Family Trees of Hinduism</p>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
-        ...NAV.map((n) => `            <li><a href="${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
+        ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
         `        </ul>`,
         `    </nav>`,
         `</header>`,
     ];
 }
 
-function footerLines() {
+function footerLines(file) {
+    // the Kali Yuga Tracker carries no footer line; Attributions is in its menu
+    if (file === "kali-yuga.html") return [];
     return [
         `<footer class="foot">`,
-        `    <p>Made by <a href="https://vimal.my">Vimal Vivegananda</a>. Every family line is sourced; see <a href="people.html#sources">the sources</a>.</p>`,
+        `    <p class="foot-attr"><a href="${upFrom(file)}attributions.html"${file === "attributions.html" ? ` aria-current="page"` : ""}>Attributions</a></p>`,
         `</footer>`,
     ];
 }
@@ -540,7 +555,7 @@ for (const file of Object.keys(PAGES)) {
     const html = fs.readFileSync(filePath, "utf8");
     let next = stamp(html, "seo", seoLines(file), file);
     next = stamp(next, "header", headerLines(file), file);
-    next = stamp(next, "footer", footerLines(), file);
+    next = stamp(next, "footer", footerLines(file), file);
     for (const [marker, lines] of Object.entries(generated[file] || {})) next = stamp(next, marker, lines, file);
     const title = PAGES[file].title;
     next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -551,10 +566,27 @@ for (const file of Object.keys(PAGES)) {
 }
 for (const file of fs.readdirSync(root).filter((f) => f.endsWith(".html"))) if (!PAGES[file]) fail(`${file} is not in PAGES in scripts/build.mjs`);
 
+const gita = gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl: SITE_URL });
+for (const [file, html] of Object.entries(gita)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
+// a page under gita/ that the build no longer makes is stale
+const walkDir = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walkDir(path.join(dir, d.name)) : [path.join(dir, d.name)]));
+if (fs.existsSync(path.join(root, "gita"))) {
+    for (const f of walkDir(path.join(root, "gita"))) {
+        const rel = path.relative(root, f).split(path.sep).join("/");
+        if (!gita[rel]) fail(`${rel} is not made by the build any more: delete it`);
+    }
+}
+
 const sitemap = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...Object.keys(PAGES).map((f) => `  <url><loc>${f === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${f.replace(/\.html$/, "")}`}</loc></url>`),
+    ...[...Object.keys(PAGES), ...Object.keys(gita)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
     `</urlset>`,
     ``,
 ].join("\n");
@@ -572,6 +604,6 @@ const count = Object.keys(people).length;
 console.log(
     checkMode
         ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} works.`
-        : `Built ${Object.keys(PAGES).length} pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
+        : `Built ${Object.keys(PAGES).length} pages and ${Object.keys(gita).length} Gītā pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
 );
 if (checkMode && changed) process.exit(1);

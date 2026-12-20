@@ -1,6 +1,7 @@
 /* Vaṃśa: the shared stylesheet. Design tokens, the starfield, the header and
-   menu, and the components of each page: the works, the family trees and the
-   who's who. The Kali Yuga page keeps its own rules inline. */
+   menu, and the components of each page: the corpus, the family trees, the
+   directory, the Gītā reader and the attributions. Pages fill the screen, with
+   slim margins. The Kali Yuga Tracker keeps its own rules inline. */
 
 @font-face {
     font-family: 'Bagnard';
@@ -104,9 +105,7 @@ a:focus-visible {
 }
 
 .page {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: clamp(18px, 4vw, 32px) clamp(14px, 3.8vw, 24px) clamp(40px, 8vw, 72px);
+    padding: clamp(16px, 3vw, 28px) clamp(12px, 2.2vw, 32px) clamp(40px, 8vw, 72px);
 }
 
 h1 {
@@ -118,7 +117,7 @@ h1 {
 }
 
 .lede {
-    max-width: 40rem;
+    max-width: 60rem;
     margin: 10px auto 0;
     color: var(--muted);
     text-align: center;
@@ -181,9 +180,7 @@ h1 {
 }
 
 .foot {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 0 20px 40px;
+    padding: 0 clamp(12px, 2.2vw, 32px) 40px;
     color: var(--muted);
     font-size: 0.85rem;
     text-align: center;
@@ -191,6 +188,14 @@ h1 {
 
 .foot a {
     color: inherit;
+}
+
+.foot .foot-attr {
+    font-size: 1.25rem;
+}
+
+.foot .foot-attr a {
+    color: var(--ink-strong);
 }
 
 /* A hairline with a diamond at its centre. */
@@ -255,41 +260,6 @@ h1 {
 
 /* ---- Home ---------------------------------------------------------------- */
 
-.mala {
-    display: block;
-    width: clamp(130px, 38vw, 190px);
-    height: auto;
-    margin: 0 auto clamp(14px, 3vw, 22px);
-    overflow: visible;
-}
-
-.mala .beads {
-    fill: none;
-    stroke: #8d784c;
-    stroke-width: 2.8;
-    stroke-linecap: round;
-    stroke-dasharray: 0 4.88693;
-}
-
-.mala .told,
-.mala .guru {
-    fill: var(--ink-strong);
-}
-
-.mala .om {
-    fill: url(#home-gilt);
-    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ink-strong) 50%, transparent));
-}
-
-.mala .tassel {
-    stroke: var(--ink-strong);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-}
-
-.mala .now {
-    fill: var(--accent);
-}
 
 .doors {
     display: grid;
@@ -373,7 +343,7 @@ h1 {
 }
 
 .shelf .intro {
-    max-width: 46rem;
+    max-width: 64rem;
     margin-top: 10px;
 }
 
@@ -991,9 +961,21 @@ a.chip:focus-visible,
 
 .find {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
     margin-top: 18px;
+}
+
+.find-note {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.find-note:empty {
+    display: none;
 }
 
 .find input {
@@ -1010,7 +992,7 @@ a.chip:focus-visible,
     color: var(--muted);
 }
 
-/* ---- The who's who ---------------------------------------------------------- */
+/* ---- The directory ---------------------------------------------------------- */
 
 .letters a {
     display: inline-block;
@@ -1023,21 +1005,23 @@ a.chip:focus-visible,
     text-decoration: none;
 }
 
+/* The entries run on in columns, without dividers, so wide screens are used. */
 .letter {
     margin-top: 34px;
+    columns: 22rem;
+    column-gap: clamp(24px, 3vw, 48px);
 }
 
 .letter > h2 {
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--border);
+    column-span: all;
     color: var(--ink-strong);
     font-size: 1.5rem;
     font-weight: 400;
 }
 
 .who {
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(250, 229, 174, 0.12);
+    padding: 12px 0;
+    break-inside: avoid;
 }
 
 .who:target {
@@ -1124,4 +1108,474 @@ a.chip:focus-visible,
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* ---- The Gītā reader -------------------------------------------------------- */
+
+.crumbs {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.crumbs a {
+    color: inherit;
+}
+
+.reader-grid {
+    display: grid;
+    gap: 20px;
+    margin-top: 14px;
+}
+
+@media (min-width: 900px) {
+    .reader-grid {
+        grid-template-columns: 15.5rem minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .reader-side {
+        position: sticky;
+        top: 12px;
+    }
+}
+
+.reader-side {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+}
+
+.show,
+.text,
+.verse,
+.listen,
+.verse-list a,
+.chapter-list a,
+.attr-grid > section {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+}
+
+.show summary {
+    padding: 10px 14px;
+    color: var(--ink-strong);
+    cursor: pointer;
+}
+
+.show-form {
+    display: grid;
+    gap: 12px;
+    padding: 0 14px 12px;
+}
+
+.show-form fieldset {
+    display: grid;
+    gap: 4px;
+    border: 0;
+}
+
+.show-form legend {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.show-form label {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    cursor: pointer;
+}
+
+.show-form input {
+    accent-color: var(--ink-strong);
+}
+
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.jump[hidden] {
+    display: none;
+}
+
+.jump label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.jump select {
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+}
+
+.side-links {
+    font-size: 0.92rem;
+    line-height: 1.8;
+}
+
+.verse-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.verse-head h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    text-align: left;
+}
+
+.verse-head .ref-sa {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 0.7em;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pager a {
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-strong);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pager a:hover {
+    border-color: var(--ink-strong);
+}
+
+.reader-main > .pager,
+.chapter-page > .pager,
+.gita-index > .pager {
+    margin-top: 22px;
+}
+
+.verse {
+    margin-top: 18px;
+    padding: clamp(16px, 3vw, 28px);
+    text-align: center;
+}
+
+.verse .speaker {
+    color: var(--muted);
+}
+
+.verse .sloka {
+    color: var(--ink-strong);
+    font-size: clamp(1.35rem, 3.2vw, 2rem);
+    line-height: 1.7;
+}
+
+.verse-iast {
+    margin-top: 10px;
+    background: transparent;
+}
+
+.verse-iast .sloka {
+    color: var(--ink);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-style: italic;
+}
+
+/* Every text chosen sits side by side where the screen is wide enough. */
+.texts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-top: 18px;
+}
+
+.text {
+    padding: 16px 18px;
+}
+
+.text h2 {
+    color: var(--ink-strong);
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.text h2 .by {
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.text p {
+    margin-top: 8px;
+}
+
+.text .speaker,
+.text .none {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.text .range {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.text .lic {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.text .lic a {
+    color: inherit;
+}
+
+.text .notes {
+    margin: 10px 0 0 1.3em;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.comm {
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.comm .q {
+    padding-left: 1em;
+    color: var(--ink-strong);
+}
+
+/* What is unticked in "Choose what to show" is hidden; gita.js remembers it. */
+body:has(#show-sa:not(:checked)) [data-show="sa"],
+body:has(#show-iast:not(:checked)) [data-show="iast"],
+body:has(#show-besant:not(:checked)) [data-show="besant"],
+body:has(#show-sankara:not(:checked)) [data-show="sankara"],
+body:has(#show-ramanuja:not(:checked)) [data-show="ramanuja"],
+body:has(#show-sridhara:not(:checked)) [data-show="sridhara"],
+body:has(#show-madhusudana:not(:checked)) [data-show="madhusudana"],
+body:has(#show-visvanatha:not(:checked)) [data-show="visvanatha"],
+body:has(#show-baladeva:not(:checked)) [data-show="baladeva"] {
+    display: none;
+}
+
+.intros {
+    margin-top: 24px;
+}
+
+.intros > h2 {
+    color: var(--ink-strong);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.intros > p {
+    margin-top: 6px;
+}
+
+.intro {
+    margin-top: 10px;
+}
+
+.intro summary {
+    cursor: pointer;
+}
+
+.intro summary h3 {
+    display: inline;
+    color: var(--ink-strong);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.intro summary .by {
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.chapter-page h1 .name-sa,
+.gita-index h1 .name-sa {
+    display: block;
+    color: var(--muted);
+    font-size: 0.6em;
+}
+
+.listen {
+    margin-top: 24px;
+    padding: 16px 18px;
+}
+
+.listen h2 {
+    color: var(--ink-strong);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.listen p {
+    margin-top: 6px;
+}
+
+.listen audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.listen .lic {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.listen .lic a {
+    color: inherit;
+}
+
+.verse-list,
+.chapter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 10px;
+    margin-top: 22px;
+    list-style: none;
+}
+
+.verse-list a,
+.chapter-list a {
+    display: block;
+    height: 100%;
+    padding: 10px 14px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.verse-list a:hover,
+.chapter-list a:hover {
+    border-color: var(--ink-strong);
+}
+
+.verse-list .n,
+.chapter-list .n {
+    margin-right: 6px;
+    color: var(--ink-strong);
+}
+
+.verse-list .first,
+.chapter-list .name-sa {
+    display: block;
+    color: var(--ink-strong);
+}
+
+.verse-list .en,
+.chapter-list .en,
+.chapter-list .count {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.chapter-list .name {
+    font-style: italic;
+}
+
+.colophon {
+    margin-top: 30px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.colophon p + p {
+    margin-top: 6px;
+}
+
+/* ---- Attributions ----------------------------------------------------------- */
+
+.toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    list-style: none;
+}
+
+.toc a {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-strong);
+    text-decoration: none;
+}
+
+.attr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+    gap: 18px;
+    align-items: start;
+    margin-top: 26px;
+}
+
+.attr-grid > section {
+    padding: 18px 20px;
+}
+
+.attr-grid h2 {
+    color: var(--ink-strong);
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.attr-grid h3 {
+    margin-top: 16px;
+    color: var(--ink-strong);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.attr-grid p,
+.attr-grid ul,
+.attr-grid table {
+    margin-top: 8px;
+}
+
+.attr-grid ul {
+    padding-left: 1.2em;
+}
+
+table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+table.data th,
+table.data td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+table.data th {
+    color: var(--ink-strong);
+    font-weight: 400;
 }

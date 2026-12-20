@@ -12,13 +12,15 @@ teachers who hand a text down. The site follows both.
 - `index.html`: home
 - `works.html`: the catalogue of the scriptures
 - `family-trees.html`: six trees, from the beginnings of the two royal lines to the families of the epics
-- `people.html`: who's who, with parents, marriages, children, works and sources for everyone in the trees
-- `kali-yuga.html`: the Kali Yuga timer, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
+- `people.html`: the directory, with parents, marriages, children, works and sources for everyone in the trees
+- `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
+- `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
+- `attributions.html`: every source and its terms
 
 ## Building
 
 Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
-the who's who are generated from `data/*.json`:
+the directory and the Gītā reader are generated from `data/`:
 
 Vaṃśa lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:
@@ -34,7 +36,7 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at http://127.0.0.1:812
 The family lines come from Kisari Mohan Ganguli's translation of the
 Mahābhārata and Ralph T. H. Griffith's translation of the Rāmāyaṇa, both in
 the public domain, with the Bhāgavata Purāṇa for Kṛṣṇa's family. See the
-sources section of the who's who.
+sources section of the directory.
 
 The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
 Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its
