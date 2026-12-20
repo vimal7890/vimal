@@ -138,7 +138,7 @@
     /* ---- the search panel, opened from the magnifying glass ---- */
     var GLASS = '<svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
     var opener = document.querySelector('.search-open');
-    var dialog = null, input, list, tip, active = -1;
+    var dialog = null, input, list, active = -1;
     var row = function (it, i) {
         return '<li id="sd-opt-' + i + '" role="option" aria-selected="false"><a href="' + esc(it.url) + '" tabindex="-1">' +
             '<span class="r-top"><span class="r-name">' + esc(it.name) + '</span> ' +
@@ -156,7 +156,6 @@
     }
     function render() {
         var q = input.value.trim();
-        tip.hidden = !!q;
         if (!q) { list.hidden = true; list.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); mark(-1); return; }
         var r = search(q), shown = r.hits.slice(0, 8);
         var all = esc(new URL('search.html?q=' + encodeURIComponent(q), base).href);
@@ -180,12 +179,10 @@
             ' role="combobox" aria-autocomplete="list" aria-controls="sd-list" aria-expanded="false">' +
             '<button type="button" class="search-close" aria-label="Close search">Close</button></form>' +
             '<ul id="sd-list" class="search-list" role="listbox" aria-label="Results" hidden></ul>' +
-            '<p class="search-tip">Names are found however they are spelt: Krishna, Krsna or Kṛṣṇa, and one letter off. Try Bhishma, Sita, dharma or 2.47.</p>' +
             '<p class="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>';
         document.body.appendChild(dialog);
         input = dialog.querySelector('input');
         list = dialog.querySelector('.search-list');
-        tip = dialog.querySelector('.search-tip');
         input.addEventListener('input', function () { load().then(render); });
         input.addEventListener('keydown', function (e) {
             var n = list.hidden ? 0 : list.children.length;

@@ -66,7 +66,7 @@ const PAGES = {
     },
     "attributions.html": {
         title: "Attributions · Vaṃśa",
-        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā and the Bhāgavata, the recordings and the fonts.",
+        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā and the Bhāgavata, and the recordings.",
         nav: "attributions.html",
     },
 };

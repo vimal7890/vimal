@@ -2,7 +2,7 @@
    screens, fills the chapter and verse menus, and steps with the arrow keys.
    Without it the page still reads, with the default texts shown. */
 (function () {
-    var KEY = 'vamsha-gita-show';
+    var KEY = 'vamsha-gita-show-v2';
     var form = document.querySelector('.show-form');
     if (form) {
         var boxes = [].slice.call(form.querySelectorAll('input[type="checkbox"]'));
