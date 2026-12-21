@@ -20,18 +20,21 @@ export const COMMENTARIES = [
     { key: "visvanatha", name: "Viśvanātha Cakravartī", work: "Sārārthavarṣiṇī", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
     { key: "baladeva", name: "Baladeva Vidyābhūṣaṇa", work: "Gītābhūṣaṇa", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
 ];
-/* Śaṅkara's commentary in English, translated for the site by Claude (an AI model),
- * passage by passage, keyed "chapter.from-to" as in sankara.json, plus "intro".
- * Added by scripts/merge-sankara-en.mjs; empty until it has been made. */
-const SANKARA_EN_FILE = path.join(root, "data", "gita", "sankara-en.json");
-const SANKARA_EN = fs.existsSync(SANKARA_EN_FILE) ? JSON.parse(fs.readFileSync(SANKARA_EN_FILE, "utf8")).passages : {};
-const HAS_SANKARA_EN = Object.keys(SANKARA_EN).length > 0;
+/* The commentaries in English, translated for the site by Claude (an AI model),
+ * passage by passage: data/gita/<key>-en.json, keyed "chapter.from-to" as in <key>.json,
+ * plus "intro". Added by scripts/merge-commentary-en.mjs; a commentary without the file
+ * has no English yet. */
+const EN = Object.fromEntries(COMMENTARIES.map((c) => {
+    const file = path.join(root, "data", "gita", `${c.key}-en.json`);
+    return [c.key, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).passages : {}];
+}));
+const IN_ENGLISH = COMMENTARIES.filter((c) => Object.keys(EN[c.key]).length > 0);
 
 export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
-    ...(HAS_SANKARA_EN ? [{ key: "sankara-en", label: "Śaṅkara, in English", group: "English commentaries", on: false }] : []),
+    ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: `${c.name}, in English`, group: "English commentaries", on: false })),
     ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
 ];
 
@@ -48,7 +51,7 @@ const NAMES = [
 const DEV = "०१२३४५६७८९";
 const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
 
-export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) {
+export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const chapters = read("verses.json").chapters;
     const besant = read("besant.json");
     const audio = read("audio.json");
@@ -80,7 +83,6 @@ export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) 
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, current), 4),
             body,
-            ind(footerLines(file), 4),
             `</body>`,
             `</html>`,
             ``,
@@ -164,15 +166,15 @@ export function gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl }) 
                     `    <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>`,
                     `</section>`,
                 ].join("\n"));
-                // Śaṅkara in English, right after his Sanskrit, by the same rules for long passages
-                const en = cm.key === "sankara" && rec && SANKARA_EN[`${c}.${rec.from}-${rec.to}`];
+                // the commentary in English, right after its Sanskrit, by the same rules for long passages
+                const en = rec && EN[cm.key][`${c}.${rec.from}-${rec.to}`];
                 if (en) {
                     const body = rec.to - rec.from + 1 > 8 && v !== rec.to
-                        ? `<p class="none">Śaṅkara comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
+                        ? `<p class="none">${esc(cm.name)} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
                         : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
                     blocks.push([
-                        `<section class="text" data-show="sankara-en" aria-labelledby="h-sankara-en">`,
-                        `    <h2 id="h-sankara-en">Śaṅkara, in English <span class="by">Gītābhāṣya, translated by Claude</span></h2>`,
+                        `<section class="text" data-show="${cm.key}-en" aria-labelledby="h-${cm.key}-en">`,
+                        `    <h2 id="h-${cm.key}-en">${esc(cm.name)}, in English <span class="by">${esc(cm.work)}, translated by Claude</span></h2>`,
                         body,
                         `    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#gita">About the translation</a>.</p>`,
                         `</section>`,
@@ -272,10 +274,10 @@ ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${
 <div class="comm" lang="sa">
 ${paras(intros[key])}
 </div>
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>${key === "sankara" && SANKARA_EN.intro ? `
+<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>${EN[key].intro ? `
 <h4 class="intro-en-h">In English</h4>
 <div class="comm comm-en">
-${SANKARA_EN.intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
+${EN[key].intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
 </div>
 <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>` : ""}
 </details>`;

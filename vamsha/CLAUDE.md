@@ -26,8 +26,8 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
 reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Family Trees, Directory, Kali
-Yuga Tracker, Attributions, then the search glass; the footer is one link,
-Attributions, and the Kali Yuga Tracker has no footer at all.
+Yuga Tracker, Attributions, then the search glass. Pages have no footer:
+Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
 
@@ -35,6 +35,7 @@ The readers' data is made by hand, from downloaded sources:
 node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/*.json; see the comment at its top
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
+node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
 ```
 
 ## Publishing
@@ -62,7 +63,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo`, `header` and `footer` blocks on every page, and writes the Gītā reader.
+  `seo` and `header` blocks on every page, and writes the Gītā reader.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -72,11 +73,13 @@ included.
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
-  "Śaṅkara, in English" is a translation made for the site by Claude (an AI
-  model), `data/gita/sankara-en.json`, keyed chapter.from-to like
-  `sankara.json` plus `intro`, one string per Sanskrit paragraph; it is added
-  by `scripts/merge-sankara-en.mjs`, which refuses a passage whose paragraphs
-  do not match the Sanskrit.
+  The commentaries "in English" ("Śaṅkara, in English" and so on) are a
+  translation made for the site by Claude (an AI model), one file per
+  commentary, `data/gita/<key>-en.json`, keyed chapter.from-to like
+  `<key>.json` plus `intro`, one string per Sanskrit paragraph; each is added
+  by `scripts/merge-commentary-en.mjs KEY DIR`, which refuses a passage whose
+  paragraphs do not match the Sanskrit. A commentary appears in "Choose what
+  to show" in English once its file exists.
   Verse numbers are Besant's (701 verses: he counts the extra verse at the
   start of chapter 13).
 - `data/gita/`: made by `scripts/import-gita.mjs` from Besant's translation on

@@ -180,25 +180,6 @@ h1 {
     text-underline-offset: 0.35em;
 }
 
-.foot {
-    padding: 0 clamp(12px, 2.2vw, 32px) 40px;
-    color: var(--muted);
-    font-size: 0.85rem;
-    text-align: center;
-}
-
-.foot a {
-    color: inherit;
-}
-
-.foot .foot-attr {
-    font-size: 1.25rem;
-}
-
-.foot .foot-attr a {
-    color: var(--ink-strong);
-}
-
 /* A hairline with a diamond at its centre. */
 .rule {
     display: flex;
@@ -1466,7 +1447,12 @@ body:has(#show-sridhara:not(:checked)) [data-show="sridhara"],
 body:has(#show-madhusudana:not(:checked)) [data-show="madhusudana"],
 body:has(#show-visvanatha:not(:checked)) [data-show="visvanatha"],
 body:has(#show-baladeva:not(:checked)) [data-show="baladeva"],
-body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"] {
+body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"],
+body:has(#show-ramanuja-en:not(:checked)) [data-show="ramanuja-en"],
+body:has(#show-sridhara-en:not(:checked)) [data-show="sridhara-en"],
+body:has(#show-madhusudana-en:not(:checked)) [data-show="madhusudana-en"],
+body:has(#show-visvanatha-en:not(:checked)) [data-show="visvanatha-en"],
+body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
     display: none;
 }
 
