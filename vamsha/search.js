@@ -3,13 +3,14 @@
    search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
-   Bheeshma), typed in Devanagari, or, when nothing matches, one letter off. */
+   Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
+   The hymn index also resolves Ṛgveda references such as "rv 3.62.10". */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', r: 'Rāmāyaṇa', u: 'Upaniṣads', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', r: 'Rāmāyaṇa', u: 'Upaniṣad', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, r: 6, u: 7, g: 8 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', u: 'Upaniṣads', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', u: 'Upaniṣad', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, u: 8, g: 9 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -140,6 +141,18 @@
                 rverse.name = rname + '.' + (+rref[3]);
                 rverse.url = rsarga.url + '#v' + (+rref[3]);
                 hits = [{ it: rverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== rsarga; }));
+            }
+        }
+        // rigveda 3.62.10 (or rv 3.62.10) goes straight to that verse of the Ṛgveda
+        var qref = /^(?:rigveda|rgveda|rv)\s*(\d{1,2})\.(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (qref) {
+            var qname = 'Ṛgveda ' + (+qref[1]) + '.' + (+qref[2]);
+            var qsukta = items.filter(function (it) { return it.kind === 'q' && it.name === qname; })[0];
+            if (qsukta) {
+                var qverse = {}; for (var qk in qsukta) qverse[qk] = qsukta[qk];
+                qverse.name = qname + '.' + (+qref[3]);
+                qverse.url = qsukta.url + '#v' + (+qref[3]);
+                hits = [{ it: qverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== qsukta; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };
