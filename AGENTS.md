@@ -63,7 +63,8 @@ for him.
   edition, in Sanskrit and transliteration; the English translation is to
   follow), the Upaniṣads reader (`vamsha/upanisad/`, generated:
   nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
-  translation made for the site by Claude) and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
+  translation made for the site by Claude), the Pāli Canon (`vamsha/pali/`,
+  generated: all 36 books of the Tipiṭaka) and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does

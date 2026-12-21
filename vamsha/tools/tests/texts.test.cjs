@@ -11,7 +11,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await ctx.newPage();
     await p.goto(V + 'texts/index.html');
     const cards = await p.locator('.chapter-list li').count();
-    ok('All Texts lists every work and the seven readers', cards === works.length + 7, String(cards));
+    ok('All Texts lists every work and the eight readers', cards === works.length + 8, String(cards));
     ok('the menu fits on one line at 1280', await p.evaluate(() => new Set([...document.querySelectorAll('.menu > ul > li')].map((l) => Math.round(l.getBoundingClientRect().bottom / 20))).size === 1));
 
     // every work opens, with as many verses or chapters as its data has
