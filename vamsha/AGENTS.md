@@ -25,8 +25,8 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Upaniṣads, Family Trees,
-Directory, Kali Yuga Tracker, Attributions, then the search glass. Pages have no footer:
+reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Upaniṣads, Family
+Trees, Directory, Kali Yuga Tracker, Attributions, then the search glass. Pages have no footer:
 Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
@@ -38,6 +38,7 @@ node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English cha
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
 node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
+node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
 ```
 
 ## Publishing
@@ -65,7 +66,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the three readers.
+  `seo` and `header` blocks on every page, and writes the four readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -112,6 +113,19 @@ included.
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
   the recording's file for each chapter.
+- `ramayana/` (generated, do not edit): the Rāmāyaṇa reader, written by
+  `scripts/ramayana.mjs`: `ramayana/index.html`, a page per kāṇḍa
+  (`ramayana/<k>/index.html`) and a page per sarga (`ramayana/<k>/<s>.html`,
+  606 of them). A sarga page has every verse, anchored `#v<n>`, in Sanskrit
+  and transliteration; "Choose what to show" and the kāṇḍa, sarga and verse
+  menus are handled by `ramayana.js`, which remembers the choice under its own
+  key. The numbering is the Baroda critical edition's, which differs in places
+  from Griffith's (vulgate) numbering used by the family-tree citations. No
+  English translation or recording yet.
+- `data/ramayana/`: `text-N.json` per kāṇḍa, made by
+  `scripts/import-ramayana.mjs` from GRETIL's text (CC BY-NC-SA 4.0). The file
+  is clean (7 kāṇḍas, 606 sargas, 18,761 verses), so no mends are needed; the
+  import stops on a gap, a repeat or a wrong count.
 - `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
   `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
   Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
@@ -155,7 +169,8 @@ included.
   ends in a magnifying glass (top right on phones) that opens the search
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
-  also shows results as you type. A number (2.47) finds its verse.
+  also shows results as you type. A number (2.47) finds its verse, and
+  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa.
 - `site.css`: tokens (plain black on white, gold borders on the boxes),
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts. Controls share one look: fields are an

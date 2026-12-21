@@ -7,9 +7,9 @@
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', u: 'Upaniṣads', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', u: 'Upaniṣad', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, u: 6, g: 7 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', r: 'Rāmāyaṇa', u: 'Upaniṣads', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', r: 'Rāmāyaṇa', u: 'Upaniṣad', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, r: 6, u: 7, g: 8 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -128,6 +128,18 @@
                 verse.name = name + '.' + (+ref[3]);
                 verse.url = chap.url + '#v' + (+ref[3]);
                 hits = [{ it: verse, s: 200 }].concat(hits.filter(function (h) { return h.it !== chap; }));
+            }
+        }
+        // ramayana 1.1.1 (or rm 1.1.1) goes straight to that verse of the Rāmāyaṇa
+        var rref = /^(?:ramayana|valmiki\s+ramayana|rm)\s*(\d{1,2})\.(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (rref) {
+            var rname = 'Rāmāyaṇa ' + (+rref[1]) + '.' + (+rref[2]);
+            var rsarga = items.filter(function (it) { return it.kind === 'r' && it.name === rname; })[0];
+            if (rsarga) {
+                var rverse = {}; for (var rk in rsarga) rverse[rk] = rsarga[rk];
+                rverse.name = rname + '.' + (+rref[3]);
+                rverse.url = rsarga.url + '#v' + (+rref[3]);
+                hits = [{ it: rverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== rsarga; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };
