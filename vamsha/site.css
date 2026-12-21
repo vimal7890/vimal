@@ -1577,6 +1577,70 @@ a.chip:focus-visible,
     color: var(--ink-strong);
 }
 
+/* Notes on the text: where the Sanskrit is doubtful, under the English. */
+.tnotes {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.tnotes h2,
+.tnotes h3,
+.tnotes h4 {
+    color: var(--ink-strong);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.tnotes ul {
+    margin: 6px 0 0 1.2em;
+}
+
+.tnotes li {
+    margin-top: 5px;
+    scroll-margin-top: 16px;
+}
+
+.tnotes li:target {
+    background: var(--tint);
+}
+
+.tnotes .w {
+    color: var(--ink-strong);
+}
+
+.text .tnotes-about,
+.tnotes-about {
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+.tnotes a,
+.nref {
+    color: inherit;
+}
+
+.nref {
+    color: var(--muted);
+    font-size: 0.72em;
+    vertical-align: super;
+    line-height: 1;
+}
+
+.notes-index {
+    margin-top: 10px;
+}
+
+.notes-index summary {
+    cursor: pointer;
+}
+
+.notes-index p {
+    margin-top: 6px;
+    line-height: 1.8;
+}
+
 /* What is unticked in "Choose what to show" is hidden; gita.js remembers it. */
 body:has(#show-sa:not(:checked)) [data-show="sa"],
 body:has(#show-iast:not(:checked)) [data-show="iast"],

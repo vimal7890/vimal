@@ -8,6 +8,7 @@
  *   <!-- trees:start/end -->    family-trees.html: every tree
  *   <!-- works:start/end -->    works.html: the catalogue
  *   <!-- people:start/end -->   people.html: the directory of people
+ *   <!-- notes:start/end -->    attributions.html: where the notes on the text are
  *
  * It also writes the readers: the Bhagavad Gītā (gita/**, from data/gita/*.json;
  * see scripts/gita.mjs), the Bhāgavata Purāṇa (bhagavata/**, scripts/bhagavata.mjs),
@@ -23,8 +24,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitaPages, gitaSearchRows } from "./gita.mjs";
+import { COMMENTARIES, gitaPages, gitaSearchRows } from "./gita.mjs";
 import { bhagavataPages, bhagavataSearchRows } from "./bhagavata.mjs";
+import { bhagavataNotes, checkNotes, gitaNotes, notesIndex } from "./notes.mjs";
 import { ramayanaPages, ramayanaSearchRows } from "./ramayana.mjs";
 import { rigvedaPages, rigvedaSearchRows } from "./rigveda.mjs";
 import { harivamshaPages, harivamshaSearchRows } from "./harivamsha.mjs";
@@ -719,7 +721,9 @@ const generated = {
     "family-trees.html": { trees: treesHTML() },
     "works.html": { works: worksHTML() },
     "people.html": { people: peopleHTML() },
+    "attributions.html": { notes: notesIndex(esc, COMMENTARIES) },
 };
+checkNotes({ chapters: bhagavataNotes(), commentaries: gitaNotes() }).forEach((m) => fail(`notes on the text: ${m}`));
 
 let changed = 0;
 for (const file of Object.keys(PAGES)) {

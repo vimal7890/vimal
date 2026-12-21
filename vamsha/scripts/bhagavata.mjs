@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { bhagavataNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -48,6 +49,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
     const books = loadBhagavata();
     const audio = read("audio.json");
     const pages = {};
+    const allNotes = bhagavataNotes();
     const allChapters = books.flatMap((bk) => bk.chapters.map((ch) => ({ b: bk.n, ch })));
     const total = allChapters.reduce((a, { ch }) => a + ch.verses.length, 0);
 
@@ -108,6 +110,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         const prevA = prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${prev.b}.${prev.ch.n}</a>` : `<span class="prev"></span>`;
         const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`;
         const en = ch.en;
+        const doubts = allNotes[`${b}.${c}`] || {};
         const verses = ch.verses.map((vs) => {
             const t = en && en[vs.id];
             const sp = vs.sp ? `<p class="speaker" lang="sa" data-show="sa">${esc(toDevanagari(vs.sp))}</p>\n<p class="speaker" lang="sa-Latn" data-show="iast">${esc(vs.sp)}</p>\n` : "";
@@ -121,7 +124,7 @@ ${sp}<p class="sloka" lang="sa" data-show="sa">${saLines}</p>
 <p class="iast" lang="sa-Latn" data-show="iast">${iaLines}</p>
 </div>${t ? `
 <div class="bv-en" data-show="en">
-<p>${t.sp ? `<span class="sp">${esc(t.sp)}</span> ` : ""}${esc(t.en)}</p>
+<p>${t.sp ? `<span class="sp">${esc(t.sp)}</span> ` : ""}${esc(t.en)}${doubts[vs.id] ? ` <a class="nref" href="#note-${vs.id}" aria-label="Note on the text of ${b}.${c}.${esc(vs.v)}">note</a>` : ""}</p>
 </div>` : ""}
 </div>
 </div>`;
@@ -129,6 +132,16 @@ ${sp}<p class="sloka" lang="sa" data-show="sa">${saLines}</p>
         const notes = (ch.notes || []).length
             ? `<div class="ch-notes"><p>${ch.notes.map(esc).join(" ")}</p></div>`
             : "";
+        // where the Sanskrit is doubtful, and what the English did about it (data/bhagavata/notes.json)
+        const noted = ch.verses.filter((vs) => doubts[vs.id]);
+        const textNotes = noted.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+${noted.map((vs) => `<li id="note-${vs.id}"><a href="#${vs.id}">${b}.${c}.${esc(vs.v)}</a> ${doubts[vs.id].map((n) => noteHtml(n, esc)).join(" ")}</li>`).join("\n")}
+</ul>
+<p class="tnotes-about"><a href="${up}attributions.html#notes">About these notes</a></p>
+</section>
+` : "";
         const first = ch.verses[0];
         const firstEn = en && en[first.id] && en[first.id].en;
         const body = `<main class="page reader bhp-chapter">
@@ -154,7 +167,7 @@ ${notes}
 <div class="bverses${en ? "" : " no-en"}">
 ${verses}
 </div>
-<footer class="bhp-credits">
+${textNotes}<footer class="bhp-credits">
 <p class="lic">${saCredit}</p>
 ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 </footer>

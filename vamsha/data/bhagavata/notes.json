@@ -1,0 +1,2959 @@
+{
+ "_about": "Notes on the text of the Bhāgavata: where GRETIL's Sanskrit is doubtful and what the site's English did about it, by Claude, an AI model; not checked by a scholar. Keyed by chapter, then by the verse's anchor. scripts/notes.mjs gives the format, and the build checks every quotation.",
+ "chapters": {
+  "1.1": {
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "īlā",
+     "read": "līlā",
+     "en": "pastimes"
+    }
+   ]
+  },
+  "1.2": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "raumaharśaṇiḥ",
+     "read": "raumaharṣaṇiḥ",
+     "en": "the son of Romaharṣaṇa"
+    },
+    {
+     "kind": "slip",
+     "sa": "vacasteśāṃ",
+     "read": "vacasteṣāṃ",
+     "en": "their words"
+    }
+   ],
+   "v28": [
+    {
+     "kind": "slip",
+     "sa": "vāsudevaparā yoga",
+     "read": "vāsudevaparā yogā",
+     "en": "Vāsudeva is the goal of the yogas"
+    }
+   ]
+  },
+  "1.3": {
+   "v9": [
+    {
+     "kind": "unclear",
+     "sa": "dharmakalāsarge",
+     "en": "a creation from a portion of Dharma",
+     "note": "Kalā is taken as “portion”. It could also stand for the wife of Dharma, whom 2.7.6 names as the mother of Nara and Nārāyaṇa."
+    }
+   ],
+   "v36": [
+    {
+     "kind": "unclear",
+     "sa": "ṣaḍguṇeśaḥ",
+     "en": "the lord of the six qualities",
+     "note": "The six may be the Lord's own six powers, or the six senses, whose objects are named just before."
+    }
+   ]
+  },
+  "1.6": {
+   "v5": [
+    {
+     "kind": "unclear",
+     "sa": "akāraṣam",
+     "en": "did this",
+     "note": "The usual form is akārṣam. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ],
+   "v18": [
+    {
+     "kind": "unclear",
+     "sa": "ubhayaṃ",
+     "en": "neither myself nor him",
+     "note": "The word means only “both”. It is taken as the seer and Hari; which two are meant is not said."
+    }
+   ]
+  },
+  "1.8": {
+   "v3": [
+    {
+     "kind": "unclear",
+     "sa": "kurupatiṃ dhṛtarāṣṭraṃ sahānujam",
+     "en": "The lord of the Kurus sat there with his younger brothers, and Dhṛtarāṣṭra",
+     "note": "The lord of the Kurus is taken as Yudhiṣṭhira. The words could also mean one man, “Dhṛtarāṣṭra, the lord of the Kurus, with his younger brother”."
+    }
+   ],
+   "v16": [
+    {
+     "kind": "slip",
+     "sa": "ñcyute",
+     "read": "'cyute",
+     "en": "Acyuta"
+    }
+   ]
+  },
+  "1.10": {
+   "v1": [
+    {
+     "kind": "unclear",
+     "sa": "pratyavaruddhabhojanaḥ",
+     "en": "once he had regained his enjoyments",
+     "note": "The compound could also mean that he held his enjoyments in check."
+    },
+    {
+     "kind": "unclear",
+     "sa": "akāraṣīt",
+     "en": "what did he do",
+     "note": "The usual form is akārṣīt. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ],
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "pradyumnasāmbāmbasutādayo",
+     "en": "the mothers of Pradyumna, Sāmba and other sons",
+     "note": "The queens seem to be described by their sons, but the compound is obscure: amba in the middle could be the name of a third son."
+    }
+   ],
+   "v36": [
+    {
+     "kind": "unclear",
+     "sa": "sāyaṃ bheje diśaṃ paścādgaviṣṭho gāṃ gatastadā",
+     "en": "in the evening, when the sun had sunk in the western quarter, he observed the evening rites",
+     "note": "The line does not name the rites. It could also mean that he turned towards the west in the evening, when the sun had gone down."
+    }
+   ]
+  },
+  "1.12": {
+   "v25": [
+    {
+     "kind": "slip",
+     "sa": "hṛtyā",
+     "read": "dhṛtyā",
+     "en": "In steadfastness"
+    }
+   ],
+   "v33": [
+    {
+     "kind": "slip",
+     "sa": "ñcyutacoditāḥ",
+     "read": "'cyutacoditāḥ",
+     "en": "urged on by Acyuta"
+    }
+   ]
+  },
+  "1.13": {
+   "v21": [
+    {
+     "kind": "read",
+     "sa": "vigataṃ vayam",
+     "read": "vigataṃ vayaḥ",
+     "en": "your prime is gone",
+     "note": "As written the word is “we”, which has no place in the sentence; vayaḥ is “age” or “the prime of life”."
+    }
+   ],
+   "v22": [
+    {
+     "kind": "unclear",
+     "sa": "sarāgaḥ",
+     "en": "still full of attachment",
+     "note": "Rāga is both “passion” and “redness”, so among these ailments the word could also describe a bodily condition."
+    }
+   ]
+  },
+  "1.15": {
+   "v42": [
+    {
+     "kind": "slip",
+     "sa": "ñjuhon",
+     "read": "'juhon",
+     "en": "offered"
+    }
+   ]
+  },
+  "1.16": {
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "dhanañjayaḥ",
+     "en": "the winner of wealth",
+     "note": "This is a common name of Arjuna, but the conqueror here is his grandson Parīkṣit, so it is translated by its literal meaning."
+    }
+   ]
+  },
+  "1.17": {
+   "v19": [
+    {
+     "kind": "unclear",
+     "sa": "vikalpavasanā",
+     "en": "given to speculation",
+     "note": "The compound means literally “clothed in alternatives” or “in doubts”, and who these people are is not said."
+    }
+   ]
+  },
+  "1.18": {
+   "v7": [
+    {
+     "kind": "unclear",
+     "sa": "kuśalānyāśu siddhyanti netarāṇi kṛtāni yat",
+     "en": "good deeds bear fruit quickly, and the others, though done, do not",
+     "note": "The line is very short. It could also mean that good deeds succeed at once, while the others count only when they have been done."
+    }
+   ]
+  },
+  "2.5": {
+   "v34": [
+    {
+     "kind": "slip",
+     "sa": "ñjīvam",
+     "read": "'jīvam",
+     "en": "lifeless"
+    }
+   ]
+  },
+  "2.7": {
+   "v6": [
+    {
+     "kind": "unclear",
+     "sa": "dṛṣṭvātmano bhagavato niyamāvalopaṃ",
+     "en": "any break in the Lord's own vows",
+     "note": "Ātmanaḥ is taken as “his own”. It could also be the object of “seeing”: the goddesses saw “selves” like their own."
+    }
+   ],
+   "v40": [
+    {
+     "kind": "unclear",
+     "sa": "yasmāt trisāmyasadanādurukampayānam",
+     "en": "which was shaking violently from the seat where the three are in balance",
+     "note": "The three are probably the guṇas, whose balance is unmanifest nature; the text does not say so."
+    }
+   ],
+   "v45": [
+    {
+     "kind": "unclear",
+     "sa": "upendradatta",
+     "en": "Upendradatta",
+     "note": "Taken as a man's name. It means “given by Upendra” and is found nowhere else in the text."
+    }
+   ],
+   "v48": [
+    {
+     "kind": "unclear",
+     "sa": "yamakartahetiṃ",
+     "en": "the weapon that cuts through the pairs",
+     "note": "The compound is obscure. Yama can be “a pair” or “self-restraint”; the comparison with the spade shows only that a tool no longer needed is meant."
+    }
+   ],
+   "v49": [
+    {
+     "kind": "slip",
+     "sa": "ñjaḥ",
+     "read": "'jaḥ",
+     "en": "unborn"
+    }
+   ]
+  },
+  "2.8": {
+   "v26": [
+    {
+     "kind": "slip",
+     "sa": "ñcyutapīyūṣam",
+     "read": "'cyutapīyūṣam",
+     "en": "the nectar of Acyuta"
+    }
+   ]
+  },
+  "2.9": {
+   "v29": [
+    {
+     "kind": "slip",
+     "sa": "ñja",
+     "read": "'ja",
+     "en": "O unborn one"
+    }
+   ],
+   "v45": [
+    {
+     "kind": "read",
+     "sa": "upākhyāste",
+     "read": "upākhyāsye",
+     "en": "I shall tell you",
+     "note": "As written the word is not a form that fits the sentence; one letter seems to be wrong."
+    }
+   ]
+  },
+  "2.10": {
+   "v16": [
+    {
+     "kind": "unclear",
+     "sa": "apānantam apānanti",
+     "en": "breathe out as he breathes out",
+     "note": "The two verbs of the verse name the two opposite breaths. Which is the breath in and which the breath out is not certain."
+    }
+   ],
+   "v38": [
+    {
+     "kind": "slip",
+     "sa": "māt",
+     "read": "mātṝn",
+     "en": "the Mātṛs"
+    }
+   ],
+   "v51": [
+    {
+     "kind": "slip",
+     "sa": "rāajñaḥ",
+     "read": "rājñaḥ",
+     "en": "the king's"
+    }
+   ]
+  },
+  "3.11": {
+   "v15": [
+    {
+     "kind": "unclear",
+     "sa": "bhūta-bhedaḥ",
+     "en": "as a separate being",
+     "note": "The compound could also mean “a division of the elements” or “one that divides beings”."
+    }
+   ]
+  },
+  "3.12": {
+   "v13": [
+    {
+     "kind": "unclear",
+     "sa": "dhṛti-rasalomā",
+     "en": "Dhṛti, Rasalomā",
+     "note": "The names may be garbled. The verse before gives eleven Rudras, but only ten wives can be counted here."
+    }
+   ]
+  },
+  "3.13": {
+   "v35": [
+    {
+     "kind": "read",
+     "sa": "addhayas",
+     "read": "adhvarās",
+     "en": "the sacrifices",
+     "note": "As written the word has no meaning. The correction suits a boar whose body is the sacrifice; abdhayas, “the oceans”, would be closer to the letters."
+    }
+   ],
+   "v38": [
+    {
+     "kind": "read",
+     "sa": "satyāvasathyaṃ",
+     "read": "sabhyāvasathyaṃ",
+     "en": "the sabhya and āvasathya fires",
+     "note": "The sabhya and the āvasathya are two of the sacred fires. As written the first word would be “truth”."
+    }
+   ]
+  },
+  "3.17": {
+   "v23": [
+    {
+     "kind": "unclear",
+     "sa": "kṣībān",
+     "en": "once drunk [with pride]",
+     "note": "The word means simply “drunk”, which is odd of gods who have hidden in fear; “with pride” is supplied."
+    }
+   ]
+  },
+  "3.20": {
+   "v36": [
+    {
+     "kind": "unclear",
+     "sa": "śānteva dṛṣṭir amalā suśikhā-samūhaḥ",
+     "en": "your clear gaze and the mass of your lovely hair seem weary",
+     "note": "The grammar is loose: “weary” agrees with the gaze alone, and the hair is added without a word to join it."
+    }
+   ]
+  },
+  "3.21": {
+   "v19": [
+    {
+     "kind": "unclear",
+     "sa": "sisṛkṣayā-dvitīyayātmann",
+     "en": "by your yoga-māyā, which has no second",
+     "note": "Divided as sisṛkṣayā advitīyayā. It could also be divided sisṛkṣayā dvitīyayā, with the yoga-māyā as the “second” beside the one Lord."
+    }
+   ]
+  },
+  "3.27": {
+   "v30": [
+    {
+     "kind": "unclear",
+     "sa": "ananya-hetuṣv",
+     "en": "arise from no other cause",
+     "note": "The powers may be called this because they come from yoga alone, as it is taken here, or because they serve no other purpose."
+    }
+   ]
+  },
+  "3.28": {
+   "v40": [
+    {
+     "kind": "written",
+     "sa": "pṛthag ulmukāt",
+     "en": "fire is distinct from the firebrand",
+     "note": "The word for “from the firebrand” has already stood at the head of the verse, so the comparison says the same thing twice."
+    }
+   ]
+  },
+  "3.31": {
+   "v19": [
+    {
+     "kind": "unclear",
+     "sa": "dama-śarīry aparaḥ",
+     "en": "another, whose body is a body of restraint",
+     "note": "The compound is obscure. It seems to set a being capable of self-restraint, a human being, against the soul “bound by the seven”."
+    },
+    {
+     "kind": "unclear",
+     "sa": "yat-sṛṣṭayāsaṃ",
+     "en": "by whose creation I came to be",
+     "note": "Divided as yat-sṛṣṭayā āsam. The word for “created” is feminine, so it may go with the understanding (dhiṣaṇā) of the first line: “by the understanding he created”."
+    }
+   ],
+   "v36": [
+    {
+     "kind": "read",
+     "sa": "ṛkṣa-rūpī",
+     "read": "ṛśya-rūpī",
+     "en": "in the form of a stag",
+     "note": "Ṛkṣa is usually a bear, but the daughter has just become a doe; ṛśya is a male antelope."
+    }
+   ]
+  },
+  "3.32": {
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "yathā mahān ahaṃ-rūpas",
+     "en": "So it is with the mahat, the ego",
+     "note": "The verse is a list without a verb. Yathā, “as”, is taken to join it to the verse before."
+    }
+   ]
+  },
+  "4.1": {
+   "v28": [
+    {
+     "kind": "unclear",
+     "sa": "vividha-pradhānaiś",
+     "en": "with various chief means",
+     "note": "Pradhāna is “the chief thing”, and what things are meant is not said; “means” is supplied."
+    }
+   ]
+  },
+  "4.6": {
+   "v39": [
+    {
+     "kind": "unclear",
+     "sa": "ādyaṃ manuṃ",
+     "en": "the first Manu",
+     "note": "Śiva is called Manu here. Manu is one of the names of Rudra in 3.12.12."
+    }
+   ],
+   "v42": [
+    {
+     "kind": "slip",
+     "sa": "āne",
+     "read": "jāne",
+     "en": "I know"
+    }
+   ],
+   "v50": [
+    {
+     "kind": "unclear",
+     "sa": "mano",
+     "en": "O Manu",
+     "note": "Śiva is addressed as Manu, one of the names of Rudra in 3.12.12. The same letters could also be “mind”, which does not fit."
+    }
+   ]
+  },
+  "4.7": {
+   "v13": [
+    {
+     "kind": "unclear",
+     "sa": "pralabdhaḥ",
+     "en": "I had gone astray",
+     "note": "The word usually means “deceived” or “mocked”; it is taken of Dakṣa's own error."
+    }
+   ]
+  },
+  "4.8": {
+   "v54": [
+    {
+     "kind": "unclear",
+     "sa": "oṃ namo bhagavate vāsudevāya",
+     "en": "Oṃ, salutations to the Lord Vāsudeva",
+     "note": "This is the prayer promised in the verse before. It stands on a line of its own, outside the metre, and is not the name of a speaker."
+    }
+   ]
+  },
+  "4.10": {
+   "v13": [
+    {
+     "kind": "unclear",
+     "sa": "na evādṛśyatācchanna",
+     "en": "could not be seen at all",
+     "note": "By the usual rule na eva would be joined as naiva. Left apart, the words give the line its eight syllables; the sense is the same."
+    }
+   ]
+  },
+  "4.12": {
+   "v30": [
+    {
+     "kind": "unclear",
+     "sa": "dattvā ārurohādbhutaṃ",
+     "en": "setting his foot on Death's head, he climbed into the wondrous dwelling",
+     "note": "By the usual rule dattvā and āruroha would run together. They are left apart where the two quarters of the line meet; the sense is the same."
+    }
+   ]
+  },
+  "4.16": {
+   "v22": [
+    {
+     "kind": "unclear",
+     "sa": "duduhe",
+     "en": "will milk",
+     "note": "A past tense in the middle of a prophecy. From here to verse 25 such forms are translated as future, like the verses around them."
+    }
+   ],
+   "v23": [
+    {
+     "kind": "unclear",
+     "sa": "nililyur",
+     "en": "will hide",
+     "note": "A past tense, translated as future because the verse is part of the prophecy."
+    }
+   ],
+   "v24": [
+    {
+     "kind": "unclear",
+     "sa": "ājahāra",
+     "en": "He will perform",
+     "note": "A past tense, translated as future because the verse is part of the prophecy."
+    }
+   ],
+   "v25": [
+    {
+     "kind": "unclear",
+     "sa": "ālabhatāmalaṃ",
+     "en": "he will gain that pure knowledge",
+     "note": "A past tense, translated as future because the verse is part of the prophecy."
+    }
+   ]
+  },
+  "4.21": {
+   "v27": [
+    {
+     "kind": "unclear",
+     "sa": "jyotsnāvatyaḥ kvacid bhuvaḥ",
+     "en": "shining realms are seen in places",
+     "note": "The argument is only half stated. Presumably such realms are the reward of sacrifice and so point to a Lord who gives it."
+    }
+   ],
+   "v41": [
+    {
+     "kind": "unclear",
+     "sa": "pāramahaṃsya-paryaguḥ",
+     "en": "who is known by the way of the paramahaṃsas",
+     "note": "Taken as describing the Infinite. The ending could also be that of a plural verb, “they went round”, of those who know the truth."
+    }
+   ]
+  },
+  "4.24": {
+   "v28": [
+    {
+     "kind": "unclear",
+     "sa": "raṃhasaḥ",
+     "en": "the moving force",
+     "note": "The word means “speed” or “impulse”; what it stands for here is not explained."
+    }
+   ],
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "kalātyaye",
+     "en": "when the subtle body passes away",
+     "note": "Literally “at the passing of the kalā”, the “part” or “parts”, which are taken as those that make up the subtle body."
+    }
+   ]
+  },
+  "4.25": {
+   "v21": [
+    {
+     "kind": "slip",
+     "sa": "añca-śīrṣāhinā",
+     "read": "pañca-śīrṣāhinā",
+     "en": "by a five-headed snake"
+    }
+   ]
+  },
+  "4.26": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "devaraṃ",
+     "en": "her lord",
+     "note": "The word usually means a husband's younger brother, but here the husband is speaking, and he means himself."
+    }
+   ]
+  },
+  "4.27": {
+   "v6": [
+    {
+     "kind": "unclear",
+     "sa": "virāḍ",
+     "en": "the sovereign",
+     "note": "Taken as a title of Purañjana. It could also be an address to the king who is listening."
+    }
+   ]
+  },
+  "4.29": {
+   "v66": [
+    {
+     "kind": "unclear",
+     "sa": "na bhaviṣyataḥ",
+     "en": "of one who will not",
+     "note": "The words could mean one who will not be born again, or one who has no such future ahead; the verse does not say."
+    }
+   ],
+   "v77": [
+    {
+     "kind": "gap",
+     "note": "This verse stands between the two halves of a comparison: the caterpillar of the verse before is taken up again in the verse after. It is probably out of place."
+    },
+    {
+     "kind": "unclear",
+     "sa": "adṛṣṭaṃ dṛṣṭavan naṅkṣed",
+     "en": "The unseen will perish as the seen does",
+     "note": "The sense of the whole verse is obscure, and it is translated word for word."
+    }
+   ]
+  },
+  "4.30": {
+   "v2": [
+    {
+     "kind": "unclear",
+     "sa": "bārhaspatyeha",
+     "en": "O disciple of Bṛhaspati, here",
+     "note": "Taken as an address to Maitreya. The word could also describe what is gained, as something that comes from Bṛhaspati."
+    }
+   ]
+  },
+  "4.31": {
+   "v16": [
+    {
+     "kind": "unclear",
+     "sa": "yathāsavo jāgrati supta-śaktayo",
+     "en": "as the senses whose powers slept come alive in waking",
+     "note": "The comparison is very compressed. It could also set the senses awake in waking against the same senses with their powers asleep in deep sleep."
+    }
+   ]
+  },
+  "5.2": {
+   "v2": [
+    {
+     "kind": "slip",
+     "sa": "ātma ikāgryeṇa",
+     "read": "ātmaikāgryeṇa",
+     "en": "with his mind fixed on one point"
+    }
+   ]
+  },
+  "5.3": {
+   "v3": [
+    {
+     "kind": "unclear",
+     "sa": "vana-mālācchūry-amṛta-maṇi-gadādibhir",
+     "en": "the garland of forest flowers, the blade, the jewel born of the nectar, the club and the rest",
+     "note": "The word in the middle, cchūrī or acchūrī, is obscure and is taken as “blade”. Among Viṣṇu's emblems one would expect the discus."
+    }
+   ]
+  },
+  "5.5": {
+   "v35": [
+    {
+     "kind": "unclear",
+     "sa": "'vyavadhānānanta-rodara-bhāvena",
+     "en": "through his unbroken, infinite oneness",
+     "note": "As divided here, rodara has no meaning. The compound is perhaps to be divided anantara-udara, “without interval or gap”, which comes to much the same."
+    }
+   ]
+  },
+  "5.7": {
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "haṃsaṃ gṛdhrāṇaṃ nṛṣad-riṅgirām imaḥ",
+     "en": "We go to that swan, which is eager and which moves the intelligence that dwells in men",
+     "note": "The verse imitates the language of the Vedic hymns and the end of it is obscure, so the English is tentative."
+    }
+   ]
+  },
+  "5.10": {
+   "v16": [
+    {
+     "kind": "unclear",
+     "sa": "nota śuklaḥ",
+     "en": "are you not Śukla?",
+     "note": "Taken as a question. Śukla means “bright” or “white”, and it is not clear who is meant, or whether it is a name at all."
+    }
+   ],
+   "v20": [
+    {
+     "kind": "slip",
+     "sa": "bhavā",
+     "read": "bhavān",
+     "en": "you"
+    }
+   ]
+  },
+  "5.14": {
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "pitṛ-putra-barhiṣmataḥ",
+     "en": "what belongs to his father or son, down to a blade of grass",
+     "note": "The compound is obscure. Barhis is the grass strewn at a sacrifice, taken here as the least thing that anyone could own."
+    }
+   ],
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "vaṭa-prāyā",
+     "en": "mostly herons, vultures, cranes and vaṭas",
+     "note": "Vaṭa is usually the banyan tree. Among these birds it must be a bird, but which one is not known, so the word is kept."
+    }
+   ],
+   "v33": [
+    {
+     "kind": "gap",
+     "note": "The sentence has no main verb, and the next verse does not supply one."
+    }
+   ],
+   "v34": [
+    {
+     "kind": "gap",
+     "note": "This verse repeats verse 25 almost word for word."
+    }
+   ],
+   "v35": [
+    {
+     "kind": "gap",
+     "note": "This verse repeats verse 26 in a shorter form."
+    }
+   ]
+  },
+  "5.17": {
+   "v16": [
+    {
+     "kind": "unclear",
+     "sa": "bhavānīnāthaiḥ",
+     "en": "by Bhavānī",
+     "note": "The word is odd. Perhaps it describes the women of the next words as “having Bhavānī for their mistress”; the English names Bhavānī along with them."
+    }
+   ]
+  },
+  "5.18": {
+   "v21": [
+    {
+     "kind": "unclear",
+     "sa": "yad-bhagna-yācñā bhagavan pratapyate",
+     "en": "the woman whose prayer is broken suffers",
+     "note": "The line is very compressed, and how yad is to be joined to the rest is not certain."
+    }
+   ],
+   "v37": [
+    {
+     "kind": "unclear",
+     "sa": "vastu-nirīkṣitātmane",
+     "en": "whose self is seen as the reality",
+     "note": "The long compounds of this verse do not show how they are related. The sense may also be that the self is seen as the reality behind these things."
+    }
+   ]
+  },
+  "5.23": {
+   "v3": [
+    {
+     "kind": "unclear",
+     "sa": "tribhis tribhiḥ savanair",
+     "en": "at the three times of day",
+     "note": "Savana is one of the three daily pressings of the soma, and so a time of day. Why the number is given twice is not clear."
+    }
+   ]
+  },
+  "5.25": {
+   "v10": [
+    {
+     "kind": "unclear",
+     "sa": "yal-līlāṃ mṛga-patir ādade",
+     "en": "took up His blameless play like a lord of beasts",
+     "note": "There is no word for “like”. The line could also mean that the lion, the lord of beasts, learned his play from Him."
+    }
+   ]
+  },
+  "5.26": {
+   "v31": [
+    {
+     "kind": "unclear",
+     "sa": "kaṅka-vaṭādibhiś",
+     "en": "herons, vaṭas and other birds",
+     "note": "Vaṭa is usually the banyan tree. Here it must be a bird, but which one is not known, so the word is kept."
+    }
+   ],
+   "v34": [
+    {
+     "kind": "unclear",
+     "sa": "kaṅka-kāka-vaṭādayaḥ",
+     "en": "herons, crows, vaṭas and others",
+     "note": "Vaṭa is usually the banyan tree. Here it must be a bird, but which one is not known; crows are named beside it."
+    }
+   ]
+  },
+  "6.1": {
+   "v16": [
+    {
+     "kind": "slip",
+     "sa": "tapāadibhiḥ",
+     "read": "tapaādibhiḥ",
+     "en": "by austerity and the rest"
+    }
+   ],
+   "v33": [
+    {
+     "kind": "slip",
+     "sa": "upadevā yā",
+     "read": "upadevā vā",
+     "en": "or demigods"
+    }
+   ]
+  },
+  "6.3": {
+   "v27": [
+    {
+     "kind": "unclear",
+     "sa": "vayaḥ",
+     "en": "time",
+     "note": "The word usually means “age” or “vigour”; next to vayaṃ, “we”, it is taken as the time that ages all."
+    }
+   ]
+  },
+  "6.5": {
+   "v24": [
+    {
+     "kind": "read",
+     "sa": "savalāśvān",
+     "read": "śabalāśvān",
+     "en": "the Śabalāśvas",
+     "note": "The name means “having dappled horses”, from śabala, “dappled”; s and v have probably taken the place of ś and b."
+    }
+   ]
+  },
+  "6.6": {
+   "v2": [
+    {
+     "kind": "unclear",
+     "sa": "kāyādād",
+     "en": "to Kaśyapa",
+     "note": "Kāya is the dative of Ka, literally “Who?”, a name for the lord of creatures. It is taken as Kaśyapa, whose wives are listed in verses 25 and 26."
+    },
+    {
+     "kind": "written",
+     "sa": "dviṣaṭ",
+     "en": "twice six",
+     "note": "With twelve here the daughters come to fifty-nine, not the sixty of verse 1, and verses 25 and 26 name thirteen wives of Kaśyapa."
+    }
+   ],
+   "v39": [
+    {
+     "kind": "slip",
+     "sa": "śatru",
+     "read": "śakra",
+     "en": "Śakra"
+    }
+   ]
+  },
+  "6.7": {
+   "v33": [
+    {
+     "kind": "unclear",
+     "sa": "chandobhyo 'nyatra",
+     "en": "except in the Vedic hymns",
+     "note": "The words could also mean that, apart from knowledge of the hymns, age does not make a person senior."
+    }
+   ]
+  },
+  "6.8": {
+   "v30": [
+    {
+     "kind": "unclear",
+     "sa": "pārṣadabhūṣaṇāḥ",
+     "en": "his attendants and ornaments",
+     "note": "Taken as two things. The compound could also mean “whose ornaments are his attendants”."
+    }
+   ]
+  },
+  "6.9": {
+   "v7": [
+    {
+     "kind": "unclear",
+     "sa": "vyabhajaddhariḥ",
+     "en": "Hari [Indra] divided",
+     "note": "Hari is usually Viṣṇu, but it is also a name of Indra, who is plainly meant here."
+    }
+   ]
+  },
+  "6.12": {
+   "v33": [
+    {
+     "kind": "unclear",
+     "sa": "tāvadahargaṇena yo jyotiṣāmayane",
+     "en": "in as many days as make the course of the heavenly lights",
+     "note": "Probably a year, the sun's northern and southern courses together; the text does not say so in plain words."
+    }
+   ]
+  },
+  "6.13": {
+   "v3": [
+    {
+     "kind": "unclear",
+     "sa": "harerduḥkhaṃ",
+     "en": "sorrow come to Hari [Indra]",
+     "note": "Hari is usually Viṣṇu, but it is also a name of Indra, who is plainly meant here."
+    }
+   ],
+   "v10": [
+    {
+     "kind": "unclear",
+     "sa": "vṛṣākapim",
+     "en": "Vṛṣākapi [Indra]",
+     "note": "This is an old name of more than one god; the killer of Vṛtra is plainly meant."
+    }
+   ]
+  },
+  "6.14": {
+   "v31": [
+    {
+     "kind": "unclear",
+     "sa": "śūraseneśa tejasā",
+     "en": "from the seed of the lord of the Śūrasenas",
+     "note": "Taken as one compound. Written apart, śūraseneśa would be an address, “O lord of the Śūrasenas”, but the hearer is already called “O king”."
+    }
+   ]
+  },
+  "6.17": {
+   "v30": [
+    {
+     "kind": "unclear",
+     "sa": "srajivat",
+     "en": "as with a garland [taken for a snake]",
+     "note": "The verse says only “as in a garland”; the snake, from a well-known example of error, is supplied."
+    }
+   ]
+  },
+  "6.18": {
+   "v45": [
+    {
+     "kind": "unclear",
+     "sa": "indrahādevabāndhavaḥ",
+     "en": "a slayer of Indra, a kinsman of the gods",
+     "note": "The words can also be divided indrahā adevabāndhavaḥ, “a slayer of Indra, a kinsman of those who are not gods”. The promise is probably meant to have both senses."
+    }
+   ],
+   "v58": [
+    {
+     "kind": "unclear",
+     "sa": "harirnṛpa",
+     "en": "O king, Hari [Indra]",
+     "note": "Hari is usually Viṣṇu, but it is also a name of Indra, who is plainly meant here."
+    }
+   ]
+  },
+  "7.1": {
+   "v20": [
+    {
+     "kind": "unclear",
+     "sa": "kāraṇam",
+     "en": "the authority",
+     "note": "The word means “cause”. It is taken to say that the sage is the one who can settle the matter."
+    }
+   ]
+  },
+  "7.2": {
+   "v53": [
+    {
+     "kind": "unclear",
+     "sa": "striyākaruṇayā",
+     "en": "with my pitiable wife",
+     "note": "Divided as striyā ākaruṇayā. If it is divided striyā akaruṇayā the wife is “pitiless”, which does not suit her grief."
+    }
+   ]
+  },
+  "7.5": {
+   "v1": [
+    {
+     "kind": "read",
+     "sa": "ṣaṇḍāmarkau",
+     "read": "śaṇḍāmarkau",
+     "en": "Śaṇḍa and Amarka",
+     "note": "The name is spelt with ś in verse 48."
+    }
+   ]
+  },
+  "7.7": {
+   "v24": [
+    {
+     "kind": "read",
+     "sa": "svargasthānasamāmnāyair",
+     "read": "sargasthānasamāmnāyair",
+     "en": "creation, preservation and dissolution",
+     "note": "As written the first word is “heaven”, which does not go with the other two."
+    }
+   ]
+  },
+  "7.8": {
+   "v54": [
+    {
+     "kind": "slip",
+     "sa": "dviṣṭyā",
+     "read": "diṣṭyā",
+     "en": "by good fortune"
+    }
+   ]
+  },
+  "7.9": {
+   "v24": [
+    {
+     "kind": "read",
+     "sa": "'jña",
+     "read": "jña",
+     "en": "knowing them",
+     "note": "With the mark of a dropped a the word would be ajña, “ignorant”; the speaker has just said that he has seen what these blessings are worth."
+    }
+   ],
+   "v31": [
+    {
+     "kind": "unclear",
+     "sa": "vasukālavadaṣṭitarvoḥ",
+     "en": "as substance and time are with the seed and the tree",
+     "note": "The comparison is obscure and is translated word for word."
+    }
+   ],
+   "v32": [
+    {
+     "kind": "unclear",
+     "sa": "śeṣetmanā",
+     "en": "you lie by your own self",
+     "note": "Two words run together, śeṣe tmanā. Tmanā is an old short form of ātmanā, “by the self”."
+    }
+   ]
+  },
+  "7.12": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "vayasi",
+     "en": "in Vayas",
+     "note": "Vayas is “age”, “vigour” or “a bird”, and which god is meant is not clear. In 3.6.22 and 3.26.67 the god of the feet is Viṣṇu."
+    }
+   ],
+   "v27": [
+    {
+     "kind": "unclear",
+     "sa": "sparśenādhyātmani",
+     "en": "with touch, in the inner self",
+     "note": "The other faculties are placed in gods, elements or directions, so “the inner self” is unexpected, and what is meant is not certain."
+    }
+   ]
+  },
+  "7.14": {
+   "v11": [
+    {
+     "kind": "unclear",
+     "sa": "apyekāmātmano dārāṃ",
+     "en": "even his own one wife",
+     "note": "Translated word for word. The next verse speaks of giving up the sense of owning her, which is probably the point here as well."
+    }
+   ],
+   "v22": [
+    {
+     "kind": "unclear",
+     "sa": "rākayā cānumatyā ca māsarkṣāṇi yutānyapi",
+     "en": "when the asterisms that name the months are joined with the full moon, whether Rākā or Anumati",
+     "note": "The list of days for the rite is very compressed. Rākā and Anumati are taken as the two days of the full moon."
+    }
+   ],
+   "v23": [
+    {
+     "kind": "unclear",
+     "sa": "tisṛṣvekādaśī vāsu",
+     "en": "on the eleventh day under these three",
+     "note": "The list is very compressed. “These three” are taken as the three Uttarā asterisms named just before."
+    }
+   ]
+  },
+  "7.15": {
+   "v42": [
+    {
+     "kind": "unclear",
+     "sa": "'bhimānaṃ rathinaṃ ca jīvam",
+     "en": "the living being with its sense of 'I' the warrior in the chariot",
+     "note": "Abhimāna, “the sense of ‘I’”, is a noun set beside the living being, where a word meaning “having the sense of ‘I’” would be expected."
+    }
+   ],
+   "v52": [
+    {
+     "kind": "read",
+     "sa": "juhvati",
+     "read": "juhoti",
+     "en": "offers",
+     "note": "As written the verb is plural, but its subject, the twice-born man, is singular."
+    }
+   ]
+  },
+  "8.7": {
+   "v4": [
+    {
+     "kind": "gap",
+     "note": "The numbering has no verse 5, and this verse has three lines instead of two, so part of it was probably verse 5. Its first line ends the speech begun in verse 3."
+    }
+   ],
+   "v19": [
+    {
+     "kind": "unclear",
+     "sa": "sambhrāntamīnonmakarāhikacchapāt",
+     "en": "terrified fish, makaras leaping up, snakes and tortoises",
+     "note": "The compound has unmakara, “up-makara”, which is not a usual word; it is taken as the sea beasts rising out of the water."
+    }
+   ],
+   "v33": [
+    {
+     "kind": "unclear",
+     "sa": "kālagarādyaneka",
+     "en": "Kāla, poison and many others",
+     "note": "Taken as two things. The words could also mean one, “the deadly poison”, for which the gods have come to Śiva."
+    }
+   ]
+  },
+  "8.8": {
+   "v24": [
+    {
+     "kind": "unclear",
+     "sa": "nijaikāśrayatayāguṇāśrayam",
+     "en": "who as her one true refuge is the refuge of all good qualities",
+     "note": "Divided before guṇa, “quality”. It could also be divided before aguṇa: he whose resting place is beyond qualities."
+    }
+   ],
+   "v38": [
+    {
+     "kind": "unclear",
+     "sa": "mitho",
+     "en": "[setting them] against one another",
+     "note": "The word means only “mutually”; the rest is supplied from the quarrel among the asuras that follows."
+    }
+   ]
+  },
+  "8.9": {
+   "v25": [
+    {
+     "kind": "unclear",
+     "sa": "sudhayāplāvito",
+     "en": "not reached by the nectar",
+     "note": "Divided as sudhayā aplāvitaḥ. It could also be divided sudhayā āplāvitaḥ, “flooded with nectar”; but the trunk falls, while in the next verse the head has become immortal."
+    }
+   ]
+  },
+  "8.10": {
+   "v41": [
+    {
+     "kind": "unclear",
+     "sa": "caturo vāhān",
+     "en": "the four mounts",
+     "note": "Airāvata has been named just before, and what these four are is not said."
+    }
+   ],
+   "v43": [
+    {
+     "kind": "unclear",
+     "sa": "hastasthāmacchinaddhariḥ",
+     "en": "Hari [Indra] cut it down",
+     "note": "Hari is usually Viṣṇu, but it is also a name of Indra, who is plainly meant here."
+    }
+   ]
+  },
+  "8.11": {
+   "v31": [
+    {
+     "kind": "unclear",
+     "sa": "haririṣubhiḥ",
+     "en": "Hari [Indra] cut it into a thousand pieces with his arrows",
+     "note": "Hari is usually Viṣṇu, but it is also a name of Indra, who is plainly meant here."
+    }
+   ],
+   "v35": [
+    {
+     "kind": "unclear",
+     "sa": "tvāṣṭraṃ",
+     "en": "fashioned by Tvaṣṭṛ",
+     "note": "Taken of the thunderbolt. The word could also mean “the son of Tvaṣṭṛ”, that is, Vṛtra."
+    }
+   ]
+  },
+  "8.16": {
+   "v27": [
+    {
+     "kind": "unclear",
+     "sa": "rasāyāḥ sthānamicchatā",
+     "en": "out of the depths by the first Boar, who wished to set you in your place",
+     "note": "Rasā can be the world below or the earth itself, so the words could also mean that he wished to find a place for the earth."
+    }
+   ]
+  },
+  "8.17": {
+   "v23": [
+    {
+     "kind": "slip",
+     "sa": "amāhitamanā",
+     "read": "samāhitamanā",
+     "en": "With a collected mind"
+    }
+   ]
+  },
+  "8.18": {
+   "v5": [
+    {
+     "kind": "unclear",
+     "sa": "prabhuḥ",
+     "en": "the master [was born]",
+     "note": "The first line has no verb; “was born” is supplied from the word for birth in the second."
+    }
+   ]
+  },
+  "8.21": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "virāṭ",
+     "en": "king of birds",
+     "note": "The word means “sovereign”. It is taken of Garuḍa, perhaps with a play on vi, “bird”."
+    }
+   ]
+  },
+  "8.22": {
+   "v8": [
+    {
+     "kind": "unclear",
+     "sa": "samprāpitastvaṃ paramaḥ",
+     "en": "for you were supreme to him",
+     "note": "The two halves of the line are not joined by any word; “for” is supplied."
+    }
+   ],
+   "v20": [
+    {
+     "kind": "unclear",
+     "sa": "tyaktahriyastvadavaropitakartṛvādāḥ",
+     "en": "these shameless ones, whose claim to be the doers you have brought down",
+     "note": "The compound is not clear. It could also mean that the talk of being the doer is something laid upon them by the Lord."
+    }
+   ]
+  },
+  "9.2": {
+   "v34": [
+    {
+     "kind": "read",
+     "sa": "kṛśāśvaḥ sahadevajaḥ",
+     "read": "kṛśāśvaḥ saha devajaḥ",
+     "en": "Kṛśāśva, together with Devaja",
+     "note": "As one word it is “son of Sahadeva”, but the line has just said that Saṃyama was the father."
+    }
+   ]
+  },
+  "9.3": {
+   "v30": [
+    {
+     "kind": "unclear",
+     "sa": "brahmalokamapāvṛtam",
+     "en": "to Brahmaloka, which lay open to him",
+     "note": "The word means “uncovered” or “open”. It could also describe that world as unveiled, or free of any screen."
+    }
+   ]
+  },
+  "9.4": {
+   "v9": [
+    {
+     "kind": "unclear",
+     "sa": "brahmañ",
+     "en": "O holy one",
+     "note": "The word usually addresses a brahmin. The one addressed here is Rudra, so it is translated in a wider sense."
+    }
+   ]
+  },
+  "9.5": {
+   "v22": [
+    {
+     "kind": "unclear",
+     "sa": "brahmalokamahaitukam",
+     "en": "free of any motive, to Brahmaloka",
+     "note": "“Without cause” is taken with Durvāsā's going. By its form it could as well describe the world of Brahmā."
+    }
+   ]
+  },
+  "9.9": {
+   "v18": [
+    {
+     "kind": "read",
+     "sa": "damayantīpatir",
+     "read": "madayantīpatir",
+     "en": "Madayantī's husband",
+     "note": "The queen is called Madayantī in verses 24, 27 and 38."
+    }
+   ],
+   "v31": [
+    {
+     "kind": "unclear",
+     "sa": "babhror",
+     "en": "a brown beast",
+     "note": "The word means “brown”. In 9.2.6 and 9.2.8 it is used of a brown cow, which may be meant here too."
+    }
+   ]
+  },
+  "9.11": {
+   "v3": [
+    {
+     "kind": "slip",
+     "sa": "anyamāna",
+     "read": "manyamāna",
+     "en": "thinking"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "dhāryann",
+     "read": "dhārayann",
+     "en": "kept"
+    }
+   ]
+  },
+  "9.12": {
+   "v8": [
+    {
+     "kind": "unclear",
+     "sa": "bhavitā",
+     "en": "Takṣaka will come",
+     "note": "A future tense among kings who are already past; verse 9 begins the kings still to come. The tense is kept."
+    }
+   ]
+  },
+  "9.13": {
+   "v3": [
+    {
+     "kind": "slip",
+     "sa": "nimittaścalam",
+     "read": "nimiścalam",
+     "en": "Nimi"
+    }
+   ]
+  },
+  "9.15": {
+   "v4": [
+    {
+     "kind": "unclear",
+     "sa": "tanayo",
+     "en": "Tanaya",
+     "note": "The word means “son”. It is taken as a name because the verse counts four sons and would otherwise name only three."
+    }
+   ]
+  },
+  "9.16": {
+   "v23": [
+    {
+     "kind": "slip",
+     "sa": "vyabbhra",
+     "read": "vyabhra",
+     "en": "in a cloudless sky"
+    }
+   ],
+   "v25": [
+    {
+     "kind": "unclear",
+     "sa": "bṛhat",
+     "en": "the great [Veda]",
+     "note": "The word means only “the great”; what he will propagate is not said."
+    }
+   ]
+  },
+  "9.17": {
+   "v11": [
+    {
+     "kind": "unclear",
+     "sa": "citrakṛddharmasārathiḥ",
+     "en": "Citrakṛt, called Dharmasārathi",
+     "note": "Taken as one man with two names. It could also be two men, or a single long name."
+    }
+   ]
+  },
+  "9.20": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "sācīguṇe",
+     "en": "at Sācīguṇa",
+     "note": "Taken as the name of a place."
+    },
+    {
+     "kind": "unclear",
+     "sa": "badvaśo",
+     "en": "by the badva",
+     "note": "A rare word for a large number; how many is not said."
+    }
+   ]
+  },
+  "9.22": {
+   "v4": [
+    {
+     "kind": "unclear",
+     "sa": "tapatyāṃ sūryakanyāyāṃ",
+     "en": "In Tapatī, the daughter of the sun, [he begot]",
+     "note": "The line has no verb; “he begot” is supplied, with Saṃvaraṇa of the verse before as the father."
+    }
+   ]
+  },
+  "9.23": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "anaṣṭavittasmaraṇo",
+     "en": "his wealth and his memory never lost",
+     "note": "The compound could also mean that his wealth was never lost to one who called him to mind."
+    }
+   ],
+   "v36": [
+    {
+     "kind": "unclear",
+     "sa": "bhojyāṃ",
+     "en": "to enjoy",
+     "note": "The word could also mean “a girl of the Bhojas”."
+    },
+    {
+     "kind": "unclear",
+     "sa": "kanyāmahāraṣīt",
+     "en": "he carried off a girl",
+     "note": "The usual form is ahārṣīt. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ]
+  },
+  "9.24": {
+   "v10": [
+    {
+     "kind": "unclear",
+     "sa": "puruṣāḥ pañcaṣaṣṭiśca ṣaṭsahasrāṇi cāṣṭa ca",
+     "en": "Men to the number of sixty-five, six thousand and eight",
+     "note": "How the figures are to be put together is not certain. The last may be “eight” or “eight thousand”."
+    }
+   ]
+  },
+  "10.1": {
+   "v35": [
+    {
+     "kind": "slip",
+     "sa": "ārabdhaṃ",
+     "read": "ārabdhaḥ",
+     "en": "ready"
+    }
+   ]
+  },
+  "10.3": {
+   "v25": [
+    {
+     "kind": "unclear",
+     "sa": "'śeṣa-saṃjñaḥ",
+     "en": "you who bear all names",
+     "note": "With the mark of a dropped a the word is aśeṣa, “all”. Without it the words would mean “known as Śeṣa”, the serpent who remains."
+    }
+   ]
+  },
+  "10.4": {
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "jāntavo",
+     "read": "jantavo",
+     "en": "Living beings"
+    }
+   ]
+  },
+  "10.7": {
+   "v19": [
+    {
+     "kind": "unclear",
+     "sa": "jagatām āsa karmasu",
+     "en": "turned to her worldly duties",
+     "note": "The words are obscure; literally something like “was in the works of the worlds”."
+    }
+   ]
+  },
+  "10.8": {
+   "v16": [
+    {
+     "kind": "read",
+     "sa": "ādhāsyad",
+     "read": "ādhāsyati",
+     "en": "will bring",
+     "note": "As written the form is not a regular future, but the rest of the verse is a promise."
+    }
+   ]
+  },
+  "10.11": {
+   "v15": [
+    {
+     "kind": "read",
+     "sa": "kṣut-kṣāntaḥ",
+     "read": "kṣut-kṣāmaḥ",
+     "en": "worn out with hunger",
+     "note": "As written the word is “patient of hunger”, which is no reason to stop playing."
+    }
+   ]
+  },
+  "10.12": {
+   "v34": [
+    {
+     "kind": "written",
+     "sa": "puṣpaiḥ sugā",
+     "en": "the good singers with flowers",
+     "note": "The singers bring flowers and the gods bring songs. One would expect it the other way round, so the two words may have changed places."
+    }
+   ]
+  },
+  "10.13": {
+   "v57": [
+    {
+     "kind": "unclear",
+     "sa": "paratrājāto",
+     "en": "beyond prakṛti",
+     "note": "Divided as paratra ajātaḥ, “beyond the unborn one”, that is, beyond unborn nature. The whole verse is very dense."
+    }
+   ]
+  },
+  "10.14": {
+   "v7": [
+    {
+     "kind": "slip",
+     "sa": "hitāvatīṛnasya",
+     "read": "hitāvatīrṇasya",
+     "en": "who have descended for the good of the world"
+    }
+   ],
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "tac cāpi satyaṃ na tavaiva māyā",
+     "en": "that too is real, not your māyā",
+     "note": "The negative can go with either half. The words could also mean “that too is not real, it is only your māyā”."
+    }
+   ]
+  },
+  "10.15": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "paugaṇḍa-vayaḥ-śrītau",
+     "read": "paugaṇḍa-vayaḥ-śritau",
+     "en": "when they had reached the age of boyhood"
+    }
+   ]
+  },
+  "10.16": {
+   "v40": [
+    {
+     "kind": "slip",
+     "sa": "jñāna-vijñāna-nīdhaye",
+     "read": "jñāna-vijñāna-nidhaye",
+     "en": "to the treasury of knowledge and realisation"
+    }
+   ]
+  },
+  "10.17": {
+   "v6": [
+    {
+     "kind": "slip",
+     "sa": "karāla-jihrocchvasitogra-locanaḥ",
+     "read": "karāla-jihvocchvasitogra-locanaḥ",
+     "en": "his tongues dreadful, hissing, his eyes fierce"
+    }
+   ],
+   "v20": [
+    {
+     "kind": "slip",
+     "sa": "vrayaukaso",
+     "read": "vrajaukaso",
+     "en": "the people of Vraja"
+    }
+   ],
+   "v23": [
+    {
+     "kind": "slip",
+     "sa": "mahā-bhaga",
+     "read": "mahā-bhāga",
+     "en": "O greatly fortunate one"
+    }
+   ]
+  },
+  "10.18": {
+   "v8": [
+    {
+     "kind": "slip",
+     "sa": "krṣṇo",
+     "read": "kṛṣṇo",
+     "en": "Kṛṣṇa"
+    }
+   ],
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "kumbhaiḥ",
+     "en": "with pots",
+     "note": "Between bilva and āmalaka fruits the word may well be the name of another fruit."
+    }
+   ]
+  },
+  "10.20": {
+   "v9": [
+    {
+     "kind": "slip",
+     "sa": "maṇḍukāḥ",
+     "read": "maṇḍūkāḥ",
+     "en": "the frogs"
+    }
+   ],
+   "v34": [
+    {
+     "kind": "slip",
+     "sa": "'bbhraṃ",
+     "read": "'bhraṃ",
+     "en": "the clouds"
+    }
+   ],
+   "v48": [
+    {
+     "kind": "unclear",
+     "sa": "indriyaiś ca mahotsavaiḥ",
+     "en": "great festivals for the senses",
+     "note": "The words are literally “with senses and with great festivals”; how the senses belong to the festivals is not said."
+    }
+   ]
+  },
+  "10.21": {
+   "v7": [
+    {
+     "kind": "slip",
+     "sa": "anaviveśayator",
+     "read": "anuviveśayator",
+     "en": "as they lead the cattle on"
+    },
+    {
+     "kind": "slip",
+     "sa": "anaveṇu-juṣṭaṃ",
+     "read": "anuveṇu-juṣṭaṃ",
+     "en": "graced by the flute"
+    }
+   ],
+   "v10": [
+    {
+     "kind": "slip",
+     "sa": "kīṛtiṃ",
+     "read": "kīrtiṃ",
+     "en": "the fame"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "unclear",
+     "sa": "sparaśa",
+     "en": "the touch",
+     "note": "The usual form is sparśa. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ]
+  },
+  "10.22": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "nanda-vraja-kamārikāḥ",
+     "read": "nanda-vraja-kumārikāḥ",
+     "en": "the unmarried girls of Nanda's Vraja"
+    }
+   ],
+   "v4": [
+    {
+     "kind": "slip",
+     "sa": "kamārikāḥ",
+     "read": "kumārikāḥ",
+     "en": "the girls"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "unclear",
+     "sa": "āhatā",
+     "en": "so stricken",
+     "note": "The word means “struck”. It is taken of the girls' distress as they stand there in the cold."
+    }
+   ]
+  },
+  "10.23": {
+   "v22": [
+    {
+     "kind": "slip",
+     "sa": "anavratāṃse",
+     "read": "anuvratāṃse",
+     "en": "on a friend's shoulder"
+    }
+   ],
+   "v23": [
+    {
+     "kind": "slip",
+     "sa": "athākṣi-randraiḥ",
+     "read": "athākṣi-randhraiḥ",
+     "en": "through the openings of their eyes"
+    }
+   ],
+   "v35": [
+    {
+     "kind": "slip",
+     "sa": "hṛḍopaguhya",
+     "read": "hṛdopaguhya",
+     "en": "embraced the Lord in her heart"
+    }
+   ]
+  },
+  "10.24": {
+   "v4": [
+    {
+     "kind": "slip",
+     "sa": "sadhūnāṃ",
+     "read": "sādhūnāṃ",
+     "en": "Good people"
+    }
+   ],
+   "v5": [
+    {
+     "kind": "unclear",
+     "sa": "asty asva-para-dṛṣṭīnām amitrodāsta-vidviṣām",
+     "en": "Those who see no difference between their own and others have no friend, neutral or enemy",
+     "note": "The line is hard to construe, since asti by itself says “there is”. The next line speaks of ordinary people, and “but for others” is supplied."
+    }
+   ],
+   "v6": [
+    {
+     "kind": "slip",
+     "sa": "jñatvājñātvā",
+     "read": "jñātvājñātvā",
+     "en": "knowingly and unknowingly"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "anjasā",
+     "read": "añjasā",
+     "en": "easily"
+    }
+   ]
+  },
+  "10.26": {
+   "v25": [
+    {
+     "kind": "slip",
+     "sa": "vajrāsma-varṣānilaiḥ",
+     "read": "vajrāśma-varṣānilaiḥ",
+     "en": "thunderbolts, hail, rain and wind"
+    },
+    {
+     "kind": "unclear",
+     "sa": "abalo",
+     "en": "though a mere boy",
+     "note": "The word means “without strength”. It is taken of his age, as it would appear to those who watched."
+    }
+   ]
+  },
+  "10.28": {
+   "v17": [
+    {
+     "kind": "slip",
+     "sa": "paramānanda-nivṛtāḥ",
+     "read": "paramānanda-nirvṛtāḥ",
+     "en": "filled with supreme bliss"
+    }
+   ]
+  },
+  "10.29": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "rātṛīḥ",
+     "read": "rātrīḥ",
+     "en": "nights"
+    }
+   ],
+   "v4": [
+    {
+     "kind": "slip",
+     "sa": "gītāṃ",
+     "read": "gītaṃ",
+     "en": "song"
+    }
+   ],
+   "v36": [
+    {
+     "kind": "slip",
+     "sa": "sthātuṃs",
+     "read": "sthātuṃ",
+     "en": "to stand"
+    }
+   ],
+   "v39": [
+    {
+     "kind": "slip",
+     "sa": "kuṇdala-śrī",
+     "read": "kuṇḍala-śrī",
+     "en": "lovely with your earrings"
+    }
+   ]
+  },
+  "10.30": {
+   "v10": [
+    {
+     "kind": "slip",
+     "sa": "sparśotsavotpulakitāṅga-nahair",
+     "read": "sparśotsavotpulakitāṅga-ruhair",
+     "en": "with the hairs of your body bristling with joy at the festival of the touch"
+    }
+   ],
+   "v24": [
+    {
+     "kind": "slip",
+     "sa": "vrṇdāvana-latās",
+     "read": "vṛndāvana-latās",
+     "en": "the creepers"
+    }
+   ]
+  },
+  "10.33": {
+   "v28": [
+    {
+     "kind": "slip",
+     "sa": "śaṃśayaṃ",
+     "read": "saṃśayaṃ",
+     "en": "doubt"
+    }
+   ]
+  },
+  "10.34": {
+   "v2": [
+    {
+     "kind": "slip",
+     "sa": "ṇṛpate",
+     "read": "nṛpate",
+     "en": "O king"
+    }
+   ],
+   "v19": [
+    {
+     "kind": "slip",
+     "sa": "ṇṛpāyayus",
+     "read": "nṛpāyayus",
+     "en": "O king, they returned"
+    }
+   ]
+  },
+  "10.35": {
+   "v12": [
+    {
+     "kind": "unclear",
+     "sa": "uparambhati",
+     "en": "makes it resound",
+     "note": "The verb is rare and its sense is not certain."
+    }
+   ],
+   "v21": [
+    {
+     "kind": "slip",
+     "sa": "anakūlaṃ",
+     "read": "anukūlaṃ",
+     "en": "in his favour"
+    }
+   ]
+  },
+  "10.37": {
+   "v3": [
+    {
+     "kind": "slip",
+     "sa": "makhena",
+     "read": "mukhena",
+     "en": "with his mouth"
+    }
+   ]
+  },
+  "10.38": {
+   "v5": [
+    {
+     "kind": "slip",
+     "sa": "kala-nadyā",
+     "read": "kāla-nadyā",
+     "en": "by the river of time"
+    }
+   ],
+   "v16": [
+    {
+     "kind": "slip",
+     "sa": "ṇṛnām",
+     "read": "nṛṇām",
+     "en": "to men"
+    }
+   ],
+   "v40": [
+    {
+     "kind": "slip",
+     "sa": "makha-vāsair",
+     "read": "mukha-vāsair",
+     "en": "with things to perfume the mouth"
+    }
+   ]
+  },
+  "10.40": {
+   "v3": [
+    {
+     "kind": "read",
+     "sa": "gṛhītaḥ",
+     "read": "gṛhītāḥ",
+     "en": "they are known",
+     "note": "As written the word is singular, but it describes several things, “unborn Nature and the rest”."
+    }
+   ],
+   "v8": [
+    {
+     "kind": "slip",
+     "sa": "bhagavantarn",
+     "read": "bhagavantam",
+     "en": "the Lord"
+    }
+   ]
+  },
+  "10.42": {
+   "v37": [
+    {
+     "kind": "slip",
+     "sa": "kūtaḥ",
+     "read": "kūṭaḥ",
+     "en": "Kūṭa"
+    }
+   ]
+  },
+  "10.43": {
+   "v10": [
+    {
+     "kind": "slip",
+     "sa": "'bhimakham",
+     "read": "'bhimukham",
+     "en": "face to face"
+    }
+   ],
+   "v30": [
+    {
+     "kind": "written",
+     "sa": "vatsako ye bakādayaḥ",
+     "en": "and Vatsaka, and those such as Baka",
+     "note": "As the sentence runs, Rāma killed these as well. In 10.11 it is Kṛṣṇa who kills the calf demon and Baka."
+    }
+   ]
+  },
+  "10.46": {
+   "v4": [
+    {
+     "kind": "read",
+     "sa": "tṛṣṭ-prāṇā",
+     "read": "mat-prāṇā",
+     "en": "their lives are in me",
+     "note": "As written the first part of the word is not a form that makes sense; the words on either side all say “me”."
+    }
+   ],
+   "v44": [
+    {
+     "kind": "slip",
+     "sa": "daudhīny amanthun",
+     "read": "dadhīny amanthan",
+     "en": "churned the curd"
+    }
+   ],
+   "v49": [
+    {
+     "kind": "written",
+     "sa": "prītasya",
+     "en": "who was pleased with him",
+     "note": "The master seems to be Kaṃsa, whom Akrūra served in the verse before and who is now dead. The word is perhaps a slip for pretasya, “dead”."
+    }
+   ]
+  },
+  "10.47": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "kṛṣānucaraṃ",
+     "read": "kṛṣṇānucaraṃ",
+     "en": "Kṛṣṇa's follower"
+    }
+   ]
+  },
+  "10.49": {
+   "v31": [
+    {
+     "kind": "slip",
+     "sa": "pāṇdavān",
+     "read": "pāṇḍavān",
+     "en": "the Pāṇḍavas"
+    }
+   ]
+  },
+  "10.50": {
+   "v21": [
+    {
+     "kind": "slip",
+     "sa": "suparṇa-tāla-dhvaja-cihitnau",
+     "read": "suparṇa-tāla-dhvaja-cihnitau",
+     "en": "marked with the banners of Suparṇa and the palm tree"
+    }
+   ],
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "acchūrikāvarta-bhayānakā",
+     "en": "fearsome with whirlpools of chariot wheels",
+     "note": "Acchūrikā is an obscure word. “Chariot wheels” is a guess from the comparison with whirlpools."
+    }
+   ],
+   "v55": [
+    {
+     "kind": "unclear",
+     "sa": "śyāmaika-varṇān",
+     "en": "each with a single dark marking",
+     "note": "The word is literally “of one dark colour”, but the horses are called white. Perhaps it should be karṇān: with one dark ear."
+    }
+   ]
+  },
+  "10.52": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "'nagrahīto 'nga",
+     "read": "'nugṛhīto 'ṅga",
+     "en": "favoured by Kṛṣṇa, my dear"
+    }
+   ],
+   "v8": [
+    {
+     "kind": "gap",
+     "sa": "padbhyāṃ palāśābhyāṃ",
+     "en": "on their petal-like feet",
+     "note": "This quarter of the verse is two syllables short. A word such as padma, “lotus”, has probably dropped out before “petal”."
+    }
+   ],
+   "v31": [
+    {
+     "kind": "slip",
+     "sa": "svad",
+     "read": "svād",
+     "en": "from his own"
+    }
+   ]
+  },
+  "10.53": {
+   "v15": [
+    {
+     "kind": "slip",
+     "sa": "kuṇdīnaṃ",
+     "read": "kuṇḍinaṃ",
+     "en": "to Kuṇḍina"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "kṛṣno",
+     "read": "kṛṣṇo",
+     "en": "Kṛṣṇa"
+    }
+   ]
+  },
+  "10.54": {
+   "v42": [
+    {
+     "kind": "unclear",
+     "sa": "sarva-bhūteṣu durhṛdām",
+     "en": "toward all beings",
+     "note": "“Those who wish you ill” in the second half is this durhṛdām, taken with abhadram, “harm”. The words could also be joined as “those who wish ill to all beings”."
+    }
+   ]
+  },
+  "10.55": {
+   "v9": [
+    {
+     "kind": "slip",
+     "sa": "kārṣṇi",
+     "read": "kārṣṇī",
+     "en": "Kṛṣṇa's son"
+    }
+   ],
+   "v22": [
+    {
+     "kind": "gap",
+     "en": "[invoked]",
+     "note": "The verse has no verb. “Invoked” is supplied from the verb “used” in the next verse."
+    }
+   ],
+   "v40": [
+    {
+     "kind": "unclear",
+     "sa": "raha-rūḍha-bhāvāḥ",
+     "en": "with feelings that grew in private",
+     "note": "The regular form would be raho-rūḍha. The sense is the same."
+    }
+   ]
+  },
+  "10.56": {
+   "v22": [
+    {
+     "kind": "slip",
+     "sa": "svāmīnātmanaḥ",
+     "read": "svāminātmanaḥ",
+     "en": "his own master"
+    }
+   ],
+   "v34": [
+    {
+     "kind": "slip",
+     "sa": "rakmiṇy",
+     "read": "rukmiṇy",
+     "en": "Rukmiṇī"
+    }
+   ]
+  },
+  "10.57": {
+   "v3": [
+    {
+     "kind": "slip",
+     "sa": "maniḥ",
+     "read": "maṇiḥ",
+     "en": "the jewel"
+    }
+   ],
+   "v12": [
+    {
+     "kind": "slip",
+     "sa": "īsvarayoḥ",
+     "read": "īśvarayoḥ",
+     "en": "the two Lords"
+    }
+   ],
+   "v24": [
+    {
+     "kind": "slip",
+     "sa": "yada-nandanaḥ",
+     "read": "yadu-nandanaḥ",
+     "en": "the joy of the Yadus"
+    }
+   ],
+   "v32": [
+    {
+     "kind": "slip",
+     "sa": "gāṇdinīṃ",
+     "read": "gāndinīṃ",
+     "en": "Gāndinī"
+    }
+   ],
+   "v36": [
+    {
+     "kind": "slip",
+     "sa": "maniḥ",
+     "read": "maṇiḥ",
+     "en": "jewel"
+    }
+   ],
+   "v40": [
+    {
+     "kind": "read",
+     "sa": "vāsasācchannaḥ",
+     "read": "vāsasācchannaṃ",
+     "en": "wrapped in cloth",
+     "note": "As written it is the giver who is covered by the cloth, not the jewel."
+    }
+   ]
+  },
+  "10.87": {
+   "v3": [
+    {
+     "kind": "slip",
+     "sa": "śrraddhayā",
+     "read": "śraddhayā",
+     "en": "with faith"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "unclear",
+     "sa": "kūrpa-dṛśaḥ",
+     "en": "those whose vision is gross",
+     "note": "Kūrpa is an obscure word; “gross” is taken from the contrast with the subtle centre in the heart."
+    }
+   ],
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "vihara udīkṣayā yadi parasya vimukta tataḥ",
+     "en": "if the Supreme sports by casting his glance; but you, O free one, are apart from that",
+     "note": "The words are hard to construe, and the English stays close to their order."
+    }
+   ],
+   "v30": [
+    {
+     "kind": "slip",
+     "sa": "dhrava",
+     "read": "dhruva",
+     "en": "O eternal one"
+    }
+   ],
+   "v32": [
+    {
+     "kind": "slip",
+     "sa": "mayayā",
+     "read": "māyayā",
+     "en": "by your māyā"
+    }
+   ],
+   "v36": [
+    {
+     "kind": "unclear",
+     "sa": "mṛṣā na tathobhaya-yuk",
+     "en": "what is false, being joined to both, is not like that",
+     "note": "The argument is very compressed. “Both” are probably the real and the unreal."
+    }
+   ],
+   "v49": [
+    {
+     "kind": "slip",
+     "sa": "nīṛguṇe",
+     "read": "nirguṇe",
+     "en": "without guṇas"
+    }
+   ]
+  },
+  "10.88": {
+   "v19": [
+    {
+     "kind": "slip",
+     "sa": "mahā-kāruṇiko sa",
+     "read": "mahā-kāruṇikaḥ sa",
+     "en": "in his great compassion"
+    }
+   ],
+   "v24": [
+    {
+     "kind": "slip",
+     "sa": "kaṣṭhānām",
+     "read": "kāṣṭhānām",
+     "en": "the directions"
+    }
+   ],
+   "v36": [
+    {
+     "kind": "slip",
+     "sa": "vrajāhata",
+     "read": "vajrāhata",
+     "en": "as if struck by a thunderbolt"
+    }
+   ]
+  },
+  "10.89": {
+   "v2": [
+    {
+     "kind": "slip",
+     "sa": "'bhjagād",
+     "read": "'bhyagād",
+     "en": "he went"
+    }
+   ],
+   "v56": [
+    {
+     "kind": "gap",
+     "note": "This verse repeats verse 55 word for word. The verse that belongs here is probably missing."
+    }
+   ],
+   "v57": [
+    {
+     "kind": "slip",
+     "sa": "beddhāñjalī",
+     "read": "baddhāñjalī",
+     "en": "with joined palms"
+    }
+   ],
+   "v63": [
+    {
+     "kind": "slip",
+     "sa": "cāty-urjitair",
+     "read": "cāty-ūrjitair",
+     "en": "of the greatest splendour"
+    }
+   ]
+  },
+  "10.90": {
+   "v16": [
+    {
+     "kind": "slip",
+     "sa": "gata",
+     "read": "gatā",
+     "en": "having become"
+    }
+   ],
+   "v23": [
+    {
+     "kind": "unclear",
+     "sa": "karaśitā",
+     "en": "grown thin",
+     "note": "The usual form is karśitā. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ],
+   "v24": [
+    {
+     "kind": "unclear",
+     "sa": "kṣaudrālāpaya",
+     "en": "O petty one, bring the giver of desires to speak with us",
+     "note": "Divided as kṣaudra ālāpaya. Kṣaudra usually means “honey”, so the swan may rather be called honey-tongued than petty."
+    }
+   ],
+   "v41": [
+    {
+     "kind": "unclear",
+     "sa": "tisraḥ koṭyaḥ sahasrāṇām aṣṭāśīti-śatāni ca",
+     "en": "three crores and eighty-eight hundred thousand",
+     "note": "How the numbers are to be joined is not certain. A crore is ten million."
+    }
+   ],
+   "v42": [
+    {
+     "kind": "unclear",
+     "sa": "yatrāyutānām ayuta-lakṣeṇāste",
+     "en": "ten thousand times a hundred thousand myriads",
+     "note": "The number is a heap of large units, and how they are to be joined is not certain. It is probably not meant as a count."
+    }
+   ],
+   "v47": [
+    {
+     "kind": "slip",
+     "sa": "ajita-para",
+     "read": "ajita-parā",
+     "en": "devoted to Ajita"
+    }
+   ]
+  },
+  "11.2": {
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "janṛnabhis",
+     "read": "janmabhis",
+     "en": "births"
+    }
+   ],
+   "v46": [
+    {
+     "kind": "slip",
+     "sa": "īsvare",
+     "read": "īśvare",
+     "en": "the Lord"
+    }
+   ]
+  },
+  "11.5": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "ka",
+     "read": "kā",
+     "en": "what"
+    }
+   ],
+   "v32": [
+    {
+     "kind": "unclear",
+     "sa": "tviṣākṛṣṇaṃ",
+     "en": "though his radiance is not dark",
+     "note": "Divided as tviṣā akṛṣṇam. It could also be divided tviṣā kṛṣṇam, “dark in his radiance”."
+    }
+   ],
+   "v41": [
+    {
+     "kind": "read",
+     "sa": "kartam",
+     "read": "kṛtyam",
+     "en": "[other] duties",
+     "note": "The word kartam is not a usual one for a duty, but the sense asks for something that a devotee gives up."
+    }
+   ]
+  },
+  "11.6": {
+   "v37": [
+    {
+     "kind": "read",
+     "sa": "bhojayitvoṣijo",
+     "read": "bhojayitvośijo",
+     "en": "feed worthy",
+     "note": "The word is taken as uśij, an old word for an eager worshipper; uṣij has no known meaning."
+    }
+   ],
+   "v41": [
+    {
+     "kind": "slip",
+     "sa": "śirisā",
+     "read": "śirasā",
+     "en": "his head"
+    }
+   ],
+   "v47": [
+    {
+     "kind": "slip",
+     "sa": "ūrdhra-manthinaḥ",
+     "read": "ūrdhva-manthinaḥ",
+     "en": "who keep their seed drawn upward"
+    },
+    {
+     "kind": "slip",
+     "sa": "sannyāsīno",
+     "read": "sannyāsino",
+     "en": "renunciants"
+    }
+   ]
+  },
+  "11.7": {
+   "v25": [
+    {
+     "kind": "slip",
+     "sa": "dviyaṃ",
+     "read": "dvijaṃ",
+     "en": "brahmin"
+    }
+   ],
+   "v57": [
+    {
+     "kind": "slip",
+     "sa": "sta-patyuḥ",
+     "read": "sva-patyuḥ",
+     "en": "her husband's"
+    }
+   ]
+  },
+  "11.10": {
+   "v35": [
+    {
+     "kind": "unclear",
+     "sa": "anapāvṛtaḥ",
+     "en": "if he is uncovered",
+     "note": "Taken as “not covered over”. By its parts the word is rather “not uncovered”, that is, covered by the guṇas, which would also suit the question."
+    }
+   ]
+  },
+  "11.11": {
+   "v12": [
+    {
+     "kind": "gap",
+     "note": "The numbering has no verse 13, and this verse has three lines instead of two. Its last line probably belonged to verse 13."
+    }
+   ],
+   "v14": [
+    {
+     "kind": "slip",
+     "sa": "prāṇendriya-rnano-dhiyām",
+     "read": "prāṇendriya-mano-dhiyām",
+     "en": "breath, senses, mind and intellect"
+    }
+   ]
+  },
+  "11.14": {
+   "v34": [
+    {
+     "kind": "slip",
+     "sa": "avicchinam",
+     "read": "avicchinnam",
+     "en": "unbroken"
+    }
+   ]
+  },
+  "11.17": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "varṇāśamācāravatāṃ",
+     "read": "varṇāśramācāravatāṃ",
+     "en": "who keep the conduct of the classes and orders of life"
+    }
+   ],
+   "v39": [
+    {
+     "kind": "slip",
+     "sa": "yaṃ",
+     "read": "yāṃ"
+    }
+   ]
+  },
+  "11.18": {
+   "v38": [
+    {
+     "kind": "slip",
+     "sa": "ajjñāsita-mad-dharmo",
+     "read": "ajijñāsita-mad-dharmo",
+     "en": "one who has not yet inquired into my dharma"
+    }
+   ]
+  },
+  "11.19": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "mayā-mātram",
+     "read": "māyā-mātram",
+     "en": "only māyā"
+    }
+   ],
+   "v32": [
+    {
+     "kind": "gap",
+     "sa": "śrī-bhagavān uvāca",
+     "en": "The Lord said:",
+     "note": "These words introduce the answer, which begins in the next verse. In the numbering they have been left at the end of this one."
+    }
+   ]
+  },
+  "11.21": {
+   "v8": [
+    {
+     "kind": "slip",
+     "sa": "'sucir",
+     "read": "'śucir",
+     "en": "impure"
+    },
+    {
+     "kind": "read",
+     "sa": "asauvīra-kīkaṭāsaṃskṛteriṇam",
+     "read": "sauvīra-kīkaṭāsaṃskṛteriṇam",
+     "en": "[the lands of] the Sauvīras and Kīkaṭas, land not consecrated and barren land",
+     "note": "As written the first word is “not Sauvīra”, or land that has no Sauvīras, which would not be a reason for calling it impure."
+    }
+   ],
+   "v37": [
+    {
+     "kind": "slip",
+     "sa": "viseṣūrṇeva",
+     "read": "biseṣūrṇeva",
+     "en": "like the fibre in a lotus stalk"
+    }
+   ]
+  },
+  "11.22": {
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "vyaktādāyo",
+     "read": "vyaktādayo",
+     "en": "the manifest [great principle] and the rest"
+    }
+   ],
+   "v20": [
+    {
+     "kind": "slip",
+     "sa": "yuita",
+     "read": "yukta",
+     "en": "Joined"
+    }
+   ],
+   "v32": [
+    {
+     "kind": "gap",
+     "note": "This verse has a single line where the others have two. The sentence is complete without another."
+    }
+   ],
+   "v37": [
+    {
+     "kind": "slip",
+     "sa": "ṇṝṇām",
+     "read": "nṝṇām",
+     "en": "of men"
+    }
+   ],
+   "v46": [
+    {
+     "kind": "unclear",
+     "sa": "mā svasya",
+     "en": "is not born from the seed of his own karma",
+     "note": "Mā is taken as “not”. It is usually found in prohibitions, so its use here is odd."
+    }
+   ],
+   "v55": [
+    {
+     "kind": "slip",
+     "sa": "viṣayṣānubhavo",
+     "read": "viṣayānubhavo",
+     "en": "the experience of objects"
+    }
+   ]
+  },
+  "11.25": {
+   "v2": [
+    {
+     "kind": "written",
+     "sa": "dayādiḥ",
+     "en": "kindness and the like",
+     "note": "Dayā has already stood in the list, as “compassion”. The second may be a slip for another word, perhaps dāna, “giving”."
+    }
+   ]
+  },
+  "11.26": {
+   "v5": [
+    {
+     "kind": "slip",
+     "sa": "vrayantīṃ",
+     "read": "vrajantīṃ",
+     "en": "was going away"
+    }
+   ],
+   "v25": [
+    {
+     "kind": "slip",
+     "sa": "jñāana-vidhūta-mohaḥ",
+     "read": "jñāna-vidhūta-mohaḥ",
+     "en": "his delusion shaken off by knowledge"
+    }
+   ]
+  },
+  "11.27": {
+   "v28": [
+    {
+     "kind": "slip",
+     "sa": "kamudekṣaṇam",
+     "read": "kumudekṣaṇam",
+     "en": "Kumudekṣaṇa"
+    }
+   ]
+  },
+  "11.28": {
+   "v1": [
+    {
+     "kind": "slip",
+     "sa": "ekāmakaṃ",
+     "read": "ekātmakaṃ",
+     "en": "as one in nature"
+    }
+   ],
+   "v7": [
+    {
+     "kind": "slip",
+     "sa": "nirmūla bhātir",
+     "read": "nirmūlā bhātir",
+     "en": "appearance in the Self has no root"
+    }
+   ],
+   "v20": [
+    {
+     "kind": "slip",
+     "sa": "kāraṇa-karya-kartṛ",
+     "read": "kāraṇa-kārya-kartṛ",
+     "en": "cause, effect and agent"
+    }
+   ],
+   "v33": [
+    {
+     "kind": "slip",
+     "sa": "visṛyya",
+     "read": "visṛjya",
+     "en": "let go"
+    }
+   ],
+   "v37": [
+    {
+     "kind": "unclear",
+     "sa": "vyarthenāpy artha-vādo 'yaṃ",
+     "en": "that the words of praise have meaning though they serve no purpose",
+     "note": "The verse is elliptical and obscure. An arthavāda is a passage of scripture that praises or explains instead of commanding."
+    }
+   ]
+  },
+  "11.29": {
+   "v2": [
+    {
+     "kind": "slip",
+     "sa": "puṇdarīkākṣa",
+     "read": "puṇḍarīkākṣa",
+     "en": "O lotus-eyed one"
+    },
+    {
+     "kind": "slip",
+     "sa": "yuñyanto",
+     "read": "yuñjanto",
+     "en": "who try to fix"
+    }
+   ],
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "muita-saṃśayaḥ",
+     "read": "mukta-saṃśayaḥ",
+     "en": "his doubts set free"
+    }
+   ],
+   "v21": [
+    {
+     "kind": "unclear",
+     "sa": "niṣphalāya cet",
+     "en": "if it is done without seeking fruit",
+     "note": "The sentence is left unfinished in the Sanskrit; “becomes dharma” is supplied at the end."
+    }
+   ]
+  },
+  "11.30": {
+   "v28": [
+    {
+     "kind": "slip",
+     "sa": "bhrāyiṣṇu",
+     "read": "bhrājiṣṇu",
+     "en": "radiant"
+    }
+   ],
+   "v49": [
+    {
+     "kind": "slip",
+     "sa": "vijñayopaśamaṃ",
+     "read": "vijñāyopaśamaṃ",
+     "en": "know all this"
+    }
+   ]
+  },
+  "11.31": {
+   "v6": [
+    {
+     "kind": "unclear",
+     "sa": "yoga-dhāraṇayāgneyyā-dagdhvā",
+     "en": "Without burning, by the fiery concentration of yoga",
+     "note": "Divided as āgneyyā adagdhvā. It could also be divided āgneyyā dagdhvā, which would say the opposite: that he burnt his body."
+    }
+   ],
+   "v9": [
+    {
+     "kind": "slip",
+     "sa": "yathāklāśe",
+     "read": "yathākāśe",
+     "en": "through the sky"
+    }
+   ],
+   "v16": [
+    {
+     "kind": "slip",
+     "sa": "śoka-virmūrcchitāḥ",
+     "read": "śoka-vimūrcchitāḥ",
+     "en": "fainted with grief"
+    }
+   ]
+  },
+  "12.1": {
+   "v1": [
+    {
+     "kind": "unclear",
+     "sa": "bārahadrathaḥ",
+     "en": "of Bṛhadratha's line",
+     "note": "The usual form is bārhadrathaḥ. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ],
+   "v15": [
+    {
+     "kind": "gap",
+     "note": "Verse 17 counts ten Śuṅga kings, but only nine are named, beginning with Agnimitra here. A line that named the first of them has probably dropped out before this verse."
+    }
+   ],
+   "v24": [
+    {
+     "kind": "unclear",
+     "sa": "cakoro bahavo yatra",
+     "en": "Cakora and many others, among them",
+     "note": "The words are obscure, and who the “many” are is not said."
+    }
+   ]
+  },
+  "12.2": {
+   "v26": [
+    {
+     "kind": "unclear",
+     "sa": "etad varṣa-sahasraṃ tu śataṃ pañcadaśottaram",
+     "en": "a thousand years and a hundred and fifteen more",
+     "note": "This does not agree with the reigns given elsewhere: 1,000 years in 9.22.49, then 138 and 360 in 12.1.3 and 12.1.6, or 1,498 in all."
+    }
+   ]
+  },
+  "12.4": {
+   "v24": [
+    {
+     "kind": "unclear",
+     "sa": "anyatamād ṛtāt",
+     "en": "apart from the reality that is other than they",
+     "note": "The words are obscure. Ṛtāt is taken as “from the real”, but it is also close to ṛte, “without”."
+    }
+   ]
+  },
+  "12.6": {
+   "v4": [
+    {
+     "kind": "slip",
+     "sa": "anavarṇyate",
+     "read": "anuvarṇyate",
+     "en": "is described"
+    }
+   ],
+   "v29": [
+    {
+     "kind": "unclear",
+     "sa": "mahā-māyā-bādhyayālakṣaṇā",
+     "en": "the great māyā of Viṣṇu, irresistible and beyond definition",
+     "note": "Divided as mahā-māyā, abādhyayā, alakṣaṇā. As the hyphens stand, the second word would be “resistible”, the opposite of what is meant."
+    }
+   ],
+   "v41": [
+    {
+     "kind": "slip",
+     "sa": "brāhmaṇaḥ",
+     "read": "brahmaṇaḥ",
+     "en": "Brahman"
+    }
+   ],
+   "v75": [
+    {
+     "kind": "slip",
+     "sa": "sama-gasyāsīt",
+     "read": "sāma-gasyāsīt",
+     "en": "the Sāman singer"
+    }
+   ],
+   "v79": [
+    {
+     "kind": "slip",
+     "sa": "pauṣyañji-siṣyā",
+     "read": "pauṣyañji-śiṣyā",
+     "en": "disciples of Pauṣyañji"
+    }
+   ]
+  },
+  "12.7": {
+   "v5": [
+    {
+     "kind": "slip",
+     "sa": "akṛtavranaḥ",
+     "read": "akṛtavraṇaḥ",
+     "en": "Akṛtavraṇa"
+    }
+   ],
+   "v7": [
+    {
+     "kind": "slip",
+     "sa": "'kṛtavranaḥ",
+     "read": "'kṛtavraṇaḥ",
+     "en": "Akṛtavraṇa"
+    }
+   ],
+   "v21": [
+    {
+     "kind": "read",
+     "sa": "yogerla",
+     "read": "yogena",
+     "en": "through yoga",
+     "note": "As written the word is garbled; the words around it ask for a means, “by itself or through yoga”."
+    }
+   ]
+  },
+  "12.8": {
+   "v21": [
+    {
+     "kind": "unclear",
+     "sa": "gopa-druma",
+     "en": "sheltering trees",
+     "note": "Gopa is “a cowherd” or “a protector”, and what it means of trees is not clear."
+    }
+   ]
+  },
+  "12.9": {
+   "v13": [
+    {
+     "kind": "unclear",
+     "sa": "ati-dyubhiḥ kharaiḥ",
+     "en": "by harsh, blinding glares",
+     "note": "The two words are descriptions without a noun; “glares” is supplied. Winds or rays could also be meant."
+    }
+   ],
+   "v14": [
+    {
+     "kind": "unclear",
+     "sa": "varaṣadbhir",
+     "en": "raining",
+     "note": "The usual form is varṣadbhir. The extra vowel fills out the metre, and the sense is the same."
+    }
+   ],
+   "v17": [
+    {
+     "kind": "slip",
+     "sa": "kracin",
+     "read": "kvacin",
+     "en": "Sometimes"
+    }
+   ],
+   "v19": [
+    {
+     "kind": "read",
+     "sa": "ayutāyata",
+     "read": "ayutāyuta",
+     "en": "myriads upon myriads",
+     "note": "As written the second part of the word is “long”: “extended by myriads”."
+    }
+   ]
+  },
+  "12.11": {
+   "v34": [
+    {
+     "kind": "unclear",
+     "sa": "'thaujāḥ",
+     "en": "Athaujas",
+     "note": "Taken as a single name. It could also be atha, “then”, followed by the name Ojas; in the next verse atha is used in just this way."
+    }
+   ]
+  },
+  "12.12": {
+   "v33": [
+    {
+     "kind": "slip",
+     "sa": "yajñabhiṣekaḥ",
+     "read": "yajñābhiṣekaḥ",
+     "en": "the ceremonial bathing"
+    }
+   ],
+   "v68": [
+    {
+     "kind": "slip",
+     "sa": "upalabdhi-mātra-dhamne",
+     "read": "upalabdhi-mātra-dhāmne",
+     "en": "whose abode is pure awareness"
+    }
+   ]
+  },
+  "12.13": {
+   "v18": [
+    {
+     "kind": "slip",
+     "sa": "āviskṛtaṃ",
+     "read": "āviṣkṛtaṃ",
+     "en": "is revealed"
+    }
+   ]
+  }
+ }
+}

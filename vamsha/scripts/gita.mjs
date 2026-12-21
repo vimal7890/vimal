@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitaNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -103,6 +104,12 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             : "";
         return body + notes;
     };
+    // where the Sanskrit is doubtful, and what the English did about it (data/gita/notes.json)
+    const allNotes = gitaNotes();
+    const textNotes = (key, passage, up, h) => {
+        const list = (allNotes[key] || {})[passage];
+        return list ? `\n<div class="tnotes" id="notes-${key}">\n<${h}>Notes on the text</${h}>\n<ul>\n${list.map((n) => `<li>${noteHtml(n, esc)}</li>`).join("\n")}\n</ul>\n<p class="tnotes-about"><a href="${up}attributions.html#notes">About these notes</a></p>\n</div>` : "";
+    };
     const verseLink = (c, v, label) => `<a href="${c === this_c ? "" : `../${c}/`}${v}.html">${label}</a>`;
     let this_c = 0;
 
@@ -179,7 +186,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                     avail.add(`${cm.key}-en`);
                     const body = rec.to - rec.from + 1 > 8 && v !== rec.to
                         ? `<p class="none">${esc(cm.name)} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
-                        : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
+                        : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>${textNotes(cm.key, `${c}.${rec.from}-${rec.to}`, "../../", "h3")}`;
                     blocks.push([
                         `<section class="text" data-show="${cm.key}-en" aria-labelledby="h-${cm.key}-en">`,
                         `    <h2 id="h-${cm.key}-en">${esc(cm.name)}, in English <span class="by">${esc(cm.work)}, translated by Claude</span></h2>`,
@@ -287,7 +294,7 @@ ${paras(intros[key])}
 <h4 class="intro-en-h">In English</h4>
 <div class="comm comm-en">
 ${EN[key].intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
-</div>
+</div>${textNotes(key, "intro", "../", "h4")}
 <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>` : ""}
 </details>`;
         };
