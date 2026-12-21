@@ -1790,7 +1790,8 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
     border-left: 2px solid var(--line);
 }
 
-.up-facts {
+.up-facts,
+.rm-facts {
     margin-top: 10px;
     color: var(--muted);
 }
@@ -1845,7 +1846,9 @@ body:has(#show-bh:not(:checked)) [data-show="bh"] {
 }
 
 .attr-grid > section {
+    min-width: 0;
     padding: 18px 20px;
+    overflow-wrap: anywhere;
 }
 
 .attr-grid h2 {
