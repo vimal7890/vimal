@@ -5,7 +5,6 @@
  *
  *   <!-- seo:start/end -->      every page: description, canonical, Open Graph
  *   <!-- header:start/end -->   every page: the name, the tagline and the menu
- *   <!-- footer:start/end -->   every page: the link to the attributions
  *   <!-- trees:start/end -->    family-trees.html: every tree
  *   <!-- works:start/end -->    works.html: the catalogue
  *   <!-- people:start/end -->   people.html: the directory of people
@@ -543,16 +542,6 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     ];
 }
 
-function footerLines(file) {
-    // the Kali Yuga Tracker carries no footer line; Attributions is in its menu
-    if (file === "kali-yuga.html") return [];
-    return [
-        `<footer class="foot">`,
-        `    <p class="foot-attr"><a href="${upFrom(file)}attributions.html"${file === "attributions.html" ? ` aria-current="page"` : ""}>Attributions</a></p>`,
-        `</footer>`,
-    ];
-}
-
 /** Replace the lines between `<!-- marker:start -->` and `<!-- marker:end -->`, keeping their indentation. */
 function stamp(html, marker, lines, file) {
     const re = new RegExp(`([ \\t]*)<!-- ${marker}:start -->[\\s\\S]*?<!-- ${marker}:end -->`);
@@ -643,7 +632,6 @@ function personPage(id, order) {
         `</article>`,
         `</div>`,
         `</main>`,
-        ind(footerLines(file), 4),
         `</body>`,
         `</html>`,
         ``,
@@ -674,7 +662,6 @@ for (const file of Object.keys(PAGES)) {
     const html = fs.readFileSync(filePath, "utf8");
     let next = stamp(html, "seo", seoLines(file), file);
     next = stamp(next, "header", headerLines(file), file);
-    next = stamp(next, "footer", footerLines(file), file);
     for (const [marker, lines] of Object.entries(generated[file] || {})) next = stamp(next, marker, lines, file);
     const title = PAGES[file].title;
     next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -685,7 +672,7 @@ for (const file of Object.keys(PAGES)) {
 }
 for (const file of fs.readdirSync(root).filter((f) => f.endsWith(".html"))) if (!PAGES[file]) fail(`${file} is not in PAGES in scripts/build.mjs`);
 
-const gita = gitaPages({ esc, seoLines, headerLines, footerLines, siteUrl: SITE_URL });
+const gita = gitaPages({ esc, seoLines, headerLines, siteUrl: SITE_URL });
 for (const [file, html] of Object.entries(gita)) {
     const filePath = path.join(root, file);
     if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
@@ -693,7 +680,7 @@ for (const [file, html] of Object.entries(gita)) {
         if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
     }
 }
-const bhagavata = bhagavataPages({ esc, seoLines, headerLines, footerLines });
+const bhagavata = bhagavataPages({ esc, seoLines, headerLines });
 for (const [file, html] of Object.entries(bhagavata)) {
     const filePath = path.join(root, file);
     if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {

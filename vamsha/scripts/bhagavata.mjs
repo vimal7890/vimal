@@ -43,7 +43,7 @@ export function loadBhagavata() {
 const sanskrit = (vs) => vs.l.map((l, i) => toDevanagari(l) + (i < vs.l.length - 1 ? " ।" : ` ॥ ${devNum(vs.v)} ॥`));
 const roman = (vs) => vs.l.map((l, i) => l + (i < vs.l.length - 1 ? " |" : " ||"));
 
-export function bhagavataPages({ esc, seoLines, headerLines, footerLines }) {
+export function bhagavataPages({ esc, seoLines, headerLines }) {
     const books = loadBhagavata();
     const audio = read("audio.json");
     const pages = {};
@@ -69,7 +69,6 @@ export function bhagavataPages({ esc, seoLines, headerLines, footerLines }) {
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "bhagavata/index.html"), 4),
             body,
-            ind(footerLines(file), 4),
             `</body>`,
             `</html>`,
             ``,
