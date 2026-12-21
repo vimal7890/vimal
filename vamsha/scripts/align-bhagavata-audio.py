@@ -203,7 +203,7 @@ def infer_ctc_log_probs(model, waveform, sample_rate):
     return log_probs - torch.logsumexp(log_probs, dim=1, keepdim=True)
 
 
-def align_chapter(model, item, filename, chapter, work_dir):
+def load_waveform(item, filename, work_dir):
     url = (
         f"https://archive.org/download/{urllib.parse.quote(item)}/"
         + "/".join(urllib.parse.quote(part) for part in filename.split("/"))
@@ -233,7 +233,35 @@ def align_chapter(model, item, filename, chapter, work_dir):
     )
 
     waveform, sample_rate = torchaudio.load(str(wav_path))
-    waveform = waveform.mean(dim=0).numpy().astype(np.float32)
+    return waveform.mean(dim=0).numpy().astype(np.float32), sample_rate
+
+
+def split_parts(result, verses, filenames, lengths):
+    """Make each verse's times relative to the file (part) it is chanted in."""
+    starts = [sum(lengths[:i]) for i in range(len(lengths))]
+    for verse in verses:
+        timing = result[verse["id"]]
+        part = max(i for i, start in enumerate(starts) if timing["starts"][0] >= start)
+        limit = starts[part] + lengths[part]
+        if timing["starts"][-1] >= limit:
+            raise ValueError(f"{verse['id']} runs across two audio files")
+        end = min(timing["end"], limit - 0.01)
+        timing["starts"] = [round(time - starts[part], 2) for time in timing["starts"]]
+        timing["end"] = round(end - starts[part], 2)
+        if part:
+            timing["part"] = part
+    return [
+        {"file": name, "duration": round(length, 2)}
+        for name, length in zip(filenames, lengths)
+    ]
+
+
+def align_chapter(model, item, filename, chapter, work_dir):
+    """Align a chapter; filename is a list when the recording is in parts."""
+    filenames = [filename] if isinstance(filename, str) else filename
+    loaded = [load_waveform(item, name, work_dir) for name in filenames]
+    sample_rate = loaded[0][1]
+    waveform = np.concatenate([part for part, _ in loaded])
     log_probs = infer_ctc_log_probs(model, waveform, sample_rate)
     frame_seconds = len(waveform) / sample_rate / len(log_probs)
     tokenizer = model.tokenizer.tokenizers_dict["sa"]
@@ -314,10 +342,14 @@ def align_chapter(model, item, filename, chapter, work_dir):
     if any(boundaries[i][0] >= boundaries[i + 1][0] for i in range(len(boundaries) - 1)):
         raise ValueError("verse starts are not strictly increasing")
 
+    if len(filenames) == 1:
+        source = {"file": filenames[0], "duration": round(duration, 2)}
+    else:
+        lengths = [len(part) / sample_rate for part, _ in loaded]
+        source = {"parts": split_parts(result, chapter["verses"], filenames, lengths)}
     return {
         "item": item,
-        "file": filename,
-        "duration": round(duration, 2),
+        **source,
         "crop": round(crop_seconds, 2),
         "transcriptError": round(cer, 4),
         "verses": result,
@@ -344,13 +376,11 @@ def selected_chapters(args):
                     continue
                 if number not in chapters:
                     continue
-                if len(filenames) != 1:
-                    print(
-                        f"SKIP {book}.{number}: {len(filenames)} audio parts",
-                        file=sys.stderr,
-                    )
-                    continue
-                selection.append((book, number, item, filenames[0], chapters[number]))
+                selection.append((
+                    book, number, item,
+                    filenames[0] if len(filenames) == 1 else sorted(filenames),
+                    chapters[number],
+                ))
     return selection
 
 

@@ -91,17 +91,28 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
 <p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
 </section>`;
     };
-    const listenByVerse = (b, c, up) => {
+    // A recording cut into several files has `parts`, each beginning at a verse.
+    const partsOf = (timed) => timed.parts || [{ file: timed.file, duration: timed.duration }];
+    const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+    const listenByVerse = (ch, b, c, up) => {
         const timed = verseAudio.chapters[`${b}.${c}`];
         if (!timed) return "";
         const source = verseAudio.sources[timed.item];
         if (!source) throw new Error(`Missing verse-audio source ${timed.item}`);
-        const src = `https://archive.org/download/${encodeURIComponent(timed.item)}/${timed.file.split("/").map(encodeURIComponent).join("/")}`;
-        const length = `${Math.floor(timed.duration / 60)}:${String(Math.floor(timed.duration % 60)).padStart(2, "0")}`;
+        const parts = partsOf(timed);
+        const length = clock(parts.reduce((sum, part) => sum + part.duration, 0));
+        const players = parts.map((part, i) => {
+            const src = `https://archive.org/download/${encodeURIComponent(timed.item)}/${part.file.split("/").map(encodeURIComponent).join("/")}`;
+            if (parts.length === 1) return `<audio controls preload="none" data-verse-audio src="${src}"></audio>`;
+            const inPart = ch.verses.filter((vs) => (timed.verses[vs.id].part || 0) === i);
+            const label = `Part ${i + 1}, verses ${esc(inPart[0].v)}–${esc(inPart[inPart.length - 1].v)}`;
+            return `<p class="audio-part">${label} (${clock(part.duration)})</p>
+<audio controls preload="none" data-verse-audio aria-label="${label}" src="${src}"></audio>`;
+        }).join("\n");
         return `<section class="listen verse-listen" aria-labelledby="h-listen-verses">
 <h2 id="h-listen-verses">Listen by verse</h2>
 <p>The chapter chanted in Sanskrit by ${esc(source.reader)} (${length}).</p>
-<audio controls preload="none" data-verse-audio src="${src}"></audio>
+${players}
 <p class="verse-audio-hint">Word timings are approximate. Click any Sanskrit or transliteration word to play from there to the end of its verse.</p>
 <p class="audio-status" aria-live="polite"></p>
 <p class="lic">Recording from the <a href="${esc(source.url)}">Internet Archive</a>. Its uploader marks it <a href="${esc(source.licenseurl)}">${esc(source.licence)}</a>; that rights claim has not been independently verified. The recording is streamed as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
@@ -163,18 +174,24 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         if (timedChapter) {
             const source = verseAudio.sources[timedChapter.item];
             if (!source || source.licenseurl !== PDM || !source.reader || !source.url
-                || !timedChapter.file || !Number.isFinite(timedChapter.duration)
+                || partsOf(timedChapter).some((part) => !part.file || !Number.isFinite(part.duration))
                 || !Number.isFinite(timedChapter.transcriptError) || timedChapter.transcriptError > 0.22) {
                 throw new Error(`Bhāgavata ${b}.${c}: invalid verse-audio source`);
             }
+            let part = 0;
             for (const vs of ch.verses) {
                 const timing = timedChapter.verses[vs.id];
+                // Verses run through the parts in order.
+                if (timing && (timing.part || 0) !== part && (timing.part || 0) !== ++part) {
+                    throw new Error(`Bhāgavata ${b}.${c}: ${vs.id} is in the wrong part of the recording`);
+                }
+                const duration = partsOf(timedChapter)[part]?.duration;
                 const count = (vs.sp ? words(vs.sp).length : 0) + vs.l.reduce((n, line) => n + words(line).length, 0);
                 if (!timing || !Array.isArray(timing.starts) || timing.starts.length !== count) {
                     throw new Error(`Bhāgavata ${b}.${c}: missing or mismatched timing for ${vs.id}`);
                 }
-                if (timing.starts.some((time, index) => !Number.isFinite(time) || time < 0 || time >= timedChapter.duration || (index > 0 && time < timing.starts[index - 1]))
-                    || !Number.isFinite(timing.end) || timing.end <= timing.starts[0] || timing.end > timedChapter.duration) {
+                if (timing.starts.some((time, index) => !Number.isFinite(time) || time < 0 || !(time < duration) || (index > 0 && time < timing.starts[index - 1]))
+                    || !Number.isFinite(timing.end) || timing.end <= timing.starts[0] || !(timing.end <= duration)) {
                     throw new Error(`Bhāgavata ${b}.${c}: invalid timing bounds for ${vs.id}`);
                 }
             }
@@ -199,7 +216,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
                 throw new Error(`Bhāgavata ${b}.${c}.${vs.v}: timing word count does not match the verse`);
             }
             const timeAttrs = timing
-                ? ` data-times="${esc(JSON.stringify(timing.starts))}" data-end="${esc(String(timing.end))}"`
+                ? ` data-times="${esc(JSON.stringify(timing.starts))}" data-end="${esc(String(timing.end))}"${timing.part ? ` data-part="${timing.part}"` : ""}`
                 : "";
             return `<div class="bv${vs.prose ? " prose" : ""}" id="${vs.id}"${timeAttrs}>
 <p class="bv-n"><a href="#${vs.id}">${b}.${c}.${esc(vs.v)}</a></p>
@@ -217,7 +234,7 @@ ${sp}<p class="sloka" lang="sa" data-show="sa">${saLines}</p>
         const notes = (ch.notes || []).length
             ? `<div class="ch-notes"><p>${ch.notes.map(esc).join(" ")}</p></div>`
             : "";
-        const audioSections = [listen(b, c, up), listenByVerse(b, c, up)]
+        const audioSections = [listen(b, c, up), listenByVerse(ch, b, c, up)]
             .filter(Boolean).join("\n");
         const first = ch.verses[0];
         const firstEn = en && en[first.id] && en[first.id].en;

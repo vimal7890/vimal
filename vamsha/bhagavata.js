@@ -41,12 +41,15 @@
         jump.hidden = false;
     }
 
-    var verseAudio = document.querySelector('.listen audio[data-verse-audio]');
-    if (verseAudio) {
+    // One player, or one for each part when the recording is in several files.
+    var players = [].slice.call(document.querySelectorAll('.listen audio[data-verse-audio]'));
+    players.forEach(function (verseAudio, part) {
         document.body.classList.add('hears');
         var status = document.querySelector('.listen .audio-status');
         var verseList = document.querySelector('.bverses');
-        var timedVerses = [].slice.call(document.querySelectorAll('.bv[data-times]')).map(function (node) {
+        var timedVerses = [].slice.call(document.querySelectorAll('.bv[data-times]')).filter(function (node) {
+            return (+node.getAttribute('data-part') || 0) === part;
+        }).map(function (node) {
             return {
                 node: node,
                 starts: JSON.parse(node.getAttribute('data-times')),
@@ -78,6 +81,8 @@
 
         function finishVerse(time) {
             if (stopAt === null || time < stopAt) return false;
+            // Well past the end means the listener moved the slider: play on.
+            if (time > stopAt + 1.5) { stopAt = null; return false; }
             verseAudio.pause();
             verseAudio.currentTime = stopAt;
             stopAt = null;
@@ -139,7 +144,11 @@
             pendingSeek = null;
             verseAudio.muted = false;
         });
-        verseAudio.addEventListener('play', update);
+        verseAudio.addEventListener('play', function () {
+            players.forEach(function (other) { if (other !== verseAudio) other.pause(); });
+            [].forEach.call(document.querySelectorAll('.chant-word.on'), function (word) { word.classList.remove('on'); });
+            update();
+        });
         verseAudio.addEventListener('timeupdate', update);
         verseAudio.addEventListener('pause', function () {
             cancelAnimationFrame(frame);
@@ -183,7 +192,7 @@
             });
         });
         verseAudio.addEventListener('seeked', update);
-    }
+    });
 
     document.addEventListener('keydown', function (event) {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

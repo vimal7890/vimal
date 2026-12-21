@@ -119,7 +119,8 @@ included.
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
   the original chapter recordings; `verse-audio.json`, eligible alternative
-  sources and generated word timings. The optional
+  sources and generated word timings (a recording cut into several files has
+  `parts`, and a verse in a later part its `part` number). The optional
   `scripts/align-bhagavata-audio.py` creates timing data offline and requires
   separate Python/NeMo dependencies; the site build does not.
 - `ramayana/` (generated, do not edit): the Rāmāyaṇa reader, written by
