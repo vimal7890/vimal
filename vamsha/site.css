@@ -1402,6 +1402,23 @@ a.chip:focus-visible,
     font-size: 0.88rem;
 }
 
+/* The English translation reads like the verse above it: centred and at the
+   transliteration's size. Notes, meanings and licence lines stay as they are. */
+.text[data-show="besant"] p:not(.speaker):not(.range):not(.lic),
+.text[data-show="besant"] .speaker {
+    text-align: center;
+}
+
+.text[data-show="besant"] p:not(.speaker):not(.range):not(.lic),
+.bv-en p {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 1.7;
+}
+
+.bv-en {
+    text-align: center;
+}
+
 .comm {
     font-size: 1.08rem;
     line-height: 1.75;
