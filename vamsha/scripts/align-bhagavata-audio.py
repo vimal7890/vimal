@@ -50,7 +50,7 @@ KEEP = re.compile(r"[^\u0900-\u097f\s]")
 
 
 def clean(text):
-    text = unicodedata.normalize("NFC", text)
+    text = unicodedata.normalize("NFC", text).replace("ॐ", "ओं")
     text = KEEP.sub(" ", DROP.sub(" ", text)).replace("म्", "ं")
     return re.sub(r"\s+", " ", text).strip()
 
@@ -174,6 +174,35 @@ def archive_metadata(item):
     return metadata
 
 
+def infer_ctc_log_probs(model, waveform, sample_rate):
+    channels = [5632] + list(range(4096, 4352))
+    core_samples = 60 * sample_rate
+    context_samples = 4 * sample_rate
+    chunks = []
+    for core_start in range(0, len(waveform), core_samples):
+        core_end = min(core_start + core_samples, len(waveform))
+        chunk_start = max(0, core_start - context_samples)
+        chunk_end = min(len(waveform), core_end + context_samples)
+        signal = torch.from_numpy(waveform[chunk_start:chunk_end])[None]
+        with torch.no_grad():
+            encoded, _ = model.forward(
+                input_signal=signal,
+                input_signal_length=torch.tensor([signal.shape[1]]),
+            )
+            output = model.ctc_decoder(encoder_output=encoded)[0][:, channels]
+
+        chunk_frame_seconds = (
+            (chunk_end - chunk_start) / sample_rate / len(output)
+        )
+        left = round((core_start - chunk_start) / sample_rate / chunk_frame_seconds)
+        right = round((core_end - chunk_start) / sample_rate / chunk_frame_seconds)
+        chunks.append(output[left:right].cpu())
+        del encoded, output, signal
+
+    log_probs = torch.cat(chunks, dim=0)
+    return log_probs - torch.logsumexp(log_probs, dim=1, keepdim=True)
+
+
 def align_chapter(model, item, filename, chapter, work_dir):
     url = (
         f"https://archive.org/download/{urllib.parse.quote(item)}/"
@@ -205,16 +234,7 @@ def align_chapter(model, item, filename, chapter, work_dir):
 
     waveform, sample_rate = torchaudio.load(str(wav_path))
     waveform = waveform.mean(dim=0).numpy().astype(np.float32)
-    with torch.no_grad():
-        encoded, _ = model.forward(
-            input_signal=torch.tensor(waveform)[None],
-            input_signal_length=torch.tensor([len(waveform)]),
-        )
-        output = model.ctc_decoder(encoder_output=encoded)[0]
-
-    # The model's aggregate CTC output stores blank first, then Sanskrit tokens.
-    log_probs = output[:, [5632] + list(range(4096, 4352))]
-    log_probs = log_probs - torch.logsumexp(log_probs, dim=1, keepdim=True)
+    log_probs = infer_ctc_log_probs(model, waveform, sample_rate)
     frame_seconds = len(waveform) / sample_rate / len(log_probs)
     tokenizer = model.tokenizer.tokenizers_dict["sa"]
 
