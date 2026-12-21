@@ -9,7 +9,8 @@ suite(async ({ browser, ok, watch, V }) => {
     const vis = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-show]')].map((e) => [e.dataset.show, getComputedStyle(e).display !== 'none'])));
     await p.goto(B + '2/47.html');
     let v = await vis();
-    ok('default: the verse, its transliteration and Besant shown; every commentary hidden', v.sa && v.iast && v.besant && Object.entries(v).every(([k, on]) => on === ['sa', 'iast', 'besant'].includes(k)), JSON.stringify(v));
+    ok('default: the verse, its transliteration, anvaya and Besant shown; every commentary hidden', v.sa && v.iast && v.anvaya && v.besant && Object.entries(v).every(([k, on]) => on === ['sa', 'iast', 'anvaya', 'besant'].includes(k)), JSON.stringify(v));
+    ok('the anvaya of 2.47 stands before the translation and gives its words their meanings', await p.evaluate(() => { const a = document.querySelector('[data-show="anvaya"]'); const w = [...a.querySelectorAll('.aw')].map((x) => x.textContent); return w.length > 8 && w.every((x) => /^\S.*… \S/.test(x)) && w.some((x) => /^karmaṇi/.test(x)) && a.nextElementSibling.dataset.show === 'besant'; }));
     ok('the choices are closed until pressed, on a wide screen too', await p.evaluate(() => !document.querySelector('details.show').open));
     await p.click('.show summary'); await p.click('h1');
     ok('a press elsewhere closes them', await p.evaluate(() => !document.querySelector('details.show').open));

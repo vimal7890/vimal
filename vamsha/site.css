@@ -1609,6 +1609,7 @@ a.chip:focus-visible,
 /* What is unticked in "Choose what to show" is hidden; reader.js remembers it. */
 body:has(#show-sa:not(:checked)) [data-show="sa"],
 body:has(#show-iast:not(:checked)) [data-show="iast"],
+body:has(#show-anvaya:not(:checked)) [data-show="anvaya"],
 body:has(#show-besant:not(:checked)) [data-show="besant"],
 body:has(#show-sankara:not(:checked)) [data-show="sankara"],
 body:has(#show-ramanuja:not(:checked)) [data-show="ramanuja"],
@@ -1974,6 +1975,23 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
     border-left: 2px solid var(--line);
 }
 
+/* The anvaya: each word in italics, then its meaning, as one running paragraph. */
+.anvaya {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.anvaya i {
+    color: var(--ink-strong);
+}
+
+.bv-anvaya {
+    grid-column: 2;
+    min-width: 0;
+    margin-top: 6px;
+    padding: 6px 0;
+}
+
 .bv-bh p + p,
 .up-intro p + p {
     margin-top: 8px;
@@ -2010,6 +2028,10 @@ body:has(#show-bh:not(:checked)) [data-show="bh"] {
 }
 
 @media (max-width: 640px) {
+    .bv-anvaya {
+        grid-column: 1;
+    }
+
     .bv-bh {
         padding: 8px 0 8px 10px;
     }

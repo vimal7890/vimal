@@ -20,6 +20,7 @@ teachers who hand a text down. The site follows both.
 - `harivamsha/`: the Harivaṃśa in 118 chapters and 6,072 numbered verses, with star passages in Sanskrit in IAST and Devanagari (generated)
 - `pali/`: the Pāli Canon, the whole Tipiṭaka in 36 books, in Pāli, with English for the discourses and the discipline and the ancient commentaries in Pāli (generated)
 - `dhammapada/`: the Dhammapada, with all 423 verses in 26 vaggas, in Pāli (IAST and Devanagari) with Bhikkhu Sujato's English (generated)
+- `ADDING-A-TEXT.md`: what every new text comes with, and how it is added; `node vamsha/scripts/layers.mjs` prints what each reader has
 - `pali-canon-plan.md`: what of the Pāli Canon is still to be translated or added
 - `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
 - `texts/`: All Texts, and 81 other works in one shared reader, from the Purāṇas and law-books to the Arthaśāstra and the Kāma Sūtra: about 205,000 verses and sūtras in Sanskrit and transliteration (generated)

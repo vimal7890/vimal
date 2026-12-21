@@ -30,5 +30,8 @@ Satipaṭṭhāna, Metta, Maṅgala and Ratana suttas.
 
 ## Later
 
+- The anvaya (each word in prose order with its meaning): only the Dhammapada has it.
+  `ADDING-A-TEXT.md` lists every layer a text is to have, and `data/layers.json` what
+  this one has.
 - The ṭīkā (sub-commentaries) and the Visuddhimagga, from the same collection.
 - A recording: none has been looked for yet.

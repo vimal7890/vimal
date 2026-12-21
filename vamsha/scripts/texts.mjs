@@ -2,7 +2,8 @@
  * from the Purāṇas to the Arthaśāstra. data/texts/catalogue.json names them and
  * data/texts/<key>.json holds each one's Sanskrit (GRETIL's, made by
  * scripts/import-texts.mjs); data/texts/en/<key>.json, where it exists, its
- * English: {chapters: {chapterId: {verseId: text}}}. The pages are
+ * English: {chapters: {chapterId: {verseId: text}}}, and
+ * data/texts/anvaya/<key>/<chapterId>.txt its anvaya. The pages are
  *
  *   texts/index.html          All Texts: every text on the site that can be read
  *   texts/<key>/index.html    a work's contents, or the work itself when it has one chapter
@@ -12,6 +13,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
+import { workLines } from "./anvaya-texts.mjs";
 import { crumbs, readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
@@ -108,9 +111,10 @@ export function textsPages({ esc, seoLines, headerLines }) {
 
     const saCredit = (w) => `Sanskrit e-text from <a href="${GRETIL}${w.file}.xml">GRETIL</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.${w.terms ? ` ${esc(w.terms)}` : ""} <a href="../../attributions.html#text-${w.key}">About this text</a>.`;
     const enCredit = (w) => w.english ? esc(w.english) : `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit.`;
-    const show = (w, en) => [[`Each ${esc(w.unit || "verse")}`, [
+    const show = (w, en, anvaya) => [[`Each ${esc(w.unit || "verse")}`, [
         { key: "sa", label: "Sanskrit", on: true },
         { key: "iast", label: "Transliteration", on: true },
+        ...(anvaya ? [ANVAYA_SHOW] : []),
         ...(en ? [{ key: "en", label: "English translation", on: true }] : []),
     ]]];
     const about = (w) => `${esc(w.about)}${w.partial ? ` ${esc(w.partial)}` : ""}`;
@@ -120,10 +124,11 @@ export function textsPages({ esc, seoLines, headerLines }) {
         w.chapters.forEach((c, i) => {
             const file = fileOf(w, c);
             const prev = w.chapters[i - 1], next = w.chapters[i + 1];
+            const anvaya = loadAnvaya("texts", `${w.key}/${c.id}`, c.verses.map((v) => ({ id: v.id, l: workLines(v) })));
             const verses = c.verses.map((v) => {
                 const t = c.en && c.en[v.id];
                 const sp = v.sp ? `<p class="speaker" lang="sa" data-show="sa">${esc(deva(v.sp))}</p><p class="speaker" lang="sa-Latn" data-show="iast">${esc(v.sp)}</p>` : "";
-                return `<div class="bv${w.unit ? " prose" : ""}" id="${v.id}"><p class="bv-n"><a href="#${v.id}">${esc(vRef(w, c, v))}</a></p><div class="bv-body"><div class="bv-sa">${sp}<p class="sloka" lang="sa" data-show="sa">${sanskrit(v).map(esc).join("<br>")}</p><p class="iast" lang="sa-Latn" data-show="iast">${roman(v).map(esc).join("<br>")}</p></div>${t ? `<div class="bv-en" data-show="en"><p>${esc(t)}</p></div>` : ""}</div></div>`;
+                return `<div class="bv${w.unit ? " prose" : ""}" id="${v.id}"><p class="bv-n"><a href="#${v.id}">${esc(vRef(w, c, v))}</a></p><div class="bv-body"><div class="bv-sa">${sp}<p class="sloka" lang="sa" data-show="sa">${sanskrit(v).map(esc).join("<br>")}</p><p class="iast" lang="sa-Latn" data-show="iast">${roman(v).map(esc).join("<br>")}</p></div>${t ? `<div class="bv-en" data-show="en"><p>${esc(t)}</p></div>` : ""}</div>${anvaya ? `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[v.id], esc)}</div>` : ""}</div>`;
             }).join("\n");
             const title = w.single ? w.en : `${w.en} ${chRef(w, c)}`;
             const what = w.single ? "" : `${chLabel(w, c)}: `;
@@ -132,7 +137,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
 ${readerBar({
                 up: [["../index.html", "All Texts"], ...(w.single ? [] : [["index.html", esc(w.en)]])],
                 key: "vamsha-texts-show",
-                groups: show(w, c.en),
+                groups: show(w, c.en, anvaya),
                 jump: "",
                 label: esc((w.unit || "verse").replace(/^./, (x) => x.toUpperCase())),
             })}
@@ -145,7 +150,7 @@ ${verses}
 ${prev || next ? `<nav class="pager" aria-label="Before and after">${prev ? `<a class="prev" rel="prev" href="${prev.id}.html">← ${esc(chRef(w, prev))}</a>` : `<span></span>`}${next ? `<a class="next" rel="next" href="${next.id}.html">${esc(chRef(w, next))} →</a>` : `<span></span>`}</nav>
 ` : ""}<footer class="bhp-credits">
 <p class="lic">${saCredit(w)}</p>
-${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}</footer>
+${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}${anvaya ? `<p class="lic">${ANVAYA_CREDIT("../../")}</p>\n` : ""}</footer>
 </article>
 </main>`;
             pages[file] = page(file, {

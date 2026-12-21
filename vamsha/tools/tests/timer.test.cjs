@@ -31,7 +31,10 @@ suite(async ({ browser, ok, watch, V }) => {
         ok(`${width}: starts in English`, s.lang === 'en' && s.pressed === 'true,false,false' && s.visibleLangs === 'en' && s.stored === null, JSON.stringify(s));
         ok(`${width}: english digits`, /^\d{3},\d{3}$/.test(s.years) && /^\d{1,3}$/.test(s.days) && /^\d\d$/.test(s.hours + '') && /^\d\d$/.test(s.seconds));
         ok(`${width}: no sideways scroll (en)`, s.overflowX <= 0, 'overflow ' + s.overflowX);
-        const before = s.seconds; await page.waitForTimeout(1300); s = await state();
+        const before = s.seconds;
+        // it ticks on the second; a busy machine may be late to it, so wait for the change, not for a set time
+        await page.waitForFunction((b) => document.querySelector('[data-v="seconds"]').textContent.trim() !== b, before, { timeout: 10000 }).catch(() => {});
+        s = await state();
         ok(`${width}: seconds tick`, s.seconds !== before, before + ' -> ' + s.seconds);
         await page.click('.lang button[data-set="sa"]'); s = await state();
         ok(`${width}: Sanskrit`, s.lang === 'sa' && s.pressed === 'false,true,false' && s.visibleLangs === 'sa' && s.stored === 'sa' && /^[०-९],[०-९]{2},[०-९]{3}$/.test(s.years) && /^[०-९]{2}$/.test(s.seconds) && /^[०-९.]+(\|[०-९.]+){2}$/.test(s.share), JSON.stringify(s));

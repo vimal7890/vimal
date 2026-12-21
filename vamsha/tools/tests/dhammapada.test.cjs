@@ -7,13 +7,14 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await ctx.newPage();
     await p.goto(V + 'dhammapada/index.html');
     ok('the index lists 26 chapters', await p.locator('.chapter-list li').count() === 26);
-    let n = 0, en = 0;
+    let n = 0, en = 0, an = 0;
     for (let i = 1; i <= 26; i++) {
         await p.goto(V + `dhammapada/${i}.html`);
         n += await p.locator('.bverses .bv[id^="v"]').count();
         en += await p.evaluate(() => [...document.querySelectorAll('.bverses .bv[id^="v"] .bv-en p')].filter((x) => x.textContent.trim()).length);
+        an += await p.locator('.bverses .bv[id^="v"] .bv-anvaya .anvaya').count();
     }
-    ok('423 verses, each with its English', n === 423 && en === 423, `${n} / ${en}`);
+    ok('423 verses, each with its English and its anvaya', n === 423 && en === 423 && an === 423, `${n} / ${en} / ${an}`);
     await p.goto(V + 'dhammapada/1.html#v5');
     ok('verse 5 is the one on hatred, in Pāli and English', await p.evaluate(() => /na hi verena/i.test(document.querySelector('#v5 .iast').textContent) && /hatred|enmity/i.test(document.querySelector('#v5 .bv-en').textContent)));
     await choose(p, 'en', false); await p.reload();

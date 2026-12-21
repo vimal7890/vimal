@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
 import { toDevanagari } from "./translit.mjs";
 import { crumbs, readerBar } from "./reader.mjs";
 
@@ -53,6 +54,7 @@ export const UPANISADS_MISSING = ["Kena", "Muṇḍaka", "Kauṣītaki", "Maitr�
 export const UP_SHOW = [
     { key: "sa", label: "Sanskrit", on: true },
     { key: "iast", label: "Transliteration", on: true },
+    ANVAYA_SHOW,
     { key: "en", label: "English translation", on: true },
     { key: "bh", label: "Śaṅkara’s commentary (Sanskrit)", on: false },
 ];
@@ -139,6 +141,7 @@ ${paras.map((p) => `<p lang="sa">${esc(toDevanagari(p))}</p>`).join("\n")}
         const prevA = prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${esc(lab(prev))}</a>` : `<span class="prev"></span>`;
         const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${esc(lab(next))} →</a>` : `<span class="next"></span>`;
         const en = p.en;
+        const anvaya = loadAnvaya("upanisad", `${u.key}-${p.n}`, p.verses);
         let lastSec = null;
         const verses = p.verses.map((v) => {
             const t = en && en[v.id];
@@ -157,7 +160,11 @@ ${paras.map((p) => `<p lang="sa">${esc(toDevanagari(p))}</p>`).join("\n")}
 <div class="bv-en" data-show="en">
 <p>${esc(t)}</p>
 </div>` : ""}
-</div>${v.bh ? `\n${bh(v.bh)}` : ""}
+</div>${anvaya ? `
+<div class="bv-anvaya" data-show="anvaya">
+<p class="bh-h">Anvaya</p>
+${anvayaHtml(anvaya[v.id], esc)}
+</div>` : ""}${v.bh ? `\n${bh(v.bh)}` : ""}
 </div>`;
         }).join("\n");
         const intro = p.intro && p.intro.length
@@ -185,6 +192,7 @@ ${verses}
 <footer class="bhp-credits">
 <p class="lic">${saCredit(u)}</p>
 ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
+${anvaya ? `<p class="lic">${ANVAYA_CREDIT(up)}</p>` : ""}
 </footer>
 </article>
 </main>`;
@@ -237,7 +245,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL’s, from the files listed on each page; the numbering is theirs, in the form the Upaniṣads are usually cited (Kaṭha 1.2.3, Chāndogya 6.8.7). The English is a new translation made for this site by Claude, an AI model, passage by passage from that Sanskrit; it has not been checked by a scholar. The commentary is the one ascribed to Śaṅkara, in Sanskrit. Seven of the Upaniṣads can also be heard, part by part, in F. Max Müller’s older English translation, read for LibriVox. The ${UPANISADS_MISSING.slice(0, -1).join(", ")} and ${UPANISADS_MISSING.slice(-1)} Upaniṣads are not here yet: no Sanskrit text of them with a licence that allows it here has been found. See <a href="../attributions.html#upanisad">Attributions</a>.</p>
+<p>The Sanskrit is GRETIL’s, from the files listed on each page; the numbering is theirs, in the form the Upaniṣads are usually cited (Kaṭha 1.2.3, Chāndogya 6.8.7). The English is a new translation made for this site by Claude, an AI model, passage by passage from that Sanskrit; it has not been checked by a scholar. The anvaya under each passage, also by Claude, sets its words in prose order with the sandhi undone, each with its meaning. The commentary is the one ascribed to Śaṅkara, in Sanskrit. Seven of the Upaniṣads can also be heard, part by part, in F. Max Müller’s older English translation, read for LibriVox. The ${UPANISADS_MISSING.slice(0, -1).join(", ")} and ${UPANISADS_MISSING.slice(-1)} Upaniṣads are not here yet: no Sanskrit text of them with a licence that allows it here has been found. See <a href="../attributions.html#upanisad">Attributions</a>.</p>
 </section>
 </main>`;
         pages["upanisad/index.html"] = page("upanisad/index.html", {

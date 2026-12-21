@@ -428,6 +428,20 @@ const commentaries = { sankara: sk.map, ramanuja: ra.map, ...four };
 
 /* ---------- write ---------- */
 
+/* The first half of 1.28 stands in the Wikisource text as a stray line at the end of 1.27's
+ * English, before "Arjuna said": put it back in its verse, with the speaker's line after it
+ * in both languages, as Besant's translation has it. */
+{
+    const HALF = "कृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत् ।";
+    const v = chapters[0].verses[27], before = besant["1.27"], after = besant["1.28"];
+    if (!before.text.endsWith(`\n\n${HALF}`) || v.sa.length !== 1) throw new Error("1.28: the half-verse is not where it was");
+    before.text = before.text.slice(0, -HALF.length - 2);
+    v.sa = [HALF, `${v.speaker} ।`, ...v.sa];
+    v.speaker = "";
+    after.text = after.text.replace("\n\n", `\n\n${after.speaker}\n\n`);
+    after.speaker = "";
+}
+
 const write = (name, data) => fs.writeFileSync(path.join(out, name), JSON.stringify(data, null, 1) + "\n");
 write("verses.json", { chapters });
 write("besant.json", besant);

@@ -34,6 +34,7 @@ import { ramayanaPages, ramayanaSearchRows } from "./ramayana.mjs";
 import { rigvedaPages, rigvedaSearchRows } from "./rigveda.mjs";
 import { harivamshaPages, harivamshaSearchRows } from "./harivamsha.mjs";
 import { dhammapadaPages, dhammapadaSearchRows } from "./dhammapada.mjs";
+import { checkLayers } from "./layers.mjs";
 import { upanisadPages, upanisadSearchRows } from "./upanisad.mjs";
 import { textsPages, textsCredits, textsSearchRows } from "./texts.mjs";
 import { paliPages, paliSearchRows } from "./pali.mjs";
@@ -733,6 +734,8 @@ const texts = textsPages({ esc, seoLines, headerLines });
 writePages(texts);
 const pali = paliPages({ esc, seoLines, headerLines });
 writePages(pali);
+// every text has every layer, or says why not (data/layers.json, ADDING-A-TEXT.md)
+checkLayers({ ...gita, ...bhagavata, ...ramayana, ...rigveda, ...harivamsha, ...dhammapada, ...upanisad, ...texts, ...pali }).forEach(fail);
 const order = sortedIds();
 const personPages = Object.fromEntries(order.map((id) => [`people/${id}.html`, personPage(id, order)]));
 writePages(personPages);

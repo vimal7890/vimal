@@ -16,6 +16,10 @@ commentaries) followed these guides:
 - `STYLE-notes.md`: how the "Notes on the text" are written; `notes-check.mjs` checks a
   draft of them, and with `--show` prints any passage's Sanskrit beside its English.
 
+- `STYLE-anvaya.md` and `PROMPT-anvaya.txt`: how the anvaya (word by word) is written;
+  `anvaya.mjs` prints a part's verses (`show`), checks its file (`check`) and says what
+  is made (`status`).
+
 To translate or redo a part, from the repository root:
 
 ```bash
@@ -47,6 +51,6 @@ node vamsha/tools/tests/run.cjs gita search  # only these
 They need Playwright and its Chromium (`npm install --no-save playwright`, then
 `npx playwright install chromium`); the site needs neither. `VERBOSE=1` lists the
 checks that passed; `BASE=https://vimal.my` tests the live site. The suites are
-`bhagavata`, `gita`, `people`, `trees` (and the directory), `search`, `timer` and
+`bhagavata`, `gita`, `upanisad`, `dhammapada`, `people`, `trees` (and the directory), `search`, `timer` and
 `chant` (the Kali Yuga Tracker). They block every other host, so nothing depends on
 the font's CDN or the Internet Archive.

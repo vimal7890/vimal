@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
 import { readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
@@ -24,6 +25,7 @@ const SUTTACENTRAL_LICENCE = "https://suttacentral.net/licensing?lang=en";
 export const DHAMMAPADA_SHOW = [
     { key: "sa", label: "Pāli in Devanagari", on: true },
     { key: "iast", label: "Pāli in IAST", on: true },
+    ANVAYA_SHOW,
     { key: "en", label: "English translation", on: true },
 ];
 
@@ -77,6 +79,7 @@ export function dhammapadaPages({ esc, seoLines, headerLines }) {
         const prevA = prev ? `<a class="prev" rel="prev" href="${prev.n}.html">← ${prev.n}</a>` : `<span class="prev"></span>`;
         const nextA = next ? `<a class="next" rel="next" href="${next.n}.html">${next.n} →</a>` : `<span class="next"></span>`;
         const verseRefs = vagga.verses.map((verse) => `${verse.id}:${verse.v}`).join(" ");
+        const anvaya = loadAnvaya("dhammapada", n, vagga.verses);
         const verses = vagga.verses.map((verse) => `<div class="bv" id="${verse.id}">
 <p class="bv-n"><a href="#${verse.id}">Dhp ${verse.v}</a></p>
 <div class="bv-body"><div class="bv-sa">
@@ -85,7 +88,11 @@ export function dhammapadaPages({ esc, seoLines, headerLines }) {
 </div>
 <div class="bv-en" data-show="en">
 <p>${EN.verses[verse.v].map(esc).join("<br>")}</p>
-</div></div>
+</div></div>${anvaya ? `
+<div class="bv-anvaya" data-show="anvaya">
+<p class="bh-h">Anvaya</p>
+${anvayaHtml(anvaya[verse.id], esc, "pi-Latn")}
+</div>` : ""}
 </div>`).join("\n");
         const colophon = vagga.colophon
             ? `<div class="bv prose dhp-colophon"><p class="bv-n">Colophon</p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="pi" data-show="sa">${esc(paliDevanagari(vagga.colophon.text))}</p><p class="iast" lang="pi-Latn" data-show="iast">${esc(vagga.colophon.text)}</p></div></div></div>`
@@ -115,7 +122,8 @@ ${sourceNotes}
 </div>
 ${endMatter}
 <nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
-<footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
+<footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p>${anvaya ? `
+<p class="lic">${ANVAYA_CREDIT("../")}</p>` : ""}</footer>
 </article>
 </main>`;
         pages[file] = page(file, {
@@ -138,7 +146,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Pāli is SuttaCentral's root text, with its verse numbers, in the usual Roman letters and set mechanically in Devanagari. The English is by Bhikkhu Sujato, a scholar and monk of the Theravāda, who gave his translation to the public domain; it follows the Pāli line by line. The headings that tie each verse to a story in the commentary are left out. It is one book of <a href="../pali/index.html">the Pāli Canon</a>, which can be read here whole; the stories are in <a href="../pali/dhp/${COMMENTARY[0]}-c.html">its commentary</a>. See <a href="../attributions.html#dhammapada">Attributions</a>.</p>
+<p>The Pāli is SuttaCentral's root text, with its verse numbers, in the usual Roman letters and set mechanically in Devanagari. The English is by Bhikkhu Sujato, a scholar and monk of the Theravāda, who gave his translation to the public domain; it follows the Pāli line by line. The anvaya under each verse sets its words in prose order, each with its meaning; it was made for this site by Claude, an AI model, and has not been checked by a scholar. The headings that tie each verse to a story in the commentary are left out. It is one book of <a href="../pali/index.html">the Pāli Canon</a>, which can be read here whole; the stories are in <a href="../pali/dhp/${COMMENTARY[0]}-c.html">its commentary</a>. See <a href="../attributions.html#dhammapada">Attributions</a>.</p>
 </section>
 <footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
 </main>`;
