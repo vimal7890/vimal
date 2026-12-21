@@ -16,17 +16,14 @@ Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and
 (Dutt), Sāṃkhya Kārikā (Davies), Sāṃkhya Sūtra (Ballantyne), Nyāya Sūtra (Vidyābhūṣaṇa),
 Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
 Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu Smṛti (Jolly), Parāśara
-(Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+(Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt), Sūrya Siddhānta (Burgess), Mārkaṇḍeya Purāṇa
+(Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Nārada Smṛti; Bṛhaspati in part | J. Jolly, SBE 33, 1889, PD | about 700 of Bṛhaspati's 1,272 verses |
-| Sūrya Siddhānta | E. Burgess, 1860, PD | |
-| Mārkaṇḍeya Purāṇa | F. E. Pargiter, 1904, PD | |
-| Arthaśāstra | R. Shamasastry, 1915, PD | by paragraph |
 | Agni Purāṇa | M. N. Dutt, 1903–04, PD | our chapters 348–366 missing |
 | Garuḍa Purāṇa, book 1 | M. N. Dutt, 1908, PD | nothing for the other books |
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
