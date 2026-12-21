@@ -330,7 +330,12 @@ function fourComm() {
         for (const [k, paras] of Object.entries(parts)) addPassage(maps[k], group[0], group[1], group[2], paras);
         parts = {}; who = null;
     };
-    for (const b of tei("sa_bhagavadgItA-4comm.xml")) {
+    // once (8.23) a commentator's part begins inside another's paragraph ("… dṛṣṭāntaḥ | viśvanāthaḥ --- nanu …"):
+    // such a paragraph is split at the name, so each part goes to its own commentator
+    const INLINE = /\s+(?=(?:śrīdharaḥ|madhusūdanaḥ|viśvanāthaḥ|baladevaḥ)\s*(?::|-{2,}))/;
+    const blocks4 = tei("sa_bhagavadgItA-4comm.xml").flatMap((b) => (b.kind === "p" && INLINE.test(b.text.slice(1))
+        ? b.text.split(INLINE).map((text) => ({ kind: "p", text, attrs: b.attrs })) : [b]));
+    for (const b of blocks4) {
         let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim() // editorial markers such as [*ENDNOTE]
             // two names in the file are mistyped, so their parts were taken for the commentator before them
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
