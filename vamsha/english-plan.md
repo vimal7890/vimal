@@ -16,7 +16,8 @@ Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and
 (Dutt), Sāṃkhya Kārikā (Davies), Sāṃkhya Sūtra (Ballantyne), Nyāya Sūtra (Vidyābhūṣaṇa),
 Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
 Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu Smṛti (Jolly), Parāśara
-(Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt); and before them the Gītā, the Upaniṣads and the Bhāgavata.
+(Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 

@@ -44,6 +44,7 @@ The readers' data is made by hand, from downloaded sources:
 
 ```bash
 node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/*.json; see the comment at its top
+node vamsha/scripts/import-gita-aruna.mjs SOURCE_DIR  # writes vamsha/data/gita/aruna.json from upasanayoga.org
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
@@ -104,7 +105,7 @@ the site should behave differently, change the test in the same commit.
   Internet Archive, and the LibriVox reading of Arnold's translation) and a
   page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, the anvaya, Besant's translation,
-  six Sanskrit commentaries), remembered by `reader.js`; CSS hides what is
+  A. K. Aruna's, off at first, and six Sanskrit commentaries), remembered by `reader.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
   If a commentator has no passage on a verse (or no English there), that
   checkbox is disabled and greyed out, with "Not available for this verse" on
@@ -125,7 +126,9 @@ the site should behave differently, change the test in the same commit.
   it cannot place. `VERSE_FIXES` there mends thirteen misprints in the
   Wikisource verses; other differences from GRETIL are Besant's readings and
   stay. `clean` there mends two encoding faults in the commentaries (Q for ṝ,
-  a garbled “[Gītā”). `audio.json` lists the LibriVox chapters and readers.
+  a garbled “[Gītā”). `aruna.json` is A. K. Aruna's translation (2019, CC BY-NC-SA
+  4.0), made by `scripts/import-gita-aruna.mjs`, which places each passage by its
+  Sanskrit; its words are the translator's and are not edited. `audio.json` lists the LibriVox chapters and readers.
 - `bhagavata/` (generated, do not edit): the Bhāgavata Purāṇa reader, written
   by `scripts/bhagavata.mjs`: `bhagavata/index.html`, a page per book
   (`bhagavata/<b>/index.html`) and a page per chapter (`bhagavata/<b>/<c>.html`,

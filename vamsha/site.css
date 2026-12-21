@@ -1061,6 +1061,7 @@ a.chip:focus-visible,
 }
 
 .show-form fieldset {
+    align-content: start;
     display: grid;
     gap: 4px;
     border: 0;
@@ -1295,12 +1296,12 @@ a.chip:focus-visible,
 
 /* The English translation reads like the verse above it: centred and at the
    transliteration's size. Notes, meanings and licence lines stay as they are. */
-.text[data-show="besant"] p:not(.speaker):not(.range):not(.lic),
-.text[data-show="besant"] .speaker {
+.text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic),
+.text:is([data-show="besant"], [data-show="aruna"]) .speaker {
     text-align: center;
 }
 
-.text[data-show="besant"] p:not(.speaker):not(.range):not(.lic),
+.text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic),
 .bv-en p {
     font-size: clamp(1.05rem, 2.2vw, 1.3rem);
     line-height: 1.7;
@@ -1406,6 +1407,7 @@ body:has(#show-sa:not(:checked)) [data-show="sa"],
 body:has(#show-iast:not(:checked)) [data-show="iast"],
 body:has(#show-anvaya:not(:checked)) [data-show="anvaya"],
 body:has(#show-besant:not(:checked)) [data-show="besant"],
+body:has(#show-aruna:not(:checked)) [data-show="aruna"],
 body:has(#show-sankara:not(:checked)) [data-show="sankara"],
 body:has(#show-ramanuja:not(:checked)) [data-show="ramanuja"],
 body:has(#show-sridhara:not(:checked)) [data-show="sridhara"],
@@ -1421,8 +1423,8 @@ body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
     display: none;
 }
 
-    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)) .verse-head h1,
-    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)) .jump {
+    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)):has(#show-aruna:not(:checked)) .verse-head h1,
+    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)):has(#show-aruna:not(:checked)) .jump {
         display: none;
     }
 
