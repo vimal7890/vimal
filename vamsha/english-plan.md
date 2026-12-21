@@ -1,8 +1,10 @@
 # English for the texts: what can be used
 
 Vimal's instruction (21 December 2026): for each text find an English translation that already
-exists and may be used here; where there is none, translate it for the site. This is the
-survey made that day, so that it need not be made again. "PD" is the public domain, in the
+exists and may be used here; where there is none, translate it for the site. Later the same
+day he asked for a count of translations by people only, and was told that Claude will make no
+new ones unless he asks: so ask before translating anything below. This is the survey made
+that day, so that it need not be made again. "PD" is the public domain, in the
 United States and in countries that count 70 years from the translator's death; "PD (US)" is the
 United States only (published before 1931, the translator died after 1955 or it is not
 known when). Whether those may be used is Vimal's to decide; until then they are not.
@@ -35,7 +37,7 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
 | Nirukta 1–12 | L. Sarup, 1921, PD | |
 | Brahmabindu, Kaivalya Upaniṣads | A. Mahadeva Sastri, 1898, PD | |
-| Nādabindu Upaniṣad | K. N. Aiyar, 1914, PD | |
+| Nādabindu, Garbha Upaniṣads | K. N. Aiyar, 1914, PD | |
 | Meghadūta | A. Ryder, 1912, PD | in verse |
 | Kumārasambhava 1–7, Raghuvaṃśa, Kirātārjunīya 1–3 | M. R. Kale; G. R. Nandargikar | PD (US); Griffith's verse Kumārasambhava is PD |
 | Ṛtusaṃhāra | anonymous, 1867, PD | some stanzas in Latin |
@@ -44,14 +46,30 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 Narasiṃha Purāṇa: a thesis on Shodhganga (10603/189786) may hold one under CC BY-NC-SA; the
 site refuses programs, so a person has to look.
 
-## None that may be used: to be translated for the site
+## English exists online, but may not be reused
 
-Brahma, Brahmāṇḍa, Kūrma, Liṅga, Nārada, Śiva and Vāmana Purāṇas, Saromāhātmya, the two
-Revākhaṇḍas, Viṣṇudharma; Kātyāyana Smṛti; the other books of the Paippalāda, Gopatha Brāhmaṇa;
-Atharvaśiras, Garbha and Śiva Upaniṣads; Upadeśasāhasrī, Gorakṣaśataka, Śivasūtra, Spandakārikā,
-Vijñānabhairava, Pāśupatasūtra; Svacchanda, Mālinīvijayottara, Kubjikāmata, Toḍala, Mātṛkābheda and
-Sātvata Tantras, Viṣvaksena and Pauṣkara Saṃhitās; Śivastotrāvalī, Stotraratna, Mukundamālā,
-Nārāyaṇīya, Gītagovinda (Arnold and Jones cannot be set against its verses); Śiśupālavadha,
-Kirātārjunīya 4–18, Kumārasambhava 8.
+In copyright, or (the Gītagovinda) too loose to set against the verses. These can be used only
+with the publisher's permission:
 
-These come to about 117,000 verses, the great Purāṇas most of them. The short works come first.
+- Purāṇas: Brahma, Brahmāṇḍa, Kūrma, Liṅga, Nārada and Śiva, and the Revākhaṇḍa of 232 chapters
+  (Motilal Banarsidass's series; the last is G. V. Tagare's, on wisdomlib.org); Vāmana and
+  Saromāhātmya (All-India Kashiraj Trust, 1968); Narasiṃha.
+- Kātyāyana Smṛti (P. V. Kane); Atharvaśiras Upaniṣad (T. R. Srinivasa Ayyangar, 1953).
+- Upadeśasāhasrī (Jagadananda; Mayeda), Gorakṣaśataka (Briggs, 1938), Śivasūtra, Spandakārikā and
+  Vijñānabhairava (Jaideva Singh and others), Pāśupatasūtra (H. Chakraborti, 1970).
+- Toḍala Tantra, Sātvata Tantra (Kusakratha), Mālinīvijayottara Tantra (1956), Pauṣkara Saṃhitā
+  (P. P. Apte).
+- Śivastotrāvalī (N. K. Kotru), Stotraratna (M. S. Rajajee, 2001), Mukundamālā, Nārāyaṇīya
+  (Tapasyananda); Gītagovinda (Arnold and Jones, PD, but free paraphrases).
+
+Nothing usable was found for the other books of the Paippalāda, Kirātārjunīya 4–18 or
+Kumārasambhava 8.
+
+## Not planned
+
+Vimal, 21 December 2026: nothing more is to be added for these nine, for which no complete English
+could be found free online. They stay in the reader in Sanskrit. Do not translate them or look again unless he asks.
+
+Gopatha Brāhmaṇa, Viṣṇudharma, Viṣvaksena Saṃhitā, Śiva Upaniṣad, the Revākhaṇḍa of 116 chapters;
+Svacchanda and Kubjikāmata Tantras (only parts exist in English); Śiśupālavadha (P. Dundas, 2017,
+in copyright) and Mātṛkābheda Tantra (M. Magee, in copyright).
