@@ -40,6 +40,16 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('…and on into the next book', /3\/1\.html/.test(p.url()));
     await p.goto(V + 'bhagavata/4/29.html');
     ok('a number GRETIL gives twice keeps both verses, with their own anchors', await p.evaluate(() => !!document.getElementById('v46') && !!document.getElementById('v46-2') && /two verses 46/.test(document.querySelector('.ch-notes').textContent)));
+    // Notes on the text (data/bhagavata/notes.json)
+    const about = await p.evaluate(async (base) => {
+        const doc = new DOMParser().parseFromString(await (await fetch(base + 'attributions.html')).text(), 'text/html');
+        const d = [...doc.querySelectorAll('.notes-index')].find((x) => /Bhāgavata/.test(x.textContent));
+        return d && { n: +d.querySelector('summary').textContent.match(/\d+/)[0], first: d.querySelector('a').getAttribute('href') };
+    }, V);
+    ok('Attributions lists the chapters with notes on the text', about && about.n > 100, JSON.stringify(about));
+    await p.goto(V + about.first);
+    const tn = await p.evaluate(() => { const refs = [...document.querySelectorAll('.nref')]; return { refs: refs.length, items: document.querySelectorAll('#notes li').length, dead: refs.filter((a) => !document.querySelector(a.getAttribute('href'))).length }; });
+    ok('a chapter\'s notes stand at its foot, and each verse\'s “note” link leads to one', tn.refs > 0 && tn.items >= tn.refs && tn.dead === 0, JSON.stringify(tn));
     // links into the reader
     await p.goto(V + 'kali-yuga.html');
     ok('the Kali Yuga Tracker\'s verse links to 12.2.33', await p.evaluate(() => document.querySelector('cite[data-l="en"] a').getAttribute('href') === 'bhagavata/12/2.html#v33'));

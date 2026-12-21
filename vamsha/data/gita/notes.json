@@ -1,0 +1,4377 @@
+{
+ "_about": "Notes on the text of the Gītā commentaries: where the Sanskrit (GRETIL's, and for Śaṅkara's chapter 18 the 1910 print) is doubtful and what the site's English did about it, by Claude, an AI model; not checked by a scholar. Keyed by commentary, then by passage as in <key>-en.json. scripts/notes.mjs gives the format, and the build checks every quotation.",
+ "commentaries": {
+  "sankara": {
+   "intro": [
+    {
+     "kind": "slip",
+     "sa": "marīḍyādīn",
+     "read": "marīcy-ādīn",
+     "p": 2,
+     "note": "Marīci and the other Prajāpatis are meant."
+    }
+   ],
+   "2.1-10": [
+    {
+     "kind": "slip",
+     "sa": "kartṛtvabhoktṛtvabhoktṛtvādy",
+     "read": "kartṛtvabhoktṛtvādy",
+     "p": 3,
+     "note": "The word for “enjoyer” is typed twice."
+    },
+    {
+     "kind": "slip",
+     "sa": "puruṣa ātmo prākṛto",
+     "read": "puruṣa ātmā prākṛto",
+     "en": "a man, the self in its natural state",
+     "p": 3
+    },
+    {
+     "kind": "read",
+     "sa": "mānuṣaṃ dvi-prakāraṃ ca",
+     "read": "mānuṣaṃ daivaṃ ca",
+     "en": "the human and [the divine]",
+     "p": 3,
+     "note": "The e-text repeats “of two kinds” where the second of the two kinds should be named. The next sentence calls it daivam, “divine”."
+    }
+   ],
+   "2.16-16": [
+    {
+     "kind": "read",
+     "sa": "samānādhikaraṇe na nīlotpalavat",
+     "read": "samānādhikaraṇena nīlotpalavat",
+     "en": "with a common substrate, like \"blue lotus\"",
+     "p": 3,
+     "note": "Divided as in the e-text, the word na makes it “not like the blue lotus”. Joined up, the blue lotus is the example of two words with one substrate."
+    },
+    {
+     "kind": "slip",
+     "sa": "paṭād evapi",
+     "read": "paṭādāv api",
+     "en": "in the cloth and the like as well",
+     "p": 4
+    }
+   ],
+   "2.18-18": [
+    {
+     "kind": "slip",
+     "sa": "'prameyarya",
+     "read": "'prameyasya",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "lokā, nāśasya",
+     "read": "loke, nāśasya",
+     "en": "in the world",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "nityasya ṭh anāśinaḥ",
+     "read": "nityasya anāśinaḥ",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "aprameyamya",
+     "read": "aprameyasya",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "sirā hi",
+     "read": "siddhe hi",
+     "en": "established",
+     "p": 2
+    },
+    {
+     "kind": "slip",
+     "sa": "pa cāt",
+     "read": "paścāt",
+     "en": "afterwards",
+     "p": 2
+    },
+    {
+     "kind": "slip",
+     "sa": "yuddhā bhīṣmādayo",
+     "read": "yuddhe bhīṣmādayo",
+     "en": "In battle Bhīṣma and the rest",
+     "p": 4
+    }
+   ],
+   "2.20-20": [
+    {
+     "kind": "slip",
+     "sa": "ucyate lokā",
+     "read": "ucyate loke",
+     "en": "in the world",
+     "p": 1
+    }
+   ],
+   "2.21-21": [
+    {
+     "kind": "slip",
+     "sa": "matreṇokta",
+     "read": "mantreṇokta",
+     "en": "described in the previous verse",
+     "p": 1,
+     "note": "The “mantra” is the preceding verse."
+    },
+    {
+     "kind": "slip",
+     "sa": "viśeṇānupapatteḥ",
+     "read": "viśeṣaṇānupapatteḥ",
+     "p": 7
+    }
+   ],
+   "2.24-24": [
+    {
+     "kind": "slip",
+     "sa": "naiteṣāṃ lokānāṃ",
+     "read": "naiteṣāṃ ślokānāṃ",
+     "en": "these verses",
+     "p": 2,
+     "note": "The letter ś has dropped out, turning “verses” into “worlds”."
+    },
+    {
+     "kind": "slip",
+     "sa": "ekenaiva lokān",
+     "read": "ekenaiva ślokena",
+     "en": "in a single verse",
+     "p": 2
+    },
+    {
+     "kind": "slip",
+     "sa": "lokārthān",
+     "read": "ślokārthān",
+     "en": "the meaning of that verse",
+     "p": 2
+    }
+   ],
+   "2.28-28": [
+    {
+     "kind": "slip",
+     "sa": "durvijñeyo 'thaṃ",
+     "read": "durvijñeyo 'yaṃ",
+     "en": "This Self under discussion is hard to know",
+     "p": 4
+    }
+   ],
+   "2.34-34": [
+    {
+     "kind": "gap",
+     "sa": "yuddhā",
+     "p": 1,
+     "note": "This stray word stands in the middle of the gloss and has no place in the sentence. The English leaves it out."
+    }
+   ],
+   "2.36-36": [
+    {
+     "kind": "slip",
+     "sa": "yurā punaḥ",
+     "read": "yuddhe punaḥ",
+     "en": "when battle is waged",
+     "p": 2
+    }
+   ],
+   "2.37-37": [
+    {
+     "kind": "slip",
+     "sa": "kṛtāni ca yaḥ",
+     "read": "kṛta-niścayaḥ",
+     "en": "resolved",
+     "p": 1,
+     "note": "The word of the verse is kṛtaniścayaḥ, “resolved”."
+    },
+    {
+     "kind": "slip",
+     "sa": "sṛṇu",
+     "read": "śṛṇu",
+     "p": 2
+    }
+   ],
+   "2.38-38": [
+    {
+     "kind": "slip",
+     "sa": "ghaṭāsva",
+     "read": "ghaṭasva",
+     "en": "gird yourself for it",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "ādyaiḥ lokair",
+     "read": "ādyaiḥ ślokair",
+     "en": "in the verses",
+     "p": 2,
+     "note": "The letter ś has dropped out, turning “verses” into “worlds”."
+    }
+   ],
+   "2.53-53": [
+    {
+     "kind": "slip",
+     "sa": "śruti-vipratinnā",
+     "read": "śruti-vipratipannā",
+     "en": "Distracted by Śruti",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "nānā-pratinnā",
+     "read": "nānā-pratipannā",
+     "en": "turned in various directions",
+     "p": 1
+    }
+   ],
+   "2.54-54": [
+    {
+     "kind": "slip",
+     "sa": "anena lokena",
+     "read": "anena ślokena",
+     "en": "By this verse",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "pṛcchayate",
+     "read": "pṛcchyate",
+     "en": "are asked about",
+     "p": 1
+    }
+   ],
+   "2.62-63": [
+    {
+     "kind": "slip",
+     "sa": "smṛte syāt",
+     "read": "smṛteḥ syāt",
+     "en": "of memory",
+     "p": 2
+    },
+    {
+     "kind": "gap",
+     "sa": "buddhi-nāśaḥ buddhi-nāśaḥ",
+     "p": 2,
+     "note": "The word stands twice, first perhaps as the word quoted and then as its gloss, or perhaps by mistake. The English keeps both."
+    }
+   ],
+   "2.72-72": [
+    {
+     "kind": "slip",
+     "sa": "na tavan",
+     "read": "na tāvan",
+     "en": "To begin with",
+     "p": 14
+    },
+    {
+     "kind": "read",
+     "sa": "jñāna-niṣṭhā-sambhavam",
+     "read": "jñāna-niṣṭhāsambhavam",
+     "en": "steadfastness in knowledge is not possible for Arjuna",
+     "p": 19,
+     "note": "Divided as in the e-text it speaks of the “possibility” of steadfastness in knowledge, which goes against the argument."
+    }
+   ],
+   "3.6-6": [
+    {
+     "kind": "slip",
+     "sa": "vimūḍhāntaḥ-araṇo",
+     "read": "vimūḍhāntaḥ-karaṇo",
+     "en": "deluded in his inner organ",
+     "p": 1
+    }
+   ],
+   "3.9-9": [
+    {
+     "kind": "slip",
+     "sa": "samācāra",
+     "read": "samācara",
+     "p": 1,
+     "note": "The verse has the imperative samācara, “perform”."
+    }
+   ],
+   "3.20-20": [
+    {
+     "kind": "slip",
+     "sa": "janakā vapatiprabhṛtayaḥ",
+     "read": "janakāśvapatiprabhṛtayaḥ",
+     "en": "Janaka, Aśvapati and the rest",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "ktrameṇa",
+     "read": "krameṇa",
+     "en": "step by step",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "vyākhyeyaḥ lokaḥ",
+     "read": "vyākhyeyaḥ ślokaḥ",
+     "en": "the verse is to be explained",
+     "p": 1,
+     "note": "The letter ś has dropped out, turning “verse” into “world”."
+    },
+    {
+     "kind": "slip",
+     "sa": "kṛtātheneti",
+     "read": "kṛtārtheneti",
+     "en": "has attained his end",
+     "p": 1
+    }
+   ],
+   "3.34-34": [
+    {
+     "kind": "slip",
+     "sa": "śāsrārtham",
+     "read": "śāstrārtham",
+     "en": "the teaching of scripture",
+     "p": 2
+    }
+   ],
+   "3.43-43": [
+    {
+     "kind": "read",
+     "sa": "parisamāptaḥ pravṛttiṃ vedārthaṃ manvānas",
+     "read": "parisamāptaṃ vedārthaṃ manvānas",
+     "en": "regarding the meaning of the Veda as completed in it",
+     "p": 2,
+     "note": "The words in the e-text do not construe, and seem to be mixed up with the words of the sentence before."
+    }
+   ],
+   "4.2-2": [
+    {
+     "kind": "read",
+     "sa": "durlabhān",
+     "read": "durbalān",
+     "en": "the weak",
+     "p": 2,
+     "note": "As it stands the word means “hard to obtain”, which does not suit people with whom the teaching was lost."
+    }
+   ],
+   "4.4-4": [
+    {
+     "kind": "read",
+     "sa": "padartho",
+     "read": "yad-artho",
+     "en": "for that is the purpose of Arjuna's question",
+     "p": 2,
+     "note": "The reading in the e-text is not a word."
+    }
+   ],
+   "4.13-13": [
+    {
+     "kind": "read",
+     "sa": "cāturguṇyaṃ",
+     "read": "cāturvarṇyaṃ",
+     "en": "the fourfold order",
+     "p": 1,
+     "note": "As it stands it would mean a set of four guṇas, but there are three. The word being explained is the verse’s cāturvarṇyam."
+    }
+   ],
+   "4.18-18": [
+    {
+     "kind": "read",
+     "sa": "karmādhikaraṇa-karmāsti",
+     "read": "karmādhikaraṇam akarmāsti",
+     "en": "inaction located in action",
+     "p": 3,
+     "note": "As it stands it speaks of action where the argument needs inaction."
+    },
+    {
+     "kind": "read",
+     "sa": "atha ātma-samavetatayā",
+     "read": "ata ātma-samavetatayā",
+     "en": "Hence, in action",
+     "p": 6,
+     "note": "The e-text has atha, “now”, but a conclusion is being drawn, for which ataḥ, “hence”, is wanted."
+    },
+    {
+     "kind": "slip",
+     "sa": "nadī-kula-stheṣv",
+     "read": "nadī-kūla-stheṣv",
+     "en": "what stands on the bank",
+     "p": 6,
+     "note": "Kūla is “bank”; kula is “family”."
+    },
+    {
+     "kind": "slip",
+     "sa": "karmaḥ āśyen",
+     "read": "karma yaḥ paśyen",
+     "p": 7
+    },
+    {
+     "kind": "slip",
+     "sa": "bodhyeta",
+     "read": "bādhyeta",
+     "en": "would be contradicted",
+     "p": 7
+    },
+    {
+     "kind": "slip",
+     "sa": "prayavāya-bhāvotpattiḥ",
+     "read": "pratyavāya-bhāvotpattiḥ",
+     "en": "sin come into being",
+     "p": 10
+    }
+   ],
+   "4.21-21": [
+    {
+     "kind": "slip",
+     "sa": "akruvaṃs",
+     "read": "akurvaṃs",
+     "p": 3
+    },
+    {
+     "kind": "slip",
+     "sa": "asaṃk ptam",
+     "read": "asaṃkḷptam",
+     "p": 4,
+     "note": "A letter is missing in the middle of the word."
+    }
+   ],
+   "4.22-22": [
+    {
+     "kind": "read",
+     "sa": "prārthitopanato",
+     "read": "aprārthitopanato",
+     "en": "gain that comes without being sought",
+     "p": 1,
+     "note": "Without the opening a- it would mean gain that comes because it was sought, the opposite of the word it explains."
+    }
+   ],
+   "5.6-6": [
+    {
+     "kind": "gap",
+     "sa": "vaidikena karma-yogena vaidikena",
+     "en": "the Vedic yoga of action, the Vedic yoga of action",
+     "p": 1,
+     "note": "The words “the Vedic yoga of action” stand twice, probably by mistake. The English keeps both."
+    }
+   ],
+   "5.18-18": [
+    {
+     "kind": "slip",
+     "sa": "upāmaḥ",
+     "read": "upaśamaḥ",
+     "en": "self-restraint",
+     "p": 1
+    }
+   ],
+   "5.23-23": [
+    {
+     "kind": "slip",
+     "sa": "gaṄdhas tṛṣṇā",
+     "read": "gardhis tṛṣṇā",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "dṛyamāneṣu",
+     "read": "dṛśyamāneṣu",
+     "en": "when they are seen",
+     "p": 1
+    }
+   ],
+   "5.29-29": [
+    {
+     "kind": "gap",
+     "sa": "(śaṅkarācārya-bhāṣyaḥ)",
+     "p": 3,
+     "note": "This is a label in the e-text, not part of the comment. What follows it introduces the sixth chapter."
+    }
+   ],
+   "6.3-3": [
+    {
+     "kind": "slip",
+     "sa": "śamar",
+     "read": "śama",
+     "en": "tranquillity",
+     "p": 1
+    }
+   ],
+   "6.15-15": [
+    {
+     "kind": "slip",
+     "sa": "yujan",
+     "read": "yuñjan",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "samādhānāṃ",
+     "read": "samādhānaṃ",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "sadātmanāṃ",
+     "read": "sadātmānaṃ",
+     "p": 1
+    }
+   ],
+   "6.26-26": [
+    {
+     "kind": "gap",
+     "sa": "śabdādeḥ nimittān niyamya tat-tan-namittaṃ yāthātmya-nirūpaṇena",
+     "p": 1,
+     "note": "The e-text says this twice over in nearly the same words, the second time with a slip in it. The English gives it once."
+    }
+   ],
+   "6.27-27": [
+    {
+     "kind": "slip",
+     "sa": "nitiśayam",
+     "read": "niratiśayam",
+     "en": "unsurpassed",
+     "p": 1
+    }
+   ],
+   "6.30-30": [
+    {
+     "kind": "slip",
+     "sa": "pūrva-lokārthaṃ",
+     "read": "pūrva-ślokārthaṃ",
+     "en": "the meaning of the preceding verse",
+     "p": 2
+    }
+   ],
+   "6.31-31": [
+    {
+     "kind": "read",
+     "sa": "nityam ukta eva saḥ",
+     "read": "nitya-mukta eva saḥ",
+     "en": "he is always free",
+     "p": 1,
+     "note": "The letters are the same and only the division of the words differs. As divided in the e-text it says “he is always spoken of”."
+    }
+   ],
+   "6.33-33": [
+    {
+     "kind": "written",
+     "sa": "asiddham tat",
+     "en": "That is not achieved",
+     "p": 2,
+     "note": "The word prasiddham, “well known”, would lead better into the next verse, where the restlessness of the mind is taken as known."
+    }
+   ],
+   "6.35-35": [
+    {
+     "kind": "slip",
+     "sa": "abhyāso nāmaś",
+     "read": "abhyāso nāma",
+     "p": 1
+    }
+   ],
+   "6.38-38": [
+    {
+     "kind": "slip",
+     "sa": "kaścit",
+     "read": "kaccit",
+     "en": "Does he not",
+     "p": 1,
+     "note": "The verse has the question word kaccit; kaścit would be “someone”."
+    }
+   ],
+   "6.47-47": [
+    {
+     "kind": "gap",
+     "sa": "(śaṅkara-bhāṣyaḥ)",
+     "p": 2,
+     "note": "This is a label in the e-text, not part of the comment. What follows it introduces the seventh chapter."
+    }
+   ],
+   "7.6-6": [
+    {
+     "kind": "slip",
+     "sa": "mama prakṛti",
+     "read": "mama prakṛtī",
+     "en": "my two Prakṛtis",
+     "p": 1
+    }
+   ],
+   "7.11-11": [
+    {
+     "kind": "read",
+     "sa": "tṛṣṇā-saṃnikṛṣṭeṣu",
+     "read": "tṛṣṇāsaṃnikṛṣṭeṣu",
+     "en": "craving for objects that are not at hand",
+     "p": 1,
+     "note": "Divided as in the e-text it is craving for things close at hand. But craving is set against passion, which is for things already obtained."
+    }
+   ],
+   "7.13-13": [
+    {
+     "kind": "slip",
+     "sa": "nābhijānāni",
+     "read": "nābhijānāti",
+     "en": "does not know me",
+     "p": 1
+    }
+   ],
+   "7.19-19": [
+    {
+     "kind": "slip",
+     "sa": "sarvṃ",
+     "read": "sarvaṃ",
+     "p": 2
+    }
+   ],
+   "7.28-28": [
+    {
+     "kind": "slip",
+     "sa": "paramātmanāṃ",
+     "read": "paramātmānaṃ",
+     "en": "the supreme Self",
+     "p": 1
+    }
+   ],
+   "8.3-3": [
+    {
+     "kind": "slip",
+     "sa": "vṛṣṭyaḍādi",
+     "read": "vṛṣṭyādi",
+     "p": 1
+    }
+   ],
+   "8.8-8": [
+    {
+     "kind": "slip",
+     "sa": "puraṣaṃ",
+     "read": "puruṣaṃ",
+     "p": 2
+    }
+   ],
+   "8.10-10": [
+    {
+     "kind": "read",
+     "sa": "veda-vidvad-anādi",
+     "read": "veda-vid-vadanādi",
+     "en": "what the knowers of the Veda declare",
+     "p": 2,
+     "note": "The letters are the same and only the division of the words differs. As divided in the e-text it makes no sense."
+    }
+   ],
+   "9.10-10": [
+    {
+     "kind": "read",
+     "p": 4,
+     "sa": "nitya-śuddha-buddham ukta-svabhāvaṃ",
+     "read": "nitya-śuddha-buddha-mukta-svabhāvaṃ",
+     "en": "by nature eternally pure, awakened and free",
+     "note": "The letters are nearly the same. As divided in the e-text, “free” becomes “spoken of”; the comment on 15.16 has the same slip."
+    }
+   ],
+   "9.13-13": [
+    {
+     "kind": "slip",
+     "sa": "mahātamānas",
+     "read": "mahātmānas",
+     "en": "the great-souled",
+     "p": 1
+    }
+   ],
+   "9.16-16": [
+    {
+     "kind": "slip",
+     "sa": "havana-karmaś",
+     "read": "havana-karma",
+     "p": 1
+    }
+   ],
+   "9.30-30": [
+    {
+     "kind": "slip",
+     "sa": "utsṛjyaś",
+     "read": "utsṛjya",
+     "en": "leaving behind",
+     "p": 2
+    }
+   ],
+   "10.3-3": [
+    {
+     "kind": "slip",
+     "sa": "matryeṣu",
+     "read": "martyeṣu",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "sarveḥ",
+     "read": "sarvaiḥ",
+     "p": 1
+    }
+   ],
+   "10.27-27": [
+    {
+     "kind": "slip",
+     "sa": "ucaiḥśravasam a vānāṃ ucaiḥśravāḥ nāmā varājas",
+     "read": "uccaiḥśravasam aśvānām uccaiḥśravā nāmāśvarājas",
+     "en": "the king of horses by that name",
+     "p": 1,
+     "note": "Several letters are missing."
+    }
+   ],
+   "10.30-30": [
+    {
+     "kind": "slip",
+     "sa": "prahlādo nāmaś",
+     "read": "prahlādo nāma",
+     "p": 1
+    }
+   ],
+   "10.37-37": [
+    {
+     "kind": "slip",
+     "sa": "munīnīṃ",
+     "read": "munīnāṃ",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "ktrāntadarśinām",
+     "read": "krāntadarśinām",
+     "p": 1
+    }
+   ],
+   "11.4-4": [
+    {
+     "kind": "unclear",
+     "sa": "yogino yogās",
+     "en": "the yogas of yogins",
+     "p": 1,
+     "note": "The words may equally mean that “yogas” here stands for “yogins”."
+    },
+    {
+     "kind": "gap",
+     "sa": "tatas tasmān me mad-arthaṃ tvam ātmānam avyayam",
+     "p": 1,
+     "note": "The verb of the verse, darśaya, “show”, does not stand in the gloss. The English supplies it."
+    }
+   ],
+   "11.39-39": [
+    {
+     "kind": "slip",
+     "sa": "śraddhā-bhakta-yati-śayād",
+     "read": "śraddhā-bhakty-atiśayād",
+     "en": "from the abundance of his faith and devotion",
+     "p": 1
+    }
+   ],
+   "11.43-43": [
+    {
+     "kind": "slip",
+     "sa": "aneke varatve",
+     "read": "anekeśvaratve",
+     "en": "if there were many Lords",
+     "p": 1
+    }
+   ],
+   "11.48-48": [
+    {
+     "kind": "slip",
+     "sa": "kura-pravīra",
+     "read": "kuru-pravīra",
+     "p": 1
+    }
+   ],
+   "12.2-2": [
+    {
+     "kind": "slip",
+     "sa": "sarva-yoge varāṇām",
+     "read": "sarva-yogeśvarāṇām",
+     "en": "all the lords of yoga",
+     "p": 1
+    }
+   ],
+   "12.12-12": [
+    {
+     "kind": "read",
+     "sa": "viveka-pūrvakād abhyāsāt",
+     "read": "aviveka-pūrvakād abhyāsāt",
+     "en": "not preceded by discrimination",
+     "p": 1,
+     "note": "As written, the practice ranked below knowledge would be practice joined with discrimination. The sense needs practice without it."
+    }
+   ],
+   "12.20-20": [
+    {
+     "kind": "gap",
+     "p": 2,
+     "note": "This paragraph is a note by the makers of the e-text about the numbering of the verses. It is not part of the comment."
+    }
+   ],
+   "13.3-3": [
+    {
+     "kind": "slip",
+     "sa": "viyoga-viṣaya",
+     "read": "niyoga-viṣaya",
+     "en": "whom the order is addressed to",
+     "p": 18
+    },
+    {
+     "kind": "read",
+     "sa": "iti sarveṣāṃ na pratyakṣam",
+     "read": "iti sarveṣāṃ naḥ pratyakṣam",
+     "en": "This is evident to all of us",
+     "p": 20,
+     "note": "As it stands the word na makes it “not evident to all”, which goes against the argument."
+    },
+    {
+     "kind": "slip",
+     "sa": "anumānenaś",
+     "read": "anumānena",
+     "p": 29
+    }
+   ],
+   "13.12-12": [
+    {
+     "kind": "read",
+     "sa": "hiṃsā kṣāntir",
+     "read": "hiṃsā 'kṣāntir",
+     "en": "violence, impatience",
+     "p": 1,
+     "note": "As it stands the second word is “patience”, but this is a list of the opposites of the virtues in the verse."
+    }
+   ],
+   "13.23-23": [
+    {
+     "kind": "read",
+     "sa": "so 'ntaḥ paramātmā",
+     "read": "so 'taḥ paramātmā",
+     "en": "He is therefore",
+     "p": 2,
+     "note": "As it stands the word is antaḥ, “within”. The sentence draws a conclusion, for which ataḥ, “therefore”, is wanted."
+    }
+   ],
+   "13.26-26": [
+    {
+     "kind": "slip",
+     "sa": "kṣetrajñeśvarakatva",
+     "read": "kṣetrajñeśvaraikatva",
+     "en": "the oneness of the knower of the field and the Lord",
+     "p": 2
+    }
+   ],
+   "14.1-1": [
+    {
+     "kind": "slip",
+     "sa": "siddhair",
+     "read": "siddher",
+     "p": 2
+    }
+   ],
+   "14.3-3": [
+    {
+     "kind": "slip",
+     "sa": "gabrhādhānād",
+     "read": "garbhādhānād",
+     "en": "laying of the germ",
+     "p": 1
+    }
+   ],
+   "14.7-7": [
+    {
+     "kind": "read",
+     "sa": "gairikād iva drāg ātmakaṃ",
+     "read": "gairikādivad rāgātmakaṃ",
+     "en": "as with red ochre",
+     "p": 1,
+     "note": "The letters are the same and only the division of the words differs. The word explained is the verse’s rāgātmakam."
+    }
+   ],
+   "15.7-7": [
+    {
+     "kind": "unclear",
+     "sa": "na nivartate ca tenaivātmanā gacchati",
+     "en": "does not return, nor goes about in that same form",
+     "p": 1,
+     "note": "The English takes na, “not”, with both verbs. Taken with the first alone, the words would say that he does not return, and goes with that very self."
+    }
+   ],
+   "15.12-12": [
+    {
+     "kind": "read",
+     "sa": "vistaratvopapatteḥ",
+     "read": "āvistaratvopapatteḥ",
+     "en": "it can be more manifest",
+     "p": 2,
+     "note": "As it stands it means “being wider spread”. The word āvistaram, “more manifest”, stands just below in the same argument."
+    }
+   ],
+   "15.14-14": [
+    {
+     "kind": "slip",
+     "sa": "pacāmi paṅkti",
+     "read": "pacāmi paktiṃ",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "vai vānaro",
+     "read": "vaiśvānaro",
+     "en": "the Vaiśvānara fire",
+     "p": 1
+    }
+   ],
+   "15.16-16": [
+    {
+     "kind": "slip",
+     "sa": "māyā vacanā",
+     "read": "māyā vañcanā",
+     "en": "deception",
+     "p": 1,
+     "note": "Vacana is “speech”; vañcanā is “deception”."
+    },
+    {
+     "kind": "read",
+     "sa": "nitya-śuddha-buddham ukta-svabhāvaḥ",
+     "read": "nitya-śuddha-buddha-mukta-svabhāvaḥ",
+     "en": "eternal, pure, enlightened and free",
+     "p": 2,
+     "note": "The letters are the same and only the division of the words differs. As divided in the e-text, “free” becomes “spoken of”."
+    }
+   ],
+   "16.3-3": [
+    {
+     "kind": "slip",
+     "sa": "praaśamanam",
+     "read": "praśamanam",
+     "p": 1
+    }
+   ],
+   "16.15-15": [
+    {
+     "kind": "slip",
+     "sa": "āḍhaḍḥ",
+     "read": "āḍhyaḥ",
+     "p": 1
+    }
+   ],
+   "16.17-17": [
+    {
+     "kind": "slip",
+     "sa": "ātmasaṃbhāvittāḥ",
+     "read": "ātmasaṃbhāvitāḥ",
+     "p": 1
+    }
+   ],
+   "16.19-19": [
+    {
+     "kind": "slip",
+     "sa": "vyāghraṆsahādiyoniṣu",
+     "read": "vyāghrasiṃhādiyoniṣu",
+     "en": "the wombs of tigers, lions and the like",
+     "p": 1
+    }
+   ],
+   "16.21-21": [
+    {
+     "kind": "slip",
+     "sa": "atar ucyate",
+     "read": "ata ucyate",
+     "p": 1
+    }
+   ],
+   "17.1-1": [
+    {
+     "kind": "slip",
+     "sa": "nāpravibhajrya",
+     "read": "nāpravibhajya",
+     "en": "without distinguishing",
+     "p": 2
+    }
+   ],
+   "17.14-14": [
+    {
+     "kind": "slip",
+     "sa": "devā ca dvijā ca",
+     "read": "devāś ca dvijāś ca",
+     "p": 1
+    }
+   ],
+   "17.15-15": [
+    {
+     "kind": "slip",
+     "sa": "viśeṣaṇa-dharma-samucayārthaś",
+     "read": "viśeṣaṇa-dharma-samuccayārthaś",
+     "p": 1
+    }
+   ],
+   "17.18-18": [
+    {
+     "kind": "unclear",
+     "sa": "pāda-prakṣālanārcanāśayitṛtvādis",
+     "en": "being fed",
+     "p": 1,
+     "note": "The last part of the compound is uncertain. It looks as if it is formed from the verb “to feed”, and is translated so."
+    }
+   ],
+   "17.25-25": [
+    {
+     "kind": "slip",
+     "sa": "uccāryānabhisaṃdhāyaś",
+     "read": "uccāryānabhisaṃdhāya",
+     "p": 1
+    }
+   ],
+   "17.28-28": [
+    {
+     "kind": "gap",
+     "p": 2,
+     "note": "This paragraph is a note by the makers of the e-text. The comments on chapter 18 here come from a printed edition of 1910."
+    }
+   ],
+   "18.2-2": [
+    {
+     "kind": "read",
+     "sa": "prāptasya anuṣṭhānaṃ",
+     "read": "prāptasya ananuṣṭhānaṃ",
+     "en": "not performing what had come to one as something to be performed",
+     "p": 1,
+     "note": "As it stands it is the “performance” of the action, which cannot explain a word for giving it up."
+    }
+   ],
+   "18.30-30": [
+    {
+     "kind": "read",
+     "sa": "nirvṛttiḥ",
+     "read": "nivṛttiḥ",
+     "en": "withdrawal is the path of renunciation",
+     "p": 1,
+     "note": "As it stands it means “completion”. The word explained is the verse’s nivṛttim, “withdrawal”."
+    }
+   ],
+   "18.50-50": [
+    {
+     "kind": "read",
+     "sa": "kāryā, ātmacaitanyavijñānaṃ kāryam",
+     "read": "kāryā, nātmacaitanyavijñānaṃ kāryam",
+     "en": "the knowledge of the consciousness of the Self is not to be brought about",
+     "p": 4,
+     "note": "The word “not” is missing in the 1910 print. The argument, that knowledge of the Self needs no injunction, requires it."
+    }
+   ]
+  },
+  "ramanuja": {
+   "1.25-25": [
+    {
+     "kind": "gap",
+     "sa": "tatrāpaśyat sthitān pārthaḥ",
+     "p": 1,
+     "note": "From here the Gītā’s own verse 1.26 is set into the comment, and breaks up a sentence that runs on from 1.21."
+    }
+   ],
+   "1.46-46": [
+    {
+     "kind": "gap",
+     "sa": "haniṣya",
+     "p": 1,
+     "note": "The word haniṣyamāṇān, “about to be killed”, is cut in two here. Its second half opens the comment on the next verse."
+    }
+   ],
+   "2.16-16": [
+    {
+     "kind": "read",
+     "sa": "mudrādayo",
+     "read": "mudgarādayo",
+     "en": "hammers and the like",
+     "p": 5,
+     "note": "As it stands the word means “seals” or “gestures”, which cannot destroy anything."
+    }
+   ],
+   "2.18-18": [
+    {
+     "kind": "slip",
+     "sa": "ghairyeṇa",
+     "read": "dhairyeṇa",
+     "en": "with fortitude",
+     "p": 2
+    }
+   ],
+   "2.34-34": [
+    {
+     "kind": "slip",
+     "sa": "śairyavīrya",
+     "read": "śauryavīrya",
+     "en": "heroism",
+     "p": 1
+    }
+   ],
+   "2.63-63": [
+    {
+     "kind": "read",
+     "sa": "vihitam",
+     "read": "vihatam",
+     "en": "These have obstructed what we wanted",
+     "p": 1,
+     "note": "As it stands the word means “arranged” or “enjoined”, which would give no cause for anger."
+    }
+   ],
+   "3.8-8": [
+    {
+     "kind": "slip",
+     "sa": "dhrutvā smṛtiḥ",
+     "read": "dhruvā smṛtiḥ",
+     "en": "memory is firm",
+     "p": 1,
+     "note": "The same words are quoted rightly in the comment on 6.47."
+    }
+   ],
+   "3.43-43": [
+    {
+     "kind": "written",
+     "sa": "jñānayogākaratāṃ",
+     "en": "a source of jñāna-yoga",
+     "p": 2,
+     "note": "With a long ā, jñānayogākāratām, it would mean “having the form of jñāna-yoga”, which is perhaps what was meant."
+    }
+   ],
+   "4.6-6": [
+    {
+     "kind": "slip",
+     "sa": "sarvakāmā",
+     "read": "sarvakarmā",
+     "en": "all works",
+     "p": 1,
+     "note": "“All desires” stands twice in the quotation; the first should be “all works”."
+    }
+   ],
+   "4.19-19": [
+    {
+     "kind": "slip",
+     "sa": "kāmārjitāḥ",
+     "read": "kāmavarjitāḥ",
+     "en": "free from desire",
+     "p": 1
+    }
+   ],
+   "4.34-34": [
+    {
+     "kind": "read",
+     "sa": "tadyuktakarmaṇi vartamānatvaṃ",
+     "read": "tadyuktakarmaṇi vartamānas tvaṃ",
+     "en": "you, engaged in action joined to it",
+     "p": 1,
+     "note": "As it stands the word is “the being engaged”, which leaves the sentence without the “you” it is addressed to."
+    }
+   ],
+   "4.42-42": [
+    {
+     "kind": "unclear",
+     "sa": "jñānaniṣṭhāyāś śaighryaṃ",
+     "en": "the swiftness of karma-yoga, compared with steadfastness in knowledge",
+     "p": 2,
+     "note": "The English takes the first word as the thing compared: swifter than steadfastness in knowledge. The same form could mean the swiftness of steadfastness in knowledge itself."
+    }
+   ],
+   "6.25-25": [
+    {
+     "kind": "unclear",
+     "sa": "tadanvayānusandhānena",
+     "en": "by keeping in mind what they entail",
+     "p": 1,
+     "note": "Anvaya is “connection”, or what follows along with a thing. The words could also mean keeping their connection in mind."
+    }
+   ],
+   "8.19-19": [
+    {
+     "kind": "slip",
+     "sa": "varṣatāvasānarūpa",
+     "read": "varṣaśatāvasānarūpa",
+     "en": "the close of a hundred years",
+     "p": 1
+    }
+   ],
+   "9.19-19": [
+    {
+     "kind": "read",
+     "sa": "ekatvajñānenānanusaṃdadhānāś",
+     "read": "ekatvajñānenānusaṃdadhānāś",
+     "en": "Contemplating thus, with the knowledge of oneness",
+     "p": 1,
+     "note": "As it stands it says “not contemplating”, the opposite of what is being praised. The comment on 9.15 has the same phrase without “not”."
+    }
+   ],
+   "9.29-29": [
+    {
+     "kind": "slip",
+     "sa": "tadvyuktatayā",
+     "read": "tadyuktatayā",
+     "p": 1
+    }
+   ],
+   "10.12-12": [
+    {
+     "kind": "slip",
+     "sa": "nagarāyaṇaḥ",
+     "read": "nārāyaṇaḥ",
+     "en": "Nārāyaṇa is the supreme reality",
+     "p": 1
+    }
+   ],
+   "10.25-25": [
+    {
+     "kind": "read",
+     "sa": "pūrvamātrāṇāṃ",
+     "read": "sthāvarāṇāṃ",
+     "en": "Of the immovable",
+     "p": 1,
+     "note": "As it stands it would mean “of former measures”, which makes no sense here. The English takes the word from the verse; perhaps parvatamātrāṇām, “of all mountains”, was meant."
+    }
+   ],
+   "10.36-36": [
+    {
+     "kind": "slip",
+     "sa": "dyutam",
+     "read": "dyūtam",
+     "en": "gambling",
+     "p": 1
+    }
+   ],
+   "10.42-42": [
+    {
+     "kind": "read",
+     "sa": "nityaś ca",
+     "read": "niścitya",
+     "en": "having resolved",
+     "p": 2,
+     "note": "As it stands it is “and eternal”, which has nothing to go with in the sentence."
+    }
+   ],
+   "11.18-18": [
+    {
+     "kind": "slip",
+     "sa": "yad ukulatilakas",
+     "read": "yadukulatilakas",
+     "en": "the ornament of the Yadu race",
+     "p": 1
+    }
+   ],
+   "11.24-24": [
+    {
+     "kind": "slip",
+     "sa": "praśithikasarvāvayavo",
+     "read": "praśithilasarvāvayavo",
+     "en": "all my limbs go slack",
+     "p": 1
+    }
+   ],
+   "11.33-33": [
+    {
+     "kind": "slip",
+     "sa": "śatrādisthānīyo",
+     "read": "śastrādisthānīyo",
+     "en": "like a weapon or the like",
+     "p": 1
+    }
+   ],
+   "12.5-5": [
+    {
+     "kind": "read",
+     "sa": "sarvabhūtāhitarahitatvaṃ",
+     "read": "sarvabhūtāhitaratatvaṃ",
+     "en": "harming any being has its cause in",
+     "p": 1,
+     "note": "As it stands it would make identifying oneself with the body the cause of freedom from harming beings. The argument needs the opposite, being bent on their harm."
+    }
+   ],
+   "12.9-9": [
+    {
+     "kind": "slip",
+     "sa": "gāmbhīryāudāryaśairyavīrya",
+     "read": "gāmbhīryāudāryaśauryavīrya",
+     "p": 1
+    }
+   ],
+   "12.10-10": [
+    {
+     "kind": "slip",
+     "sa": "ālayanirmāṇodyonakaraṇa",
+     "read": "ālayanirmāṇodyānakaraṇa",
+     "en": "building temples, making gardens",
+     "p": 1
+    }
+   ],
+   "12.16-16": [
+    {
+     "kind": "slip",
+     "sa": "ganavyathaḥ",
+     "read": "gatavyathaḥ",
+     "en": "free from distress",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "śītoṣṇapuruṣasparśādi",
+     "read": "śītoṣṇaparuṣasparśādi",
+     "en": "cold, heat and rough touch",
+     "p": 1,
+     "note": "Paruṣa is “rough”; puruṣa is “person”."
+    }
+   ],
+   "13.3-3": [
+    {
+     "kind": "slip",
+     "sa": "satyaṃ cāmṛtaṃ ca",
+     "read": "satyaṃ cānṛtaṃ ca",
+     "en": "the true and the untrue",
+     "p": 1,
+     "note": "The same words are quoted rightly further on."
+    }
+   ],
+   "13.5-5": [
+    {
+     "kind": "slip",
+     "sa": "heyayuktaiḥ",
+     "read": "hetuyuktaiḥ",
+     "en": "joined with reasons",
+     "p": 1
+    }
+   ],
+   "13.7-7": [
+    {
+     "kind": "slip",
+     "sa": "sakivāraṃ",
+     "read": "savikāraṃ",
+     "en": "\"with its modifications\"",
+     "p": 1
+    }
+   ],
+   "13.12-12": [
+    {
+     "kind": "slip",
+     "sa": "guṇabṛnham",
+     "read": "guṇabṛndam",
+     "en": "The group of qualities",
+     "p": 1
+    }
+   ],
+   "13.20-20": [
+    {
+     "kind": "slip",
+     "sa": "bandhuhetur",
+     "read": "bandhahetur",
+     "en": "the cause of the person's bondage",
+     "p": 1
+    }
+   ],
+   "14.27-27": [
+    {
+     "kind": "read",
+     "sa": "tatpūrvakākṣarair bhagavatprāptīnāṃ",
+     "read": "tatpūrvakākṣaraiśvaryabhagavatprāptīnāṃ",
+     "en": "the attainments of the Imperishable, of power and of the Lord",
+     "p": 1,
+     "note": "The word for “power”, aiśvarya, seems to be lost. The comment has just named three goals, the Imperishable, power and the happiness of the man of knowledge, and here only two are left."
+    }
+   ],
+   "15.20-20": [
+    {
+     "kind": "gap",
+     "sa": "devāsurasargayor vibhāgaṃ",
+     "p": 2,
+     "note": "The sentence has no verb. It is probably completed by “The Lord said”, which opens the next chapter."
+    }
+   ],
+   "16.3-3": [
+    {
+     "kind": "read",
+     "sa": "tāṃ nivartayituṃ",
+     "read": "tāṃ nirvartayituṃ",
+     "en": "to accomplish it",
+     "p": 1,
+     "note": "One letter r is missing. As it stands it would mean “to turn it back”."
+    }
+   ],
+   "17.24-24": [
+    {
+     "kind": "slip",
+     "sa": "vedādināṃ",
+     "read": "vedavādināṃ",
+     "en": "who expound the Veda",
+     "p": 1
+    }
+   ],
+   "18.1-1": [
+    {
+     "kind": "read",
+     "sa": "parāmṛtāt",
+     "read": "parāmṛtāḥ",
+     "en": "supremely immortal",
+     "p": 1,
+     "note": "As it stands the word means “from the supreme immortal”, which does not fit the line quoted."
+    }
+   ],
+   "18.6-6": [
+    {
+     "kind": "read",
+     "sa": "upāsananivṛttaye",
+     "read": "upāsananirvṛttaye",
+     "en": "for the accomplishment of meditation",
+     "p": 1,
+     "note": "One letter r is missing. As it stands it would mean “for the ceasing of meditation”."
+    }
+   ],
+   "18.10-10": [
+    {
+     "kind": "slip",
+     "sa": "śukale",
+     "read": "kuśale",
+     "p": 1
+    }
+   ],
+   "18.43-43": [
+    {
+     "kind": "slip",
+     "sa": "śairyaṃ",
+     "read": "śauryaṃ",
+     "en": "Valour",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "satyotpādanaṃ",
+     "read": "sasyotpādanaṃ",
+     "en": "produces crops",
+     "p": 3,
+     "note": "Sasya is “crops”; satya is “truth”."
+    }
+   ],
+   "18.59-59": [
+    {
+     "kind": "unclear",
+     "sa": "matsvātantryodvignaṃ",
+     "en": "chafe at my sovereignty",
+     "p": 1,
+     "note": "The English takes it as chafing at the Lord’s sovereignty. It might also mean being troubled by one’s own independence."
+    }
+   ],
+   "18.73-73": [
+    {
+     "kind": "slip",
+     "sa": "bandhasneha",
+     "read": "bandhusneha",
+     "en": "affection and compassion for my kin",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "vacanaṃ kariṣyati",
+     "read": "vacanaṃ kariṣye",
+     "en": "will do your word",
+     "p": 1,
+     "note": "The verse has kariṣye, “I will do”. The same slip stands again at the end of the comment."
+    }
+   ]
+  },
+  "sridhara": {
+   "1.4-6": [
+    {
+     "kind": "slip",
+     "sa": "mahārtha",
+     "read": "mahāratha",
+     "en": "mahāratha",
+     "p": 2
+    },
+    {
+     "kind": "read",
+     "sa": "caikena yo yudhyet",
+     "read": "rathas tv ekena yo yudhyet",
+     "en": "he who fights one is a ratha",
+     "p": 3,
+     "note": "The word ratha, which this line defines, is missing from the e-text."
+    },
+    {
+     "kind": "gap",
+     "p": 4,
+     "note": "From here the same verses are explained a second time, with the same quotation at the end. The second explanation may belong to another commentator."
+    },
+    {
+     "kind": "slip",
+     "sa": "mahārtha",
+     "read": "mahāratha",
+     "p": 5
+    },
+    {
+     "kind": "read",
+     "sa": "caikena yo yudhyet",
+     "read": "rathas tv ekena yo yudhyet",
+     "en": "he who fights one is a ratha",
+     "p": 6,
+     "note": "The word ratha is missing here too."
+    }
+   ],
+   "1.45-45": [
+    {
+     "kind": "read",
+     "sa": "santy upamāne",
+     "read": "santapyamāna",
+     "en": "Tormented",
+     "p": 1,
+     "note": "The words in the e-text, “they are, in a comparison”, make no sense."
+    }
+   ],
+   "2.6-6": [
+    {
+     "kind": "gap",
+     "sa": "jayo 'pi kiṃ cāsmākaṃ katarat jaya-parājayayor madhye",
+     "p": 1,
+     "note": "From here the comment says over again what it has just said, in nearly the words of Viśvanātha’s comment on this verse. The English keeps both."
+    }
+   ],
+   "2.15-15": [
+    {
+     "kind": "read",
+     "sa": "same duḥkha-sukhe sa tam",
+     "read": "same duḥkha-sukhe yasya tam",
+     "en": "pain and pleasure are the same",
+     "p": 1,
+     "note": "The e-text has “he, him” where the sentence needs “him for whom”."
+    }
+   ],
+   "2.58-58": [
+    {
+     "kind": "gap",
+     "sa": "sarvata evaṃ",
+     "p": 1,
+     "note": "The verse compares this with a tortoise drawing in its limbs, but nothing on the tortoise stands here. The word evam, “thus”, perhaps points to a gloss that has been lost."
+    },
+    {
+     "kind": "slip",
+     "sa": "indriyāṇīnidryārthebhyaḥ",
+     "read": "indriyāṇīndriyārthebhyaḥ",
+     "p": 1
+    }
+   ],
+   "2.69-69": [
+    {
+     "kind": "slip",
+     "sa": "ato 'saktāvitam",
+     "read": "ato 'sambhāvitam",
+     "en": "impossible",
+     "p": 1
+    },
+    {
+     "kind": "gap",
+     "sa": "jāgrati prabudhyante",
+     "p": 1,
+     "note": "These verbs are plural and belong to the third quarter of the verse, “in which beings are awake”. The words that go with them have probably dropped out."
+    }
+   ],
+   "3.18-18": [
+    {
+     "kind": "slip",
+     "sa": "hanety avyayam",
+     "read": "canety avyayam",
+     "en": "The word \"cana\"",
+     "p": 1
+    }
+   ],
+   "3.36-36": [
+    {
+     "kind": "read",
+     "sa": "kartum icchann api",
+     "read": "kartum anicchann api",
+     "en": "even though not wishing",
+     "p": 1,
+     "note": "The word “not” is missing. The verse has it: anicchann api."
+    }
+   ],
+   "3.43-43": [
+    {
+     "kind": "read",
+     "sa": "ātmanaivaṃ tṛtayā niściyātmikayā",
+     "read": "ātmanaivaṃ-bhūtayā niścayātmikayā",
+     "en": "by the intellect which is determinate in this way",
+     "p": 1,
+     "note": "As it stands the second word is no word that fits here."
+    }
+   ],
+   "4.1-1": [
+    {
+     "kind": "read",
+     "sa": "parasparāprāptatvena",
+     "read": "paramparā-prāptatvena",
+     "en": "handed down from one to another",
+     "p": 2,
+     "note": "As it stands the word speaks of things “not reaching one another”. The next verse says that this teaching was handed down in succession, paramparāprāptam."
+    }
+   ],
+   "4.24-24": [
+    {
+     "kind": "read",
+     "sa": "karma-karmaiveti",
+     "read": "karmākarmaiveti",
+     "en": "even natural action is inaction",
+     "p": 1,
+     "note": "As it stands it says that action is only action. The point is that for such a person action is no action."
+    }
+   ],
+   "4.37-37": [
+    {
+     "kind": "gap",
+     "sa": "kālena mahatātmani vindati labhata",
+     "p": 1,
+     "note": "These words explain the end of the next verse, 4.38. A gloss on the second half of 4.37, where the fire of knowledge burns up all actions, is missing."
+    }
+   ],
+   "4.41-41": [
+    {
+     "kind": "written",
+     "sa": "saṃchinnaḥ saṃsāro",
+     "en": "whose saṃsāra",
+     "p": 1,
+     "note": "The Gītā verse has saṃśaya, “doubt”, and probably that word was meant."
+    },
+    {
+     "kind": "slip",
+     "sa": "svātāvikāni",
+     "read": "svābhāvikāni",
+     "en": "natural ones",
+     "p": 1
+    }
+   ],
+   "5.2-2": [
+    {
+     "kind": "read",
+     "sa": "vikalpa-yogāt",
+     "read": "vikalpāyogāt",
+     "en": "since there can be no option between an auxiliary and its principal",
+     "p": 1,
+     "note": "As divided in the e-text it says “since there is an option”, which goes against the argument."
+    }
+   ],
+   "6.13-14": [
+    {
+     "kind": "read",
+     "sa": "cittaikāgryāpayoginīṃ dehādhikāriṇāṃ",
+     "read": "cittaikāgryopayoginīṃ dehādi-dhāraṇāṃ",
+     "en": "the holding of the body, which serves one-pointedness of mind",
+     "p": 1,
+     "note": "As it stands the last word would mean “of those with authority over the body”, which does not suit a rule about posture."
+    }
+   ],
+   "6.42-42": [
+    {
+     "kind": "written",
+     "sa": "ārūḍha-yogānāṃ",
+     "en": "who have ascended to yoga",
+     "p": 1,
+     "note": "The contrast is with someone who fell away after only a little practice, so “not ascended”, anārūḍha, would be expected."
+    }
+   ],
+   "7.1-1": [
+    {
+     "kind": "read",
+     "sa": "saṃyogaṃ",
+     "read": "sa-yogaṃ",
+     "en": "together with yoga",
+     "p": 1,
+     "note": "As it stands the word means “union” or “contact”."
+    }
+   ],
+   "8.4-4": [
+    {
+     "kind": "slip",
+     "sa": "bhraṣṭavyam",
+     "read": "draṣṭavyam",
+     "en": "should be seen",
+     "p": 2
+    }
+   ],
+   "8.17-17": [
+    {
+     "kind": "written",
+     "sa": "loka-varjitam",
+     "en": "removed from the worlds",
+     "p": 1,
+     "note": "The word śoka-varjitam, “free of sorrow”, would be easier."
+    }
+   ],
+   "8.21-21": [
+    {
+     "kind": "written",
+     "sa": "praveśa-nāśa-śūnya",
+     "en": "free of entering and of perishing",
+     "p": 1,
+     "note": "“Entering” does not pair well with “perishing”. A word for coming into being would be expected."
+    }
+   ],
+   "8.28-28": [
+    {
+     "kind": "unclear",
+     "sa": "aṣṭame 'ṣṭa viśiṣṭe 'ṣṭa-saṃpṛṣṭārtha-vinirṇayaiḥ",
+     "en": "by settling the meanings of the eight distinguished things asked in eight questions",
+     "p": 2,
+     "note": "The line plays on aṣṭa, “eight”, and iṣṭa, “desired”. How its first words hang together is not certain."
+    }
+   ],
+   "9.3-3": [
+    {
+     "kind": "gap",
+     "sa": "nimitte",
+     "p": 1,
+     "note": "This word, “on account of”, is hard to fit into the sentence. The English leaves it out."
+    }
+   ],
+   "9.25-25": [
+    {
+     "kind": "slip",
+     "sa": "vinārakamātṛpaṇādiṣu",
+     "read": "vināyaka-mātṛ-gaṇādiṣu",
+     "en": "Vināyaka, the hosts of the Mothers and the rest",
+     "p": 1
+    }
+   ],
+   "10.4-5": [
+    {
+     "kind": "written",
+     "sa": "śāstrīyādi-vakṣyamāṇam",
+     "en": "enjoined by the śāstra and the rest",
+     "p": 2,
+     "note": "In the comment on 16.1 the same commentator describes this austerity as śārīrādi, “of the body and so on”. That word was perhaps meant here too."
+    }
+   ],
+   "10.32-32": [
+    {
+     "kind": "gap",
+     "sa": "para-pakṣaś ca cchala-jāti-nigraha-sthānais",
+     "p": 1,
+     "note": "Two definitions run together here, those of jalpa (disputing to win) and vitaṇḍā (mere fault-finding). Some words between them are probably lost."
+    }
+   ],
+   "10.42-42": [
+    {
+     "kind": "read",
+     "sa": "mad-vyatiriktaṃ kiṃcid asti",
+     "read": "mad-vyatiriktaṃ kiṃcin nāsti",
+     "en": "There is nothing apart from me",
+     "p": 1,
+     "note": "The word “not” is missing. As it stands it says that there is something apart from him."
+    }
+   ],
+   "11.15-15": [
+    {
+     "kind": "read",
+     "sa": "divyān prākṛtān",
+     "read": "divyān aprākṛtān",
+     "en": "those not of the natural order",
+     "p": 1,
+     "note": "As it stands the second word means “natural, ordinary”, the opposite of the word it explains."
+    }
+   ],
+   "11.18-18": [
+    {
+     "kind": "slip",
+     "sa": "tavātakaiśvaryaṃ",
+     "read": "tavātarkyaiśvaryaṃ",
+     "en": "your sovereignty is thus beyond reasoning",
+     "p": 1
+    }
+   ],
+   "11.28-28": [
+    {
+     "kind": "gap",
+     "sa": "tathaiva lokā ete janā api tava mukhāni praviśanti",
+     "p": 1,
+     "note": "These words explain the last line of the next verse, 11.29, and stand there again."
+    }
+   ],
+   "11.41-42": [
+    {
+     "kind": "slip",
+     "sa": "prākṛteḥ",
+     "read": "prākṛtaḥ",
+     "en": "You are an ordinary friend",
+     "p": 1
+    }
+   ],
+   "11.44-44": [
+    {
+     "kind": "read",
+     "sa": "īḍyaṃ tubhyam",
+     "read": "īḍyaṃ stutyam",
+     "en": "the one to be praised",
+     "p": 1,
+     "note": "As it stands the second word is “to you”, which does not explain īḍyam, “worthy of praise”."
+    },
+    {
+     "kind": "slip",
+     "sa": "dantavan",
+     "read": "daṇḍavan",
+     "en": "like a staff",
+     "p": 1,
+     "note": "Daṇḍa is “staff”; danta is “tooth”."
+    }
+   ],
+   "11.50-50": [
+    {
+     "kind": "gap",
+     "sa": "mat-sakhaṃ prasannaṃ tava saumyaṃ janārdana",
+     "p": 1,
+     "note": "The comment on 11.50 breaks off after its first words and runs into a comment on 11.51, which is explained again in the next passage."
+    }
+   ],
+   "13.2-2": [
+    {
+     "kind": "slip",
+     "sa": "tradośe",
+     "read": "trayodaśe",
+     "en": "in the thirteenth",
+     "p": 1
+    }
+   ],
+   "13.35-35": [
+    {
+     "kind": "slip",
+     "sa": "xexam uktā",
+     "read": "yeyam uktā",
+     "en": "as stated",
+     "p": 1
+    }
+   ],
+   "14.12-12": [
+    {
+     "kind": "read",
+     "sa": "etais tamaso",
+     "read": "etai rajaso",
+     "en": "by these one should know the increase of rajas",
+     "p": 1,
+     "note": "As it stands the word is tamas. The verse, and the sentence before this one, speak of rajas."
+    }
+   ],
+   "16.1-3": [
+    {
+     "kind": "written",
+     "sa": "kaṇḍasya",
+     "en": "who is to carry the stalk",
+     "p": 3,
+     "note": "It is not clear what a stalk has to do with a load that is to be carried, and the word may be corrupt."
+    },
+    {
+     "kind": "slip",
+     "sa": "abharam iti",
+     "read": "abhayam iti",
+     "en": "Fearlessness",
+     "p": 4
+    }
+   ],
+   "17.20-20": [
+    {
+     "kind": "written",
+     "sa": "pratyupakāra-samarthāya",
+     "en": "to one able to do a service in return",
+     "p": 1,
+     "note": "“Unable” would suit better a gift made with no thought of a return."
+    }
+   ],
+   "17.26-27": [
+    {
+     "kind": "slip",
+     "sa": "śreṣī̀oham",
+     "read": "śreṣṭham",
+     "en": "are excellent",
+     "p": 1
+    }
+   ],
+   "18.2-2": [
+    {
+     "kind": "gap",
+     "sa": "prāhus tyāgaṃ prāhus tyāgaṃ",
+     "p": 1,
+     "note": "The words stand twice, probably by mistake. The English gives them once."
+    },
+    {
+     "kind": "read",
+     "sa": "cātīva-gurum ataḥ śraddhayā",
+     "read": "cātīva-guru-mata-śraddhayā",
+     "en": "out of excessive faith in the Guru's view",
+     "p": 3,
+     "note": "As divided in the e-text the words do not construe."
+    }
+   ],
+   "18.41-41": [
+    {
+     "kind": "gap",
+     "sa": "sattvopasarjana-rajaḥ-pradhānāḥ kṣatriyāḥ",
+     "p": 1,
+     "note": "A clause on the brāhmaṇas, in whom sattva is chief, seems to be missing before this one on the kṣatriyas."
+    }
+   ],
+   "18.47-47": [
+    {
+     "kind": "written",
+     "sa": "bandhu-vadhādi-muktād",
+     "en": "freed from the killing of kinsmen and the like",
+     "p": 1,
+     "note": "With yuktād, “involving”, in place of muktād, “freed from”, the argument would be easier to follow."
+    }
+   ],
+   "18.66-66": [
+    {
+     "kind": "written",
+     "sa": "mokṣaṃ mā kārṣīḥ",
+     "en": "do not bring about release",
+     "p": 1,
+     "note": "In the comment on 16.5 the same words of the verse, mā śucaḥ, are glossed śokaṃ mā kārṣīḥ, “do not give way to sorrow”. Probably śokam was meant here too."
+    }
+   ]
+  },
+  "madhusudana": {
+   "2.2-2": [
+    {
+     "kind": "gap",
+     "sa": "kiṃ vā svargecchātaḥ ?",
+     "en": "Or is it from the wish for heaven?",
+     "p": 6,
+     "note": "The text goes on to speak of three causes, so a third question, about the wish for fame, seems to have dropped out."
+    },
+    {
+     "kind": "written",
+     "sa": "tat kāma eva tvaṃ sevasva",
+     "en": "And you, who desire just these, practise it",
+     "p": 6,
+     "note": "The verb is a command; a statement, \"you practise it\", is expected."
+    }
+   ],
+   "2.20-20": [
+    {
+     "kind": "read",
+     "sa": "nānuyojeṣv ativat",
+     "read": "nānuyājeṣv itivat",
+     "en": "as in \"na anuyājeṣu\" and the like",
+     "p": 1,
+     "note": "The words are garbled; they point to a stock example of a separate \"not\" from the interpretation of Vedic ritual."
+    },
+    {
+     "kind": "unclear",
+     "sa": "na vā-śabdād vākya-vipari-vṛttiḥ",
+     "en": "\"Not… or\": from the word \"or\" (vā) the sentence is turned round",
+     "p": 1,
+     "note": "The remark is very terse. It seems to say that the sentence is read a second time in another order, as the comment then does."
+    }
+   ],
+   "2.26-26": [
+    {
+     "kind": "read",
+     "sa": "ntiyasyām evety",
+     "read": "nityasyaivety",
+     "en": "of the eternal alone",
+     "p": 1,
+     "note": "What is written is no word."
+    }
+   ],
+   "2.29-29": [
+    {
+     "kind": "written",
+     "sa": "bravīty eva",
+     "en": "he does speak",
+     "p": 3,
+     "note": "The argument seems to need the opposite, \"he does not speak\"."
+    },
+    {
+     "kind": "read",
+     "sa": "na cāsmin pakṣe 'pi na daṇḍa-vāritaḥ",
+     "read": "sa cāsmin pakṣe 'pi na daṇḍa-vāritaḥ",
+     "en": "on our view too this is not barred by any rod",
+     "p": 4,
+     "note": "As written there are two negatives, which would cancel each other."
+    },
+    {
+     "kind": "written",
+     "sa": "vāsudevasya",
+     "en": "as for Vāsudeva",
+     "p": 16,
+     "note": "The seer Vāmadeva is probably meant."
+    },
+    {
+     "kind": "written",
+     "sa": "kaścit paśyati na vadati ca",
+     "en": "someone sees and does not speak",
+     "p": 17,
+     "note": "This repeats the case before it; \"sees and speaks\" is expected."
+    }
+   ],
+   "2.31-31": [
+    {
+     "kind": "written",
+     "sa": "dharma-śāstra-paryālocanād evoktam",
+     "en": "only from a consideration of the dharma-śāstra",
+     "p": 2,
+     "note": "The point of the verse is that Arjuna has not looked to his duty, so \"from not considering\" (aparyālocanād) would fit better."
+    }
+   ],
+   "2.32-32": [
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "satyenāyāsenaiva",
+     "read": "saty anāyāsenaiva",
+     "en": "without any effort at all",
+     "note": "As written it means “through real effort alone”, but the verse speaks of a battle that comes unsought."
+    }
+   ],
+   "2.39-39": [
+    {
+     "kind": "slip",
+     "sa": "yathā vyavasāyātmikayā",
+     "read": "yayā vyavasāyātmikayā",
+     "p": 3
+    }
+   ],
+   "2.42-44": [
+    {
+     "kind": "slip",
+     "sa": "evorvaśy-ādy-apetatvena",
+     "read": "evorvaśy-ādy-upetatvena",
+     "p": 2,
+     "note": "As written it would say \"without Urvaśī and the rest\"."
+    }
+   ],
+   "2.45-45": [
+    {
+     "kind": "gap",
+     "sa": "tasmiṃs tiṣṭhatīti tathā",
+     "en": "One who abides in it",
+     "p": 2,
+     "note": "This explains the verse's nitya-sattva-stha, \"always abiding in sattva\", which the text no longer names."
+    }
+   ],
+   "2.65-65": [
+    {
+     "kind": "slip",
+     "sa": "prasāde yatrādhikyāya",
+     "read": "prasāde yatnādhikyāya",
+     "p": 1
+    }
+   ],
+   "2.67-67": [
+    {
+     "kind": "written",
+     "sa": "abhyasyeti",
+     "en": "Abhyasya",
+     "p": 2,
+     "note": "The word gives no sense here. Perhaps ambhasīti is meant, the verse's \"in the water\", which is then explained."
+    }
+   ],
+   "3.18-18": [
+    {
+     "kind": "slip",
+     "sa": "anusthitasya",
+     "read": "anutthitasya",
+     "p": 10
+    }
+   ],
+   "3.20-20": [
+    {
+     "kind": "slip",
+     "sa": "trayo rājan yasya",
+     "read": "trayo rājanyasya",
+     "en": "three to the kṣatriya",
+     "p": 2,
+     "note": "The letters are the same; as divided they contain the address \"O king\"."
+    }
+   ],
+   "3.34-34": [
+    {
+     "kind": "slip",
+     "sa": "vidhi-niṣedhārthakyaṃ",
+     "read": "vidhi-niṣedhānarthakyaṃ",
+     "p": 1
+    },
+    {
+     "kind": "gap",
+     "sa": "tathā balavad-aniṣṭānubandhitva",
+     "p": 1,
+     "note": "This sentence largely repeats the one before. Its proper counterpart, on aversion turning a man away from what scripture enjoins, is missing."
+    }
+   ],
+   "3.39-39": [
+    {
+     "kind": "read",
+     "sa": "viveka-vijñānaṃ veda-śabda-nirdiṣṭam",
+     "read": "viveka-vijñānaṃ vedaṃ-śabda-nirdiṣṭam",
+     "en": "or discriminating knowledge, referred to by the word \"this\"",
+     "p": 1,
+     "note": "As written it means \"referred to by the word Veda\", but the verse has idam, \"this\"."
+    }
+   ],
+   "4.4-4": [
+    {
+     "kind": "written",
+     "sa": "dehāntareṇa",
+     "en": "with another body",
+     "p": 2,
+     "note": "What was just shown is that the present body did not exist then, so \"with this body\" would be expected."
+    }
+   ],
+   "4.6-6": [
+    {
+     "kind": "slip",
+     "sa": "atītān āgata-vartamāna-sarvārtha",
+     "read": "atītānāgata-vartamāna-sarvārtha",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "prety abhāva",
+     "read": "pretyabhāva",
+     "p": 2
+    }
+   ],
+   "4.19-19": [
+    {
+     "kind": "read",
+     "sa": "uttara-pūrvārdhayor",
+     "read": "uttara-pūrvāghayor",
+     "en": "non-clinging of the later and destruction of the earlier",
+     "p": 1,
+     "note": "Ardha means \"half\"; the sūtra quoted is about later and earlier sins (agha), a word the English leaves unsaid."
+    }
+   ],
+   "4.24-24": [
+    {
+     "kind": "read",
+     "sa": "brahma-jñāna-kalpitānāṃ",
+     "read": "brahmājñāna-kalpitānāṃ",
+     "en": "imagined through ignorance of Brahman",
+     "p": 2,
+     "note": "As written it means \"through knowledge of Brahman\", but the comparison is with a snake imagined through ignorance of the rope."
+    }
+   ],
+   "4.25-25": [
+    {
+     "kind": "slip",
+     "sa": "itarāny ajñān",
+     "read": "itarān yajñān",
+     "p": 1
+    }
+   ],
+   "4.26-26": [
+    {
+     "kind": "gap",
+     "p": 1,
+     "note": "The e-text has no comment here: this passage holds only the words of the Gītā verse."
+    }
+   ],
+   "4.27-27": [
+    {
+     "kind": "gap",
+     "sa": "tad ananyatvam ārambhaṇa-śabdādibhyaḥ",
+     "en": "Its non-difference, from words such as 'origin'",
+     "p": 1,
+     "note": "Only a fragment of the comment is left: a sūtra quoted without its context, a few glosses and the words of the verse."
+    }
+   ],
+   "4.28-28": [
+    {
+     "kind": "gap",
+     "p": 1,
+     "note": "The e-text has no comment here: this passage holds only the words of the Gītā verse."
+    }
+   ],
+   "4.29-29": [
+    {
+     "kind": "gap",
+     "p": 1,
+     "note": "The e-text has no comment here: this passage holds only the words of the Gītā verse."
+    }
+   ],
+   "4.31-31": [
+    {
+     "kind": "read",
+     "sa": "yejñety",
+     "read": "'yajñety",
+     "en": "of the non-sacrificer",
+     "p": 1,
+     "note": "What is written is no word; the phrase takes up the verse's ayajñasya, \"of one who does not sacrifice\"."
+    }
+   ],
+   "4.38-38": [
+    {
+     "kind": "written",
+     "sa": "tat-samam anyac ca vidyate",
+     "en": "another thing equal to it also exists",
+     "p": 1,
+     "note": "The verse says that nothing here is as purifying as knowledge, so na vidyate, \"does not exist\", is expected."
+    }
+   ],
+   "4.41-41": [
+    {
+     "kind": "read",
+     "sa": "svarūpa-prasāde",
+     "read": "svarūpāprasāde",
+     "en": "one's own nature is not clear",
+     "p": 1,
+     "note": "As written it means \"is clear\", but an obstacle is being described."
+    }
+   ],
+   "4.42-42": [
+    {
+     "kind": "gap",
+     "p": 1,
+     "note": "The e-text has no comment here: this passage holds only the words of the Gītā verse."
+    }
+   ],
+   "5.1-1": [
+    {
+     "kind": "unclear",
+     "sa": "bhāvinaḥ karaṇaiś",
+     "en": "by the means of what is to be",
+     "p": 10,
+     "note": "The words are hard to construe; perhaps bhāvitaiḥ is meant, \"with purified organs\"."
+    },
+    {
+     "kind": "read",
+     "sa": "kurvann āpnoti",
+     "read": "kurvan nāpnoti",
+     "en": "he incurs no sin",
+     "p": 16,
+     "note": "The letters are the same; the words are quoted from Gītā 4.21, which has nāpnoti, \"does not incur\"."
+    },
+    {
+     "kind": "slip",
+     "sa": "ubhayānuṣṭhānasambhavād",
+     "read": "ubhayānuṣṭhānāsambhavād",
+     "p": 17
+    }
+   ],
+   "5.22-22": [
+    {
+     "kind": "written",
+     "sa": "yat tv asti",
+     "en": "What exists in the beginning and in the end",
+     "p": 3,
+     "note": "The saying is quoted to show that enjoyments are false, so \"what does not exist\" is expected."
+    },
+    {
+     "kind": "written",
+     "sa": "na karmāśayo",
+     "en": "The deposit of karma does not arise from greed and from delusion",
+     "p": 7,
+     "note": "The whole passage argues that the store of karma does arise from greed and delusion, so sa, \"that\", probably stood here in place of na, \"not\"."
+    },
+    {
+     "kind": "read",
+     "sa": "saha-kārya-lābhāt",
+     "read": "sahakāry-alābhāt",
+     "en": "for lack of auxiliaries",
+     "p": 13,
+     "note": "The letters are the same; as divided they mean \"from gaining a joint effect\"."
+    }
+   ],
+   "5.27-28": [
+    {
+     "kind": "written",
+     "sa": "pramāṇa-viparyaya-viveka-vikalpa-smṛtayaś catasro",
+     "en": "valid knowledge, error, discrimination, conceptual construction and memory",
+     "p": 2,
+     "note": "The text says four and lists five. Viveka, \"discrimination\", seems to be the extra one: without it, and with sleep, these are the five of the Yoga Sūtras."
+    }
+   ],
+   "6.2-2": [
+    {
+     "kind": "read",
+     "sa": "asat-puruṣasya",
+     "read": "asat, puruṣasya",
+     "en": "is unreal\", \"the consciousness of the Person",
+     "p": 1,
+     "note": "Two separate examples have been run together here, as if they meant \"of an unreal person\"."
+    }
+   ],
+   "6.5-5": [
+    {
+     "kind": "read",
+     "sa": "śatru-rahita-kāri",
+     "read": "śatrur ahita-kāri",
+     "en": "the doer of harm",
+     "p": 1,
+     "note": "The letters are nearly the same; as divided they mean \"free of enemies\"."
+    }
+   ],
+   "6.13-14": [
+    {
+     "kind": "read",
+     "sa": "vikṣepa-saha-bhāvya-aṅgam ekayattvābhāvaṃ",
+     "read": "vikṣepa-saha-bhāvy-aṅgam-ejayatvābhāvaṃ",
+     "en": "the absence of the trembling of the limbs that accompanies distraction",
+     "p": 1,
+     "note": "What is written gives no sense; aṅgam-ejayatva, \"trembling of the limbs\", is a term of the Yoga Sūtras."
+    }
+   ],
+   "6.15-15": [
+    {
+     "kind": "read",
+     "sa": "dagdha-bīja-bhāvā ca punaś",
+     "read": "dagdha-bīja-bhāvā na punaś",
+     "en": "do not sprout again",
+     "p": 20,
+     "note": "As written they do sprout again, although their seed is burnt."
+    }
+   ],
+   "6.20-23": [
+    {
+     "kind": "read",
+     "sa": "ātma-lābhāc ca paraṃ vidyate",
+     "read": "ātma-lābhān na paraṃ vidyate",
+     "en": "there is nothing higher than the gaining of the Self",
+     "p": 6,
+     "note": "As written it says that there is something higher."
+    },
+    {
+     "kind": "read",
+     "sa": "jānīyāc ca tu",
+     "read": "jānīyān na tu",
+     "en": "one should not, in deference to the word \"yoga\", suppose some union",
+     "p": 7,
+     "note": "As written the negative, which the sense needs, is missing."
+    }
+   ],
+   "6.25-25": [
+    {
+     "kind": "gap",
+     "sa": "suṣuptāv iva mahat-tattva-śāntātmanor",
+     "en": "As in deep sleep: between the principle of the Great",
+     "p": 7,
+     "note": "Three stages are named and compared with other states; the fourth seems to have dropped out after these words."
+    }
+   ],
+   "6.32-32": [
+    {
+     "kind": "read",
+     "sa": "avidyā-granthi-brahmatvaṃ",
+     "read": "avidyā-granthir abrahmatvaṃ",
+     "en": "the knot of ignorance, being other than Brahman",
+     "p": 6,
+     "note": "As written it would say \"being Brahman\", which cannot belong to a list of bonds."
+    },
+    {
+     "kind": "gap",
+     "sa": "guṇādhāna-bhrāntir guṇādhāna-bhrāntir",
+     "en": "the error of adding good qualities to it",
+     "p": 13,
+     "note": "The same item is typed twice, and the English gives it once. The text says there are three."
+    },
+    {
+     "kind": "read",
+     "sa": "loka-śāstra-veda-vāsanā",
+     "read": "loka-śāstra-deha-vāsanā",
+     "en": "of the world, of scripture and of the body",
+     "p": 16,
+     "note": "As written the third is \"of the Veda\", but the list explained above has the body."
+    },
+    {
+     "kind": "read",
+     "sa": "mithyātva-dhīra-bhāva-sampattiḥ",
+     "read": "mithyātva-dhīr abhāva-sampattiḥ",
+     "en": "The cognition that knower and known are false, and the attainment of their non-existence",
+     "p": 28,
+     "note": "The letters are the same; as divided they contain dhīra-bhāva, \"a firm state\"."
+    }
+   ],
+   "6.36-36": [
+    {
+     "kind": "read",
+     "sa": "asaṃśayātmaneti",
+     "read": "asaṃyatātmaneti",
+     "en": "by one whose self is not controlled",
+     "p": 1,
+     "note": "This is the verse's own word; what is written would mean \"by one whose self is without doubt\"."
+    }
+   ],
+   "6.38-38": [
+    {
+     "kind": "written",
+     "sa": "jñāna-phala-lābhe 'pi",
+     "en": "even with the gaining of the fruit of knowledge",
+     "p": 1,
+     "note": "The question is about a man who has not gained it, so \"even without\" (alābhe) is expected."
+    }
+   ],
+   "6.43-43": [
+    {
+     "kind": "gap",
+     "sa": "tataḥ śravaṇa-manana-pariniṣpannasya",
+     "en": "Then the third stage",
+     "p": 4,
+     "note": "The text goes from the first stage straight to the third; the words on the second have dropped out."
+    }
+   ],
+   "6.47-47": [
+    {
+     "kind": "slip",
+     "sa": "śithilatayā",
+     "read": "śithilayatā",
+     "p": 2
+    },
+    {
+     "kind": "gap",
+     "sa": "karma-kāṇḍaṃ",
+     "en": "the section on works",
+     "p": 2,
+     "note": "The Sanskrit sentence has no verb here; the English supplies one in brackets."
+    }
+   ],
+   "7.7-7": [
+    {
+     "kind": "unclear",
+     "sa": "nānyan na",
+     "en": "there is nothing other that is not",
+     "p": 2,
+     "note": "The two negatives are hard to construe, and a word may be missing."
+    }
+   ],
+   "7.13-13": [
+    {
+     "kind": "read",
+     "sa": "nitya-śuddha-buddham ukta-svabhāvatve",
+     "read": "nitya-śuddha-buddha-mukta-svabhāvatve",
+     "en": "by nature ever pure, awake and free",
+     "p": 1,
+     "note": "The letters are the same; as divided the word \"free\" (mukta) is lost."
+    }
+   ],
+   "7.14-14": [
+    {
+     "kind": "read",
+     "sa": "mūrtimati-vairiñca-prapañcam",
+     "read": "mūrtim ati-vairiñca-prapañcam",
+     "en": "who is beyond the world of Brahmā",
+     "p": 9,
+     "note": "The letters are the same, but as divided the words cannot be construed."
+    }
+   ],
+   "7.17-17": [
+    {
+     "kind": "written",
+     "sa": "tata iti",
+     "en": "he says \"hence\" (tata)",
+     "p": 1,
+     "note": "This should quote the opening of the verse, but the verse begins with teṣāṃ, \"of them\"."
+    }
+   ],
+   "7.27-27": [
+    {
+     "kind": "unclear",
+     "sa": "yoga-māyāṃ",
+     "en": "Besides yoga-māyā",
+     "p": 1,
+     "note": "The word stands without anything to govern it; \"besides\" is supplied from the sense, since another cause is then named."
+    }
+   ],
+   "8.8-8": [
+    {
+     "kind": "written",
+     "sa": "ātmākāra-vṛtti-śūnyaṃ",
+     "en": "empty of modifications in the form of the Self",
+     "p": 1,
+     "note": "Perhaps anātmākāra- is meant, \"in the form of what is not the Self\", which suits meditation better."
+    }
+   ],
+   "8.9-9": [
+    {
+     "kind": "read",
+     "sa": "aparimitam ahimatvena",
+     "read": "aparimita-mahimatvena",
+     "en": "being of unlimited greatness",
+     "p": 1,
+     "note": "The letters are the same; as divided they give no sense."
+    }
+   ],
+   "8.10-10": [
+    {
+     "kind": "read",
+     "sa": "pratrātireko",
+     "read": "prayatnātireko",
+     "en": "a special effort",
+     "p": 1,
+     "note": "What is written is no word."
+    }
+   ],
+   "8.12-13": [
+    {
+     "kind": "read",
+     "sa": "devatā-divya-vṛtty-artham",
+     "read": "devatādi-vyāvṛtty-artham",
+     "en": "to exclude deities and the like",
+     "p": 1,
+     "note": "As divided the words speak of \"divine\" activity, which gives no sense here."
+    },
+    {
+     "kind": "slip",
+     "sa": "avirodhayom",
+     "read": "avirodhāyom",
+     "p": 3
+    },
+    {
+     "kind": "written",
+     "sa": "na nirodhyaḥ",
+     "en": "it is not to be restricted",
+     "p": 3,
+     "note": "Perhaps na virodhaḥ is meant, \"there is no contradiction\"."
+    }
+   ],
+   "8.14-14": [
+    {
+     "kind": "gap",
+     "sa": "sva-vaśatayā vā",
+     "en": "of his own will or otherwise",
+     "p": 1,
+     "note": "The Sanskrit \"or\" has nothing after it; \"otherwise\" is supplied, meaning a man who leaves the body helplessly."
+    }
+   ],
+   "8.18-18": [
+    {
+     "kind": "read",
+     "sa": "avyakta-śabdenākhyākṛtāvasthā",
+     "read": "avyakta-śabdenāvyākṛtāvasthā",
+     "en": "the unevolved state",
+     "p": 1,
+     "note": "What is written is no word."
+    }
+   ],
+   "8.19-19": [
+    {
+     "kind": "read",
+     "sa": "saṃsāra-stha na",
+     "read": "saṃsāra-sthasya na",
+     "en": "for one who abides in saṃsāra",
+     "p": 1,
+     "note": "The ending is lost in the e-text. Perhaps it was simply saṃsārasya, \"of saṃsāra\"."
+    }
+   ],
+   "8.23-23": [
+    {
+     "kind": "written",
+     "sa": "deva-yāne pathi prayātāś ca karmiṇa",
+     "en": "men of works departing on the path of the gods",
+     "p": 2,
+     "note": "The path of the fathers is expected, since what follows sets it against the path of the gods."
+    }
+   ],
+   "9.10-10": [
+    {
+     "kind": "read",
+     "sa": "dity-āder iva",
+     "read": "ādityāder iva",
+     "en": "like the sun and the like",
+     "p": 1,
+     "note": "What is written gives no sense."
+    }
+   ],
+   "9.16-19": [
+    {
+     "kind": "written",
+     "sa": "yac ca vidyate",
+     "en": "what exists in relation to something is \"non-being\" there",
+     "p": 5,
+     "note": "This gives \"non-being\" the same definition as \"being\"; na vidyate, \"does not exist\", is expected."
+    }
+   ],
+   "9.29-29": [
+    {
+     "kind": "unclear",
+     "sa": "upainpan-mānenotpādayanto",
+     "p": 1,
+     "note": "The first part, upainpan-mānena, is garbled, and the English leaves it out."
+    }
+   ],
+   "10.15-15": [
+    {
+     "kind": "unclear",
+     "sa": "neṣṭas",
+     "en": "may not be a ruler",
+     "p": 1,
+     "note": "The English takes the word from the root īś, \"to rule\", since the next words call him ruler of beings. The letters as they stand mean \"not loved\"."
+    }
+   ],
+   "10.28-28": [
+    {
+     "kind": "read",
+     "sa": "tv artho",
+     "read": "tv-artho",
+     "en": "has the sense of \"but\"",
+     "p": 1,
+     "note": "As divided, \"but the sense\", the words do not connect."
+    }
+   ],
+   "10.41-41": [
+    {
+     "kind": "read",
+     "sa": "prāṇi-vibhūtimad",
+     "read": "prāṇi, vibhūtimad",
+     "en": "living creature, is \"glorious\"",
+     "p": 1,
+     "note": "As joined it means \"having the glory of living creatures\"."
+    }
+   ],
+   "11.1-1": [
+    {
+     "kind": "read",
+     "sa": "tv apadārtha-pradhānaṃ",
+     "read": "tvaṃ-padārtha-pradhānaṃ",
+     "en": "chiefly concerned with the meaning of the word \"you\"",
+     "p": 1,
+     "note": "As divided it says \"but concerned with what is not the meaning of a word\"."
+    }
+   ],
+   "11.12-12": [
+    {
+     "kind": "read",
+     "sa": "parādbhūtopamā-rūpam ārūpeyam",
+     "read": "parādbhūtopamā-rūpeyam",
+     "en": "has the form of a \"wondrous simile\"",
+     "p": 1,
+     "note": "The end of the word is garbled, with part of it typed twice."
+    }
+   ],
+   "11.15-15": [
+    {
+     "kind": "written",
+     "sa": "prākṛtān",
+     "en": "the natural ones",
+     "p": 1,
+     "note": "Aprākṛtān, \"not of nature\", would suit the verse's \"divine\" better."
+    }
+   ],
+   "11.26-27": [
+    {
+     "kind": "written",
+     "sa": "khalv ādīnāṃ",
+     "en": "indeed of kings and the rest",
+     "p": 1,
+     "note": "A name is probably lost here, perhaps Śalya's: \"of Śalya and the rest\"."
+    }
+   ],
+   "11.37-37": [
+    {
+     "kind": "read",
+     "sa": "asad-vyaktaṃ",
+     "read": "asad avyaktaṃ",
+     "en": "the non-existent the unmanifest",
+     "p": 1,
+     "note": "As written it says \"the manifest\", which is what the existent is called just before."
+    }
+   ],
+   "11.54-54": [
+    {
+     "kind": "read",
+     "sa": "mad-rūpatayaivāsuṃ",
+     "read": "mad-rūpatayaivāptuṃ",
+     "en": "reached as being of my very form",
+     "p": 1,
+     "note": "Āsuṃ is no word; āptuṃ is \"to be reached\"."
+    }
+   ],
+   "12.3-4": [
+    {
+     "kind": "gap",
+     "sa": "avicchinna-samāna-pratyaya-tiraskāreṇa",
+     "en": "a stream of like cognitions unbroken like a stream of oil",
+     "p": 2,
+     "note": "Some words are typed twice here, and the English gives them once."
+    }
+   ],
+   "12.5-5": [
+    {
+     "kind": "read",
+     "sa": "ye duṣkareṇopāyena",
+     "read": "ye 'duṣkareṇopāyena",
+     "en": "by a means that is not hard to perform",
+     "p": 2,
+     "note": "The two sound the same. As written the harder means would be the better one, against the comment's argument."
+    }
+   ],
+   "12.6-6": [
+    {
+     "kind": "read",
+     "sa": "sarva-bādhāv adhibhūte",
+     "read": "sarva-bādhāvadhi-bhūte",
+     "en": "the limit where all sublation ends",
+     "p": 2,
+     "note": "The letters are the same; as divided they give no sense."
+    }
+   ],
+   "12.12-12": [
+    {
+     "kind": "written",
+     "sa": "apy avadhānena",
+     "en": "even through attentiveness",
+     "p": 2,
+     "note": "Probably avyavadhānena is meant, \"without any interval\", since the peace spoken of does not wait for another time."
+    }
+   ],
+   "13.2-2": [
+    {
+     "kind": "written",
+     "sa": "ātma-jñāna-lakṣaṇān mṛtyor",
+     "en": "death, whose mark is knowledge of the Self",
+     "p": 2,
+     "note": "\"Ignorance of the Self\" (ātmājñāna) is expected."
+    },
+    {
+     "kind": "unclear",
+     "sa": "avivekina evāhuḥ",
+     "en": "the undiscriminating merely speak of it",
+     "p": 4,
+     "note": "The reasoning is very condensed, and its sense is not certain."
+    }
+   ],
+   "13.6-7": [
+    {
+     "kind": "written",
+     "sa": "pramāṇa-sādhāraṇa-kāraṇikā",
+     "en": "whose common cause is a means of valid knowledge",
+     "p": 3,
+     "note": "Pleasure and pain in the same list are said to have a \"special\" cause (asādhāraṇa), which is probably meant here too."
+    }
+   ],
+   "13.8-12": [
+    {
+     "kind": "read",
+     "sa": "sa cety uktaṃ na śakyate",
+     "read": "sa cet tyaktuṃ na śakyate",
+     "en": "if it cannot be given up",
+     "p": 8,
+     "note": "As written it means \"and it cannot be said\", which does not connect."
+    }
+   ],
+   "13.29-29": [
+    {
+     "kind": "written",
+     "sa": "samyaktayāvasthita-vināśitva-lābhaḥ",
+     "en": "this yields perishability",
+     "p": 1,
+     "note": "The sense calls for \"imperishability\" (avināśitva)."
+    },
+    {
+     "kind": "written",
+     "sa": "ca hinasty ātmanātmānaṃ",
+     "en": "he harms the self by the self",
+     "p": 5,
+     "note": "The verse says that he does not harm it (na hinasti), so ca, \"and\", is probably a mistake for na, \"not\"."
+    }
+   ],
+   "13.31-31": [
+    {
+     "kind": "written",
+     "sa": "anabhyanujñāya",
+     "en": "without granting for the moment",
+     "p": 1,
+     "note": "\"Having granted for the moment\" (abhyanujñāya) is expected, since this difference is refuted only here."
+    },
+    {
+     "kind": "read",
+     "sa": "kṣetra-bheda-darśanam apākṛtam",
+     "read": "kṣetrajña-bheda-darśanam apākṛtam",
+     "en": "the seeing of difference in the knower of the field has been refuted",
+     "p": 1,
+     "note": "As written, with \"field\" for \"knower of the field\", the same thing would be refuted twice."
+    }
+   ],
+   "14.23-23": [
+    {
+     "kind": "gap",
+     "sa": "evaṃ lakṣ",
+     "p": 1,
+     "note": "The comment breaks off after these letters."
+    }
+   ],
+   "14.27-27": [
+    {
+     "kind": "read",
+     "sa": "mām upādhikaṃ",
+     "read": "māṃ sopādhikaṃ",
+     "en": "me, Brahman with limiting adjuncts",
+     "p": 1,
+     "note": "What is written is no regular form. The comment begins by speaking of Brahman with limiting adjuncts, but nirupādhikaṃ, \"without\" them, is also possible."
+    },
+    {
+     "kind": "read",
+     "sa": "parākṛtana-mad-bandhaṃ",
+     "read": "parākṛta-namad-bandhaṃ",
+     "en": "who has cast off the bonds of those who bow to him",
+     "p": 8,
+     "note": "The letters are the same, but as divided the words give no sense."
+    }
+   ],
+   "15.2-2": [
+    {
+     "kind": "gap",
+     "sa": "saṃyuktatvāt",
+     "en": "because they are joined",
+     "p": 1,
+     "note": "The word stands alone after the sentence has ended; it is probably a stray note or a second wording."
+    }
+   ],
+   "15.6-6": [
+    {
+     "kind": "written",
+     "sa": "sva-puruṣārthatvāpattir",
+     "en": "it is its own human goal",
+     "p": 3,
+     "note": "The objection needs the opposite, that it would not be a human goal (apuruṣārthatva)."
+    }
+   ],
+   "16.18-18": [
+    {
+     "kind": "read",
+     "sa": "jīvān āviṣṭe",
+     "read": "jīvānāviṣṭe",
+     "en": "not entered by an individual soul",
+     "p": 5,
+     "note": "The letters are the same, but as divided the negative is lost."
+    },
+    {
+     "kind": "unclear",
+     "sa": "avyaktaṃ vyaktim āpannaṃ",
+     "en": "The unintelligent think of me",
+     "p": 8,
+     "note": "The words quoted are Gītā 7.24, not the verse given in the reference beside them."
+    }
+   ],
+   "16.19-19": [
+    {
+     "kind": "read",
+     "sa": "durātma-sva-prasannatvāt",
+     "read": "durātmasv aprasannatvāt",
+     "en": "he is not pleased with the wicked",
+     "p": 1,
+     "note": "The letters are the same, but as divided the negative is lost."
+    }
+   ],
+   "16.22-22": [
+    {
+     "kind": "read",
+     "sa": "nirapayātaḥ",
+     "read": "niraya-pātaḥ",
+     "en": "he would go to hell",
+     "p": 1,
+     "note": "Some letters have changed places; what is written gives no sense."
+    }
+   ],
+   "16.24-24": [
+    {
+     "kind": "written",
+     "sa": "sarva-puruṣārtha-yogyas",
+     "en": "is fit for all human goals",
+     "p": 1,
+     "note": "\"Unfit\" (ayogyas) is expected of a man who turns away from scripture."
+    }
+   ],
+   "17.3-3": [
+    {
+     "kind": "read",
+     "sa": "ananya-mayo",
+     "read": "anna-mayo",
+     "en": "a sacrifice abounding in food",
+     "p": 1,
+     "note": "As written it means \"made of no other\", which gives no sense."
+    }
+   ],
+   "17.10-10": [
+    {
+     "kind": "read",
+     "sa": "vyavahita-modanādi",
+     "read": "vyavahitam odanādi",
+     "en": "rice and the like",
+     "p": 1,
+     "note": "The letters are the same; as divided they contain modana, \"gladdening\"."
+    },
+    {
+     "kind": "gap",
+     "sa": "rasyatva-virodhitvāt sthiratva-virodhinī",
+     "en": "because they are opposed to tastiness, are opposed to firmness",
+     "p": 2,
+     "note": "Some words are missing: nothing is said to be opposed to oiliness, and the last phrase has no noun."
+    }
+   ],
+   "17.14-14": [
+    {
+     "kind": "read",
+     "sa": "ahiṃsā-śāstrīya-prāṇi-pīḍanābhāvaḥ",
+     "read": "ahiṃsā aśāstrīya-prāṇi-pīḍanābhāvaḥ",
+     "en": "not sanctioned by scripture",
+     "p": 1,
+     "note": "As joined it can be taken as the opposite, \"sanctioned by scripture\"."
+    }
+   ],
+   "17.28-28": [
+    {
+     "kind": "read",
+     "sa": "śāstrīya-jñāna-sādhanān adhikāriṇaḥ",
+     "read": "śāstrīya-jñāna-sādhanānadhikāriṇaḥ",
+     "en": "not qualified for the means of knowledge taught in scripture",
+     "p": 3,
+     "note": "The letters are the same, but as divided the negative is lost."
+    }
+   ]
+  },
+  "visvanatha": {
+   "1.4-6": [
+    {
+     "kind": "gap",
+     "sa": "caikena yo yudhyet",
+     "en": "one who fights with a single one",
+     "p": 3,
+     "note": "The line is two syllables short, so a word has dropped out, perhaps rathī, the warrior whom this clause should define."
+    }
+   ],
+   "2.11-11": [
+    {
+     "kind": "read",
+     "sa": "na, te prāyaḥ paricinvantyas atas",
+     "read": "na te prāyaḥ paricinvanty, atas",
+     "en": "but not for the subtle bodies, since they hardly know them",
+     "p": 1,
+     "note": "As punctuated it would say that they mostly do know them, and paricinvantyas is not a form that fits the sentence."
+    },
+    {
+     "kind": "slip",
+     "sa": "tu ityatvāt",
+     "read": "tu nityatvāt",
+     "p": 1
+    }
+   ],
+   "2.14-14": [
+    {
+     "kind": "read",
+     "sa": "evānarthakāni vṛtahiva",
+     "read": "evānarthakāni vṛthaiva",
+     "en": "torments me with useless thoughts",
+     "p": 1,
+     "note": "Vṛtahiva is no word; vṛthaiva, \"quite uselessly\", is probable. The rest of the sentence is rough too, and the English gives its likely sense."
+    }
+   ],
+   "2.21-21": [
+    {
+     "kind": "read",
+     "sa": "vināśa-janyā apekṣayā",
+     "read": "vināśa-janmāpakṣayā",
+     "en": "destruction, birth and decline",
+     "p": 1,
+     "note": "As written it would mean \"things born of destruction, by regard\"; the three words being explained (imperishable, unborn, unchanging) call for three things denied."
+    }
+   ],
+   "2.45-45": [
+    {
+     "kind": "read",
+     "sa": "tad-anuṣṭhāne",
+     "read": "tad-ananuṣṭhāne",
+     "en": "If they are not practised",
+     "p": 1,
+     "note": "As written it says \"if they are practised\", which would make the practice of devotion a fault."
+    }
+   ],
+   "2.55-55": [
+    {
+     "kind": "read",
+     "sa": "kāmānām ātma-dharmatvena",
+     "read": "kāmānām anātma-dharmatvena",
+     "en": "since they are not properties of the self",
+     "p": 1,
+     "note": "The next sentence argues that desires could not be given up if they did belong to the self."
+    }
+   ],
+   "3.3-3": [
+    {
+     "kind": "gap",
+     "p": 2,
+     "note": "This paragraph is the first one typed a second time, and the English translates both."
+    }
+   ],
+   "3.7-7": [
+    {
+     "kind": "slip",
+     "sa": "asambhāvita-prasāditvena",
+     "read": "asambhāvita-pramāditvena",
+     "p": 1
+    }
+   ],
+   "3.33-33": [
+    {
+     "kind": "slip",
+     "sa": "ratim ucyate",
+     "read": "ratim acyute",
+     "p": 2
+    }
+   ],
+   "3.41-41": [
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "vyāpāra-stha-gaṇanād",
+     "read": "vyāpāra-sthaganād",
+     "en": "by stopping the activity of the senses",
+     "note": "As written it means “by counting what is in the activity”, which gives no fitting sense. The same word stands again in the last sentence."
+    }
+   ],
+   "4.13-13": [
+    {
+     "kind": "written",
+     "sa": "na sāmyaṃ kiṃcid",
+     "en": "there is no equality at all",
+     "p": 1,
+     "note": "The objection was that the Lord is partial, so a denial of partiality (vaiṣamyam) is expected here, not of equality."
+    }
+   ],
+   "5.1-1": [
+    {
+     "kind": "read",
+     "sa": "sāmyād yā api",
+     "read": "sāmyādy api",
+     "en": "equanimity and the rest too",
+     "p": 1,
+     "note": "As divided the words make no sense."
+    }
+   ],
+   "5.22-22": [
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "viṣaya-sukhenaiva sajjatīty",
+     "read": "viṣaya-sukhe naiva sajjatīty",
+     "en": "is not attached at all to the pleasure of sense objects",
+     "note": "The letters are the same; as divided they say that he is attached, the opposite of the verse."
+    }
+   ],
+   "6.10-10": [
+    {
+     "kind": "read",
+     "sa": "ity atas tena",
+     "read": "ity antena",
+     "en": "and ending",
+     "p": 1,
+     "note": "This is the usual way of naming a passage by its first and last words."
+    }
+   ],
+   "6.37-37": [
+    {
+     "kind": "unclear",
+     "sa": "anavarṇāya vāgur",
+     "en": "anavarṇāya vāguḥ",
+     "p": 1,
+     "note": "The English leaves this example as it is. Probably it is a garbled alavaṇā yavāgūḥ, \"unsalted gruel\", meaning gruel with little salt, the sense of the negative that is being illustrated."
+    }
+   ],
+   "7.1-1": [
+    {
+     "kind": "written",
+     "sa": "vimiśra-śravaṇān",
+     "en": "being heard of as mixed with",
+     "p": 3,
+     "note": "Perhaps vimiśraṇān is meant, \"from being mixed with\"."
+    },
+    {
+     "kind": "written",
+     "sa": "matsyaṇḍikāni te khaṇḍa-vikārā śarkarāsite",
+     "en": "Matsyaṇḍikā and the rest are products of raw sugar",
+     "p": 6,
+     "note": "The dictionary line quoted here is garbled; only its general sense, that these are names for kinds of sugar, is certain."
+    },
+    {
+     "kind": "written",
+     "sa": "tvaj-jana-viṣayaka",
+     "en": "faith concerning your people",
+     "p": 11,
+     "note": "Probably tvad-bhajana, \"worship of you\", is meant, since the verse in question, 6.47, speaks of one who worships with faith."
+    }
+   ],
+   "7.12-12": [
+    {
+     "kind": "written",
+     "sa": "rākṣasādyāś ca vibhūtayaḥ",
+     "en": "and the rākṣasas and the rest",
+     "p": 1,
+     "note": "The rākṣasas do not belong among these glories. The same phrase stands a little further on under the states of tamas, where it fits, so here it is probably a copying error."
+    }
+   ],
+   "7.28-28": [
+    {
+     "kind": "slip",
+     "sa": "sarva-vidhayoḥ",
+     "read": "sarva-vidhāyāḥ",
+     "p": 1
+    }
+   ],
+   "8.4-4": [
+    {
+     "kind": "slip",
+     "sa": "adhyātmādir ive",
+     "read": "adhyātmādir iva",
+     "p": 1
+    }
+   ],
+   "9.9-9": [
+    {
+     "kind": "slip",
+     "sa": "baddha-hetuḥ",
+     "read": "bandha-hetuḥ",
+     "p": 1
+    }
+   ],
+   "9.11-11": [
+    {
+     "kind": "read",
+     "sa": "sura-bhūruha-bhāvanāsīnaṃ",
+     "read": "sura-bhūruha-bhavanāsīnaṃ",
+     "en": "seated in the dwelling of the wish-fulfilling trees",
+     "p": 2,
+     "note": "Bhāvanā, \"contemplation\", gives no sense here. The same line is quoted in Viśvanātha's comment on 18.55 with talāsīnam, \"seated at the foot of\"."
+    }
+   ],
+   "9.24-24": [
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "iti buddhi-ratas",
+     "read": "iti buddhir atas",
+     "en": "Hence, because they lack recognition of me in truth",
+     "note": "The letters are the same; as divided they mean “intent on that understanding”, but this is the understanding they do not have."
+    }
+   ],
+   "9.31-31": [
+    {
+     "kind": "written",
+     "sa": "tad vidyām iti",
+     "en": "Knowing this",
+     "p": 1,
+     "note": "Perhaps tad dhiṅ mām iti is meant, \"so shame on me\", which would end the sinner's words of remorse."
+    }
+   ],
+   "9.34-34": [
+    {
+     "kind": "written",
+     "sa": "pātrāpātra-vicāritvaṃ",
+     "en": "Discerning the worthy and the unworthy",
+     "p": 2,
+     "note": "The chapter teaches that devotion takes in everyone, so pātrāpātrāvicāritvaṃ, \"not weighing the worthy and the unworthy\", may be meant."
+    }
+   ],
+   "10.11-11": [
+    {
+     "kind": "slip",
+     "sa": "bhūtāpatāpa-hṛt",
+     "read": "bhūtopatāpa-hṛt",
+     "p": 2
+    },
+    {
+     "kind": "read",
+     "sa": "sarva-niśarma-kṛt",
+     "read": "sarva-śarma-kṛt",
+     "en": "bringing happiness to all",
+     "p": 2,
+     "note": "Niśarma is not an ordinary word. Without ni the line is a syllable short, so the original may have been different."
+    }
+   ],
+   "10.17-17": [
+    {
+     "kind": "unclear",
+     "sa": "bhaktyā mām abhijānāti",
+     "en": "By devotion he knows me",
+     "p": 1,
+     "note": "The reference in brackets points to the Bhāgavata, but the words are those of Gītā 18.55."
+    }
+   ],
+   "10.33-33": [
+    {
+     "kind": "written",
+     "sa": "viśvatomukhaś caturbhyo",
+     "en": "from the four",
+     "p": 1,
+     "note": "\"From the four\" has no connection with the rest; it is probably a garbled word for the four-faced Brahmā."
+    }
+   ],
+   "11.3-3": [
+    {
+     "kind": "read",
+     "sa": "saṃhṛtārtho bubhūṣayā",
+     "read": "kṛtārtha-bubhūṣayā",
+     "en": "wishing to become one whose purpose is fulfilled",
+     "p": 1,
+     "note": "As written, \"whose purpose is drawn together\", it gives no fitting sense."
+    }
+   ],
+   "11.8-8": [
+    {
+     "kind": "read",
+     "sa": "prema-rasān anukūlaṃ",
+     "read": "prema-rasānanukūlaṃ",
+     "en": "not suited to the rasas of love",
+     "p": 1,
+     "note": "The letters are the same, but as divided it says \"suited to\". The argument needs the opposite, since Arjuna's own eyes already see the sweetness of love."
+    }
+   ],
+   "11.48-48": [
+    {
+     "kind": "slip",
+     "sa": "yad-dvaya-lopāv",
+     "read": "ya-dvaya-lopāv",
+     "p": 1
+    }
+   ],
+   "11.54-54": [
+    {
+     "kind": "read",
+     "sa": "yad vayalopāvārya",
+     "read": "ya-dvaya-lopāv ārṣau",
+     "en": "the dropping of the two y-sounds is a seer's usage",
+     "p": 1,
+     "note": "The words are garbled; the same remark stands in clearer form in the comment on 11.48."
+    },
+    {
+     "kind": "read",
+     "sa": "urvaritāllīyasy",
+     "read": "urvaritālpīyasy",
+     "en": "remaining, though very slight",
+     "p": 1,
+     "note": "What is written is not a word."
+    }
+   ],
+   "12.1-1": [
+    {
+     "kind": "slip",
+     "sa": "tva-prāntau",
+     "read": "tvat-prāptau",
+     "p": 4
+    },
+    {
+     "kind": "written",
+     "sa": "na labhante vā",
+     "en": "or do not obtain it",
+     "p": 4,
+     "note": "A negative is odd in a question about who is the better knower; without it the words would mean \"or obtain it\"."
+    }
+   ],
+   "12.20-20": [
+    {
+     "kind": "read",
+     "sa": "ataevāteti",
+     "read": "ataevātīveti",
+     "en": "Hence the word \"exceedingly\"",
+     "p": 1,
+     "note": "The comment is on the word atīva, \"exceedingly\", in the verse."
+    }
+   ],
+   "14.26-26": [
+    {
+     "kind": "gap",
+     "sa": "VEṛṣE",
+     "en": "VEṛṣE",
+     "p": 1,
+     "note": "These letters are the English word VERSE, a placeholder in the e-text that its conversion to diacritics has spoilt. A quotation should stand here, probably the Bhāgavata verse (11.25.26) whose last words are quoted just before and after. The English leaves the gap as it is."
+    }
+   ],
+   "14.27-27": [
+    {
+     "kind": "slip",
+     "sa": "pūjā-prasaṅe",
+     "read": "pūjā-prasaṅge",
+     "p": 4
+    },
+    {
+     "kind": "slip",
+     "sa": "mahimānaṃc",
+     "read": "mahimānaṃ",
+     "p": 11
+    }
+   ],
+   "15.1-1": [
+    {
+     "kind": "read",
+     "sa": "bhūmikām",
+     "read": "bhūtikāma",
+     "en": "One desiring prosperity",
+     "p": 4,
+     "note": "Bhūmikā, \"stage\", makes no sense in this Vedic injunction."
+    }
+   ],
+   "15.18-18": [
+    {
+     "kind": "slip",
+     "sa": "agha-bak-jarāsandhādibhyo",
+     "read": "agha-baka-jarāsandhādibhyo",
+     "p": 8
+    },
+    {
+     "kind": "unclear",
+     "sa": "jalada-ruci-sāraṃ śruti-girāṃ",
+     "en": "with the lustre of a rain-cloud, the essence of the words of the Śruti",
+     "p": 10,
+     "note": "The e-text joins sāraṃ, \"essence\", to the rain-cloud; the English takes it with \"the words of the Śruti\"."
+    },
+    {
+     "kind": "read",
+     "sa": "nirṇīyaṃ",
+     "read": "nirṇeyaṃ",
+     "en": "is to be ascertained",
+     "p": 12,
+     "note": "What is written is not a regular form; nirṇītaṃ, \"ascertained\", is also possible."
+    },
+    {
+     "kind": "unclear",
+     "sa": "kevala-vidbhyaḥ",
+     "en": "the knowers of the Absolute",
+     "p": 13,
+     "note": "The words could also mean \"those who merely know\", perhaps said with irony of those who resent this explanation."
+    }
+   ]
+  },
+  "baladeva": {
+   "1.1-1": [
+    {
+     "kind": "slip",
+     "sa": "viśva-sargādi-kaṇḍe",
+     "read": "viśva-sargādi-kande",
+     "en": "the root of the creation",
+     "p": 1
+    },
+    {
+     "kind": "read",
+     "sa": "viśeṣaṃ",
+     "read": "viśoṣaṃ",
+     "en": "dries up",
+     "p": 2,
+     "note": "Viśeṣa, \"distinction\", gives no sense where an ocean is spoken of."
+    },
+    {
+     "kind": "unclear",
+     "sa": "pratipatteś",
+     "en": "attainment",
+     "p": 10,
+     "note": "It may stand for prapatti, \"taking refuge\", which is taught at the end of the Gītā."
+    }
+   ],
+   "1.3-3": [
+    {
+     "kind": "written",
+     "sa": "tvad-apekṣyakāritaivāsmākam",
+     "en": "Our having acted in reliance on you",
+     "p": 1,
+     "note": "Perhaps tvad-aprekṣyakāritaiva is meant, \"your acting without foresight\", which fits the reproach better."
+    }
+   ],
+   "1.15-18": [
+    {
+     "kind": "unclear",
+     "sa": "samāsata iti",
+     "en": "in short",
+     "p": 1,
+     "note": "The word is sound but sits oddly here; a verb may be expected in its place."
+    }
+   ],
+   "1.32-35": [
+    {
+     "kind": "slip",
+     "sa": "hetu-bhrāṛho",
+     "read": "hetu-bhrātṛ-droho",
+     "p": 3
+    }
+   ],
+   "1.45-45": [
+    {
+     "kind": "read",
+     "sa": "sambhāvyānupapannāha",
+     "read": "sambhāvyānutapann āha",
+     "en": "he says in remorse",
+     "p": 1,
+     "note": "Anupapanna, \"unfitting\", does not suit the sentence."
+    }
+   ],
+   "2.11-11": [
+    {
+     "kind": "unclear",
+     "sa": "śokaḥ sthūla-dehānāṃ vināśitvāt, nāntyaḥ",
+     "en": "there is no grief for gross bodies, because they are perishable; nor for",
+     "p": 1,
+     "note": "The sentence is garbled: the only negative is in nāntyaḥ, \"not the last\". The English takes grief to be denied in both cases."
+    },
+    {
+     "kind": "slip",
+     "sa": "avaināśitvāt",
+     "read": "avināśitvāt",
+     "p": 1
+    }
+   ],
+   "2.13-13": [
+    {
+     "kind": "read",
+     "sa": "anyathākāśādi-gādīnāṃ",
+     "read": "anyathākāśa-dig-ādīnāṃ",
+     "en": "otherwise it would follow for space, the directions and the rest",
+     "p": 2,
+     "note": "As divided it contains gādi, which is no word here."
+    }
+   ],
+   "2.19-19": [
+    {
+     "kind": "written",
+     "sa": "kartṛtvaṃ prasiddham",
+     "en": "the agency of the self is established",
+     "p": 1,
+     "note": "The reason given next supports the opposite: kartṛtvam aprasiddham, \"its agency is not established\", would make the sentence follow."
+    }
+   ],
+   "2.39-39": [
+    {
+     "kind": "unclear",
+     "sa": "śaiṣikān",
+     "p": 1,
+     "note": "The English leaves this word out. It is probably a grammarian's note, śaiṣikāṇ, naming the suffix by which sāṅkhya is formed from saṅkhyā."
+    }
+   ],
+   "2.45-45": [
+    {
+     "kind": "written",
+     "sa": "nanu śītoṣṇādi-nivāraṇāya",
+     "en": "Now, to ward off cold, heat",
+     "p": 3,
+     "note": "Nanu usually opens an objection, \"but, it may be said\", and none follows here."
+    },
+    {
+     "kind": "slip",
+     "sa": "vādhike",
+     "read": "bādhike",
+     "p": 4
+    }
+   ],
+   "2.47-47": [
+    {
+     "kind": "gap",
+     "sa": "mayaitāni bhoktavyānīti",
+     "en": "These are to be enjoyed by me",
+     "p": 1,
+     "note": "These words stand twice in one sentence. They belong with the fruits, so the first is probably a copying error; the English keeps both."
+    }
+   ],
+   "2.64-64": [
+    {
+     "kind": "written",
+     "sa": "niṣiddhān",
+     "en": "forbidden ones",
+     "p": 1,
+     "note": "Aniṣiddhān, \"ones not forbidden\", would be expected of a man whose mind is controlled."
+    }
+   ],
+   "3.2-2": [
+    {
+     "kind": "written",
+     "sa": "indriya-nivṛtti-rūpayoḥ",
+     "en": "which have the form of the cessation of the senses",
+     "p": 1,
+     "note": "This is said of both disciplines, though the yoga of action is one of activity; a word may have dropped out."
+    }
+   ],
+   "3.6-6": [
+    {
+     "kind": "written",
+     "sa": "jñāna-lābhāt",
+     "en": "as regards the gaining of knowledge",
+     "p": 1,
+     "note": "Probably jñānālābhāt is meant, \"because he does not gain knowledge\", the reason for calling him a hypocrite."
+    }
+   ],
+   "3.8-8": [
+    {
+     "kind": "written",
+     "sa": "jñāna-prakāśāt",
+     "en": "because of the shining of knowledge",
+     "p": 1,
+     "note": "With an impure heart the opposite is expected: jñānāprakāśāt, \"because knowledge does not shine\"."
+    }
+   ],
+   "3.12-12": [
+    {
+     "kind": "written",
+     "sa": "karmānuṣṭhānena doṣam",
+     "en": "the fault with regard to the performance of action",
+     "p": 1,
+     "note": "The fault meant is that of not performing it, so a word for \"non-performance\" (ananuṣṭhāna) probably stood here."
+    }
+   ],
+   "3.18-18": [
+    {
+     "kind": "read",
+     "sa": "na tv īdṛśo 'pi",
+     "read": "nanv īdṛśo 'pi",
+     "en": "But would not even such a one",
+     "p": 1,
+     "note": "This opens an objection, which the verse then answers; as written it would be a denial."
+    }
+   ],
+   "3.31-31": [
+    {
+     "kind": "written",
+     "sa": "ye ca śraddhālavo 'pi",
+     "en": "those who, having faith, do not find fault with it",
+     "p": 1,
+     "note": "The words mean \"even though they have faith\", but the group named before these already has faith. \"Even though without faith\" (aśraddhālavaḥ) would suit."
+    }
+   ],
+   "3.37-37": [
+    {
+     "kind": "written",
+     "sa": "dāna-yoge",
+     "en": "in the matter of giving",
+     "p": 3,
+     "note": "Dāna is \"giving\". \"In the yoga of knowledge\" (jñāna-yoge) is expected here, and the two words seem to have changed places with the next phrase noted."
+    },
+    {
+     "kind": "written",
+     "sa": "jñānādibhis tribhir upāyaiḥ",
+     "en": "the three means beginning with knowledge",
+     "p": 3,
+     "note": "\"Beginning with giving\" (dānādibhis) is expected here."
+    }
+   ],
+   "3.42-42": [
+    {
+     "kind": "written",
+     "sa": "tac cālīkatvāt",
+     "en": "because of their being unreal",
+     "p": 2,
+     "note": "Being unreal is no reason for being higher. Perhaps cālakatvāt is meant, \"because they set it in motion\"."
+    },
+    {
+     "kind": "gap",
+     "sa": "manaso manaḥ paraṃ viṣaya-bhogasya niścaya-pūrvakatvāt saṃśayātmakān",
+     "p": 4,
+     "note": "These words are a clause typed a second time; the English gives it once."
+    }
+   ],
+   "4.1-1": [
+    {
+     "kind": "unclear",
+     "sa": "prāy yan-māhātmyam",
+     "en": "the greatness of knowledge too",
+     "p": 1,
+     "note": "Prāy is no word, and the English leaves it out."
+    },
+    {
+     "kind": "written",
+     "sa": "imaṃ tvāṃ sūryāyāhaṃ",
+     "p": 2,
+     "note": "Tvāṃ, \"you\", has no place among the words of this sentence; yogaṃ, \"yoga\", was probably meant."
+    },
+    {
+     "kind": "read",
+     "sa": "naveyeti",
+     "read": "na vyetīti",
+     "en": "it does not pass away",
+     "p": 2,
+     "note": "What is written is no word; the phrase explains the verse's avyayam, \"imperishable\"."
+    }
+   ],
+   "4.4-4": [
+    {
+     "kind": "unclear",
+     "sa": "na tv atat-sarvajña-viṣayām",
+     "en": "Rather, it is to remove the doubt of the ignorant, whose object is his not being omniscient",
+     "p": 1,
+     "note": "Taken literally the words begin \"but not\", which would deny the purpose of Arjuna's question that the sentence must state."
+    }
+   ],
+   "4.8-8": [
+    {
+     "kind": "unclear",
+     "sa": "harau vaiṣamyaṃ",
+     "en": "as for partiality in Hari",
+     "p": 1,
+     "note": "As it stands the text asserts partiality. A na, \"no\", seems to have dropped out, since the reason given explains partiality away."
+    }
+   ],
+   "4.16-16": [
+    {
+     "kind": "written",
+     "sa": "tad-anyatve enaṃ ca",
+     "en": "And in its being other, this too",
+     "p": 1,
+     "note": "The words do not connect with the sentence; perhaps they are a stray repetition of the words \"other than action\" just before."
+    }
+   ],
+   "4.34-34": [
+    {
+     "kind": "read",
+     "sa": "'py aprākṛtatvāt",
+     "read": "'pi prakṛtatvāt",
+     "en": "the Supreme Self too is the topic",
+     "p": 3,
+     "note": "As written it means \"because he is not of Prakṛti\", but the argument is about what is being spoken of."
+    }
+   ],
+   "6.1-1": [
+    {
+     "kind": "unclear",
+     "sa": "kāmanāśrito",
+     "en": "\"not depending\", through desire,",
+     "p": 2,
+     "note": "As joined it says \"depending through desire\", the opposite of the verse's anāśritaḥ. The English keeps the verse's negative."
+    }
+   ],
+   "6.41-41": [
+    {
+     "kind": "written",
+     "sa": "yoga-śreṣṭho",
+     "en": "the best in yoga",
+     "p": 1,
+     "note": "The verse has yoga-bhraṣṭaḥ, \"fallen from yoga\", which is who is meant here."
+    }
+   ],
+   "6.44-44": [
+    {
+     "kind": "unclear",
+     "sa": "taṃ na śabda-ghātīty",
+     "en": "he does not strike it down with words",
+     "p": 1,
+     "note": "The sense is uncertain; the words explain how the yogin passes beyond the \"word-Brahman\"."
+    }
+   ],
+   "7.10-10": [
+    {
+     "kind": "read",
+     "sa": "parān abhibhāvyatvaṃ",
+     "read": "parānabhibhāvyatvaṃ",
+     "en": "not being overpowered by others",
+     "p": 1,
+     "note": "The letters are the same, but as divided the negative is lost."
+    }
+   ],
+   "7.17-17": [
+    {
+     "kind": "read",
+     "sa": "mat-priyatā-parimiteti",
+     "read": "mat-priyatāparimiteti",
+     "en": "his love for me is unbounded",
+     "p": 2,
+     "note": "As hyphenated it would say \"limited\", but the next words say that this love cannot be described."
+    },
+    {
+     "kind": "read",
+     "sa": "tadvad parimitety",
+     "read": "tadvad aparimitety",
+     "en": "likewise unbounded",
+     "p": 2,
+     "note": "As written it would say \"likewise limited\"."
+    }
+   ],
+   "7.29-29": [
+    {
+     "kind": "read",
+     "sa": "sakṛd yad aṅga pratmānta-rahitā mona-mayīṃ",
+     "read": "sakṛd yad-aṅga-pratimāntar-āhitā manomayī",
+     "en": "The image of whose limbs, made of mind, once placed within",
+     "p": 1,
+     "note": "The line is garbled here; it is Bhāgavata Purāṇa 10.12.39, which stands correctly in this site's text of that work."
+    }
+   ],
+   "8.3-3": [
+    {
+     "kind": "slip",
+     "sa": "'smayo jīvavān dehais tair",
+     "read": "'mmayo jīvavān dehas tair",
+     "en": "the watery body containing the soul",
+     "p": 3
+    },
+    {
+     "kind": "slip",
+     "sa": "'smayāni",
+     "read": "'mmayāni",
+     "p": 3
+    }
+   ],
+   "8.12-13": [
+    {
+     "kind": "written",
+     "sa": "manasāpi tān smaran",
+     "en": "remembering them even with the mind",
+     "p": 1,
+     "note": "One would expect \"not remembering them\" (asmaran)."
+    },
+    {
+     "kind": "slip",
+     "sa": "āāda-śikhaṃ",
+     "read": "āpāda-śikhaṃ",
+     "p": 1
+    }
+   ],
+   "8.20-20": [
+    {
+     "kind": "slip",
+     "sa": "utka-rūpād",
+     "read": "ukta-rūpād",
+     "p": 1
+    },
+    {
+     "kind": "slip",
+     "sa": "ātam-vigrahatvāt",
+     "read": "ātma-vigrahatvāt",
+     "p": 1
+    },
+    {
+     "kind": "unclear",
+     "sa": "pratyak",
+     "en": "he is inward",
+     "p": 1,
+     "note": "The next sentence says that he can become perceptible, so apratyakṣa, \"imperceptible\", may be meant."
+    }
+   ],
+   "8.23-23": [
+    {
+     "kind": "written",
+     "sa": "sva-bhaktānām āvṛttiḥ",
+     "en": "his own devotees return",
+     "p": 1,
+     "note": "\"Do not return\" (anāvṛttiḥ) is expected, since the next words contrast those averse to him, who do."
+    },
+    {
+     "kind": "read",
+     "sa": "bhūyasā mahad-ādi-śabdānāṃ",
+     "read": "bhūyasām ahar-ādi-śabdānāṃ",
+     "en": "most of the words, \"day\" and the rest",
+     "p": 1,
+     "note": "As written it speaks of the principle called mahat, but it is the day, the night and the like that are named in these verses."
+    }
+   ],
+   "8.28-28": [
+    {
+     "kind": "read",
+     "sa": "parama-māyikaṃ",
+     "read": "param amāyikaṃ",
+     "p": 1,
+     "note": "The letters are the same: the English takes them as \"supreme, not made of māyā\"; as divided they would mean \"supremely made of māyā\"."
+    }
+   ],
+   "9.4-4": [
+    {
+     "kind": "unclear",
+     "sa": "teṣāṃ sthitis tad-adhīnā nety arthaḥ",
+     "en": "their abiding is dependent on that, not [mine on them]",
+     "p": 1,
+     "note": "The explanation of the verse's \"I do not abide in them\" seems to be lost here except for its na, \"not\"."
+    }
+   ],
+   "9.5-5": [
+    {
+     "kind": "gap",
+     "sa": "tarhi mat-sthāni saarva-bhūtānīty-ukti-viruddheteti mayi na santi",
+     "p": 1,
+     "note": "This sentence is typed twice, the first time garbled; the English gives it once."
+    }
+   ],
+   "9.6-6": [
+    {
+     "kind": "read",
+     "sa": "ansaṃtuṣṭe",
+     "read": "asaṃtuṣṭe",
+     "en": "who am not gratified by them",
+     "p": 1,
+     "note": "What is written is no word. Asaṃspṛṣṭe, \"untouched by them\", would suit the comparison with wind and space better."
+    }
+   ],
+   "9.13-13": [
+    {
+     "kind": "written",
+     "sa": "madhya-bhūtādi",
+     "en": "of the intermediate beings and the rest",
+     "p": 1,
+     "note": "The verse has bhūtādim, \"source of beings\", which is what is being explained; madhya, \"middle\", may have strayed in."
+    }
+   ],
+   "9.16-19": [
+    {
+     "kind": "written",
+     "sa": "suhṛn nimitta-hita-kṛt",
+     "en": "one who does good for a cause",
+     "p": 2,
+     "note": "A friend in this sense is one who does good without a cause, so animitta-, \"without cause\", is probably meant."
+    }
+   ],
+   "9.29-29": [
+    {
+     "kind": "unclear",
+     "sa": "na tal-lakṣaṇe tad iti",
+     "p": 2,
+     "note": "The objection is too short for its sense to be sure; the English gives the likely one."
+    }
+   ],
+   "9.32-32": [
+    {
+     "kind": "gap",
+     "sa": "mahā-ghoṣa-pūrvakaṃ vivadamānānāṃ",
+     "en": "Going to the assembly of disputants with a great noise",
+     "p": 1,
+     "note": "The opening words, as far as \"make the promise\", belong to the comment on 9.31, where they also stand."
+    },
+    {
+     "kind": "gap",
+     "p": 3,
+     "note": "This sentence is the last of the comment on 9.33, where it also stands."
+    }
+   ],
+   "10.9-9": [
+    {
+     "kind": "slip",
+     "sa": "bhaktiḥ prakāram",
+     "read": "bhakti-prakāram",
+     "p": 1
+    },
+    {
+     "kind": "written",
+     "sa": "yuvati-smita-kaṭākṣāny uktāni",
+     "en": "the smiles and sidelong glances of young women are spoken of",
+     "p": 1,
+     "note": "A comparison seems to be intended, but the words that would link it to the sentence are missing."
+    }
+   ],
+   "10.20-20": [
+    {
+     "kind": "written",
+     "sa": "tantu-saṃsthitam",
+     "en": "abides in the thread",
+     "p": 2,
+     "note": "The comment describes this second form as the inner controller of the whole universe, so aṇḍa, \"the egg\" that is the universe, is perhaps meant."
+    }
+   ],
+   "10.37-37": [
+    {
+     "kind": "written",
+     "sa": "nāvatāratvenānyebhyaḥ",
+     "en": "not by being an avatāra",
+     "p": 1,
+     "note": "Probably narāvatāratvena is meant, \"by being an avatāra of Nara\", parallel to the reason given for Vyāsa."
+    }
+   ],
+   "10.38-38": [
+    {
+     "kind": "gap",
+     "sa": "guhyānāṃ śravaṇādibhyāṃ",
+     "en": "\"Of secrets\": since it is better than hearing",
+     "p": 1,
+     "note": "The words that name silence (mauna), of which the verse speaks, have dropped out."
+    }
+   ],
+   "10.42-42": [
+    {
+     "kind": "written",
+     "sa": "daśame 'rcayet",
+     "en": "would extol them in the tenth",
+     "p": 2,
+     "note": "Perhaps 'rcyate is meant, \"is worshipped\"."
+    }
+   ],
+   "11.6-6": [
+    {
+     "kind": "gap",
+     "p": 1,
+     "note": "The comment on 11.6 is missing: what stands here is the comment on 11.7 over again, with icchāmi, \"I wish\", in place of icchasi, \"you wish\"."
+    }
+   ],
+   "11.8-8": [
+    {
+     "kind": "unclear",
+     "sa": "atipravāhākrāntaṃ",
+     "en": "overcome by an exceeding flood",
+     "p": 1,
+     "note": "Perhaps atiprabhākrāntaṃ is meant, \"covered in exceeding splendour\"."
+    }
+   ],
+   "11.12-12": [
+    {
+     "kind": "written",
+     "sa": "sambhāvanāyāṃ laṭ",
+     "en": "The present tense is in the sense of supposition",
+     "p": 1,
+     "note": "The verbs of the verse are optatives, so the grammarians' name for the optative, liṅ, is probably meant."
+    }
+   ],
+   "11.18-18": [
+    {
+     "kind": "read",
+     "sa": "tattvam eva",
+     "read": "tat tvam eva",
+     "en": "that is you indeed",
+     "p": 1,
+     "note": "The letters are the same; as printed they mean \"the truth itself\"."
+    }
+   ],
+   "11.44-44": [
+    {
+     "kind": "unclear",
+     "sa": "sakheva sakhyur iti tu",
+     "en": "And \"as a friend of a friend\" is because",
+     "p": 1,
+     "note": "A reason is given, but the statement it supports seems to be missing."
+    }
+   ],
+   "11.45-45": [
+    {
+     "kind": "read",
+     "sa": "prārthayed evety ādi",
+     "read": "prārthaye devety ādi",
+     "en": "I pray for this: \"O God\" and the rest",
+     "p": 1,
+     "note": "The letters are nearly the same; as divided they mean \"he should pray\"."
+    }
+   ],
+   "11.48-48": [
+    {
+     "kind": "gap",
+     "sa": "kalpa-sūtrebhyo 'rpaṇaiḥ",
+     "en": "by offerings",
+     "p": 1,
+     "note": "\"Offerings\" explains the verse's word \"gifts\" (dānaiḥ), which has dropped out before it."
+    },
+    {
+     "kind": "slip",
+     "sa": "satyādayopeto",
+     "read": "satya-dayopeto",
+     "p": 2
+    }
+   ],
+   "12.1-1": [
+    {
+     "kind": "slip",
+     "sa": "bandha-mūlatvāt",
+     "read": "baddha-mūlatvāt",
+     "p": 2
+    }
+   ],
+   "12.9-9": [
+    {
+     "kind": "written",
+     "sa": "mano-vṛtti-rodhavatī",
+     "en": "mental activity is held within bounds like the Gaṅgā",
+     "p": 1,
+     "note": "Perhaps mano-vṛttir oghavatī is meant, \"mental activity flows in a stream, like the Gaṅgā\"."
+    }
+   ],
+   "12.11-11": [
+    {
+     "kind": "unclear",
+     "sa": "anyo vai",
+     "en": "are otherwise placed",
+     "p": 1,
+     "note": "The words mean \"another indeed\" and are hard to fit into the sentence."
+    },
+    {
+     "kind": "read",
+     "sa": "mat-prītikara-mati-sukaram",
+     "read": "mat-prītikaram ati-sukaram",
+     "en": "very easy and pleasing to me",
+     "p": 1,
+     "note": "The letters are the same; as divided they speak of something \"easy for the mind\"."
+    },
+    {
+     "kind": "read",
+     "sa": "viṣa-tantuvad",
+     "read": "bisa-tantuvad",
+     "en": "like the fibre in a lotus stalk",
+     "p": 1,
+     "note": "Viṣa is \"poison\", which has no threads."
+    }
+   ],
+   "12.12-12": [
+    {
+     "kind": "read",
+     "sa": "kintv ekāntitvāsaktaṃ pratīti-bodhyam",
+     "read": "kintv ekāntitvāśaktaṃ pratīti bodhyam",
+     "en": "addressed to one unable to be exclusively devoted",
+     "p": 1,
+     "note": "One letter differs: as written it would mean \"attached to exclusive devotion\"."
+    }
+   ],
+   "12.20-20": [
+    {
+     "kind": "read",
+     "sa": "bhakti-śraddhā-lavo",
+     "read": "bhakti-śraddhālavo",
+     "en": "full of faith in devotion",
+     "p": 1,
+     "note": "The letters are the same; as divided they mean \"a particle of faith\"."
+    }
+   ],
+   "13.2-2": [
+    {
+     "kind": "written",
+     "sa": "j-jñānopayogitayā",
+     "en": "as serving knowledge",
+     "p": 3,
+     "note": "A word is probably lost before this, perhaps jīva, \"the soul\", since the comment on 1.1 says that the first six chapters teach about the soul."
+    }
+   ],
+   "13.3-3": [
+    {
+     "kind": "read",
+     "sa": "'syā vidyayaiva",
+     "read": "'sya avidyayaiva",
+     "en": "by ignorance alone",
+     "p": 12,
+     "note": "As divided it means \"by her knowledge alone\", the opposite of what is argued."
+    }
+   ],
+   "13.6-7": [
+    {
+     "kind": "written",
+     "sa": "śrotrāśritānīti",
+     "en": "resting on hearing",
+     "p": 1,
+     "note": "Probably kṣetrāśritāni is meant, \"resting on the field\", since the field is the subject here."
+    }
+   ],
+   "13.19-19": [
+    {
+     "kind": "written",
+     "sa": "kṣetra-dvayasya",
+     "en": "knowledge of the field-pair",
+     "p": 1,
+     "note": "The next sentence speaks of the two knowers of the field (kṣetrajña), who are probably meant here too."
+    }
+   ],
+   "13.22-22": [
+    {
+     "kind": "read",
+     "sa": "tattva-sambhāvāt",
+     "read": "tattvāsambhavāt",
+     "en": "since that cannot belong to her",
+     "p": 2,
+     "note": "As written it means the opposite, that it can."
+    }
+   ],
+   "13.28-28": [
+    {
+     "kind": "read",
+     "sa": "tad-vaikṣaṇaṃ",
+     "read": "tad-vilakṣaṇaṃ",
+     "en": "as distinct from them",
+     "p": 1,
+     "note": "What is written is no word."
+    },
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "tv atattvavit prasaṅgī",
+     "read": "tu tattvavit-prasaṅgī",
+     "en": "he who keeps company with knowers of the truth",
+     "note": "As written it means “not knowing the truth and given to attachment”, but the verse praises this man."
+    }
+   ],
+   "13.29-29": [
+    {
+     "kind": "slip",
+     "sa": "athokta-viṣayā",
+     "read": "athokta-vidhayā",
+     "en": "in the manner stated",
+     "p": 1
+    },
+    {
+     "kind": "written",
+     "sa": "viveka-grāhiṇā",
+     "en": "grasping the distinction",
+     "p": 1,
+     "note": "The mind spoken of here is greedy for objects, so vivekāgrāhiṇā, \"not grasping the distinction\", is expected."
+    },
+    {
+     "kind": "slip",
+     "sa": "svaiveka-khyātiṃ",
+     "read": "sva-viveka-khyātiṃ",
+     "p": 1
+    }
+   ],
+   "13.34-34": [
+    {
+     "kind": "read",
+     "sa": "guṇād vā lokavad",
+     "read": "guṇād vālokavad",
+     "en": "Or by its quality, as with light",
+     "p": 1,
+     "note": "The letters are the same; as divided they mean \"as in the world\"."
+    }
+   ],
+   "14.9-9": [
+    {
+     "kind": "read",
+     "sa": "svāny advayotkṛṣṭāḥ",
+     "read": "svānya-dvayotkṛṣṭāḥ",
+     "en": "when they prevail over the two other than themselves",
+     "p": 1,
+     "note": "As divided the words give no sense."
+    }
+   ],
+   "14.13-13": [
+    {
+     "kind": "unclear",
+     "sa": "śāstrāvihita-viṣaya-graha-rūpo",
+     "en": "Taking the form of grasping objects not enjoined by scripture",
+     "p": 1,
+     "note": "The e-text joins this to \"inactivity\"; by its grammar it belongs rather to the \"absence of knowledge\" named before."
+    }
+   ],
+   "14.16-16": [
+    {
+     "kind": "read",
+     "sa": "ajñāna-caitanya-prāyaṃ",
+     "read": "ajñānācaitanya-prāyaṃ",
+     "en": "consisting mostly of ignorance and insentience",
+     "p": 1,
+     "note": "Caitanya is \"consciousness\", which does not suit tamas."
+    }
+   ],
+   "15.15-15": [
+    {
+     "kind": "written",
+     "sa": "vedair abodhanād",
+     "en": "is not made known by the Vedas",
+     "p": 2,
+     "note": "This reverses the argument that he is to be known by all the Vedas; avabodhanād, \"is made known\", is probably meant."
+    }
+   ],
+   "15.17-17": [
+    {
+     "kind": "unclear",
+     "sa": "saṅkalpa iti bhāvaḥ",
+     "en": "a mere conception",
+     "p": 1,
+     "note": "Saṅkalpa, \"resolve\" or \"conception\", sits oddly here, and the sense is uncertain."
+    }
+   ],
+   "16.1-3": [
+    {
+     "kind": "slip",
+     "sa": "pādeyatva-heyatve",
+     "read": "upādeyatva-heyatve",
+     "p": 1
+    },
+    {
+     "kind": "written",
+     "sa": "aṣṭādaśe",
+     "en": "in the eighteenth",
+     "p": 5,
+     "note": "The three kinds of austerity are taught in the seventeenth chapter (17.14 to 17.16), not the eighteenth."
+    },
+    {
+     "kind": "gap",
+     "sa": "ṣaḍ-viṃśatiḥ",
+     "en": "there are twenty-six",
+     "p": 9,
+     "note": "Only twenty-three are explained above. Giving, self-control and sacrifice, which the verse names, are missing, so a passage on them has probably dropped out."
+    }
+   ],
+   "16.13-13": [
+    {
+     "kind": "gap",
+     "sa": "evaṃ dhana-tṛṣṇāṃ prapañcya",
+     "en": "Having thus spread out the thirst for wealth",
+     "p": 1,
+     "note": "What follows here is the comment on 16.14, which has none of its own in the e-text."
+    }
+   ],
+   "16.20-20": [
+    {
+     "kind": "read",
+     "sa": "tasyā vaiṣamyam",
+     "read": "tasyāvaiṣamyam",
+     "en": "there is no partiality in him",
+     "p": 2,
+     "note": "The letters are the same; as divided they state his partiality, which the sūtra quoted here denies."
+    }
+   ],
+   "17.4-4": [
+    {
+     "kind": "gap",
+     "sa": "te 'nye rājasāḥ",
+     "p": 1,
+     "note": "The verse calls worshippers of the gods sāttvika and worshippers of yakṣas and rākṣasas rājasa; the words that keep the two apart have dropped out."
+    }
+   ],
+   "17.23-24": [
+    {
+     "kind": "written",
+     "sa": "tapo-yajña-tapo-dānānāṃ",
+     "en": "austerity, sacrifice, austerity and giving",
+     "p": 1,
+     "note": "Austerity is named twice. The first should probably be food (āhāra), which stands first in the list at 17.7."
+    }
+   ],
+   "17.26-27": [
+    {
+     "kind": "written",
+     "sa": "tad-vaiguṇyam eva phalam",
+     "en": "its fruit has to do with their defectiveness alone",
+     "p": 1,
+     "note": "The verse quoted next says that the rite becomes complete, so \"freedom from defect\" (avaiguṇyam) is expected."
+    }
+   ],
+   "18.3-3": [
+    {
+     "kind": "unclear",
+     "sa": "āha tv anartha-hetutvaṃ tasyā nivārayati",
+     "en": "but does it remove its being a cause of evil?",
+     "p": 1,
+     "note": "The English reads this as a question. As a statement it would contradict the Sāṃkhya view set out here; perhaps a na, \"not\", is lost."
+    }
+   ],
+   "18.5-5": [
+    {
+     "kind": "read",
+     "p": 1,
+     "sa": "viṣa-tantuvad",
+     "read": "bisa-tantuvad",
+     "en": "like the fibre in a lotus stalk",
+     "note": "Viṣa is “poison”, which has no threads. The same slip stands in the comment on 12.11."
+    }
+   ],
+   "18.7-7": [
+    {
+     "kind": "written",
+     "sa": "viśīrṇādivad",
+     "en": "like viśīrṇa and the like",
+     "p": 1,
+     "note": "Viśīrṇa, \"shattered\", gives no sense here. Perhaps a word for the fibre in a lotus stalk is meant, the comparison used in the comments on 12.11 and 18.5."
+    }
+   ],
+   "18.14-14": [
+    {
+     "kind": "read",
+     "sa": "karma sva-niyojyatvāpattiḥ",
+     "read": "karmasv aniyojyatvāpattiḥ",
+     "en": "it is not subject to injunction in works",
+     "p": 2,
+     "note": "The letters are the same, but as divided the negative is lost."
+    },
+    {
+     "kind": "gap",
+     "sa": "tad-āhita-śaktibhis tad-ādhāra-bhūto jīvas",
+     "p": 2,
+     "note": "These words mostly repeat the ones just before them; the English gives them once."
+    },
+    {
+     "kind": "read",
+     "sa": "parāt tat tac chakteḥ",
+     "read": "parāt tu tac-chruteḥ",
+     "en": "But from the Supreme, because of the Śruti",
+     "p": 2,
+     "note": "The e-text itself queries this line in brackets and gives the sūtra's number, 2.3.40."
+    }
+   ],
+   "18.20-20": [
+    {
+     "kind": "read",
+     "sa": "aupaniṣad-aviviktātma-jñānaṃ",
+     "read": "aupaniṣada-viviktātma-jñānaṃ",
+     "en": "the Upaniṣadic knowledge of the self as distinct",
+     "p": 1,
+     "note": "The letters are the same; as divided they mean \"the self as not distinct\"."
+    }
+   ],
+   "18.36-37": [
+    {
+     "kind": "read",
+     "sa": "viviktātma-prakāśāc",
+     "read": "viviktātmāprakāśāc",
+     "en": "the self, as distinct, does not yet shine forth",
+     "p": 1,
+     "note": "As written it does shine forth, but the phrase explains why this happiness is at first like poison."
+    }
+   ],
+   "18.38-38": [
+    {
+     "kind": "slip",
+     "sa": "cakṣus tv agādīnāṃ",
+     "read": "cakṣus-tvag-ādīnāṃ",
+     "en": "the eye, the skin and the rest",
+     "p": 1
+    }
+   ],
+   "18.41-41": [
+    {
+     "kind": "read",
+     "sa": "ihāpradhānatvāt",
+     "read": "īhā-pradhānatvāt",
+     "en": "because striving is predominant in him",
+     "p": 1,
+     "note": "As written it means \"because here it is not predominant\"."
+    }
+   ],
+   "18.47-47": [
+    {
+     "kind": "written",
+     "sa": "samyag-anuṣṭhito 'pi vā",
+     "en": "even if it is performed properly",
+     "p": 1,
+     "note": "One's own duty is being contrasted with another's that is done well, so \"not properly\" (asamyag) is expected."
+    }
+   ],
+   "18.48-48": [
+    {
+     "kind": "written",
+     "sa": "brahma-karmaṇā cared",
+     "en": "one should act with the brāhmaṇa's action in the belief that it is faultless",
+     "p": 1,
+     "note": "The comment says that the brāhmaṇa's duties have faults too, so a na, \"not\", seems to be missing."
+    }
+   ],
+   "18.51-53": [
+    {
+     "kind": "written",
+     "sa": "tān sannihitān vidhāya",
+     "en": "having them set close at hand",
+     "p": 1,
+     "note": "These things are being given up, so asannihitān, \"not close at hand\", is expected."
+    }
+   ],
+   "18.56-56": [
+    {
+     "kind": "written",
+     "sa": "tatra vobhaya-liṅgāt",
+     "en": "there indeed, because of the marks of both",
+     "p": 1,
+     "note": "The wording of the sūtra quoted here is doubtful; perhaps it began ta eva, \"the same indeed\"."
+    }
+   ],
+   "18.63-63": [
+    {
+     "kind": "read",
+     "sa": "etac chāstra-śeṣeṇa",
+     "read": "etac chāstram aśeṣeṇa",
+     "en": "this śāstra \"fully\"",
+     "p": 1,
+     "note": "As written it means \"with the rest of the śāstra\"; the verse has aśeṣeṇa, \"fully\"."
+    }
+   ],
+   "18.66-66": [
+    {
+     "kind": "unclear",
+     "sa": "atra mat-prapattur na bhaved",
+     "en": "it would not be so for one who takes refuge in me",
+     "p": 2,
+     "note": "Nothing says what would not be so; a word seems to be missing."
+    },
+    {
+     "kind": "written",
+     "sa": "na hi kvacit",
+     "en": "For not anywhere",
+     "p": 3,
+     "note": "Perhaps Gītā 3.5 is being quoted, which begins na hi kaścit, \"for no one\"."
+    },
+    {
+     "kind": "unclear",
+     "sa": "anugharṣaḥ",
+     "en": "being worn down",
+     "p": 7,
+     "note": "The word is rare and its sense here is uncertain."
+    }
+   ],
+   "18.78-78": [
+    {
+     "kind": "written",
+     "sa": "tvat-pitṛ-svasṛ-putro",
+     "en": "the son of your father's sister",
+     "p": 1,
+     "note": "This is spoken to Dhṛtarāṣṭra, of whom it is not true; tat-, \"his\", meaning Kṛṣṇa's, would be right."
+    }
+   ]
+  }
+ }
+}

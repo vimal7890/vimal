@@ -69,5 +69,20 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('a commentary with nothing on the verse cannot be ticked, and says why', await p.evaluate(() => { const i = document.querySelector('#show-sankara'); return i.disabled && i.closest('label').title === 'Not available for this verse'; }));
     await p.goto(B + 'index.html');
     ok('his introduction has its English', await p.evaluate(() => document.querySelectorAll('.intro .comm-en p').length >= 3));
+    // Notes on the text (data/gita/notes.json)
+    const c2 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+    errs.push(...await watch(c2));
+    const n = await c2.newPage();
+    await n.goto(B + '2/24.html');
+    ok('notes on the text stay hidden with the commentary they belong to', await n.evaluate(() => { const e = document.querySelector('#notes-sankara'); return e && !e.offsetParent; }));
+    await choose(n, 'sankara-en');
+    ok('…and stand under its English when it is shown', await n.evaluate(() => { const e = document.querySelector('#notes-sankara'); return !!e.offsetParent && /comm-en/.test(e.parentElement.innerHTML) && e.previousElementSibling.compareDocumentPosition(e) === 4 && /ślokena/.test(e.textContent) && e.closest('[data-show]').dataset.show === 'sankara-en'; }));
+    await choose(n, 'sankara-en', false);
+    await n.goto(V + 'attributions.html#notes');
+    const href = await n.evaluate(() => { const d = [...document.querySelectorAll('.notes-index')].find((x) => /Rāmānuja/.test(x.textContent)); d.open = true; return d.querySelector('a').getAttribute('href'); });
+    await n.click(`.notes-index a[href="${href}"]`); await n.waitForURL(/#notes-ramanuja$/);
+    ok('a link from Attributions shows the commentary the notes are in', await n.evaluate(() => !!document.querySelector('#notes-ramanuja').offsetParent), href);
+    await n.goto(B + '2/47.html');
+    ok('…without adding it to the remembered choice', await n.evaluate(() => !document.querySelector('#show-ramanuja-en').checked));
     ok('no script errors', errs.length === 0, errs.join(' / '));
 });

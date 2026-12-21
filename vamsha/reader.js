@@ -19,6 +19,15 @@
             boxes.forEach(function (b) { state[b.id] = b.checked; });
             try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: not remembered */ }
         });
+        // a link to something in a text that is not shown (the notes, from Attributions) shows it, this once
+        var reveal = function () {
+            var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+            var text = target && target.closest('[data-show]');
+            var box = text && document.getElementById('show-' + text.getAttribute('data-show'));
+            if (box && !box.checked && !box.disabled) { box.checked = true; target.scrollIntoView(); }
+        };
+        window.addEventListener('hashchange', reveal);
+        reveal();
         var details = form.closest('details');
         document.addEventListener('click', function (event) {
             if (details.open && !details.contains(event.target)) details.open = false;

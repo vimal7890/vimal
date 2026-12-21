@@ -4,13 +4,13 @@
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
    Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
-   Reference shortcuts resolve verses such as "rv 3.62.10" and "hv 1.1". */
+   Reference shortcuts resolve verses such as "rv 3.62.10", "hv 1.1" and "dhp 1". */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, g: 10 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', d: 'Dhammapada', u: 'Upaniṣads', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', d: 'Dhammapada vagga', u: 'Upaniṣad', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, d: 9, u: 10, g: 11 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -165,6 +165,21 @@
                 hver.name = hname + '.' + (+href[2]);
                 hver.url = hchapter.url + '#v' + (+href[2]);
                 hits = [{ it: hver, s: 200 }].concat(hits.filter(function (h) { return h.it !== hchapter; }));
+            }
+        }
+        // Dhammapada verse numbers are global across the 26 vaggas.
+        var dref = /^(?:dhammapada|dhp)\s*(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (dref) {
+            var dnumber = +dref[1];
+            var dvagga = items.filter(function (it) { return it.kind === 'd'; }).filter(function (it) {
+                var range = /^Dhp\s+(\d+)-(\d+)$/i.exec(it.aka);
+                return range && dnumber >= +range[1] && dnumber <= +range[2];
+            })[0];
+            if (dvagga) {
+                var dverse = {}; for (var dk in dvagga) dverse[dk] = dvagga[dk];
+                dverse.name = 'Dhammapada ' + dnumber;
+                dverse.url = dvagga.url + '#v' + dnumber;
+                hits = [{ it: dverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== dvagga; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };
