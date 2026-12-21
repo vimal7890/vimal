@@ -146,7 +146,8 @@ ${paras.map((p) => `<p lang="sa">${esc(toDevanagari(p))}</p>`).join("\n")}
         const href = (x) => (x.u === u ? `${x.p.n}.html` : `../${x.u.key}/${x.u.parts.length === 1 ? "index" : x.p.n}.html`);
         const lab = (x) => (x.u.parts.length === 1 ? x.u.en : x.u === u ? partLabel(x.u, x.p.n) : `${x.u.en} ${partRef(x.u, x.p.n)}`);
         const single = u.parts.length === 1;
-        const pager = `<nav class="pager" aria-label="Parts">${prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${esc(lab(prev))}</a>` : `<span class="prev"></span>`}<a class="up" href="${single ? "../index.html" : "index.html"}">${single ? "Upaniṣads" : esc(u.en)}</a>${next ? `<a class="next" rel="next" href="${href(next)}">${esc(lab(next))} →</a>` : `<span class="next"></span>`}</nav>`;
+        const prevA = prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${esc(lab(prev))}</a>` : `<span class="prev"></span>`;
+        const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${esc(lab(next))} →</a>` : `<span class="next"></span>`;
         const en = p.en;
         let lastSec = null;
         const verses = p.verses.map((v) => {
@@ -186,8 +187,9 @@ ${showPanel(u)}
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+${prevA}
 <h1>${esc(title)}${single ? ` <span class="ref-sa" lang="sa">${nameSa}</span>` : ` <span class="ref-sa" lang="sa">${esc(nameSa)}</span>`}</h1>
-${pager}
+${nextA}
 </header>
 <p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? " Śaṅkara’s commentary can be shown under each passage." : ""}</p>
 ${listen(u, p.n, up)}
@@ -226,7 +228,6 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 <h1>${esc(u.en)} Upaniṣad <span class="name-sa" lang="sa">${u.sa}</span></h1>
 <p class="lede">${esc(u.about)}</p>
 <p class="up-facts">${esc(u.veda)}${u.recension ? `, ${esc(u.recension)}` : ""}. ${u.parts.length} ${esc(u.part.toLowerCase())}s, ${num(verseCount(u))} passages${done === u.parts.length ? ", all in English" : done ? `, ${done} ${esc(u.part.toLowerCase())}s in English so far` : ""}${u.comm ? ", with Śaṅkara’s commentary" : ""}.</p>
-<nav class="pager" aria-label="Begin"><span class="prev"></span><a class="up" href="1.html">Begin reading</a><span class="next"></span></nav>
 <ol class="verse-list">
 ${items}
 </ol>

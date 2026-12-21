@@ -136,10 +136,9 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             const c = ch.n, v = vs.v, id = `${c}.${v}`;
             const i = at.get(id);
             const prev = order[i - 1], next = order[i + 1];
-            const link = (cv, rel, arrow) => cv
+            const link = (cv, rel) => cv
                 ? `<a class="${rel}" rel="${rel}" href="${cv[0] === c ? "" : `../${cv[0]}/`}${cv[1]}.html">${rel === "prev" ? "← " : ""}${cv[0]}.${cv[1]}${rel === "next" ? " →" : ""}</a>`
                 : `<span class="${rel}"></span>`;
-            const pager = `<nav class="pager" aria-label="Verses">${link(prev, "prev")}<a class="up" href="index.html">Chapter ${c}</a>${link(next, "next")}</nav>`;
             const b = besant[id];
             const avail = new Set(["sa", "iast", "besant"]);
             const blocks = [];
@@ -208,8 +207,9 @@ ${jump(c, v)}
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+${link(prev, "prev")}
 <h1>Bhagavad Gītā <span class="ref">${c}.${v}</span> <span class="ref-sa" lang="sa">${devNum(c)}.${devNum(v)}</span></h1>
-${pager}
+${link(next, "next")}
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 ${sa}
@@ -247,7 +247,7 @@ ${blocks.join("\n")}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › Chapter ${c}</nav>
 <h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
 <p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
-<nav class="pager" aria-label="Chapters">${prevC}<a class="up" href="${1}.html">Begin reading</a>${nextC}</nav>
+<nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
 <section class="listen" aria-labelledby="h-listen">
 <h2 id="h-listen">Listen</h2>
 <p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
