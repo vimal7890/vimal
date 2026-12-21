@@ -336,12 +336,13 @@ function fourComm() {
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
         if (b.kind === "lg") b.lines = b.lines.map((l) => l.replace(/\[\*[^\]]*\]/g, "").trim()).filter(Boolean);
         if (!t) continue;
-        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?$/);
+        // "BhG 8.11" opens a verse group; once (8.11) the verse itself is inside that paragraph
+        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?(?:\s+([\s\S]*))?$/);
         if (gm) {
             flush();
             const c = +gm[1], v1 = +gm[2], v2 = gm[3] ? +gm[3] : v1;
             group = [c, v1, v2];
-            mula = [];
+            mula = gm[4] && gm[4].trim() ? [gm[4].trim()] : [];
             continue;
         }
         if (!group) continue;
