@@ -138,13 +138,44 @@ h1 {
     font-size: 0.95rem;
 }
 
-.menu ul {
+.menu > ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px clamp(16px, 4vw, 34px);
     margin-top: 14px;
     list-style: none;
+}
+
+.menu-corpus {
+    position: relative;
+}
+
+.menu-submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 5;
+    display: none;
+    min-width: 100%;
+    padding: 4px 10px;
+    transform: translateX(-50%);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.menu-corpus:hover > .menu-submenu,
+.menu-corpus:focus-within > .menu-submenu {
+    display: block;
+}
+
+.menu .menu-submenu a {
+    display: block;
+    padding: 5px 8px;
 }
 
 .menu a {
@@ -772,6 +803,11 @@ a.chip:focus-visible,
    indented outline: children on their own lines under their parent, with
    elbow lines. The same lists, styled differently; no zooming needed. */
 @media (max-width: 640px) {
+    .menu-submenu {
+        left: 0;
+        transform: none;
+    }
+
     .tools {
         display: none !important;
     }
