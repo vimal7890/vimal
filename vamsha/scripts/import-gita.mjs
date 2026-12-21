@@ -330,21 +330,43 @@ function fourComm() {
         for (const [k, paras] of Object.entries(parts)) addPassage(maps[k], group[0], group[1], group[2], paras);
         parts = {}; who = null;
     };
-    for (const b of tei("sa_bhagavadgItA-4comm.xml")) {
+    // once (8.23) a commentator's part begins inside another's paragraph ("… dṛṣṭāntaḥ | viśvanāthaḥ --- nanu …"):
+    // such a paragraph is split at the name, so each part goes to its own commentator
+    const INLINE = /\s+(?=(?:śrīdharaḥ|madhusūdanaḥ|viśvanāthaḥ|baladevaḥ)\s*(?::|-{2,}))/;
+    const blocks4 = tei("sa_bhagavadgItA-4comm.xml").flatMap((b) => (b.kind === "p" && INLINE.test(b.text.slice(1))
+        ? b.text.split(INLINE).map((text) => ({ kind: "p", text, attrs: b.attrs })) : [b]));
+    for (const b of blocks4) {
         let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim() // editorial markers such as [*ENDNOTE]
             // two names in the file are mistyped, so their parts were taken for the commentator before them
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
         if (b.kind === "lg") b.lines = b.lines.map((l) => l.replace(/\[\*[^\]]*\]/g, "").trim()).filter(Boolean);
         if (!t) continue;
-        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?$/);
+        // "BhG 8.11" opens a verse group; once (8.11) the verse itself is inside that paragraph
+        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?(?:\s+([\s\S]*))?$/);
         if (gm) {
             flush();
             const c = +gm[1], v1 = +gm[2], v2 = gm[3] ? +gm[3] : v1;
             group = [c, v1, v2];
-            mula = [];
+            mula = gm[4] && gm[4].trim() ? [gm[4].trim()] : [];
             continue;
         }
         if (!group) continue;
+        // a verse group whose "BhG c.v" heading is missing (10.26): the next verse, numbered
+        // ||v|| at its end, standing after the commentaries, opens its own group
+        if (b.kind === "lg" && who && !mula) {
+            const nm = b.lines[b.lines.length - 1].match(/\|\|\s*(\d+)\s*\|\|\s*$/);
+            if (nm && +nm[1] === group[2] + 1) {
+                let v = null;
+                try { v = alignVerse("4comm", group[0], +nm[1], t); } catch (err) { v = null; }
+                if (v === +nm[1]) {
+                    flush();
+                    group = [group[0], v, v];
+                    mula = null;
+                    movedLog.push(`4comm: verse ${group[0]}.${v} has no heading; its group opened at the verse`);
+                    continue;
+                }
+            }
+        }
         const first = b.kind === "lg" ? b.lines[0] : t;
         const lm = first.match(LABEL);
         if (!who && !lm) { if (mula) mula.push(t); continue; } // the verse itself (an lg, or a p in places)
