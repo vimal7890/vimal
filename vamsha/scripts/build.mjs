@@ -429,7 +429,7 @@ function whoEntry(id) {
     add("Children", [...r.children].map((x) => whoLink(x)));
     add("Teacher", [...r.teachers].map((x) => whoLink(x)));
     add("Pupils", [...r.pupils].map((x) => whoLink(x)));
-    add("Works", r.works.map(({ work, role }) => `<a href="works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span>`));
+    add("Works", r.works.map(({ work, role }) => `<a href="works.html#${work.id}">${esc(work.full || work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span>`));
     add("In the trees", [...r.trees].map(([t, anchor]) => `<a href="family-trees.html#${anchor}">${esc(tree(t).title)}</a>`));
     add("Sources", (p.src || []).map((c) => citeHTML(c)));
     return (
@@ -609,7 +609,7 @@ function personPage(id, order) {
         ? `<section aria-labelledby="life-h"><h2 id="life-h">Life</h2>${life.life.map((para) => `<p>${esc(para.text)} <span class="src">(${para.src.map((c) => citeHTML(c, up)).join("; ")})</span></p>`).join("")}</section>`
         : "";
     const works = r.works.length
-        ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
+        ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.full || work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
         : "";
     // every citation on the page: the directory's, then those of the life and abodes
     const allSrc = [...new Set([...(p.src || []), ...(life.life || []).flatMap((x) => x.src), ...(life.abode || []).flatMap((x) => x.src)])];
@@ -769,7 +769,7 @@ for (const [id, p] of Object.entries(people)) {
 }
 const workRows = (list) => {
     for (const w of list || []) {
-        if (w && w.id && w.en) searchRows.push(["w", w.en, w.sa || w.ta || "", "", [w.gloss && `‘${w.gloss}’`, w.about].filter(Boolean).join(" "), `works.html#${w.id}`, w.parts || ""]);
+        if (w && w.id && w.en) searchRows.push(["w", w.full || w.en, w.sa || w.ta || "", "", [w.gloss && `‘${w.gloss}’`, w.about].filter(Boolean).join(" "), `works.html#${w.id}`, w.parts || ""]);
     }
 };
 for (const sec of sections) {
