@@ -322,7 +322,9 @@ function ramanuja() {
 function fourComm() {
     const KEYS = { "śrīdhara": "sridhara", "madhusūdana": "madhusudana", "viśvanātha": "visvanatha", "baladeva": "baladeva" };
     const maps = { sridhara: {}, madhusudana: {}, visvanatha: {}, baladeva: {} };
-    const LABEL = /^(?:śrī-?)?(śrīdhara|madhusūdana|viśvanātha|baladeva)[a-zāīūṛṝṃḥ-]*\s*[:\-]+\s*/i;
+    // a part opens with the name, in the nominative (-aḥ) and a colon or dash, or bare and a colon or a
+    // dash and a space ("baladevaḥ -- …", "Viśvanātha : …"); a hyphen joined to the bare name is a quotation of him ("madhusūdana-sarasvatī-pādāś ca vyācakṣate", 14.27), not a label
+    const LABEL = /^(?:śrī-?)?(śrīdhara|madhusūdana|viśvanātha|baladeva)(?:ḥ\s*[:\-]+|[a-zāīūṛṝṃ]*(?:\s*:|\s+-+|-+(?=\s|$)))[:\-\s]*/i;
     const EMPTY = /^(nothing|none|no comment|see bhg[\s\d.]*)\.?\s*(\|\|\d+\|\|)?\s*$/i;
     let group = null, who = null, parts = {}, mula = null;
     const flush = () => {
