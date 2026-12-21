@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.1 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.1 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.1 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “I desire, O mighty-armed, to know severally the essence of renunciation, O Hrishîkesha, and of relinquishment, O…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/1">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.1 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.1 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.1 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “I desire, O mighty-armed, to know severally the essence of renunciation, O Hrishîkesha, and of relinquishment, O…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/1">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="../17/28.html">← 17.28</a>
 <h1>Bhagavad Gītā <span class="ref">18.1</span> <span class="ref-sa" lang="sa">१८.१</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="../17/28.html">← 17.28</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="2.html">18.2 →</a></nav>
+<a class="next" rel="next" href="2.html">18.2 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="speaker" lang="sa">अर्जुन उवाच</p>
@@ -164,6 +170,16 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>The threefold nature of renunciation, knowledge, action and the rest, the determination of liberation, and devotion, the most secret and the most essential: this is told in the eighteenth.</p>
+<p>In the preceding chapter:</p>
+<p>&quot;Uttering tat, without aiming at the fruit, the various acts of sacrifice and austerity and the acts of giving are performed by those who desire liberation.&quot; [Gītā 17.25]</p>
+<p>In this saying of the Lord, are renunciants alone meant by the word &quot;those who desire liberation&quot;, or others? If they are indeed others, then of those told of by you in &quot;Then renounce the fruit of all works, self-controlled&quot; [Gītā 12.11], who renounce the fruit of all works, what is that renunciation [tyāga]? And of the renunciants, what is that renunciation [sannyāsa]? Wishing to know this with discrimination, he says &quot;Of renunciation&quot;. &quot;Separately&quot;: if the words sannyāsa and tyāga have different meanings, then I wish to know the truth of sannyāsa and of tyāga separately. But if the two have one meaning, whether in your view or in another's, then I wish to know separately their identity, that is, their having one meaning. &quot;O Hṛṣīkeśa&quot;: because you are the mover of my understanding, you yourself bring this doubt to my lips. &quot;Slayer of Keśin&quot;: and you yourself tear that doubt apart as you did Keśin. This is the sense. &quot;Mighty-armed&quot;: you are endowed with the strength of great arms, and I with some strength of arms; in this respect alone is your friendship with me, not in the respects of omniscience and the like; hence it is only from the bit of friendship you have given me that I am without hesitation in asking. This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
@@ -171,6 +187,14 @@
 <p>सर्वकर्माणि मनसा सन्न्यस्यास्ते सुखं वशी । (गीता ५.१३) इत्यादौ सन्न्यासशब्देन किमुक्तम् -- त्यक्त्वा कर्मफलासङ्गं (गीता ४.२०) इत्यादौ त्यागशब्देन च किमुक्तं भगवता तत्र सन्दिहानोऽर्जुनः पृच्छति सन्न्यासस्येति । सन्न्यासत्यागशब्दौ शैलतरुशब्दाविव विजातीयार्थौ किं वा कुरुपाण्डवशब्दाविव सजातीयार्थौ । यद्याद्यस्तर्हि सन्न्यासस्य त्यागस्य च तत्त्वं पृथग्वेदितुमिच्छामि । यद्यन्तस्तर्हि तत्रावान्तरोपाधिमात्रं भेदकं भावि, तच्च वेदितुमिच्छामि । हे महाबाहो कृष्ण हृषीकेशेति धीवृत्तिप्रेरकत्वात्त्वमेव मत्सन्देहमुत्पादयसि । केशिनिसूदनेति त्वं मत्सन्देहं केशिनमिव विनाशयेति ॥१॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Here in the eighteenth Hari, gathering up all the meanings of the Gītā, told of the supreme secrecy of devotion and, within it, of surrender.</p>
+<p>What did the Lord mean by the word &quot;renunciation&quot; in &quot;Renouncing all works with the mind, the self-controlled one sits happily&quot; [Gītā 5.13] and the like, and what by the word &quot;relinquishment&quot; in &quot;Giving up attachment to the fruit of works&quot; [Gītā 4.20] and the like? Doubtful about this, Arjuna asks &quot;Of renunciation&quot;. Do the words &quot;renunciation&quot; and &quot;relinquishment&quot; have meanings of different kinds, like the words &quot;mountain&quot; and &quot;tree&quot;, or meanings of the same kind, like the words &quot;Kuru&quot; and &quot;Pāṇḍava&quot;? If the first, then &quot;I wish to know&quot; &quot;the truth of renunciation&quot; &quot;and of relinquishment&quot; &quot;separately&quot;. If the last, then only a subsidiary adjunct will distinguish them, and that I wish to know. &quot;O mighty-armed&quot; Kṛṣṇa. &quot;Hṛṣīkeśa&quot;: since you impel the workings of the understanding, you yourself produce my doubt. &quot;Slayer of Keśin&quot;: destroy my doubt as you did Keśin.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

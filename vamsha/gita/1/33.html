@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 1.33 · Vaṃśa</title>
+    <title>Bhagavad Gītā 1.33 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 1.33 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Those for whose sake we desire kingdom, enjoyments and pleasures, they stand here in battle, abandoning life and…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/1/33">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 1.33 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 1.33 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 1.33 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Those for whose sake we desire kingdom, enjoyments and pleasures, they stand here in battle, abandoning life and…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/1/33">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -54,17 +56,20 @@
         </fieldset>
         <fieldset>
             <legend>English commentaries</legend>
-            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-sankara-en" disabled> Śaṅkara, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
-            <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-sankara" disabled> Śaṅkara</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="32.html">← 1.32</a>
 <h1>Bhagavad Gītā <span class="ref">1.33</span> <span class="ref-sa" lang="sa">१.३३</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="32.html">← 1.32</a><a class="up" href="index.html">Chapter 1</a><a class="next" rel="next" href="34.html">1.34 →</a></nav>
+<a class="next" rel="next" href="34.html">1.34 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च ।<br>त इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च ॥</p>
@@ -138,6 +144,16 @@
 <p>नन्वन्वयान्हित्वा धृतराष्ट्रपुत्रा एव हन्तव्या, बहुदुःखदातॄणां तेषां घाते सुखसम्भवादिति चेत्तत्राह निहत्येति । धार्तराष्ट्रान्दुर्योधनादीन्निहत्य स्थितानां नः पाण्डावानां का प्रीतिः प्रसन्नता स्यान्न कापीति अचिरसुखाभासस्पृहया चिरतरनरकहेतुभ्राऋहो न योग्य इति भावः । हे जनार्दनेति यद्येते हन्तव्यास्तर्हि भूभारापहारी त्वमेव तान्हहि परेशस्य ते पापगन्धसम्बन्धो न भवेदिति व्यज्यते ॥३२३५॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 1.32–35</p>
+<div class="comm comm-en">
+<p>&quot;Govinda&quot;: you find (vindasi) the cows (gāḥ), all the movements of the senses; so you yourself understand what is in my mind. This is the meaning. He gives the reason for not desiring kingdom and the rest with &quot;for whose sake&quot;. &quot;Lives&quot; means the hope of life, &quot;wealth&quot; the hope of wealth; this is to be understood by secondary meaning. Longing for kingdom might be for the happiness of one's kinsmen, even at the cost of one's own life; since here they too will meet destruction, engaging in battle is quite pointless. This is the thought.</p>
+<p>If it is said, &quot;If you, being compassionate, do not kill them, they will kill you to make their kingdom free of thorns&quot;, to this he says &quot;These&quot;. &quot;Even if they kill me&quot;, harm me, I do not wish to kill them, &quot;even for&quot; gaining the kingdom of &quot;the three worlds&quot;, how much less for the earth alone.</p>
+<p>If it is said, &quot;But leaving aside the others, the sons of Dhṛtarāṣṭra alone should be killed, since joy can come from killing those who have given much pain&quot;, to this he says &quot;Having slain&quot;. &quot;Having slain the sons of Dhṛtarāṣṭra&quot;, Duryodhana and the rest, &quot;what joy&quot;, what gladness, could there be for us Pāṇḍavas who remain? None at all. The thought is: treachery against brothers, the cause of a far longer hell, out of longing for a fleeting semblance of happiness, is not fitting. &quot;O Janārdana&quot;: it is suggested, if they must be killed, then you, the remover of the earth's burden, kill them yourself; for you, the Supreme Lord, there would be no contact with even a trace of sin.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

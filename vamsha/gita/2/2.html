@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.2 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.2 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.2 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Whence hath this dejection befallen thee in this perilous strait, ignoble, heaven-closing, infamous, O…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/2">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.2 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.2 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.2 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Whence hath this dejection befallen thee in this perilous strait, ignoble, heaven-closing, infamous, O…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/2">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="1.html">← 2.1</a>
 <h1>Bhagavad Gītā <span class="ref">2.2</span> <span class="ref-sa" lang="sa">२.२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="1.html">← 2.1</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="3.html">2.3 →</a></nav>
+<a class="next" rel="next" href="3.html">2.3 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="speaker" lang="sa">श्रीभगवानुवाच</p>
@@ -136,12 +142,31 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He introduces those very words of the Lord with &quot;Whence…&quot;.</p>
+<p>&quot;Complete lordship, dharma, fame, fortune, dispassion and liberation: of these six the name is bhaga.&quot; [ViP 6.74]</p>
+<p>&quot;Complete&quot; is connected with each. &quot;Liberation&quot; means knowledge, the means to it. Iṅganā means name. He in whom such complete lordship and the rest exist always, without obstruction, is bhagavān. The suffix matup is in the sense of constant connection. Likewise:</p>
+<p>&quot;He who knows the origin and the destruction of beings, their coming and their going, knowledge and ignorance, is to be called bhagavān.&quot; [ViP 6.78]</p>
+<p>Here &quot;of beings&quot; is connected with each. The words &quot;origin&quot; and &quot;destruction&quot; also imply their cause. &quot;Coming&quot; and &quot;going&quot; are prosperity and adversity yet to come. Such a meaning of the word bhagavān culminates in Śrī Vāsudeva alone, and so he is called that.</p>
+<p>&quot;This weakness&quot; (kaśmalam), turning away from your own dharma, preceded by pity, delusion, the shedding of tears and the like, impure because the cultivated condemn it, &quot;whence&quot;, from what cause, &quot;has it come upon you&quot;, the foremost of all kṣatriyas, &quot;in this perilous place&quot;, a place full of danger? Is it from the wish for liberation? Or is it from the wish for heaven? This is the challenge made by the word &quot;whence&quot;. With the three qualifiers in the second half he rules out all three causes. &quot;Not practised by the noble&quot;: not practised by noble ones, by seekers of liberation. The meaning is: how should seekers of liberation, who seek liberation through their own duties by way of the purification of the mind, and whose impurities have not yet ripened, abandon their own dharma? One who is qualified for renunciation, whose impurities have ripened, will be spoken of later. &quot;Not leading to heaven&quot;: because it opposes the dharma that causes heaven, it is not to be practised from the wish for heaven. &quot;Causing disgrace&quot; (akīrtikaram): causing an absence of fame, or causing infamy; it is not to be practised from the wish for fame. So it is to be avoided by those who desire liberation, by those who desire heaven and by those who desire fame. And you, who desire just these, practise it: oh, how unfitting is your conduct! This is the implication.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
 <p>कश्मलं मोहः । विषमेऽत्र सङ्ग्रामसङ्कटे । कुतो हेतोः । उपस्थितं त्वां प्राप्तमभूत् । अनार्यजुष्टं सुप्रतिष्ठितलोकैरसेवितम् । अस्वर्ग्यमकीर्तिकरमिति पारत्रिकैहिकसुखप्रतिकूलमित्यर्थः ॥२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Dejection&quot;: delusion. &quot;In this crisis&quot;: in this dangerous strait of battle. &quot;Whence&quot;, from what cause, has it &quot;come upon you&quot;, reached you? &quot;Not practised by the noble&quot;: not practised by people of good standing. &quot;Not leading to heaven&quot;, &quot;bringing disgrace&quot;: the meaning is, contrary to happiness in the next world and in this one.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -151,6 +176,15 @@
 <p>इति पराशरोक्तैश्वर्यादिभिः षड्भिर्नित्यं विशिष्टः । समग्रस्येत्येतत्षट्सु योज्यम् । हे अर्जुन ! इदं स्वधर्मवैमुख्यं कश्मलं शिष्टनिन्द्यत्वान्मलिनं कुतो हेतोस्त्वां क्षत्रियचूडामणिं समुपस्थितमभूत् ? विषमे युद्धसमये । न च मोक्षाय स्वर्गाय कीर्तये वैतद्युद्धवैराग्यमित्याह अनार्येति । आर्यैर्मुमुक्षुभिर्न जुष्टम्सेवितम् । आर्याः खलु हृद्विशुद्धये स्वधर्मानाचरन्ति । अस्वर्ग्यं स्वर्गोपलम्भकधर्मविरुद्धम् । अकीर्तिकरं कीर्तिविप्लावकम् ॥२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He reports his words with &quot;The Blessed Lord&quot;.</p>
+<p>&quot;Bhaga is the name for the six: complete lordship, dharma, fame, fortune, dispassion and liberation.&quot; [ViP 6.74]</p>
+<p>He is eternally endowed with these six, lordship and the rest, stated by Parāśara. &quot;Complete&quot; is to be connected with all six. &quot;O Arjuna! This&quot;, this turning away from your own dharma, &quot;weakness&quot;, unclean because the cultured censure it, &quot;from what cause has it come upon you&quot;, the crest-jewel of warriors, &quot;in this difficulty&quot;, at the time of battle? And this dispassion about battle is not for liberation, nor for heaven, nor for fame: so he says &quot;not of the noble&quot;. &quot;Not practised&quot;, not followed, &quot;by the noble&quot;, those who seek liberation. For the noble practise their own dharmas to purify the heart. &quot;Not leading to heaven&quot;, opposed to the dharma that gains heaven. &quot;Causing disgrace&quot;, ruining fame.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

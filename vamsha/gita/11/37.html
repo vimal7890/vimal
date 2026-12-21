@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 11.37 · Vaṃśa</title>
+    <title>Bhagavad Gītā 11.37 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 11.37 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “How should they otherwise, O loftiest Self! First Cause! Brahmâ Himself less great than Thou. Infinite, God of Gods, home of all worlds, Unperishing,…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/11/37">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 11.37 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 11.37 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 11.37 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “How should they otherwise, O loftiest Self! First Cause! Brahmâ Himself less great than Thou. Infinite, God of Gods, home of all worlds, Unperishing,…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/11/37">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="36.html">← 11.36</a>
 <h1>Bhagavad Gītā <span class="ref">11.37</span> <span class="ref-sa" lang="sa">११.३७</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="36.html">← 11.36</a><a class="up" href="index.html">Chapter 11</a><a class="next" rel="next" href="38.html">11.38 →</a></nav>
+<a class="next" rel="next" href="38.html">11.38 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">कस्माच्च ते न नमेरन्महात्मन् गरीयसे ब्रह्मणोऽप्यादिकर्त्रे ।<br>अनन्त देवेश जगन्निवास त्वमक्षरं सदसत्तत्परं यत् ॥</p>
@@ -132,6 +138,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He states the reason why the Lord is the object of rejoicing and the rest: &quot;and why&quot;. &quot;And why&quot;, for what reason, would &quot;the hosts of the perfected&quot;, all of them, &quot;not bow to you&quot;, not salute you? &quot;O great Self&quot;, of supremely generous mind! &quot;O endless one&quot;, devoid of all limitation! &quot;O lord of gods&quot;, controller even of the gods, Hiraṇyagarbha and the rest! &quot;O abode of the world&quot;, support of all! To you of what kind? &quot;Greater even than Brahmā&quot;, weightier; &quot;the first creator&quot;, you who are the begetter even of Brahmā. Being controller, being teacher, being begetter and the like: each single one of these reasons brings about worthiness of salutation; how much more one who is joined with various auspicious qualities such as greatness of self, endlessness, being the abode of the world and the rest! So, to suggest that the salutation is no wonder, the word &quot;and&quot; in &quot;and why&quot; has the sense of the word vā. Moreover, &quot;the existent&quot;: what is apprehended by way of affirmation, as &quot;it is&quot;; &quot;the non-existent&quot;: what is apprehended by way of negation, as &quot;it is not&quot;. Or, the existent is the manifest and the non-existent the unmanifest: you alone are these. Likewise &quot;that which is beyond&quot;, beyond those two, the existent and the non-existent, the root cause, &quot;the imperishable&quot;, Brahman: that too you alone are; nothing whatever is different from you. This is the meaning. In &quot;that which is beyond&quot;, some read the word &quot;and&quot; too before the word &quot;which&quot;. For these reasons all bow to you: there is nothing strange in it. This is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
@@ -139,12 +152,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Why should they not bow down? Indeed they should bow down. The middle-voice ending is a seer's usage. &quot;Being&quot;, the effect, and &quot;non-being&quot;, the cause: what is beyond them both, the imperishable Brahman, that are you.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>अथ भगवतः सर्वनमस्यत्वमभिदधत्सर्वव्यापित्वात्सर्वात्मकतां प्रतिपादयति कस्माच्चेति चतुर्भिः । हे महात्मनुदारमते ! हे अनन्त सर्वव्यापिन् ! हे देवेश सर्वदेवनियन्तः ! हे जगन्निवास सर्वाश्रय ! ते सिद्धसङ्घास्ते तुभ्यं कस्माद्धेतोर्न नमेरन् ? आत्मनेपदं छान्दसम् । अपि तु प्रणमेयुरेव ते । कीदृशायेत्याह । ब्रह्मणोऽप्य्गरीयसे गुरुतराय यस्मादादिकर्त्रे तत्त्वसृष्टिकरायेति नमस्यत्वेऽनेके हेतवः सन्तीति समुच्चयालङ्कारः । किं च यदक्षरं प्रकृतितत्त्वं तत्परं यदिति । तस्मात्प्रकृतिसंसृष्टाज्जीवात्मतत्त्वात्प्रकृतितत्त्वाच्चोक्तरूपात्परमुत्कृष्टं भिन्नं च यन्मुक्तजीवात्मतत्त्वं तच्च त्वमेव सर्वरूप इत्यर्थः ॥३७॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Next, declaring that the Lord is to be bowed to by all, he establishes, from his pervading all, that he is the self of all, with the four verses beginning &quot;And why&quot;. &quot;O great-souled one&quot;, of noble mind! &quot;O endless one&quot;, all-pervading! &quot;O Lord of gods&quot;, controller of all the gods! &quot;O abode of the world&quot;, support of all! For what reason &quot;should&quot; they, those hosts of Siddhas, &quot;not bow&quot; &quot;to you&quot;? The middle-voice ending is Vedic. Rather, they would surely bow down. To you of what kind? He says: &quot;greater even than Brahmā&quot;, weightier, since you are &quot;the first maker&quot;, the maker of the creation of the principles; thus there are many reasons for being bowed to: this is the figure of speech called aggregation. Moreover, &quot;the imperishable&quot; is the principle of Prakṛti; &quot;that which is beyond that&quot;: the meaning is, that which is &quot;beyond&quot;, higher than and different from, the principle of the individual self conjoined with Prakṛti and the principle of Prakṛti described above, namely the principle of the liberated individual self: that too is you alone, who are of every form.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

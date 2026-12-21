@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.42 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.42 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.42 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Flowery speech is uttered by the foolish, rejoicing in the letter of the Vedas, O Pârtha, saying: &quot;There is naught but…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/42">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.42 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.42 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.42 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Flowery speech is uttered by the foolish, rejoicing in the letter of the Vedas, O Pârtha, saying: &quot;There is naught but…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/42">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="41.html">← 2.41</a>
 <h1>Bhagavad Gītā <span class="ref">2.42</span> <span class="ref-sa" lang="sa">२.४२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="41.html">← 2.41</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="43.html">2.43 →</a></nav>
+<a class="next" rel="next" href="43.html">2.43 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">यामिमां पुष्पितां वाचं प्रवदन्त्यविपश्चितः ।<br>वेदवादरताः पार्थ नान्यदस्तीति वादिनः ॥</p>
@@ -144,6 +150,17 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 2.42–44</p>
+<div class="comm comm-en">
+<p>Raising the doubt, &quot;Why does the understanding of resolute nature not arise even for the irresolute, since the means of knowledge is the same?&quot;, he says in three verses, beginning &quot;this … which&quot;, that it does not arise because an obstruction is present. Why so? To this he says, &quot;abounding in particular rites for the attainment of enjoyment and lordship&quot;: the enjoyment based on drinking nectar, sporting with Urvaśī, the fragrance of the Pārijāta and the like, and the lordship that is its cause, mastery over the gods and others; for the &quot;attainment&quot; of these two, the &quot;particular rites&quot; that are the means, the Agnihotra, the new- and full-moon sacrifices, the Jyotiṣṭoma and the rest; &quot;abounding&quot; in these, extensive; that is, setting out at very great length the mass of rites that are means to enjoyment and lordship. For it is well known that the section on works is everywhere far more extensive than the section on knowledge. Such &quot;speech&quot;, consisting of the section on works, they &quot;proclaim&quot; (pravadanti), that is, they hold it to be excellent (pra-), having heaven and the like as its result, as the supreme good.</p>
+<p>Who? Those who are &quot;unwise&quot;, without the knowledge of purport that is born of inquiry. For this very reason, &quot;delighting in the words of the Veda&quot;: the words (vāda), the arthavādas, that are in the Veda, such as &quot;Imperishable indeed is the merit of one who performs the Cāturmāsya sacrifices&quot;, in these alone they delight, contented with the false belief, &quot;This is just so&quot;, taking the meaning of the Veda to be true. O Pārtha! For this very reason, &quot;saying there is nothing else&quot;: there is nothing else, no section on knowledge, besides the section on works, since the whole Veda is concerned with what is to be done; and there is no other result, the unsurpassed result of knowledge, besides the result of works: so they are wont to say; that is, they speak at great length of matters opposed to the section on knowledge. This is the meaning. Why are they hostile to liberation? Because they are &quot;full of desire&quot;, made of desire, their minds troubled by hundreds of objects they desire. That being so, why do they not desire liberation too? Because they are &quot;intent on heaven&quot;: those for whom heaven alone, as possessing Urvaśī and the rest, is the highest, the most excellent. That is, wandering in the error that there is no human goal beyond heaven, through lack of discrimination and dispassion they cannot bear even talk of liberation.</p>
+<p>And of them, &quot;attached to&quot; the enjoyment and lordship spoken of before, their inner organs fixed on them through not seeing their faults such as perishing, &quot;whose minds&quot;, whose discriminating knowledge, &quot;are carried off&quot;, covered, &quot;by that&quot; speech abounding in particular rites; of such people, unable to know even what is very well known, that the arthavādas are for praise and that the Veda is a valid means of knowledge in what it purports and what is not sublated by another means of knowledge: &quot;in samādhi&quot;, in the inner organ, &quot;understanding of resolute nature is not established&quot; (na vidhīyate), does not arise. This is the meaning. Or: understanding of resolute nature having samādhi as its object does not arise for them; for the locative is equally possible in the sense of a substrate or of an object. In &quot;vidhīyate&quot; the verbal ending is in the sense of the object as agent. By the derivation &quot;samādhi is that in which everything is placed together (samādhīyate)&quot;, samādhi is the inner organ or the Supreme Self; so no unfamiliar meaning is imagined. But in the explanation, &quot;Samādhi is abiding as 'I am Brahman'; understanding of resolute nature, which leads to it, does not arise&quot;, it is the conventional sense alone that is adopted.</p>
+<p>The idea is this: although the optional Agnihotra and the rest do not differ from those done for purification, yet because of the fault of aiming at the result they do not bring about purity of heart. And purity conducive to enjoyment does not serve knowledge. To show just this, &quot;attached to enjoyment and lordship&quot; is taken up again. But done without aiming at the result they bring about purity that serves knowledge: so the difference in result between the wise and the unwise is established. And this will be set forth at length later.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 2.42–44</p>
@@ -152,6 +169,15 @@
 <p>ततश्च भोगैश्वर्ययोः प्रसक्तानाम्तया पुष्पितया वाचा अपहृतमाकृष्टं चेतो येषाम्ते । तथा तेषाम्समाधिश्चित्तैकाग्र्यम्परमेश्वरैकोन्मुखत्वं तस्मिन्निश्चयात्मिका बुद्धिर्न विधीयते । कर्मकर्तरि प्रयोगः । सा नोत्पद्यत इति भावः इति स्वामिवचनैः ॥४४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 2.42–44</p>
+<div class="comm comm-en">
+<p>Therefore those who are not resolute, the performers of action with desire, are very dull, he says with &quot;This which&quot;. &quot;Flowery speech&quot;: flowery, like a plant in flower but fruitless, pleasing at first sight. &quot;Proclaim&quot;: those who say forcefully, &quot;This alone, on every side, is the highest speech of the Veda&quot;; for them, and for those whose minds are carried off by that speech, &quot;resolute understanding is not ordained&quot;: this is the construction with the third verse. The meaning is: since it cannot arise in them, it is not taught to them. Why do they speak so? Because they are &quot;unwise&quot;, fools. The reason for that: the &quot;words of the Veda&quot; are the arthavādas in the Vedas, such as &quot;The merit of one who performs the cāturmāsya sacrifices is imperishable&quot; and &quot;We drank the soma, we became immortal&quot;. Prattling that there is &quot;nothing else&quot;, no truth of the Lord, what kind of speech do they proclaim? That which &quot;gives birth as the fruit of action&quot;; that which brings (lāti), gives, sets forth, so that they are &quot;many&quot; (bahu), the &quot;particular rites&quot; directed toward &quot;the attainment of enjoyment and power&quot;.</p>
+<p>And so, &quot;of those attached to enjoyment and power&quot;, those whose minds are &quot;carried off&quot;, drawn away, by that flowery speech: for them, in &quot;samādhi&quot;, which is one-pointedness of mind, being turned toward the Supreme Lord alone, resolute understanding &quot;is not ordained&quot;. The passive form is used in the reflexive sense; the sense is, it does not arise. So it is in the Svāmī's words.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -162,6 +188,16 @@
 <p>भोगेति तेषां पूर्वोक्तयोर्भोगैश्वर्ययोः प्रसक्तानां क्षयित्वदोषास्फूर्त्या तयोरभिनिविष्टानां तया पुष्पितया वाचापहृतम्विलुप्तं चेतो विवेकज्ञानं येषाम्तादृशानां समाधाविति योऽयम् । सम्यगाधीयतेऽस्मिन्नात्मतत्त्वयाथात्म्यमिति निरुक्तेः समाधिर्मनस्तस्मिन्नित्यर्थः ॥४४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 2.42–44</p>
+<div class="comm comm-en">
+<p>If it is said, &quot;The resolute understanding would arise in these too, since the Śruti is the same for them&quot;, he says that it would not arise, because of faults of mind, with &quot;Which&quot; in three verses. &quot;The unwise&quot;, men of little knowledge, &quot;speak&quot; &quot;this&quot; speech, &quot;One who desires heaven should sacrifice with the jyotiṣṭoma&quot; and the like, imagining &quot;This alone is the highest word of the Veda&quot;. In them, whose minds are carried away by that speech, &quot;the resolute understanding is not formed&quot;, does not arise, &quot;in samādhi&quot;, in the mind: this is to be carried over from what follows. What kind of speech? He says &quot;flowery&quot;: the meaning is, like a poisonous creeper in flower, pleasing at first sight but fruitless. Why do they speak so? To this he says &quot;Veda&quot;. &quot;Delighting&quot; only in the &quot;statements&quot; in the Vedas, the arthavādas such as &quot;We have drunk the soma, we have become immortal&quot; and &quot;Imperishable is the merit of one who performs the cāturmāsya sacrifices&quot;, convinced, since the Veda speaks truth, &quot;This is just so&quot;. Therefore &quot;there is nothing else&quot;: there is nothing other than heaven, the fruit of action, to be gained, namely the knowledge of the supreme truth of the whole of which the soul is a part, the unsurpassed eternal happiness marked by liberation; for the words of the Vedānta that teach it are subsidiary to action, being one with the agent, the deity and the rest that are its components: this is what they habitually say; this is the meaning.</p>
+<p>He states the fault of mind: &quot;whose nature is desire&quot;, whose minds are seized by latent impressions of pleasure in sense-objects. If so, why do they not desire such liberation? To this he says &quot;heaven&quot;. Those for whom heaven alone, furnished with nectar, celestial women and the rest, is &quot;supreme&quot;, the best. Because they are seized by such impressions they speak of nothing else; this is the meaning. &quot;Birth, action&quot;: birth, marked by connection with body and senses; action in it, enjoined for each caste and āśrama; and fruit, perishable cattle, food, heaven and the rest: the speech that &quot;gives&quot; these fully, without break, in which particular rites, the jyotiṣṭoma and the rest, directed &quot;to the attainment&quot;, the gaining, &quot;of enjoyment and lordship&quot;, are &quot;many&quot;, abundant: this speech they speak; such is the construction with what precedes. Enjoyment is drinking nectar, celestial women and the rest; lordship is mastery over the gods and the rest; the meaning is, the attainment of those two.</p>
+<p>&quot;Enjoyment&quot;. &quot;Of those attached&quot; to the enjoyment and lordship stated before, absorbed in them because the fault of their perishability does not occur to them, &quot;whose minds&quot;, whose discerning knowledge, &quot;are carried away&quot;, obliterated, &quot;by that&quot; flowery speech: of such, &quot;in samādhi&quot;. As for this word: samādhi is the mind, from the etymology &quot;that in which the true nature of the truth of the self is fully placed (samyag ādhīyate)&quot;; in that; this is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

@@ -40,7 +40,7 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
 const order = (k) => (k === "intro" ? [0, 0] : k.split(/[.-]/).map(Number));
 const sorted = Object.fromEntries(Object.entries(out).sort((a, b) => { const x = order(a[0]), y = order(b[0]); return x[0] - y[0] || x[1] - y[1]; }));
 fs.writeFileSync(file, JSON.stringify({
-    _about: `${cm.name}'s ${cm.work} in English, translated for Vaṃśa by Claude, an AI model made by Anthropic, passage by passage from GRETIL's Sanskrit (${key}.json${intros[key] ? ", intros.json" : ""}); not checked by a scholar. As a translation of GRETIL's CC BY-NC-SA 4.0 text it is shared under the same licence. Keyed chapter.from-to${intros[key] ? ", and intro" : ""}; one string per paragraph of the Sanskrit. Written by scripts/merge-commentary-en.mjs.`,
+    _about: `${cm.name}'s ${cm.work} in English, translated for Indology 101 by Claude, an AI model made by Anthropic, passage by passage from GRETIL's Sanskrit (${key}.json${intros[key] ? ", intros.json" : ""}); not checked by a scholar. As a translation of GRETIL's CC BY-NC-SA 4.0 text it is shared under the same licence. Keyed chapter.from-to${intros[key] ? ", and intro" : ""}; one string per paragraph of the Sanskrit. Written by scripts/merge-commentary-en.mjs.`,
     passages: sorted,
 }, null, 1) + "\n");
 console.log(`merged ${n} passage(s); ${Object.keys(sorted).length} of ${Object.keys(source).length} now in English`);

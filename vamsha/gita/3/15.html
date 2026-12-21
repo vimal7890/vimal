@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 3.15 · Vaṃśa</title>
+    <title>Bhagavad Gītā 3.15 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 3.15 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Know thou that from Brahma action groweth, and Brahma from the Imperishable cometh. Therefore the Eternal, the all-permeating, is ever present in…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/3/15">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 3.15 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 3.15 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 3.15 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Know thou that from Brahma action groweth, and Brahma from the Imperishable cometh. Therefore the Eternal, the all-permeating, is ever present in…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/3/15">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="14.html">← 3.14</a>
 <h1>Bhagavad Gītā <span class="ref">3.15</span> <span class="ref-sa" lang="sa">३.१५</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="14.html">← 3.14</a><a class="up" href="index.html">Chapter 3</a><a class="next" rel="next" href="16.html">3.16 →</a></nav>
+<a class="next" rel="next" href="16.html">3.16 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">कर्म ब्रह्मोद्भवं विद्धि ब्रह्माऽक्षरसमुद्भवम् ।<br>तस्मात्सर्वगतं ब्रह्म नित्यं यज्ञे प्रतिष्ठितम् ॥</p>
@@ -133,6 +139,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>And that action, which produces the apūrva, know to &quot;arise from Brahman&quot;: Brahman is the Veda; that which has it as its origin, its means of knowledge, is so called. Know that only action enjoined by the Veda is a means to the apūrva, and not anything else, taught by heretics. This is the meaning. But, it may be objected, how does the Veda differ from the scriptures of the heretics, that only the dharma taught by the Veda, and no other, is dharma? So he says: &quot;Brahman&quot;, called the Veda, &quot;arises from the Imperishable&quot;: that whose arising, manifestation, is from the Imperishable, from the faultless Supreme Self, without prior thought, on the model of a man's breathing, is &quot;arisen from the Imperishable&quot;. And so, being not of human authorship, the sentence of the Veda, free of every suspicion of fault, produces valid knowledge. This is the idea. And so the Śruti: &quot;This is the breath of this great being: the Ṛg Veda, the Yajur Veda, the Sāma Veda, the Atharvāṅgirasa, history, Purāṇa, the sciences, the Upaniṣads, verses, aphorisms, glosses and commentaries; these are its breath alone&quot; [BAU 2.4.10].</p>
+<p>Therefore, since it arises directly from the Supreme Self, &quot;the all-pervading&quot; &quot;Brahman&quot;, called the Veda, which illuminates all, eternal and imperishable, &quot;is established in sacrifice&quot;, in the supersensible dharma, by its purport. Therefore, giving up the pseudo-dharmas taught by heretics, only the dharma made known by the Veda is to be practised. This is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
@@ -141,12 +155,27 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>The cause of that action is &quot;brahman&quot;, the Veda, since activity toward sacrifice arises only from hearing the injunctions stated in the Veda. The cause of that Veda is &quot;the Imperishable&quot;, Brahman, since the Veda arises from Brahman alone. And so the Śruti: &quot;The Ṛgveda, the Yajurveda, the Sāmaveda and the Atharvāṅgirasa are the breath of this great being.&quot; Therefore &quot;the all-pervading Brahman is established in sacrifice&quot;: the sense is, by sacrifice Brahman too is attained. Here, although the things from food up to Brahman have been told as cause and effect, still among them sacrifice alone is told by scripture as what is to be performed. That alone is the topic:</p>
+<p>&quot;An oblation duly cast into the fire reaches the sun; from the sun comes rain, from rain food, and from that creatures,&quot; says the Smṛti.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>तच्च ऋत्विगादिव्यापाररूपकर्मब्रह्मोद्भवं विद्धि । ब्रह्मवेदस्तस्मात्तत्प्रवृत्तिं जानीहीत्यर्थः । तच्च वेदरूपं ब्रह्म अक्षरात्परेशात्समुद्भवं प्रकटं विद्धि । अस्य महतो भूतस्य निःश्वसितमेतदृग्वेदो यजुर्वेअः सामवेदो ।थाङ्गीरसः इत्यादिश्रवणात् । यस्मात्स्वसृष्टप्रजोपजीवनातिप्रियो यज्ञस्तस्मात्सर्वगतं निखिलव्यापकमपि ब्रह्म नित्यं सर्वदा यज्ञे प्रतिष्ठितं तेनैव तत्प्राप्यत इत्यर्थः ॥१५॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;And know&quot; that, &quot;action&quot;, in the form of the activity of the priests and the rest, &quot;arises from Brahman&quot;. Brahman is the Veda: know that its activity comes from that; this is the meaning. &quot;And&quot; know that Brahman, in the form of the Veda, &quot;arises&quot;, becomes manifest, &quot;from the Imperishable&quot;, from the Supreme Lord; as the Śruti says, &quot;The Ṛg Veda, the Yajur Veda, the Sāma Veda, the Atharvāṅgirasa are the breath of this great being&quot;, and so on. Because sacrifice is very dear to him, as the sustenance of the creatures he himself created, therefore &quot;Brahman&quot;, though &quot;all-pervading&quot;, pervading everything, &quot;is ever&quot;, always, &quot;established in sacrifice&quot;: through that alone he is attained; this is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

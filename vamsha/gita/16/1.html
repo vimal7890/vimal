@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 16.1 · Vaṃśa</title>
+    <title>Bhagavad Gītā 16.1 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 16.1 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Fearlessness, cleanness of life, steadfastness in the Yoga of wisdom, almsgiving, self-restraint and sacrifice and study of the Scriptures, austerity…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/16/1">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 16.1 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 16.1 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 16.1 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Fearlessness, cleanness of life, steadfastness in the Yoga of wisdom, almsgiving, self-restraint and sacrifice and study of the Scriptures, austerity…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/16/1">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="../15/20.html">← 15.20</a>
 <h1>Bhagavad Gītā <span class="ref">16.1</span> <span class="ref-sa" lang="sa">१६.१</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="../15/20.html">← 15.20</a><a class="up" href="index.html">Chapter 16</a><a class="next" rel="next" href="2.html">16.2 →</a></nav>
+<a class="next" rel="next" href="2.html">16.2 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="speaker" lang="sa">श्रीभगवानुवाच</p>
@@ -155,6 +161,20 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 16.1–3</p>
+<div class="comm comm-en">
+<p>In the preceding chapter, at &quot;And below, the roots stretched out, binding to action, in the world of men&quot; [Gītā 15.2], the latent impressions manifested in the human body according to the action of a former life were stated as the secondary roots of saṃsāra; and these, the divine, the demonic and the fiendish, the natures of living beings, were indicated in the ninth chapter. There, the good, sāttvika latent impression that is the cause of engaging in the practice of the works taught by the Veda, the means to knowledge of the Self, is called the divine nature. Likewise, the bad latent impression, rājasa and tāmasa, that is the cause of activity which is the cause of every evil, transgressing Vedic prohibition and following the passion and aversion that are established by nature, is called the demonic and the fiendish nature. And there the distinction is this: being demonic comes from the predominance of passion, with the enjoyment of objects as chief; being fiendish from the predominance of aversion, with violence as chief. But now, the good, sāttvika latent impression that is the cause of activity enjoined by scripture, in accordance with scripture, is the divine endowment; the bad latent impression, rājasa and tāmasa, that is the cause of activity in objects forbidden by scripture, transgressing scripture, is, by making the fiendish and the demonic one, the demonic endowment. To set forth in this twofold grouping the difference between good and bad latent impressions, well known from the Śruti &quot;The children of Prajāpati were of two kinds, gods and asuras&quot; and the rest, so that the good may be taken up and the bad given up, the sixteenth chapter is begun. There, first, in three verses, [he states] the divine endowment, which is to be taken up.</p>
+<p>Steadfastness in practice, without doubt about the matter taught by scripture; or the absence of the fear &quot;How shall I live alone, empty of all possessions?&quot;: &quot;fearlessness&quot;. The purity, the stainlessness, of sattva, the inner organ, and its completeness, its fitness for the shining forth of the truth of the Lord, is &quot;purity of sattva&quot;; or it is the avoidance of deceiving others, of guile, untruth and the like. Deceiving others is bringing another under one's control by a pretext. Guile is having one thing in the heart and acting otherwise outwardly; untruth is stating otherwise than what was seen; and so on. Knowledge is understanding of the truth of the Self from scripture. Yoga is its becoming established in one's own experience through one-pointedness of mind. Steadfastness in these two, being always intent on them, is &quot;steadfastness in knowledge and yoga&quot;. But when it is explained thus: fearlessness is keeping to the resolve to give fearlessness to all beings (and this indicates the other dharmas of the paramahaṃsa too); purity of sattva is the inner organ's freedom, through the ripening of hearing and the rest, from the stains of thinking it impossible, contrary thinking and the like; knowledge is the direct realization of the Self; yoga is human effort favourable to the destruction of the mind and the waning of latent impressions; steadfastness in knowledge and yoga is the abiding, distinct from that of those in saṃsāra, that is qualified by these two, liberation while living: then this divine endowment is to be seen as the very embodiment of the fruit. Since without devotion to the Lord purity of the inner organ is impossible, devotion too is stated by it.</p>
+<p>&quot;But the great-souled, O Pārtha, resorting to the divine nature, worship me with minds turned to nothing else, knowing me as the imperishable origin of beings.&quot;</p>
+<p>And because devotion to the Lord was thus stated in the ninth chapter as belonging to the divine endowment. It should be seen that, because devotion to the Lord is most excellent, it was not read together with fearlessness and the rest.</p>
+<p>Having stated the divine endowment that is the fruit for the most fortunate, the paramahaṃsas, he states the one that is the means for those below them, householders and the rest: &quot;giving&quot; is the distribution, according to one's capacity and as stated in scripture, of food and the like, which are the abode of one's own ownership. &quot;Self-restraint&quot; is restraint of the outer senses, the absence of sexual union and the like at times other than the season and the rest. The word &quot;and&quot; is for gathering in the dharmas marked by withdrawal that are not mentioned. &quot;And sacrifice&quot;: the Śrauta, the Agnihotra, the new- and full-moon sacrifices and the rest; the Smārta, of four kinds: the sacrifice to the gods, the sacrifice to the ancestors, the sacrifice to beings, the sacrifice to men; for the sacrifice to Brahman is stated separately by the word &quot;study&quot;. The word &quot;and&quot; is for gathering in the dharmas marked by activity that are not mentioned. These three belong to the householder. &quot;Study&quot; is the sacrifice to Brahman, in the form of recitation of the Ṛg Veda and the rest for an unseen purpose. Though it could have been stated by the word &quot;sacrifice&quot;, as one of the five great sacrifices, it is stated separately to declare that it is a dharma peculiar to the student. &quot;Austerity&quot;, of three kinds, of the body and the rest, to be stated in the seventeenth chapter, is the dharma peculiar to the forest-dweller. Having thus stated the dharmas peculiar to the four stages of life, he states the dharmas peculiar to the four classes: &quot;straightness&quot; is not being crooked, not concealing what one knows from listeners who have faith.</p>
+<p>Cutting off the life of living beings is violence; not being its cause is &quot;non-violence&quot;. &quot;Truth&quot; is speech according to the fact, not bound up with harm. &quot;Absence of anger&quot; is the calming, at that very time, of the anger that has arisen when others abuse or strike one. &quot;Relinquishment&quot; is renunciation, since giving was stated before. &quot;Calm&quot; is the stilling of the inner organ, since self-restraint was stated before. Making known another's faults to someone behind his back is slander; its absence is &quot;absence of slander&quot;. &quot;Compassion towards beings&quot; is pity for those who suffer. &quot;Freedom from greed&quot; is being without greed: the senses' not being stirred even when objects are near. &quot;Gentleness&quot; is not being harsh: teaching, without unpleasant speech and the like, even disciples and others who make idle objections and the like. &quot;Modesty&quot; is the shame before people that checks one at the beginning of engaging in what should not be done. &quot;Absence of fickleness&quot;: fickleness is setting speech, hands and the rest going even without purpose; this is its absence. Straightness and the rest, up to absence of fickleness, are the dharmas peculiar to the brahmin.</p>
+<p>&quot;Vigour&quot; is boldness, not being overcome by the foolish, women, children and the like. &quot;Forbearance&quot; is the non-arising of anger towards a cause of insult even when one has the power. &quot;Fortitude&quot; is a particular effort that holds up the body and senses even when they have become exhausted, held up by which the organs and the body do not sink. These three are peculiar to the kṣatriya. &quot;Purity&quot; is inner purity, freedom from guile, untruth and the like in the use of wealth and so on; outer purity produced by earth and water is not to be taken here, because, being the purification of the body, it is outer and is not a latent impression of the inner organ; for here it is just those latent impressions, divided by the difference of sāttvika and the rest, that are intended to be set forth as the endowments, divine, demonic and the rest. If in some form it is a latent impression, like study and the like, then it too is certainly to be taken up. Hostility is taking up weapons and the like from the wish to kill another; its absence is &quot;absence of hostility&quot;. These two are peculiar to the vaiśya. Excessive pride is the notion, in one who is greatly honoured, of an extraordinary worthiness of honour in oneself; its absence is &quot;absence of excessive pride&quot;, humility towards those worthy of honour. This is the dharma peculiar to the śūdra. By the Śruti &quot;Brahmins seek to know him through recitation of the Veda, through sacrifice, through giving, through austerity, through fasting&quot; [BAU 4.4.22] and the rest, the dharmas of class and stage of life, peculiar and common, which are employed as means to the desire to know, are indicated here. These dharmas &quot;come to be&quot;, are produced, &quot;for one born to the divine endowment&quot;: for a person born with a view to the divine endowment made of pure sattva, the continuum of latent impressions manifested by meritorious works at the time the body begins; according to the Śrutis &quot;Knowledge and works take hold of him, and former wisdom&quot; [BAU 4.4.2], &quot;One becomes good by good action, bad by bad&quot; [BAU 4.4.5] and the rest. Addressing him as &quot;O Bhārata&quot;, he indicates: since you are purified by birth in a pure lineage, you are fit for such dharmas.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 16.1–3</p>
@@ -163,6 +183,15 @@
 <p>अनन्तराध्याये ऊर्ध्वमूलमधःशाखमित्यादिना वर्णितस्य संसाराश्वत्थवृक्षस्य फलानि न वर्णितानीत्यनुस्मृत्यास्मिन्नध्याये तस्य द्विविधानि मोकचानि बन्धकानि च फलानि वर्णयिष्यन्प्रथम्ं मोकआन्याह अभयमिति त्रिभिः । त्यक्तपुत्रकलत्रादिक एकाकी निर्जने वने कथं जीविष्यामीति भयराहित्यमभयम् । सत्त्वसंशुद्धिश्चित्तप्रसादः । ज्ञानयोगे ज्ञानोपायेऽमानित्वादौ व्यवस्थितिः परिनिष्ठा । दानं स्वभोज्यान्नादेर्यथोचितं संविभागः । दमो बाह्येन्द्रियसंयमः । यज्ञो देवपूजा । स्वाध्यायो वेदपाठ्ः । आदीनि स्पष्टानि । त्यागः पुत्रकलत्रादिषु यमतात्यागः । अलोलुप्त्वं लोभाभावः । एतानि षड्विंशतिरभयादीनि दैवीं सात्त्विकीं समप्दमभिलक्ष्य जातस्य सात्त्विक्याः सम्पदः प्राप्त्व्यञ्जके क्षणे जन्म लब्धवतः पुंसो भवन्ति ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 16.1–3</p>
+<div class="comm comm-en">
+<p>In the sixteenth the Lord described the divine endowment and the demonic too, and the twofold creation, divine and demonic, from the imperishable.</p>
+<p>Recalling that in the preceding chapter the fruits of the aśvattha tree of saṃsāra, described in &quot;With roots above, branches below&quot; and so on, were not described, in this chapter, being about to describe its fruits of two kinds, those that free and those that bind, he first tells those that free, with three verses: &quot;Fearlessness&quot;. &quot;Fearlessness&quot; is freedom from the fear &quot;Having left son, wife and the rest, alone in a forest empty of people, how shall I live?&quot; &quot;Purity of being&quot; is serenity of mind. &quot;Steadfastness in the yoga of knowledge&quot;, in the means to knowledge, humility and the rest: firm establishment there. &quot;Giving&quot;: the fitting sharing out of one's own food and the like. &quot;Restraint&quot;: control of the outer senses. &quot;Sacrifice&quot;: worship of the gods. &quot;Study of the Veda&quot;: recitation of the Veda. The rest are plain. &quot;Renunciation&quot;: renunciation of possessiveness toward son, wife and the rest. &quot;Freedom from greed&quot;: absence of greed. These twenty-six, fearlessness and the rest, belong to the man &quot;born toward the divine&quot;, the sāttvika, &quot;endowment&quot;, that is, to the man who has obtained birth at a moment that reveals the attainment of the sāttvika endowment.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -180,6 +209,23 @@
 <p>एते तत्र तत्र प्रधानभूता बोध्या अनुक्तानामप्युपलक्षणार्थाः । देहारम्भकालोन्मुखैः सुकृतैर्व्यक्तां दैवीं शुभवासनामभिलक्षीकृत्य जातस्य पुरुषस्य भवन्ति उदयन्ते -पुण्यः पुण्ये कर्मणा भवति पापः पापेन इति श्रुतेः । देवाह्खलु परेशानुवृत्तिशीलास्तेषामियं सम्पदनया तत्प्रापकज्ञानभक्तिसम्भवात्संसारतरोरुपादेयं फलमेतत् ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 16.1–3</p>
+<div class="comm comm-en">
+<p>In the sixteenth Kṛṣṇa told of the divine and the demonic endowment, making known, in order, that the one is to be taken up and the other given up.</p>
+<p>Earlier, with &quot;the roots spread&quot; of the aśvattha and the rest, good and bad latent impressions, occasioned by former works, were stated to be subsidiary roots of the tree of saṃsāra. These same were declared in the ninth as the natures of living beings: divine, demonic and rākṣasa. Of these, the divine nature is the sattvic good latent impression that causes the performance of what the Veda teaches and serves liberation; this same, here, is the divine endowment, the fruit of the tree that is to be taken up. The demonic and rākṣasa nature is the rajasic and tamasic bad latent impression that follows natural passion and aversion, the cause of all evils, and serves to cast one into hell; and that, the demonic endowment, is the fruit of the tree that is to be given up. To make this known the sixteenth begins.</p>
+<p>Here the Blessed Lord stated the divine endowment with the three verses beginning &quot;Fearlessness&quot;. The dharmas of the four stages of life and of the classes are told here in order. First he states those of renunciants: &quot;fearlessness&quot;: freedom from the fear &quot;How shall I live alone, without effort?&quot;; &quot;purity of being&quot;: cleanness of mind through performing the dharma of one's own stage of life; &quot;steadiness in the yoga of knowledge&quot;: firm establishment in hearing and the rest, the means to knowledge. These are three.</p>
+<p>Next he states that of celibate students: &quot;study of one's Veda&quot;, the sacrifice to Brahman: being intent on reciting the Veda, keeping in mind that this mass of syllables, not of human authorship, sets forth the all-powerful Lord. That is one.</p>
+<p>Next he states that of forest-dwellers: &quot;austerity&quot;. And that is to be understood as of three kinds, of the body and the rest, as will be stated in the eighteenth. That is one.</p>
+<p>Next, among the classes, he states those of brahmins: &quot;uprightness&quot;, straightforwardness; and that is to be understood as not concealing the meaning one knows from faithful listeners. &quot;Non-violence&quot;: not cutting off the livelihood of living beings. &quot;Truth&quot;: speech about a thing as it has been seen, not tied to harm. &quot;Absence of anger&quot;: restraining the anger that has risen when one is insulted by a wicked person. &quot;Relinquishment&quot;: not uttering even a harsh word in that case. &quot;Calm&quot;: restraint of the mind. &quot;Absence of slander&quot;: not uttering, behind someone's back, words that do harm to another. &quot;Compassion for beings&quot;: being unable to bear their suffering. &quot;Freedom from greed&quot;: absence of covetousness; the loss of &quot;pa&quot; is Vedic usage. &quot;Gentleness&quot;: softness; being unable to bear separation from the company of worthy persons. &quot;Modesty&quot;: shame at wrong action. &quot;Steadiness&quot;: absence of pointless activity. These are twelve.</p>
+<p>Next he states those of kṣatriyas: &quot;vigour&quot;: not being overpowered by petty people. &quot;Forbearance&quot;: anger not arising toward an inferior who insults one, even when one has the power. &quot;Fortitude&quot;: effort that holds up even the body and senses, by which they do not sink. These are three.</p>
+<p>Next he states those of vaiśyas: &quot;purity&quot;: freedom from deceit, falsehood and the like in business, in trade. &quot;Freedom from malice&quot;: not taking up a sword or the like out of a wish to kill another. These are two.</p>
+<p>Next he states that of śūdras: &quot;absence of excessive pride&quot;: freedom from the notion that oneself is worthy of honour, humility toward the three, brahmins and the rest. That is one. So there are twenty-six.</p>
+<p>These are to be understood as the chief ones in each case, and as indicating also those not stated. They &quot;arise&quot;, come about, for a person &quot;born to&quot; the divine good latent impression, having it as his aim, made manifest by good deeds that come to fruition at the time the body begins; according to the Śruti &quot;One becomes good by good action, bad by bad&quot;. The gods are indeed disposed to follow the Supreme Lord; this endowment is theirs; since through it arise knowledge and devotion that lead to him, this is the fruit of the tree of saṃsāra that is to be taken up.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

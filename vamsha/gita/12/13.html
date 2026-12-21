@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 12.13 · Vaṃśa</title>
+    <title>Bhagavad Gītā 12.13 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 12.13 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “He who beareth no ill-will to any being, friendly and compassionate, without attachment and egoism, balanced in pleasure and pain, and…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/12/13">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 12.13 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 12.13 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 12.13 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “He who beareth no ill-will to any being, friendly and compassionate, without attachment and egoism, balanced in pleasure and pain, and…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/12/13">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="12.html">← 12.12</a>
 <h1>Bhagavad Gītā <span class="ref">12.13</span> <span class="ref-sa" lang="sa">१२.१३</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="12.html">← 12.12</a><a class="up" href="index.html">Chapter 12</a><a class="next" rel="next" href="14.html">12.14 →</a></nav>
+<a class="next" rel="next" href="14.html">12.14 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च ।<br>निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥</p>
@@ -143,6 +149,21 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 12.13–14</p>
+<div class="comm comm-en">
+<p>Thus, for the dull qualified aspirant, the Lord Vāsudeva, censuring the worship of the imperishable as exceedingly hard to perform, enjoined the easy worship of [Brahman] with qualities, and, restating the gradation of inability, enjoined other means too, with the intention &quot;How might he, free of all obstacles, as a qualified aspirant of the highest kind, descend into the knowledge of the imperishable, which is the fruit?&quot;; for the enjoining of means is for the sake of the fruit. That has been said:</p>
+<p>&quot;Those dull ones who are unable to realize directly the supreme Brahman without distinctions are shown compassion through descriptions of it with distinctions.</p>
+<p>When their mind has been brought under control by the practice of Brahman with qualities, that very thing becomes manifest directly, with the imagining of limiting adjuncts gone.&quot;</p>
+<p>And the blessed Patañjali has said: &quot;The accomplishment of samādhi comes from devotion to Īśvara&quot;, and &quot;From that, the attainment of inward consciousness, and the absence of obstacles too&quot;; &quot;from that&quot; means from devotion to Īśvara. So the censure of the worship of the imperishable is to praise the worship of [Brahman] with qualities, not as something to be rejected, like the censure of the offering made before sunrise in the injunction of the offering made after sunrise; according to the principle &quot;Censure does not set out to censure what is censured, but to praise what is enjoined&quot;. Therefore the worshippers of the imperishable alone are, in truth, the best knowers of yoga.</p>
+<p>&quot;For I am exceedingly dear to the man of knowledge, and he is dear to me. All these are noble, but the man of knowledge is my very Self, I hold&quot; [Gītā 7.17-18]:</p>
+<p>they were declared again and again, by these and other words, to be most praiseworthy. Wishing to make Arjuna understand that it is their knowledge alone, and the whole body of their dharmas, that you should follow once you have reached the qualification, the Lord, who wishes the highest good, introduces in seven verses the worshippers of the imperishable, who see non-difference and have done what was to be done: &quot;without hatred&quot;.</p>
+<p>Seeing all beings as the Self, since he has no sense of hostility even toward a cause of his own pain, he is &quot;without hatred for all beings&quot;; rather &quot;friendly&quot;: friendliness is affection; possessing that. Because he is &quot;compassionate&quot;: compassion is pity for the suffering; possessing that; the giver of fearlessness to all beings, a paramahaṃsa wandering renunciant. This is the meaning. &quot;Without 'mine'&quot;, free of the notion &quot;mine&quot; even about the body. &quot;Without ego&quot;, gone out of the egoism produced by conduct, Vedic recitation and the like. He for whom &quot;pain and pleasure are the same&quot;, since they do not set aversion and attachment going. For that very reason &quot;forbearing&quot;: even through abuse, beating and the like he does not undergo change.</p>
+<p>Further qualifications of that same one: &quot;content&quot;. &quot;Ever content&quot; in the gaining and the not gaining of what sustains the body, one in whom the sense of &quot;enough&quot; has arisen; likewise in gaining what has good qualities and in its opposite. &quot;Ever&quot; is connected with everything. &quot;The yogin&quot;, of composed mind. &quot;Self-controlled&quot;, with the aggregate of body, senses and the rest restrained. &quot;Firm in resolve&quot;: he whose resolve, the determination &quot;I am Brahman, not agent, not enjoyer, being, consciousness and bliss, non-dual&quot;, is firm, steady, since it cannot be overcome by bad reasoners: the man of steady wisdom. This is the meaning. &quot;With mind and intellect offered to me&quot;, the Lord Vāsudeva, pure Brahman, with the inner organ dedicated to me. Such a one, &quot;who is my devotee&quot;, a knower of the pure imperishable Brahman, &quot;he is dear to me&quot;, because he is my Self.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 12.13–14</p>
@@ -158,6 +179,21 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 12.13–14</p>
+<div class="comm comm-en">
+<p>When one asks what such a devotee becomes with such peace, he tells the differences in nature among devotees of many kinds, in eight verses: &quot;Without hatred&quot;. &quot;Without hatred&quot;: he does not hate even those who hate him; on the contrary he is &quot;friendly&quot;, behaves as a friend. &quot;Compassionate&quot;: kind toward them, with the thought, &quot;May they not come to an evil end.&quot; But, it may be objected, by what kind of discrimination could there be friendliness and compassion even toward those who hate? To this he says that it is without any discrimination at all: &quot;without 'mine', without ego&quot;: because there is no sense of &quot;mine&quot; toward son, wife and the rest, and no ego in the body, hatred never bears fruit anywhere in that devotee of mine. Why, then, should he take up discrimination for the sake of calming the suffering born of hatred? This is the sense.</p>
+<p>But, it may be objected, even so, some suffering, pain of the body and the like, does come from blows with shoes, fists and the like given by others. To this he says: &quot;the same in suffering and happiness&quot;. As was said by the Lord who wears the half-moon on his crest:</p>
+<p>&quot;Those devoted to Nārāyaṇa fear nothing from anywhere; in heaven, in liberation and in hell alike they see the same thing.&quot; [BhP 6.17.28]</p>
+<p>Sameness toward happiness and suffering is seeing them as the same. And that consists in the thought, &quot;This is the fruit of my prārabdha, which must be undergone.&quot; Even with sameness, suffering is borne only by one who endures: so he says &quot;forbearing&quot;, having forbearance. The root kṣam is in the sense of enduring.</p>
+<p>But, it may be objected, how is the livelihood of such a devotee to be had? To this he says: &quot;content&quot;: content with whatever food comes of itself or comes with a little effort.</p>
+<p>But, it may be objected, it was said, &quot;the same in suffering and happiness&quot;; then how is he &quot;content&quot;, looking to his own food? To this he says: &quot;ever a yogin&quot;, joined with bhakti-yoga; the sense is, for the sake of success in devotion. As has been said:</p>
+<p>&quot;For food one should indeed strive; it is fitting, since it maintains life; by it the truth is reflected on, and knowing that, one may go to the highest.&quot;</p>
+<p>Moreover, even if by fate he gets no alms, he is &quot;self-controlled&quot;: the meaning is, of restrained mind, free of agitation. Even when by fate the mind is agitated, he does not practise the eight-limbed yoga or the like to calm it: so he says &quot;firm in resolve&quot;: the meaning is, his resolve that &quot;devotion with no other alone is what I must do&quot; does not slacken. The reason in every case: &quot;with mind and understanding offered to me&quot;: the meaning is, wholly given to remembering and reflecting on me. &quot;Such a devotee is dear to me&quot;: the meaning is, he delights me exceedingly.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 12.13–14</p>
@@ -165,6 +201,14 @@
 <p>एवमेकान्तिभक्तान्परिनिष्ठितादीननेकान्तिभक्तान्सनिष्ठांश्च तत्तत्साधनभेदैरुपवर्ण्य तेषां सर्वोपरञ्जकान्गुणान्विदधाति अद्वेष्टेति सप्तभिः । सर्वभूतानामद्वेष्टा द्वेषं कुर्वत्स्वपि तेषु मत्प्रारभ्दानुगुणपरेशप्रेरितान्यमूनि मह्यं द्विषन्तीति द्वेषशून्यः । परेशाधिष्ठानान्यमूनीति तेषु मैत्रः स्निग्धः । केनचिन्निमित्तेन खिन्नेषु माभूदेषां खेद इति करुणः । देहादिषु निर्ममः प्रकृतेरमी विकारा न ममेति तेषु ममताशून्यः । निरहङ्कारस्तेष्वात्माभिमानरहितः । समदुःखसुखः सुखे सति हर्षेण दुःखे सति उद्वेगेन चाव्याकुलः । यतः क्षमी तत्तत्सहिष्णुः । सततं सन्तुष्टो लाभेऽलाभे च प्रसन्नचित्तः । यतो योगी गुरूपदिष्टोपायनिष्ठः । यतात्मा विजितेन्द्रियवर्गः । दृढनिश्चयो दृढः कुतर्कैरभिभवितुमशक्यतया स्थिरो निश्चयो हरेः किङ्करोऽस्मीति अध्यवसायो यस्य सः । अतो मय्यर्पितमनोबुद्धिः । एवंभूतो यो मद्भक्तः स मे प्रियः प्रीतिकर्ता ॥१३१४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 12.13–14</p>
+<div class="comm comm-en">
+<p>Having thus described, by the differences of their respective means, the exclusive devotees, the fully established and the rest, and the non-exclusive devotees, the steadfast, he sets out the qualities that adorn them all, with the seven verses beginning &quot;Not hating&quot;. &quot;Not hating all beings&quot;: free of hatred even toward those who show hatred, thinking, &quot;These, impelled by the Supreme Lord in keeping with my prārabdha, hate me.&quot; &quot;Friendly&quot; toward them, affectionate, thinking, &quot;These are dwelling places of the Supreme Lord.&quot; &quot;Compassionate&quot; toward those distressed by some cause, wishing, &quot;May they have no distress.&quot; &quot;Without 'mine'&quot; toward the body and the rest: free of the sense of mine toward them, thinking, &quot;These are modifications of Prakṛti, not mine.&quot; &quot;Without 'I'&quot;: free of identifying himself with them. &quot;The same in pain and pleasure&quot;: undisturbed by elation when there is pleasure and by agitation when there is pain, since he is &quot;patient&quot;, enduring each of them. &quot;Always content&quot;: cheerful in mind in gain and in loss, since he is &quot;a yogin&quot;, steadfast in the means taught by the teacher. &quot;Self-controlled&quot;: having conquered the host of the senses. &quot;Firm in resolve&quot;: he whose resolve, the conviction &quot;I am Hari's servant&quot;, is &quot;firm&quot;, steady, since it cannot be overcome by bad reasoning. Hence &quot;with mind and intellect offered to me&quot;. One who is such, &quot;my devotee, he is dear to me&quot;: he gives me delight.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

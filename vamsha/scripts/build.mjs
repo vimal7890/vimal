@@ -9,8 +9,13 @@
  *   <!-- works:start/end -->    works.html: the catalogue
  *   <!-- people:start/end -->   people.html: the directory of people
  *
- * It also writes the Bhagavad Gītā reader (gita/**, from data/gita/*.json; see
- * scripts/gita.mjs) and regenerates sitemap.xml. Nothing else is touched.
+ * It also writes the readers: the Bhagavad Gītā (gita/**, from data/gita/*.json;
+ * see scripts/gita.mjs), the Bhāgavata Purāṇa (bhagavata/**, scripts/bhagavata.mjs),
+ * the Rāmāyaṇa (ramayana/**, scripts/ramayana.mjs), the Ṛgveda
+ * (rigveda/**, scripts/rigveda.mjs), the Harivaṃśa (harivamsha/**,
+ * scripts/harivamsha.mjs) and the Upaniṣads (upanisad/**, scripts/upanisad.mjs),
+ * and regenerates search.json and
+ * sitemap.xml. Nothing else is touched.
  *
  *   node scripts/build.mjs          # write the pages
  *   node scripts/build.mjs --check  # exit 1 if anything is out of date or the data is inconsistent (CI)
@@ -20,6 +25,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gitaPages, gitaSearchRows } from "./gita.mjs";
 import { bhagavataPages, bhagavataSearchRows } from "./bhagavata.mjs";
+import { ramayanaPages, ramayanaSearchRows } from "./ramayana.mjs";
+import { rigvedaPages, rigvedaSearchRows } from "./rigveda.mjs";
+import { harivamshaPages, harivamshaSearchRows } from "./harivamsha.mjs";
+import { upanisadPages, upanisadSearchRows } from "./upanisad.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -27,53 +36,93 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 
 /* ---- Site ------------------------------------------------------------------ */
 
-const SITE_NAME = "Vaṃśa";
+const SITE_NAME = "Indology 101";
 // Where the site is served. GitHub Pages serves page.html at /page as well.
 const SITE_URL = "https://vimal.my/vamsha";
-const THEME = "#000066";
+const THEME = "#ffffff";
 const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {
     "index.html": {
-        title: "Vaṃśa: the corpus and family trees of Hinduism",
+        title: "Indology 101: the corpus and family trees of Hinduism",
         description: "The scriptures of Hinduism and the family trees of its epics: the Kurus of the Mahābhārata, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, with sources for every line.",
     },
     "works.html": {
-        title: "Corpus · Vaṃśa",
+        title: "Corpus · Indology 101",
         description: "The scriptures of Hinduism, from the four Vedas and the Upaniṣads to the epics, the eighteen Purāṇas, the six schools and the Tamil hymns, with who composed, recited and heard each.",
         nav: "works.html",
     },
     "family-trees.html": {
-        title: "Family Trees · Vaṃśa",
+        title: "Family Trees · Indology 101",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and Pāṇḍavas, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, Sītā's kings of Videha, and Vyāsa's line, each sourced chapter by chapter.",
         nav: "family-trees.html",
     },
     "people.html": {
-        title: "Directory · Vaṃśa",
+        title: "Directory · Indology 101",
         description: "Everyone in the family trees, from Brahmā to Janamejaya: parents, marriages, children, the works linked to them, and the chapters that say so.",
         nav: "people.html",
     },
     "kali-yuga.html": {
-        title: "Kali Yuga Tracker · Vaṃśa",
+        title: "Kali Yuga Tracker · Indology 101",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
     },
     "search.html": {
-        title: "Search · Vaṃśa",
-        description: "Search Vaṃśa: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā and every chapter of the Bhāgavata Purāṇa.",
+        title: "Search · Indology 101",
+        description: "Search Indology 101: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda and every part of the Upaniṣads.",
         nav: "search.html",
     },
     "attributions.html": {
-        title: "Attributions · Vaṃśa",
-        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā and the Bhāgavata, and the recordings.",
+        title: "Attributions · Indology 101",
+        description: "Where everything on Indology 101 comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda and the Upaniṣads, and the recordings.",
         nav: "attributions.html",
     },
 };
 
 const NAV = [
-    { href: "works.html", label: "Corpus" },
+    {
+        href: "works.html",
+        label: "Corpus",
+        children: [
+            {
+                label: "Hinduism",
+                href: "works.html#hinduism",
+                children: [
+                    { href: "works.html#s-shruti", label: "Śruti" },
+                    { href: "works.html#s-vedanga", label: "Vedāṅga" },
+                    { href: "works.html#s-itihasa", label: "Itihāsa" },
+                    { href: "works.html#s-purana", label: "Purāṇa" },
+                    { href: "works.html#s-dharmashastra", label: "Dharmaśāstra" },
+                    { href: "works.html#s-darshana", label: "Darśana" },
+                    { href: "works.html#s-agama", label: "Āgama" },
+                    { href: "works.html#s-tamil", label: "In Tamil" },
+                ],
+            },
+            { label: "Buddhism", empty: true },
+            { label: "Jainism", empty: true },
+            {
+                label: "Political texts",
+                href: "works.html#s-political",
+                children: [
+                    { href: "works.html#arthashastra", label: "Arthaśāstra" },
+                ],
+            },
+            { label: "Sikhism", empty: true },
+            {
+                label: "Ancient Indian texts",
+                href: "works.html#s-ancient",
+                children: [
+                    { href: "works.html#kama-sutra", label: "Kāma Sūtra" },
+                    { href: "works.html#gaha-sattasai", label: "Gāhā Sattasaī" },
+                ],
+            },
+        ],
+    },
+    { href: "rigveda/index.html", label: "Ṛgveda" },
     { href: "gita/index.html", label: "Bhagavad Gītā" },
     { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
+    { href: "ramayana/index.html", label: "Rāmāyaṇa" },
+    { href: "upanisad/index.html", label: "Upaniṣads" },
     { href: "family-trees.html", label: "Family Trees" },
     { href: "people.html", label: "Directory" },
     { href: "kali-yuga.html", label: "Kali Yuga Tracker" },
@@ -83,7 +132,7 @@ const NAV = [
 /* How citations are written in the data, and how they read on the page. */
 const SOURCES = {
     MBh: { name: "Mahābhārata", about: "Kisari Mohan Ganguli's English translation (1883–1896): book and section, as numbered there.", href: "https://archive.org/details/TheMahabharataOfKrishna-dwaipayanaVyasa" },
-    VR: { name: "Rāmāyaṇa", about: "Vālmīki's Rāmāyaṇa in Ralph T. H. Griffith's verse translation (1870–1874): book and canto. Griffith covers Book 7 in summary only.", href: "https://archive.org/details/thermyanofvlmkit24869gut" },
+    VR: { name: "Rāmāyaṇa", about: "Vālmīki's Rāmāyaṇa in Ralph T. H. Griffith's verse translation (1870–1874): book and canto. Griffith covers Book 7 in summary only. The numbers are his, from the vulgate; the Rāmāyaṇa reader follows the critical edition, whose sarga and verse numbers differ in places.", href: "https://archive.org/details/thermyanofvlmkit24869gut" },
     BhP: { name: "Bhāgavata Purāṇa", about: "Book, chapter and verse, as numbered in GRETIL's Sanskrit text; each links to the chapter in this site's reader." },
 };
 
@@ -446,7 +495,7 @@ function peopleHTML() {
 /* ---- The works -------------------------------------------------------------- */
 
 function workArticle(w) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : `<span lang="ta">${esc(w.ta)}</span>`;
+    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
     const facts = [w.gloss && `‘${esc(w.gloss)}’`, w.size && esc(w.size)].filter(Boolean).join(" · ");
     const who = (w.people || [])
         .map((r, i) => (i && r.r === "to" ? " " : i ? " · " : "") + `${esc(r.r)} ${plural(r.p.map((id) => whoLink(id)))}`)
@@ -464,7 +513,7 @@ function workArticle(w) {
 }
 
 function workRow(w, head) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : `<span lang="ta">${esc(w.ta)}</span>`;
+    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
     const second = w.veda ?? w.verses ?? "";
     const about = esc(w.about || "") + (w.ref ? ` <a href="#${w.ref}">More above</a>` : "") + (w.see || []).map((s) => ` <a href="${esc(s.href)}">${esc(s.text)}</a>`).join("");
     return `<tr id="${w.id}"><th scope="row">${esc(w.en)} ${name}</th><td>${esc(second)}</td><td>${about}</td></tr>`;
@@ -475,7 +524,7 @@ function worksHTML() {
         .map((s) => `<li><a href="#s-${s.id}"><b>${esc(s.en)}</b> <span>${esc(s.gloss)}</span></a></li>`)
         .join("")}</ul></nav>`;
     const blocks = sections.map((s) => {
-        const name = s.sa ? `<span lang="sa">${esc(s.sa)}</span>` : `<span lang="ta">${esc(s.ta)}</span>`;
+        const name = s.sa ? `<span lang="sa">${esc(s.sa)}</span>` : s.ta ? `<span lang="ta">${esc(s.ta)}</span>` : "";
         const groups = s.groups.map((g) => {
             const title = g.title ? `<h3>${esc(g.title)}</h3>` : "";
             if (g.compact) {
@@ -525,13 +574,30 @@ function seoLines(file, title = PAGES[file].title, description = PAGES[file].des
 
 function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     const up = upFrom(file);
+    const navItem = (n) => {
+        if (!n.children) {
+            return `<li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`;
+        }
+        const submenu = n.children.map((child) => {
+            if (child.empty) {
+                return `<li><span class="menu-empty">${child.label}</span></li>`;
+            }
+            if (child.children) {
+                const nested = child.children.map((item) =>
+                    `<li><a href="${up}${item.href}">${item.label}</a></li>`
+                ).join("");
+                return `<li class="menu-flyout"><a href="${up}${child.href}">${child.label}<span class="menu-arrow" aria-hidden="true">›</span></a><ul>${nested}</ul></li>`;
+            }
+            return `<li><a href="${up}${child.href}">${child.label}</a></li>`;
+        }).join("");
+        return `<li class="menu-dropdown"><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""} aria-haspopup="true">${n.label}</a><ul class="menu-submenu">${submenu}</ul></li>`;
+    };
     return [
         `<header class="top">`,
-        `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span> <span class="brand-sa" lang="sa">वंश</span></a>`,
-        `    <p class="tagline">A Wiki on Hinduism</p>`,
+        `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span></a>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
-        ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
+        ...NAV.map((n) => `            ${navItem(n)}`),
         // a magnifying glass: search.js opens the search panel from it (or on / or
         // Ctrl+K); without the script it is a link to the search page
         `            <li class="menu-search"><a class="search-open" href="${up}search.html" title="Search (/)" aria-label="Search texts and people"${file === "search.html" ? ` aria-current="page"` : ""}><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>`,
@@ -595,7 +661,7 @@ function personPage(id, order) {
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
-    const title = `${p.en} · Vaṃśa`;
+    const title = `${p.en} · Indology 101`;
     const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
     return [
         `<!DOCTYPE html>`,
@@ -688,6 +754,38 @@ for (const [file, html] of Object.entries(bhagavata)) {
         if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
     }
 }
+const ramayana = ramayanaPages({ esc, seoLines, headerLines });
+for (const [file, html] of Object.entries(ramayana)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
+const rigveda = rigvedaPages({ esc, seoLines, headerLines });
+for (const [file, html] of Object.entries(rigveda)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
+const harivamsha = harivamshaPages({ esc, seoLines, headerLines });
+for (const [file, html] of Object.entries(harivamsha)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
+const upanisad = upanisadPages({ esc, seoLines, headerLines });
+for (const [file, html] of Object.entries(upanisad)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {
+        changed++;
+        if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
+    }
+}
 const order = sortedIds();
 const personPages = Object.fromEntries(order.map((id) => [`people/${id}.html`, personPage(id, order)]));
 for (const [file, html] of Object.entries(personPages)) {
@@ -702,7 +800,7 @@ if (fs.existsSync(path.join(root, "people"))) {
 }
 // a page under gita/ that the build no longer makes is stale
 const walkDir = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walkDir(path.join(dir, d.name)) : [path.join(dir, d.name)]));
-for (const [dir, made] of [["gita", gita], ["bhagavata", bhagavata]]) {
+for (const [dir, made] of [["gita", gita], ["bhagavata", bhagavata], ["ramayana", ramayana], ["rigveda", rigveda], ["harivamsha", harivamsha], ["upanisad", upanisad]]) {
     if (!fs.existsSync(path.join(root, dir))) continue;
     for (const f of walkDir(path.join(root, dir))) {
         const rel = path.relative(root, f).split(path.sep).join("/");
@@ -728,10 +826,14 @@ for (const sec of sections) {
 for (const t of trees) searchRows.push(["t", `Family tree: ${t.title}`, "", "", t.intro || "", `family-trees.html#tree-${t.id}`, ""]);
 searchRows.push(...gitaSearchRows());
 searchRows.push(...bhagavataSearchRows());
+searchRows.push(...ramayanaSearchRows());
+searchRows.push(...rigvedaSearchRows());
+searchRows.push(...harivamshaSearchRows());
+searchRows.push(...upanisadSearchRows());
 for (const [file, page] of Object.entries(PAGES)) {
-    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Vaṃśa$/, ""), "", "", page.description, file, ""]);
+    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Indology 101$/, ""), "", "", page.description, file, ""]);
 }
-const searchJSON = JSON.stringify({ about: "Vaṃśa's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
+const searchJSON = JSON.stringify({ about: "Indology 101's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
 const searchPath = path.join(root, "search.json");
 if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== searchJSON) {
     changed++;
@@ -741,7 +843,7 @@ if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== search
 const sitemap = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...[...Object.keys(PAGES), ...Object.keys(gita), ...Object.keys(bhagavata), ...Object.keys(personPages)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
+    ...[...Object.keys(PAGES), ...Object.keys(gita), ...Object.keys(bhagavata), ...Object.keys(ramayana), ...Object.keys(rigveda), ...Object.keys(harivamsha), ...Object.keys(upanisad), ...Object.keys(personPages)].map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`),
     `</urlset>`,
     ``,
 ].join("\n");
@@ -759,6 +861,6 @@ const count = Object.keys(people).length;
 console.log(
     checkMode
         ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} works.`
-        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages, ${Object.keys(bhagavata).length} Bhāgavata pages and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
+        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages, ${Object.keys(bhagavata).length} Bhāgavata pages, ${Object.keys(ramayana).length} Rāmāyaṇa pages, ${Object.keys(rigveda).length} Ṛgveda pages, ${Object.keys(harivamsha).length} Harivaṃśa pages, ${Object.keys(upanisad).length} Upaniṣad pages and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
 );
 if (checkMode && changed) process.exit(1);

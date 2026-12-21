@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.55 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.55 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.55 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “By devotion he knoweth Me in essence, who and what I am; having thus known Me in essence he forthwith entereth into the…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/55">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.55 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.55 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.55 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “By devotion he knoweth Me in essence, who and what I am; having thus known Me in essence he forthwith entereth into the…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/55">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="54.html">← 18.54</a>
 <h1>Bhagavad Gītā <span class="ref">18.55</span> <span class="ref-sa" lang="sa">१८.५५</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="54.html">← 18.54</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="56.html">18.56 →</a></nav>
+<a class="next" rel="next" href="56.html">18.56 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">भक्त्या मामभिजानाति यावान्यश्चास्मि तत्त्वतः ।<br>ततो मां तत्त्वतो ज्ञात्वा विशते तदनन्तरम् ॥</p>
@@ -169,6 +175,30 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, what would come to him then from that devotion once gained? Hence, by way of a corroborating general statement, he says &quot;By devotion&quot;. &quot;How great I am and who I am&quot;, me, the thing meant by &quot;that&quot;, a knower or a devotee of whatever kind &quot;knows&quot; &quot;in truth&quot; by devotion alone, according to my saying &quot;I am to be grasped by devotion alone&quot; [BhP 11.14.11]. Because this is so, therefore the knower under discussion, &quot;then&quot;, by that devotion alone, &quot;after that&quot;, only at the later time following the cessation of knowledge, &quot;having known me, enters me&quot;: he experiences the happiness of sāyujya with me. The sense is: because I am beyond māyā, and because ignorance is māyā, I am to be understood even through knowledge.</p>
+<p>As for the statement in the Nārada Pañcarātra, &quot;Sāṅkhya and yoga, dispassion, austerity and devotion to Keśava: knowledge has just these five limbs&quot;, where devotion is heard of as a modification of knowledge: that is surely some fraction of devotion itself, which is a modification of the pleasure-giving power, entered into knowledge so that knowledge may bear fruit. It enters karma-yoga too, so that action may bear fruit; for without it, action, knowledge, yoga and the rest are said to be mere toil. Because devotion, which is beyond the guṇas, is in reality not a modification of knowledge, which is made of the good guṇa, therefore knowledge is a cause only as the remover of ignorance; but in the knowledge of the thing meant by &quot;that&quot;, the cause is devotion alone.</p>
+<p>Moreover: according to the Smṛti &quot;From sattva knowledge is born&quot; [Gītā 14.17], knowledge born of sattva is sattva itself, and that sattva is spoken of by the word &quot;knowledge&quot;; just so, knowledge arising from devotion is devotion itself, and it is spoken of sometimes by the word &quot;devotion&quot;, sometimes by the word &quot;knowledge&quot;: thus knowledge too is to be seen as of two kinds. There, renouncing the first knowledge, one would attain sāyujya with Brahman by the second knowledge: this is to be understood also by looking to the twenty-fifth chapter of the eleventh book. Here, some seek sāyujya by knowledge alone, without devotion: they, who think themselves knowers and whose only fruit is toil, are utterly condemned. But others, knowing that there is no liberation by knowledge alone without devotion, practise knowledge mixed with devotion; yet, thinking that the Lord is only one with māyā as his limiting adjunct, they consider the Lord's body to be made of the guṇas: they too, even having reached the stage of having ascended to yoga, knowers who think themselves liberated, are condemned. As it was said:</p>
+<p>&quot;From the mouth, arms, thighs and feet of the Person, together with the stages of life, the four classes were born, the brāhmaṇas and the rest, separately by the guṇas.&quot; [BhP 11.5.2]</p>
+<p>&quot;Those who thus do not worship, or who disdain, the Person, the Lord himself, the source of their own being, fall from their station and go down.&quot; [BhP 11.5.3]</p>
+<p>Its meaning: those who do not worship, and those who, though worshipping, disdain, they, though renunciants, their knowledge lost, also fall down. And so it has been said:</p>
+<p>&quot;Others, O lotus-eyed one, who think themselves liberated, their understanding impure because they have cast away feeling for you, having climbed with hardship to the highest place, fall from there downward, having disregarded your feet.&quot; [BhP 10.2.32]</p>
+<p>Here the word &quot;feet&quot; is intended as used out of devotion alone. &quot;Having disregarded your feet&quot;: the very notion that the body is made of the guṇas is disregard of the body. As it was said:</p>
+<p>&quot;Fools disdain me, who have taken on a human body.&quot; [Gītā 9.11]</p>
+<p>But in reality that human body is indeed being, consciousness and bliss. Its being visible comes only from the power of his compassion, which is hard to reason about. As the statement of the Nārāyaṇādhyātma says:</p>
+<p>&quot;Though eternally unmanifest, the Lord is seen through his own power; without it, who could see him, this Lord, the supreme bliss?&quot;</p>
+<p>And thus, though it is established that the Lord's body is made of being, consciousness and bliss, and though there are proofs in more than a thousand statements of Śruti and Smṛti, &quot;Having a form of being, consciousness and bliss, seated at the foot of the wish-fulfilling tree of Śrī Vṛndāvana&quot; [GTU 1.33], &quot;Bearing a body that is the Brahman of sound&quot; and so on, they think, only by looking to the Śruti &quot;Know māyā to be Prakṛti, and the possessor of māyā to be the great Lord&quot; [ŚvetU 4.2], that the Lord too has māyā as his limiting adjunct. But, according to the Śruti adduced as authority in Madhva's commentary, &quot;He is joined with an eternal power that is his own form, called māyā; hence they call the eternal Viṣṇu made of māyā&quot;, in &quot;Know māyā&quot; the word māyā denotes the conscious power that is his own form, not the power made of the three guṇas that is not his own form: this meaning of that Śruti they do not accept. Or else, they do not accept even the meaning: &quot;Know Prakṛti to be Durgā, and the possessor of māyā, the great Lord, to be Śambhu.&quot;</p>
+<p>Hence, through offence against the Lord, even having reached the state of liberation while living, they fall down. As the statement of the Pariśiṣṭa cited in the Vāsanā-bhāṣya says:</p>
+<p>&quot;Even those liberated while living go again to the impressions of saṃsāra, if they offend against the Lord of inconceivable great power.&quot;</p>
+<p>And they, thinking that once the fruit is attained there is, by implication, no further use for the means, at the time of renouncing knowledge give up knowledge, and with it devotion too, which was subordinate there, and falsely imagine that they have direct experience of it. Because, through offence against the Lord's sacred form, devotion vanishes together with knowledge, they never gain devotion again. And since without devotion there is no experience of the thing meant by &quot;that&quot;, they are to be known as men of false samādhi, merely thinking themselves liberated while living. As it was said: &quot;Others, O lotus-eyed one, who think themselves liberated.&quot;</p>
+<p>But those who practise knowledge mixed with devotion, honouring the Lord's form as made of being, consciousness and bliss, gradually, when ignorance and knowledge have ceased, gain supreme devotion. They, liberated while living, are of two kinds. Some, practising devotion for the sake of sāyujya, by that very devotion make the thing meant by &quot;that&quot; directly present, and gain sāyujya in it: they are praised. Others, the greatly fortunate, by the power of a chance association with great and peaceful devotees of the Lord, give up the desire for liberation and, like Śuka and others, immerse themselves only in tasting the sweetness of the rasa of devotion: they are supremely praised. As it was said:</p>
+<p>&quot;Even sages who delight in the self, free from all knots, practise devotion without motive toward Urukrama: such are the qualities of Hari.&quot; [BhP 1.7.10]</p>
+<p>So then, of the four kinds of knowers, two are condemned and fall, and two are praised and cross saṃsāra.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
@@ -176,6 +206,14 @@
 <p>अत्र तत्त्वतोऽभिज्ञाने प्रवेशे च भक्तिरेव हेतुरुक्तो बोध्यः । भक्त्या त्वनन्यया शक्यः इत्य् (गीता ११.५४) आदि पूर्वोक्तेः । तदनन्तरमिति मत्स्वरूपगुणविभूतितात्त्विकानुभवादुत्तरस्मिन्काले इत्यर्थः । यद्वा, परया भक्त्या मां तत्त्वतो ज्ञात्वा ततस्तां भक्तिमादायैव मां विशते । ल्यब्लोपे कर्मणि पञ्चमी । मोक्षेऽपि भक्तिरस्तीत्याह सूत्रकृताप्रायणात्तत्रापि हि दृष्टमिति (व्स् ४.१.१२) आप्रायणादामोक्षात्तत्रापि च मोक्से भक्तिरनुवर्तते इति श्रुतौ दृष्टमिति सूत्रार्थः । भक्त्या विनष्टाविद्यानां भक्त्याः स्वादो विवर्धते सितया नष्टपित्तानां सितास्वादवदिति रहस्यविदः । इत्थं च सनिष्ठानां साधनसाध्यपद्धतिरुक्ता ॥५५॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>What then? He says it with &quot;By devotion&quot;. Me as I am in essential nature and qualities, &quot;and how great I am&quot; in my powers: that me &quot;he knows&quot; truly by supreme devotion to me; he experiences me. &quot;Then&quot;, from that, by reason of supreme devotion to me, &quot;knowing me&quot; as described &quot;in truth&quot;, as I really am, experiencing me, &quot;thereafter&quot;, by that same cause, &quot;he enters me&quot;: he is united with me. In &quot;he enters the city&quot;, only contact with the city is understood, not becoming the city.</p>
+<p>Here it is to be understood that devotion alone is stated as the cause both of knowing in truth and of entering, from what was said earlier, &quot;But by devotion with no other object I can be&quot; [Gītā 11.54] and the rest. &quot;Thereafter&quot; means at a later time than the true experience of my own form, qualities and powers. Or else: having known me in truth by supreme devotion, &quot;then&quot;, taking that very devotion with him, he enters me; the ablative stands for the object, the gerund being elided. The author of the Sūtras says that there is devotion even in liberation: &quot;Up to death; for there too it is seen&quot; [Vs 4.1.12]. The meaning of the sūtra is: &quot;up to death&quot;, up to liberation; and &quot;there too&quot;, in liberation, devotion continues: this &quot;is seen&quot; in the Śruti. Those who know the secret say: &quot;In those whose ignorance has been destroyed by devotion, the taste of devotion grows, as the taste of sugar grows in those whose bile has been destroyed by sugar.&quot; And thus the course of means and goal has been stated for the steadfast.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

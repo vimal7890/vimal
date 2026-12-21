@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.64 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.64 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.64 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Listen thou again to My supreme word, most secret of all; beloved art thou of Me, and steadfast of heart, therefore will I speak for thy…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/64">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.64 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.64 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.64 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Listen thou again to My supreme word, most secret of all; beloved art thou of Me, and steadfast of heart, therefore will I speak for thy…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/64">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="63.html">← 18.63</a>
 <h1>Bhagavad Gītā <span class="ref">18.64</span> <span class="ref-sa" lang="sa">१८.६४</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="63.html">← 18.63</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="65.html">18.65 →</a></nav>
+<a class="next" rel="next" href="65.html">18.65 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">सर्वगुह्यतमं भूयः शृणु मे परमं वचः ।<br>इष्टोऽसि मे दृढमिति ततो वक्ष्यामि ते हितम् ॥</p>
@@ -149,12 +155,28 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>And then, seeing his own dear friend Arjuna, who had set about reflecting on the scripture of the Gītā, of very deep meaning, and had simply fallen silent, the Lord, whose heart, soft as fresh butter, melted with compassion, said: &quot;Dear friend Arjuna, I myself shall tell you the essence of all scripture in eight verses; enough of your trouble in reflecting on this and that&quot;: so he says &quot;Of all&quot;. &quot;Again&quot;: as was said before, at the end of the chapter on the king of knowledge and the king of secrets:</p>
+<p>&quot;Fix your mind on me, be my devotee, sacrifice to me, bow down to me; yoking yourself thus, intent on me, you will come to me alone.&quot; [Gītā 9.34]</p>
+<p>That very thing is &quot;supreme&quot;, the essence even of the scripture of the Gītā, which is the essence of the meaning of all scriptures: &quot;most secret&quot;; the sense is that there is nothing more secret than this anywhere, from any source, in any way at all: it is entire. He gives the reason for telling it again: &quot;You are dear to me&quot;, &quot;firmly&quot;, exceedingly: you are my dear friend; for that very reason I will tell &quot;what is good for you&quot;. The sense is that no one tells a great secret to anyone at all except a friend. And there is also the reading &quot;of firm mind&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
-<p>अथ निरपेक्षाणां साधनसाध्यपद्धतिमुपदेक्स्यन्नादौ तां स्तौति सर्वेति । सर्वेषु गुह्येषु मध्येऽतिशयितं गुह्यमिति सर्वगुह्यतमम् । भूय इति राजविद्याध्याये मन्मना भव इत्यादिना पूर्वमपि ममातिप्रियत्वादन्ते पुनरुच्यमानं शृणु परमं सर्वसारस्यापि गीताशास्त्रस्य सारभूतम् । पुनः कथनेन हेतुः इष्टोऽसीति । त्वं ममेष्टः प्रियतमोऽसि । मद्वाक्यं दृढं निखिलप्रमाणोपेतमिति निश्चिनोष्यतस्ते हितं वक्ष्यामि । तथाप्येतदेवानुष्ठेयमिति भावः ॥६४॥ __________________________________________________________</p>
+<p>अथ निरपेक्षाणां साधनसाध्यपद्धतिमुपदेक्स्यन्नादौ तां स्तौति सर्वेति । सर्वेषु गुह्येषु मध्येऽतिशयितं गुह्यमिति सर्वगुह्यतमम् । भूय इति राजविद्याध्याये मन्मना भव इत्यादिना पूर्वमपि ममातिप्रियत्वादन्ते पुनरुच्यमानं शृणु परमं सर्वसारस्यापि गीताशास्त्रस्य सारभूतम् । पुनः कथनेन हेतुः इष्टोऽसीति । त्वं ममेष्टः प्रियतमोऽसि । मद्वाक्यं दृढं निखिलप्रमाणोपेतमिति निश्चिनोष्यतस्ते हितं वक्ष्यामि । तथाप्येतदेवानुष्ठेयमिति भावः ॥६४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Next, about to teach the course of means and goal for those who need nothing, he first praises it, with &quot;All&quot;. &quot;Most secret of all&quot;: among all secrets, the secret that excels them. &quot;Again&quot;: though it was said before as well, in the chapter on the royal knowledge, with &quot;Be with your mind on me&quot; and the rest, &quot;hear&quot; it, spoken again at the end because you are exceedingly dear to me: &quot;my supreme word&quot;, the essence of the Gītā-śāstra, which is itself the essence of everything. The reason for telling it again is &quot;you are dear&quot;: you are dear to me, most beloved. &quot;Firmly&quot;: you are certain that my word is firm, endowed with every means of valid knowledge; &quot;therefore I will tell&quot; you &quot;what is good for you&quot;. The point is: even so, this alone is to be practised.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

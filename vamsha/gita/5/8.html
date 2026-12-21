@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 5.8 · Vaṃśa</title>
+    <title>Bhagavad Gītā 5.8 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 5.8 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “&quot;I do not anything,&quot; should think the harmonised one, who knoweth the essence of things; seeing, hearing, touching, smelling, eating, moving,…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/5/8">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 5.8 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 5.8 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 5.8 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “&quot;I do not anything,&quot; should think the harmonised one, who knoweth the essence of things; seeing, hearing, touching, smelling, eating, moving,…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/5/8">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="7.html">← 5.7</a>
 <h1>Bhagavad Gītā <span class="ref">5.8</span> <span class="ref-sa" lang="sa">५.८</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="7.html">← 5.7</a><a class="up" href="index.html">Chapter 5</a><a class="next" rel="next" href="9.html">5.9 →</a></nav>
+<a class="next" rel="next" href="9.html">5.9 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">नैव किञ्चित्करोमीति युक्तो मन्येत तत्त्ववित् ।<br>पश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्श्वसन्स्वपन् ॥</p>
@@ -139,6 +145,15 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 5.8–9</p>
+<div class="comm comm-en">
+<p>He explains just this in two verses: &quot;not at all&quot;. While the various activities are being done by the organs of knowledge, the eye and the rest, by the organs of action, speech and the rest, by the different airs, prāṇa and the rest, and by the fourfold inner organ, &quot;holding&quot;, being certain, that &quot;the senses&quot;, the senses and the rest alone, &quot;move among the objects of the senses&quot;, engage with their own respective objects, and not I, &quot;the knower of reality&quot;, who sees the supreme reality, &quot;joined&quot;, with collected mind, &quot;should think&quot;, does think, &quot;I do nothing at all&quot;. Or else: first &quot;joined&quot; by the yoga of works, then, by way of the purification of the inner organ, having become &quot;a knower of reality&quot;, he thinks &quot;I do nothing at all&quot;: this is the connection.</p>
+<p>Here seeing, hearing, touching, smelling and eating, the operations of the five organs of knowledge, eye, ear, skin, nose and tongue, are stated by &quot;seeing, hearing, touching, smelling, eating&quot;. Going belongs to the feet, talking to speech, excreting to the anus and the organ of generation, grasping to the hands: these five operations of the organs of action are stated by &quot;going, talking, excreting, grasping&quot;. &quot;Breathing&quot; stands for the operation of the five, prāṇa and the rest; &quot;opening and closing the eyes&quot;, for that of the five, nāga, kūrma and the rest; &quot;sleeping&quot;, for that of the fourfold inner organ. These two verses have been explained by breaking the order of the reading under the force of the order of the meaning. Because he sees that the Self is no agent in any operation, therefore it was rightly said that even while acting he is not stained. This is the idea.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 5.8–9</p>
@@ -147,6 +162,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 5.8–9</p>
+<div class="comm comm-en">
+<p>He teaches the manner of action by which there is no stain, with &quot;Not at all&quot;. &quot;The yogin&quot;, the yogin of action, even while doing seeing and the rest, &quot;holding&quot; that &quot;the senses move among the objects of the senses&quot;, determining it with his understanding, without conceit, &quot;thinks: I do nothing at all&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 5.8–9</p>
@@ -154,6 +177,14 @@
 <p>शुद्धस्यात्मनोऽधिष्ठानादिपञ्चापेक्षितकर्मकर्तृत्वं नास्तीत्युपदिशति नैवेति । युक्तो निष्कामकर्मी प्राधानिकदेहेन्द्रियादिसंसर्गाद्दर्शनादीनि कर्माणि कुर्वन्नपि तत्त्ववित्विविक्तमात्मतत्त्वमनुभवनिन्द्रियार्थेषु रूपादिषु इन्द्रियाणि चक्षुरादीनि मद्वासनानुगुणपरमात्मप्रेरितानि वर्तन्त इति धारयन्निश्चिन्वन्नहं किंचिदपि न करोमीति मन्यते । पश्यञ्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्निति चक्षुःश्रोत्रत्वग्घ्राणरसनानां ज्ञानेन्द्रियाणां दर्शनश्रवणस्पर्शनाघ्रानाशनानि व्यापाराः । तत्र गमनं पादयोः । प्रलापो वाचः । विसर्गानन्दः पायूपस्थयोः । ग्रहणं हस्तयोरिति बोध्यम् । श्वसन्निति प्राणादीनामुन्मिषन्निमिषन्निति नागादीनां प्राणभेदानाम् । स्वपन्नित्यन्तःकरणानामित्यर्थः क्रमाद्व्याख्येयम् । विज्ञानसुखैकरसस्य ममानादिवासनाहेतुकप्राधानिकदेहादिसम्बन्धनिमित्तं तदीदृशकर्मकर्तृत्वम्, न तु स्वरूपैकनिमित्तमिति मन्यत इत्यर्थः । न स्वरूपप्रयुक्तमात्मनः कर्तृत्वं किंचिदपि नास्तीति शक्यमभिधातुं निर्धारणे मनने च तस्याभिधानात् । तत्तच्च ज्ञानमेव तच्चात्मनो नित्यम् । न हि विज्ञातुर्विज्ञातेर्विपरिलापो विद्यते इति श्रुतेः । तत्सिद्धिश्च हरिणा धर्मभूतेन ज्ञानेन च इत्याहुः ॥८९॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 5.8–9</p>
+<div class="comm comm-en">
+<p>He teaches that the pure self is not the doer of action, which requires the five beginning with the seat, with &quot;Not at all&quot;. &quot;Yoked&quot;, one who does desireless action, even while doing actions such as seeing through contact with a body, senses and the rest made of Pradhāna, &quot;knowing the truth&quot;, experiencing the truth of the self as distinct, &quot;holding&quot;, ascertaining, that &quot;the senses&quot;, the eye and the rest, impelled by the Supreme Self in keeping with my latent impressions, &quot;move among the objects of the senses&quot;, form and the rest, &quot;thinks: I do nothing at all&quot;. &quot;Seeing, hearing, touching, smelling, eating&quot;: seeing, hearing, touching, smelling and eating are the activities of the eye, ear, skin, nose and tongue, the senses of knowledge. Among the rest, going is of the feet; speaking is of speech; release and pleasure are of the anus and the organ of generation; grasping is of the hands: so it is to be understood. &quot;Breathing&quot; is of prāṇa and the rest; &quot;opening and closing the eyes&quot; are of nāga and the rest, the kinds of breath; &quot;sleeping&quot; is of the inner organs: this is the meaning, to be explained in order. The meaning is that he thinks: &quot;My being the doer of such actions, I whose one taste is knowledge and bliss, is occasioned by connection with a body and the rest made of Pradhāna, caused by beginningless latent impressions, and not occasioned by my own nature alone.&quot; It cannot be said that the self has no agency at all prompted by its own nature, since that is stated in his ascertaining and his thinking. And each of these is knowledge itself, and that is eternal in the self, says the Śruti: &quot;For there is no lapse of the knowing of the knower.&quot; And they say that it is accomplished through Hari and through attributive knowledge.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

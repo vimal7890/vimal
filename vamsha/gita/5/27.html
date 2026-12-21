@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 5.27 · Vaṃśa</title>
+    <title>Bhagavad Gītā 5.27 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 5.27 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Having external contacts excluded, and with gaze fixed between the eyebrows; having made equal the outgoing and ingoing breaths moving within the…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/5/27">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 5.27 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 5.27 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 5.27 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Having external contacts excluded, and with gaze fixed between the eyebrows; having made equal the outgoing and ingoing breaths moving within the…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/5/27">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="26.html">← 5.26</a>
 <h1>Bhagavad Gītā <span class="ref">5.27</span> <span class="ref-sa" lang="sa">५.२७</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="26.html">← 5.26</a><a class="up" href="index.html">Chapter 5</a><a class="next" rel="next" href="28.html">5.28 →</a></nav>
+<a class="next" rel="next" href="28.html">5.28 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">स्पर्शान्कृत्वा बहिर्बाह्यांश्चक्षुश्चैवान्तरे भ्रुवोः ।<br>प्राणापानौ समौ कृत्वा नासाभ्यन्तरचारिणौ ॥</p>
@@ -139,6 +145,15 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 5.27–28</p>
+<div class="comm comm-en">
+<p>Before, it was said that for one who has offered his whole being to Īśvara there is, by the yoga of works, purification of the inner organ; then the renunciation of all works; then, for one intent on hearing and the rest, there arises knowledge of reality, the means of liberation. Now, to state at length the yoga of meditation, the inner means of right seeing, which was suggested at &quot;that yogin attains Brahman-nirvāṇa&quot;, the Blessed Lord speaks three verses that stand as sūtras. The whole sixth chapter will stand as the gloss on these. And of these, in two verses yoga is stated in brief, but in the third its fruit, knowledge of the Supreme Self: this is the division.</p>
+<p>&quot;Making outer contacts&quot;, sound and the rest, which, though &quot;outer&quot;, arising outside, have entered within by way of the ear and the rest through modifications of the inner organ taking their respective forms, &quot;outside&quot; again: that is, not producing the modification taking their respective forms, by force of supreme dispassion. This is the meaning. If these were inner, they could not be put outside even by a thousand means, since that would mean breaking their own nature; but the qualification &quot;outer&quot; is used to say that for outer things that have entered within by force of attachment, going outside by dispassion is possible. Having stated dispassion by this, he states practice: &quot;and the eye between the brows&quot;: &quot;making&quot; is carried over. For if the eyes are fully closed, there would be one modification, called sleep, of the nature of dissolution; but if they are opened wide, there would be four modifications of the nature of distraction: valid knowledge, error, discrimination, conceptual construction and memory. But all five modifications are to be restrained; so the eye is set in the middle of the brows, half-closed. Likewise, &quot;making prāṇa and apāna equal&quot;, even, moving within the nostrils, by cutting off their upward and downward motion through retention: he whose &quot;senses, mind and understanding&quot; are &quot;controlled&quot;, restrained, by this means, is such. &quot;Intent on liberation&quot;, dispassionate toward all objects, he should be &quot;a sage&quot;, given to reflection. &quot;Free of desire, fear and anger&quot; was explained at &quot;free of passion, fear and anger&quot;. The renouncer who is &quot;always&quot; such is &quot;liberated&quot; indeed; there is no liberation still to be achieved by him. Or else: he who is such is always liberated, even while living.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 5.27–28</p>
@@ -147,6 +162,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 5.27–28</p>
+<div class="comm comm-en">
+<p>Thus it has been said: through the yoga of desireless action offered to the Lord, purification of the inner organ; from that, knowledge concerning the meaning of the word &quot;you&quot;; then, for the knowledge of the meaning of the word &quot;that&quot;, devotion; and through the knowledge arising from it, which is beyond the guṇas, the experience of Brahman. Now, intending to speak in the sixth chapter of eight-limbed yoga, for one whose inner organ is purified by the yoga of desireless action, as the means to the experience of Brahman and as superior even to the yoga of knowledge, he speaks three verses in the form of its sūtra, with &quot;Contacts&quot;. The external things themselves, sound, touch, form, taste and smell, are denoted by the word &quot;contacts&quot;. Those which, having entered the mind, remain there: &quot;putting&quot; them &quot;outside&quot;, away from the mind: the meaning is, withdrawing the mind from the objects. &quot;And the gaze between the brows&quot;, placing it in the middle: when the eyes are fully closed the mind dissolves into sleep, and when they are open it spreads outward; to avoid both faults, with the eyes half closed, fixing the gaze between the brows, &quot;making equal prāṇa and apāna, which move within the nostrils&quot; in the form of inbreath and outbreath, by checking their upward and downward movement. &quot;Controlled&quot;: he by whom the senses and the rest have been brought under control.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 5.27–28</p>
@@ -154,6 +177,14 @@
 <p>अथ कर्मणा निष्कामेण विशुद्धमनाः समुदितात्मज्ञानस्तद्दर्शनाय समाधिं कुर्यादिति साङ्गं योगं सूचयन्नाह स्पर्शानिति । स्पर्शा शब्दादयो विषयास्ते बाह्या एव स्मृताः सन्तो मनसि प्रविशन्ति । तांस्तत्स्मृतिपरित्यागेन बहिष्कृत्य विषयेभ्यो मनः प्रत्याहृत्येत्यर्थः । भ्रुवोरन्तरे मध्ये चक्षुश्च क्ट्वा नेत्रयोः संनिमीलने निद्रया मनसो लयः । प्रोन्मीलने च बहिस्तस्य प्रसारः स्यात् । तदुभयविनिवृत्तयेऽर्धनिमीलनेन भ्रूमध्ये दृष्टिं निधायेत्यर्थः । तथा नासाभ्यन्तरचारिणौ प्राणापानावूर्ध्वाधोगतिनिरोधेन समौ तुल्यौ कृत्वा कुम्भयित्वेत्यर्थः । एतेनोपायेन यता आत्मावलोकनाय स्थापिता इन्द्रियादयो येन सः । मुनिरात्ममननशीलः । मोक्षपरायणो मोक्षैकप्रयोजनः । अतो विगतेच्छादिः । ईदृशो यः सर्वदा फलकालवत्साधनकालेऽपि मुक्त एव ॥२७२८॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 5.27–28</p>
+<div class="comm comm-en">
+<p>Next, indicating yoga with its limbs, he says that one whose mind is purified by desireless action, in whom knowledge of the self has arisen, should practise samādhi in order to see the self, with &quot;Contacts&quot;. &quot;Contacts&quot; are the objects, sound and the rest; though &quot;external&quot;, when remembered they enter the mind. &quot;Putting them outside&quot; by giving up their remembrance: withdrawing the mind from objects; this is the meaning. &quot;And the eye between the brows&quot;, in the middle, placing it there: when the eyes are closed, the mind dissolves in sleep, and when they are opened wide, it spreads outward; to prevent both, placing the gaze in the middle of the brows by half-closing them; this is the meaning. So too, &quot;making prāṇa and apāna, moving within the nose, equal&quot;, balanced, by checking their upward and downward movement: holding the breath; this is the meaning. He by whom, through this means, &quot;the senses&quot; and the rest &quot;are controlled&quot;, held fixed for the sake of seeing the self. &quot;The sage&quot;: given to reflection on the self. &quot;Intent on liberation&quot;: having liberation as his one aim. Therefore he is &quot;free of desire&quot; and the rest. One who is such is &quot;always&quot;, at the time of practice as at the time of the fruit, &quot;liberated indeed&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

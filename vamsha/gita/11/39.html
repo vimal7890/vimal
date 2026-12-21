@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 11.39 · Vaṃśa</title>
+    <title>Bhagavad Gītā 11.39 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 11.39 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Thou art Vâyu and Yama, Agni, moon, Varuna, Father, Grandsire of all; Hail, hail to Thee! a thousand times all hail! Hail unto Thee! again, again all…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/11/39">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 11.39 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 11.39 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 11.39 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Thou art Vâyu and Yama, Agni, moon, Varuna, Father, Grandsire of all; Hail, hail to Thee! a thousand times all hail! Hail unto Thee! again, again all…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/11/39">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,16 +57,19 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="38.html">← 11.38</a>
 <h1>Bhagavad Gītā <span class="ref">11.39</span> <span class="ref-sa" lang="sa">११.३९</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="38.html">← 11.38</a><a class="up" href="index.html">Chapter 11</a><a class="next" rel="next" href="40.html">11.40 →</a></nav>
+<a class="next" rel="next" href="40.html">11.40 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">वायुर्यमोऽग्निर्वरुणः शशाङ्कः प्रजापतिस्त्वं प्रपितामहश्च ।<br>नमो नमस्तेऽस्तु सहस्रकृत्वः पुनश्च भूयोऽपि नमो नमस्ते ॥</p>
@@ -131,6 +137,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Vāyu, Yama, Agni, Varuṇa, the hare-marked moon&quot;: this is an indication of the sun and the rest too. &quot;Prajāpati&quot;: Virāj and Hiraṇyagarbha. &quot;And the great-grandfather&quot;, the father even of the grandfather, Hiraṇyagarbha, are you. Since, being thus the Self of all the gods, you alone are to be saluted by all, therefore from me too, wretched as I am, &quot;salutation, salutation be to you a thousand times, and again&quot;, once more, &quot;salutation, salutation to you&quot;. By this repetition of salutations is suggested the absence of the sense of &quot;enough&quot; in salutations, through the excess of devotion and faith.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="none">No comment on this verse in GRETIL's text.</p>
@@ -142,6 +155,13 @@
 <p>अतः सर्वशब्दवाच्यस्त्वमित्याह वायुरिति । सर्वदेवोपलक्षणं वाय्वादिसर्वदेवरूपस्त्वं प्रजापतिश्चतुरास्यः पितामहस्त्वं तत्पितृत्वात्प्रपितामहस्त्वं भवसि कङ्कणादिषु कनकस्येव चिदचिच्छक्तिमतस्तव कारणस्य वाय्वादिषु व्याप्तेस्तत्तत्सर्वरूपस्त्वमतः सर्वनमस्योऽसीति मया त्वं नमस्यसे इत्याह नमो नमः ॥३९॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Hence you are what all words denote; this he says with &quot;Vāyu&quot;. This implies all the gods: you are in the form of all the gods, Vāyu and the rest. &quot;Prajāpati&quot;, the four-faced one, is the grandfather; being his father, you are &quot;the great-grandfather&quot;. As gold pervades bracelets and the rest, so you, the cause, possessed of the conscious and non-conscious powers, pervade Vāyu and the rest; therefore you are of the form of each and all of them, and hence you are to be bowed to by all; so you are bowed to by me: this he says with &quot;Salutation, salutation&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

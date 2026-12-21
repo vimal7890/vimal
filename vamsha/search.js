@@ -1,15 +1,16 @@
-/* Vaṃśa's search: the magnifying glass at the end of the menu on every page,
+/* Indology 101's search: the magnifying glass at the end of the menu on every page,
    which opens the search panel (so do / and Ctrl+K or ⌘K), and the results on
    search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
-   Bheeshma), typed in Devanagari, or, when nothing matches, one letter off. */
+   Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
+   Reference shortcuts resolve verses such as "rv 3.62.10" and "hv 1.1". */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, g: 6 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, g: 10 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -128,6 +129,42 @@
                 verse.name = name + '.' + (+ref[3]);
                 verse.url = chap.url + '#v' + (+ref[3]);
                 hits = [{ it: verse, s: 200 }].concat(hits.filter(function (h) { return h.it !== chap; }));
+            }
+        }
+        // ramayana 1.1.1 (or rm 1.1.1) goes straight to that verse of the Rāmāyaṇa
+        var rref = /^(?:ramayana|valmiki\s+ramayana|rm)\s*(\d{1,2})\.(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (rref) {
+            var rname = 'Rāmāyaṇa ' + (+rref[1]) + '.' + (+rref[2]);
+            var rsarga = items.filter(function (it) { return it.kind === 'r' && it.name === rname; })[0];
+            if (rsarga) {
+                var rverse = {}; for (var rk in rsarga) rverse[rk] = rsarga[rk];
+                rverse.name = rname + '.' + (+rref[3]);
+                rverse.url = rsarga.url + '#v' + (+rref[3]);
+                hits = [{ it: rverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== rsarga; }));
+            }
+        }
+        // rigveda 3.62.10 (or rv 3.62.10) goes straight to that verse of the Ṛgveda
+        var qref = /^(?:rigveda|rgveda|rv)\s*(\d{1,2})\.(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (qref) {
+            var qname = 'Ṛgveda ' + (+qref[1]) + '.' + (+qref[2]);
+            var qsukta = items.filter(function (it) { return it.kind === 'q' && it.name === qname; })[0];
+            if (qsukta) {
+                var qverse = {}; for (var qk in qsukta) qverse[qk] = qsukta[qk];
+                qverse.name = qname + '.' + (+qref[3]);
+                qverse.url = qsukta.url + '#v' + (+qref[3]);
+                hits = [{ it: qverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== qsukta; }));
+            }
+        }
+        // harivamsha 1.1 (or hv 1.1) goes straight to the critical-edition verse
+        var href = /^(?:harivamsha|harivamsa|hv)\s*(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (href) {
+            var hname = 'Harivaṃśa ' + (+href[1]);
+            var hchapter = items.filter(function (it) { return it.kind === 'h' && it.name === hname; })[0];
+            if (hchapter) {
+                var hver = {}; for (var hk in hchapter) hver[hk] = hchapter[hk];
+                hver.name = hname + '.' + (+href[2]);
+                hver.url = hchapter.url + '#v' + (+href[2]);
+                hits = [{ it: hver, s: 200 }].concat(hits.filter(function (h) { return h.it !== hchapter; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };

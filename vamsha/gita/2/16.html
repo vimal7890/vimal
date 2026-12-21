@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.16 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.16 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.16 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The unreal hath no being; the real never ceaseth to be; the truth about both hath been perceived by the seers of the essence of…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/16">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.16 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.16 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.16 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The unreal hath no being; the real never ceaseth to be; the truth about both hath been perceived by the seers of the essence of…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/16">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="15.html">← 2.15</a>
 <h1>Bhagavad Gītā <span class="ref">2.16</span> <span class="ref-sa" lang="sa">२.१६</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="15.html">← 2.15</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="17.html">2.17 →</a></nav>
+<a class="next" rel="next" href="17.html">2.17 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">नासतो विद्यते भावो नाभावो विद्यते सतः ।<br>उभयोरपि दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ॥</p>
@@ -174,12 +180,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>And this was said for those who have not risen to the state of discrimination. But in truth, according to the Śruti &quot;For this person is unattached&quot;, the individual soul has no connection at all with the gross and subtle bodies, or with their properties, grief, delusion and the rest, because that connection is imagined by ignorance. So he says &quot;Not&quot;. &quot;Of the unreal&quot;: of grief, delusion and the rest, which do not exist in the self, the soul, because they are properties of the non-self, and of the body which is their substrate, there is no &quot;being&quot;, no existence. Likewise &quot;of the real&quot;, of the individual soul, which is real in nature, there is no &quot;non-being&quot;, no destruction. Therefore &quot;the conclusion&quot;, the determination, &quot;about both of these&quot;, the unreal and the real, &quot;has been seen&quot;. So in the individual souls, Bhīṣma and the rest and you and the rest, which, being real, do not perish, there are no body, no bodily properties, no discernment, grief, delusion or the rest at all. How will Bhīṣma and the others perish? Or how can you grieve for them? This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>तदेवं भगवता पार्थस्यास्थानाशोचित्वेन तत्पाण्डित्यमाक्षिप्तम् । शोकहरं च स्वोपासनमेव तच्चोपासोपासकभेदघटितमित्युपास्याज्जीवांशिनः स्वस्मादुपासकानां जीवांशानां तात्त्विकं द्वैतमुपदिष्टम् । अथ यदात्मतत्त्वेन तु ब्रह्मतत्त्वं दीपोपमेनेह युक्तः प्रपश्येत् [श्वेतु २.१५] इत्यादावंशस्वरूपज्ञानस्यांशिस्वरूपज्ञानोपयोगित्वश्रवणात्तदादौ सनिष्ठादीन्सर्वान्प्रत्यविशेषेणोपदेश्यं तच्च देहात्मनोर्वैधर्म्यधियमन्तरा न स्यादिति तद्वैधर्म्यबोधायारभ्यते नासत इत्यादिभिः । असतः परिणामिनो देहादेर्भावोऽपरिणामित्वं न विद्यते । सतोऽ परिणामिन आत्मनस्त्वभावः परिणामित्वं न विद्यते । देहात्मानौ परिणामापरिणामस्वभावौ भवतः । एवमुभयोरसत्सच्छब्दितयोर्देहात्मनोरन्तो निर्णयस्तत्त्वदर्शिभिस्तदुभयस्वभाववेदिभिः पुरुषैर्दृष्टोऽनुभूतः । अत्रासच्छब्देन विनश्वरं देहादि जडं सच्छब्देन त्वविनश्वरमात्मचैतन्यमुच्यते । एवमेव श्रीविष्णुपुराणेऽपि निर्णीतं दृष्टं ज्योतींषि विष्णुर्भुवनानि विष्णुर् [विप् २.१२.३८] इत्युपक्रम्य यदस्ति यन्नास्ति च विप्रवर्य [?] इत्यस्ति । नास्तिशब्दवाच्ययोश्चेतनजडयोस्तथात्वं वस्त्वस्ति किं कुत्रद्चिदित्यादिभिर्निरूपितः । तत्र नास्ति शब्दवाच्यं जडम् । अस्तिशब्दवात्यं तु चैतन्यमिति स्वयमेव विवृतम् । यत्तु सत्कार्यवादस्थापनायै तत्पद्यमित्याहुस्तन्निरवधानं देहात्मस्वभावानभिज्ञानमोहितं प्रति तन्मोहविनिवृत्तये तत्स्वभावाभिज्ञापनस्य प्रकृतत्वात् ॥१६॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Thus the Lord has censured Pārtha's learning for his grieving where grief is out of place. And what takes away grief is only worship of himself, and that is made up of the difference between the worshipped and the worshipper; so he has taught the real duality between himself, the worshipped, the whole of which the souls are parts, and the worshippers, the souls, his parts. Now, since in passages such as &quot;When the yogin, by the truth of the self, as by a lamp, sees here the truth of Brahman&quot; [ŚvetU 2.15] knowledge of the essential nature of the part is heard to serve knowledge of the essential nature of the whole, that must first be taught to all, the steadfast and the rest, without distinction; and that cannot be without understanding the difference in nature between body and self; so, to make that difference known, he begins with &quot;Of the unreal&quot; and the rest. &quot;Of the unreal&quot;, the changing body and the rest, there &quot;is no being&quot;, no unchangingness; &quot;of the real&quot;, the unchanging self, there &quot;is no non-being&quot;, no changingness. Body and self are of changing and of unchanging nature. Thus &quot;the end&quot;, the conclusion, about &quot;both&quot;, body and self, termed unreal and real, &quot;has been seen&quot;, experienced, &quot;by the seers of truth&quot;, the men who know the nature of both. Here by the word &quot;unreal&quot; is meant the perishable, insentient body and the rest, and by the word &quot;real&quot; the imperishable consciousness of the self. Just so it is determined in the Śrī Viṣṇu Purāṇa too: beginning &quot;The lights are Viṣṇu, the worlds are Viṣṇu&quot; [ViP 2.12.38], there is &quot;What is and what is not, best of brahmins&quot; [?]. That the conscious and the insentient, denoted by the words &quot;is&quot; and &quot;is not&quot;, are such is set out in verses such as &quot;Is there any thing anywhere&quot;. There it is explained by the text itself that what is denoted by the word &quot;is not&quot; is the insentient, and what is denoted by the word &quot;is&quot; is consciousness. As for what some say, that this verse is for establishing the doctrine that the effect exists before its production, that is careless, since the subject in hand is making known the nature of body and self to one deluded by ignorance of that nature, to remove that delusion.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

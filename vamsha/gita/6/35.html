@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 6.35 · Vaṃśa</title>
+    <title>Bhagavad Gītā 6.35 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 6.35 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Without doubt, O mighty-armed, the mind is hard to curb and restless; but it may be curbed by constant practice and by…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/6/35">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 6.35 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 6.35 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 6.35 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Without doubt, O mighty-armed, the mind is hard to curb and restless; but it may be curbed by constant practice and by…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/6/35">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="34.html">← 6.34</a>
 <h1>Bhagavad Gītā <span class="ref">6.35</span> <span class="ref-sa" lang="sa">६.३५</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="34.html">← 6.34</a><a class="up" href="index.html">Chapter 6</a><a class="next" rel="next" href="36.html">6.36 →</a></nav>
+<a class="next" rel="next" href="36.html">6.36 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="speaker" lang="sa">श्रीभगवानुवाच</p>
@@ -155,6 +161,29 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Answering this objection, the Blessed Lord said: &quot;without doubt&quot;. &quot;The working of your mind is rightly known to you; you will be able to restrain the mind&quot;: thus with satisfaction he addresses him, &quot;O mighty-armed&quot;. He whose arms are mighty, having traded blows even with Mahādeva himself: thus he indicates his unsurpassed excellence. Owing to the strength of prārabdha karma, the mind is &quot;hard to restrain&quot; for one whose self is not controlled: impossible to restrain even with pains. This is said by gathering into one the three qualifiers &quot;turbulent&quot;, &quot;strong&quot; and &quot;firm&quot;. The mind is &quot;restless&quot;, fickle by nature: &quot;without doubt&quot;, there is no doubt at all here; what you say is true indeed. This is the meaning. Even though this is so, by one whose self is controlled, the yogin whose only means is samādhi, that mind &quot;is held&quot; &quot;by practice and by dispassion&quot;: it is restrained, made void of all modifications. This is the meaning. The word &quot;but&quot; is to show the difference between the restrainer, whose self is controlled, and the one who does not restrain, whose self is not controlled. The word &quot;and&quot; is to convey that practice and dispassion are combined in restraining the mind. By &quot;O son of Kuntī&quot; he reassures him by indicating the bond of affection: &quot;You are the son of my father's sister; I must surely make you happy.&quot; Here the first half says that forcible restraint of the mind is not possible, but the second half that gradual restraint is possible.</p>
+<p>For the restraint of the mind is of two kinds: by force and gradually. Of these, the organs of knowledge, the eye, the ear and the rest, and the organs of action, speech, the hands and the rest, are restrained by force merely by blocking their physical seats. On their example the deluded man falls into the error: &quot;I will restrain the mind too by force.&quot; But it cannot be restrained in that way, since its seat, the lotus of the heart, cannot be blocked. And for this very reason only gradual restraint is fitting. This the venerable Vasiṣṭha states:</p>
+<p>&quot;Even by one who knows the mind, sitting down again and again, time after time, the mind cannot be conquered without a blameless means,</p>
+<p>&quot;just as a vicious elephant in rut cannot without a goad. The attainment of knowledge of the Self, and association with the good,</p>
+<p>&quot;giving up latent impressions, and stopping the movement of the vital breath: these are the means, strong indeed, for conquering the mind.</p>
+<p>&quot;Those who, when these means are at hand, restrain the mind by force, throw away the lamp and strike at darkness with lampblack.&quot;</p>
+<p>In gradual restraint, the attainment of knowledge of the Self is one means. For it teaches the falsity of the seen, and that the reality which is the seer is ultimately real, supreme bliss and self-luminous. And when that is so, this mind, having understood this about its own objects, subsides of itself like a fire without fuel. For one who, even when taught the truth, does not understand it rightly, or who forgets it, association with the good is the means; for the good teach again and again, and remind. For one who, afflicted by bad latent impressions such as pride of learning, cannot bring himself to follow the good, giving up latent impressions by the discrimination stated before is the means. For one who, because of the excessive strength of his latent impressions, cannot give them up, stopping the movement of the vital breath is the means: since the movement of breath and latent impressions are what drive the mind, when they are stopped the mind's peace follows. This the same Vasiṣṭha states:</p>
+<p>&quot;The two seeds of the tree of the mind are the movement of breath and latent impressions; and when one of the two has waned, both quickly perish.</p>
+<p>&quot;By firm practice of breath control, by the means given by the teacher, and by the discipline of posture and eating, the movement of breath is stopped.</p>
+<p>&quot;Through conducting affairs without attachment, through avoiding the contemplation of worldly existence, through seeing that the body perishes, latent impression does not set to work.</p>
+<p>&quot;By giving up latent impressions the mind goes to mindlessness, and also by stopping the movement of breath: do as you wish.</p>
+<p>&quot;This much alone, I think, is the form of the mind, O Rāghava: the conceiving of a thing, within, as real, and with relish.</p>
+<p>&quot;When nothing at all is conceived, whether in the form of something to be rejected or something to be taken up, and one remains having given up everything, then the mind does not arise.</p>
+<p>&quot;When, through being free of latent impressions, the mind constantly does not think, then mindlessness rises, which grants the state of the Supreme Self.&quot;</p>
+<p>Here the means come down to two only: practice, for stopping the movement of breath, and dispassion, for giving up latent impressions. Association with the good and the attainment of knowledge of the Self, being otherwise accounted for as bringing about practice and dispassion, are included within those two. For this very reason the Lord named only the two: &quot;by practice and by dispassion&quot;. For this very reason the venerable Patañjali made the sūtra: &quot;Their restraint is by practice and dispassion&quot; [YogaS 1.12]. Of the modifications stated before, fivefold in the form of valid cognition, error, conceptualization, sleep and memory, endless, the afflicted ones, as demonic, and the unafflicted ones too, as divine: of all of them, the restraint, the transformation called subsiding, like a fire without fuel, comes about by practice and dispassion combined. This is said in the Yoga-Bhāṣya: &quot;The river called the mind flows both ways: it flows to the good, and it flows to evil. Of these, the one that inclines toward isolation and slopes down to discrimination flows to the good; but the one that slopes down to non-discrimination and inclines toward saṃsāra flows to evil. Of these, by dispassion the stream toward objects is made barren, and by the practice of the sight of discrimination the stream of the good is opened. Thus the restraint of the modifications of the mind depends on both.&quot; The words &quot;inclines toward&quot; (prāgbhāra) and &quot;slopes down&quot; (nimna) are explained at &quot;Then the mind slopes down to discrimination and inclines toward isolation&quot;. Just as the current of a river, possessed of violent speed, is checked by building a dam, and by leading off a channel another current is produced running sideways toward the field, so by dispassion the current of the river of the mind toward objects is checked, and by the practice of samādhi a calm flow is brought about. Thus, because the channels differ, there is only combination; for if there were one channel, there would be an option, as between rice and barley.</p>
+<p>Practice, in the sense of repetition, is possible for things in the form of acts, such as repeating mantras or meditating on a deity; but what practice can there be of samādhi, which is the cessation of all activity? To remove this doubt he gave the sūtra on practice: &quot;Of these, practice is effort toward steadiness&quot; [YogaS 1.13]. There, steadiness is the motionlessness, in the form of a calm flow, of the mind without modifications, in the seer abiding in its own form, the pure Self that is consciousness; effort toward that is mental zeal, of the kind: &quot;I will restrain in every way the mind, which by its natural restlessness tends to flow outward.&quot; That, being repeated, is called practice. &quot;But it becomes firmly grounded when cultivated for a long time, without interruption, and with devotion&quot; [YogaS 1.14]: cultivated for a long time, without weariness; cultivated without interruption, by the absence of breaks; and cultivated with devotion, that is, with abundant faith: that practice becomes firmly grounded, unable to be shaken by latent impressions of the pleasure of objects. If it is not for a long time, or, even if it is for a long time, it is cultivated with breaks again and again, and without abundant faith, then, if dissolution, distraction, impurity and the savouring of pleasure are not avoided, the practice, through the strength of the impressions of emergence, would not be firmly grounded and would not bear fruit: that is why the three are mentioned.</p>
+<p>Dispassion is of two kinds, lower and higher. The lower is fourfold, by the distinction of what are called &quot;striving&quot;, &quot;discerning&quot;, &quot;one sense&quot; and &quot;mastery&quot;. Of these, wishing to state that each later stage is gained by mastering the earlier, he gave the sūtra on the fourth alone: &quot;Dispassion is the consciousness of mastery in one who is free of thirst for objects seen and heard of&quot; [YogaS 1.15]. Women, food, drink, lordship and the like are seen objects; heaven, the bodiless state, absorption into Prakṛti and the like are objects &quot;heard of&quot;, as being Vedic. While thirst for both kinds still exists, the three beginning with striving arise according to the gradation of discrimination. Striving is the effort: &quot;I will learn from teacher and scripture what in this world is essential and what is inessential.&quot; Discerning is distinguishing, like a physician, among the faults formerly present in one's own mind, by the discrimination being practised: &quot;These have been ripened; these remain.&quot; One sense is the abiding of thirst in the mind as mere eagerness, even though, by understanding that engagement with objects seen and heard of is of the nature of pain, it no longer produces activity of the outer senses. Dispassion called mastery is complete thirstlessness, through the absence of thirst even in the mind: a modification of the mind opposed to thirst, in the form of the serenity of knowledge. It is the inner means of samādhi with distinct cognition, but the outer means of samādhi without distinct cognition. The inner means of the latter is the higher dispassion. That he gave in the sūtra: &quot;That is higher: thirstlessness for the guṇas, from the discernment of the Puruṣa&quot; [YogaS 1.16]. By skill in samādhi with distinct cognition there arises the discernment, the direct realization, of the Puruṣa as distinct from Pradhāna, which is made of the three guṇas. And then the thirstlessness that arises toward all the dealings of the three guṇas without remainder: that is the higher, the best, dispassion, which is of the nature of a result. And from the ripening of the stilling of the mind, whose cause is the maturing of that, isolation follows without delay.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
@@ -162,12 +191,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Accepting the point stated, he resolves it with &quot;Without doubt&quot;. What you have said is true; but just as even a strong disease does subside in the course of a long time through taking the medicine that cures it, in the manner prescribed by a good physician, practised again and again, so the mind, though hard to restrain, &quot;is held&quot;, can be brought under one's own control, &quot;by practice&quot;, by repeated cultivation of the yoga of meditation on the Supreme Lord in the manner taught by a good guru, &quot;and by dispassion&quot;, by non-attachment to sense objects: this is the meaning. And so the sūtra of Patañjali: &quot;Their restraint is by practice and dispassion&quot; [YogaS 1.12]. &quot;O mighty-armed&quot;: in battle even great heroes are conquered by you, and even he who holds the Pināka in his hand was brought under control; but what of that? Only if the chief warrior named Mind, the crest-jewel of great heroes, can be conquered by the use of the great weapon of yoga, is there mighty-armedness indeed. This is the sense. &quot;O son of Kuntī&quot;: do not fear in this. Help must be given by me to you, the son of my father's sister Kuntī. This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>उक्तमर्थम्स्वीकृत्य भगवानुवाच अशंशयमिति । तथापि स्वप्रकाशसुखैकतानत्वात्मगुणाभिमुख्याभ्यासेनात्मव्यतिरिक्तेषु विषयेषु दोषदृष्टिजनितेन वैराग्येण च मनो निग्रहीतुं शक्यते । तथा चात्मानन्दास्वाधाभ्यासेन लयप्रतिबन्धाद्विषयवैतृष्ण्येन च विक्षेपप्रतिबन्धान्निवृत्तचापल्यं मनः सुग्रहं यथा सदौषधसेवया सद्वैद्यप्रयुक्तप्रकारया मुहुरभ्यस्तया यथा चिरकालेन शाम्यत्येव, तथा दुर्निग्रहमपि मनोऽभ्यासेन सद्गुरूपदिष्टप्रकारेण परमेश्वरध्यानयोगस्य मुहुरनुशीलनेन वैराग्येण विषयेष्वनासङ्गेन च गृह्यते स्वहस्तवशीकर्तुं शक्यत इत्यर्थः । तथा च पातञ्जलसूत्रम् - अभ्यासवैराग्याभ्यां तन्निरोधः [योगस् १.१२] इति । महाबाहो इति सङ्ग्रामे त्वया यन्महावीरा अपि विजीयन्ते, स च पिनाकपाणिरपि वशीकृतस्तेनापि किम् ? यदि महावीरशिरोमणिर्मनो नामा प्राधानिको भटो महायोगास्त्रप्रयोगेण जेतुं शक्यते, तदैव महाबाहुतेति भावः । हे कौन्तेयेति तत्र त्वं मा भैषीः । मत्पितुः स्वसुः कुन्त्याः पुत्रे त्वयि मया साहाय्यं विधेयमिति भावः ॥३५॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Accepting the point made, the Blessed Lord said &quot;Without doubt&quot;. Even so, the mind can be restrained by practice, by turning toward the qualities of the self, such as its being absorbed solely in self-luminous happiness, and by dispassion born of seeing faults in objects other than the self. And so, once its fickleness has ceased, since dissolution is blocked by the practice of tasting the bliss of the self and scattering is blocked by indifference to objects, the mind is easy to hold. Just as a disease is surely calmed in time by taking good medicine in the way prescribed by a good physician, repeated again and again, so the mind, though hard to restrain, &quot;is held&quot;, can be brought under one's own hand, &quot;by practice&quot;, by repeatedly cultivating the yoga of meditation on the Supreme Lord in the way taught by a true guru, &quot;and by dispassion&quot;, by non-attachment to objects; this is the meaning. And so says the sūtra of Patañjali: &quot;Its restraint is by practice and dispassion&quot; [YogaS 1.12]. &quot;Mighty-armed&quot;: in battle even great heroes are conquered by you, and even he who holds the Pināka was overcome by you; but what of that? If the warrior made of Pradhāna named the mind, the crest-jewel of great heroes, can be conquered by using the great weapon of yoga, only then are you truly mighty-armed: this is the thought. &quot;O Kaunteya&quot;: do not fear in that. The thought is: help must be given by me to you, the son of Kuntī, my father's sister.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

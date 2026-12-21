@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## What this is
 
-Vaṃśa: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
+Indology 101: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
 site of its own inside the vimal.my repository (vimal7890/vimal), in the
 `vamsha/` folder, and GitHub Pages serves it at https://vimal.my/vamsha/ with
 the rest of vimal.my. It has its own build, styles, header and sitemap;
@@ -25,8 +25,9 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Family Trees, Directory, Kali
-Yuga Tracker, Attributions, then the search glass. Pages have no footer:
+reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Harivaṃśa, Upaniṣads,
+Family Trees, Directory, Kali Yuga Tracker, Attributions, then the search
+glass. Pages have no footer:
 Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
@@ -36,6 +37,11 @@ node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
+node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
+node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
+node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
+node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
+node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
 ```
 
 ## Publishing
@@ -63,7 +69,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the Gītā reader.
+  `seo` and `header` blocks on every page, and writes the six readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -73,6 +79,9 @@ included.
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
+  If a commentator has no passage on a verse (or no English there), that
+  checkbox is disabled and greyed out, with "Not available for this verse" on
+  hover, and `gita.js` keeps it out of the remembered choice.
   The commentaries "in English" ("Śaṅkara, in English" and so on) are a
   translation made for the site by Claude (an AI model), one file per
   commentary, `data/gita/<key>-en.json`, keyed chapter.from-to like
@@ -113,6 +122,62 @@ included.
   sources and generated word timings. The optional
   `scripts/align-bhagavata-audio.py` creates timing data offline and requires
   separate Python/NeMo dependencies; the site build does not.
+- `ramayana/` (generated, do not edit): the Rāmāyaṇa reader, written by
+  `scripts/ramayana.mjs`: `ramayana/index.html`, a page per kāṇḍa
+  (`ramayana/<k>/index.html`) and a page per sarga (`ramayana/<k>/<s>.html`,
+  606 of them). A sarga page has every verse, anchored `#v<n>`, in Sanskrit
+  and transliteration; "Choose what to show" and the kāṇḍa, sarga and verse
+  menus are handled by `ramayana.js`, which remembers the choice under its own
+  key. The numbering is the Baroda critical edition's, which differs in places
+  from Griffith's (vulgate) numbering used by the family-tree citations. No
+  English translation or recording yet.
+- `data/ramayana/`: `text-N.json` per kāṇḍa, made by
+  `scripts/import-ramayana.mjs` from GRETIL's text (CC BY-NC-SA 4.0). The file
+  is clean (7 kāṇḍas, 606 sargas, 18,761 verses), so no mends are needed; the
+  import stops on a gap, a repeat or a wrong count.
+- `rigveda/` (generated, do not edit): the Ṛgveda-Saṃhitā, with an index,
+  one page per maṇḍala and one per sūkta. Every verse is shown in Devanagari
+  and transliteration with udātta and anudātta accents retained; the maṇḍala,
+  sūkta and verse menus and arrow-key navigation are handled by `rigveda.js`,
+  which remembers the display choice under its own key. The English
+  translation has not been made yet.
+- `data/rigveda/`: `text-N.json` per maṇḍala, made by
+  `scripts/import-rigveda.mjs` from GRETIL's Ṛgveda-Saṃhitā (CC BY-NC-SA 4.0).
+  The import preserves the source's accent marks and stops on a gap, repeat,
+  unexpected order or a changed maṇḍala, sūkta or verse count; no mends are
+  needed.
+- `harivamsha/` (generated, do not edit): the Harivaṃśa, with an index and
+  one page per chapter, in Sanskrit in IAST and Devanagari. Its 118 chapters,
+  6,072 numbered verses and star passages follow GRETIL's Poona critical
+  edition numbering; chapter/verse references such as `HV 1.1` go straight
+  to the verse from search. The English translation has not been made yet;
+  M. N. Dutt's 1897 translation is linked, not reproduced, in Attributions.
+- `data/harivamsha/`: chapter JSON made by `scripts/import-harivamsha.mjs`
+  from GRETIL's `sa_harivaMza.xml` (CC BY-NC-SA 4.0). The importer validates
+  order and counts and corrects seven reference slips only; it preserves the
+  65.28 numbering gap, unusual source IDs and split star-passage order.
+  GRETIL's unresolved copyright notice and the exact corrections are in
+  `attributions.html`.
+- `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
+  `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
+  Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
+  a single part (Īśa, Māṇḍūkya) and a contents page for the others, whose parts
+  (vallī, praśna, adhyāya, prapāṭhaka) are `upanisad/<key>/<n>.html`. A part
+  page is laid out like a Bhāgavata chapter, every passage anchored by its
+  number within the part (`#v3`, or `#v8-7` for khaṇḍa 8, passage 7, with a
+  heading where a khaṇḍa, brāhmaṇa or anuvāka begins), and refs written as the
+  Upaniṣads are cited (Kaṭha 1.2.3, Chāndogya 6.8.7). "Choose what to show"
+  adds Śaṅkara's Sanskrit commentary under each passage, off at first;
+  `upanisad.js` remembers the choice and fills the menus. The Kena, Muṇḍaka,
+  Kauṣītaki and Maitrī are not here: no text with a licence that allows it.
+- `data/upanisad/`: `<key>.json` per Upaniṣad, made by
+  `scripts/import-upanisad.mjs` from GRETIL (CC BY-NC-SA 4.0; the comment at
+  its top lists what it mends), each part with its passages (`l`, lines in
+  IAST; `bh`, Śaṅkara's commentary, one string per paragraph) and, where
+  GRETIL has one, his introduction (`intro`); `<key>-en.json`, the English,
+  made for the site by Claude (an AI model) passage by passage and labelled
+  as such, added with `scripts/merge-upanisad-en.mjs`, which refuses a part
+  whose passages do not match the Sanskrit.
 - `attributions.html`: where everything comes from and on what terms, and what
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
@@ -136,13 +201,15 @@ included.
   ends in a magnifying glass (top right on phones) that opens the search
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
-  also shows results as you type. A number (2.47) finds its verse.
-- `site.css`: tokens (the blue and gold of bhagavad-gita.org), the starfield,
+  also shows results as you type. A number (2.47) finds its verse,
+  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, and `HV 1.1` finds a verse
+  of the Harivaṃśa.
+- `site.css`: tokens (plain black on white, gold borders on the boxes),
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts. Controls share one look: fields are an
   underline (`.field`, `.with-glass` for a search field), and buttons and
   button-like links (pagers, letters, contents, the trees' index) are plain
-  gold words with no outline; boxes are kept for content only.
+  words with no outline; boxes are kept for content only.
 - `trees.js`: zoom, the details panel (it borrows entries from people.html),
   the name finder, and lighting up a person linked to by `#t-`, `#c-` or `#l-`.
 - `kali-yuga.html`: the timer, with its own inline styles and script; see the

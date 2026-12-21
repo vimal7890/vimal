@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 17.5 · Vaṃśa</title>
+    <title>Bhagavad Gītā 17.5 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 17.5 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The men who perform severe austerities, unenjoined by the Scriptures, wedded to vanity and egoism, impelled by the force of their desires and…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/17/5">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 17.5 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 17.5 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 17.5 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The men who perform severe austerities, unenjoined by the Scriptures, wedded to vanity and egoism, impelled by the force of their desires and…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/17/5">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="4.html">← 17.4</a>
 <h1>Bhagavad Gītā <span class="ref">17.5</span> <span class="ref-sa" lang="sa">१७.५</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="4.html">← 17.4</a><a class="up" href="index.html">Chapter 17</a><a class="next" rel="next" href="6.html">17.6 →</a></nav>
+<a class="next" rel="next" href="6.html">17.6 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">अशास्त्रविहितं घोरं तप्यन्ते ये तपो जनाः ।<br>दम्भाहङ्कारसंयुक्ताः कामरागबलान्विताः ॥</p>
@@ -137,6 +143,15 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 17.5–6</p>
+<div class="comm comm-en">
+<p>Thus the standing in sattva and the rest of those who disregard scripture has been determined from their effects. Among them, some, though rājasa and tāmasa, become sāttvika through the ripening of merit from a former life and become qualified for the means of scripture. But those who do not let go of being rājasa and tāmasa, through obstinacy and through the fault of keeping company with the wicked and the like, which comes through the ripening of ill fortune, fall from the path of scripture and, by following a false path, are only sharers in suffering here and hereafter: so he says in two verses.</p>
+<p>&quot;Not enjoined by scripture&quot;: not enjoined by scripture, by the Veda, directly perceived or inferred; or made known by what is not scripture, the scriptures of the Buddha and others; &quot;terrible&quot;, causing pain to others and to oneself: the &quot;people who practise&quot;, perform, &quot;austerity&quot;, climbing on heated stones and the like; &quot;well joined with hypocrisy&quot;, making oneself known as righteous, &quot;and egoism&quot;, the false conceit &quot;I alone am the best&quot; (the completeness of the joining is the inability to separate from them easily); &quot;possessed of the strength of passion for desire&quot;: possessed of strength occasioned by passion for the desired object, the power to endure exceedingly fierce suffering. Or: desire is longing for an object; passion is clinging, in the form of being always absorbed in it; strength is the insistence &quot;I shall certainly accomplish this&quot;: possessed of these. For that very reason, not turning back even when they see violent suffering; &quot;emaciating&quot;, making thin, by useless fasting and the like, &quot;the aggregate of elements abiding in the body&quot;, the collection of elements, earth and the rest, transformed into the form of the aggregate of body and senses; &quot;senseless&quot;, empty of discrimination; &quot;and me&quot;, who abide &quot;within the body&quot; in the form of the enjoyer, they indeed emaciate by emaciating the body that is enjoyed. Or: emaciating me, the Lord, abiding within the body as the inner controller, the witness of the intellect and its modifications, by transgressing my command. &quot;Know them&quot;, averse to all enjoyment in this world and sharers in the lowest course hereafter, fallen from all human goals, &quot;of demonic resolve&quot;, those whose resolve is demonic, of the form of perversion, opposed to the meaning of the Veda, to be asuras, though they appear as men, because they do the work of asuras: know them, in order to avoid them. Since the resolve is demonic, all the modifications of the inner organ preceded by it are demonic. And it should be seen that, since men, who lack the species of asura, are asuras only by their action, it is not said directly &quot;know them to be asuras&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 17.5–6</p>
@@ -145,6 +160,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 17.5–6</p>
+<div class="comm comm-en">
+<p>What you asked, &quot;Those who, casting aside the ordinance of scripture, free of desire and enjoyment, sacrifice with faith: what is their standing?&quot;, hear now the answer to it: so he says, with two verses, &quot;Not enjoined by scripture&quot;. &quot;Terrible&quot;: frightening to living beings. &quot;Perform austerity&quot;: this stands for more; they also perform muttered prayer, sacrifice and the like that are not of scripture. Freedom from acting from desire and being endowed with faith are obtained of themselves. &quot;Joined to hypocrisy and egoism&quot;: because transgressing the ordinance of scripture is impossible without hypocrisy and egoism. &quot;Desire&quot;: longing for one's own freedom from age and death, for kingdom and the like; &quot;passion&quot;: attachment to austerity; &quot;force&quot;: the capacity to perform austerity, like that of Hiraṇyakaśipu and others. &quot;Possessed of&quot; these. &quot;Abiding in the body&quot;: staying in the body as what makes it up. &quot;The assemblage&quot;, the mass, &quot;of the elements&quot;, earth and the rest, &quot;emaciating&quot;, making it thin, and causing pain to &quot;me&quot; and to the soul, which is a portion of me. &quot;Of demonic resolve&quot;: standing in the standing of the asuras alone. This is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 17.5–6</p>
@@ -152,6 +175,14 @@
 <p>वेदबाह्यानां कदाचिदपि दुर्गतेर्निस्तारो नेति पूर्वाध्यायोक्तं दृढयन्नाह अशास्त्रेति द्वाभ्याम् । अशास्त्रेण वेदविरुद्धेन स्वागमेन विहितं घोरं परपीडकं तपो ये तप्यन्ते कुर्वन्ति कामरागो विषयस्पृहा बलं च मया शक्यमेतत्सिद्धैः कर्तुमिति दुराग्रहः शरीरस्थमारम्भकतया शरीरं स्थितं भूतग्रामं पृथिव्यादिसङ्घातं कर्षयन्तो वृथोपवासादिना कृशं कुर्वन्तोऽन्तःशरीरस्थं शरीरमध्यगतान्तर्यामिणं मां चावज्ञया कर्षयन्तोऽचेतसः शास्त्रीयविवेकसंविद्विहीनास्तान्वेदबाह्यानासुरनिश्चयान्निश्चयेनासुरान्विद्धीति पूर्वोक्तानां तेषां दुर्गतिरवर्जनीयैवेति भावः । स्वभावजया श्रद्धया यक्षरक्षःप्रेतादीन्यजतां बलवद्वैदिकसदनुग्रहे सति शास्त्रीयश्रद्धयासुरभावविनाशः स्यादेव । देवान्यजतां तु वस्तुतः सात्त्विकत्वात्तदनुग्रहे सति शास्त्रीया सुलभेति स्थितम् ॥५६॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 17.5–6</p>
+<div class="comm comm-en">
+<p>Confirming what was said in the previous chapter, that there is never any rescue from a bad end for those outside the Veda, he says, with the two verses beginning &quot;Not of scripture&quot;: those who &quot;practise&quot; &quot;austerity&quot; &quot;not enjoined by scripture&quot;, enjoined by their own scriptures opposed to the Veda, &quot;terrible&quot;, tormenting others; with &quot;desire and passion&quot;, longing for objects, &quot;and force&quot;, the stubborn notion &quot;this can be done by me, as by the perfected&quot;; &quot;emaciating&quot; &quot;the aggregate of elements&quot;, the mass of earth and the rest, &quot;abiding in the body&quot;, which abides as constituting the body, making it thin by pointless fasting and the like, &quot;and me&quot; too, &quot;abiding within the body&quot;, the inner controller present in the midst of the body, tormenting me by contempt; &quot;without sense&quot;, lacking the discriminating understanding that comes from scripture: &quot;know them&quot;, those outside the Veda, &quot;as of demonic resolve&quot;, as demons by their resolve. The sense is that a bad end for those described before is unavoidable. For those who worship yakṣas, rākṣasas, ghosts and the rest with faith born of their nature, when there is the strong favour of good Vedic persons, the demonic disposition may well be destroyed by the faith that comes from scripture. But for those who worship the gods, since they are in fact sattvic, when there is such favour the faith that comes from scripture is easy to gain: this is settled.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

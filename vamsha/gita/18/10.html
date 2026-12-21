@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.10 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.10 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.10 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The relinquisher pervaded by purity, intelligent and with doubts cut away, hateth not unpleasurable action nor is attached to…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/10">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.10 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.10 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.10 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The relinquisher pervaded by purity, intelligent and with doubts cut away, hateth not unpleasurable action nor is attached to…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/10">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="9.html">← 18.9</a>
 <h1>Bhagavad Gītā <span class="ref">18.10</span> <span class="ref-sa" lang="sa">१८.१०</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="9.html">← 18.9</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="11.html">18.11 →</a></nav>
+<a class="next" rel="next" href="11.html">18.11 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">न द्वेष्ट्यकुशलं कर्म कुशले नानुषज्जते ।<br>त्यागी सत्त्वसमाविष्टो मेधावी छिन्नसंशयः ॥</p>
@@ -129,7 +135,6 @@
     <h2 id="h-sridhara">Śrīdhara Svāmī <span class="by">Subodhinī</span></h2>
 <div class="comm" lang="sa">
 <p>एवम्भूतसात्त्विकत्यागपरिनिष्ठितस्य लक्षणमाह न द्वेष्टीत्यादि । सत्त्वसमाविष्टः सत्त्वेन संव्याप्तः सात्त्विकत्यागी । अकुशलं दुःखावहं शिशिरे प्रातःस्नानादिकं कर्म न द्वेष्टि । कुशले च सुखकरे कर्मणि निदाघे मध्याह्नस्नानादौ नानुषज्जते प्रीतिं न करोति । तत्र हेतुः मेधावी स्थिरबुद्धिः । यत्र परपरिभवादि महदपि दुःखं सहते स्वर्गादिसुखं च त्यजति तत्र कियदेतत्तात्कालिकं सुखं दुःखं च इत्येवमनुसन्धानवानित्यर्थः । अतएव छिन्नः संशयो मिथ्याज्ञानं दैहिकसुखदुःखयोरुपादित्सापरिजिहीर्षालक्षणं यस्य सः ॥१०॥</p>
-<p>नन्वेवम्भुतात्कर्मफलत्यागाद्वरं सर्वकर्मत्यागः । तथा सति कर्मविक्षेपाभावेन ज्ञाननिष्ठा सुखं सम्पद्यते तत्राह न हीति । देहभृता देहात्माभिमानवता निःशेषेण सर्वाणि कर्माणि त्यक्तुं न हि चाक्यम् । तदुक्तं न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृदित्यादिना । तस्माद्यस्तु कर्माणि कुर्वन्नपि कर्मफलत्यागी स एव मुखस्त्यागीत्यभिधीयते ॥११॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
@@ -137,7 +142,6 @@
     <h2 id="h-sridhara-en">Śrīdhara Svāmī, in English <span class="by">Subodhinī, translated by Claude</span></h2>
 <div class="comm comm-en">
 <p>He states the marks of one fully established in such sāttvic abandonment: &quot;He does not hate&quot;, and so on. &quot;Pervaded by sattva&quot;, filled through with sattva, the sāttvic &quot;abandoner&quot; &quot;does not hate disagreeable action&quot;, that which brings pain, bathing early in the morning in the cold season and the like; &quot;nor is he attached&quot;, does not take pleasure, &quot;in agreeable&quot; action, that which brings happiness, bathing at noon in the hot season and the like. The reason for this: he is &quot;intelligent&quot;, of steady understanding. He reflects thus: &quot;Where one bears even great pain, such as insult from others, and gives up the happiness of heaven and the like, how much does this momentary happiness and pain amount to?&quot; This is the meaning. For that very reason he is one whose &quot;doubt is cut off&quot;, his false knowledge, which consists in the wish to gain the happiness of the body and to avoid its pain.</p>
-<p>But, it may be objected, better than such abandonment of the fruit of action is the abandonment of all action; for then, with no distraction from action, steadfastness in knowledge is easily achieved. To this he says &quot;For not&quot;. &quot;For it is not possible for an embodied one&quot;, one who identifies the self with the body, &quot;to abandon actions entirely&quot;, all of them. That has been stated in the words beginning &quot;For no one ever remains even for a moment without doing action&quot;. Therefore he who, while doing actions, &quot;abandons the fruit of action&quot;, &quot;he&quot; alone &quot;is called&quot; the true &quot;abandoner&quot;.</p>
 </div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
@@ -150,18 +154,29 @@
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
 <p>एवम्भूतसात्त्विकत्यागपरिनिष्ठितस्य लक्षणमाह न द्वेष्टीत्यादि । अकुशलं असुखदं शीते प्रातःस्नानादिकं न द्वेष्टि । कुशले सुखग्रीष्मस्नानादौ ॥१०॥</p>
-<p>इतोऽपि शास्त्रीयं कर्म न त्याज्यमित्याह न हीति । त्यक्तुं न शक्यं न शक्यानि । तदुक्तं न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृदिति ॥११॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He tells the mark of one firmly established in sāttvika tyāga of this kind: &quot;He does not hate&quot; and so on. &quot;Unpleasant&quot;: what gives no pleasure, bathing at dawn in the cold and the like: &quot;he does not hate&quot; it. &quot;In the pleasant&quot;: in bathing in summer, which is pleasant, and the like.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>सात्त्विकत्यागिनो लक्षणमाह द्वेष्टीति । अकुशलं दुःखदं हेमन्तप्रातःस्नानादि न द्वेष्टि । कुशले सुखदे निदाघमध्याह्ने स्नानादौ न सज्जते । यतः सत्त्वसमाविष्टोऽतिधारो मेधावी स्थिरधीश्छिन्नो विहितानि कर्माणि क्लेशानुष्ठितानि ज्ञानं जनयेयुर्न वेत्येवं लक्षणः संशयो येन सः ॥ ईदृशः सात्त्विकत्यागी बोध्यः ॥१०॥</p>
-<p class="q">भ्ग् १८.११<br>न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः ।<br>यस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥११॥</p>
-<p>नन्वीदृशात्फलत्यागात्स्वरूपतः कर्मत्यागो वरीयान्विक्षेपाभावेन ज्ञाननिष्ठा साधकत्वादिति चेत्तत्राह न हीति । देहभृता कर्माण्यशेषतस्त्यक्तुं न हि शक्यं न शक्यानि । यदुक्तं न हि कश्चित्क्षणमपीत्यादि । तस्माद्यः कर्माणि कुर्वन्नेव तत्फलत्यागो, स एव त्यागीत्युच्यते । तथा च सनिष्ठोऽधिकारी कर्तृत्वाभिनिवेशफलेच्छाशून्यो यथाशक्ति सर्वाणि कर्माणि ज्ञानार्थी सन्कुर्यादिति पार्थसारथेर्मतम् ॥११॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>With &quot;Hates&quot; he states the mark of one who relinquishes in the sattvic way. He &quot;does not hate&quot; &quot;the unpleasant&quot;, what gives pain, bathing at dawn in winter and the like; he &quot;is not attached&quot; &quot;to the pleasant&quot;, what gives pleasure, bathing at midday in summer and the like; because he is &quot;pervaded by sattva&quot;, very steadfast, &quot;intelligent&quot;, of steady understanding, &quot;with doubt cut off&quot;: one by whom the doubt has been cut, which has the form &quot;Would enjoined works, performed with hardship, produce knowledge or not?&quot; Such a one is to be understood as one who relinquishes in the sattvic way.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

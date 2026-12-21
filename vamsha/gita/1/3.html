@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 1.3 · Vaṃśa</title>
+    <title>Bhagavad Gītā 1.3 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 1.3 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “&quot;Behold this mighty host of the sons of Pându, O teacher, arrayed by the son of Drupada, thy wise…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/1/3">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 1.3 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 1.3 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 1.3 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “&quot;Behold this mighty host of the sons of Pându, O teacher, arrayed by the son of Drupada, thy wise…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/1/3">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -54,16 +56,19 @@
         </fieldset>
         <fieldset>
             <legend>English commentaries</legend>
-            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-sankara-en" disabled> Śaṅkara, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
-            <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-sankara" disabled> Śaṅkara</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="2.html">← 1.2</a>
 <h1>Bhagavad Gītā <span class="ref">1.3</span> <span class="ref-sa" lang="sa">१.३</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="2.html">← 1.2</a><a class="up" href="index.html">Chapter 1</a><a class="next" rel="next" href="4.html">1.4 →</a></nav>
+<a class="next" rel="next" href="4.html">1.4 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम् ।<br>व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता ॥</p>
@@ -127,12 +133,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;By the son of Drupada&quot;, by Dhṛṣṭadyumna, &quot;your pupil&quot;: though you knew that he was born to kill you, you taught him; this shows your dull wit. &quot;Wise&quot;: though your enemy, he received from you the knowledge of the means of killing you; see his great intelligence even now, at the time of its fruit. This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>तत्तादृशं वचनमाह पश्यैतामित्यादिना । प्रियशिष्येषु युधिष्ठिरादिषु स्नेहातिशयादाचार्यो न युध्येदिति विभाव्य तत्कोपोत्पादनाय तस्मिंस्तदवज्ञां व्यञ्जयन्नाह एतामिति । एतामतिसन्निहितां प्रागल्भ्येनाचार्यमतिशूरं च त्वामविगणय्य स्थितां दृष्ट्वा तदवज्ञां प्रतीहीति, व्यूढां व्यूहरचनया स्थापितां । द्रुपदपुत्रेणेति त्वद्वैरिणा द्रुपदेन त्वद्वधाय धृष्टद्युम्नः पुत्रो यज्ञाग्निकुण्डादुत्पादितोऽस्तीति । तव शिष्येणेति त्वं स्वशत्रुं जानन्नपि धनुर्विद्यामध्यापितवानसीति तव मन्दधीत्वम् । धीमतेति शत्रोस्त्वत्तस्त्वद्वधोपायो गृहीत इति तस्य सुधीत्वम् । त्वदपेक्ष्यकारितैवास्माकमनर्थहेतुरिति ॥३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He states that speech of that kind with &quot;See this&quot; and what follows. Reasoning that the teacher, out of excessive affection for his dear pupils Yudhiṣṭhira and the rest, might not fight, he speaks to rouse his anger, suggesting their contempt for him, with &quot;this&quot;. &quot;This&quot;: seeing it standing very near, boldly disregarding you, the teacher and a great hero, recognise their contempt for you. &quot;Drawn up&quot;, set in battle formation. &quot;By the son of Drupada&quot;: Dhṛṣṭadyumna, a son, was produced from the sacrificial fire-pit by Drupada, your enemy, to kill you. &quot;By your pupil&quot;: knowing him to be your enemy, you still taught him archery; that is your dullness. &quot;Wise&quot;: the enemy has learned from you the means of killing you; that is his cleverness. Our having acted in reliance on you is itself the cause of our misfortune.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

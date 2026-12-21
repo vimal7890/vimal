@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 11.14 · Vaṃśa</title>
+    <title>Bhagavad Gītā 11.14 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 11.14 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Then he, Dhananjaya, overwhelmed with astonishment, his hair upstanding, bowed down his head to the Shining One, and with joined palms…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/11/14">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 11.14 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 11.14 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 11.14 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Then he, Dhananjaya, overwhelmed with astonishment, his hair upstanding, bowed down his head to the Shining One, and with joined palms…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/11/14">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,6 +59,9 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -64,7 +69,7 @@
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="13.html">← 11.13</a>
 <h1>Bhagavad Gītā <span class="ref">11.14</span> <span class="ref-sa" lang="sa">११.१४</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="13.html">← 11.13</a><a class="up" href="index.html">Chapter 11</a><a class="next" rel="next" href="15.html">11.15 →</a></nav>
+<a class="next" rel="next" href="15.html">11.15 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">ततः स विस्मयाविष्टो हृष्टरोमा धनञ्जयः ।<br>प्रणम्य शिरसा देवं कृताञ्जलिरभाषत ॥</p>
@@ -143,6 +149,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Even on seeing such a wonder Arjuna was not frightened, his eyes did not wander, he did not in confusion forget what was to be done, nor did he move away from that place; rather, being very steadfast, he acted just as the moment required, even amid great agitation of mind: so he says: &quot;then&quot;. &quot;Then&quot;, after that seeing, &quot;filled&quot;, pervaded, &quot;with wonder&quot;, with a special astonishment of mind beyond the world, produced by the power of seeing the marvellous; and for that very reason &quot;with hair standing on end&quot;, thrilled, &quot;he&quot;, &quot;Dhanañjaya&quot;, whose might in the battle with Mahādeva and elsewhere is renowned; whose great valour is famed, in that at Yudhiṣṭhira's Rājasūya and at the cattle-raid in the north he conquered all kings and brought back wealth; very steadfast; or Agni himself, because of his great splendour; &quot;bowing with his head&quot;, touching the ground, &quot;to the god&quot;, to that same Nārāyaṇa bearing the universal form, bowing exceedingly, with an excess of devotion and faith, saluting him, &quot;with joined palms&quot;, with his two hands cupped together, &quot;spoke&quot;, said.</p>
+<p>Here it is suggested that the abiding emotion called wonder, present in Arjuna, is nourished by its object-cause, the Lord in the universal form; by its stimulating cause, the repeated seeing of him; by its consequents, the sāttvika thrill of the hair, the bowing and the joining of palms; and by the transient feelings, or those implied by the consequents, such as steadiness, judgement, joy and deliberation; and that the like astonishment of mind in hearers who have the latent impressions, having reached nourishment because they do not ascertain its difference from that, becomes the rasa of the marvellous, in the form of a tasting of supreme bliss.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="none">No comment on this verse in GRETIL's text.</p>
@@ -154,6 +168,13 @@
 <p>एवं कृष्णतत्त्वविदर्जुनस्तस्मिन्सत्त्वेन ज्ञातं सहस्रशीर्षत्वमधुना वीक्ष्याद्भुतं रसमन्वभूदित्याह तत इति । तं व्यञ्जलिततद्रूपं कृष्णं विलोक्येत्यर्थः । धनंजयेति धीरोऽपि विस्मयेनाविष्टो हृष्टरोमा पुलकितो देवं शिरसा भूलग्नेन प्रणम्य कृताञ्जलिः सन्नभाषत । अत्र भयनेत्रसंवरणादिकं तस्य नाभूत्किन्त्वद्भुतो रसोऽभ्युदैदिति व्यञ्जते । इह तादृशो हरिरालम्बनो मुहुर्मुहुस्तद्वीक्षणमुद्दीपनं प्रणतिपाणियोगावनुभावौ, रोमाञ्चः सात्त्विकस्तैराक्षिप्ता मतिर्धृतिहर्षादयः सञ्चारिणः । एतैरालम्बनाद्यैः पुष्टो विस्मयस्थायिभावोऽद्भुतरसः ॥१४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Thus Arjuna, who knew the truth of Kṛṣṇa, now beholding the thousand-headedness he had known to exist in him, experienced the rasa of wonder; this he says with &quot;Then&quot;. That is, having looked on that Kṛṣṇa, in whom that form had been manifested. &quot;Dhanañjaya&quot;: though steadfast, &quot;filled with wonder&quot;, &quot;with hair standing on end&quot;, thrilled, &quot;bowing&quot; to the God &quot;with his head&quot;, touching the ground, &quot;with joined palms&quot;, he &quot;spoke&quot;. It is suggested here that there was in him no fear, closing of the eyes or the like, but the rasa of wonder arose. Here Hari, such as he is, is the support; beholding him again and again is the excitant; the bowing and the joining of hands are the ensuing signs; the bristling of the hair is the sāttvika sign; the mental states drawn in by these, steadiness, joy and the like, are the transient states. Nourished by these, the support and the rest, the abiding emotion of amazement is the rasa of wonder.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

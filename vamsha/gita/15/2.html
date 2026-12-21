@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 15.2 · Vaṃśa</title>
+    <title>Bhagavad Gītā 15.2 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 15.2 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Downwards and upwards spread the branches of it, nourished by the qualities; the objects of the senses its buds; and its roots grow downwards, the…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/15/2">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 15.2 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 15.2 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 15.2 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Downwards and upwards spread the branches of it, nourished by the qualities; the objects of the senses its buds; and its roots grow downwards, the…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/15/2">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="1.html">← 15.1</a>
 <h1>Bhagavad Gītā <span class="ref">15.2</span> <span class="ref-sa" lang="sa">१५.२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="1.html">← 15.1</a><a class="up" href="index.html">Chapter 15</a><a class="next" rel="next" href="3.html">15.3 →</a></nav>
+<a class="next" rel="next" href="3.html">15.3 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">अधश्चोर्ध्वं प्रसृतास्तस्य शाखाः गुणप्रवृद्धा विषयप्रवालाः ।<br>अधश्च मूलान्यनुसन्ततानि कर्मानुबन्धीनि मनुष्यलोके ॥</p>
@@ -134,12 +140,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Another imagining, connected with the parts of that same tree of saṃsāra, is stated: &quot;below and&quot;. Before, the individual souls with limiting adjuncts that are effects, Hiraṇyagarbha and the rest, were stated as standing for the branches. But now a particular concerning them is stated. Among them, those whose conduct is foul, the doers of evil, are &quot;spread&quot;, extended, &quot;below&quot;, into the wombs of animals and the like; but those whose conduct is pleasing, the doers of good, are spread &quot;above&quot;, into the wombs of gods and the like. Hence, spread &quot;below&quot;, beginning from the human state and reaching to Viriñci, &quot;and above&quot;, beginning from that same state and reaching to the Satya world, are the &quot;branches of&quot; that tree of saṃsāra. Of what kind are they? &quot;Grown great by the guṇas&quot;, sattva, rajas and tamas, transformed into the forms of body, senses and objects, as by waterings: grown thick. Further, &quot;with objects as their shoots&quot;: those branches of the tree of saṃsāra whose shoots, like sprouts, are the objects, sound and the rest, are so described, because of their connection with the modifications of the senses, which stand for the tips of the branches, and because they are the seat of passion: because they are joined. Further, &quot;below and&quot; (by the word &quot;and&quot;, above too) the &quot;roots&quot;, the secondary ones, whose mark is the latent impressions of passion, aversion and the rest produced by this and that enjoyment, and which, like roots, cause activity in dharma and adharma, are &quot;stretched out&quot;, strung along, of that tree of saṃsāra. And the principal root is Brahman alone, so there is no fault. Of what kind are the secondary roots? Those whose nature is to bind on action, marked as dharma and adharma, to produce it afterwards, are &quot;binding to action&quot;. Where? &quot;In the world of men&quot;: that which is both human and a world, the body of one who is qualified, distinguished by brahminhood and the rest, is the world of men; in that, chiefly, they bind to action. For it is well known that men are qualified for action.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
 <p>अधः पश्वादियोनिषु ऊर्ध्वे देवादियोनिषु प्रसृतास्तस्य संसारवृक्षस्य गुणैः सत्त्वादिवृत्तिभिर्जलसेकैरिव प्रवृद्धाः । विषया शब्दादयः प्रवालाः पल्लवस्थानीया यासां ताः । किं च तस्य मूले सर्वलोकैरलक्षितो महानिधिः कश्चिदस्तीत्यनुमीयते यमेव मूलजटाभिरवलम्ब्य स्थितस्य तस्याश्वत्थवृक्षस्यापि बटवृक्षस्येव शाखास्वपि बाह्या जटाः सन्तीत्याह अधश्चेति । ब्रह्मलोकमूलस्यापि तस्याधश्च मनुष्यलोके कर्मानुबन्धीनि कर्मानुलम्बीनि मूलान्यनुसन्ततानि निरन्तरं विस्तृतानि भवन्ति । कर्मफलानां यतस्ततो भोगान्ते पुनर्मनुष्यजन्मन्येव कर्मसु प्रवृत्तानि भवन्तीत्यर्थः ॥२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Below&quot;, in the wombs of beasts and the rest, &quot;above&quot;, in the wombs of gods and the rest, &quot;spread&quot; the branches &quot;of it&quot;, the tree of saṃsāra, &quot;grown by the guṇas&quot;, by the workings of sattva and the rest, as by sprinklings of water; whose &quot;shoots&quot;, standing as its young leaves, are &quot;the objects&quot;, sound and the rest. Moreover, it is inferred that at its root there is some great treasure, unseen by all the worlds, holding on to which with its root-tendrils it stands; and that aśvattha tree, like a banyan tree, has outer tendrils on its branches too: so he says &quot;And below&quot;. Though its root is in the world of Brahmā, &quot;below&quot; too, in the world of men, &quot;roots&quot; that are &quot;bound to action&quot;, hanging on action, &quot;stretch forth&quot;, spread out without a break: the meaning is, after the enjoyment of the fruits of action, wherever that may be, they become engaged in actions again in a human birth.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -148,6 +168,14 @@
 <p>तस्याश्वत्थस्याधश्च शब्दादूर्ध्वं चावान्तराणि मूलान्यनुसन्ततानि विस्तृतानि सन्ति । तानि च तत्तद्भोगजनितरागद्वेषादिवासनारूपाणि धर्माधर्मप्रवृत्तिकारित्वान्मूलतुल्यान्युच्यन्ते । मुख्यं मूलं तादृक्चतुर्मुखस्तत्तद्वासनास्त्ववान्तरमूलानि न्यग्रोधस्यैव जटोपजटावृन्दानीति भावः । तानि कीदृशानीत्याह मनुष्यलोके कर्मानुबन्धीनि यतस्ततः कर्मफलभोगावसाने सति पुनर्मनुष्यलोके कर्महेतुभूतानि भवन्तीत्यर्थः । स लोकः खलु कर्मभूमिरिति प्रसिद्धम् ॥२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Moreover, &quot;Below&quot;. &quot;The branches&quot; &quot;of it&quot;, of the aśvattha of saṃsāra with the marks described, &quot;spread below and above&quot;: below, by evil deeds, among the wombs of humans, beasts and the like, and above, by good deeds, among the wombs of gods, gandharvas and the like, they extend. &quot;Nourished by the guṇas&quot;, by the functionings of sattva and the rest, as if by sprinklings of water: grown massive. They whose &quot;shoots&quot; are &quot;objects&quot;, sound, touch and the rest. Sound and the rest stand in the place of shoots because they are joined with the functionings of the ear and the rest, which stand in the place of the tips of the branches, and because they are the seats of passion and the like.</p>
+<p>&quot;Below&quot;, and, from the word &quot;and&quot;, above, the subsidiary &quot;roots&quot; of that aśvattha &quot;spread&quot;, extend. They take the form of latent impressions of passion, aversion and the like produced by this and that enjoyment, and are called like roots since they cause engagement in dharma and adharma. The chief root is the four-faced one, as described; but the various latent impressions are subsidiary roots, like the masses of aerial roots and lesser aerial roots of the banyan itself: this is the sense. He says what they are like: &quot;binding to works in the world of humans&quot;, because from them, when the enjoyment of the fruit of works comes to an end, they again become causes of works in the world of humans. This is the meaning. That world, as is well known, is the land of works.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

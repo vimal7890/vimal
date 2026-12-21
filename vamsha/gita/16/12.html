@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 16.12 · Vaṃśa</title>
+    <title>Bhagavad Gītā 16.12 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 16.12 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Held in bondage by a hundred ties of expectation, given over to lust and anger, they strive to obtain by unlawful means hoards of wealth for sensual…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/16/12">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 16.12 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 16.12 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 16.12 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Held in bondage by a hundred ties of expectation, given over to lust and anger, they strive to obtain by unlawful means hoards of wealth for sensual…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/16/12">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,6 +59,9 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -64,7 +69,7 @@
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="11.html">← 16.11</a>
 <h1>Bhagavad Gītā <span class="ref">16.12</span> <span class="ref-sa" lang="sa">१६.१२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="11.html">← 16.11</a><a class="up" href="index.html">Chapter 16</a><a class="next" rel="next" href="13.html">16.13 →</a></nav>
+<a class="next" rel="next" href="13.html">16.13 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">आशापाशशतैर्बद्धाः कामक्रोधपरायणाः ।<br>ईहन्ते कामभोगार्थमन्यायेनार्थसञ्चयान् ॥</p>
@@ -125,7 +131,6 @@
     <h2 id="h-sridhara">Śrīdhara Svāmī <span class="by">Subodhinī</span></h2>
 <div class="comm" lang="sa">
 <p>अतएव आशेति । आशा एव पाशाः । तेषां शतैर्बद्धा इतस्तत आकृष्यमाणाः । कामक्रोधपरायणाः कामक्रोधौ परमयनाश्रयो येषां ते । कामभोगार्थमन्यायेन चौर्यादिनार्थानां सञ्चयान्राशीनीहन्त इच्छन्ति ॥१२॥</p>
-<p>तेषां मनोरथं कथयन्नरकप्राप्तिमाह इदमद्य मयेति चतुर्भिः । प्राप्स्ये प्राप्स्यामि । मनोरथं मनसः प्रियम् । स्पष्टमन्यत् । एतेषां च त्रयाणां श्लोकानामित्यज्ञानविमोहिताः सन्तो नरके पतन्तीति चतुर्थेनान्वयः ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
@@ -133,7 +138,6 @@
     <h2 id="h-sridhara-en">Śrīdhara Svāmī, in English <span class="by">Subodhinī, translated by Claude</span></h2>
 <div class="comm comm-en">
 <p>For that very reason: &quot;By the snares of hope&quot;. Hopes themselves are snares; &quot;bound by hundreds&quot; of them, dragged here and there; &quot;given over to desire and anger&quot;, those for whom desire and anger are the supreme resort; &quot;for the enjoyment of desires&quot; &quot;they strive for&quot;, they wish for, &quot;hoards&quot;, heaps, &quot;of wealth&quot; &quot;by unjust means&quot;, by theft and the like.</p>
-<p>Telling of their fancies, he states their arrival in hell with the four verses beginning &quot;This today by me&quot;. &quot;I shall obtain&quot; (prāpsye) means prāpsyāmi. &quot;Fancy&quot; is what is dear to the mind. The rest is clear. And the construction of these three verses is with the fourth: being &quot;thus deluded by ignorance&quot;, they &quot;fall into hell&quot;.</p>
 </div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
@@ -141,9 +145,15 @@
     <h2 id="h-madhusudana">Madhusūdana Sarasvatī <span class="by">Gūḍhārthadīpikā</span></h2>
 <div class="comm" lang="sa">
 <p>त ईदृशा असुराः अशक्योपायार्थविषया अनवगतोपायार्थविषया वा प्रार्थना आशास्ता एव पाशा इव बन्धनहेतुत्वात्पाशास्तेषां शतैः समूहैर्बद्धा इव श्रेयसः पच्याव्येतस्तत आकृष्य नीयमानाः कामक्रोधौ परमयनमाश्रयो येसां ते कामक्रोधपरायणाः स्त्रीव्यतिकराभिलाषपरानिष्टाभिलाषाभ्यां सदा परिगृहीता इति यावत् । ईहन्ते कर्तुं चेष्टन्ते कामभोगार्थं न तु धर्मार्थमन्यायेन परस्वहरणादिनार्थसंचयान्धनराशीन् । संचयानिति बहुवचनेन धनप्राप्तावपि तत्तृष्णानुवृत्तेर्विषयप्राप्तिवर्धमानतृष्णत्वरूपो लोभो दर्शितः ॥१२॥</p>
-<p>तेषामीदृशीं धनतृष्णानुवृत्तिं मनोराज्यकथनेन विवृणोति इदमिति । इदं धनमद्येदानीं अनेनोपायेन मया लब्धम् । इदं तदन्यमनोरथं मनस्तुष्टिकरं शीघ्रमेव प्राप्स्ये । इदं पुरैव संचितं मम गृहेऽस्ति । इदमपि बहुतरं भविष्यत्यागामिनि संवत्सरे पुनर्धनम् । एवं धनतृष्णाकुलाः पतन्ति नरकेऽशुचावित्यग्रिमेणान्वयः ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Such asuras, &quot;bound&quot;, as it were, &quot;by hundreds&quot;, by multitudes, &quot;of fetters of hope&quot; (hopes are desires whose objects are things whose means are impossible, or things whose means are unknown; they are fetters because, like fetters, they are the cause of bondage), pulled away from the good and dragged here and there; &quot;given to desire and anger&quot;: those whose highest resort is desire and anger, that is, ever possessed by the longing to be with women and the longing for harm to others; &quot;strive&quot;, endeavour to make, &quot;for the enjoyment of desires&quot; and not for dharma, &quot;by unjust means&quot;, by taking others' property and the like, &quot;heaps of wealth&quot;, masses of riches. By the plural &quot;heaps&quot; is shown greed, which takes the form of craving that grows with the gaining of objects, since the craving for wealth continues even when wealth is gained.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
@@ -154,10 +164,15 @@
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>आशेति स्पष्टम् । ईहन्ते कर्तुं चेष्टन्ते अन्यायेन कूटसाक्ष्येण चौर्येण च ॥१२॥</p>
-<p class="q">इदमद्य मया लब्धमिदं प्राप्स्ये मनोरथम् ।<br>इदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥१३॥</p>
-<p>तेषां धनाशानुवृत्तिं मनोराज्योक्त्या विवृण्वन्नरकनिपातमाह इदमिति चतुर्भिः । इदं क्षेत्रं पशुपुत्रादि मयैवाद्य स्वधीबलेन लब्धम् । इमं मनोरथं मनःप्रियमर्थमहमेव स्वबलेन प्राप्स्यामि, स्वबलेनैव लब्धमिदं धनं मम सम्प्रत्यस्ति । इदमिष्यमाणं धनमागामिवर्षे मद्बलेनैव मे भविष्यति । न त्वदृष्टबलेन ईश्वरप्रसादेन वेत्यर्थः । एवं धनतृष्णां प्रपञ्च्य दुष्टं भावं प्रपञ्चयति असाविति । यज्ञदत्ताख्योऽसौ शत्रुर्मयातिबलिना हतः । अपरानपि शत्रूनहमेव हनिष्यामि । तेषां दारधनादि च नेष्यामीति चशब्दात्मत्तो न कोऽपि जीवेदिति भावः । नन्वीश्वरेच्छामदृष्टं च केचिज्जयहेतुमाहुस्तत्राहअहमेवेश्वरः स्वतन्त्रो यदहं भोगी स्वतो निखिलभोगसम्पन्नः सिद्धोऽस्मीति । यदि कश्चिदीश्वरं कल्पयति । तर्हि स मामेवेश्वरं कल्पयतु न तु मत्तोऽन्यमनुपलब्धेरिति भावः ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Hope&quot;: this is plain. &quot;They strive&quot;, endeavour to make [hoards of wealth], &quot;unjustly&quot;, by false witness and theft.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

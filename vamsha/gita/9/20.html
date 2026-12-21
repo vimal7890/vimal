@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 9.20 · Vaṃśa</title>
+    <title>Bhagavad Gītā 9.20 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 9.20 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The knowers of the three, the Soma-drinkers, the purified from sin, worshipping Me with sacrifice, pray of Me the way to heaven; they, ascending to…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/9/20">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 9.20 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 9.20 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 9.20 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The knowers of the three, the Soma-drinkers, the purified from sin, worshipping Me with sacrifice, pray of Me the way to heaven; they, ascending to…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/9/20">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="19.html">← 9.19</a>
 <h1>Bhagavad Gītā <span class="ref">9.20</span> <span class="ref-sa" lang="sa">९.२०</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="19.html">← 9.19</a><a class="up" href="index.html">Chapter 9</a><a class="next" rel="next" href="21.html">9.21 →</a></nav>
+<a class="next" rel="next" href="21.html">9.21 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">त्रैविद्या मां सोमपाः पूतपापाः यज्ञैरिष्ट्वा स्वर्गतिं प्रार्थयन्ते ।<br>ते पुण्यमासाद्य सुरेन्द्रलोकमश्नन्ति दिव्यान्दिवि देवभोगान् ॥</p>
@@ -133,6 +139,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Thus those who worship the Lord in all three ways, &quot;as one&quot;, &quot;as separate&quot; and &quot;in many ways&quot;, being without desire, are liberated by stages, by way of the purification of sattva and the arising of knowledge. But those who, being with desire, do not worship the Lord in any way at all, but perform only desire-prompted works, the means to their several desires, have not mounted to the means of knowledge, for lack of what purifies sattva, and always experience only the sorrow of saṃsāra through an unbroken chain of births and deaths again and again: so he says in two verses: &quot;those of the three Vedas&quot;.</p>
+<p>Those who have three knowledges (vidyā), characterised as the Ṛgveda, the Yajurveda and the Sāmaveda, the causes of understanding the duties of the hotṛ, the adhvaryu and the udgātṛ, are &quot;tri-vidya&quot;; tri-vidya itself, with a taddhita suffix in its own sense, is &quot;traividya&quot;; or else, those who know (vidanti) the three knowledges: knowers of the three Vedas, sacrificers. Having &quot;sacrificed&quot; &quot;with sacrifices&quot;, the agniṣṭoma and the rest, to &quot;me&quot;, Īśvara, in the form of the Vasus, Rudras and Ādityas, in the three pressings in order, that is, having worshipped me in actual fact even without knowing me in that form, and having pressed and offered the soma, they drink it, and so are &quot;soma-drinkers&quot;; &quot;purified of sin&quot; by that very drinking of soma, their sins that obstruct the enjoyment of heaven removed, they, out of desire, &quot;pray for the way to heaven&quot;, not for the purification of sattva, the arising of knowledge and the rest. They, &quot;reaching&quot; &quot;in heaven&quot;, in the heavenly world, the &quot;holy&quot;, the fruit of merit, highest of all, &quot;the world of the lord of the gods&quot;, the abode of Indra of the hundred sacrifices, &quot;enjoy&quot; &quot;divine&quot; &quot;pleasures&quot;, unattainable by humans, the pleasures of the gods, desires to be enjoyed by divine bodies.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
@@ -140,12 +154,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>So even those devotees who have the three kinds of worship are liberated, knowing me alone as the Supreme Lord; but those who are men of action are not liberated at all; so he says in two verses: &quot;The men of the three Vedas&quot;. Those who study or know the three knowledges, marked as Ṛg, Yajus and Sāman, are &quot;men of the three Vedas&quot;: the meaning is, those intent on the actions told in the three Vedas. &quot;Having sacrificed to me by sacrifices&quot;: though they do not know that Indra and the rest are my own forms, in fact having sacrificed to me alone in the form of Indra and the rest, they drink the soma left over from the sacrifice, and so are &quot;soma-drinkers&quot;; they, having attained &quot;the holy&quot; [world].</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>एवं स्वभक्तानां वृत्तमभिधाय तेषामेव विशेषं बोधयितुं स्वविमुखानां वृत्तिमाह त्रैविद्या इति द्वाभ्याम् । तिसॄणां विद्यानां समाहारस्त्रिविद्यं । तद्येऽधीयन्ते विदन्ति च ते त्रैविद्याः । तदधीते तद्वेद इति सूत्रादण् । ऋग्यजुःसामोक्तकर्मपरा इत्यर्थः । त्रयीविहितैर्ज्योतिष्टोमादिभिर्यज्ञैर्मामिष्ट्वेन्द्रादयो ममैव रूपाण्यविद्वन्तोऽपि वस्तुतस्तत्तद्रूपेणावस्थितं मामेवारध्येत्यर्थः । सोमपा यज्ञशेषं सोमं पिबन्तः । पूतपापा विनष्ट्स्वर्गादिप्राप्तिविरोधकल्मषाः सन्तो ये स्वर्गतिं प्रार्थयन्ते ते पुण्यमित्यादि विस्फुटार्थः । मयैव दत्तमिति शेषः ॥२०॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having thus told the conduct of his own devotees, to make known their distinction he states the conduct of those averse to him, with the two verses beginning &quot;Those of the three Vedas&quot;. The collection of the three knowledges is &quot;trividya&quot;; those who study it and know it are &quot;traividya&quot;, by the sūtra &quot;He studies it, he knows it&quot;, with the suffix aṇ: devoted to the works taught in the Ṛg, the Yajus and the Sāman; this is the meaning. &quot;Having worshipped me&quot; by sacrifices enjoined in the three Vedas, the jyotiṣṭoma and the rest: though not knowing that Indra and the rest are my own forms, having in fact worshipped me alone, abiding in each of those forms; this is the meaning. &quot;Soma-drinkers&quot;: drinking the soma left over from the sacrifice. Those who, &quot;purified of sin&quot;, having their impurities that obstruct the attainment of heaven and the rest destroyed, &quot;pray for the way to heaven&quot;: &quot;they&quot;, &quot;the holy&quot; and the rest is of evident meaning. &quot;Given by me alone&quot; is to be supplied.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

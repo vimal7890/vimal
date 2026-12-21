@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.66 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.66 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.66 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/66">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.66 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.66 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.66 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/66">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="65.html">← 18.65</a>
 <h1>Bhagavad Gītā <span class="ref">18.66</span> <span class="ref-sa" lang="sa">१८.६६</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="65.html">← 18.65</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="67.html">18.67 →</a></nav>
+<a class="next" rel="next" href="67.html">18.67 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥</p>
@@ -172,6 +178,25 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, the meditation on you and the rest that I do: is it to be preceded by the performance of the dharmas of my own stage of life, or done alone? To this he says: &quot;Abandoning all dharmas&quot;, all the dharmas of class and stage of life, &quot;take refuge in me alone&quot;, the one. &quot;Abandoning&quot; is not to be explained as &quot;renouncing&quot;, because Arjuna, being a kṣatriya, is not qualified for renunciation. Nor should it be said that the Lord, taking Arjuna as the target, taught only the mass of other people; for only when it is fitting to apply the teaching to Arjuna, its target, can it be possible that it is to be taught to others too, and not otherwise. Nor is the purport of &quot;abandoning&quot; to be explained as only the renunciation of fruit; for this statement,</p>
+<p>&quot;He is no servant and no debtor, O king, to gods, sages, beings, kinsmen, men or ancestors, who with his whole self has gone for refuge to Mukunda, the refuge, giving up what is to be done&quot; [BhP 11.5.41];</p>
+<p>&quot;When a mortal, having given up all works, has offered himself to me and is one I wish to make distinguished, then, attaining immortality, he becomes fit for oneness of being with me&quot; [BhP 11.29.32];</p>
+<p>&quot;One should perform works only so long as one does not become disgusted, or as long as faith in hearing stories of me and the like has not arisen&quot; [BhP 11.20.9];</p>
+<p>&quot;Knowing well the merits and the faults, he who, giving up all his own dharmas, even those enjoined by me, worships me, he too is the best of the good&quot; [BhP 11.11.37]:</p>
+<p>must necessarily be explained as having one meaning with these and other statements of the Lord; and also because the word &quot;pari&quot; is used here. Hence &quot;take refuge in me&quot;, the one, not in dharma, knowledge, yoga, other gods and the like. This is the meaning. For earlier, since you had no qualification for exclusive devotion to me, the best of all, I, saying &quot;Whatever you do, whatever you eat&quot; and so on, told of your qualification for devotion mixed with action. But now, out of exceeding compassion, the qualification for exclusive devotion itself is given to you, setting aside the rule, though I made it myself, that this exclusive devotion is to be gained only through the mercy of my one-pointed devotees met by chance, as I set aside my own promise in the battle with Bhīṣma. This is the sense. Nor can there be any fear for you of the sin of omission in giving up the obligatory and occasional works at my command. In the form of the Veda it was I myself who commanded the performance of the obligatory works; but now their renunciation in their very form is commanded; so how can sins arise for you in not performing the obligatory works? On the contrary, it is to be noted that from now on sins will arise precisely if obligatory work is done, because of directly transgressing my command.</p>
+<p>But, it may be objected: whoever takes refuge in someone is dependent on him, like a beast bought for a price; whatever he makes him do, that alone he does; wherever he places him, there alone he stays; whatever he gives him to eat, that alone he eats: this is the truth of the dharma whose mark is taking refuge. As was said in the Vāyu Purāṇa:</p>
+<p>&quot;The resolve to do what is favourable, the avoidance of what is unfavourable, the trust that he will protect, likewise the choosing of him as protector, the placing of oneself in his hands, and not being abject: taking refuge is sixfold.&quot;</p>
+<p>&quot;Favourable&quot; is the engagement enjoined in the scriptures on devotion and pleasing to one's own chosen deity; its opposite is &quot;unfavourable&quot;. &quot;As protector&quot;: that he alone is my protector, no other. &quot;That he will protect&quot;: the trust, like that of Draupadī, Gajendra and others, that even when things hostile to one's protection are at hand, he will surely protect me. &quot;Placing in his hands&quot;: the employment of oneself, together with one's gross and subtle bodies, for Śrī Kṛṣṇa's sake alone. &quot;Not being abject&quot;: not making one's wretchedness known anywhere else. Taking refuge is that in which these six things are carried out.</p>
+<p>So, from today on, if I live as one who has taken refuge in you, then whatever you say, good or bad, that alone I must do. There, if you make me do dharma alone, then there is no worry. But if, being the Lord and acting as you please, you make me do adharma, then what way out is there? To this he says &quot;I&quot;. As many sins as there are, old and recent, or as many as I shall make you commit, &quot;from all&quot; these &quot;sins I shall free you&quot;. The sense is: I am not incapable in this, like other refuges.</p>
+<p>Taking you as the occasion, I have taught this scripture to all people. &quot;Do not grieve&quot;: do not grieve for your own sake or for others'. Let all people, you and the rest, giving up all dharmas, their own and others', intent on thinking of me and the rest, taking refuge in me, live happily. The burden of freeing them from sin, and the burden of freeing them from saṃsāra too, I have taken on.</p>
+<p>&quot;Those people who, with no other, thinking of me, worship me, of them, ever yoked, I carry the gaining and the keeping.&quot; [Gītā 9.22]</p>
+<p>&quot;Alas, I have laid so great a burden on my master&quot;: do not grieve even at this; for me, who am tender toward my devotees, there is not the least trouble in it. Thus there is nothing more to be taught beyond this, and so the scripture is brought to its close.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
@@ -184,6 +209,19 @@
 <p>भक्तिशास्त्रविहिता हरये रोचमाना प्रवृत्तिरानुकूल्यम् । तद्विपरीतं तु प्रातिकूल्यम् । आत्मनिक्षेपः शरण्ये तस्मिन्स्वभरन्यासः । कार्पण्यमनुघर्षः । निक्षेपणमकार्पण्यमिति क्वचित्पाठः । तत्र कार्पण्यं ततोऽन्यस्मिन्स्वदैन्यप्रकाशः । स्फुटमन्यत् ॥६६॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;But, it may be objected, how can pure devotion to you, worshipping, bowing and the rest, be performed by a person whose heart is stained by endless sins in the form of former actions, so long as those endless sins, opposed to devotion to you, are not destroyed by expiations such as the kṛcchra and by the dharmas prescribed for him?&quot; If this is said, he says to this, &quot;All&quot;. &quot;Abandoning all dharmas&quot;, the kṛcchra and the rest that serve as expiation for former sins, and those prescribed for you, giving them up in their very form, &quot;take refuge&quot;, resort, &quot;in me alone&quot;, Kṛṣṇa, the Lord of all, who have appeared in many ways in forms such as Nṛsiṃha and the son of Daśaratha, who am the object of pure devotion, the one who destroys all desires up to ignorance itself; and not in any other than me, such as the Blue-throated One. &quot;I&quot;, the Lord of all, the giver of refuge, &quot;will release you&quot;, who have taken refuge, &quot;from all sins&quot;, from former actions: thus what each has to do toward the other is shown. &quot;Do not grieve&quot;: the meaning is, do not grieve, thinking, &quot;How am I, whose life is short, wishing for purity of heart, to perform those kṛcchra penances and the rest, which are hard to do and take a very long time to accomplish?&quot;</p>
+<p>Here it has been said that it would not be so for one who takes refuge in me. And the Śruti says the same: &quot;Not by action, not by offspring, by wealth; by renunciation alone some have attained immortality&quot;; and passages such as &quot;He comes to know through the yoga of faith, devotion and meditation&quot;. Those dharmas are to be performed, as is fitting, by the steadfast for the purification of the heart, and by the fully established for the holding together of the world: from the Śruti passages &quot;Him, this one&quot; and the rest, and &quot;For this self is to be obtained by truth, by austerity&quot; and the rest.</p>
+<p>And &quot;Do not grieve&quot; is not to be explained as &quot;Do not grieve that there will be sin, in the form of incurring demerit, from giving up what is prescribed&quot;: for one who takes refuge in the Supreme Lord and gives these up at his direction, that does not apply, just as it does not for an ascetic who gives up the agnihotra and the rest at the direction of the Veda. On the contrary, fault would arise from transgressing his direction. Nor, on the ground that demerit would result from giving up what is prescribed in its very form, is &quot;all dharmas&quot; to be explained as &quot;all the fruits of dharma&quot;; for if the fruit is given up, that does not come about. Therefore one who has taken refuge gives up dharma in its very form. Nor does it follow, by the principle of &quot;For not anywhere&quot; and the rest, that he must perform his own dharma: for one devoted to worshipping him and the rest, by that same principle it does not follow. And so, just as the practice of dharma of the steadfast ends with the experience of the self, and that of the fully established with the experience of the Supreme Self, so that of the one who takes refuge ends with purity. Just so it has been said in the eleventh:</p>
+<p>&quot;One should perform actions so long as one has not become indifferent, or so long as faith in hearing my stories and the rest has not arisen.&quot; [BhP 11.20.9]</p>
+<p>This surrender, called taking refuge, has six limbs:</p>
+<p>&quot;The resolve to do what is favourable, the avoidance of what is unfavourable, the confidence 'He will protect', likewise choosing him as protector, the laying down of oneself and helplessness: taking refuge is sixfold&quot;: from the Vāyu Purāṇa.</p>
+<p>&quot;What is favourable&quot; is activity prescribed by the śāstras of devotion and pleasing to Hari; its opposite is &quot;what is unfavourable&quot;. &quot;The laying down of oneself&quot; is placing one's burden on him, the giver of refuge. &quot;Helplessness&quot; is being worn down. In some places the reading is &quot;laying down and absence of helplessness&quot;; there, helplessness is displaying one's own wretchedness to anyone other than him. The rest is clear.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

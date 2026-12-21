@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.52 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.52 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.52 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Dwelling in solitude, abstemious, speech, body and mind subdued, constantly fixed in meditation and yoga, taking refuge in…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/52">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.52 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.52 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.52 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Dwelling in solitude, abstemious, speech, body and mind subdued, constantly fixed in meditation and yoga, taking refuge in…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/52">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,15 +57,18 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="51.html">← 18.51</a>
 <h1>Bhagavad Gītā <span class="ref">18.52</span> <span class="ref-sa" lang="sa">१८.५२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="51.html">← 18.51</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="53.html">18.53 →</a></nav>
+<a class="next" rel="next" href="53.html">18.53 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">विविक्तसेवी लघ्वाशी यतवाक्कायमानसः ।<br>ध्यानयोगपरो नित्यं वैराग्यं समुपाश्रितः ॥</p>
@@ -142,6 +148,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 18.51–53</p>
+<div class="comm comm-en">
+<p>&quot;With understanding&quot; &quot;purified&quot;, sāttvika, and with &quot;steadiness&quot; too, sāttvika, &quot;restraining the self&quot;, the mind. &quot;Intent on&quot; the supreme yoga that is &quot;meditation&quot;, thinking on the Lord alone. &quot;Force&quot;: that joined with desire and passion, not capacity. &quot;Releasing egoism&quot; and the rest: this is the cessation of ignorance. &quot;Calm&quot;: having the calming even of the guṇa of sattva; the meaning is, one who has made the renunciation of knowledge, according to the statement in the eleventh book, &quot;And he should renounce knowledge too in me&quot; [BhP 11.19.1]. The sense is that without the cessation of ignorance and of knowledge, the experience of Brahman is impossible. &quot;Is fit for becoming Brahman&quot;: for experiencing Brahman, he becomes capable.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 18.51–53</p>
@@ -149,6 +163,14 @@
 <p>तं प्रकारमाह बुद्ध्येति । विशुद्धया सात्त्विक्या बुद्ध्या युक्तस्तादृश्या धृत्या चात्मानं मनो नियम्य समाधियोग्यं कृत्वा शब्दादीन्विषयांस्त्यक्त्वा तान्सन्निहितान्विधाय रागद्वेषौ च तद्धेतुकौ व्युदस्य दूरतः परिहृत्य । विविक्तसेवी निर्जनस्थः लघ्वाशी मितभुक्यतानि ध्येयाभिमुखीकृतानि वागादीनि येन सः । नित्यं ध्यानयोगपरो हरिचिन्तननिरतः । वैराग्यमात्मेतरवस्तुमात्रविषयकम् । अहमिति । अहंकारो देहात्माभिमानः । बलं तद्वर्धकं वासनारूपम् । दर्पस्तद्धेतुकः प्रारब्धशेषवशादुपागतेषु भोग्येषु कामोऽभिलाषः, तेष्वन्यैरपहृतेषु क्रोधः । परिग्रहश्च तत्कर्मकः । तनेतानहङ्कारादीन्विमुच्य निर्ममः सन्ब्रह्मभूयाय गुणाष्टकविशिष्टस्वात्मरूपत्वाय कल्पते तदनुभवति । शान्तो निस्तरङ्गसिन्धुरिव स्थितः ॥५१५३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 18.51–53</p>
+<div class="comm comm-en">
+<p>He states that manner, with &quot;With understanding&quot;. &quot;Endowed with a pure understanding&quot;, one of sattva, &quot;and restraining the self&quot;, the mind, &quot;with firmness&quot; of the same kind, making it fit for samādhi; &quot;giving up the objects, sound and the rest&quot;, having them set close at hand; &quot;and casting off attraction and aversion&quot;, which are caused by them, putting them far away; &quot;resorting to solitude&quot;, staying where there are no people; &quot;eating lightly&quot;, eating in measure; &quot;with speech&quot; and the rest &quot;controlled&quot;: one by whom speech and the rest have been turned toward the object of meditation; &quot;always intent on the yoga of meditation&quot;, devoted to thinking of Hari; &quot;detachment&quot; whose object is every single thing other than the self. &quot;Ego&quot;. &quot;Ego&quot; is the conceit that the body is the self; &quot;force&quot; is what strengthens it, in the form of latent impressions; &quot;pride&quot; is caused by that. &quot;Desire&quot; is longing for the objects of enjoyment that have come by force of what remains of prārabdha; &quot;anger&quot; is when those are taken away by others; and &quot;possession&quot; is what has them for its object. &quot;Releasing&quot; these, ego and the rest, being &quot;without the sense of mine&quot;, &quot;he is fit for becoming Brahman&quot;, for being of the form of his own self, distinguished by the set of eight qualities: he experiences that. &quot;Tranquil&quot;: abiding like an ocean without waves.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

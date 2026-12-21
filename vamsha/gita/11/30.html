@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 11.30 · Vaṃśa</title>
+    <title>Bhagavad Gītā 11.30 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 11.30 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “On every side, all-swallowing, fiery-tongued, Thou lickest up mankind, devouring all; The glory filleth space: the universe Is burning, Vishnu, with…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/11/30">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 11.30 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 11.30 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 11.30 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “On every side, all-swallowing, fiery-tongued, Thou lickest up mankind, devouring all; The glory filleth space: the universe Is burning, Vishnu, with…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/11/30">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,6 +59,9 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -64,7 +69,7 @@
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="29.html">← 11.29</a>
 <h1>Bhagavad Gītā <span class="ref">11.30</span> <span class="ref-sa" lang="sa">११.३०</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="29.html">← 11.29</a><a class="up" href="index.html">Chapter 11</a><a class="next" rel="next" href="31.html">11.31 →</a></nav>
+<a class="next" rel="next" href="31.html">11.31 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">लेलिह्यसे ग्रसमानः समन्ता-<br>ल्लोकान्समग्रान्वदनैर्ज्वलद्भिः ।<br>तेजोभिरापूर्य जगत्समग्रम्<br>भासस्तवोग्राः प्रतपन्ति विष्णो ॥</p>
@@ -142,6 +148,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having stated the manner in which the kings desirous of battle enter the Lord's mouths, he states then the manner of action of the Lord and of his rays: &quot;you lick&quot;. &quot;Devouring&quot;, drawing inside, &quot;the worlds&quot;, Duryodhana and the rest, &quot;all&quot;, the whole of them, entering with such speed, &quot;with flaming mouths&quot;, &quot;on every side&quot;, everywhere, &quot;you lick&quot;, you taste them. &quot;Filling the whole world with splendours&quot;, with rays: because you fill the world with rays, therefore &quot;your fierce&quot;, intense, &quot;rays&quot;, your brilliance, like that of a blazing fire, &quot;scorch&quot;, produce burning. &quot;O Viṣṇu&quot;, you whose nature is to pervade.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="none">No comment on this verse in GRETIL's text.</p>
@@ -153,6 +166,13 @@
 <p>योद्धॄणां तन्मुखप्रवेशे प्रकारमुक्त्वा तस्य तद्भासां च तत्र प्रवृत्तिप्रकारमाह लेलिह्यस इति । वेगेन प्रविशतः समग्रान्लोकान्दुर्योधनादीन्ज्वलद्भिर्वदनैर्ग्रसमानो गिलन्समन्ताद्रोषावेशेन लेलिहस्ये तद्रुधिरोक्षितमोष्ठादिकं मुहुर्मुहुर्लेक्षि । तवोग्रा भासो दीप्तयोऽसह्यैस्तेजोभिः समग्रं जगदापूर्य प्रतपन्ति । हे विष्णो ! विश्वव्यापिन् ! त्वत्तः पलायनं दुर्घटमित्यर्थः ॥३०॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having stated the manner in which the warriors enter his mouths, he states the manner in which he and his radiance act there, with &quot;You lick&quot;. &quot;Devouring&quot;, swallowing, &quot;with flaming mouths&quot; &quot;all the worlds&quot;, Duryodhana and the rest, as they enter with speed, &quot;on every side&quot;, in the grip of anger, &quot;you lick&quot;: you lick again and again your lips and the rest, sprinkled with their blood. &quot;Your fierce rays&quot;, your blazes, &quot;filling the whole world&quot; &quot;with&quot; unbearable &quot;splendours&quot;, &quot;scorch&quot;. &quot;O Viṣṇu!&quot;, pervader of the universe! The meaning is: flight from you is hard to accomplish.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

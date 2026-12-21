@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.12 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.12 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.12 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be,…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/12">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.12 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.12 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.12 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be,…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/12">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="11.html">← 2.11</a>
 <h1>Bhagavad Gītā <span class="ref">2.12</span> <span class="ref-sa" lang="sa">२.१२</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="11.html">← 2.11</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="13.html">2.13 →</a></nav>
+<a class="next" rel="next" href="13.html">2.13 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">न त्वेवाहं जातु नासं न त्वं नेमे जनाधिपाः ।<br>न चैव न भविष्यामः सर्वे वयमतः परम् ॥</p>
@@ -151,6 +157,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Or else, friend, I ask you this: grief arises when the death of an object of love is seen; here, is the object of love the self or the body? If it is said that the self alone is the object of love, according to Śuka's words &quot;For all beings, O king, their own self alone is dear&quot; [BhP 10.14.57], then, since the self, of two kinds, divided as the soul and the Lord, is eternal and so has no death, the self is not an object of grief. So he says &quot;But never did I&quot;. &quot;I&quot;, the Supreme Self, &quot;never&quot;, at no time before, &quot;was not&quot;: not so; rather, I was. Likewise &quot;you&quot; too, the individual soul, were. Likewise &quot;these lords of men&quot;, the kings, individual souls, were: so prior non-existence is ruled out. Likewise &quot;all of us&quot;, I, you and these lords of men, &quot;shall not be&quot;, shall not remain, &quot;hereafter&quot;: not so; rather, we shall remain: so destruction too is ruled out. Thus it is established that, since the Supreme Self and the individual souls are eternal, the self is not an object of grief. Here the Śrutis are such as &quot;The eternal among the eternal, the conscious among the conscious, the one among the many, who grants their desires&quot; [ŚvetU 6.13].</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
@@ -158,6 +171,14 @@
 <p>ननु फलवत्यज्ञातेऽर्थे शास्त्रतात्पर्यवीक्षणात्तादृशोऽभेदस्तात्पर्यविषयो वैफल्याज्ज्ञातत्वाच्च । भेदस्तद्विषयो न स्यात्, किन्तु अद्भ्यो वा एष प्रातरुदेत्यपः सायं प्रविशति इत्यादिश्रुत्यर्थवदनुवाद्य एव स इति चेन्मन्दमेतत् । पृथगात्मानं प्रेरितारं च मत्वा जुष्टस्ततस्तेनामृतत्वमेति [श्वेतु १.६] इत्यादिना भेद एवामृतत्वफलश्रवणात् । विरुद्धधर्मावच्छिन्नप्रतियोगिकतया लोके तस्याज्ञातत्वाच्च । ते च धर्मा विभुत्वाणुत्वस्वामित्वभृत्यत्वादयः शास्त्रैकगम्या मिथो विरुद्धा बोध्याः । अभेदस्त्वफलस्तत्र फलानङ्गीकारात् । अज्ञातश्च शशशृङ्गवदसत्त्वात् । तस्मात्परमार्थिकस्तद्भेदः सिद्धः ॥१२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having thus established Arjuna's lack of learning by his grieving where grief is out of place, the Lord of all, the Lord, speaks to him, who desired to know the truth and had joined his palms, of the real difference between himself and the souls, established by the Śruti &quot;The eternal among the eternal, the conscious among the conscious, the one among the many, who grants their desires&quot; [ŚvetU 6.13], with &quot;But never did I&quot;. &quot;O Arjuna! I&quot;, the Lord of all, the Lord, &quot;never&quot;, at no time, in the time before this, at the beginning, &quot;was not&quot;: not so; rather I was. Likewise &quot;you&quot;, Arjuna, were not: not so; rather you were. &quot;These lords of men&quot;, the kings, were not: not so; rather they were. Likewise, in the time after this, at the end, &quot;all of us&quot;, I, you and these, &quot;shall not be&quot;: not so; rather we shall be. The meaning is: since the souls, like the Lord of all, are joined with existence in the three times, grief about them is not fitting. And this difference is not merely empirical, as made by ignorance: for ignorance cannot touch the all-knowing Lord; and because it will be stated even in liberation, with &quot;Resorting to this knowledge&quot; and the rest. Nor should it be said that Hari, though he knows non-difference, has this sight of Arjuna and the rest as different by the maxim of the continuance of what has been sublated: for then the instruction would not be established. Just as the idea of water in a desert mirage and the like, though sublated and still continuing, would not prompt one to fetch water and so on, because one is certain that its object is false, so the sight of Arjuna and the rest as different, though sublated by the understanding of non-difference and still continuing, would not prompt instruction and the rest, because he is certain of the truth. So this is worthless.</p>
+<p>If it is said, &quot;But since the purport of scripture is seen to lie in a matter that bears fruit and is not otherwise known, such non-difference is the object of its purport; difference cannot be its object, because it is fruitless and already known; rather it is merely to be restated, like the meaning of Śrutis such as 'This rises in the morning from the waters and enters the waters in the evening'&quot;, that is feeble. For in passages such as &quot;Having considered the self and the impeller as separate, then, favoured by him, one goes to immortality&quot; [ŚvetU 1.6], the fruit of immortality is heard for difference itself; and because, as a difference whose terms are marked by opposed attributes, it is not known in the world. And those attributes, all-pervasiveness and atomicity, being master and being servant and the rest, mutually opposed, are to be understood as knowable from scripture alone. But non-difference is fruitless, since no fruit is accepted for it there; and it is unknown, because, like a hare's horn, it does not exist. Therefore their difference is established as real.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

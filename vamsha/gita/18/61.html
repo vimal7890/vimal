@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.61 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.61 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.61 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The Lord dwelleth in the hearts of all beings, O Arjuna, by His illusive Power causing all beings to revolve, as though mounted on a potter's…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/61">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.61 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.61 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.61 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The Lord dwelleth in the hearts of all beings, O Arjuna, by His illusive Power causing all beings to revolve, as though mounted on a potter's…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/61">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="60.html">← 18.60</a>
 <h1>Bhagavad Gītā <span class="ref">18.61</span> <span class="ref-sa" lang="sa">१८.६१</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="60.html">← 18.60</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="62.html">18.62 →</a></nav>
+<a class="next" rel="next" href="62.html">18.62 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">ईश्वरः सर्वभूतानां हृद्देशेऽर्जुन तिष्ठति ।<br>भ्रामयन्सर्वभूतानि यन्त्रारूढानि मायया ॥</p>
@@ -154,12 +160,28 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having told with two verses the view of those who hold to nature, he tells his own view. &quot;The Lord&quot;: Nārāyaṇa, the inner controller of all: &quot;He who, dwelling in the earth, is within the earth, whom the earth does not know, whose body the earth is, who controls the earth from within&quot; [BAU 3.6.3];</p>
+<p>&quot;Whatever in this world is seen or even heard, pervading all that within and without, Nārāyaṇa stands&quot; [Mahānārāyaṇa Upaniṣad 13.5]:</p>
+<p>the Lord, the inner controller, set forth by these and other Śruti texts, &quot;abides in the heart&quot;. Doing what? &quot;Causing all beings to revolve&quot;, to wander, &quot;by māyā&quot;, by his own power, setting them going in their various actions: just as māyā sets whirling all beings, artificial ones in the form of puppets, &quot;mounted on a machine&quot; worked by the movement of strings and the like, so it is. This is the meaning. Or else, &quot;mounted on a machine&quot; means all souls mounted on bodies.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>विज्ञातृत्वाभिमानमिवालक्ष्यार्जुनमत्याज्यत्वाद्विधान्तेर्णोपदिशति ईश्वर इति द्वाभ्याम् । हे अर्जुन त्वं चेत्स्वं विज्णं मन्यसे, तर्ह्यन्तर्यामिब्राह्मणात्त्वया ज्ञातो य ईश्वरः सर्वभूतानां ब्रह्मादिस्थावरान्तानां हृद्देशे तिष्ठति मायया स्वशक्त्या तानि भ्रामयन्सन् । सर्वभूतानि विशिनष्टि यन्त्रेति । यत्कर्मानुगुणं मायानिर्मितं देहेन्द्रियप्राणलक्षणं यन्त्रं तदारूढानि । रूपकेणोपमात्र व्यज्यते - यथा सूत्रधारो दारुयन्त्रारूढानि कृत्रिमाणि भूतानि भ्रामयति तद्वत् ॥६१॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Seeing in Arjuna, as it were, the conceit of being a knower, and since he was not one to be abandoned, he teaches him by another means, with &quot;The Lord&quot;, in two verses. O Arjuna, if you think yourself a knower, then the Lord whom you have come to know from the Antaryāmi Brāhmaṇa &quot;abides in the region of the heart of all beings&quot;, from Brahmā down to the immovable, &quot;causing&quot; them &quot;to revolve by his māyā&quot;, his own power. He qualifies &quot;all beings&quot; with &quot;mounted on a machine&quot;: mounted on the machine made by māyā, in accord with their action, consisting of body, senses and breath. Here a simile is conveyed by a metaphor: as a puppeteer makes the artificial figures mounted on a wooden machine move about, so does he.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

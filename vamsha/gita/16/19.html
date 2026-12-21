@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 16.19 · Vaṃśa</title>
+    <title>Bhagavad Gītā 16.19 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 16.19 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “These haters, evil, pitiless, vilest among men in the world, I ever throw down into demoniacal…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/16/19">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 16.19 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 16.19 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 16.19 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “These haters, evil, pitiless, vilest among men in the world, I ever throw down into demoniacal…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/16/19">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,6 +59,9 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -64,7 +69,7 @@
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="18.html">← 16.18</a>
 <h1>Bhagavad Gītā <span class="ref">16.19</span> <span class="ref-sa" lang="sa">१६.१९</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="18.html">← 16.18</a><a class="up" href="index.html">Chapter 16</a><a class="next" rel="next" href="20.html">16.20 →</a></nav>
+<a class="next" rel="next" href="20.html">16.20 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">तानहं द्विषतः क्रूरान्संसारेषु नराधमान् ।<br>क्षिपाम्यजस्रमशुभानासुरीष्वेव योनिषु ॥</p>
@@ -140,6 +146,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>If it is said, &quot;By your grace there may at some time be deliverance for them&quot;, no: so he says: &quot;them&quot;. &quot;Them&quot;, who stand as adversaries of the good path, &quot;hating&quot; the good and me, &quot;cruel&quot;, given to violence, and hence &quot;the lowest of men&quot;, utterly blameworthy, &quot;inauspicious&quot;, doers of inauspicious deeds, &quot;I&quot;, the Lord, the giver of the fruits of all actions, &quot;hurl constantly&quot;, continually, &quot;into saṃsāras&quot;, into the very paths of wandering in hell: I cause them to fall. And when they have gone to hell, &quot;I hurl&quot; them &quot;into demonic wombs&quot; alone, very cruel ones, the wombs of tigers, snakes and the like, according to the latent impressions of their several actions: this is carried over. The meaning is: towards such hostile ones there is no compassion in me, the Lord. And so the Śruti: &quot;Now those whose conduct here has been foul will quickly enter a foul womb: the womb of a dog, or the womb of a pig, or the womb of a caṇḍāla&quot; [ChāU 5.10.7]. The meaning of the Śruti is: those whose conduct is foul, whose actions are vile, quickly enter a foul, vile womb. For this very reason, since it follows their several earlier actions, there is no partiality or cruelty in the Lord. And so the sūtra of the supreme seer: &quot;Not partiality and cruelty, because of dependence; for so it shows&quot; [Vs 2.1.34]. And thus the Lord makes them do only sinful actions, because their seed is in them. Though he is compassionate, he does not destroy those actions, because there is no accumulation of merit to destroy them; and he does not make them accumulate merit, because they are unfit. For the Lord does not make barley shoots on stones. If it is said, &quot;Since he is the Lord, he can bring about fitness even in one who is unfit&quot;, he certainly can, since his resolve is true, if he were to resolve so. But he does not resolve so, because he is not pleased with the wicked, who transgress his command and are hostile to his devotees. For this very reason it is heard: &quot;He indeed makes the one whom he wishes to lead up do good action; he indeed makes the one whom he wishes to lead down do bad action.&quot; In those in whom there is a cause of his pleasure, keeping his command and the like, he is pleased; but in those in whom there is the opposite, he is not pleased. When there is a cause there is an effect, when there is no cause there is no effect: what partiality is there in this? And this is also by the principle &quot;But from the Supreme, because the Śruti says so&quot; [Vs. 2.3.39]. In the last resort, if some partiality is imputed, there is no fault, because he possesses great māyā.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="none">No comment on this verse in GRETIL's text.</p>
@@ -151,6 +164,13 @@
 <p>एषामासुरस्वभावान्क्वचिदपि विमोक्षो न भवतीत्याह तानिति द्वाभ्याम् । आसुरीष्वेव हिंसातृष्णादियुक्तासु म्लेच्छव्याधयोनिषु तत्तत्कर्मानुगुणफलदः सर्वेश्वरोऽहमजस्रं पुनः पुनः क्षिपामि ॥१९॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>With the two verses beginning &quot;Them&quot; he says that because of their demonic nature there is never any release for them. &quot;Into demonic wombs&quot; alone, those of barbarians and hunters, joined with violence, craving and the like, I, the Lord of all, who give fruit in keeping with their several works, &quot;cast&quot; them &quot;ceaselessly&quot;, again and again.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.17 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.17 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.17 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Know That to be indestructible by whom all this is pervaded. Nor can any work the destruction of that imperishable…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/17">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.17 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.17 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.17 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Know That to be indestructible by whom all this is pervaded. Nor can any work the destruction of that imperishable…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/17">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,15 +57,18 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="16.html">← 2.16</a>
 <h1>Bhagavad Gītā <span class="ref">2.17</span> <span class="ref-sa" lang="sa">२.१७</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="16.html">← 2.16</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="18.html">2.18 →</a></nav>
+<a class="next" rel="next" href="18.html">2.18 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">अविनाशि तु तद्विद्धि येन सर्वमिदं ततम् ।<br>विनाशमव्ययस्यास्य न कश्चित्कर्तुमर्हति ॥</p>
@@ -141,12 +147,29 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He makes clear the meaning of &quot;there is no non-being of the real&quot; with &quot;Imperishable&quot;. &quot;That&quot;, the essential nature of the individual soul, &quot;by which all this&quot;, the body, &quot;is pervaded&quot;, filled. But, it may be objected, if the consciousness of the individual soul pervades only the body, it would be of middling size, and then it would follow that it is not eternal. Not so. According to the Lord's words &quot;Among the subtle I am the soul&quot;, and to the Śrutis &quot;This atomic self is to be known by the mind, the self in which the breath has entered fivefold&quot;,</p>
+<p>&quot;That soul is to be known as a part of a hundredth part of the tip of a hair divided a hundred times&quot; [ŚvetU 5.9],</p>
+<p>and &quot;Another, too, is seen, the size of the point of an awl&quot;, it is of atomic size. Even so, its having the power to pervade the whole body is not incongruous, just as a great gem set in lac, or a piece of a great medicinal herb, worn on the head or on the chest, has the power to nourish the whole body. And its going to heaven, hell and the many kinds of birth is solely because it is subject to its limiting adjuncts. This was said by Dattātreya with reference to the breath: &quot;by which a man moves in saṃsāra&quot;. For this very reason its pervading everything, which will be stated in the next verse, is not incongruous either. For this very reason it is &quot;of the imperishable&quot;, of the eternal, according to the Śruti &quot;The eternal among the eternal, the conscious among the conscious, the one among the many, who grants their desires&quot; [ŚvetU 6.13].</p>
+<p>Or else: but, it may be objected, this triad of things, the body, the individual soul and the Supreme Self, is seen everywhere, in men, animals and the rest. Of these, the truth of the first two, the body and the soul, has been stated by &quot;There is no being of the unreal&quot;. What is the truth of the third, the thing that is the Supreme Self? To this he says &quot;But imperishable&quot;. &quot;But&quot; marks a fresh beginning. Because the Supreme Self is separate in its own nature from māyā and from the souls, &quot;this&quot; means the world.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>उक्तं जीवात्मदेहयोः स्वभावं विशदयत्यविनाशीति द्वाभ्याम् । तज्जीवात्मतत्त्वमविनाशि नित्यं विद्धि । येन सर्वमिदं शरीरं ततं धर्मभूतेन ज्ञानेन व्याप्तमस्ति । अस्याव्ययस्य पर्माणुत्वेन च विनाशानर्हस्य विनाशं न कश्चित्स्थूलोऽर्थः कर्तुमर्हति प्राणस्येव देहः । इह जीवात्मनो देहपरिमितत्वं न प्रत्येतव्यम् । एषोऽणुरात्मा चेतसा वेदितव्यो यस्मिन्प्राणः पञ्चधा संविवेश [ंउण्डु ३.१.९] इत्यादिषु तस्य परमाणुत्वश्रवणात् । तादृशस्य निखिलदेहव्याप्तिस्तु धर्मभूतज्ञानेनैव स्यात् । एवमाह भगवान्सूत्रकारः - गुणाद्वालोकवद् [व्स्. २.३.२६] इति । इहापि स्वयं वक्ष्यति यथा प्रकाशयत्येकः [गीता १३.३३] इत्यादिना ॥१७॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He makes clear the nature of the individual self and of the body, already stated, with &quot;Imperishable&quot; in two verses. Know &quot;that&quot;, the truth of the individual self, to be &quot;imperishable&quot;, eternal, &quot;by which all this&quot;, the body, &quot;is pervaded&quot;, filled by the knowledge that is its attribute. &quot;Of this imperishable one&quot;, which, being atomic, cannot be destroyed, &quot;no one&quot;, no gross thing, &quot;is able to cause the destruction&quot;, as the body cannot destroy the breath. Here it should not be believed that the individual self is of the size of the body, since its atomicity is heard in passages such as &quot;This atomic self is to be known by the mind, in which the breath has entered fivefold&quot; [ṃuṇḍU 3.1.9]. The pervading of the whole body by such a self is by the knowledge that is its attribute alone. So says the blessed author of the Sūtras: &quot;Or by its quality, like light&quot; [Vs. 2.3.26]. Here too he will say it himself, with &quot;As the one illumines&quot; [Gītā 13.33] and the rest.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

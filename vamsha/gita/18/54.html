@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.54 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.54 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.54 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Becoming the Eternal, serene in the Self, he neither grieveth nor desireth; the same to all beings, he obtaineth supreme devotion unto…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/54">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.54 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.54 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.54 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Becoming the Eternal, serene in the Self, he neither grieveth nor desireth; the same to all beings, he obtaineth supreme devotion unto…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/54">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="53.html">← 18.53</a>
 <h1>Bhagavad Gītā <span class="ref">18.54</span> <span class="ref-sa" lang="sa">१८.५४</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="53.html">← 18.53</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="55.html">18.55 →</a></nav>
+<a class="next" rel="next" href="55.html">18.55 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति ।<br>समः सर्वेषु भूतेषु मद्भक्तिं लभते पराम् ॥</p>
@@ -150,12 +156,27 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>And then, when the limiting adjunct has gone, &quot;become Brahman&quot;: the meaning is, being of the form of Brahman, because his consciousness is unveiled. Because the stain of the guṇas has gone, he is serene and he is the self: so he is &quot;serene-selved&quot;. And then he &quot;does not grieve&quot; over what is lost, as in the former stage, &quot;nor does he long for&quot; what is not attained: the sense is, because there is no identification with the body and the rest. &quot;The same toward all beings&quot;, good and bad, like a child: the sense is, because there is no attention to outward things.</p>
+<p>And then, even when knowledge has become calm, like a fire without fuel, he &quot;gains&quot; &quot;devotion to me&quot;, in the form of hearing, chanting and the rest, imperishable, which was present within knowledge; for, being a modification of my own-form power, it is different from the power of māyā, and so does not depart even when ignorance and knowledge depart. For this very reason &quot;supreme&quot;: other than knowledge, the best; the meaning is, alone, as what remains over from works without desire, knowledge and the rest. &quot;Gains&quot;: the sense is that before, though it was present by a fraction in knowledge, dispassion and the rest for the accomplishment of liberation, it was not clearly perceived, like the inner controller in all beings. For this very reason &quot;gains&quot; is used, without saying &quot;does&quot;: just as one gains, by itself and apart from them, an imperishable bead of gold mixed among beans, mung and the like, which does not perish even when they perish. But of full loving devotion there is generally a possibility of gaining it at that time, nor is its fruit sāyujya; hence the word &quot;supreme&quot; is to be explained as &quot;marked by love&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>तस्य ब्रह्मभूयोत्तरभाविनं लाभमाह ब्रह्मेति । ब्रह्मभूतः साक्षात्कृताष्टगुणकस्वस्वरूपः । प्रसन्नात्मा क्लेशकर्मविपाकाशयानां विगमादतिस्वच्छः - नद्यः प्रसन्नसलिलाः इत्यादावतिवैमल्यं प्रस्न्नशब्दार्थः । स एवम्भूतो मदन्यात्कांश्चित्प्रति न शोचति न च तान्काङ्क्षति । सर्वेषु मदन्येषूच्चावचेषु भूतेषु समः हेयत्वाविशेषाल्लोष्ट्रकाष्ठवत्त्वानि मन्यमानः ईदृशः सन्परां मद्भक्तिं निष्ठां ज्ञानस्य या परा इत्य् (गीता १८.५०) उक्तां मदनुभवलक्षणां मद्वीक्षणसमानाकारां साध्यां भक्तिं विन्दतीत्यर्थः ॥५४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>He states what he gains after becoming Brahman, with &quot;Become Brahman&quot;. &quot;Become Brahman&quot;: one who has directly realized his own essential nature with its eight qualities. &quot;Serene in self&quot;: exceedingly clear through the passing away of afflictions, actions, their ripenings and their residues; in passages such as &quot;The rivers with serene waters&quot;, the meaning of the word &quot;serene&quot; is great clearness. He, being such, &quot;does not grieve&quot; for any beings other than me, &quot;nor does he desire&quot; them. &quot;Equal toward all beings&quot; other than me, high and low, regarding them as like clods and sticks, since they are alike to be abandoned: being such, &quot;he obtains&quot; &quot;supreme devotion to me&quot;, the devotion that is the goal, which is the &quot;steadfastness&quot; spoken of in &quot;that which is the highest of knowledge&quot; [Gītā 18.50], consisting in the experience of me and having a form like the seeing of me. This is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

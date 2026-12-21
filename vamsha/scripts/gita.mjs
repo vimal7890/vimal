@@ -106,7 +106,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const verseLink = (c, v, label) => `<a href="${c === this_c ? "" : `../${c}/`}${v}.html">${label}</a>`;
     let this_c = 0;
 
-    const showPanel = () => {
+    const showPanel = (avail) => {
         const groups = [...new Set(SHOW.map((s) => s.group))];
         return [
             `<details class="show">`,
@@ -115,7 +115,9 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             ...groups.map((g) => [
                 `        <fieldset>`,
                 `            <legend>${g}</legend>`,
-                ...SHOW.filter((s) => s.group === g).map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
+                ...SHOW.filter((s) => s.group === g).map((s) => avail.has(s.key)
+                    ? `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`
+                    : `            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-${s.key}" disabled> ${esc(s.label)}</label>`),
                 `        </fieldset>`,
             ].join("\n")),
             `    </div>`,
@@ -134,11 +136,11 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             const c = ch.n, v = vs.v, id = `${c}.${v}`;
             const i = at.get(id);
             const prev = order[i - 1], next = order[i + 1];
-            const link = (cv, rel, arrow) => cv
+            const link = (cv, rel) => cv
                 ? `<a class="${rel}" rel="${rel}" href="${cv[0] === c ? "" : `../${cv[0]}/`}${cv[1]}.html">${rel === "prev" ? "← " : ""}${cv[0]}.${cv[1]}${rel === "next" ? " →" : ""}</a>`
                 : `<span class="${rel}"></span>`;
-            const pager = `<nav class="pager" aria-label="Verses">${link(prev, "prev")}<a class="up" href="index.html">Chapter ${c}</a>${link(next, "next")}</nav>`;
             const b = besant[id];
+            const avail = new Set(["sa", "iast", "besant"]);
             const blocks = [];
             blocks.push([
                 `<section class="text" data-show="besant" aria-labelledby="h-besant">`,
@@ -151,6 +153,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             ].filter(Boolean).join("\n"));
             for (const cm of COMMENTARIES) {
                 const rec = comm[cm.key][id];
+                if (rec) avail.add(cm.key);
                 let inner;
                 if (!rec) {
                     const why = "No comment on this verse in GRETIL's text.";
@@ -173,6 +176,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 // the commentary in English, right after its Sanskrit, by the same rules for long passages
                 const en = rec && EN[cm.key][`${c}.${rec.from}-${rec.to}`];
                 if (en) {
+                    avail.add(`${cm.key}-en`);
                     const body = rec.to - rec.from + 1 > 8 && v !== rec.to
                         ? `<p class="none">${esc(cm.name)} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
                         : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
@@ -198,13 +202,14 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter ${c}: ${esc(NAMES[c - 1][1])}</a> › Verse ${v}</nav>
 <div class="reader-grid">
 <aside class="reader-side">
-${showPanel()}
+${showPanel(avail)}
 ${jump(c, v)}
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+${link(prev, "prev")}
 <h1>Bhagavad Gītā <span class="ref">${c}.${v}</span> <span class="ref-sa" lang="sa">${devNum(c)}.${devNum(v)}</span></h1>
-${pager}
+${link(next, "next")}
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 ${sa}
@@ -219,7 +224,7 @@ ${blocks.join("\n")}
 </div>
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
-                title: `Bhagavad Gītā ${id} · Vaṃśa`,
+                title: `Bhagavad Gītā ${id} · Indology 101`,
                 description: `Bhagavad Gītā ${id} in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
                 current: "gita/index.html",
                 body,
@@ -242,7 +247,7 @@ ${blocks.join("\n")}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › Chapter ${c}</nav>
 <h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
 <p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
-<nav class="pager" aria-label="Chapters">${prevC}<a class="up" href="${1}.html">Begin reading</a>${nextC}</nav>
+<nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
 <section class="listen" aria-labelledby="h-listen">
 <h2 id="h-listen">Listen</h2>
 <p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
@@ -258,7 +263,7 @@ ${items}
 ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : ""}
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
-            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Vaṃśa`,
+            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Indology 101`,
             description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
@@ -306,7 +311,7 @@ ${introBlock("ramanuja")}
 </section>
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
-            title: "Bhagavad Gītā · Vaṃśa",
+            title: "Bhagavad Gītā · Indology 101",
             description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
             current: "gita/index.html",
             body,

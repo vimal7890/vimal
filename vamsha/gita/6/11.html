@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 6.11 · Vaṃśa</title>
+    <title>Bhagavad Gītā 6.11 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 6.11 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “In a pure place, established on a fixed seat of his own, neither very much raised nor very low, made of a cloth, a black antelope skin, and kusha…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/6/11">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 6.11 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 6.11 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 6.11 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “In a pure place, established on a fixed seat of his own, neither very much raised nor very low, made of a cloth, a black antelope skin, and kusha…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/6/11">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="10.html">← 6.10</a>
 <h1>Bhagavad Gītā <span class="ref">6.11</span> <span class="ref-sa" lang="sa">६.११</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="10.html">← 6.10</a><a class="up" href="index.html">Chapter 6</a><a class="next" rel="next" href="12.html">6.12 →</a></nav>
+<a class="next" rel="next" href="12.html">6.12 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">शुचौ देशे प्रतिष्ठाप्य स्थिरमासनमात्मनः ।<br>नात्युच्छ्रितं नातिनीचं चेलाजिनकुशोत्तरम् ॥</p>
@@ -142,6 +148,18 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<p class="range">On verses 6.11–12</p>
+<div class="comm comm-en">
+<p>There, showing the rule for the seat, he says in two verses: &quot;in a clean place&quot;. &quot;In a clean place&quot;, pure by nature or by consecration, free of crowds of people, without fear, a place such as a cave on the bank of the Gaṅgā, &quot;having set up&quot; &quot;firmly&quot;, unmovingly, &quot;not too high&quot;, neither very high nor very low, &quot;with cloth, deerskin and kuśa on top&quot;: that on which cloth, a soft garment, and a skin, the soft hide of a tiger or the like, are on top, uppermost, above the kuśa. A &quot;seat&quot; (āsana) is that on which one sits (āsyate): that is, a soft hide on a cushion made of kuśa, and on top of that a soft cloth. And so the revered Patañjali says: &quot;Posture is steady and comfortable.&quot; &quot;One's own&quot; (ātmanaḥ) is to exclude another's seat, since that too, as there is no rule governing the other's wishes, would lead to the distraction of yoga.</p>
+<p>Having thus set up the seat, what should one do? To that he says: &quot;there, one-pointed&quot;. &quot;There&quot;, on that seat, &quot;sitting&quot; only, not lying down or standing, by the principle &quot;Sitting, because it is possible&quot;; he by whom &quot;the activities&quot;, the modifications, &quot;of the mind and the senses&quot; have been &quot;controlled&quot;, restrained, stilled, being &quot;one who has controlled the activity of mind and senses&quot;, &quot;should practise yoga&quot;, samādhi. For what purpose? &quot;For the purification of the self&quot;: so that the self, the inner organ, being void of all distraction, may by its utmost subtlety become fit for the direct realization of Brahman; by the Śruti &quot;But it is seen by those who see the subtle, with a keen and subtle understanding&quot; [KaṭhU 1.3.12].</p>
+<p>Having done what should he practise yoga? To that he says: &quot;one-pointed&quot;. &quot;Making the mind one-pointed&quot;: by giving up the three states mentioned before, called the rājasa, the tāmasa and emergence, making it, with sattva predominant, endowed with many modifications flowing in a stream with a single object; having brought this about by effort firmly grounded, for the growth of one-pointedness one should practise &quot;yoga&quot;, samādhi with distinct cognition (samprajñāta). And that is simply the stream of modifications of the mind taking the form of Brahman, called contemplation (nididhyāsana). So it is said:</p>
+<p>&quot;The stream of modifications of the mind taking the form of Brahman, without the sense of 'I', would be samādhi with distinct cognition, through the height of practice in meditation.&quot;</p>
+<p>Intending just this, the Lord enjoined the height of practice in meditation many times: &quot;The yogin should constantly join&quot; [Gītā 6.10], &quot;He should practise yoga for the purification of the self&quot; [Gītā 6.12], &quot;Joined, he should sit intent on me&quot; [Gītā 6.14], and so on.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <p class="range">On verses 6.11–12</p>
@@ -150,6 +168,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<p class="range">On verses 6.11–12</p>
+<div class="comm comm-en">
+<p>&quot;Setting up&quot;: establishing. &quot;With cloth, deerskin and kuśa grass over one another&quot;: a deerskin seat on a seat of kuśa grass, and a cloth seat placed on top of that: this is the meaning. &quot;For the purification of the self&quot;, of the inner organ: for its fitness for the direct realisation of Brahman through its extreme subtlety, once it is empty of distraction; according to the Śruti &quot;But it is seen by the keen understanding&quot; [KaṭhU 1.3.12].</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <p class="range">On verses 6.11–12</p>
@@ -157,6 +183,14 @@
 <p>आसनमाह शुचाविति द्वाभ्याम् । शुचौ स्वतः संस्कारतश्च शुद्धे गङ्गातटगिरिगुहादौ देशे स्थिरं निश्चलम् । नात्युच्छ्रितं नात्युच्चम् । नातिनीचम्दार्वादिनिर्मितमासनं प्रतिष्ठाप्य संस्थाप्य । चैलाजिने कुशेभ्य उत्तरे यत्र तत् । चैलं मृदुवस्त्रम् । अजिनं मृदुमृगादिचर्म । कुशोपरि वस्त्रमास्तीर्येतेत्यर्थः । आत्मन इति परासनस्य व्यावृत्तये परेच्छायौ अनियतत्वेन तस्य योगप्रतिकूलत्वात् । तत्रेति तस्मिन्प्रतिष्ठापिते आसने उपविश्य, न तु तिष्ठन्शयानो वेत्यर्थः । एवमाह सूत्रकारः -- आसीनः सम्भवात् [व्स् ४.१.७] इति । यता निरुद्धाश्चित्तादिक्रिया यस्य सः मन एकाग्रमव्याकुलं कृत्वा योगं युञ्जीत समाधिमभ्यसेत् । आत्मनोऽन्तःकरणस्य विशुद्धये अतिनैर्मल्येन सौक्ष्म्येणात्मदर्शनयोग्यतायै दृश्यते त्वग्र्यया बुद्ध्या सूक्ष्मया सूक्ष्मदर्शिभिः [कठु १.३.१२] इति श्रवणात् ॥१११२॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<p class="range">On verses 6.11–12</p>
+<div class="comm comm-en">
+<p>He states the seat with the two verses beginning &quot;In a clean&quot;. &quot;In a clean place&quot;, pure by nature and through consecration, such as the bank of the Gaṅgā or a mountain cave, &quot;setting up&quot;, establishing, &quot;a firm&quot;, unmoving, &quot;seat&quot;, made of wood and the like, &quot;not too high&quot;, not very lofty, &quot;not too low&quot;; one on which there are &quot;cloth and a skin over kuśa grass&quot;: &quot;cloth&quot; is a soft garment, &quot;skin&quot; the soft hide of a deer or other animal; the meaning is that he should spread the cloth over the kuśa. &quot;His own&quot; is to exclude another's seat, since that depends on the other's wish and is not assured, and so is contrary to yoga. &quot;There&quot;: seated on that seat so established, not standing or lying down; this is the meaning. So says the author of the Sūtras: &quot;Seated, because it is possible so&quot; [Vs 4.1.7]. He by whom the activities of the mind and the rest &quot;are controlled&quot;, restrained, &quot;making the mind one-pointed&quot;, undisturbed, &quot;should practise yoga&quot;, should practise samādhi, &quot;for the purification of the self&quot;, of the inner organ: so that through its extreme clarity and subtlety it may become fit to see the self, since it is heard: &quot;But it is seen by those who see the subtle, with a keen and subtle understanding&quot; [KaṭhU 1.3.12].</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

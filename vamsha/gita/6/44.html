@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 6.44 · Vaṃśa</title>
+    <title>Bhagavad Gītā 6.44 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 6.44 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “By that former practice he is irresistibly swept away. Only wishing to know yoga, even the seeker after yoga goeth beyond the Brâhmic…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/6/44">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 6.44 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 6.44 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 6.44 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “By that former practice he is irresistibly swept away. Only wishing to know yoga, even the seeker after yoga goeth beyond the Brâhmic…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/6/44">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="43.html">← 6.43</a>
 <h1>Bhagavad Gītā <span class="ref">6.44</span> <span class="ref-sa" lang="sa">६.४४</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="43.html">← 6.43</a><a class="up" href="index.html">Chapter 6</a><a class="next" rel="next" href="45.html">6.45 →</a></nav>
+<a class="next" rel="next" href="45.html">6.45 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">पूर्वाभ्यासेन तेनैव ह्रियते ह्यवशोऽपि सः ।<br>जिज्ञासुरपि योगस्य शब्दब्रह्मातिवर्तते ॥</p>
@@ -135,6 +141,14 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, for one born in a family of brahmins who know Brahman, free of every cause of negligence, since there is no interval of the enjoyment of objects in between, the impressions of the immediately preceding existence are awakened, and so let him indeed gain once more the means to knowledge, preceded by the renunciation of all works. But for one born in a family of prosperous great kings and emperors, after the interval of the enjoyment of many kinds of objects, how can the impressions of knowledge, separated by so great an interval, be awakened, since latent impressions of the enjoyment of objects are strong and causes of negligence are present? Or how can the means to knowledge be gained by one who, being a kṣatriya, is not fit for the renunciation of all works? To this it is said: &quot;by the former practice&quot;. By that very &quot;former practice&quot;, the impressions of knowledge acquired before, even though accumulated in a birth separated by a very long time, &quot;even against his will&quot;, even though he is not striving for the means to liberation, &quot;he is carried away&quot;, brought under its control: suddenly roused from latent impressions of enjoyment, he is turned toward the means to liberation, since latent impressions of knowledge, even if practised only for a short time, are stronger than latent impressions of enjoyment, because they have the real as their object, while those have the unreal as their object. See how you yourself, engaged in battle, though not striving for knowledge, through the strength of former impressions suddenly turned toward knowledge on the battlefield. For this very reason it was said before: &quot;Here no effort is lost&quot; [Gītā 2.40]. The point is that impressions of knowledge, even if separated by many thousands of births, do produce their own effect, crushing all that opposes them.</p>
+<p>For even without the renunciation of all works, the kṣatriya's qualification for knowledge stands. Just as a horse or other property, though it is in the midst of many guards, and though it does not itself wish it, is carried off by a thief who overpowers them all by his particular skill, and only afterwards does one reflect, &quot;When was it carried off?&quot;, so the one fallen from yoga, though he is in the midst of many obstacles to knowledge, and though he does not himself wish it, is brought under control by the strong impressions of knowledge, which by their particular power overpower all the obstacles: this is indicated by the use of the root hṛ, &quot;carry away&quot;. For this very reason, through the strength of impressions, even one &quot;wishing to know&quot;, desiring to know, &quot;of yoga&quot;, the object of the knowledge that is the means to liberation, Brahman, that is, a renouncer standing in the first stage: even he, dying in that very stage, enjoying many objects in the meantime, and born in a family of great kings and emperors, the one fallen from yoga, through the strength of the impressions of knowledge accumulated before, in that birth &quot;goes beyond the word-Brahman&quot;, the Veda that teaches works: he stands having passed beyond it; that is, passing beyond qualification for works, he becomes qualified for knowledge. This is the meaning. By this too, it should be seen, the combination of knowledge and works is refuted; for on the view of combination, even the knower would not pass beyond the section on works.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
@@ -142,12 +156,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Is carried&quot;: is drawn. &quot;Of yoga&quot;: he becomes even one who wishes to know yoga. Hence &quot;he passes beyond the Brahman of sound&quot;, the Veda and śāstra: he goes beyond the path of action stated in the Veda; rather, he stays on the path of yoga alone: this is the meaning.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>तत्र हेतुः । तेनैव योगविषयकेण पूर्वाभ्यासेन स योगी ह्रियते आकृष्यते अवशोऽपि केनचिद्विघ्नेनानिच्छन्नपीत्यर्थः । हीति प्रसिद्धोऽयं योगमहिमा । योगस्य जिज्ञासुरपि तु योगमभ्यसितुं प्रवृत्तः शब्दब्रह्म सकामकर्मनिरूपकं वेदमतिवर्तते । तं न शब्दघातीत्यर्थः ॥४४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>The reason for that: &quot;by that&quot; very &quot;former practice&quot;, concerned with yoga, that yogī &quot;is carried&quot;, drawn, &quot;even helpless&quot;, that is, even if he is unwilling because of some obstacle; this is the meaning. &quot;Indeed&quot;: this greatness of yoga is well known. &quot;Even one who wishes to know yoga&quot;, who has set out to practise yoga, &quot;passes beyond word-Brahman&quot;, the Veda that describes action done with desire: the meaning is that he does not strike it down with words.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

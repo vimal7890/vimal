@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.11 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.11 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.11 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/11">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.11 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.11 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.11 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/11">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="10.html">← 2.10</a>
 <h1>Bhagavad Gītā <span class="ref">2.11</span> <span class="ref-sa" lang="sa">२.११</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="10.html">← 2.10</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="12.html">2.12 →</a></nav>
+<a class="next" rel="next" href="12.html">2.12 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="speaker" lang="sa">श्रीभगवानुवाच</p>
@@ -153,12 +159,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;Arjuna, this grief of yours, caused by the killing of kinsmen, is rooted only in error; and likewise your discernment, 'How shall I fight Bhīṣma in battle' and the rest, is rooted only in a lack of wisdom,&quot; he says with &quot;Those who should not be grieved for&quot; and so on. &quot;You have grieved for&quot; those who &quot;should not be grieved for&quot;, who do not deserve grief. Likewise, to me who am instructing you, &quot;you speak words of wisdom&quot;, words that are spoken only when there is wisdom, sentences such as &quot;How shall I fight Bhīṣma in battle&quot;; but you have no wisdom at all. This is the sense. Because &quot;the wise&quot;, those who have wisdom, do not grieve for &quot;those whose breath has gone&quot;, those from whom the breaths have gone out, the gross bodies, since their nature is to perish. This is the sense. Nor do they grieve even for &quot;those whose breath has not gone&quot;, those from whom the breaths have not gone out, the subtle bodies; for these too perish before liberation. For in both cases their being of such a nature is hard to avoid. Fools, however, grieve only when the breaths have gone out of the bodies of their fathers and others, but not for the subtle bodies, since they hardly know them; so enough of them. For all these, Bhīṣma and the rest, are selves accompanied by gross and subtle bodies. But since selves are eternal, there is no ground at all for grief over them. So, whereas earlier you said that the science of dharma is stronger than the science of statecraft, I say that the science of knowledge is stronger even than the science of dharma. This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>एवं अर्जुने तूष्णीं स्थिते तद्बुद्धिमाक्षिपन्भगवानाह अशोच्यानिति । हे अर्जुन ! अशोच्यान्शोचितुमयोग्यानेव धार्तराष्ट्रांस्त्वं अन्वशोचः शोचितवानसि । तथा मां प्रति प्रज्ञावादान्प्रज्ञावतामिव वचनानि दृष्ट्वेमं स्वजनमित्यादीनि, कथं भीष्ममित्यादीनि च भाषसे, न च ते प्रज्ञालेशोऽप्यस्तीति भावः । ये तु प्रज्ञावन्तस्ते गतासून्निर्गतप्राणान्स्थूलदेहान्, अगतासूंश्चानिर्गतप्राणान्सूक्ष्मदेहांश्च, शब्दादात्मनश्च न शोचन्ति । अयमर्थः - शोकः स्थूलदेहानां विनाशित्वात्, नान्त्यः सूक्ष्मदेहानां मुक्तेः प्रागवैनाशित्वात्तद्वतामात्मनां तु षड्भावविकारवर्जितानां नित्यत्वान्न शोच्यातेति । देहात्मस्वभावविदां न कोऽपि शोकहेतुः । यदर्थशास्त्राद्धर्मशास्त्रस्य बलवत्त्वमुच्यते । तत्किल ततोऽपि बलवता ज्ञानशास्त्रेण प्रत्युच्यते । तस्मादशोच्ये शोच्यभ्रमः पामरसाधारणः पण्डितस्य ते न योग्य इति भावः ॥११॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Thus, when Arjuna stood silent, the Lord, censuring his understanding, says &quot;Those not to be grieved for&quot;. &quot;O Arjuna! You have grieved&quot;, you have mourned, the sons of Dhṛtarāṣṭra, who are &quot;not to be grieved for&quot;, not fit to be grieved for. Likewise to me you &quot;speak words of wisdom&quot;, like the words of the wise, &quot;Seeing these my own people&quot; and the rest, &quot;How Bhīṣma&quot; and the rest; yet you have not even a trace of wisdom; this is the thought. But those who are wise do not grieve for &quot;those whose breath has gone&quot;, the gross bodies from which the vital breath has departed, &quot;or for those whose breath has not gone&quot;, the subtle bodies from which the vital breath has not departed, and, by the word &quot;and&quot;, for the selves. The meaning is this: there is no grief for gross bodies, because they are perishable; nor for subtle bodies, because they do not perish before liberation; and the selves that possess them, free of the six modifications of being, are not to be grieved for because they are eternal. For those who know the nature of body and self there is no cause of grief at all. As for the statement that the dharma-treatise is stronger than the treatise on worldly policy, that is answered by the treatise on knowledge, which is stronger still. Therefore the mistaking of what is not to be grieved for as something to be grieved for, common to the vulgar, does not befit you, a learned man; this is the thought.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

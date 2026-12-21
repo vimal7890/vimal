@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.67 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.67 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.67 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Never is this to be spoken by thee to anyone who is without asceticism, nor without devotion, nor to one who desireth not to listen, nor yet to him…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/67">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.67 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.67 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.67 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Never is this to be spoken by thee to anyone who is without asceticism, nor without devotion, nor to one who desireth not to listen, nor yet to him…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/67">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="66.html">← 18.66</a>
 <h1>Bhagavad Gītā <span class="ref">18.67</span> <span class="ref-sa" lang="sa">१८.६७</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="66.html">← 18.66</a><a class="up" href="index.html">Chapter 18</a><a class="next" rel="next" href="68.html">18.68 →</a></nav>
+<a class="next" rel="next" href="68.html">18.68 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">इदं ते नातपस्काय नाभक्ताय कदाचन ।<br>न चाशुश्रूषवे वाच्यं न च मां योऽभ्यसूयति ॥</p>
@@ -125,7 +131,6 @@
     <h2 id="h-sridhara">Śrīdhara Svāmī <span class="by">Subodhinī</span></h2>
 <div class="comm" lang="sa">
 <p>एवं गीतार्थतत्त्वमुपदिश्य तत्सम्प्रदायप्रवर्तने नियममाह इदमिति । इदं गीतार्थतत्त्वं ते त्वया अतपस्काय धर्मानुष्ठानहीनाय न वाच्यम् । न च अभक्ताय गुरावीश्वरे च भक्तिशून्याय कदाचिदपि न वाच्यं न चाशुश्रूषवे परिचर्यामकुर्वते वाच्यम् । मां परमेश्वरं योऽभ्यसूयति मनुष्यदृष्ट्या दोषारोपेण निन्दति तस्मै न च वाच्यम् ॥६७॥</p>
-<p>एतैर्दोषैर्विरहितेभ्यो गीताशास्त्रोपदेष्टुः फलमाह य इति । मद्भक्तेष्वभिधास्यति मद्भक्तेभ्यो य वक्ष्यति । स मयि परां भक्तिं करोति ततो निःसंशयः सन्मामेव प्राप्नोतीत्यर्थः ॥६८॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
@@ -133,7 +138,6 @@
     <h2 id="h-sridhara-en">Śrīdhara Svāmī, in English <span class="by">Subodhinī, translated by Claude</span></h2>
 <div class="comm comm-en">
 <p>Having thus taught the truth of the meaning of the Gītā, he states the restriction on passing on its tradition: &quot;This&quot;. &quot;This&quot;, the truth of the meaning of the Gītā, &quot;is not to be spoken by you to one without austerity&quot;, lacking in the practice of dharma; &quot;nor ever&quot; is it to be spoken at all &quot;to one without devotion&quot;, void of devotion to the teacher and to the Lord; &quot;nor&quot; is it to be spoken &quot;to one who does not wish to serve&quot;, who does not render service; &quot;nor&quot; is it to be spoken to one &quot;who finds fault with me&quot;, the Supreme Lord, who reviles me, imputing faults to me with a human view.</p>
-<p>He states the fruit for one who teaches the Gītā śāstra to those free of these faults: &quot;He who&quot;. He who &quot;will declare&quot; it &quot;among my devotees&quot;, will tell it to my devotees, &quot;he&quot; shows &quot;supreme devotion to me&quot;, and then, &quot;free of doubt&quot;, &quot;comes to me&quot; alone: this is the meaning.</p>
 </div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
@@ -146,18 +150,29 @@
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
 <p>एवं गीताशास्त्रमुपदिश्य सम्प्रदायप्रवर्तने नियममाह इदमिति । अतपस्काय असंयतेन्द्रियाय मनश्चेन्द्रियाणां च ऐकाग्र्यं परमं तपः इति स्मृतेः । संयतेन्द्रिये सत्यपि अभक्ताय न वाच्यम् । संयतेन्द्रियत्वादिधर्मत्रयवत्त्वेऽपि यो मामभ्यसूयति मयि निरुपाधिपूर्णब्रह्मणि मायासावर्ण्यदोषमारोपयति तस्मै सर्वथैव न वाच्यम् ॥६७॥</p>
-<p>एतदुपदेष्टुः फलमाह य इति द्वाभ्याम् । परां भक्तिं कृत्वेति प्रथमं परमभक्तिप्राप्तिः । ततो मत्प्राप्तिः । एतदुपदेष्टुर्भवति ॥६८॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Having thus taught the scripture of the Gītā, he tells the rule for carrying on the tradition: &quot;This&quot;. &quot;To one without austerity&quot;: to one whose senses are unrestrained, according to the Smṛti &quot;One-pointedness of the mind and the senses is the supreme austerity.&quot; Even if he is of restrained senses, it is &quot;not to be told&quot; to one &quot;who is not a devotee&quot;. Even if he has the three qualities, restraint of the senses and the rest, to him &quot;who is malicious toward me&quot;, who imputes to me, the complete Brahman without limiting adjuncts, the fault of being of like kind with māyā, it is by no means to be told.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>अथ स्वोपदिष्टं गीताशास्त्रं पात्रेभ्यः एव न त्वपात्रेभ्यो देयमिति उपदिशति इदमिति । इदं शास्त्रं ते त्वयातपस्काय अजितेन्द्रियाय न वाच्यम् । तपस्विनेऽप्यभक्ताय शास्त्रोपदेष्टरि त्वयि शास्त्रप्रतिपाद्ये मयि च सर्वेशभक्तिशून्याय न वाच्यम् । तपस्विनेऽपि भक्तायाशुश्रूषवे श्रोतुमनिच्छवे न वाच्यम् । यो मां सर्वेश्वरं नित्यगुणविग्रहमभ्यसूयति मयि मायिकगुणविग्रहतामारोपयति, तस्मै तु नैव वाच्यमित्यतो भिन्नया विभक्त्या तस्य निर्देशः । एवमाह सूत्रकारः अनाविष्कुर्वन्नन्वयातिति (व्स् ३.४.५०) ॥६७॥</p>
-<p class="q">भ्ग् १८.६८<br>य इदं परमं गुह्यं मद्भक्तेष्वभिधास्यति ।<br>भक्तिं मयि परां कृत्वा मामेवैष्यत्यसंशयः ॥६८॥</p>
-<p>शास्त्रोपदेष्टुः फलमाह य इति । एतदुपदेष्टुरादौ मत्परभक्तिलाभस्ततो मत्पदलाभो भवति ॥६८॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Next he teaches that the Gītā-śāstra he has taught is to be given only to worthy recipients and not to the unworthy, with &quot;This&quot;. &quot;This&quot; śāstra &quot;is not to be spoken by you to one without austerity&quot;, one who has not conquered his senses. Nor is it to be spoken to one who, though austere, is &quot;not a devotee&quot;, empty of devotion to you, who teach the śāstra, and to me, the Lord of all, whom the śāstra sets forth. Nor is it to be spoken to one who, though austere and a devotee, &quot;does not wish to listen&quot;, has no desire to hear. &quot;But to one who finds fault with me&quot;, the Lord of all, whose body consists of eternal qualities, who imputes to me a body of qualities made by māyā, it is not to be spoken at all: for this reason he is mentioned with a different case-ending. So says the author of the Sūtras: &quot;Without displaying it, because of the connection&quot; [Vs 3.4.50].</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

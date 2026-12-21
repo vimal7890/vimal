@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.6 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.6 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.6 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Nor know I which for us be the better, that we conquer them or they conquer us—these, whom having slain we should not care to live, even these…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/6">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.6 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.6 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.6 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Nor know I which for us be the better, that we conquer them or they conquer us—these, whom having slain we should not care to live, even these…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/6">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="5.html">← 2.5</a>
 <h1>Bhagavad Gītā <span class="ref">2.6</span> <span class="ref-sa" lang="sa">२.६</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="5.html">← 2.5</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="7.html">2.7 →</a></nav>
+<a class="next" rel="next" href="7.html">2.7 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">न चैतद्विद्मः कतरन्नो गरीयो यद्वा जयेम यदि वा नो जयेयुः ।<br>यानेव हत्वा न जिजीविषाम: तेऽवस्थिताः प्रमुखे धार्तराष्ट्राः ॥</p>
@@ -129,12 +135,28 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, since eating alms is forbidden to a kṣatriya and battle is enjoined for him, battle alone, as his own dharma, is what brings him good in this case. Anticipating this, he says &quot;And this… not&quot;. This too &quot;we do not know&quot;: between alms and battle, &quot;which is weightier&quot;, better, &quot;for us&quot;. Is it alms, because it is free of violence, or battle, because it is our own dharma? And this we do not know: even when the battle has begun, &quot;whether we should conquer&quot;, prevail over them, &quot;or whether they&quot;, the sons of Dhṛtarāṣṭra, &quot;should conquer us&quot;. The case of the two being equal is also to be understood by implication.</p>
+<p>Moreover, even if victory came to us, in its result it would be nothing but defeat. Because those kinsmen &quot;having killed whom we would not wish&quot; even &quot;to live&quot;, how much less to enjoy the objects of sense, &quot;they themselves stand facing us&quot;, &quot;the sons of Dhṛtarāṣṭra&quot;, those connected with Dhṛtarāṣṭra, Bhīṣma, Droṇa and all the rest. Therefore it is not established that battle is better than alms. This is the meaning.</p>
+<p>So, in the text up to this point, by describing the defects of saṃsāra, the qualifications of the one who is fit have been stated. There, in &quot;Nor do I see any good in killing my own kin in battle&quot;, since it is said that one killed in battle has the same welfare as a wandering renunciant, the good called liberation, established by the Śruti in such passages as &quot;The good is one thing, and the pleasant quite another&quot; [KaṭhU 2.1], has been introduced. And by implication, since what is other than that is not the good, discrimination between the eternal and the non-eternal has been shown. In &quot;I do not desire victory, Kṛṣṇa&quot; [Gītā 1.32], dispassion toward results in this world. In &quot;even for the sake of the kingdom of the three worlds&quot; [Gītā 1.35], dispassion toward results in the other world. In &quot;dwelling in hell is certain&quot; [Gītā 1.44], the Self distinct from the gross body. In &quot;What use is kingdom to us?&quot; [Gītā 1.32], in the way already explained, calm. In &quot;What use are pleasures?&quot; [Gītā 1.32], self-control. In &quot;Even if these do not see&quot; [Gītā 1.38], freedom from greed. In &quot;that would be more salutary for me&quot; [Gītā 1.46], forbearance. Thus the meaning of the first chapter is the indication of the means to renunciation. But in this chapter, in &quot;It is better to eat even alms&quot; [Gītā 2.5], renunciation, implied by the life of alms, has been set forth.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
 <div class="comm" lang="sa">
 <p>किं च गुरुद्रोहे प्रवृत्तस्यापि मम जयः पराजयो वा भवेदित्यपि न ज्ञायत इत्याह न चैतदित्यादि । तथापि नोऽस्माकं कतरत्जयपराजययोर्मध्ये किं खलु गरीयोऽधिकतरं भविष्यति एतन्न विद्मः । तदेव पक्षद्वयं दर्शयति -- एतान्वयं जयेम, नोऽस्मान्वा एते जयेयुरिति । किं च जयोऽप्यस्माकं फलतः पराजय एवेत्याह यानेवेति ॥६॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Moreover, even if I set about betraying my elders, it is not known whether I would win or lose, he says with &quot;Nor do we know this&quot; and so on. Even so, &quot;which&quot;, between victory and defeat, will be &quot;weightier&quot;, greater, for &quot;us&quot;: &quot;this we do not know&quot;. He shows those two alternatives: &quot;whether we should conquer these, or they should conquer us&quot;. And further, even victory would in its fruit be only defeat for us, he says with &quot;those very ones whom&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -143,6 +165,14 @@
 <p>ननु महाविक्रमिणां धर्मिष्ठानां च भवतामेव विजयो भावीति चेत्तत्राह यानेवेति । यान्धार्तराष्ट्रान्भीष्मादीन्सर्वान् । न जिजीविषामो जीवितुमपि नेच्छामः किं पुनर्भोगान्भोक्तुमित्यर्थः । तथा च विजयोऽप्यस्माकं फलतः पराजय एवेति । तस्माद्युद्धस्य भैक्षाद्गरीयस्त्वमप्रसिद्धमिति । एवमेतावता ग्रन्थेन तस्मादेवंविच्छान्तदान्त उपरतस्तितिक्षुः श्रद्धान्वितो भूत्वात्मन्येवात्मानं पश्येतिति श्रुतिप्रसिद्धमर्जुनस्य ज्ञानाधिकारित्वं दर्शितम् । तत्र किं नो राज्येन [गीता १.३२] इति शमदमौ । अपि त्रैलोक्यराज्यस्य [गीता १.३५] इत्यैहिकपारत्रिकभोगोपेक्षालक्षणा उपरतिः । भैक्षं भोक्तुं श्रेय इति द्वन्द्वसहिष्णुत्वलक्षणा तितिक्षा । गुरुवाक्यदृढविश्वासलक्षणा श्रद्धा तूत्तरवाक्ये व्यक्तीभविष्यति, न खलु शमादिशून्यस्य ज्ञानेऽस्त्यधिकारः पङ्गादेरिव कर्मणीति ॥६॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>If it is said, &quot;Eating begged food is condemned for a warrior, and though you know that battle is your own dharma, you speak otherwise&quot;, to this he says &quot;And this&quot;. &quot;We do not know this&quot;: between begging and battle, &quot;which is weightier&quot;, more praiseworthy, &quot;for us&quot;: whether begging is weightier because it is free of violence, or battle because it is our own dharma; this we do not know. Nor, once battle has begun, &quot;whether we should conquer&quot; the sons of Dhṛtarāṣṭra &quot;or they should conquer us&quot;.</p>
+<p>If it is said, &quot;But victory will surely be yours, who are of great prowess and most righteous&quot;, to this he says &quot;whom&quot;. &quot;Whom&quot;, the sons of Dhṛtarāṣṭra, Bhīṣma and the rest, all of them, &quot;having killed, we do not wish to live&quot;: we do not even wish to live, still less to enjoy pleasures; this is the meaning. And so even victory is, in its fruit, defeat for us. Therefore it is not established that battle is weightier than begging. Thus by this much of the text Arjuna's qualification for knowledge is shown, as it is well known from the Śruti &quot;Therefore, knowing thus, calm, controlled, withdrawn, enduring and endowed with faith, one should see the Self in the self alone.&quot; There, &quot;What is kingdom to us?&quot; [Gītā 1.32] shows calm and control; &quot;even for the kingdom of the three worlds&quot; [Gītā 1.35], withdrawal, marked by indifference to the pleasures of this world and the next; &quot;It is better to eat begged food&quot;, endurance, marked by bearing the pairs of opposites; while faith, marked by firm trust in the teacher's words, will become manifest in the next verse. For one devoid of calm and the rest has no qualification for knowledge, just as the lame and the like have none for ritual action.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

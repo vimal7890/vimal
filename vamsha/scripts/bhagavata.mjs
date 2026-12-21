@@ -19,6 +19,7 @@ const words = (s) => s.trim().split(/\s+/).filter(Boolean);
 const DEV = "०१२३४५६७८९";
 const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
 const BOOK_SA = ["प्रथमः", "द्वितीयः", "तृतीयः", "चतुर्थः", "पञ्चमः", "षष्ठः", "सप्तमः", "अष्टमः", "नवमः", "दशमः", "एकादशः", "द्वादशः"].map((o) => `${o} स्कन्धः`);
+const BOOK_EN = ["Creation", "The Cosmic Manifestation", "The Status Quo", "The Creation of the Fourth Order", "The Creative Impetus", "The Prescribed Duties for Mankind", "The Science of God", "The Withdrawal of the Cosmic Manifestation", "The Liberation", "The Summum Bonum", "The General History of the Lord", "The Age of Deterioration"];
 const GRETIL = "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhAgavatapurANa.xml";
 const CCNCSA = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 const PDM = "https://creativecommons.org/publicdomain/mark/1.0/";
@@ -156,7 +157,8 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         const timedChapter = verseAudio.chapters[`${b}.${c}`];
         const prev = allChapters[i - 1], next = allChapters[i + 1];
         const href = (x) => (x.b === b ? `${x.ch.n}.html` : `../${x.b}/${x.ch.n}.html`);
-        const pager = (label) => `<nav class="pager" aria-label="${label}">${prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${prev.b}.${prev.ch.n}</a>` : `<span class="prev"></span>`}<a class="up" href="index.html">Book ${b}</a>${next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`}</nav>`;
+        const prevA = prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${prev.b}.${prev.ch.n}</a>` : `<span class="prev"></span>`;
+        const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`;
         const en = ch.en;
         if (timedChapter) {
             const source = verseAudio.sources[timedChapter.item];
@@ -232,8 +234,9 @@ ${showPanel()}
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+${prevA}
 <h1>Bhāgavata Purāṇa <span class="ref">${b}.${c}</span> <span class="ref-sa" lang="sa">${devNum(b)}.${devNum(c)}</span></h1>
-${pager("Chapters")}
+${nextA}
 </header>
 <p class="ch-sub">Book ${b}, chapter ${c}: ${ch.verses.length} verses.${en ? "" : " The English translation of this chapter has not been made yet."}</p>
 ${audioSections}
@@ -249,7 +252,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 </div>
 </main>`;
         pages[file] = page(file, {
-            title: `Bhāgavata Purāṇa ${b}.${c} · Vaṃśa`,
+            title: `Bhāgavata Purāṇa ${b}.${c} · Indology 101`,
             description: `Bhāgavata Purāṇa, book ${b}, chapter ${c}: all ${ch.verses.length} verses in Sanskrit and transliteration${en ? ", with an English translation" : ""}, and the chapter chanted aloud.${firstEn ? ` “${firstEn.length > 120 ? firstEn.slice(0, 120).replace(/\s\S*$/, "") + "…" : firstEn}”` : ""}`,
             body,
             bodyClass: "reader-page",
@@ -271,15 +274,15 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
         const nextB = b < 12 ? `<a class="next" rel="next" href="../${b + 1}/index.html">Book ${b + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page bhp-book">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhāgavata Purāṇa</a> › Book ${b}</nav>
-<h1>Book ${b} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
+<h1>Book ${b}: ${esc(BOOK_EN[b - 1])} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
 <p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}</p>
-<nav class="pager" aria-label="Books">${prevB}<a class="up" href="1.html">Begin reading</a>${nextB}</nav>
+<nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 <ol class="verse-list">
 ${items}
 </ol>
 </main>`;
         pages[file] = page(file, {
-            title: `Bhāgavata Purāṇa, book ${b} · Vaṃśa`,
+            title: `Bhāgavata Purāṇa, book ${b} · Indology 101`,
             description: `Book ${b} of the Bhāgavata Purāṇa: its ${bk.chapters.length} chapters in Sanskrit and transliteration${done ? ", with an English translation" : ""}, each chanted aloud.`,
             body,
         });
@@ -290,7 +293,7 @@ ${items}
         const cards = books.map((bk) => {
             const verses = bk.chapters.reduce((a, ch) => a + ch.verses.length, 0);
             const done = bk.chapters.filter((ch) => ch.en).length;
-            return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
+            return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}: ${esc(BOOK_EN[bk.n - 1])}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
         }).join("\n");
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
@@ -304,7 +307,7 @@ ${cards}
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {
-            title: "Bhāgavata Purāṇa · Vaṃśa",
+            title: "Bhāgavata Purāṇa · Indology 101",
             description: `The Bhāgavata Purāṇa chapter by chapter: all ${num(total)} verses in Sanskrit and transliteration, an English translation, and every chapter chanted aloud.`,
             body,
         });

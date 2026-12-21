@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.13 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.13 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.13 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “As the dweller in the body experienceth in the body childhood, youth, old age, so passeth he on to another body; the steadfast one grieveth not…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/13">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.13 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.13 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.13 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “As the dweller in the body experienceth in the body childhood, youth, old age, so passeth he on to another body; the steadfast one grieveth not…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/13">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="12.html">← 2.12</a>
 <h1>Bhagavad Gītā <span class="ref">2.13</span> <span class="ref-sa" lang="sa">२.१३</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="12.html">← 2.12</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="14.html">2.14 →</a></nav>
+<a class="next" rel="next" href="14.html">2.14 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा ।<br>तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥</p>
@@ -149,6 +155,13 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, through its relation to the self the body too may be an object of love; through relation to the body, sons, brothers and the like; and through relation to them, their sons and the like. So when they perish there would indeed be grief. If this is said, he replies &quot;Of the embodied&quot;. &quot;Of the embodied&quot;, of the soul, &quot;in this body&quot; there is &quot;childhood&quot;, the attaining of childhood; then, after childhood passes, the attaining of old age; just so is the attaining of another body. And so, just as one does not grieve at the passing of childhood and the rest, which are related to the self and are objects of love, so one should not grieve at the passing of the body either, which is related to the self and is an object of love. If it is said that grief arises when youth passes and old age comes, joy also arises when childhood passes and youth comes; so when the worn-out bodies of Bhīṣma, Droṇa and the rest pass and they attain new bodies, then let there be joy. This is the sense. Or else: just as childhood and the rest are attained even within one body, so the one embodied soul attains many bodies.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
@@ -156,6 +169,14 @@
 <p>अत्राहुः - एक एव विशुद्धात्मा तस्याविद्ययापरिच्छिन्नस्य तस्यां प्रतिबिम्बितस्य वा नानात्मत्वम् । श्रुतिश्चैवमाह आकाशमेकं हि यथा घटादिषु पृथग्भवेत्, तथात्मैको ह्यनेकस्थो जलाधारेष्विवांशुमानिति । तद्विज्ञानेन तस्य विनाशे तु तन्नानात्वनिवृत्त्या तदैक्यं सिध्यतीत्येकवचनेनैतत्पार्थसारथिराहेति । तन्मन्दं जडया तया चैतन्यराशेश्छेदासम्भवात् । तैरपि तद्विषयत्वानङ्गीकाराच्च । वास्तवे च्छेदे विकारित्वाद्यापत्तिः टङ्कछिन्नपाषाणवत्स्यात् - नीरूपस्य विभोः प्रतिबिम्बासम्भवाच्च । अन्यथाकाशादिगादीनां तदापत्तिः । न च प्रतीत्यन्यथानुपपत्तिरेवाकाशस्य प्रतिबिम्बे मानं तद्वर्तिग्रहनक्षत्रप्रभामण्डलं तस्यिअवाम्भसि भासमानत्वेन प्रतीतेः । आकाशमेकं हि इति श्रुतिस्तु परमात्मविषया तस्याकाशवत्सूर्यवच्च बहुवृत्तिकत्वं वदतीत्यविरुद्धम् । न चात्मैक्यस्योपदेष्टा सम्भवति । स हि तत्त्वविन्न वा ? आद्येऽद्वितीयमात्मानं विजानतस्तस्योपदेश्यापरिस्फूर्तिः । अन्त्ये त्वज्ञत्वादेव नात्मज्ञानोपदेष्टृत्वम् । बाधितानुवृत्त्याश्रयणं तु पूर्वनिरस्तम् ॥१३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>If it is said, &quot;Though the selves bounded by the bodies of Bhīṣma and the rest are eternal, grief is fitting at the destruction of their bodies, the seats of their experience&quot;, to this he says &quot;Of the embodied, in this&quot;. &quot;Of the embodied one&quot;, the soul, who has many bodies in the three times, &quot;in this&quot; present &quot;body&quot; there come in succession three states, &quot;childhood, youth and old age&quot;. Just as there is no grief when, as each earlier one of these, connected with the self and serving its experience, perishes, the next is gained, so too, when that body perishes, gaining another body is only a cause of joy, by the maxim of Yayāti's gaining youth; so grief caused by the destruction of that body does not befit you; this is the thought. &quot;The steadfast&quot;, the wise, who knows the nature of the body, the soul, and the ripening of action. Here the singular in &quot;of the embodied&quot; is to be understood as meant of the class, since the plurality of selves was stated before.</p>
+<p>Here they say: there is one pure Self alone; its being many selves comes from its being delimited by ignorance or reflected in it. And the Śruti says so: &quot;Just as the one space becomes separate in pots and the like, so the one Self, dwelling in many, is like the sun in vessels of water.&quot; When that ignorance is destroyed by knowledge, its manyness ceases and its oneness is established; and the charioteer of Pārtha says this by the singular. That is feeble. For the mass of consciousness cannot be cut off by that ignorance, which is insentient; and because they themselves do not accept its being the object of that. If the cutting were real, it would follow that the Self is subject to modification and the rest, like a stone cut by a chisel. And because a reflection of what is formless and all-pervading is not possible; otherwise it would follow for space, the directions and the rest. Nor is the fact that the perception could not otherwise be accounted for a proof of the reflection of space: for what is perceived as shining in the water is the circle of light of the planets and stars that are in it, and that alone. And the Śruti &quot;the one space&quot; concerns the Supreme Self, and speaks of his having many modes of presence, like space and like the sun; so there is no contradiction. Nor is a teacher of the oneness of the Self possible. Is he a knower of the truth or not? In the first case, since he knows the Self as without a second, no one to be taught appears to him. In the second, being ignorant, he cannot be a teacher of knowledge of the Self. And recourse to the continuance of what is sublated was refuted before.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

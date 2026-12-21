@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 8.23 · Vaṃśa</title>
+    <title>Bhagavad Gītā 8.23 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 8.23 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “That time wherein going forth Yogîs return not, and also that wherein going forth they return, that time shall I declare to thee, O prince of the…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/8/23">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 8.23 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 8.23 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 8.23 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “That time wherein going forth Yogîs return not, and also that wherein going forth they return, that time shall I declare to thee, O prince of the…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/8/23">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -55,13 +57,16 @@
         <fieldset>
             <legend>English commentaries</legend>
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja-en" disabled> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
-            <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-ramanuja" disabled> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
             <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="22.html">← 8.22</a>
 <h1>Bhagavad Gītā <span class="ref">8.23</span> <span class="ref-sa" lang="sa">८.२३</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="22.html">← 8.22</a><a class="up" href="index.html">Chapter 8</a><a class="next" rel="next" href="24.html">8.24 →</a></nav>
+<a class="next" rel="next" href="24.html">8.24 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">यत्र काले त्वनावृत्तिमावृत्तिं चैव योगिनः ।<br>प्रयाता यान्ति तं कालं वक्ष्यामि भरतर्षभ ॥</p>
@@ -131,14 +137,32 @@
 <div class="comm" lang="sa">
 <p>सगुणब्रह्मोपासकास्तत्पदं प्राप्य न निवर्तन्ते किन्तु क्रमेण मुच्यन्ते । तत्र तल्लोकभोगात्प्रागनुत्पन्नसम्यग्दर्शनानां तेसां मार्गापेक्षा विद्यते न तु सम्यग्दर्शिनामिव तदनपेक्षेत्युपासकानां तल्लोकप्राप्तये देवयानमार्ग उपदिश्यते । पितृयानमार्गोपन्यासस्तु तस्य स्तुतये यत्रेति ।</p>
 <p>प्राणोत्क्रमणानन्तरं यत्र यस्मिन्काले कालाभिमानिदेवतोपलक्षिते मार्गे प्रयाता योगिनो ध्यायिनः कर्मिणश्चानावृत्तिमावृत्तिं च यान्ति । देवयाने पथि प्रयाताश्च कर्मिण आवृत्तिं यान्ति । यद्यपि देवयानेऽपि पथि प्रयाताः पुनरावर्तन्ते इत्युक्तं आब्रह्मभुवना लोकाः पुनरावर्तिनः इत्यत्र, तथापि पितृयाने पथि गता आवर्तन्त एव न केऽपि तत्र क्रममुक्तिभाजः । देवयाने पथि गतास्तु यद्यपि केचिदावर्तन्ते प्रतीकोपासकास्तडिल्लोकपर्यन्तं गता हिरण्यगर्भपर्यन्तममानवपुरुषनीता अपि पञ्चाग्निविद्याद्युपासका अतत्क्रतवो भोगान्ते निवर्तन्त एव तथापि दहराद्युपासकाः क्रमेण मुच्यन्ते । भोगान्त इति न सर्व एवावर्तन्ते । अतएव पितृयानः पन्था नियमेनावृत्तिफलत्वान्निकृष्टः । अयं तु देवयानः पन्था अनावृत्तिफलत्वादतिप्रशस्त इति स्तुतिरुपपद्यते केषांचिदावृत्तावप्यनावृत्तिफलत्वस्यानपायात् ।</p>
-<p>तं देवयानं पितृयानं च कालं कालाभिमानिदेवतोपलक्षितं मार्गं वक्ष्यामि । हे भरतर्षभ ! अत्र कालशब्दस्य मुख्यार्थत्वेऽग्निर्ज्योतिर्धूमशब्दानामुपपत्तिर्गतिसृतिशब्दयोश्चेति तदनुरोधेनैकस्मिन्कालपद एव लक्षणाश्रिता कालाभिमानिदेवतानां मार्गद्वयेऽपि बाहुल्यात् । अग्निधूमयोस्तदितरयोः सतोरपि अग्निहोत्रशब्दवदेकदेशेनाप्युपलक्षणं कालशब्देन । अन्यथा प्रातरग्निदेवताया अभावात्तत्प्रख्यं चान्यशास्त्रम् (ंई.द १.४.४) इत्यनेन तस्य नामधेयतया न स्यात् । आम्रवनमिति च लौकिको दृष्टान्तः । विश्वनाथः -- ननु यं प्राप्य न निवर्तन्ते तद्धाम परमं मम इति त्वौक्त्या त्वद्भक्तास्त्वां प्राप्ता न पुनरावर्तन्त इत्युक्तम् । न तत्र त्वप्रान्तौ कश्चिन्मार्गनियम इत्युक्तः ।त्वद्भक्तानां च गुणातीतत्वात्तन्मार्गोऽपि गुणातीत एव अवसीयते, न तु सात्त्विकोऽर्चिरादिः । यस्तु मार्गो योगिनो ज्ञानिनः कर्मिणश्चास्ति तमहं जिज्ञासे इत्यपेक्षायामाह यत्रेति । प्राणोत्क्रमणानन्तरं तत्र कालोपलक्षिते मार्गे प्रयाता अनावृत्तिमावृत्तिं च यान्ति तं कालं मार्गं वक्ष्य इत्यन्वयः ॥२३॥</p>
+<p>तं देवयानं पितृयानं च कालं कालाभिमानिदेवतोपलक्षितं मार्गं वक्ष्यामि । हे भरतर्षभ ! अत्र कालशब्दस्य मुख्यार्थत्वेऽग्निर्ज्योतिर्धूमशब्दानामुपपत्तिर्गतिसृतिशब्दयोश्चेति तदनुरोधेनैकस्मिन्कालपद एव लक्षणाश्रिता कालाभिमानिदेवतानां मार्गद्वयेऽपि बाहुल्यात् । अग्निधूमयोस्तदितरयोः सतोरपि अग्निहोत्रशब्दवदेकदेशेनाप्युपलक्षणं कालशब्देन । अन्यथा प्रातरग्निदेवताया अभावात्तत्प्रख्यं चान्यशास्त्रम् (ंई.द १.४.४) इत्यनेन तस्य नामधेयतया न स्यात् । आम्रवनमिति च लौकिको दृष्टान्तः ।</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="madhusudana-en" aria-labelledby="h-madhusudana-en">
+    <h2 id="h-madhusudana-en">Madhusūdana Sarasvatī, in English <span class="by">Gūḍhārthadīpikā, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>Worshippers of Brahman with qualities, having reached that state, do not return, but are liberated by stages. There, since right seeing has not arisen in them before the enjoyment of that world, they need a path; it is not that they have no need of it, as those of right seeing have none. So, for worshippers to reach that world, the path of the gods is taught. But the mention of the path of the fathers is to praise that path: &quot;where&quot;.</p>
+<p>After the departure of the vital breath, &quot;where&quot;, at which &quot;time&quot;, that is, on the path indicated by the deities who identify themselves with time, &quot;the yogins&quot;, meditators and men of works, &quot;departing&quot;, &quot;go to non-return and to return&quot;. And men of works departing on the path of the gods go to return. Although it has been said, at &quot;The worlds up to the world of Brahmā are subject to return&quot;, that even those who depart on the path of the gods return again, still those who go on the path of the fathers certainly return, and none there partakes of gradual liberation. But of those who go on the path of the gods, although some return — the worshippers of symbols, who go as far as the world of lightning, and the worshippers of the knowledge of the five fires and the like, who, though led by the non-human person as far as Hiraṇyagarbha, do not have that as their resolve, certainly turn back at the end of the enjoyment — still the worshippers of the small space and the like are liberated by stages. &quot;At the end of the enjoyment&quot;: not all of them return. Hence the path of the fathers is low, since as a rule its fruit is return; but this path of the gods is highly praised, since its fruit is non-return. So the praise is fitting, since, even though some return, its having non-return as its fruit does not fail.</p>
+<p>&quot;I shall tell&quot; that &quot;time&quot;, the path indicated by the deities who identify themselves with time, the path of the gods and the path of the fathers, &quot;O bull of the Bharatas&quot;. Here, if the word &quot;time&quot; had its primary meaning, the words &quot;fire&quot;, &quot;light&quot; and &quot;smoke&quot; would not fit, nor the words &quot;way&quot; (gati) and &quot;course&quot; (sṛti); so, in deference to them, implication is resorted to in the one word &quot;time&quot;, since deities who identify themselves with time predominate on both paths. Fire and smoke, though they are other than these, are also indicated by the word &quot;time&quot; through a part of the whole, as with the word &quot;agnihotra&quot;. Otherwise, since Agni is not the deity in the morning, its being a name by &quot;And where another text makes it known&quot; [ṃī.da 1.4.4] would not hold. And &quot;mango grove&quot; is an example from ordinary life.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="visvanatha" aria-labelledby="h-visvanatha">
     <h2 id="h-visvanatha">Viśvanātha Cakravartī <span class="by">Sārārthavarṣiṇī</span></h2>
-<p class="none">No comment on this verse in GRETIL's text.</p>
+<div class="comm" lang="sa">
+<p>ननु यं प्राप्य न निवर्तन्ते तद्धाम परमं मम इति त्वौक्त्या त्वद्भक्तास्त्वां प्राप्ता न पुनरावर्तन्त इत्युक्तम् । न तत्र त्वप्रान्तौ कश्चिन्मार्गनियम इत्युक्तः ।त्वद्भक्तानां च गुणातीतत्वात्तन्मार्गोऽपि गुणातीत एव अवसीयते, न तु सात्त्विकोऽर्चिरादिः । यस्तु मार्गो योगिनो ज्ञानिनः कर्मिणश्चास्ति तमहं जिज्ञासे इत्यपेक्षायामाह यत्रेति । प्राणोत्क्रमणानन्तरं तत्र कालोपलक्षिते मार्गे प्रयाता अनावृत्तिमावृत्तिं च यान्ति तं कालं मार्गं वक्ष्य इत्यन्वयः ॥२३॥</p>
+</div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected: by the words &quot;That, having reached which they do not return, is my supreme abode&quot;, it has been said that your devotees, having reached you, do not come back again; and it has not been said that there is any rule of path in reaching you. And since your devotees are beyond the guṇas, their path too is understood to be beyond the guṇas, not the sāttvika path beginning with the flame. But I wish to know the path that there is for the yogin, the man of knowledge and the man of works. To this expectation he says &quot;Where&quot;. The construction is: &quot;I shall tell&quot; that &quot;time&quot;, the path marked by time, on which those who &quot;depart&quot; there, after the breath has gone out, go to &quot;no return&quot; and to &quot;return&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
@@ -146,6 +170,13 @@
 <p>स्वभक्तानामावृत्तिः स्वविमुखानां त्वावृत्तिरुक्ता । सा सा च केन पथा गतानां भवेदित्यपेक्षायामाह यत्रेति । योगिनो भक्ताः काम्यकर्मिणश्च । अत्र कालशब्देन कालाभिमानिनो देवतोक्ताः । अग्निधूमयोः कालत्वाभावात्कालशब्देनोक्तिस्तु भूयसा महदादिशब्दानां रात्र्यादिशब्दानां च कालवाचित्वात्तथा चार्चिरादिभिर्धूमादिभिश्च देवैः पालितः पन्थाः कालशब्देनोक्तो बोध्यः ॥२३॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>It has been stated that his own devotees return, but that those averse to him return. If it is asked by which path those who have gone experience each of these, he says &quot;Where&quot;. &quot;Yogins&quot; are devotees and those who perform works with desire. Here by the word &quot;time&quot; the deities who preside over time are meant. Since fire and smoke are not time, the mention by the word &quot;time&quot; is by the greater number, since most of the words, &quot;day&quot; and the rest and &quot;night&quot; and the rest, denote time; and so the path guarded by the gods, flame and the rest, and smoke and the rest, is to be understood as meant by the word &quot;time&quot;.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

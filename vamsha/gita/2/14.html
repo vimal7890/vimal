@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 2.14 · Vaṃśa</title>
+    <title>Bhagavad Gītā 2.14 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 2.14 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/2/14">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 2.14 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 2.14 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 2.14 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/2/14">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,13 +59,16 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
             <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="13.html">← 2.13</a>
 <h1>Bhagavad Gītā <span class="ref">2.14</span> <span class="ref-sa" lang="sa">२.१४</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="13.html">← 2.13</a><a class="up" href="index.html">Chapter 2</a><a class="next" rel="next" href="15.html">2.15 →</a></nav>
+<a class="next" rel="next" href="15.html">2.15 →</a>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।<br>आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥</p>
@@ -149,12 +155,26 @@
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
 </section>
+<section class="text" data-show="visvanatha-en" aria-labelledby="h-visvanatha-en">
+    <h2 id="h-visvanatha-en">Viśvanātha Cakravartī, in English <span class="by">Sārārthavarṣiṇī, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>But, it may be objected, this is indeed the truth; even so, my mind, undiscriminating as I am, pervaded by grief and delusion, torments me with useless thoughts. To that he says that not the mind alone, but all the modifications of the mind too, in the form of the senses, skin and the rest, make one experience their objects and so do harm: &quot;contacts with matter&quot;. The &quot;mātrās&quot; are the objects grasped by the senses; their &quot;contacts&quot; are the experiences of them. &quot;Cold and heat&quot;, &quot;coming and going&quot;: the very cool water and the like that gives pleasure in the hot season gives pain in the cold season. So, because they are not fixed and because they come and go, &quot;endure&quot;, bear, those experiences of objects. Bearing them is itself the dharma enjoined by scripture. For in the month of Māgha the dharma enjoined by scripture, in the form of bathing, is not given up merely because one thinks the water painful. Dharma itself, in time, removes all harm. In just this way, those, sons, brothers and the like, who give pleasure at the time of their birth and at the time of earning wealth and the like, give pain at the time of death; they &quot;come and go&quot;, they are &quot;impermanent&quot;; endure them too. But out of regard for them you should not give up your own dharma enjoined by scripture, in the form of battle; for failing to practise the enjoined dharma surely does great harm in time. This is the sense.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
+</section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
     <h2 id="h-baladeva">Baladeva Vidyābhūṣaṇa <span class="by">Gītābhūṣaṇa</span></h2>
 <div class="comm" lang="sa">
 <p>ननु भीष्मादयो मृताः कथं भविष्यन्तीति तद्दुःखनिमित्तः शोको माभूत् । तद्विच्छेददुःखनिमित्तस्तु मे मनप्रभृतीनि प्रदहन्तीति चेत्तत्राह मात्रेति । मात्रास्त्वगादीन्द्रियवृत्तयः मीयन्ते परिच्छिद्यन्ते विषया अभिरिति व्युत्पत्तेः । स्पर्शास्ताभिर्विषयाणामनुभवान्ते खलु शीतोष्णसुखदुःखदा भवन्ति । यदेव शीतलमुदकं ग्रीष्मे सुखदं तदेव हेमन्ते दुःखदमित्यतोऽनियतत्वादागमापायित्वाच्चानित्यानस्थिरांस्तान्तितिक्षस्व सहस्व । एतदुक्तं भवति माघस्नानं दुःखकरमपि धर्मतया विधानाद्यथा क्रियते तथा भीष्मादिभिः सह युद्धं दुःखकरमपि तथा विधानात्कार्यमेव । तत्रत्यो दुःखानुभवस्त्वागन्तुको धर्मसिद्धत्वात्सोढव्यः । धर्माज्ज्ञानोदयेन मोक्षलाभे तूत्तरत्र तस्य नानुवृत्तिश्च ज्ञाननिष्ठा परिपाकं विनैव धर्मत्यागस्त्वनर्थहेतुरिति । कौन्तेय भारतेति पदाभ्यामुभयकुलशुद्धस्य ते धर्मभ्रंशो नोचित इति सूच्यते ॥१४॥</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>If it is said, &quot;Let there be no grief caused by the pain of 'Bhīṣma and the others, being dead, how will they fare?'; yet the pain of separation from them burns my mind and the rest&quot;, to this he says &quot;Contacts&quot;. &quot;Mātrāḥ&quot; are the activities of the senses, the eye and the rest, from the derivation &quot;those by which objects are measured (mīyante), delimited&quot;. &quot;Contacts&quot;, experiences of objects through them, &quot;give cold and heat, pleasure and pain&quot;. The very cold water that gives pleasure in summer gives pain in winter; so, because they are not fixed and because they &quot;come and go&quot;, they are &quot;impermanent&quot;, unstable: &quot;endure them&quot;, bear them. What is said is this: just as bathing in the month of Māgha, though painful, is done because it is enjoined as dharma, so battle with Bhīṣma and the others, though painful, must be done because it is so enjoined. The experience of pain in it is adventitious and is to be borne, because it is established as dharma. And when liberation is gained through the rise of knowledge from dharma, it does not continue afterwards; but abandoning dharma without the ripening of steadfastness in knowledge is a cause of harm. By the words &quot;Kaunteya&quot; and &quot;Bhārata&quot; it is indicated that falling from dharma does not befit you, who are pure in both lines of your family.</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

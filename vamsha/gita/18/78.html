@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagavad Gītā 18.78 · Vaṃśa</title>
+    <title>Bhagavad Gītā 18.78 · Indology 101</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../site.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
     <meta name="description" content="Bhagavad Gītā 18.78 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Wherever is Krishna, Yoga's Lord, wherever is Pârtha, the archer, assured are there prosperity, victory and happiness. So I…”">
     <link rel="canonical" href="https://vimal.my/vamsha/gita/18/78">
-    <meta property="og:site_name" content="Vaṃśa">
+    <meta property="og:site_name" content="Indology 101">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bhagavad Gītā 18.78 · Vaṃśa">
+    <meta property="og:title" content="Bhagavad Gītā 18.78 · Indology 101">
     <meta property="og:description" content="Bhagavad Gītā 18.78 in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “Wherever is Krishna, Yoga's Lord, wherever is Pârtha, the archer, assured are there prosperity, victory and happiness. So I…”">
     <meta property="og:url" content="https://vimal.my/vamsha/gita/18/78">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <script src="../../gita.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
-        <a class="brand" href="../../index.html"><span class="brand-en">Vaṃśa</span> <span class="brand-sa" lang="sa">वंश</span></a>
-        <p class="tagline">A Wiki on Hinduism</p>
+        <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li><span class="menu-empty">Buddhism</span></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
+                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
                 <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
                 <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
+                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
+                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
                 <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
@@ -57,14 +59,17 @@
             <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
             <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
             <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana-en" disabled> Madhusūdana Sarasvatī, in English</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha-en" disabled> Viśvanātha Cakravartī, in English</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
             <label><input type="checkbox" id="show-sankara"> Śaṅkara</label>
             <label><input type="checkbox" id="show-ramanuja"> Rāmānuja</label>
             <label><input type="checkbox" id="show-sridhara"> Śrīdhara Svāmī</label>
-            <label><input type="checkbox" id="show-madhusudana"> Madhusūdana Sarasvatī</label>
-            <label><input type="checkbox" id="show-visvanatha"> Viśvanātha Cakravartī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-madhusudana" disabled> Madhusūdana Sarasvatī</label>
+            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-visvanatha" disabled> Viśvanātha Cakravartī</label>
             <label><input type="checkbox" id="show-baladeva"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
     </div>
@@ -76,8 +81,9 @@
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+<a class="prev" rel="prev" href="77.html">← 18.77</a>
 <h1>Bhagavad Gītā <span class="ref">18.78</span> <span class="ref-sa" lang="sa">१८.७८</span></h1>
-<nav class="pager" aria-label="Verses"><a class="prev" rel="prev" href="77.html">← 18.77</a><a class="up" href="index.html">Chapter 18</a><span class="next"></span></nav>
+<span class="next"></span>
 </header>
 <section class="verse" data-show="sa" aria-label="The verse in Sanskrit">
 <p class="sloka" lang="sa">यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।<br>तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥</p>
@@ -178,9 +184,19 @@
 <p class="q">पीतं येन यशोदास्तन्यं नीतं पार्थसारथ्यम् ।<br>स्फीतं सद्गुणवृन्दैस्तदत्र गीतं परं तत्त्वम् ॥</p>
 <p class="q">यदिच्छातरिं प्राप्य गीतापयोधौ<br>न्यमज्जं गृहीतातिचित्रार्थरत्नम् ।<br>न चोत्तातुमस्मि प्रभुर्हर्षयोगात्<br>स मे कौतुकी नन्दसूनुः प्रियस्तात् ॥</p>
 <p class="q">श्रीमद्गीताभूषणं नाम भाष्यं<br>यत्नाद्विद्याभूषणेनोपचीर्णम् ।<br>श्रीगोविन्दप्रेममाधुर्यलुब्धाः<br>कारुण्यार्द्राः साधवः शोधयध्वम् ॥</p>
-<p>तेxत्रेअद्स्मा यत्समः. बिस्ह्wअस्हसगम्य. qउओतेदबोवे इन्विश्वनाथऽस्चोम्मेन्तरिएस्तो मम नोतिन्बिस्ह्wअसेदितिओन्, wहो अल्सो रेअद्स्नेच्छसीति. भ्ग् १८.६१६६ अरे चोम्मेन्तेदोनेxतेन्सिवेल्यिन्कृष्णसन्दर्भ, पर. ८२ अन्द्सर्वसंवादिनी. थिस्रेfएरेन्चे तो थे बृहदारण्यक उपनिषद्. थिसेxअच्त्तेxतिस्नोत् fओउन्द्थेरे. जगत्सर्वमिन्थे तेxत्. भ्रमयन्नोतिन्क्रिस्ह्नदसेदितिओन्. बिस्ह्wअस् - शास्त्रेण प्रकाशितम्बोथ्तेxत्स्रेअद्स्वाभिरुचितस्तत्, बुत्थिस्रेअदिन्ग्स्सेएम्स्ग्रम्मतिचल्ल्य्प्रोब्लेमतिच्. क्रिस्ह्नदस्गिवेस्भर्तृत्वे असनल्तेर्नतिवे रेअदिन्ग्बोथ्हेरे अन्द् fउर्थेर्दोwन्. थे उसुअल्रेअदिन्गिसात्मनिक्षेपकार्पण्ये.</p>
 </div>
     <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml">GRETIL</a>, input by Gaudiya Grantha Mandira; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>
+</section>
+<section class="text" data-show="baladeva-en" aria-labelledby="h-baladeva-en">
+    <h2 id="h-baladeva-en">Baladeva Vidyābhūṣaṇa, in English <span class="by">Gītābhūṣaṇa, translated by Claude</span></h2>
+<div class="comm comm-en">
+<p>&quot;This being so, give up your longing for the victory of your sons and the like&quot;: he says this with &quot;Where&quot;. &quot;Where&quot; &quot;the Lord of yoga&quot;, explained before, Kṛṣṇa, the son of Vasudeva, on whose resolve depend the essential nature, existence and activity of all living beings other than himself, is present, giving help even to the point of driving the chariot; &quot;where&quot; &quot;Pārtha&quot;, the son of your father's sister, the avatāra of Nara, devoted to Kṛṣṇa alone, &quot;the bow-bearer&quot;, with the Gāṇḍīva that cannot be cut in his hand, is present: there alone, on the side of Yudhiṣṭhira, presided over by Śrī Kṛṣṇa and Arjuna, are &quot;fortune&quot;, royal fortune; &quot;victory&quot;, supreme pre-eminence that comes from overcoming enemies; &quot;prosperity&quot;, the ever greater increase of royal fortune; and &quot;policy&quot;, conduct according to right. &quot;Assured&quot;, steady: this is connected with each of them. As for the suspicion that this śāstra is devoted to war, that is not so: for the teaching is &quot;Be with your mind on me, my devotee&quot; and the rest, and &quot;Abandoning all dharmas&quot; and the rest; therefore it is quite right to say only this: the dharmas of the four classes and of the stages of life are set forth here as causes of purity of heart and for the sake of holding the world together.</p>
+<p>&quot;Of the many means, surrender preceded by servitude quickly wins the favour of Viṣṇu: this is the view held from the Eighteen.&quot;</p>
+<p>&quot;He by whom Yaśodā's breast-milk was drunk, who was brought to be Pārtha's charioteer, abounding in hosts of excellent qualities: that supreme reality is sung here.&quot;</p>
+<p>&quot;Having gained the boat of his will, I plunged into the ocean of the Gītā and seized jewels of most wondrous meaning; and for joy I am not able to come up again: may that playful son of Nanda be dear to me.&quot;</p>
+<p>&quot;The commentary named Śrīmad-Gītā-bhūṣaṇa, prepared with care by Vidyābhūṣaṇa: O good people, eager for the sweetness of love for Śrī Govinda, moist with compassion, correct it.&quot;</p>
+</div>
+    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>

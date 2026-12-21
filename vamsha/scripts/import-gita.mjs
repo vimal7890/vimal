@@ -178,7 +178,7 @@ const blockText = (b) => (b.kind === "lg" ? b.lines.join("\n") : b.text);
 const NOISE = /^(=+|bhagavat-śaṅkarācārya-kṛta-bhāṣyam|upodghāṭaḥ|oṃ)$/i;
 // not text: a printed ornament (Śaṅkara, chapter 5), the editor's English chapter headings
 // ("Bhagavadgita 3") and one English note in the file of four commentaries
-const APPARATUS = /^(-?\s*o\)O\(o\s*-?|Bhagavadgita \d+|Only found in Manu\..*)$/;
+const APPARATUS = /^(-?\s*o\)O\(o\s*-?|Bhagavadgita \d+|Only found in Manu\..*|_{5,}|Verses ?\d+(-\d+)?|All the verses quoted here are found in .*)$/;
 // "atha … prathamo 'dhyāyaḥ" and "iti … 'dhyāyaḥ": the a of adhyāyaḥ is often elided
 // a short chapter heading, such as "tṛtīyo 'dhyāyaḥ śaṅkara-bhāṣyam" or "atha caturtho 'dhyāyaḥ (…)"
 const isHeading = (t) => t.length < 100 && /^(atha\s+)?\S+\s+'?dhyāyaḥ/i.test(t.trim());
@@ -190,6 +190,7 @@ const clean = (t) => t
     .replace(/(\|\||\/\/)\s*Bh[A-Za-z]*_[\d.]*\*?\s*(\|\||\/\/)/g, "$1")
     .replace(/\s*\bBh[A-Za-z]*_[\d.]*\*?/g, "")
     .replace(/(^|\n)\s*={3,}\s*/g, "$1")
+    .replace(/\s*_{4,}\s*/g, " ") // the editor's rules of underscores, as dividers
     .trim();
 
 /** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all. */
@@ -322,7 +323,9 @@ function ramanuja() {
 function fourComm() {
     const KEYS = { "śrīdhara": "sridhara", "madhusūdana": "madhusudana", "viśvanātha": "visvanatha", "baladeva": "baladeva" };
     const maps = { sridhara: {}, madhusudana: {}, visvanatha: {}, baladeva: {} };
-    const LABEL = /^(?:śrī-?)?(śrīdhara|madhusūdana|viśvanātha|baladeva)[a-zāīūṛṝṃḥ-]*\s*[:\-]+\s*/i;
+    // a part opens with the name, in the nominative (-aḥ) and a colon or dash, or bare and a colon or a
+    // dash and a space ("baladevaḥ -- …", "Viśvanātha : …"); a hyphen joined to the bare name is a quotation of him ("madhusūdana-sarasvatī-pādāś ca vyācakṣate", 14.27), not a label
+    const LABEL = /^(?:śrī-?)?(śrīdhara|madhusūdana|viśvanātha|baladeva)(?:ḥ\s*[:\-]+|[a-zāīūṛṝṃ]*(?:\s*:|\s+-+|-+(?=\s|$)))[:\-\s]*/i;
     const EMPTY = /^(nothing|none|no comment|see bhg[\s\d.]*)\.?\s*(\|\|\d+\|\|)?\s*$/i;
     let group = null, who = null, parts = {}, mula = null;
     const flush = () => {
@@ -330,21 +333,46 @@ function fourComm() {
         for (const [k, paras] of Object.entries(parts)) addPassage(maps[k], group[0], group[1], group[2], paras);
         parts = {}; who = null;
     };
-    for (const b of tei("sa_bhagavadgItA-4comm.xml")) {
+    // once (8.23) a commentator's part begins inside another's paragraph ("… dṛṣṭāntaḥ | viśvanāthaḥ --- nanu …"):
+    // such a paragraph is split at the name, so each part goes to its own commentator
+    const INLINE = /\s+(?=(?:śrīdharaḥ|madhusūdanaḥ|viśvanāthaḥ|baladevaḥ)\s*(?::|-{2,}))/;
+    const blocks4 = tei("sa_bhagavadgItA-4comm.xml").flatMap((b) => (b.kind === "p" && INLINE.test(b.text.slice(1))
+        ? b.text.split(INLINE).map((text) => ({ kind: "p", text, attrs: b.attrs })) : [b]));
+    for (const b of blocks4) {
+        // a paragraph that opens with the editor's "[*ENDNOTE]" is his note (on readings, sources), not commentary
+        if (/^\s*\[\*ENDNOTE\]/.test(blockText(b))) continue;
         let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim() // editorial markers such as [*ENDNOTE]
             // two names in the file are mistyped, so their parts were taken for the commentator before them
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
         if (b.kind === "lg") b.lines = b.lines.map((l) => l.replace(/\[\*[^\]]*\]/g, "").trim()).filter(Boolean);
         if (!t) continue;
-        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?$/);
+        // "BhG 8.11" opens a verse group; once (8.11) the verse itself is inside that paragraph,
+        // and once (13.34) the heading is the first line of the verse's own <lg>
+        const gm = (b.kind === "p" || (b.kind === "lg" && /^BhG \d+\.\d+(?:-\d+)?$/.test(b.lines[0]))) && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?(?:\s+([\s\S]*))?$/);
         if (gm) {
             flush();
             const c = +gm[1], v1 = +gm[2], v2 = gm[3] ? +gm[3] : v1;
             group = [c, v1, v2];
-            mula = [];
+            mula = gm[4] && gm[4].trim() ? [gm[4].trim()] : [];
             continue;
         }
         if (!group) continue;
+        // a verse group whose "BhG c.v" heading is missing (10.26): the next verse, numbered
+        // ||v|| at its end, standing after the commentaries, opens its own group
+        if (b.kind === "lg" && who && !mula) {
+            const nm = b.lines[b.lines.length - 1].match(/\|\|\s*(\d+)\s*\|\|\s*$/);
+            if (nm && +nm[1] === group[2] + 1) {
+                let v = null;
+                try { v = alignVerse("4comm", group[0], +nm[1], t); } catch (err) { v = null; }
+                if (v === +nm[1]) {
+                    flush();
+                    group = [group[0], v, v];
+                    mula = null;
+                    movedLog.push(`4comm: verse ${group[0]}.${v} has no heading; its group opened at the verse`);
+                    continue;
+                }
+            }
+        }
         const first = b.kind === "lg" ? b.lines[0] : t;
         const lm = first.match(LABEL);
         if (!who && !lm) { if (mula) mula.push(t); continue; } // the verse itself (an lg, or a p in places)
