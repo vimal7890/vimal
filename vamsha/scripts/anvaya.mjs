@@ -132,10 +132,16 @@ function joined(w) {
 
 /** What is wrong with a verse's anvaya: words not in the verse, and parts of the verse with no word. */
 export function problems(words, lines) {
-    const wrong = attempt(words, lines, false);
-    if (!wrong.length) return wrong;
-    const again = attempt(words, lines, true); // a wrong place can cost less than the right one while a compound's vowels stand apart
-    return again.length < wrong.length ? again : wrong;
+    // Two short words alike can settle in each other's way, and a wrong place can cost less than the right one
+    // while a compound's vowels stand apart; so when it does not come out, the words are tried in the opposite
+    // order and with the vowels joined.
+    let best = null;
+    for (const [list, join] of [[words, false], [words, true], [[...words].reverse(), false], [[...words].reverse(), true]]) {
+        const wrong = attempt(list, lines, join);
+        if (!best || wrong.length < best.length) best = wrong;
+        if (!best.length) break;
+    }
+    return best;
 }
 
 function attempt(words, lines, join) {

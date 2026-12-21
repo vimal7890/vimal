@@ -27,7 +27,7 @@ if (cmd === "status") {
     if (cmd === "show") {
         const ids = found.verses.map((v) => v.id);
         const from = a ? ids.indexOf(a) : 0, to = b ? ids.indexOf(b) : ids.length - 1;
-        for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n${(v.doubts || []).map((d) => `   note: ${d.sa}${d.read ? `, read ${d.read}` : ""}: ${d.en}${d.note ? `. ${d.note}` : ""}\n`).join("")}`);
+        for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n${(v.doubts || []).map((d) => `   note: ${d.sa || "the verse"}${d.read ? `, read ${d.read}` : ""}${d.en ? `: ${d.en}` : ""}${d.note ? `. ${d.note}` : ""}\n`).join("")}`);
     } else {
         const file = a || anvayaFile(text, part);
         let wrong;
