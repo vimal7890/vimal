@@ -45,6 +45,9 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.evaluate(() => document.activeElement.blur());
     await p.keyboard.press('ArrowRight'); await p.waitForURL(/manusmriti\/9\.html/);
     ok('the right arrow goes to the next chapter', true);
+    await p.goto(V + 'texts/vishnu-purana/5-2.html');
+    const vp = await p.evaluate(() => { const part = document.getElementById('v15'), run = part.closest('.bv'); return { parts: run.querySelectorAll('.bv-part').length, en: run.querySelectorAll('.bv-en').length, credit: document.querySelector('.bhp-credits').innerText, menu: [...document.querySelectorAll('.jump option')].map((o) => o.value) }; });
+    ok('a passage of English over several verses stands beside all of them, each still in the menu', vp.parts === 8 && vp.en === 1 && /Dutt/.test(vp.credit) && ['v13', 'v15', 'v18'].every((x) => vp.menu.includes(x)), JSON.stringify(vp).slice(0, 300));
     await p.goto(V + 'texts/vishnu-purana/2-1.html');
     ok('the first chapter of a second book follows the last of the first', await p.evaluate(() => /^← 1\.\d+$/.test(document.querySelector('.pager a[rel="prev"]').textContent) && document.querySelector('.pager a[rel="next"]').textContent === '2.2 →'));
 
