@@ -18,6 +18,7 @@ const num = (n) => n.toLocaleString("en-GB");
 const DEV = "०१२३४५६७८९";
 const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
 const BOOK_SA = ["प्रथमः", "द्वितीयः", "तृतीयः", "चतुर्थः", "पञ्चमः", "षष्ठः", "सप्तमः", "अष्टमः", "नवमः", "दशमः", "एकादशः", "द्वादशः"].map((o) => `${o} स्कन्धः`);
+const BOOK_EN = ["Creation", "The Cosmic Manifestation", "The Status Quo", "The Creation of the Fourth Order", "The Creative Impetus", "The Prescribed Duties for Mankind", "The Science of God", "The Withdrawal of the Cosmic Manifestation", "The Liberation", "The Summum Bonum", "The General History of the Lord", "The Age of Deterioration"];
 const GRETIL = "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhAgavatapurANa.xml";
 const CCNCSA = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 
@@ -183,7 +184,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
         const nextB = b < 12 ? `<a class="next" rel="next" href="../${b + 1}/index.html">Book ${b + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page bhp-book">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhāgavata Purāṇa</a> › Book ${b}</nav>
-<h1>Book ${b} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
+<h1>Book ${b}: ${esc(BOOK_EN[b - 1])} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
 <p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}</p>
 <nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 <ol class="verse-list">
@@ -202,7 +203,7 @@ ${items}
         const cards = books.map((bk) => {
             const verses = bk.chapters.reduce((a, ch) => a + ch.verses.length, 0);
             const done = bk.chapters.filter((ch) => ch.en).length;
-            return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
+            return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}: ${esc(BOOK_EN[bk.n - 1])}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
         }).join("\n");
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
