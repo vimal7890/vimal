@@ -346,6 +346,22 @@ function fourComm() {
             continue;
         }
         if (!group) continue;
+        // a verse group whose "BhG c.v" heading is missing (10.26): the next verse, numbered
+        // ||v|| at its end, standing after the commentaries, opens its own group
+        if (b.kind === "lg" && who && !mula) {
+            const nm = b.lines[b.lines.length - 1].match(/\|\|\s*(\d+)\s*\|\|\s*$/);
+            if (nm && +nm[1] === group[2] + 1) {
+                let v = null;
+                try { v = alignVerse("4comm", group[0], +nm[1], t); } catch (err) { v = null; }
+                if (v === +nm[1]) {
+                    flush();
+                    group = [group[0], v, v];
+                    mula = null;
+                    movedLog.push(`4comm: verse ${group[0]}.${v} has no heading; its group opened at the verse`);
+                    continue;
+                }
+            }
+        }
         const first = b.kind === "lg" ? b.lines[0] : t;
         const lm = first.match(LABEL);
         if (!who && !lm) { if (mula) mula.push(t); continue; } // the verse itself (an lg, or a p in places)
