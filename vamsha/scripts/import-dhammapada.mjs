@@ -4,6 +4,13 @@
 // Input: the 26 JSON files in sc_bilara_data/root/pli/ms/sutta/kn/dhp/
 // (https://github.com/suttacentral/sc-data/tree/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/sc_bilara_data/root/pli/ms/sutta/kn/dhp).
 //
+// With a second directory, the 26 files of sc_bilara_data/translation/en/sujato/
+// sutta/kn/dhp/ at the same revision, it also writes en.json: Bhikkhu Sujato's
+// English translation (CC0), which is divided into the same segments, so each
+// line of it stands for the same line of Pali.
+//
+//   node vamsha/scripts/import-dhammapada.mjs ROOT_DIR [TRANSLATION_DIR]
+//
 // The source repeats verse 416 under two story headings; the identical second
 // copy is omitted. Story headings are not canonical text. Vagga colophons and
 // the recitation marker and final unnumbered uddana are retained separately.
@@ -286,3 +293,39 @@ const output = {
 
 fs.writeFileSync(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
 console.log(`Imported ${SOURCE_VERSES} verses in ${outputVaggas.length} vaggas to ${OUTPUT}`);
+
+const EN_DIR = process.argv[3];
+if (EN_DIR) {
+  const enFiles = fs.readdirSync(EN_DIR).filter((name) => /^dhp\d+-\d+_translation-en-sujato\.json$/.test(name));
+  if (enFiles.length !== SOURCE_FILES) fail(`expected ${SOURCE_FILES} translation files, found ${enFiles.length}`);
+  const en = Object.assign({}, ...enFiles.map((name) => JSON.parse(fs.readFileSync(path.join(EN_DIR, name), "utf8"))));
+  const titles = {};
+  const englishVerses = {};
+  for (const vagga of outputVaggas) {
+    const title = /^(\d+)\. (.+)$/.exec((en[`dhp${vagga.start}:0.3`] ?? "").trim());
+    if (!title || Number(title[1]) !== vagga.n) fail(`no English title for vagga ${vagga.n}`);
+    titles[vagga.n] = title[2];
+    for (const verse of vagga.verses) {
+      // the lines are joined in the same pairs as the Pali
+      englishVerses[verse.v] = verse.sourceRefs.map((refs) =>
+        refs.map((ref) => {
+          if (typeof en[ref] !== "string") fail(`the translation has no segment ${ref}`);
+          return en[ref].trim();
+        }).filter(Boolean).join(" ")
+      ).filter(Boolean);
+      if (!englishVerses[verse.v].length) fail(`no English for verse ${verse.v}`);
+    }
+  }
+  fs.writeFileSync(path.join(ROOT, "data/dhammapada/en.json"), `${JSON.stringify({
+    _about: {
+      source: "SuttaCentral sc-data, English translation by Bhikkhu Sujato",
+      sourceRevision: SOURCE_REVISION,
+      sourcePath: "sc_bilara_data/translation/en/sujato/sutta/kn/dhp/",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    titles,
+    verses: englishVerses,
+  }, null, 1)}\n`);
+  console.log(`Imported the English of ${Object.keys(englishVerses).length} verses`);
+}

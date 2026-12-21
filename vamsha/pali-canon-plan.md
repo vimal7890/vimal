@@ -48,7 +48,7 @@ only after their separate text, translation and licence are verified.
 
 ## Delivery stages
 
-1. **Dhammapada pilot (started):** import SuttaCentral's Pāli root text,
+1. **Dhammapada (done):** import SuttaCentral's Pāli root text,
    validate its 26 vaggas and 423 verse numbers, render the Pāli in IAST and
    Devanagari, and test chapter/verse navigation and `Dhp n` search.
 2. **Khuddaka Nikāya:** add its remaining works using the chosen recension's
@@ -84,4 +84,7 @@ Pāli texts are in the public domain. The importer validates all 26 source vagga
 headings and boundaries, every number from 1 to 423, and contiguous source
 segments. It omits source story headings and the identical duplicate of verse
 416, while retaining the 26 colophons, a recitation marker, and the final
-unnumbered uddāna separately. It adds no translation or recording.
+unnumbered uddāna separately. The English is Bhikkhu Sujato's translation from the same repository
+(`translation/en/sujato`, CC0), which is aligned to the root text segment by
+segment. The same repository has his translations of the four principal Nikāyas,
+so each of those readers can have English from the start.

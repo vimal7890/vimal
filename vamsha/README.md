@@ -18,7 +18,7 @@ teachers who hand a text down. The site follows both.
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition (generated)
 - `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration (generated)
 - `harivamsha/`: the Harivaṃśa in 118 chapters and 6,072 numbered verses, with star passages in Sanskrit in IAST and Devanagari (generated)
-- `dhammapada/`: the first Pāli Canon reader, with all 423 verses in 26 vaggas, in Pāli IAST and Devanagari (generated)
+- `dhammapada/`: the first Pāli Canon reader, with all 423 verses in 26 vaggas, in Pāli (IAST and Devanagari) with Bhikkhu Sujato's English (generated)
 - `pali-canon-plan.md`: the staged plan for readers covering the full Pāli Mūla Tipiṭaka; commentaries and later literature are scoped separately
 - `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
 - `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
@@ -62,7 +62,7 @@ The Dhammapada reader uses SuttaCentral's Pāli root text in the `ms` edition;
 SuttaCentral states that original Pāli texts are in the public domain. The
 pinned source, import decisions and linked public-domain English translation
 are documented in Attributions. The Pāli Canon reader plan is in
-`pali-canon-plan.md`; no translation or recording is included in the reader.
+`pali-canon-plan.md`; the English is Bhikkhu Sujato's translation, CC0.
 
 The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
 Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its
