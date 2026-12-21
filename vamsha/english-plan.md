@@ -13,17 +13,13 @@ known when). Whether those may be used is Vimal's to decide; until then they are
 Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and the Harivaṃśa
 (Dutt), Sāṃkhya Kārikā (Davies), Sāṃkhya Sūtra (Ballantyne), Nyāya Sūtra (Vidyābhūṣaṇa),
 Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
-Pañcarātra (Vijnanananda); and before them the Gītā, the Upaniṣads and the Bhāgavata.
+Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu Smṛti (Jolly), Parāśara
+(Bhattacharyya), Yājñavalkya (Mandlik); and before them the Gītā, the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Manusmṛti | G. Bühler, SBE 25, 1886, PD | verse by verse; one off near the end of ch. 11 |
-| Viṣṇu Smṛti | J. Jolly, SBE 7, 1880, PD | |
-| Gautama, Baudhāyana Dharmasūtras | G. Bühler, SBE 2 and 14, PD | |
-| Parāśara Smṛti | K. Bhattacharya, 1887, PD | |
-| Yājñavalkya Smṛti | V. N. Mandlik, 1880, PD | |
 | Nārada Smṛti; Bṛhaspati in part | J. Jolly, SBE 33, 1889, PD | about 700 of Bṛhaspati's 1,272 verses |
 | Sūrya Siddhānta | E. Burgess, 1860, PD | |
 | Mārkaṇḍeya Purāṇa | F. E. Pargiter, 1904, PD | |
