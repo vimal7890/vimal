@@ -162,7 +162,10 @@ function tei(file) {
     let body = xml.slice(xml.indexOf("<body"));
     body = body.replace(/<note\b[\s\S]*?<\/note>/g, "");
     const blocks = [];
-    for (const m of body.matchAll(/<(lg|p)(\s[^>]*)?>([\s\S]*?)<\/\1>/g)) {
+    // an <l> standing outside any <lg> or <p> (the file of four commentaries has them, some
+    // opening a commentator's part) is read as a paragraph of its own, not dropped
+    for (const m of body.matchAll(/<(lg|p)(\s[^>]*)?>([\s\S]*?)<\/\1>|<l(\s[^>]*)?>([\s\S]*?)<\/l>/g)) {
+        if (!m[1]) { blocks.push({ kind: "p", text: text(m[5]), attrs: m[4] || "" }); continue; }
         const attrs = m[2] || "";
         if (m[1] === "lg") {
             const lines = [...m[3].matchAll(/<l(?:\s[^>]*)?>([\s\S]*?)<\/l>/g)].map((x) => text(x[1]));
