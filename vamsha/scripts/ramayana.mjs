@@ -142,7 +142,7 @@ ${verses}
 </div>
 </main>`;
         pages[file] = page(file, {
-            title: `Rāmāyaṇa ${k}.${s.n} · Vaṃśa`,
+            title: `Rāmāyaṇa ${k}.${s.n} · Indology 101`,
             description: `Rāmāyaṇa ${k}.${s.n}: kāṇḍa ${k} (${kd.en}), sarga ${s.n}, all ${verseCount(s.verses.length)} in Sanskrit and transliteration.`,
             body,
             bodyClass: "reader-page",
@@ -170,7 +170,7 @@ ${items}
 </ol>
 </main>`;
         pages[file] = page(file, {
-            title: `Rāmāyaṇa, kāṇḍa ${k}: ${kd.en} · Vaṃśa`,
+            title: `Rāmāyaṇa, kāṇḍa ${k}: ${kd.en} · Indology 101`,
             description: `Kāṇḍa ${k} of the Rāmāyaṇa, ${kd.en}: its ${kd.sargas.length} sargas and ${num(count)} verses in Sanskrit and transliteration.`,
             body,
         });
@@ -194,7 +194,7 @@ ${cards}
 </section>
 </main>`;
         pages["ramayana/index.html"] = page("ramayana/index.html", {
-            title: "Rāmāyaṇa · Vaṃśa",
+            title: "Rāmāyaṇa · Indology 101",
             description: `The Rāmāyaṇa of Vālmīki, sarga by sarga: all ${num(total)} verses in ${allSargas.length} sargas across seven kāṇḍas, in Sanskrit and transliteration from the critical edition.`,
             body,
         });

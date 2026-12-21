@@ -1,4 +1,4 @@
-/* Vaṃśa: the shared stylesheet. Design tokens, the header and
+/* Indology 101: the shared stylesheet. Design tokens, the header and
    menu, and the components of each page: the corpus, the family trees, the
    directory, the Gītā reader and the attributions. Pages fill the screen, with
    slim margins. The Kali Yuga Tracker keeps its own rules inline. */
@@ -104,6 +104,12 @@ h1 {
     color: var(--muted);
     text-align: center;
     text-wrap: pretty;
+}
+
+/* Landing pages start with their navigation or content, not a repeated title. */
+.page > h1,
+.page > .lede {
+    display: none;
 }
 
 /* ---- Header and menu (stamped by scripts/build.mjs) ------------------------- */

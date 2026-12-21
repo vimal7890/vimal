@@ -122,7 +122,7 @@ ${verses}
 </div>
 </main>`;
         pages[file] = page(file, {
-            title: `Ṛgveda ${m}.${n} · Vaṃśa`,
+            title: `Ṛgveda ${m}.${n} · Indology 101`,
             description: `Ṛgveda ${m}.${n}: maṇḍala ${m}, sūkta ${n}, all ${sukta.verses.length} verses in Sanskrit with Vedic accents and transliteration.`,
             body,
             bodyClass: "reader-page",
@@ -152,7 +152,7 @@ ${items}
 </footer>
 </main>`;
         pages[file] = page(file, {
-            title: `Ṛgveda, maṇḍala ${m} · Vaṃśa`,
+            title: `Ṛgveda, maṇḍala ${m} · Indology 101`,
             description: `Maṇḍala ${m} of the Ṛgveda: ${book.suktas.length} sūktas and ${num(verseCount)} verses in Sanskrit with Vedic accents and transliteration.`,
             body,
         });
@@ -178,7 +178,7 @@ ${cards}
 </footer>
 </main>`;
     pages["rigveda/index.html"] = page("rigveda/index.html", {
-        title: "Ṛgveda · Vaṃśa",
+        title: "Ṛgveda · Indology 101",
         description: `The Ṛgveda-Saṃhitā, all ${num(total)} verses in ${allSuktas.length} sūktas across ten maṇḍalas, in Sanskrit with Vedic accents and transliteration.`,
         body,
     });

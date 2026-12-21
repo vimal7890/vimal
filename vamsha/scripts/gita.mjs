@@ -224,7 +224,7 @@ ${blocks.join("\n")}
 </div>
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
-                title: `Bhagavad Gītā ${id} · Vaṃśa`,
+                title: `Bhagavad Gītā ${id} · Indology 101`,
                 description: `Bhagavad Gītā ${id} in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
                 current: "gita/index.html",
                 body,
@@ -263,7 +263,7 @@ ${items}
 ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : ""}
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
-            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Vaṃśa`,
+            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Indology 101`,
             description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
@@ -311,7 +311,7 @@ ${introBlock("ramanuja")}
 </section>
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
-            title: "Bhagavad Gītā · Vaṃśa",
+            title: "Bhagavad Gītā · Indology 101",
             description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
             current: "gita/index.html",
             body,

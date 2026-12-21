@@ -4,7 +4,7 @@ Guidance for Codex and other coding agents working in this repository.
 
 ## What this is
 
-Vaṃśa: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
+Indology 101: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
 site of its own inside the vimal.my repository (vimal7890/vimal), in the
 `vamsha/` folder, and GitHub Pages serves it at https://vimal.my/vamsha/ with
 the rest of vimal.my. It has its own build, styles, header and sitemap;
