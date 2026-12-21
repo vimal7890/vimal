@@ -78,7 +78,44 @@ const PAGES = {
 };
 
 const NAV = [
-    { href: "works.html", label: "Corpus" },
+    {
+        href: "works.html",
+        label: "Corpus",
+        children: [
+            {
+                label: "Hinduism",
+                href: "works.html#hinduism",
+                children: [
+                    { href: "works.html#s-shruti", label: "Śruti" },
+                    { href: "works.html#s-vedanga", label: "Vedāṅga" },
+                    { href: "works.html#s-itihasa", label: "Itihāsa" },
+                    { href: "works.html#s-purana", label: "Purāṇa" },
+                    { href: "works.html#s-dharmashastra", label: "Dharmaśāstra" },
+                    { href: "works.html#s-darshana", label: "Darśana" },
+                    { href: "works.html#s-agama", label: "Āgama" },
+                    { href: "works.html#s-tamil", label: "In Tamil" },
+                ],
+            },
+            { label: "Buddhism", empty: true },
+            { label: "Jainism", empty: true },
+            {
+                label: "Political texts",
+                href: "works.html#s-political",
+                children: [
+                    { href: "works.html#arthashastra", label: "Arthaśāstra" },
+                ],
+            },
+            { label: "Sikhism", empty: true },
+            {
+                label: "Ancient Indian texts",
+                href: "works.html#s-ancient",
+                children: [
+                    { href: "works.html#kama-sutra", label: "Kāma Sūtra" },
+                    { href: "works.html#gaha-sattasai", label: "Gāhā Sattasaī" },
+                ],
+            },
+        ],
+    },
     { href: "rigveda/index.html", label: "Ṛgveda" },
     { href: "gita/index.html", label: "Bhagavad Gītā" },
     { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
@@ -456,7 +493,7 @@ function peopleHTML() {
 /* ---- The works -------------------------------------------------------------- */
 
 function workArticle(w) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : `<span lang="ta">${esc(w.ta)}</span>`;
+    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
     const facts = [w.gloss && `‘${esc(w.gloss)}’`, w.size && esc(w.size)].filter(Boolean).join(" · ");
     const who = (w.people || [])
         .map((r, i) => (i && r.r === "to" ? " " : i ? " · " : "") + `${esc(r.r)} ${plural(r.p.map((id) => whoLink(id)))}`)
@@ -474,7 +511,7 @@ function workArticle(w) {
 }
 
 function workRow(w, head) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : `<span lang="ta">${esc(w.ta)}</span>`;
+    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
     const second = w.veda ?? w.verses ?? "";
     const about = esc(w.about || "") + (w.ref ? ` <a href="#${w.ref}">More above</a>` : "") + (w.see || []).map((s) => ` <a href="${esc(s.href)}">${esc(s.text)}</a>`).join("");
     return `<tr id="${w.id}"><th scope="row">${esc(w.en)} ${name}</th><td>${esc(second)}</td><td>${about}</td></tr>`;
@@ -485,7 +522,7 @@ function worksHTML() {
         .map((s) => `<li><a href="#s-${s.id}"><b>${esc(s.en)}</b> <span>${esc(s.gloss)}</span></a></li>`)
         .join("")}</ul></nav>`;
     const blocks = sections.map((s) => {
-        const name = s.sa ? `<span lang="sa">${esc(s.sa)}</span>` : `<span lang="ta">${esc(s.ta)}</span>`;
+        const name = s.sa ? `<span lang="sa">${esc(s.sa)}</span>` : s.ta ? `<span lang="ta">${esc(s.ta)}</span>` : "";
         const groups = s.groups.map((g) => {
             const title = g.title ? `<h3>${esc(g.title)}</h3>` : "";
             if (g.compact) {
@@ -535,12 +572,30 @@ function seoLines(file, title = PAGES[file].title, description = PAGES[file].des
 
 function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     const up = upFrom(file);
+    const navItem = (n) => {
+        if (!n.children) {
+            return `<li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`;
+        }
+        const submenu = n.children.map((child) => {
+            if (child.empty) {
+                return `<li><span class="menu-empty">${child.label}</span></li>`;
+            }
+            if (child.children) {
+                const nested = child.children.map((item) =>
+                    `<li><a href="${up}${item.href}">${item.label}</a></li>`
+                ).join("");
+                return `<li class="menu-flyout"><a href="${up}${child.href}">${child.label}<span class="menu-arrow" aria-hidden="true">›</span></a><ul>${nested}</ul></li>`;
+            }
+            return `<li><a href="${up}${child.href}">${child.label}</a></li>`;
+        }).join("");
+        return `<li class="menu-dropdown"><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""} aria-haspopup="true">${n.label}</a><ul class="menu-submenu">${submenu}</ul></li>`;
+    };
     return [
         `<header class="top">`,
         `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span></a>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
-        ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
+        ...NAV.map((n) => `            ${navItem(n)}`),
         // a magnifying glass: search.js opens the search panel from it (or on / or
         // Ctrl+K); without the script it is a link to the search page
         `            <li class="menu-search"><a class="search-open" href="${up}search.html" title="Search (/)" aria-label="Search texts and people"${file === "search.html" ? ` aria-current="page"` : ""}><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>`,
