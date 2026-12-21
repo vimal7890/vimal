@@ -284,10 +284,15 @@ function ramanuja() {
     for (const b of tei("sa_rAmAnuja-bhagavadgItAbhASya.xml")) {
         const idm = b.attrs.match(/xml:id="BhG_(\d+)\.(\d+)"/);
         if (b.kind === "lg" && idm) {
-            // one tag in the file is wrong (10.12 is tagged BhG_1.10): when a tag breaks the
-            // running order and its words do not fit, try the next verse in order instead
-            let c = +idm[1], v;
-            try { v = alignVerse("Rāmānuja", c, +idm[2], blockText(b)); }
+            // one tag in the file is wrong: 10.12 is tagged BhG_1.10 (its comment is tagged
+            // BhGR_10.12ab), and its first line is close enough to 1.10 to pass for it, so it is
+            // named here; otherwise, when a tag breaks the running order and its words do not
+            // fit, try the next verse in order instead
+            const WRONG = { "1.10": [10, 12] };
+            const fixed = WRONG[`${idm[1]}.${idm[2]}`] && cur && cur[0] === 10 ? WRONG[`${idm[1]}.${idm[2]}`] : null;
+            if (fixed) movedLog.push(`Rāmānuja tag BhG_${idm[1]}.${idm[2]} → ${fixed[0]}.${fixed[1]}, as its comment's tag says`);
+            let c = fixed ? fixed[0] : +idm[1], v;
+            try { v = alignVerse("Rāmānuja", c, fixed ? fixed[1] : +idm[2], blockText(b)); }
             catch (err) {
                 if (!cur) throw err;
                 c = cur[0];
