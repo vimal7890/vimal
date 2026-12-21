@@ -16,7 +16,7 @@ teachers who hand a text down. The site follows both.
 - `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
 - `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition (generated)
-- `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration (generated)
+- `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration, and Griffith's English (generated)
 - `harivamsha/`: the Harivaṃśa in 118 chapters and 6,072 numbered verses, with star passages in Sanskrit in IAST and Devanagari (generated)
 - `pali/`: the Pāli Canon, the whole Tipiṭaka in 36 books, in Pāli, with English for the discourses and the discipline and the ancient commentaries in Pāli (generated)
 - `dhammapada/`: the Dhammapada, with all 423 verses in 26 vaggas, in Pāli (IAST and Devanagari) with Bhikkhu Sujato's English (generated)

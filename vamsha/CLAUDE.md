@@ -53,6 +53,7 @@ node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upani
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
 node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
 node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
+node vamsha/scripts/import-rigveda-en.mjs SOURCE_DIR # writes vamsha/data/rigveda/en.json from VedaWeb's Griffith and en-mends.json
 node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
 node vamsha/scripts/import-dhammapada.mjs PALI_DIR EN_DIR # writes vamsha/data/dhammapada/{text,en}.json from SuttaCentral
 node vamsha/scripts/import-pali.mjs BILARA_DIR VRI_DIR [KEY…]     # writes vamsha/data/pali/<book>.json.gz (the canon) and <book>-c.json.gz (its commentary)
@@ -185,13 +186,16 @@ the site should behave differently, change the test in the same commit.
   one page per maṇḍala and one per sūkta. Every verse is shown in Devanagari
   and transliteration with udātta and anudātta accents retained; the verse
   menu and arrow-key navigation are handled by `reader.js`,
-  which remembers the display choice under its own key. The English
-  translation has not been made yet.
+  which remembers the display choice under its own key. The English is
+  Griffith's (1896-97).
 - `data/rigveda/`: `text-N.json` per maṇḍala, made by
   `scripts/import-rigveda.mjs` from GRETIL's Ṛgveda-Saṃhitā (CC BY-NC-SA 4.0).
   The import preserves the source's accent marks and stops on a gap, repeat,
   unexpected order or a changed maṇḍala, sūkta or verse count; no mends are
-  needed.
+  needed. `en.json`, Griffith's English, is made by
+  `scripts/import-rigveda-en.mjs` from VedaWeb's transcription (CC BY-NC-SA
+  4.0) and never edited by hand: `en-mends.json` holds every correction of
+  its slips and the eleven verses translated for the site.
 - `harivamsha/` (generated, do not edit): the Harivaṃśa, with an index and
   one page per chapter, in Sanskrit in IAST and Devanagari. Its 118 chapters,
   6,072 numbered verses and star passages follow GRETIL's Poona critical
@@ -263,7 +267,7 @@ the site should behave differently, change the test in the same commit.
   one chapter; `texts/<key>/<id>.html` is a chapter (`12.html`, or `1-2.html`
   for book 1, chapter 2), every verse anchored `#v<n>` (`#v12-1` for 12.1,
   `#v12-2` too for a second verse 12, `#u1` for one without a number).
-  `reader.js` fills the verse menu from the page itself. No English yet; the contents page and All Texts say how much
+  `reader.js` fills the verse menu from the page itself. The contents page and All Texts say how much
   of a work is in English.
 - `data/texts/`: `catalogue.json`, each work's names, shelf, source file, how
   its lines are marked and which clean-up it needs (`scripts/import-texts.mjs`
@@ -274,7 +278,9 @@ the site should behave differently, change the test in the same commit.
   to the catalogue, run the import for its key with `REPORT=file` to see what
   was left out, and read some of it against the source. English goes in
   `en/<key>.json`, `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`,
-  with `english` in the catalogue if it is not the site's own translation; the anvaya
+  with `english` ({by, from, url, terms, notes}) in the catalogue if it is not the
+  site's own translation; `english-plan.md` says which translations can be used for
+  which works, and what must be made; the anvaya
   in `anvaya/<key>/<chapter id>.txt`. A work added to the catalogue also needs its entry
   in `data/layers.json`, with every layer (see "Adding a text"). Every work's
   file, typist and terms are listed in Attributions by the build.

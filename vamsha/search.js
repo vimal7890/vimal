@@ -155,6 +155,7 @@
                 var qverse = {}; for (var qk in qsukta) qverse[qk] = qsukta[qk];
                 qverse.name = qname + '.' + (+qref[3]);
                 qverse.url = qsukta.url + '#v' + (+qref[3]);
+                qverse.desc = '';
                 hits = [{ it: qverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== qsukta; }));
             }
         }

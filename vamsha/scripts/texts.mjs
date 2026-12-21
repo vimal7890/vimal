@@ -29,7 +29,7 @@ const short = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "�
 
 /* The texts with a reader of their own, for the All Texts page. */
 const OWN = [
-    { href: "rigveda/index.html", en: "Ṛgveda", sa: "ऋग्वेदः", shelf: "shruti", about: "The hymns to the gods, in ten books, with their Vedic accents.", count: "1,028 hymns, 10,552 verses" },
+    { href: "rigveda/index.html", en: "Ṛgveda", sa: "ऋग्वेदः", shelf: "shruti", about: "The hymns to the gods, in ten books, with their Vedic accents.", count: "1,028 hymns, 10,552 verses", eng: true },
     { href: "upanisad/index.html", en: "Upaniṣads", sa: "उपनिषदः", shelf: "shruti", about: "Nine of the principal Upaniṣads, seven of them with Śaṅkara’s commentary.", count: "9 Upaniṣads", eng: true },
     { href: "gita/index.html", en: "Bhagavad Gītā", sa: "भगवद्गीता", shelf: "itihasa", about: "Kṛṣṇa’s teaching to Arjuna before the battle, with six commentaries.", count: "18 chapters, 701 verses", eng: true },
     { href: "ramayana/index.html", en: "Rāmāyaṇa", sa: "रामायणम्", shelf: "itihasa", about: "Vālmīki’s poem of Rāma, in seven books.", count: "606 sargas, 18,761 verses" },
@@ -51,11 +51,20 @@ export function loadTexts() {
             const enFile = path.join(dataDir, "en", `${w.key}.json`);
             const en = fs.existsSync(enFile) ? JSON.parse(fs.readFileSync(enFile, "utf8")).chapters : {};
             const chapters = read(`${w.key}.json`).chapters.map((c) => ({ ...c, en: en[c.id] || null }));
+            for (const [id, verses] of Object.entries(en)) {
+                const c = chapters.find((x) => x.id === id);
+                const stray = c ? Object.keys(verses).filter((v) => !c.verses.some((x) => x.id === v)) : [id];
+                if (stray.length) throw new Error(`data/texts/en/${w.key}.json: not in the Sanskrit: ${c ? `${id} ` : ""}${stray.join(", ")}`);
+            }
             return { ...w, chapters, single: chapters.length === 1, count: chapters.reduce((a, c) => a + c.verses.length, 0), done: chapters.filter((c) => c.en).length };
         }),
     };
     return loaded;
 }
+
+/** Whose the English is, where it is not the site's own: `english` in the catalogue
+ *  {by, from, url, terms, notes}. */
+const englishCredit = (w, esc) => `English by ${esc(w.english.by)}, from <a href="${esc(w.english.url)}">${esc(w.english.from)}</a>; ${esc(w.english.terms)}.`;
 
 /* ---- names and numbers ---- */
 const unit = (w, n) => `${num(n)} ${w.unit || "verse"}${n === 1 ? "" : "s"}`;
@@ -110,7 +119,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
     };
 
     const saCredit = (w) => `Sanskrit e-text from <a href="${GRETIL}${w.file}.xml">GRETIL</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.${w.terms ? ` ${esc(w.terms)}` : ""} <a href="../../attributions.html#text-${w.key}">About this text</a>.`;
-    const enCredit = (w) => w.english ? esc(w.english) : `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit.`;
+    const enCredit = (w) => w.english ? `${englishCredit(w, esc)} <a href="../../attributions.html#text-${w.key}">About the translation</a>.` : `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit.`;
     const show = (w, en, anvaya) => [[`Each ${esc(w.unit || "verse")}`, [
         { key: "sa", label: "Sanskrit", on: true },
         { key: "iast", label: "Transliteration", on: true },
@@ -237,7 +246,7 @@ export function textsCredits({ esc }) {
     return shelves.filter((s) => works.some((w) => w.shelf === s.id)).flatMap((s) => [
         `<h4>${esc(s.en)}</h4>`,
         `<ul>`,
-        ...works.filter((w) => w.shelf === s.id).map((w) => `    <li id="text-${w.key}"><b><a href="texts/${w.key}/index.html">${esc(w.en)}</a></b>: <a href="${GRETIL}${w.file}.xml">${esc(w.file)}</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}. ${[w.partial, w.terms, ...(w.mends || [])].filter(Boolean).map(esc).join(" ")}</li>`),
+        ...works.filter((w) => w.shelf === s.id).map((w) => `    <li id="text-${w.key}"><b><a href="texts/${w.key}/index.html">${esc(w.en)}</a></b>: <a href="${GRETIL}${w.file}.xml">${esc(w.file)}</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}. ${[w.partial, w.terms, ...(w.mends || [])].filter(Boolean).map(esc).join(" ")}${w.english ? ` ${[englishCredit(w, esc), esc(w.english.notes || "")].filter(Boolean).join(" ")}` : ""}</li>`),
         `</ul>`,
     ]);
 }
