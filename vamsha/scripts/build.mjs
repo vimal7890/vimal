@@ -76,11 +76,16 @@ const PAGES = {
 };
 
 const NAV = [
-    { href: "works.html", label: "Corpus" },
-    { href: "gita/index.html", label: "Bhagavad Gītā" },
-    { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
-    { href: "ramayana/index.html", label: "Rāmāyaṇa" },
-    { href: "upanisad/index.html", label: "Upaniṣads" },
+    {
+        href: "works.html",
+        label: "Corpus",
+        children: [
+            { href: "gita/index.html", label: "Bhagavad Gītā" },
+            { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
+            { href: "ramayana/index.html", label: "Rāmāyaṇa" },
+            { href: "upanisad/index.html", label: "Upaniṣads" },
+        ],
+    },
     { href: "family-trees.html", label: "Family Trees" },
     { href: "people.html", label: "Directory" },
     { href: "kali-yuga.html", label: "Kali Yuga Tracker" },
@@ -538,7 +543,7 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
         `    <p class="tagline">A Wiki on Hinduism</p>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
-        ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
+        ...NAV.map((n) => `            <li${n.children ? ` class="menu-corpus"` : ""}><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a>${n.children ? `<ul class="menu-submenu" aria-label="Corpus readers">${n.children.map((child) => `<li><a href="${up}${child.href}"${child.href === current ? ` aria-current="page"` : ""}>${child.label}</a></li>`).join("")}</ul>` : ""}</li>`),
         // a magnifying glass: search.js opens the search panel from it (or on / or
         // Ctrl+K); without the script it is a link to the search page
         `            <li class="menu-search"><a class="search-open" href="${up}search.html" title="Search (/)" aria-label="Search texts and people"${file === "search.html" ? ` aria-current="page"` : ""}><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>`,
