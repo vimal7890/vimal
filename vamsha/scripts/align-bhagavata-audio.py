@@ -264,7 +264,9 @@ def align_chapter(model, item, filename, chapter, work_dir):
         [tokenizer.text_to_ids(clean(word)) for word in verse]
         for verse in devanagari_words
     ]
-    flattened = [token for verse in word_ids for word in verse for token in word]
+    # Column 0 of the sliced CTC output is the blank, so Sanskrit token k is
+    # column k + 1 (ctc_text reads it back as label - 1).
+    flattened = [token + 1 for verse in word_ids for word in verse for token in word]
     if len(flattened) >= len(cropped):
         raise ValueError("fewer CTC frames than reference tokens")
     alignment, scores = torchaudio.functional.forced_align(
@@ -280,10 +282,16 @@ def align_chapter(model, item, filename, chapter, work_dir):
     offset = 0
     boundaries = []
     for verse, verse_word_ids in zip(chapter["verses"], word_ids):
+        if not any(verse_word_ids):
+            raise ValueError(f"{verse['id']} has no Sanskrit tokens")
         starts = []
-        for ids in verse_word_ids:
-            if not ids:
-                raise ValueError(f"{verse['id']} contains a word with no Sanskrit tokens")
+        for index, ids in enumerate(verse_word_ids):
+            if not ids and not any(verse_word_ids[index + 1:]):
+                # A silent mark (a detached avagraha) ending the verse shares
+                # the previous word's start.
+                starts.append(starts[-1])
+                continue
+            # A silent mark elsewhere takes the start of the word after it.
             starts.append(
                 round(crop_seconds + spans[offset].start * frame_seconds, 2)
             )
