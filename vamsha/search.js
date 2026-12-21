@@ -4,13 +4,13 @@
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
    Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
-   The hymn index also resolves Ṛgveda references such as "rv 3.62.10". */
+   Reference shortcuts resolve verses such as "rv 3.62.10" and "hv 1.1". */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', u: 'Upaniṣads', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', u: 'Upaniṣad', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, u: 8, g: 9 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, g: 10 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -153,6 +153,18 @@
                 qverse.name = qname + '.' + (+qref[3]);
                 qverse.url = qsukta.url + '#v' + (+qref[3]);
                 hits = [{ it: qverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== qsukta; }));
+            }
+        }
+        // harivamsha 1.1 (or hv 1.1) goes straight to the critical-edition verse
+        var href = /^(?:harivamsha|harivamsa|hv)\s*(\d{1,3})\.(\d{1,3})$/.exec(bare(raw).replace(/\s+/g, ' '));
+        if (href) {
+            var hname = 'Harivaṃśa ' + (+href[1]);
+            var hchapter = items.filter(function (it) { return it.kind === 'h' && it.name === hname; })[0];
+            if (hchapter) {
+                var hver = {}; for (var hk in hchapter) hver[hk] = hchapter[hk];
+                hver.name = hname + '.' + (+href[2]);
+                hver.url = hchapter.url + '#v' + (+href[2]);
+                hits = [{ it: hver, s: 200 }].concat(hits.filter(function (h) { return h.it !== hchapter; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };

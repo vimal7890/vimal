@@ -1776,6 +1776,33 @@ body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
     color: inherit;
 }
 
+.hv-chapter .hv-prelude {
+    margin: 20px 10px 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.hv-chapter .hv-star {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--line);
+}
+
+.hv-chapter .hv-star .bv-n {
+    font-size: 0.78rem;
+}
+
+.hv-chapter .hv-star .sloka {
+    font-size: 1.05rem;
+}
+
+.hv-index .chapter-list .first {
+    margin-top: 6px;
+    color: var(--ink-strong);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
 body:has(#show-en:not(:checked)) [data-show="en"] {
     display: none;
 }

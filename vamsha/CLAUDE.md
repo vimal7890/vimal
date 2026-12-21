@@ -25,7 +25,7 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Upaniṣads,
+reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Harivaṃśa, Upaniṣads,
 Family Trees, Directory, Kali Yuga Tracker, Attributions, then the search
 glass. Pages have no footer:
 Attributions is reached from the menu.
@@ -41,6 +41,7 @@ node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upani
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
 node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
 node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
+node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
 ```
 
 ## Publishing
@@ -68,7 +69,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the five readers.
+  `seo` and `header` blocks on every page, and writes the six readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -139,6 +140,18 @@ included.
   The import preserves the source's accent marks and stops on a gap, repeat,
   unexpected order or a changed maṇḍala, sūkta or verse count; no mends are
   needed.
+- `harivamsha/` (generated, do not edit): the Harivaṃśa, with an index and
+  one page per chapter, in Sanskrit in IAST and Devanagari. Its 118 chapters,
+  6,072 numbered verses and star passages follow GRETIL's Poona critical
+  edition numbering; chapter/verse references such as `HV 1.1` go straight
+  to the verse from search. The English translation has not been made yet;
+  M. N. Dutt's 1897 translation is linked, not reproduced, in Attributions.
+- `data/harivamsha/`: chapter JSON made by `scripts/import-harivamsha.mjs`
+  from GRETIL's `sa_harivaMza.xml` (CC BY-NC-SA 4.0). The importer validates
+  order and counts and corrects seven reference slips only; it preserves the
+  65.28 numbering gap, unusual source IDs and split star-passage order.
+  GRETIL's unresolved copyright notice and the exact corrections are in
+  `attributions.html`.
 - `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
   `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
   Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
@@ -182,8 +195,9 @@ included.
   ends in a magnifying glass (top right on phones) that opens the search
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
-  also shows results as you type. A number (2.47) finds its verse, and
-  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa.
+  also shows results as you type. A number (2.47) finds its verse,
+  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, and `HV 1.1` finds a verse
+  of the Harivaṃśa.
 - `site.css`: tokens (plain black on white, gold borders on the boxes),
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts. Controls share one look: fields are an
