@@ -60,17 +60,17 @@ for him.
   translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
   118 chapters and 6,072 numbered verses from GRETIL's Poona critical edition,
-  with star passages, in Sanskrit in IAST and Devanagari), the Rāmāyaṇa reader
+  with star passages, in Sanskrit in IAST and Devanagari and in M. N. Dutt's
+  English), the Rāmāyaṇa reader
   (`vamsha/ramayana/`, generated:
   all seven kāṇḍas, 606 sargas and 18,761 verses from GRETIL's critical
-  edition, in Sanskrit and transliteration; the English translation is to
-  follow), the Upaniṣads reader (`vamsha/upanisad/`, generated:
+  edition, in Sanskrit and transliteration, with M. N. Dutt's English), the Upaniṣads reader (`vamsha/upanisad/`, generated:
   nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
   translation made for the site by Claude), All Texts (`vamsha/texts/`,
   generated: 81 other works from GRETIL in one shared reader, among them
   sixteen Purāṇa texts, the law-books, the sūtras of the six schools, Tantras,
   hymns, the court poems, the Arthaśāstra and the Kāma Sūtra; Sanskrit and
-  transliteration, four works in English so far, the rest planned in
+  transliteration, eleven works in English so far, the rest planned in
   `vamsha/english-plan.md`), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
   accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,

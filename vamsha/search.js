@@ -141,6 +141,7 @@
             if (rsarga) {
                 var rverse = {}; for (var rk in rsarga) rverse[rk] = rsarga[rk];
                 rverse.name = rname + '.' + (+rref[3]);
+                rverse.desc = '';
                 rverse.url = rsarga.url + '#v' + (+rref[3]);
                 hits = [{ it: rverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== rsarga; }));
             }
@@ -166,6 +167,7 @@
             if (hchapter) {
                 var hver = {}; for (var hk in hchapter) hver[hk] = hchapter[hk];
                 hver.name = hname + '.' + (+href[2]);
+                hver.desc = '';
                 hver.url = hchapter.url + '#v' + (+href[2]);
                 hits = [{ it: hver, s: 200 }].concat(hits.filter(function (h) { return h.it !== hchapter; }));
             }

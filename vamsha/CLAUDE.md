@@ -174,12 +174,16 @@ the site should behave differently, change the test in the same commit.
   and transliteration; "Choose what to show" and the verse menu
   are handled by `reader.js`, which remembers the choice under its own
   key. The numbering is the Baroda critical edition's, which differs in places
-  from Griffith's (vulgate) numbering used by the family-tree citations. No
-  English translation or recording yet.
+  from Griffith's (vulgate) numbering used by the family-tree citations. The
+  English is M. N. Dutt's prose: where a passage of it covers several verses,
+  they share one `.bv`, each a `.bv-part` with its own anchor. No recording yet.
 - `data/ramayana/`: `text-N.json` per kāṇḍa, made by
   `scripts/import-ramayana.mjs` from GRETIL's text (CC BY-NC-SA 4.0). The file
   is clean (7 kāṇḍas, 606 sargas, 18,761 verses), so no mends are needed; the
-  import stops on a gap, a repeat or a wrong count.
+  import stops on a gap, a repeat or a wrong count. `en-N.json` is Dutt's English
+  (Gutenberg), matched to our verses by program and by hand: `{"sargas":
+  {"<n>": [{"v": [first, last], "en"}]}}`. `englishRuns` in `scripts/reader.mjs`
+  lays it over a sarga and stops on a passage that does not fit.
 - `rigveda/` (generated, do not edit): the Ṛgveda-Saṃhitā, with an index,
   one page per maṇḍala and one per sūkta. Every verse is shown in Devanagari
   and transliteration with udātta and anudātta accents retained; the verse
@@ -198,9 +202,10 @@ the site should behave differently, change the test in the same commit.
   one page per chapter, in Sanskrit in IAST and Devanagari. Its 118 chapters,
   6,072 numbered verses and star passages follow GRETIL's Poona critical
   edition numbering; chapter/verse references such as `HV 1.1` go straight
-  to the verse from search. The English translation has not been made yet;
-  M. N. Dutt's 1897 translation is linked, not reproduced, in Attributions.
-- `data/harivamsha/`: chapter JSON made by `scripts/import-harivamsha.mjs`
+  to the verse from search. The English is M. N. Dutt's (1897), shown as in the
+  Rāmāyaṇa; the star passages are in Sanskrit only.
+- `data/harivamsha/`: `en.json`, Dutt's English, matched to our verses as the
+  Rāmāyaṇa's is; and chapter JSON made by `scripts/import-harivamsha.mjs`
   from GRETIL's `sa_harivaMza.xml` (CC BY-NC-SA 4.0). The importer validates
   order and counts and corrects seven reference slips only; it preserves the
   65.28 numbering gap, unusual source IDs and split star-passage order.
