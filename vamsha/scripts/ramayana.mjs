@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toDevanagari } from "./translit.mjs";
+import { crumbs, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "ramayana");
@@ -69,7 +70,7 @@ export function ramayanaPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}ramayana.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "ramayana/index.html"), 4),
@@ -81,17 +82,6 @@ export function ramayanaPages({ esc, seoLines, headerLines }) {
     };
 
     const saCredit = (up) => `Sanskrit e-text from <a href="${GRETIL}">GRETIL</a>, data entry by Muneo Tokunaga, revised by John Smith; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="${up}attributions.html#ramayana">About this text</a>.`;
-    const showPanel = () => [
-        `<details class="show">`,
-        `    <summary>Choose what to show</summary>`,
-        `    <div class="show-form" role="group" aria-label="What to show">`,
-        `        <fieldset>`,
-        `            <legend>Each verse</legend>`,
-        ...RAMAYANA_SHOW.map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
-        `        </fieldset>`,
-        `    </div>`,
-        `</details>`,
-    ].join("\n");
     const counts = kandas.map((kd) => kd.sargas.map((s) => s.verses.map((v) => `${v.id}:${v.v}`).join(" ")));
 
     /* ---- sarga pages ---- */
@@ -115,31 +105,23 @@ export function ramayanaPages({ esc, seoLines, headerLines }) {
 </div>`;
         }).join("\n");
         const body = `<main class="page reader bhp-chapter rm-sarga">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Rāmāyaṇa</a> › <a href="index.html">${esc(kd.en)}</a> › Sarga ${s.n}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel()}
-<div class="jump" role="group" data-kandas="${kandas.map((x) => x.sargas.length).join(",")}" data-kanda="${k}" data-sarga="${s.n}" data-verses="${esc(counts[k - 1][s.n - 1])}" aria-label="Go to a kāṇḍa, sarga or verse" hidden>
-    <label>Kāṇḍa <select name="k"></select></label>
-    <label>Sarga <select name="s"></select></label>
-    <label>Verse <select name="v"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["../index.html", "Rāmāyaṇa"], ["index.html", esc(kd.en)]],
+            key: "vamsha-ramayana-show",
+            groups: [["Each verse", RAMAYANA_SHOW]],
+            jump: `data-verses="${esc(counts[k - 1][s.n - 1])}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Rāmāyaṇa <span class="ref">${k}.${s.n}</span> <span class="ref-sa" lang="sa">${devNum(k)}.${devNum(s.n)}</span></h1>
-${nextA}
-</header>
-<p class="ch-sub">Kāṇḍa ${k} (${esc(kd.en)}), sarga ${s.n}: ${verseCount(s.verses.length)}. The English translation of this sarga has not been made yet.</p>
+<p class="ch-sub">${verseCount(s.verses.length)}. The English translation of this sarga has not been made yet.</p>
 <div class="bverses no-en">
 ${verses}
 </div>
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits">
 <p class="lic">${saCredit(up)}</p>
 </footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
             title: `Rāmāyaṇa ${k}.${s.n} · Indology 101`,
@@ -160,14 +142,14 @@ ${verses}
         const prevK = k > 1 ? `<a class="prev" rel="prev" href="../${k - 1}/index.html">← Kāṇḍa ${k - 1}</a>` : `<span class="prev"></span>`;
         const nextK = k < 7 ? `<a class="next" rel="next" href="../${k + 1}/index.html">Kāṇḍa ${k + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page bhp-book rm-book">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Rāmāyaṇa</a> › Kāṇḍa ${k}: ${esc(kd.en)}</nav>
+${crumbs([["../index.html", "Rāmāyaṇa"]])}
 <h1>Kāṇḍa ${k}: ${esc(kd.en)} <span class="name-sa" lang="sa">${kd.sa}</span></h1>
 <p class="lede">${esc(kd.about)}</p>
 <p class="rm-facts">${kd.sargas.length} sargas, ${num(count)} verses. In Sanskrit and transliteration; the English translation of this kāṇḍa has not been made yet.</p>
-<nav class="pager" aria-label="Kāṇḍas">${prevK}${nextK}</nav>
 <ol class="verse-list">
 ${items}
 </ol>
+<nav class="pager" aria-label="Kāṇḍas">${prevK}${nextK}</nav>
 </main>`;
         pages[file] = page(file, {
             title: `Rāmāyaṇa, kāṇḍa ${k}: ${kd.en} · Indology 101`,

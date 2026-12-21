@@ -25,10 +25,18 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Harivaṃśa, Upaniṣads,
-Family Trees, Directory, Kali Yuga Tracker, Attributions, then the search
-glass. Pages have no footer:
-Attributions is reached from the menu.
+reads Corpus, Family Trees, Directory, Kali Yuga, then the search glass. The six
+texts hang under Corpus for a pointer or the keyboard, and are the home page's
+cards, which is how a phone reaches them; a new reader is added to both. Pages
+have no footer: Attributions is linked from the home page and the texts' credits.
+
+One way to do each thing, so the text is what people see (Vimal, 21 December
+2026). A page of text has one line above it (`readerBar` in `scripts/reader.mjs`):
+the way up on the left, ending at the page's parent; the verse menu and "Choose
+what to show", closed until pressed, on the right. The pages before and after are
+linked once, where the text ends (beside the title on the Gītā's short verse
+pages), and the arrow keys step too. Recordings are folded into one "Listen" line.
+`reader.js` runs all six readers.
 
 The readers' data is made by hand, from downloaded sources:
 
@@ -77,12 +85,12 @@ included.
   Internet Archive, and the LibriVox reading of Arnold's translation) and a
   page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, Besant's translation,
-  six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
+  six Sanskrit commentaries), remembered by `reader.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
   If a commentator has no passage on a verse (or no English there), that
   checkbox is disabled and greyed out, with "Not available for this verse" on
-  hover, and `gita.js` keeps it out of the remembered choice.
-  The commentaries "in English" ("Śaṅkara, in English" and so on) are a
+  hover, and `reader.js` keeps it out of the remembered choice.
+  The commentaries in English (headed "Śaṅkara, in English" and so on) are a
   translation made for the site by Claude (an AI model), one file per
   commentary, `data/gita/<key>-en.json`, keyed chapter.from-to like
   `<key>.json` plus `intro`, one string per Sanskrit paragraph; each is added
@@ -102,8 +110,7 @@ included.
   335 of them). A chapter page has every verse, anchored `#v<n>` (`#v<n>-2` for
   a second verse GRETIL gives the same number), with the Sanskrit and its
   transliteration beside the English where there is room; "Choose what to show"
-  and the book, chapter and verse menus are handled by `bhagavata.js`, which
-  remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
+  and the verse menu are handled by `reader.js`, which remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
   from the Internet Archive (CC BY-NC-ND 3.0, so the file is played whole, as
   published). A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
   the chapter (and verse); the Kali Yuga Tracker's verse links to 12.2.33.
@@ -120,8 +127,8 @@ included.
   `scripts/ramayana.mjs`: `ramayana/index.html`, a page per kāṇḍa
   (`ramayana/<k>/index.html`) and a page per sarga (`ramayana/<k>/<s>.html`,
   606 of them). A sarga page has every verse, anchored `#v<n>`, in Sanskrit
-  and transliteration; "Choose what to show" and the kāṇḍa, sarga and verse
-  menus are handled by `ramayana.js`, which remembers the choice under its own
+  and transliteration; "Choose what to show" and the verse menu
+  are handled by `reader.js`, which remembers the choice under its own
   key. The numbering is the Baroda critical edition's, which differs in places
   from Griffith's (vulgate) numbering used by the family-tree citations. No
   English translation or recording yet.
@@ -131,8 +138,8 @@ included.
   import stops on a gap, a repeat or a wrong count.
 - `rigveda/` (generated, do not edit): the Ṛgveda-Saṃhitā, with an index,
   one page per maṇḍala and one per sūkta. Every verse is shown in Devanagari
-  and transliteration with udātta and anudātta accents retained; the maṇḍala,
-  sūkta and verse menus and arrow-key navigation are handled by `rigveda.js`,
+  and transliteration with udātta and anudātta accents retained; the verse
+  menu and arrow-key navigation are handled by `reader.js`,
   which remembers the display choice under its own key. The English
   translation has not been made yet.
 - `data/rigveda/`: `text-N.json` per maṇḍala, made by
@@ -162,7 +169,7 @@ included.
   heading where a khaṇḍa, brāhmaṇa or anuvāka begins), and refs written as the
   Upaniṣads are cited (Kaṭha 1.2.3, Chāndogya 6.8.7). "Choose what to show"
   adds Śaṅkara's Sanskrit commentary under each passage, off at first;
-  `upanisad.js` remembers the choice and fills the menus. The Kena, Muṇḍaka,
+  `reader.js` remembers the choice and fills the passage menu. The Kena, Muṇḍaka,
   Kauṣītaki and Maitrī are not here: no text with a licence that allows it.
 - `data/upanisad/`: `<key>.json` per Upaniṣad, made by
   `scripts/import-upanisad.mjs` from GRETIL (CC BY-NC-SA 4.0; the comment at
@@ -178,9 +185,11 @@ included.
   pages that show them carry their licence line.
 - `people.html`: the directory. Its search matches names with or without
   accents, in the usual English spelling (Krishna, Shiva) and, when nothing
-  matches, one letter off. Each name links to the person's own page.
+  matches, one letter off. It lists names and notes only: each name links to the
+  person's own page, which has the family and sources. The entries carry those too,
+  hidden, because the trees' panel borrows them.
 - `people/<id>.html` (generated, do not edit): a page for every person, from
-  `data/people.json` and the trees: the note, an infobox (Sanskrit, other names,
+  `data/people.json` and the trees: the note, an infobox (picture,
   parents, marriages, children, brothers and sisters, teachers, pupils, abode,
   trees), works and sources, and A to Z paging. Every link to a person (trees,
   directory, works, search) goes there; in the trees a click still opens the

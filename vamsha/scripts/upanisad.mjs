@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toDevanagari } from "./translit.mjs";
+import { crumbs, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "upanisad");
@@ -96,7 +97,7 @@ export function upanisadPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}upanisad.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "upanisad/index.html"), 4),
@@ -109,29 +110,18 @@ export function upanisadPages({ esc, seoLines, headerLines }) {
 
     const saCredit = (u) => `Sanskrit e-text from <a href="${GRETIL}${u.source}.xml">GRETIL</a>, data entry by ${esc(u.input)}${u.edition ? `, from ${esc(u.edition)}` : ""}${u.comm ? ", with the commentary ascribed to Śaṅkara" : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.`;
     const enCredit = (up) => `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit. <a href="${up}attributions.html#upanisad">About the translation</a>.`;
-    const showPanel = (u) => [
-        `<details class="show">`,
-        `    <summary>Choose what to show</summary>`,
-        `    <div class="show-form" role="group" aria-label="What to show">`,
-        `        <fieldset>`,
-        `            <legend>Each passage</legend>`,
-        ...UP_SHOW.filter((s) => s.key !== "bh" || u.comm).map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
-        `        </fieldset>`,
-        `    </div>`,
-        `</details>`,
-    ].join("\n");
     /* Max Müller's translation read for LibriVox: public domain, so the file
        could be cut verse by verse; for now each part's file is played whole. */
     const listen = (u, n, up) => {
         const book = audio.books[u.key];
         const a = book && book.parts[String(n)];
         if (!a) return "";
-        return `<section class="listen" aria-labelledby="h-listen">
-<h2 id="h-listen">Listen</h2>
+        return `<details class="listen">
+<summary>Listen <span class="by">in F. Max Müller’s English</span></summary>
 <p>${u.parts.length === 1 ? "The Upaniṣad" : "This part"} in F. Max Müller’s English translation (1879–84), read for LibriVox by ${esc(book.reader)} (${esc(a.length)}). It is an older translation than the one on this page, and words and numbering differ in places.</p>
 <audio controls preload="none" src="https://archive.org/download/${book.item}/${a.file}"></audio>
 <p class="lic">Recording from <a href="${book.page}">LibriVox</a>, in the public domain, streamed from the Internet Archive. <a href="${up}attributions.html#upanisad">Attributions</a>.</p>
-</section>`;
+</details>`;
     };
     const bh = (paras) => `<div class="bv-bh comm" data-show="bh">
 <p class="bh-h">Śaṅkara</p>
@@ -176,33 +166,27 @@ ${paras.map((p) => `<p lang="sa">${esc(toDevanagari(p))}</p>`).join("\n")}
         const title = single ? `${u.en} Upaniṣad` : `${u.en} Upaniṣad ${partRef(u, p.n)}`;
         const nameSa = u.namesSa ? u.namesSa[p.n - 1] : u.sa;
         const body = `<main class="page reader up-part">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Upaniṣads</a> › ${single ? esc(u.en) : `<a href="index.html">${esc(u.en)}</a> › ${esc(partLabel(u, p.n))}`}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel(u)}
-<div class="jump" role="group" data-ups="${ups.map((x) => `${x.key}:${x.parts.length}:${esc(x.en)}`).join(",")}" data-up="${u.key}" data-part="${p.n}" data-verses="${esc(p.verses.map((v) => `${v.id}:${v.ref}`).join(" "))}" aria-label="Go to an Upaniṣad, part or passage" hidden>
-    <label>Upaniṣad <select name="u"></select></label>
-    ${single ? "" : `<label>${esc(u.part)} <select name="p"></select></label>\n    `}<label>Passage <select name="v"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["../index.html", "Upaniṣads"], ...(single ? [] : [["index.html", esc(u.en)]])],
+            key: "vamsha-upanisad-show",
+            groups: [["Each passage", UP_SHOW.filter((s) => s.key !== "bh" || u.comm)]],
+            jump: `data-verses="${esc(p.verses.map((v) => `${v.id}:${v.ref}`).join(" "))}"`,
+            label: "Passage",
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>${esc(title)}${single ? ` <span class="ref-sa" lang="sa">${nameSa}</span>` : ` <span class="ref-sa" lang="sa">${esc(nameSa)}</span>`}</h1>
-${nextA}
-</header>
 <p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? " Śaṅkara’s commentary can be shown under each passage." : ""}</p>
 ${listen(u, p.n, up)}
 ${intro}
 <div class="bverses${en ? "" : " no-en"}">
 ${verses}
 </div>
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits">
 <p class="lic">${saCredit(u)}</p>
 ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 </footer>
 </article>
-</div>
 </main>`;
         const firstEn = en && en[p.verses[0].id];
         pages[file] = page(file, {
@@ -224,7 +208,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
         }).join("\n");
         const done = u.parts.filter((p) => p.en).length;
         const body = `<main class="page chapter-page up-contents">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Upaniṣads</a> › ${esc(u.en)}</nav>
+${crumbs([["../index.html", "Upaniṣads"]])}
 <h1>${esc(u.en)} Upaniṣad <span class="name-sa" lang="sa">${u.sa}</span></h1>
 <p class="lede">${esc(u.about)}</p>
 <p class="up-facts">${esc(u.veda)}${u.recension ? `, ${esc(u.recension)}` : ""}. ${u.parts.length} ${esc(u.part.toLowerCase())}s, ${num(verseCount(u))} passages${done === u.parts.length ? ", all in English" : done ? `, ${done} ${esc(u.part.toLowerCase())}s in English so far` : ""}${u.comm ? ", with Śaṅkara’s commentary" : ""}.</p>

@@ -87,17 +87,19 @@ for him.
 - `404.html` — GitHub Pages not-found page (root-relative URLs only)
 - `site.css` — the single shared stylesheet: Bagnard @font-face, design tokens
   (CSS custom properties with dark-mode values swapped once), reset, `.container`,
-  `.back-link`, the `.site-header` band (name + `.social-links` + `.site-nav`),
+  the `.site-header` band (name + `.site-nav`, and `.social-links` on some pages),
   `.article` typography, the `.post` blog-post layout, `.data-table`, and the
   Song of the Month widget classes.
   Page-specific rules stay inline in each page.
 - `scripts/build.mjs` — the only tooling. Stamps `<!-- header:start/end -->` —
-  the name, the Substack / LinkedIn / Email / GitHub links and the menu bar (in the style
-  of aadi.net.in), first thing in `<body>` on every page that is not
-  `standalone` — and
+  the name and the menu bar (in the style of aadi.net.in), first thing in `<body>`
+  on every page that is not `standalone`, with the Substack / LinkedIn / Email /
+  GitHub links on the homepage and the resume only (`WITH_SOCIALS`) — and
   `<!-- seo:start/end -->` (in `<head>`), and writes `sitemap.xml`. The name is
   the `<h1>` on the homepage and a plain `<p>` elsewhere (not a link); menu
-  labels, hrefs and the social links all live in that script.
+  labels, hrefs and the social links all live in that script. A blog post lights up
+  Blog in the menu, and a project or report My Work (`navParent`): that is the way
+  back, so pages carry no back links.
 - `world-map.svg` — minified world map fetched by `mapping-the-papacy.html`
 - `report-images/*.webp`, `blog-images/*.webp` (each post photo at two widths
   for `srcset`, plus a 3:2 `-thumb` for the index), `courant-images/*.webp`
@@ -107,6 +109,10 @@ for him.
 
 ## Conventions
 
+- Minimal, so the text is what people see (Vimal, 21 December 2026): one way to
+  do each thing. Before adding a button or link, check that nothing on the page
+  already goes there; a title that links needs no "View" link under it, and only
+  links are underlined.
 - Colours come from the tokens in `site.css` (`var(--ink)`, `var(--accent)`,
   `var(--card)`, …). Never duplicate a dark-mode rule that only re-colours;
   change the token instead.
