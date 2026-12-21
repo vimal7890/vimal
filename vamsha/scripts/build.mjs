@@ -32,7 +32,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 
 /* ---- Site ------------------------------------------------------------------ */
 
-const SITE_NAME = "Vaṃśa";
+const SITE_NAME = "Indology 101";
 // Where the site is served. GitHub Pages serves page.html at /page as well.
 const SITE_URL = "https://vimal.my/vamsha";
 const THEME = "#ffffff";
@@ -40,37 +40,37 @@ const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {
     "index.html": {
-        title: "Vaṃśa: the corpus and family trees of Hinduism",
+        title: "Indology 101: the corpus and family trees of Hinduism",
         description: "The scriptures of Hinduism and the family trees of its epics: the Kurus of the Mahābhārata, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, with sources for every line.",
     },
     "works.html": {
-        title: "Corpus · Vaṃśa",
+        title: "Corpus · Indology 101",
         description: "The scriptures of Hinduism, from the four Vedas and the Upaniṣads to the epics, the eighteen Purāṇas, the six schools and the Tamil hymns, with who composed, recited and heard each.",
         nav: "works.html",
     },
     "family-trees.html": {
-        title: "Family Trees · Vaṃśa",
+        title: "Family Trees · Indology 101",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and Pāṇḍavas, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, Sītā's kings of Videha, and Vyāsa's line, each sourced chapter by chapter.",
         nav: "family-trees.html",
     },
     "people.html": {
-        title: "Directory · Vaṃśa",
+        title: "Directory · Indology 101",
         description: "Everyone in the family trees, from Brahmā to Janamejaya: parents, marriages, children, the works linked to them, and the chapters that say so.",
         nav: "people.html",
     },
     "kali-yuga.html": {
-        title: "Kali Yuga Tracker · Vaṃśa",
+        title: "Kali Yuga Tracker · Indology 101",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
     },
     "search.html": {
-        title: "Search · Vaṃśa",
-        description: "Search Vaṃśa: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa, every sarga of the Rāmāyaṇa and every part of the Upaniṣads.",
+        title: "Search · Indology 101",
+        description: "Search Indology 101: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa, every sarga of the Rāmāyaṇa and every part of the Upaniṣads.",
         nav: "search.html",
     },
     "attributions.html": {
-        title: "Attributions · Vaṃśa",
-        description: "Where everything on Vaṃśa comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Rāmāyaṇa and the Upaniṣads, and the recordings.",
+        title: "Attributions · Indology 101",
+        description: "Where everything on Indology 101 comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Rāmāyaṇa and the Upaniṣads, and the recordings.",
         nav: "attributions.html",
     },
 };
@@ -534,8 +534,7 @@ function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     const up = upFrom(file);
     return [
         `<header class="top">`,
-        `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span> <span class="brand-sa" lang="sa">वंश</span></a>`,
-        `    <p class="tagline">A Wiki on Hinduism</p>`,
+        `<a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span></a>`,
         `    <nav class="menu" aria-label="Site">`,
         `        <ul>`,
         ...NAV.map((n) => `            <li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`),
@@ -602,7 +601,7 @@ function personPage(id, order) {
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
-    const title = `${p.en} · Vaṃśa`;
+    const title = `${p.en} · Indology 101`;
     const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
     return [
         `<!DOCTYPE html>`,
@@ -754,9 +753,9 @@ searchRows.push(...bhagavataSearchRows());
 searchRows.push(...ramayanaSearchRows());
 searchRows.push(...upanisadSearchRows());
 for (const [file, page] of Object.entries(PAGES)) {
-    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Vaṃśa$/, ""), "", "", page.description, file, ""]);
+    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Indology 101$/, ""), "", "", page.description, file, ""]);
 }
-const searchJSON = JSON.stringify({ about: "Vaṃśa's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
+const searchJSON = JSON.stringify({ about: "Indology 101's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
 const searchPath = path.join(root, "search.json");
 if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== searchJSON) {
     changed++;

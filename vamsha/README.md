@@ -1,4 +1,4 @@
-# Vaṃśa
+# Indology 101
 
 The works and family trees of Hinduism: the scriptures and how they fit
 together, the families of the Mahābhārata and the Rāmāyaṇa, and a live
@@ -25,7 +25,7 @@ teachers who hand a text down. The site follows both.
 Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
 the directory and the four readers are generated from `data/`:
 
-Vaṃśa lives in the `vamsha/` folder of the vimal.my repository and is served
+Indology 101 lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:
 
 ```bash

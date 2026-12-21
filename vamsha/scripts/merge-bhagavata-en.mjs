@@ -44,7 +44,7 @@ for (const [b, cs] of Object.entries(byBook)) {
     }
     const sorted = Object.fromEntries(Object.entries(en.chapters).sort((x, y) => x[0] - y[0]));
     fs.writeFileSync(file, JSON.stringify({
-        _about: `Bhāgavata Purāṇa, book ${b}: an English translation made for Vaṃśa by Claude, an AI model made by Anthropic, verse by verse from GRETIL's Sanskrit (text-${pad(b)}.json), not checked by a scholar. As a translation of GRETIL's CC BY-NC-SA 4.0 text it is shared under the same licence. Keyed by chapter, then by the verse's anchor; sp is the speaker line. Written by scripts/merge-bhagavata-en.mjs.`,
+        _about: `Bhāgavata Purāṇa, book ${b}: an English translation made for Indology 101 by Claude, an AI model made by Anthropic, verse by verse from GRETIL's Sanskrit (text-${pad(b)}.json), not checked by a scholar. As a translation of GRETIL's CC BY-NC-SA 4.0 text it is shared under the same licence. Keyed by chapter, then by the verse's anchor; sp is the speaker line. Written by scripts/merge-bhagavata-en.mjs.`,
         book: +b,
         chapters: sorted,
     }, null, 1) + "\n");
