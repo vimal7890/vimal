@@ -1814,6 +1814,20 @@ details.listen {
     background: var(--tint);
 }
 
+/* verses that share one passage of English */
+.bv-part {
+    border-radius: 6px;
+    scroll-margin-top: 16px;
+}
+
+.bv-part + .bv-part {
+    margin-top: 14px;
+}
+
+.bv-part:target {
+    background: var(--tint);
+}
+
 .bv-n {
     padding-top: 0.3em;
     font-size: 0.85rem;
@@ -2003,7 +2017,8 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
     font-style: italic;
 }
 
-body:has(#show-bh:not(:checked)) [data-show="bh"] {
+body:has(#show-bh:not(:checked)) [data-show="bh"],
+body:has(#show-bh-en:not(:checked)) [data-show="bh-en"] {
     display: none;
 }
 

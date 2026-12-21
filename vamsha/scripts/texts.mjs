@@ -32,8 +32,8 @@ const OWN = [
     { href: "rigveda/index.html", en: "Ṛgveda", sa: "ऋग्वेदः", shelf: "shruti", about: "The hymns to the gods, in ten books, with their Vedic accents.", count: "1,028 hymns, 10,552 verses", eng: true },
     { href: "upanisad/index.html", en: "Upaniṣads", sa: "उपनिषदः", shelf: "shruti", about: "Nine of the principal Upaniṣads, seven of them with Śaṅkara’s commentary.", count: "9 Upaniṣads", eng: true },
     { href: "gita/index.html", en: "Bhagavad Gītā", sa: "भगवद्गीता", shelf: "itihasa", about: "Kṛṣṇa’s teaching to Arjuna before the battle, with six commentaries.", count: "18 chapters, 701 verses", eng: true },
-    { href: "ramayana/index.html", en: "Rāmāyaṇa", sa: "रामायणम्", shelf: "itihasa", about: "Vālmīki’s poem of Rāma, in seven books.", count: "606 sargas, 18,761 verses" },
-    { href: "harivamsha/index.html", en: "Harivaṃśa", sa: "हरिवंशः", shelf: "itihasa", about: "The supplement to the Mahābhārata, on Kṛṣṇa’s line and life.", count: "118 chapters, 6,072 verses" },
+    { href: "ramayana/index.html", en: "Rāmāyaṇa", sa: "रामायणम्", shelf: "itihasa", about: "Vālmīki’s poem of Rāma, in seven books.", count: "606 sargas, 18,761 verses", eng: true },
+    { href: "harivamsha/index.html", en: "Harivaṃśa", sa: "हरिवंशः", shelf: "itihasa", about: "The supplement to the Mahābhārata, on Kṛṣṇa’s line and life.", count: "118 chapters, 6,072 verses", eng: true },
     { href: "bhagavata/index.html", en: "Bhāgavata Purāṇa", sa: "भागवतपुराणम्", shelf: "purana", about: "The avatars of Viṣṇu and the life of Kṛṣṇa, chanted and in English.", count: "335 chapters, 14,096 verses", eng: true },
 ];
 const SHELVES = (own) => [own[0], { id: "itihasa", en: "Itihāsa" }, ...own.slice(1)];

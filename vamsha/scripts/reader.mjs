@@ -34,3 +34,21 @@ ${crumbs(up)}
 ${showPanel(key, groups)}
 </div>
 </div>`;
+
+/** Prose English that does not divide verse by verse: `passages` ([{v: [first, last], en}],
+ *  numbers as strings) laid over a chapter's verse numbers. Returns runs in order, each
+ *  {from, to, en}, positions in `numbers`; a verse no passage covers is a run of its own
+ *  with no `en`. Throws if a passage names a verse that is not there, or overlaps. */
+export function englishRuns(numbers, passages, where) {
+    const runs = [];
+    let at = 0;
+    for (const { v: [first, last], en } of passages) {
+        const from = numbers.indexOf(first), to = numbers.indexOf(last);
+        if (from < at || to < from || !en.trim()) throw new Error(`${where}: the English for ${first}-${last} does not fit its verses`);
+        while (at < from) runs.push({ from: at, to: at++ });
+        runs.push({ from, to, en });
+        at = to + 1;
+    }
+    while (at < numbers.length) runs.push({ from: at, to: at++ });
+    return runs;
+}
