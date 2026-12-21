@@ -99,7 +99,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const besantText = (rec, id) => {
         const body = rec.text.split(/\n\n+/).map((p) => `<p>${esc(p).replace(/\[(\d+)\]/g, (m, n) => `<sup><a href="#${id}-n${n}" id="${id}-r${n}">${n}</a></sup>`)}</p>`).join("\n");
         const notes = rec.notes.length
-            ? `\n<ol class="notes">${rec.notes.map((n, i) => `<li id="${id}-n${i + 1}">${esc(n)} <a href="#${id}-r${i + 1}" aria-label="Back to the text">↩</a></li>`).join("")}</ol>`
+            ? `\n<ol class="notes">${rec.notes.map((n, i) => `<li id="${id}-n${i + 1}">${esc(n)}</li>`).join("")}</ol>`
             : "";
         return body + notes;
     };
