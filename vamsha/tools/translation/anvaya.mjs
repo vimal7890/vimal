@@ -4,7 +4,7 @@
  *   node vamsha/tools/translation/anvaya.mjs check gita 2 [FILE]        checks data/gita/anvaya/2.txt, or FILE
  *   node vamsha/tools/translation/anvaya.mjs status                     what is made and what is not
  *
- * texts: bhagavata (book.chapter: 1.8), gita (chapter), dhammapada (vagga), upanisad (key-part: katha-1, isa-1), and every
+ * texts: bhagavata (book.chapter: 1.8), gita (chapter), upanisad (key-part: katha-1, isa-1), and every
  * work in data/texts/catalogue.json by its key (chapter: yoga-sutra 1). */
 import fs from "node:fs";
 import { checkPart, parseAnvaya } from "../../scripts/anvaya.mjs";

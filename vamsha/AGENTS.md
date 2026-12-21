@@ -55,8 +55,6 @@ node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramaya
 node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
 node vamsha/scripts/import-rigveda-en.mjs SOURCE_DIR # writes vamsha/data/rigveda/en.json from VedaWeb's Griffith and en-mends.json
 node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
-node vamsha/scripts/import-dhammapada.mjs PALI_DIR EN_DIR # writes vamsha/data/dhammapada/{text,en}.json from SuttaCentral
-node vamsha/scripts/import-pali.mjs BILARA_DIR VRI_DIR [KEY…]     # writes vamsha/data/pali/<book>.json.gz (the canon) and <book>-c.json.gz (its commentary)
 node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY…]     # writes vamsha/data/texts/<key>.json, one per work in catalogue.json, from GRETIL
 ```
 
@@ -159,7 +157,7 @@ the site should behave differently, change the test in the same commit.
 - `data/<text>/anvaya/<part>.txt`: the anvaya, a verse's words in prose order
   with the sandhi undone, each with its meaning, made for the site by Claude (an
   AI model) and labelled as such; a block per verse, a line per word. The Gītā
-  (a file per chapter), the Dhammapada (per vagga) and the nine Upaniṣads
+  (a file per chapter) and the nine Upaniṣads
   (`<key>-<part>`) have it. The Bhāgavata (`<book>.<chapter>`) is getting it book
   by book, each published when it is whole: `data/layers.json` says how far it is, and
   the next book is made and added there, in Attributions and in the test. The other
@@ -208,38 +206,6 @@ the site should behave differently, change the test in the same commit.
   65.28 numbering gap, unusual source IDs and split star-passage order.
   GRETIL's unresolved copyright notice and the exact corrections are in
   `attributions.html`.
-- `dhammapada/` (generated, do not edit): the Dhammapada, with an index and
-  one page per vagga, all 423 Pāli verses in IAST and Devanagari. Its source
-  numbering is retained; search references such as `Dhp 143` go straight to
-  the verse. The English under each verse is Bhikkhu Sujato's (CC0). It has no
-  recording.
-- `data/dhammapada/text.json`: made by `scripts/import-dhammapada.mjs` from
-  SuttaCentral's Pāli root text in the `ms` edition. The importer validates 26
-  vagga headings and boundaries, contiguous source segments, and all 423 verse
-  numbers; it omits story headings and the identical duplicate of verse 416,
-  while retaining the colophons, source recitation marker and final unnumbered
-  uddāna separately. SuttaCentral states that original Pāli texts are public
-  domain; the pinned source and import decisions are in Attributions.
-  `en.json`, from the same repository, is Sujato's translation, segment by
-  segment on the Pāli.
-- `pali/` (generated, do not edit): the Pāli Canon, all 36 books, written by
-  `scripts/pali.mjs`: `pali/index.html` (the three baskets), and for each book
-  `pali/<book>/index.html`, a page per discourse,
-  rule, story or section (`mn/mn10.html`), its commentary (`mn/mn10-c.html`)
-  and the commentator's preface (`intro.html`). The Dhammapada's text stays in
-  `dhammapada/`; `pali/dhp/` holds only its commentary. Each passage has the
-  Pāli beside the English where there is one; `reader.js` runs the page as
-  elsewhere, and `pali.js` makes the Devanagari in the browser and opens a passage's commentary under it. The English is
-  Bhikkhu Sujato's, Bhikkhu Brahmali's, John Kelly's and Kovilo Bhikkhu's
-  (CC0); the commentaries are in Pāli only. Search takes `mn 10`, `sn 56.11`,
-  `an 1.5` and `bu vb pj 1`.
-- `data/pali/`: `catalogue.json` (the baskets and books, what the pages say
-  about each, and how its commentary is found) is edited by hand;
-  `<book>.json.gz` and `<book>-c.json.gz` are made by `scripts/import-pali.mjs`
-  from SuttaCentral's bilara-data and the Vipassana Research Institute's files
-  (non-commercial use, with credit), which gives their format and explains how
-  a passage of commentary is matched to the text. `DEBUG=1` lists what was
-  placed with a neighbour. `pali-canon-plan.md` says what is still missing.
 - `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
   `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
   Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
@@ -311,7 +277,7 @@ the site should behave differently, change the test in the same commit.
   too, and without the script the glass is a link to `search.html`, which
   also shows results as you type. A number (2.47) finds its verse,
   `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, `HV 1.1` finds a verse
-  of the Harivaṃśa, `Dhp 143` finds a verse of the Dhammapada, and any other
+  of the Harivaṃśa, and any other
   text answers to its name (`manusmriti 8.20`, `yoga sutra 1.2`).
 - `tools/`: not part of any page (`tools/README.md` explains each).
   `tools/translation/`: the style guides the English and the notes were made to, `input.mjs`

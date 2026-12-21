@@ -3,7 +3,7 @@
 An anvaya sets a verse's words in prose order, undoes the sandhi, and gives each word
 its meaning. It is shown on a non-commercial study site (vimal.my/vamsha) under the
 verse, labelled as made by Claude, an AI model, and not checked by a scholar. Its
-readers are learning to read the Sanskrit (or Pāli) with it, so every word must be
+readers are learning to read the Sanskrit with it, so every word must be
 there, in its right form, with the meaning it has in that verse.
 
 ## The format
@@ -53,9 +53,7 @@ no comments, no full stop at the end of a line.
    sparingly.
 7. **Speaker lines** (śrībhagavān uvāca) are part of the verse: the first line of its
    block, in one piece.
-8. IAST throughout, lower case, ṃ for the anusvāra. **Pāli** follows the text's own
-   letters (ṁ, ḷ), lower case; its niggahīta stays ṁ at the end of a word
-   (padaṁ), and sandhi is undone the same way (nāhaṁ → na ahaṁ, cakkaṁva → cakkaṁ iva).
+8. IAST throughout, lower case, ṃ for the anusvāra.
 
 ## The meanings
 
@@ -70,7 +68,6 @@ no comments, no full stop at the end of a line.
 5. **Terms**: dharma, yoga, karma (or action, by the sense), guṇa, brahman (Brahman; the
    priest or the god Brahmā where that is meant), ātman (self, or the Self when the
    supreme is meant), prakṛti (nature), puruṣa (person, spirit, by the sense).
-   In Pāli: dhamma, nibbāna (Nibbāna), kamma, bhikkhu (mendicant), arahant.
 6. Where the English on the site takes a word one way, keep to that unless the Sanskrit
    is plainly against it: the reader has both in view. Do not copy its wording;
    Besant's English in particular is of 1922.

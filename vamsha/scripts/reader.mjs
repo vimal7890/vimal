@@ -26,12 +26,11 @@ const showPanel = (key, groups) => [
 ].join("\n");
 
 /** The whole line. `jump` is the verse menu's data attributes: data-verses for verses on
- *  this page, or data-count and data-verse where each verse has a page of its own;
- *  null for a page with nothing to jump to. */
+ *  this page, or data-count and data-verse where each verse has a page of its own. */
 export const readerBar = ({ up, key, groups, jump, label = "Verse" }) => `<div class="reader-bar">
 ${crumbs(up)}
 <div class="reader-tools">
-${jump === null ? "" : `<div class="jump" ${jump} hidden><label>${label} <select></select></label></div>
-`}${showPanel(key, groups)}
+<div class="jump" ${jump} hidden><label>${label} <select></select></label></div>
+${showPanel(key, groups)}
 </div>
 </div>`;
