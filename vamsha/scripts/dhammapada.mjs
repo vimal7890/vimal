@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
+import { readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -34,18 +35,6 @@ export function loadDhammapada() {
 // Pali ḷ is consonantal here; the converter's ḷ represents the vocalic liquid.
 const paliDevanagari = (line) => toDevanagari(line.replace(/ḷ/g, "ḻ"));
 
-const showPanel = (esc) => [
-    `<details class="show">`,
-    `    <summary>Choose what to show</summary>`,
-    `    <div class="show-form" role="group" aria-label="What to show">`,
-    `        <fieldset>`,
-    `            <legend>Each verse</legend>`,
-    ...DHAMMAPADA_SHOW.map((item) => `            <label><input type="checkbox" id="show-${item.key}"${item.on ? " checked" : ""}> ${esc(item.label)}</label>`),
-    `        </fieldset>`,
-    `    </div>`,
-    `</details>`,
-].join("\n");
-
 export function dhammapadaPages({ esc, seoLines, headerLines }) {
     const vaggas = loadDhammapada();
     const pages = {};
@@ -64,7 +53,7 @@ export function dhammapadaPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}dhammapada.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "dhammapada/index.html"), 4),
@@ -114,21 +103,14 @@ ${vagga.endMatter.map((item) => `<p class="sloka" lang="pi" data-show="sa">${esc
 </div></div></section>`
             : "";
         const body = `<main class="page reader bhp-chapter dhammapada-vagga">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Dhammapada</a> › ${esc(EN.titles[n])}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel(esc)}
-<div class="jump" role="group" data-vaggas="${vaggas.length}" data-vagga="${n}" data-verses="${esc(verseRefs)}" aria-label="Go to a vagga or verse" hidden>
-    <label>Vagga <select name="vagga"></select></label>
-    <label>Verse <select name="verse"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["index.html", "Dhammapada"]],
+            key: "vamsha-dhammapada-show",
+            groups: [["Each verse", DHAMMAPADA_SHOW]],
+            jump: `data-verses="${esc(verseRefs)}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Dhammapada <span class="ref">${n}</span></h1>
-${nextA}
-</header>
 <p class="ch-sub">${esc(vagga.name)}, ‘${esc(EN.titles[n])}’: verses ${first}–${last}.</p>
 <div class="bverses">
 ${verses}
@@ -136,10 +118,10 @@ ${colophon}
 ${sourceNotes}
 </div>
 ${endMatter}
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p>${anvaya ? `
 <p class="lic">${ANVAYA_CREDIT("../")}</p>` : ""}</footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
             title: `Dhammapada ${n}: ${EN.titles[n]} · Indology 101`,

@@ -1,0 +1,97 @@
+{
+  "_about": "What each reader has of the full set of layers (ADDING-A-TEXT.md). Every folder of a text in data/ is listed, and every work in data/texts/catalogue.json: a new one with an entry of its own under its key, the ones that were here before the rule under older_works, with the text and its transliteration and the rest still to make. For each layer one of: {show, page} it is there, on that page under data-show=show (audio: an <audio> on that page; sync: data-sync on it); the same with part, saying what is covered and what is not; {none} it cannot be had, and why, after a search; {todo} still to make, only in a text marked older, one that was here before the rule. scripts/layers.mjs checks this against the pages, and the build stops when it is not so.",
+  "gita": {
+    "name": "Bhagavad Gītā", "lang": "Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "gita/2/47.html" },
+    "translit": { "show": "iast", "page": "gita/2/47.html" },
+    "anvaya": { "show": "anvaya", "page": "gita/2/47.html" },
+    "english": { "show": "besant", "page": "gita/2/47.html" },
+    "audio": { "page": "gita/2/index.html" },
+    "sync": { "todo": "P R Iyer's recording (CC BY-NC-ND 4.0) is streamed whole; it has no timings yet" },
+    "commentary": { "show": "sankara", "page": "gita/2/47.html" },
+    "commentaryEn": { "show": "sankara-en", "page": "gita/2/47.html" }
+  },
+  "bhagavata": {
+    "name": "Bhāgavata Purāṇa", "lang": "Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "bhagavata/1/1.html" },
+    "translit": { "show": "iast", "page": "bhagavata/1/1.html" },
+    "anvaya": { "todo": "not made yet" },
+    "english": { "show": "en", "page": "bhagavata/1/1.html" },
+    "audio": { "page": "bhagavata/1/1.html" },
+    "sync": { "todo": "Manda Kulkarni's recording (CC BY-NC-ND 3.0) is streamed whole; it has no timings yet" },
+    "commentary": { "todo": "a Sanskrit commentary with a licence that allows it here has not been found yet" },
+    "commentaryEn": { "todo": "waits for the commentary" }
+  },
+  "ramayana": {
+    "name": "Rāmāyaṇa", "lang": "Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "ramayana/1/1.html" },
+    "translit": { "show": "iast", "page": "ramayana/1/1.html" },
+    "anvaya": { "todo": "not made yet" },
+    "english": { "todo": "not made yet" },
+    "audio": { "todo": "no recording yet" },
+    "sync": { "todo": "waits for a recording" },
+    "commentary": { "todo": "none looked for yet" },
+    "commentaryEn": { "todo": "waits for the commentary" }
+  },
+  "harivamsha": {
+    "name": "Harivaṃśa", "lang": "Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "harivamsha/1.html" },
+    "translit": { "show": "iast", "page": "harivamsha/1.html" },
+    "anvaya": { "todo": "not made yet" },
+    "english": { "todo": "not made yet" },
+    "audio": { "todo": "no recording yet" },
+    "sync": { "todo": "waits for a recording" },
+    "commentary": { "todo": "none looked for yet" },
+    "commentaryEn": { "todo": "waits for the commentary" }
+  },
+  "rigveda": {
+    "name": "Ṛgveda", "lang": "Vedic Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "rigveda/1/1.html" },
+    "translit": { "show": "iast", "page": "rigveda/1/1.html" },
+    "anvaya": { "todo": "not made yet" },
+    "english": { "todo": "not made yet" },
+    "audio": { "todo": "the recordings found so far are excerpts or need permission" },
+    "sync": { "todo": "waits for a recording" },
+    "commentary": { "todo": "none looked for yet" },
+    "commentaryEn": { "todo": "waits for the commentary" }
+  },
+  "upanisad": {
+    "name": "Upaniṣads", "lang": "Sanskrit", "older": true,
+    "original": { "show": "sa", "page": "upanisad/isa/index.html" },
+    "translit": { "show": "iast", "page": "upanisad/isa/index.html" },
+    "anvaya": { "show": "anvaya", "page": "upanisad/isa/index.html" },
+    "english": { "show": "en", "page": "upanisad/isa/index.html" },
+    "audio": { "page": "upanisad/isa/index.html", "part": "seven of the nine, and only in Max Müller's English; no chanting in Sanskrit yet" },
+    "sync": { "todo": "waits for a Sanskrit recording" },
+    "commentary": { "show": "bh", "page": "upanisad/isa/index.html", "part": "Śaṅkara on seven of the nine; not on the Kaṭha or the Śvetāśvatara" },
+    "commentaryEn": { "todo": "Śaṅkara's commentary is not translated yet" }
+  },
+  "dhammapada": {
+    "name": "Dhammapada", "lang": "Pāli", "older": true,
+    "original": { "show": "sa", "page": "dhammapada/1.html" },
+    "translit": { "show": "iast", "page": "dhammapada/1.html" },
+    "anvaya": { "show": "anvaya", "page": "dhammapada/1.html" },
+    "english": { "show": "en", "page": "dhammapada/1.html" },
+    "audio": { "todo": "no recording yet" },
+    "sync": { "todo": "waits for a recording" },
+    "commentary": { "todo": "none looked for yet (the traditional one is the Dhammapada-aṭṭhakathā)" },
+    "commentaryEn": { "todo": "waits for the commentary" }
+  },
+  "older_works": [
+    "vishnu-purana", "agni-purana", "brahma-purana", "brahmanda-purana", "garuda-purana", "kurma-purana",
+    "linga-purana", "markandeya-purana", "matsya-purana", "narada-purana", "narasimha-purana", "shiva-purana",
+    "vamana-purana", "saromahatmya", "reva-khanda", "reva-khanda-2", "vishnudharma", "devi-gita",
+    "narada-pancharatra", "manusmriti", "yajnavalkya-smriti", "parashara-smriti", "narada-smriti",
+    "vishnu-smriti", "gautama-dharmasutra", "baudhayana-dharmasutra", "brihaspati-smriti", "katyayana-smriti",
+    "yoga-sutra", "samkhya-karika", "samkhya-sutra", "nyaya-sutra", "vaisheshika-sutra", "mimamsa-sutra",
+    "brahma-sutra", "gaudapada-karika", "upadesha-sahasri", "vivekachudamani", "ashtavakra-gita",
+    "hatha-yoga-pradipika", "gheranda-samhita", "goraksha-shataka", "shiva-sutra", "spanda-karika",
+    "vijnana-bhairava", "pashupata-sutra", "svacchanda-tantra", "malinivijayottara-tantra", "kubjikamata-tantra",
+    "todala-tantra", "matrikabheda-tantra", "satvata-tantra", "vishvaksena-samhita", "paushkara-samhita",
+    "atharvaveda-paippalada", "kaushitaki-brahmana", "panchavimsha-brahmana", "gopatha-brahmana", "nirukta",
+    "kaivalya-upanishad", "brahmabindu-upanishad", "nadabindu-upanishad", "garbha-upanishad",
+    "atharvashiras-upanishad", "shiva-upanishad", "saundarya-lahari", "shiva-mahimna-stava", "shivastotravali",
+    "stotra-ratna", "mukunda-mala", "narayaniyam", "gita-govinda", "raghuvamsha", "kumarasambhava", "meghaduta",
+    "ritusamhara", "kiratarjuniya", "shishupalavadha", "arthashastra", "kama-sutra", "surya-siddhanta"
+  ]
+}

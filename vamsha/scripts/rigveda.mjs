@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toDevanagari } from "./translit.mjs";
+import { crumbs, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "rigveda");
@@ -46,7 +47,7 @@ export function rigvedaPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}rigveda.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "rigveda/index.html"), 4),
@@ -58,17 +59,6 @@ export function rigvedaPages({ esc, seoLines, headerLines }) {
     };
 
     const sourceCredit = (up) => `Sanskrit e-text from <a href="${GRETIL}">GRETIL</a>, data entry by Barend A. Van Nooten and Gary B. Holland, revised by Detlef Eichler; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Vedic accents retained. <a href="${up}attributions.html#rigveda">About this text</a>.`;
-    const showPanel = () => [
-        `<details class="show">`,
-        `    <summary>Choose what to show</summary>`,
-        `    <div class="show-form" role="group" aria-label="What to show">`,
-        `        <fieldset>`,
-        `            <legend>Each verse</legend>`,
-        ...RIGVEDA_SHOW.map((item) => `            <label><input type="checkbox" id="show-${item.key}"${item.on ? " checked" : ""}> ${esc(item.label)}</label>`),
-        `        </fieldset>`,
-        `    </div>`,
-        `</details>`,
-    ].join("\n");
     const verseCounts = mandalas.map((book) =>
         book.suktas.map((sukta) => sukta.verses.map((verse) => `${verse.id}:${verse.v}`).join(" ")));
     const mandalaCounts = mandalas.map((book) => book.suktas.length);
@@ -95,31 +85,23 @@ export function rigvedaPages({ esc, seoLines, headerLines }) {
 </div>`;
         }).join("\n");
         const body = `<main class="page reader bhp-chapter rv-sukta">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Ṛgveda</a> › <a href="index.html">Maṇḍala ${m}</a> › Sūkta ${n}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel()}
-<div class="jump" role="group" data-mandalas="${mandalaCounts.join(",")}" data-mandala="${m}" data-sukta="${n}" data-verses="${esc(verseCounts[m - 1][n - 1])}" aria-label="Go to a maṇḍala, sūkta or verse" hidden>
-    <label>Maṇḍala <select name="m"></select></label>
-    <label>Sūkta <select name="s"></select></label>
-    <label>Verse <select name="v"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["../index.html", "Ṛgveda"], ["index.html", `Maṇḍala ${m}`]],
+            key: "vamsha-rigveda-show",
+            groups: [["Each verse", RIGVEDA_SHOW]],
+            jump: `data-verses="${esc(verseCounts[m - 1][n - 1])}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Ṛgveda <span class="ref">${m}.${n}</span> <span class="ref-sa" lang="sa">${devNum(m)}.${devNum(n)}</span></h1>
-${nextA}
-</header>
-<p class="ch-sub">Maṇḍala ${m}, sūkta ${n}: ${sukta.verses.length} verses. The English translation of this sūkta has not been made yet.</p>
+<p class="ch-sub">${sukta.verses.length} verses. The English translation of this sūkta has not been made yet.</p>
 <div class="bverses no-en">
 ${verses}
 </div>
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits">
 <p class="lic">${sourceCredit(up)}</p>
 </footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
             title: `Ṛgveda ${m}.${n} · Indology 101`,
@@ -140,13 +122,13 @@ ${verses}
         const prev = m > 1 ? `<a class="prev" rel="prev" href="../${m - 1}/index.html">← Maṇḍala ${m - 1}</a>` : `<span class="prev"></span>`;
         const next = m < 10 ? `<a class="next" rel="next" href="../${m + 1}/index.html">Maṇḍala ${m + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page bhp-book rv-mandala">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Ṛgveda</a> › Maṇḍala ${m}</nav>
+${crumbs([["../index.html", "Ṛgveda"]])}
 <h1>Maṇḍala ${m} <span class="name-sa" lang="sa">मण्डल ${devNum(m)}</span></h1>
 <p class="lede">${book.suktas.length} sūktas, ${num(verseCount)} verses. Sanskrit with Vedic accents and transliteration; the English translation of this maṇḍala has not been made yet.</p>
-<nav class="pager" aria-label="Maṇḍalas">${prev}${next}</nav>
 <ol class="verse-list">
 ${items}
 </ol>
+<nav class="pager" aria-label="Maṇḍalas">${prev}${next}</nav>
 <footer class="bhp-credits">
 <p class="lic">${sourceCredit("../../")}</p>
 </footer>

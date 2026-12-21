@@ -4,20 +4,19 @@
  *   node vamsha/tools/translation/anvaya.mjs check gita 2 [FILE]        checks data/gita/anvaya/2.txt, or FILE
  *   node vamsha/tools/translation/anvaya.mjs status                     what is made and what is not
  *
- * texts: gita (chapter), dhammapada (vagga), upanisad (key-part: katha-1, isa-1). */
+ * texts: gita (chapter), dhammapada (vagga), upanisad (key-part: katha-1, isa-1), and every
+ * work in data/texts/catalogue.json by its key (chapter: yoga-sutra 1). */
 import fs from "node:fs";
-import path from "node:path";
 import { checkPart, parseAnvaya } from "../../scripts/anvaya.mjs";
-import { TEXTS } from "../../scripts/anvaya-texts.mjs";
+import { TEXTS, anvayaFile } from "../../scripts/anvaya-texts.mjs";
 
 const [cmd, text, part, a, b] = process.argv.slice(2);
-const dataFile = (t, p) => path.join(import.meta.dirname, "..", "..", "data", t, "anvaya", `${p}.txt`);
 const words = (vs) => vs.reduce((n, v) => n + v.l.join(" ").split(/\s+/).length, 0);
 
 if (cmd === "status") {
     for (const [t, get] of Object.entries(TEXTS)) {
         const parts = get();
-        const done = parts.filter((p) => fs.existsSync(dataFile(t, p.part)));
+        const done = parts.filter((p) => fs.existsSync(anvayaFile(t, p.part)));
         const count = (ps) => `${ps.length} parts, ${ps.reduce((n, p) => n + p.verses.length, 0)} verses, ${ps.reduce((n, p) => n + words(p.verses), 0)} words`;
         console.log(`${t}: ${count(done)} of ${count(parts)}`);
         if (part || text === t) for (const p of parts) console.log(`  ${p.part}: ${p.verses.length} verses, ${words(p.verses)} words${done.includes(p) ? "" : " (not made)"}`);
@@ -30,7 +29,7 @@ if (cmd === "status") {
         const from = a ? ids.indexOf(a) : 0, to = b ? ids.indexOf(b) : ids.length - 1;
         for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n`);
     } else {
-        const file = a || dataFile(text, part);
+        const file = a || anvayaFile(text, part);
         let wrong;
         try { wrong = checkPart(parseAnvaya(fs.readFileSync(file, "utf8"), file), found.verses); } catch (e) { wrong = [e.message]; }
         for (const w of wrong) console.log(w);

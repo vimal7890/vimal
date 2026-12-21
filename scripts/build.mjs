@@ -4,11 +4,10 @@
  * regenerates sitemap.xml:
  *
  *   <!-- header:start --> … <!-- header:end -->  the shared site header: the
- *                                          name, the Substack / LinkedIn /
- *                                          Email / GitHub links and the menu bar (in the
- *                                          style of aadi.net.in). Identical on
- *                                          every page apart from the bigger
- *                                          homepage name; always the first
+ *                                          name, the menu bar (in the style of
+ *                                          aadi.net.in) and, on the homepage and
+ *                                          the resume, the Substack / LinkedIn /
+ *                                          Email / GitHub links; always the first
  *                                          thing in <body>. Left out of
  *                                          pages marked `standalone`.
  *   <!-- seo:start --> … <!-- seo:end -->   description, canonical, Open Graph,
@@ -184,6 +183,18 @@ const NAV_CURRENT = {
     "resume.html": "/resume",
 };
 
+/** The menu entry a page belongs under when it is not in the menu itself, marked too: it
+ *  says where you are and is the way back, so pages carry no back link of their own. */
+const navParent = (file) => {
+    if (file.startsWith("blog-")) return "/blog";
+    if (file.startsWith("report-") || file === "polio.html" || file === "mapping-the-papacy.html") return "/work";
+    return null;
+};
+
+/** The pages about Vimal carry the social links; everywhere else the header is the name
+ *  and the menu, so the page's own text comes first. */
+const WITH_SOCIALS = new Set(["index.html", "resume.html"]);
+
 /** The social links that sit under the name in the header. */
 const SOCIAL_LINKS = [
     {
@@ -318,10 +329,9 @@ function seoLines(file, html, meta) {
     return lines;
 }
 
-/** The header block: name, social links, menu — identical on every page. The
- *  only difference is the markup of the name itself: the homepage's <h1>, or a
- *  plain <p> so the other pages keep their own <h1>. The name is not a link;
- *  the menu's "About Me" goes home. */
+/** The header block: name, social links (on WITH_SOCIALS pages) and menu. The name is
+ *  the homepage's <h1>, and a plain <p> elsewhere so the other pages keep their own
+ *  <h1>. It is not a link; the menu's "About Me" goes home. */
 function headerLines(file) {
     const home = file === "index.html";
     const name = home
@@ -339,16 +349,14 @@ function headerLines(file) {
     });
 
     const items = NAV_LINKS.map((link) => {
-        const current = NAV_CURRENT[file] === link.href ? ' aria-current="page"' : "";
+        const current = NAV_CURRENT[file] === link.href ? ' aria-current="page"' : navParent(file) === link.href ? ' aria-current="true"' : "";
         return `            <li><a href="${link.href}"${current}>${link.label}</a></li>`;
     });
 
     return [
         `<header class="site-header">`,
         name,
-        `    <div class="social-links">`,
-        ...socials,
-        `    </div>`,
+        ...(WITH_SOCIALS.has(file) ? [`    <div class="social-links">`, ...socials, `    </div>`] : []),
         `    <nav class="site-nav" aria-label="Site navigation">`,
         `        <ul>`,
         ...items,

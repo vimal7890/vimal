@@ -24,6 +24,8 @@ suite(async ({ browser, ok, watch, V }) => {
     s = await rows('2.47'); ok('a number finds its verse', /^Bhagavad Gītā 2\.47 /.test(s[0]), s[0]);
     s = await rows('gita 2.47'); ok('“gita 2.47” finds that verse first', /^Bhagavad Gītā 2\.47 /.test(s[0]), s.map((x) => x.slice(0, 40)).join(' | '));
     s = await rows('chapter 18'); ok('“chapter 18” finds the chapter', /chapter 18/.test(s[0]), s[0]);
+    s = await rows('manusmriti 8.20'); ok('“manusmriti 8.20” finds that verse', /^Manusmṛti 8\.20/.test(s[0]), s[0]);
+    s = await rows('arthashastra'); ok('“arthashastra” finds the Arthaśāstra', /Arthaśāstra/.test(s[0]), s[0]);
     s = await rows('upanishad'); ok('“upanishad” finds the Upaniṣads', /Upaniṣad/.test(s[0]), s.slice(0, 2).join(' | '));
     s = await rows('Krihsna'); ok('a typo is forgiven, and says so', s.some((x) => /^Kṛṣṇa/.test(x)) && /one letter off/.test(s.slice(-1)[0]), s.slice(-1)[0]);
     s = await rows('kurus'); ok('a tree is found', s.some((x) => /Family tree: The Kurus/.test(x)), s.slice(0, 3).join(' | '));

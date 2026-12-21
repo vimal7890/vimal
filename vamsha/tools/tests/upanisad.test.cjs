@@ -1,5 +1,5 @@
 /* The Upaniṣads: the anvaya under each passage, and what is shown and remembered. */
-const { suite } = require('./lib.cjs');
+const { suite, choose } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -14,7 +14,7 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.goto(V + 'upanisad/isa/index.html');
     let s = await shown();
     ok('at first everything but the commentary is shown', s.sa && s.iast && s.en && s.anvaya && !s.bh, JSON.stringify(s));
-    await p.uncheck('#show-anvaya'); await p.goto(V + 'upanisad/katha/1.html');
+    await choose(p, 'anvaya', false); await p.goto(V + 'upanisad/katha/1.html');
     s = await shown();
     ok('unticking the anvaya is remembered on the next page', s.sa && !s.anvaya, JSON.stringify(s));
     ok('no script errors', errs.length === 0, errs.join(' / '));

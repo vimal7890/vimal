@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toDevanagari } from "./translit.mjs";
+import { readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "harivamsha");
@@ -44,17 +45,6 @@ function stats(chapter) {
     return { verses, stars, starLines };
 }
 
-const showPanel = (esc) => [
-    `<details class="show">`,
-    `    <summary>Choose what to show</summary>`,
-    `    <div class="show-form" role="group" aria-label="What to show">`,
-    `        <fieldset>`,
-    `            <legend>Each passage</legend>`,
-    ...HARIVAMSHA_SHOW.map((item) => `            <label><input type="checkbox" id="show-${item.key}"${item.on ? " checked" : ""}> ${esc(item.label)}</label>`),
-    `        </fieldset>`,
-    `    </div>`,
-    `</details>`,
-].join("\n");
 
 const speakerHTML = (speaker, esc) => `<p class="speaker" lang="sa" data-show="sa">${esc(toDevanagari(speaker))}</p>
 <p class="speaker" lang="sa-Latn" data-show="iast">${esc(speaker)}</p>`;
@@ -117,7 +107,7 @@ export function harivamshaPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}harivamsha.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "harivamsha/index.html"), 4),
@@ -147,29 +137,22 @@ export function harivamshaPages({ esc, seoLines, headerLines }) {
             ? `<div class="hv-prelude">${linesHTML(chapter.prelude, esc)}</div>`
             : "";
         const body = `<main class="page reader bhp-chapter hv-chapter">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Harivaṃśa</a> › Chapter ${n}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel(esc)}
-<div class="jump" role="group" data-chapters="118" data-chapter="${n}" data-verses="${esc(verseRefs)}" aria-label="Go to a chapter or verse" hidden>
-    <label>Chapter <select name="chapter"></select></label>
-    <label>Verse <select name="verse"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["index.html", "Harivaṃśa"]],
+            key: "vamsha-harivamsha-show",
+            groups: [["Each passage", HARIVAMSHA_SHOW]],
+            jump: `data-verses="${esc(verseRefs)}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Harivaṃśa <span class="ref">${n}</span> <span class="ref-sa" lang="sa">${devNum(n)}</span></h1>
-${nextA}
-</header>
-<p class="ch-sub">Chapter ${n}: ${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages. The English translation has not been made yet.</p>
+<p class="ch-sub">${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages. The English translation has not been made yet.</p>
 ${prelude}
 <div class="bverses no-en">
 ${chapter.items.map((item) => itemHTML(item, esc)).join("\n")}
 </div>
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
             title: `Harivaṃśa ${n} · Indology 101`,

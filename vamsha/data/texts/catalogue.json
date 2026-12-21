@@ -1,0 +1,1455 @@
+{
+ "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
+ "shelves": [
+  {
+   "id": "shruti",
+   "en": "Śruti and Vedāṅga"
+  },
+  {
+   "id": "purana",
+   "en": "Purāṇa"
+  },
+  {
+   "id": "dharma",
+   "en": "Dharmaśāstra"
+  },
+  {
+   "id": "darshana",
+   "en": "Darśana"
+  },
+  {
+   "id": "agama",
+   "en": "Āgama and Tantra"
+  },
+  {
+   "id": "stotra",
+   "en": "Stotra"
+  },
+  {
+   "id": "kavya",
+   "en": "Kāvya"
+  },
+  {
+   "id": "shastra",
+   "en": "Śāstra"
+  }
+ ],
+ "works": [
+  {
+   "key": "vishnu-purana",
+   "en": "Viṣṇu Purāṇa",
+   "sa": "विष्णुपुराणम्",
+   "shelf": "purana",
+   "file": "sa_viSNupurANa-crit",
+   "mode": "id",
+   "prefix": "ViP",
+   "input": "Peter Schreiner",
+   "about": "Parāśara tells his pupil Maitreya of the creation, the earth and its ages, the Manus, the lines of the kings, the life of Kṛṣṇa and the end of the world, in six books.",
+   "work": "vishnu-purana",
+   "depth": 2,
+   "part": "Aṃśa",
+   "ch": "Adhyāya",
+   "skip": "\\*",
+   "keep": true,
+   "edition": "M. M. Pathak’s critical edition (Vadodara, 1997–99)",
+   "mends": [
+    "The star passages, which the critical edition sets outside its text, and its list of variants are left out."
+   ]
+  },
+  {
+   "key": "agni-purana",
+   "en": "Agni Purāṇa",
+   "sa": "अग्निपुराणम्",
+   "shelf": "purana",
+   "file": "sa_agnipurANa",
+   "mode": "mark",
+   "prefix": "AP",
+   "input": "Jun Takashima",
+   "about": "Told by Agni, the fire, to Vasiṣṭha: an encyclopaedia of the avatāras, temples and images, rites, kingship, law, medicine, metre, poetics and grammar.",
+   "work": "agni-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "Rajendralal Mitra’s edition (Bibliotheca Indica, 1870–79)",
+   "terms": "Database copyright Jun Takashima, 2001; he asks that its use be acknowledged.",
+   "clean": [
+    "notes"
+   ],
+   "titles": true,
+   "pre": "agni",
+   "loose": true,
+   "numerals": true,
+   "mends": [
+    "The edition’s footnotes and variants, which the file runs in with the text, are left out. Its appendix of six chapters, which the edition found in one manuscript only and doubts, is not included."
+   ]
+  },
+  {
+   "key": "brahma-purana",
+   "en": "Brahma Purāṇa",
+   "sa": "ब्रह्मपुराणम्",
+   "shelf": "purana",
+   "file": "sa_brahmapurANa-1-246",
+   "mode": "id",
+   "prefix": "BrP",
+   "input": "Peter Schreiner and Renate Söhnen-Thieme",
+   "about": "The creation, the solar and lunar lines, the holy places of Odisha with Jagannātha at Puri, and a long praise of the river Gautamī (Godāvarī).",
+   "work": "brahma-purana",
+   "depth": 1,
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "brahmanda-purana",
+   "en": "Brahmāṇḍa Purāṇa",
+   "sa": "ब्रह्माण्डपुराणम्",
+   "shelf": "purana",
+   "file": "sa_brahmANDapurANa",
+   "mode": "mark",
+   "prefix": "BndP",
+   "input": "members of the SANSKNET project",
+   "about": "The ‘egg of Brahmā’: the making of the world, its geography and ages, the lines of the seers and kings, and, near its end, the story of the goddess Lalitā.",
+   "work": "brahmanda-purana",
+   "depth": 2,
+   "part": "Bhāga",
+   "ch": "Adhyāya",
+   "edition": "the Veṅkaṭeśvara Press edition (Bombay)"
+  },
+  {
+   "key": "garuda-purana",
+   "en": "Garuḍa Purāṇa",
+   "sa": "गरुडपुराणम्",
+   "shelf": "purana",
+   "file": "sa_garuDapurANa",
+   "mode": "mark",
+   "prefix": "GarP",
+   "input": "members of the SANSKNET project",
+   "about": "Taught by Viṣṇu to Garuḍa: worship, astronomy, gems, medicine and conduct, and, in its second part, death, the rites for the dead and the journey after it.",
+   "work": "garuda-purana",
+   "clean": [
+    "garp"
+   ],
+   "depth": 2,
+   "part": "Khaṇḍa",
+   "ch": "Adhyāya",
+   "edition": "the Veṅkaṭeśvara Press edition (Bombay)"
+  },
+  {
+   "key": "kurma-purana",
+   "en": "Kūrma Purāṇa",
+   "sa": "कूर्मपुराणम्",
+   "shelf": "purana",
+   "file": "sa_kUrmapurANa",
+   "mode": "mark",
+   "prefix": "KūrmP",
+   "input": "members of the SANSKNET project",
+   "about": "Told by Viṣṇu as the Tortoise. It joins the worship of Viṣṇu and Śiva, and its second part begins with the Īśvara Gītā, taught by Śiva.",
+   "work": "kurma-purana",
+   "depth": 2,
+   "part": "Vibhāga",
+   "parts": {
+    "1": "Pūrvavibhāga",
+    "2": "Uttaravibhāga"
+   },
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "linga-purana",
+   "en": "Liṅga Purāṇa",
+   "sa": "लिङ्गपुराणम्",
+   "shelf": "purana",
+   "file": "sa_liGgapurANa1-108",
+   "mode": "id",
+   "prefix": "LiP",
+   "input": "members of the SANSKNET project",
+   "about": "The liṅga as the sign of Śiva, his forms and worship, and the creation and the royal lines told from his side.",
+   "work": "linga-purana",
+   "depth": 2,
+   "part": "Bhāga",
+   "ch": "Adhyāya",
+   "edition": "the Veṅkaṭeśvara Press edition (Bombay, 1906)",
+   "partial": "GRETIL has the first of its two parts (chapters 1–108)."
+  },
+  {
+   "key": "markandeya-purana",
+   "en": "Mārkaṇḍeya Purāṇa",
+   "sa": "मार्कण्डेयपुराणम्",
+   "shelf": "purana",
+   "file": "sa_mArkaNDeyapurANa1-93",
+   "mode": "mark",
+   "prefix": "MarkP",
+   "input": "members of the SANSKNET project",
+   "about": "Four wise birds and the sage Mārkaṇḍeya tell of Hariścandra, Madālasā and the ages of the Manus. Chapters 81 to 93 are the Devī Māhātmya, the goddess’s victories over the asuras.",
+   "work": "markandeya-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "mends": [
+    "In 69.53 the file has some letters garbled; they are left out and shown as …."
+   ],
+   "fix": [
+    [
+     "æñḥâ >üúßñādādanāgatam",
+     "… dādanāgatam"
+    ]
+   ],
+   "partial": "GRETIL has chapters 1–93, through the Devī Māhātmya."
+  },
+  {
+   "key": "matsya-purana",
+   "en": "Matsya Purāṇa",
+   "sa": "मत्स्यपुराणम्",
+   "shelf": "purana",
+   "file": "sa_matsyapurANa1-176",
+   "mode": "id",
+   "prefix": "MatsP",
+   "input": "Oliver Hellwig",
+   "about": "Told by Viṣṇu as the Fish to Manu, whose boat he draws through the flood: the creation, the royal lines, vows and gifts, and the burning of Tripura.",
+   "work": "matsya-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "partial": "GRETIL has chapters 1–176."
+  },
+  {
+   "key": "narada-purana",
+   "en": "Nārada Purāṇa",
+   "sa": "नारदपुराणम्",
+   "shelf": "purana",
+   "file": "sa_nAradapurANa",
+   "mode": "mark",
+   "prefix": "NarP",
+   "input": "members of the SANSKNET project",
+   "about": "Taught to Nārada by Sanaka and his brothers: devotion to Viṣṇu, vows, the sciences that serve the Veda, mantras, and the holy places.",
+   "clean": [
+    "tail"
+   ],
+   "work": "narada-purana",
+   "depth": 2,
+   "part": "Bhāga",
+   "parts": {
+    "1": "Pūrvabhāga",
+    "2": "Uttarabhāga"
+   },
+   "ch": "Adhyāya",
+   "partial": "GRETIL’s text begins at the second chapter."
+  },
+  {
+   "key": "narasimha-purana",
+   "en": "Narasiṃha Purāṇa",
+   "sa": "नरसिंहपुराणम्",
+   "shelf": "purana",
+   "file": "sa_narasiMhapurANa",
+   "mode": "id",
+   "prefix": "NsP",
+   "input": "Peter Schreiner",
+   "about": "One of the lesser Purāṇas (Upapurāṇas), on Viṣṇu as the Man-Lion, with the stories of Mārkaṇḍeya, Dhruva, Prahlāda and Rāma.",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "keep": true,
+   "edition": "Siddheswar Jena’s edition (Delhi, 1987)"
+  },
+  {
+   "key": "shiva-purana",
+   "en": "Śiva Purāṇa",
+   "sa": "शिवपुराणम्",
+   "shelf": "purana",
+   "file": "sa_zivapurANabooks-1-and-7",
+   "mode": "mark",
+   "prefix": "ŚivP",
+   "input": "Jun Takashima",
+   "about": "The worship of Śiva and his liṅga in the Vidyeśvara Saṃhitā, and his nature, creation and yoga in the Vāyavīya Saṃhitā, told by the wind god.",
+   "work": "shiva-purana",
+   "numerals": true,
+   "depth": 2,
+   "deep": {
+    "7": 3
+   },
+   "clean": [
+    "foot"
+   ],
+   "part": "Saṃhitā",
+   "parts": {
+    "1": "Vidyeśvara Saṃhitā",
+    "7.1": "Vāyavīya Saṃhitā, first part",
+    "7.2": "Vāyavīya Saṃhitā, second part"
+   },
+   "ch": "Adhyāya",
+   "edition": "the Veṅkaṭeśvara Press edition (Bombay, c. 1920)",
+   "partial": "GRETIL has two of its seven books: the first (Vidyeśvara) and the last (Vāyavīya).",
+   "terms": "Database copyright Jun Takashima, 2001; he asks that its use be acknowledged."
+  },
+  {
+   "key": "vamana-purana",
+   "en": "Vāmana Purāṇa",
+   "sa": "वामनपुराणम्",
+   "shelf": "purana",
+   "file": "sa_vAmanapurANa1-69",
+   "mode": "mark",
+   "prefix": "VamP",
+   "input": "members of the SANSKNET project",
+   "about": "Told by Pulastya to Nārada: Viṣṇu as the Dwarf who takes three steps, with Śiva and Pārvatī, the asura Andhaka, and the holy places of Kurukṣetra.",
+   "work": "vamana-purana",
+   "drop": "purāṇaṃ-",
+   "fix": [
+    [
+     "kṣubdhāḥ samudrā śrīvāmanapurāṇaṃ-64 pulastya uvāca",
+     ""
+    ],
+    [
+     "tataḥ samāgaccati vāsudeve mahī cakampe girayaca celuḥ",
+     ""
+    ]
+   ],
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "A. S. Gupta’s edition (Varanasi, 1967)"
+  },
+  {
+   "key": "saromahatmya",
+   "en": "Saromāhātmya",
+   "sa": "सरोमाहात्म्यम्",
+   "shelf": "purana",
+   "file": "sa_vAmanapurANasaromAhAtmya",
+   "mode": "mark",
+   "prefix": "VamPSm",
+   "input": "members of the SANSKNET project",
+   "about": "The part of the Vāmana Purāṇa that praises the lake and the holy places of Kurukṣetra, which the critical edition numbers apart.",
+   "work": "vamana-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "A. S. Gupta’s edition (Varanasi, 1967)"
+  },
+  {
+   "key": "reva-khanda",
+   "en": "Revākhaṇḍa",
+   "sa": "रेवाखण्डम्",
+   "shelf": "purana",
+   "file": "sa_revAkhANDa-of-the-vAyupurANa-rkv",
+   "mode": "mark",
+   "prefix": "RKV",
+   "input": "Jürgen Neuss",
+   "about": "The book of the river Revā, the Narmadā, and the holy places along it, told by Mārkaṇḍeya to Yudhiṣṭhira; printed as part of the Skanda Purāṇa, and ascribed in its colophons to the Vāyu.",
+   "work": "skanda-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "the Veṅkaṭeśvara Press edition (Bombay, 1910)"
+  },
+  {
+   "key": "reva-khanda-2",
+   "en": "Revākhaṇḍa, the shorter text",
+   "sa": "रेवाखण्डम्",
+   "shelf": "purana",
+   "file": "sa_skandapurANa-revAkhaNDa-rks",
+   "mode": "mark",
+   "prefix": "RKS",
+   "input": "Jürgen Neuss",
+   "about": "A different book of the same name on the Narmadā and its holy places, in 116 chapters, assigned to the Skanda Purāṇa.",
+   "work": "skanda-purana",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "Oṅkārānanda Giri’s edition (Hoshangabad, 1994)"
+  },
+  {
+   "key": "vishnudharma",
+   "en": "Viṣṇudharma",
+   "sa": "विष्णुधर्मः",
+   "shelf": "purana",
+   "file": "sa_viSNudharma",
+   "mode": "mark",
+   "prefix": "Vdha",
+   "input": "Reinhold Grünendahl",
+   "about": "An early Vaiṣṇava work counted among the lesser Purāṇas: the worship of Viṣṇu, his vows and fasts, and the duties of his devotees.",
+   "mends": [
+    "The variant and added lines its edition sets under the text are left out."
+   ],
+   "depth": 1,
+   "ch": "Adhyāya",
+   "runs": true,
+   "loose": true,
+   "fix": [
+    [
+     "hariḥvdha.5-44 ",
+     "hariḥ "
+    ]
+   ],
+   "pairs": true,
+   "variants": "Vdha_[\\w.]*,?\\*|\\*\\("
+  },
+  {
+   "key": "devi-gita",
+   "en": "Devī Gītā",
+   "sa": "देवीगीता",
+   "shelf": "purana",
+   "file": "sa_devIgItA",
+   "mode": "mark",
+   "prefix": "Dg",
+   "input": "",
+   "about": "The goddess teaches her father Himālaya of her own nature, of yoga and of devotion: ten chapters from the seventh book of the Devī Bhāgavata.",
+   "depth": 1,
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "narada-pancharatra",
+   "en": "Nāradapañcarātra",
+   "sa": "नारदपञ्चरात्रम्",
+   "shelf": "agama",
+   "file": "sa_jJAnAmRtasArasaMhitA",
+   "mode": "mark",
+   "prefix": "Jss",
+   "input": "",
+   "about": "Also called the Jñānāmṛtasāra: a Vaiṣṇava Saṃhitā of devotion to Kṛṣṇa.",
+   "work": "vaishnava-agamas",
+   "depth": 2,
+   "part": "Rātra",
+   "ch": "Adhyāya",
+   "partial": "GRETIL has the first of its five nights (rātras)."
+  },
+  {
+   "key": "manusmriti",
+   "en": "Manusmṛti",
+   "sa": "मनुस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_manusmRti",
+   "mode": "id",
+   "prefix": "Manu",
+   "input": "Michio Yano and Yasuke Ikari",
+   "about": "Manu’s teaching on the creation, the stages and classes of life, the duties of a king, law, penance and the fruits of action.",
+   "work": "manusmriti",
+   "fix": [
+    [
+     " (m: ālambhāav",
+     ""
+    ]
+   ],
+   "depth": 1,
+   "ch": "Adhyāya",
+   "clean": [
+    "manu"
+   ],
+   "edition": "the editions with Kullūka’s and Medhātithi’s commentaries"
+  },
+  {
+   "key": "yajnavalkya-smriti",
+   "en": "Yājñavalkya Smṛti",
+   "sa": "याज्ञवल्क्यस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_yAjJavalkyasmRti",
+   "mode": "id",
+   "prefix": "YajñS",
+   "input": "Muneo Tokunaga",
+   "about": "Law in three books: conduct (ācāra), legal procedure (vyavahāra) and penance (prāyaścitta).",
+   "work": "yajnavalkya-smriti",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "chapters": {
+    "1": "Ācāra",
+    "2": "Vyavahāra",
+    "3": "Prāyaścitta"
+   },
+   "edition": "N. R. Acharya’s edition (Bombay, 1949)"
+  },
+  {
+   "key": "parashara-smriti",
+   "en": "Parāśara Smṛti",
+   "sa": "पराशरस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_parAzarasmRti-AcAra-prAyazcitta",
+   "mode": "id",
+   "prefix": "ParS",
+   "input": "Muneo Tokunaga",
+   "about": "The law-book that names itself the one for the Kali age (1.24): conduct in its first chapters, penance in the rest.",
+   "work": "parashara-smriti",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "V. S. Islāmpurkar’s edition (Bombay, 1893–1906)"
+  },
+  {
+   "key": "narada-smriti",
+   "en": "Nārada Smṛti",
+   "sa": "नारदस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_nAradasmRti",
+   "mode": "id",
+   "prefix": "NarS",
+   "input": "Yasuke Ikari",
+   "about": "A law-book on procedure alone: a preface on courts and evidence, then the eighteen titles of dispute.",
+   "depth": 1,
+   "ch": "Title",
+   "chs": {
+    "m": "Mātṛkā",
+    "v": "Title",
+    "p": "Pariśiṣṭa"
+   },
+   "edition": "Richard W. Lariviere’s critical edition (Philadelphia, 1989)"
+  },
+  {
+   "key": "vishnu-smriti",
+   "en": "Viṣṇu Smṛti",
+   "sa": "विष्णुस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_viSNusmRti",
+   "mode": "id",
+   "prefix": "ViS",
+   "input": "",
+   "about": "A hundred chapters of law in prose and verse, spoken by Viṣṇu to the Earth.",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "edition": "V. Krishnamacharya’s edition (Adyar, 1964)"
+  },
+  {
+   "key": "gautama-dharmasutra",
+   "en": "Gautama Dharmasūtra",
+   "sa": "गौतमधर्मसूत्रम्",
+   "shelf": "dharma",
+   "file": "sa_gautama-dharmasUtra",
+   "mode": "id",
+   "prefix": "GautSt",
+   "input": "",
+   "about": "Rules of conduct in prose, usually held to be the oldest of the Dharmasūtras.",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "unit": "sūtra"
+  },
+  {
+   "key": "baudhayana-dharmasutra",
+   "en": "Baudhāyana Dharmasūtra",
+   "sa": "बौधायनधर्मसूत्रम्",
+   "shelf": "dharma",
+   "file": "sa_baudhAyanadharmasUtra",
+   "mode": "lead",
+   "input": "Masato Fujii and Mieko Kajihara",
+   "about": "Rules of conduct of the Baudhāyana school of the Black Yajurveda, in four questions (praśnas).",
+   "depth": 2,
+   "part": "Praśna",
+   "ch": "Adhyāya",
+   "unit": "sūtra",
+   "lead": "^Baudh(\\d+\\.\\d+\\.\\d+\\.\\d+)([a-z]*)(?:-\\d+)?/\\s*",
+   "wrap": true,
+   "split": "/",
+   "clean": [
+    "omits",
+    "square",
+    "baudh",
+    "joined"
+   ],
+   "edition": "E. Hultzsch’s edition (Leipzig, 1922)",
+   "mends": [
+    "The file splits compounds and words for grammatical study; they are joined again here by the ordinary rules for vowels, so a joining may differ from the printed text. Its variants in brackets are left out."
+   ]
+  },
+  {
+   "key": "brihaspati-smriti",
+   "en": "Bṛhaspati Smṛti",
+   "sa": "बृहस्पतिस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_bRhaspatismRti-vyavahArakANDa",
+   "mode": "id",
+   "prefix": "BrhS",
+   "input": "",
+   "about": "A lost law-book, put together again from what later writers quote. This is its part on legal procedure.",
+   "depth": 2,
+   "part": "Kāṇḍa",
+   "ch": "Adhyāya",
+   "keep": true,
+   "edition": "K. V. Rangaswami Aiyangar’s reconstruction (Baroda, 1941)",
+   "partial": "GRETIL has the Vyavahārakāṇḍa."
+  },
+  {
+   "key": "katyayana-smriti",
+   "en": "Kātyāyana Smṛti",
+   "sa": "कात्यायनस्मृतिः",
+   "shelf": "dharma",
+   "file": "sa_kAtyAyanasmRti",
+   "mode": "id",
+   "prefix": "Kāty",
+   "input": "",
+   "about": "Another lost law-book on legal procedure, recovered from quotations.",
+   "depth": 0,
+   "edition": "P. V. Kane’s reconstruction (Bombay, 1933)"
+  },
+  {
+   "key": "yoga-sutra",
+   "en": "Yoga Sūtra",
+   "sa": "योगसूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_pataJjali-yogasUtra",
+   "mode": "mark",
+   "prefix": "YS",
+   "input": "Philipp A. Maas",
+   "about": "Patañjali on the stilling of the mind’s turnings, the practice that leads to it, the powers it brings, and freedom.",
+   "work": "yoga",
+   "depth": 1,
+   "ch": "Pāda",
+   "chapters": {
+    "1": "Samādhi",
+    "2": "Sādhana",
+    "3": "Vibhūti",
+    "4": "Kaivalya"
+   },
+   "unit": "sūtra",
+   "count": [
+    4,
+    195
+   ],
+   "edition": "K. Ś. Āgāśe’s edition (Pune, 1904)"
+  },
+  {
+   "key": "samkhya-karika",
+   "en": "Sāṃkhya Kārikā",
+   "sa": "सांख्यकारिका",
+   "shelf": "darshana",
+   "file": "sa_IzvarakRSNa-sAMkhyakArikA-alt",
+   "mode": "mark",
+   "prefix": "ISk",
+   "input": "the Young Buddhist Association of the University of Tokyo",
+   "about": "Īśvarakṛṣṇa’s verses on Sāṃkhya: matter (prakṛti) and its unfolding, the person (puruṣa) who watches, and release by telling them apart.",
+   "work": "samkhya",
+   "depth": 0,
+   "edition": "V. P. Sarma’s edition with the Māṭharavṛtti (Varanasi, 1970)"
+  },
+  {
+   "key": "samkhya-sutra",
+   "en": "Sāṃkhya Sūtra",
+   "sa": "सांख्यसूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_kapila-sAMkhyasUtra",
+   "mode": "mark",
+   "prefix": "KapSs",
+   "input": "members of the SANSKNET project",
+   "about": "Sūtras ascribed to Kapila, the founder of Sāṃkhya, though later than the Kārikā.",
+   "work": "samkhya",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "unit": "sūtra",
+   "drop": "Tats_"
+  },
+  {
+   "key": "nyaya-sutra",
+   "en": "Nyāya Sūtra",
+   "sa": "न्यायसूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_gautama-nyAyasUtra",
+   "mode": "lead",
+   "input": "members of the SANSKNET project",
+   "about": "Gautama on the means of knowledge, debate, doubt, proof and fallacy.",
+   "work": "nyaya",
+   "depth": 2,
+   "part": "Adhyāya",
+   "ch": "Āhnika",
+   "unit": "sūtra",
+   "lead": "^(\\d\\.\\d\\.\\d+):\\s*",
+   "wrap": true,
+   "clean": [
+    "brackets"
+   ]
+  },
+  {
+   "key": "vaisheshika-sutra",
+   "en": "Vaiśeṣika Sūtra",
+   "sa": "वैशेषिकसूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_kaNAda-vaizeSikasUtra-alt",
+   "mode": "mark",
+   "prefix": "KVs",
+   "input": "members of the SANSKNET project",
+   "about": "Kaṇāda on what there is: substance, quality, action, the universal, the particular and inherence, with matter made of atoms.",
+   "work": "vaisheshika",
+   "depth": 2,
+   "part": "Adhyāya",
+   "ch": "Āhnika",
+   "unit": "sūtra"
+  },
+  {
+   "key": "mimamsa-sutra",
+   "en": "Mīmāṃsā Sūtra",
+   "sa": "मीमांसासूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_jaimini-mImAMsAsUtra",
+   "mode": "mark",
+   "prefix": "Jaim",
+   "input": "members of the SANSKNET project",
+   "about": "Jaimini on how the Veda’s commands are to be understood: the longest of the sūtras of the six schools.",
+   "work": "mimamsa",
+   "depth": 2,
+   "part": "Adhyāya",
+   "ch": "Pāda",
+   "unit": "sūtra",
+   "edition": "the edition of the Sacred Books of the Hindus (Allahabad, 1923–25)"
+  },
+  {
+   "key": "brahma-sutra",
+   "en": "Brahma Sūtra",
+   "sa": "ब्रह्मसूत्रम्",
+   "shelf": "darshana",
+   "file": "sa_bAdarAyaNa-brahmasUtra",
+   "mode": "mark",
+   "prefix": "BBs",
+   "input": "members of the SANSKNET project",
+   "about": "Bādarāyaṇa’s threads through the teaching of the Upaniṣads: Brahman, the objections answered, the means and the fruit.",
+   "work": "vedanta",
+   "depth": 2,
+   "part": "Adhyāya",
+   "ch": "Pāda",
+   "unit": "sūtra",
+   "count": [
+    16,
+    545
+   ]
+  },
+  {
+   "key": "gaudapada-karika",
+   "en": "Gauḍapāda Kārikā",
+   "sa": "गौडपादकारिका",
+   "shelf": "darshana",
+   "file": "sa_mANDUkyopaniSatkArikA",
+   "mode": "mark",
+   "prefix": "MandUpK",
+   "input": "members of the SANSKNET project",
+   "about": "Gauḍapāda’s verses on the Māṇḍūkya Upaniṣad: waking and dream are alike unreal, and nothing is ever born.",
+   "work": "vedanta",
+   "depth": 1,
+   "ch": "Prakaraṇa",
+   "chapters": {
+    "1": "Āgama",
+    "2": "Vaitathya",
+    "3": "Advaita",
+    "4": "Alātaśānti"
+   },
+   "count": [
+    4,
+    215
+   ]
+  },
+  {
+   "key": "upadesha-sahasri",
+   "en": "Upadeśasāhasrī",
+   "sa": "उपदेशसाहस्री",
+   "shelf": "darshana",
+   "file": "sa_zaMkara-upadezasAhasrI",
+   "mode": "mark",
+   "prefix": "SamUpad",
+   "input": "",
+   "about": "Śaṅkara’s ‘Thousand Teachings’ on the self as Brahman in nineteen chapters of verse and three of prose.",
+   "work": "vedanta",
+   "depth": 2,
+   "part": "Part",
+   "parts": {
+    "I": "In verse",
+    "II": "In prose"
+   },
+   "ch": "Prakaraṇa",
+   "split": "/"
+  },
+  {
+   "key": "vivekachudamani",
+   "en": "Vivekacūḍāmaṇi",
+   "sa": "विवेकचूडामणिः",
+   "shelf": "darshana",
+   "file": "sa_zaMkara-vivekacuDAmaNi",
+   "mode": "bare",
+   "input": "",
+   "about": "The ‘Crest-Jewel of Discernment’, ascribed to Śaṅkara: a teacher shows his pupil the self apart from the body, the breath and the mind.",
+   "work": "vedanta",
+   "depth": 0,
+   "prose": true
+  },
+  {
+   "key": "ashtavakra-gita",
+   "en": "Aṣṭāvakra Gītā",
+   "sa": "अष्टावक्रगीता",
+   "shelf": "darshana",
+   "file": "sa_aSTAvakragItA",
+   "mode": "id",
+   "prefix": "Avg",
+   "input": "",
+   "about": "The sage Aṣṭāvakra and King Janaka on the self that is already free.",
+   "work": "vedanta",
+   "depth": 1,
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "hatha-yoga-pradipika",
+   "en": "Haṭhayoga Pradīpikā",
+   "sa": "हठयोगप्रदीपिका",
+   "shelf": "darshana",
+   "file": "sa_svAtmArAma-haThayogapradIpikA",
+   "mode": "mark",
+   "prefix": "HYP",
+   "input": "",
+   "about": "Svātmārāma’s handbook of haṭha yoga: postures, breath, seals (mudrās), and the sound within.",
+   "work": "yoga",
+   "depth": 1,
+   "ch": "Upadeśa"
+  },
+  {
+   "key": "gheranda-samhita",
+   "en": "Gheraṇḍa Saṃhitā",
+   "sa": "घेरण्डसंहिता",
+   "shelf": "darshana",
+   "file": "sa_gheraNDasaMhitA",
+   "mode": "id",
+   "prefix": "GhS",
+   "input": "Peter Thomi",
+   "about": "Gheraṇḍa teaches Caṇḍakāpāli a yoga of seven means, from the cleansings to samādhi.",
+   "work": "yoga",
+   "depth": 1,
+   "ch": "Upadeśa",
+   "edition": "Peter Thomi’s edition (Wichtrach, 1993)"
+  },
+  {
+   "key": "goraksha-shataka",
+   "en": "Gorakṣaśataka",
+   "sa": "गोरक्षशतकम्",
+   "shelf": "darshana",
+   "file": "sa_gorakSanAtha-gorakSazataka",
+   "mode": "id",
+   "prefix": "GorS",
+   "input": "",
+   "about": "About a hundred verses on yoga ascribed to Gorakṣanātha.",
+   "work": "yoga",
+   "depth": 0
+  },
+  {
+   "key": "shiva-sutra",
+   "en": "Śiva Sūtra",
+   "sa": "शिवसूत्रम्",
+   "shelf": "agama",
+   "file": "sa_zivasUtra-with-vArttika",
+   "mode": "mark",
+   "prefix": "SivS",
+   "input": "",
+   "about": "Vasugupta’s sūtras, the root of the Śaivism of Kashmir: ‘Consciousness is the self’ (1.1).",
+   "work": "shaiva-agamas",
+   "depth": 1,
+   "ch": "Unmeṣa",
+   "unit": "sūtra",
+   "drop": "SivSV|śivasūtra|^\\s*\\*",
+   "mends": [
+    "The verse commentary (vārttika) the file gives between the sūtras is left out."
+   ]
+  },
+  {
+   "key": "spanda-karika",
+   "en": "Spandakārikā",
+   "sa": "स्पन्दकारिका",
+   "shelf": "agama",
+   "file": "sa_vasugupta-spandakArikA",
+   "mode": "bare",
+   "input": "",
+   "about": "Verses on spanda, the throb of consciousness by whose opening and closing the world arises and dissolves.",
+   "work": "shaiva-agamas",
+   "depth": 1,
+   "ch": "Niḥṣyanda",
+   "restart": true,
+   "prose": true
+  },
+  {
+   "key": "vijnana-bhairava",
+   "en": "Vijñānabhairava",
+   "sa": "विज्ञानभैरवः",
+   "shelf": "agama",
+   "file": "sa_vijJAnabhairava",
+   "mode": "bare",
+   "input": "",
+   "about": "Bhairava answers the goddess with ways to enter his state, by the breath, sound, the void, and ordinary moments.",
+   "work": "shaiva-agamas",
+   "depth": 0
+  },
+  {
+   "key": "pashupata-sutra",
+   "en": "Pāśupata Sūtra",
+   "sa": "पाशुपतसूत्रम्",
+   "shelf": "agama",
+   "file": "sa_pAzupatasUtra",
+   "mode": "id",
+   "prefix": "PS",
+   "input": "",
+   "about": "The rule of the Pāśupata ascetics of Śiva, who bathe in ash.",
+   "work": "shaiva-agamas",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "unit": "sūtra"
+  },
+  {
+   "key": "svacchanda-tantra",
+   "en": "Svacchanda Tantra",
+   "sa": "स्वच्छन्दतन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_svacchandatantra",
+   "mode": "id",
+   "prefix": "SvaT",
+   "input": "",
+   "about": "The tantra of Svacchanda Bhairava: mantra, worship, initiation and the levels of the universe.",
+   "work": "shaiva-agamas",
+   "depth": 1,
+   "ch": "Paṭala"
+  },
+  {
+   "key": "malinivijayottara-tantra",
+   "en": "Mālinīvijayottara Tantra",
+   "sa": "मालिनीविजयोत्तरतन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_mAlinIvijayottaratantra",
+   "mode": "lead",
+   "input": "",
+   "about": "The tantra on which Abhinavagupta built his Tantrāloka.",
+   "mends": [
+    "A gap in the text is shown as …"
+   ],
+   "work": "shaiva-agamas",
+   "clean": [
+    "lacuna",
+    "numbered"
+   ],
+   "depth": 1,
+   "ch": "Adhikāra",
+   "lead": "^(\\d+\\.\\d+)([a-z]+):\\s*"
+  },
+  {
+   "key": "kubjikamata-tantra",
+   "en": "Kubjikāmata Tantra",
+   "sa": "कुब्जिकामततन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_kubjikamatatantra",
+   "mode": "id",
+   "prefix": "KubjT",
+   "input": "",
+   "about": "The chief tantra of the goddess Kubjikā.",
+   "work": "shakta-tantras",
+   "numerals": true,
+   "depth": 1,
+   "ch": "Paṭala"
+  },
+  {
+   "key": "todala-tantra",
+   "en": "Toḍala Tantra",
+   "sa": "तोडलतन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_toDalatantra",
+   "mode": "id",
+   "prefix": "ToT",
+   "input": "",
+   "about": "A short Śākta tantra in ten chapters, on the great goddesses (Mahāvidyās) and their worship.",
+   "work": "shakta-tantras",
+   "depth": 1,
+   "ch": "Paṭala"
+  },
+  {
+   "key": "matrikabheda-tantra",
+   "en": "Mātṛkābheda Tantra",
+   "sa": "मातृकाभेदतन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_mAtRkAbhedatantra",
+   "mode": "mark",
+   "prefix": "MBhT",
+   "input": "",
+   "about": "A Śākta tantra in fourteen chapters, spoken by Śiva to the goddess Caṇḍikā.",
+   "work": "shakta-tantras",
+   "depth": 1,
+   "ch": "Paṭala"
+  },
+  {
+   "key": "satvata-tantra",
+   "en": "Sātvata Tantra",
+   "sa": "सात्वततन्त्रम्",
+   "shelf": "agama",
+   "file": "sa_sAtvatatantra",
+   "mode": "mark",
+   "prefix": "SatvT",
+   "input": "",
+   "about": "A Vaiṣṇava tantra on Kṛṣṇa, his forms and avatāras, and devotion to him.",
+   "work": "vaishnava-agamas",
+   "depth": 1,
+   "ch": "Paṭala"
+  },
+  {
+   "key": "vishvaksena-samhita",
+   "en": "Viṣvaksena Saṃhitā",
+   "sa": "विष्वक्सेनसंहिता",
+   "shelf": "agama",
+   "file": "sa_viSvaksenasaMhitA",
+   "mode": "mark",
+   "prefix": "Vis",
+   "input": "members of the SANSKNET project",
+   "about": "A Pāñcarātra Saṃhitā on temples, images, festivals and daily worship.",
+   "work": "vaishnava-agamas",
+   "depth": 1,
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "paushkara-samhita",
+   "en": "Pauṣkara Saṃhitā",
+   "sa": "पौष्करसंहिता",
+   "shelf": "agama",
+   "file": "sa_pauSkarasaMhitA-27-43",
+   "mode": "mark",
+   "prefix": "Paus",
+   "input": "members of the SANSKNET project",
+   "about": "One of the oldest Saṃhitās of the Pāñcarātra.",
+   "work": "vaishnava-agamas",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "partial": "GRETIL has chapters 27–43."
+  },
+  {
+   "key": "atharvaveda-paippalada",
+   "en": "Atharvaveda (Paippalāda)",
+   "sa": "अथर्ववेदः पैप्पलादः",
+   "shelf": "shruti",
+   "file": "sa_paippalAdasaMhitA",
+   "mode": "id",
+   "prefix": "PS",
+   "input": "Arlo Griffiths, Thomas Zehnder, Philipp Kubisch, Duccio Lelli, Alexander Lubotsky, Carmen Spiers and Michael Witzel",
+   "about": "Hymns, healing charms and spells in the text of the Paippalāda school, preserved in Odisha and Kashmir. It differs from the better-known Śaunaka text in wording and order.",
+   "work": "atharvaveda",
+   "depth": 2,
+   "part": "Kāṇḍa",
+   "ch": "Hymn",
+   "edition": "Dipak Bhattacharya’s edition (Calcutta, from 1997)",
+   "mends": [
+    "The editors’ corrections are taken into the text; their notes and doubtful readings are not shown."
+   ]
+  },
+  {
+   "key": "kaushitaki-brahmana",
+   "en": "Kauṣītaki Brāhmaṇa",
+   "sa": "कौषीतकिब्राह्मणम्",
+   "shelf": "shruti",
+   "file": "sa_kauSItakibrAhmaNa",
+   "mode": "id",
+   "prefix": "KB",
+   "input": "Muneo Tokunaga",
+   "about": "A Brāhmaṇa of the Ṛgveda, also called the Śāṅkhāyana, on the fire offerings and the Soma sacrifice.",
+   "work": "rigveda",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "sec": "Khaṇḍa",
+   "unit": "sentence",
+   "clean": [
+    "brackets",
+    "dots"
+   ],
+   "pluti": true,
+   "drop": "x^",
+   "edition": "E. R. Sreekrishna Sarma’s edition (Wiesbaden, 1968)",
+   "mends": [
+    "The file sets a dot between words and between the parts of compounds; each is shown as a space, so compounds stand divided."
+   ]
+  },
+  {
+   "key": "panchavimsha-brahmana",
+   "en": "Pañcaviṃśa Brāhmaṇa",
+   "sa": "पञ्चविंशब्राह्मणम्",
+   "shelf": "shruti",
+   "file": "sa_paJcaviMzabrAhmaNa",
+   "mode": "lead",
+   "input": "Martin Kümmel, Arlo Griffiths and Masato Kobayashi",
+   "about": "The ‘Brāhmaṇa of twenty-five books’ of the Sāmaveda, also called the Tāṇḍya: the chants of the Soma sacrifice.",
+   "work": "samaveda",
+   "depth": 1,
+   "ch": "Book",
+   "sec": "Khaṇḍa",
+   "unit": "passage",
+   "lead": "^\\(PB (\\d+\\.\\d+\\.\\d+)\\)\\s*",
+   "wrap": true,
+   "pluti": true
+  },
+  {
+   "key": "gopatha-brahmana",
+   "en": "Gopatha Brāhmaṇa",
+   "sa": "गोपथब्राह्मणम्",
+   "shelf": "shruti",
+   "file": "sa_gopathabrAhmaNa",
+   "mode": "lead",
+   "input": "Arlo Griffiths",
+   "about": "The one Brāhmaṇa of the Atharvaveda, in two parts.",
+   "work": "atharvaveda",
+   "depth": 2,
+   "part": "Bhāga",
+   "parts": {
+    "1": "Pūrvabhāga",
+    "2": "Uttarabhāga"
+   },
+   "ch": "Prapāṭhaka",
+   "unit": "passage",
+   "lead": "^\\(GBr_(\\d,\\d+\\.\\d+)([a-z]*)\\)\\s*",
+   "wrap": true,
+   "clean": [
+    "under",
+    "brackets",
+    "angle"
+   ],
+   "pluti": true,
+   "edition": "Dieuke Gaastra’s edition (Leiden, 1919)"
+  },
+  {
+   "key": "nirukta",
+   "en": "Nirukta",
+   "sa": "निरुक्तम्",
+   "shelf": "shruti",
+   "file": "sa_yAska-nirukta",
+   "mode": "lead",
+   "input": "",
+   "about": "Yāska explains the hard words of the Veda by tracing where they come from.",
+   "work": "nirukta",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "unit": "section",
+   "lead": "^(\\d+,\\d+):\\s*",
+   "runs": true,
+   "wrap": true,
+   "clean": [
+    "quotes",
+    "brackets",
+    "refs",
+    "dots",
+    "durga"
+   ],
+   "split": "/",
+   "mends": [
+    "The file sets a dot between words and between the parts of compounds; each is shown as a space. Its references and variants in brackets are left out."
+   ]
+  },
+  {
+   "key": "kaivalya-upanishad",
+   "en": "Kaivalya Upaniṣad",
+   "sa": "कैवल्योपनिषद्",
+   "shelf": "shruti",
+   "file": "sa_kaivalyopaniSad",
+   "mode": "bare",
+   "input": "Jost Gippert, from a text by Anshuman Pandey",
+   "about": "Brahmā teaches Āśvalāyana the way to the aloneness (kaivalya) of the self, with Śiva as its form.",
+   "depth": 0,
+   "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)",
+   "clean": [
+    "square"
+   ],
+   "drop": "^oṃ|bhadraṃ karṇ|sthirair|svasti n"
+  },
+  {
+   "key": "brahmabindu-upanishad",
+   "en": "Brahmabindu Upaniṣad",
+   "sa": "ब्रह्मबिन्दूपनिषद्",
+   "shelf": "shruti",
+   "file": "sa_brahmabindUpaniSad",
+   "mode": "mark",
+   "prefix": "BrbUp",
+   "input": "Oliver Hellwig",
+   "about": "Twenty-two verses on the mind, which binds when it clings and frees when it lets go.",
+   "depth": 0,
+   "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)"
+  },
+  {
+   "key": "nadabindu-upanishad",
+   "en": "Nādabindu Upaniṣad",
+   "sa": "नादबिन्दूपनिषद्",
+   "shelf": "shruti",
+   "file": "sa_nAdabindUpaniSad",
+   "mode": "mark",
+   "prefix": "NbiUp",
+   "input": "Oliver Hellwig",
+   "about": "On the syllable Om as a bird, and the worlds reached by dying on each of its measures.",
+   "depth": 0,
+   "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)"
+  },
+  {
+   "key": "garbha-upanishad",
+   "en": "Garbha Upaniṣad",
+   "sa": "गर्भोपनिषद्",
+   "shelf": "shruti",
+   "file": "sa_garbhopaniSad",
+   "mode": "mark",
+   "prefix": "GarUp",
+   "input": "Oliver Hellwig",
+   "about": "On the body, the growth of the child in the womb, and what it knows before birth and forgets.",
+   "depth": 0,
+   "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)",
+   "loose": true
+  },
+  {
+   "key": "atharvashiras-upanishad",
+   "en": "Atharvaśiras Upaniṣad",
+   "sa": "अथर्वशिरउपनिषद्",
+   "shelf": "shruti",
+   "file": "sa_zira-upaniSad",
+   "mode": "id",
+   "prefix": "SirUp",
+   "input": "Oliver Hellwig",
+   "about": "The gods ask Rudra who he is, and praise him as all that there is.",
+   "depth": 0,
+   "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)"
+  },
+  {
+   "key": "shiva-upanishad",
+   "en": "Śiva Upaniṣad",
+   "sa": "शिवोपनिषद्",
+   "shelf": "agama",
+   "file": "sa_zivopaniSad",
+   "mode": "id",
+   "prefix": "SU",
+   "input": "",
+   "about": "In spite of its name a handbook for the lay worshippers of Śiva, in seven chapters.",
+   "work": "shaiva-agamas",
+   "depth": 1,
+   "ch": "Adhyāya"
+  },
+  {
+   "key": "saundarya-lahari",
+   "en": "Saundaryalaharī",
+   "sa": "सौन्दर्यलहरी",
+   "shelf": "stotra",
+   "file": "sa_zaMkara-saundaryalaharI",
+   "mode": "id",
+   "prefix": "Saul",
+   "input": "",
+   "about": "The ‘Wave of Beauty’, a hymn to the goddess ascribed to Śaṅkara.",
+   "depth": 0
+  },
+  {
+   "key": "shiva-mahimna-stava",
+   "en": "Śivamahimnastava",
+   "sa": "शिवमहिम्नस्तवः",
+   "shelf": "stotra",
+   "file": "sa_zivamahimnastava",
+   "mode": "id",
+   "prefix": "Smst",
+   "input": "",
+   "about": "Puṣpadanta’s hymn on the greatness of Śiva.",
+   "depth": 0,
+   "keep": true
+  },
+  {
+   "key": "shivastotravali",
+   "en": "Śivastotrāvalī",
+   "sa": "शिवस्तोत्रावली",
+   "shelf": "stotra",
+   "file": "sa_utpaladeva-zivastotrAvali",
+   "mode": "mark",
+   "prefix": "UtSst",
+   "input": "",
+   "about": "Twenty hymns to Śiva by Utpaladeva, the philosopher of Kashmir.",
+   "depth": 1,
+   "ch": "Stotra",
+   "loose": true,
+   "clean": [
+    "tex"
+   ]
+  },
+  {
+   "key": "stotra-ratna",
+   "en": "Stotraratna",
+   "sa": "स्तोत्ररत्नम्",
+   "shelf": "stotra",
+   "file": "sa_yAmuna-stotraratna",
+   "mode": "id",
+   "prefix": "YStr",
+   "input": "",
+   "about": "The ‘Jewel of Hymns’ to Viṣṇu by Yāmuna, the teacher of Rāmānuja’s teachers.",
+   "depth": 0
+  },
+  {
+   "key": "mukunda-mala",
+   "en": "Mukundamālā",
+   "sa": "मुकुन्दमाला",
+   "shelf": "stotra",
+   "file": "sa_kulazekhara-mukundamAlA",
+   "mode": "mark",
+   "prefix": "KMukm",
+   "input": "",
+   "about": "A garland of verses to Kṛṣṇa ascribed to King Kulaśekhara.",
+   "depth": 0
+  },
+  {
+   "key": "narayaniyam",
+   "en": "Nārāyaṇīyam",
+   "sa": "नारायणीयम्",
+   "shelf": "stotra",
+   "file": "sa_nArAyaNabhaTTa-nArAyaNIya",
+   "mode": "id",
+   "prefix": "Nar",
+   "input": "",
+   "about": "The story of the Bhāgavata Purāṇa retold to the Lord of Guruvāyūr by Nārāyaṇa Bhaṭṭa of Kerala, in a hundred decads.",
+   "depth": 2,
+   "part": "Skandha",
+   "ch": "Daśaka"
+  },
+  {
+   "key": "gita-govinda",
+   "en": "Gītagovinda",
+   "sa": "गीतगोविन्दम्",
+   "shelf": "kavya",
+   "file": "sa_jayadeva-gItagovinda-alt",
+   "mode": "mark",
+   "prefix": "GG",
+   "input": "Jan Brzezinski",
+   "about": "Jayadeva’s songs of the love of Rādhā and Kṛṣṇa, their parting and their meeting, in twelve cantos.",
+   "depth": 1,
+   "ch": "Sarga",
+   "loose": true,
+   "drop": "g[īi]yat|-tāl|NOTE",
+   "clean": [
+    "brackets",
+    "numbered",
+    "dhruva"
+   ],
+   "edition": "the Kāvyamālā edition, checked against others"
+  },
+  {
+   "key": "raghuvamsha",
+   "en": "Raghuvaṃśa",
+   "sa": "रघुवंशम्",
+   "shelf": "kavya",
+   "file": "sa_kAlidAsa-raghuvaMza",
+   "mode": "id",
+   "prefix": "Ragh",
+   "input": "",
+   "about": "Kālidāsa’s poem of the kings of Rāma’s line, from Dilīpa to Agnivarṇa.",
+   "depth": 1,
+   "ch": "Sarga",
+   "edition": "A. Scharpé’s Kālidāsa Lexicon (Bruges, 1964)"
+  },
+  {
+   "key": "kumarasambhava",
+   "en": "Kumārasambhava",
+   "sa": "कुमारसम्भवम्",
+   "shelf": "kavya",
+   "file": "sa_kAlidAsa-kumArasaMbhava",
+   "mode": "id",
+   "prefix": "Ks",
+   "input": "Utz Podzeit",
+   "about": "Kālidāsa on Pārvatī’s winning of Śiva, so that a son may be born to defeat the asura Tāraka.",
+   "depth": 1,
+   "ch": "Sarga",
+   "partial": "Cantos 1–8, which are held to be Kālidāsa’s own."
+  },
+  {
+   "key": "meghaduta",
+   "en": "Meghadūta",
+   "sa": "मेघदूतम्",
+   "shelf": "kavya",
+   "file": "sa_kAlidAsa-meghadUta",
+   "mode": "id",
+   "prefix": "KMgD",
+   "input": "",
+   "about": "An exiled yakṣa asks a cloud to carry a message to his wife in Alakā.",
+   "depth": 0
+  },
+  {
+   "key": "ritusamhara",
+   "en": "Ṛtusaṃhāra",
+   "sa": "ऋतुसंहारम्",
+   "shelf": "kavya",
+   "file": "sa_kAlidAsa-RtusaMhAra",
+   "mode": "id",
+   "prefix": "KalRs",
+   "input": "",
+   "about": "The six seasons in six cantos, ascribed to Kālidāsa.",
+   "depth": 1,
+   "ch": "Sarga"
+  },
+  {
+   "key": "kiratarjuniya",
+   "en": "Kirātārjunīya",
+   "sa": "किरातार्जुनीयम्",
+   "shelf": "kavya",
+   "file": "sa_bhAravi-kirAtArjunIya",
+   "mode": "id",
+   "prefix": "BhKir",
+   "input": "",
+   "about": "Bhāravi’s poem of Arjuna’s fight with Śiva, who comes to him as a hunter.",
+   "depth": 1,
+   "ch": "Sarga"
+  },
+  {
+   "key": "shishupalavadha",
+   "en": "Śiśupālavadha",
+   "sa": "शिशुपालवधम्",
+   "shelf": "kavya",
+   "file": "sa_mAgha-zizupAlavadha",
+   "mode": "mark",
+   "prefix": "MSpv",
+   "input": "members of the SANSKNET project",
+   "about": "Māgha’s poem of how Kṛṣṇa slew Śiśupāla at Yudhiṣṭhira’s sacrifice.",
+   "depth": 1,
+   "ch": "Sarga"
+  },
+  {
+   "key": "arthashastra",
+   "en": "Arthaśāstra",
+   "sa": "अर्थशास्त्रम्",
+   "shelf": "shastra",
+   "file": "sa_kauTilya-arthazAstra",
+   "mode": "lead",
+   "input": "Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society",
+   "about": "Kauṭilya on the king and his ministers, revenue, law, spies, foreign policy and war, in fifteen books.",
+   "work": "arthashastra",
+   "depth": 2,
+   "part": "Book",
+   "ch": "Chapter",
+   "unit": "sūtra",
+   "lead": "^KAZ(\\d\\d\\.\\d+\\.\\d+)([a-z]*)/\\.?\\s*",
+   "wrap": true,
+   "split": "/+",
+   "pre": "artha",
+   "clean": [
+    "square",
+    "round",
+    "joined"
+   ],
+   "edition": "R. P. Kangle’s edition (Bombay, 1969)",
+   "terms": "The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them.",
+   "mends": [
+    "The file splits compounds and words for grammatical study; they are joined again here by the ordinary rules for vowels, so a joining may differ from the printed text."
+   ]
+  },
+  {
+   "key": "kama-sutra",
+   "en": "Kāma Sūtra",
+   "sa": "कामसूत्रम्",
+   "shelf": "shastra",
+   "file": "sa_vAtsyAyana-kAmasUtra",
+   "mode": "lead",
+   "input": "Jean Fezas",
+   "about": "Vātsyāyana on pleasure as one of the aims of life, with virtue and wealth: the life of a man of the town, courtship, love, marriage, wives and courtesans, in seven books.",
+   "work": "kama-sutra",
+   "depth": 2,
+   "part": "Adhikaraṇa",
+   "ch": "Adhyāya",
+   "unit": "sūtra",
+   "lead": "^(\\d+\\.\\d+\\.\\d+)(c?)(?:v\\d?|-\\d+)?\\s+",
+   "wrap": true,
+   "fix": [
+    [
+     "b) avabodhaḥ",
+     "avabodhaḥ"
+    ],
+    [
+     "c) saṃpratipattiḥ",
+     "saṃpratipattiḥ"
+    ]
+   ],
+   "pre": "kama",
+   "clean": [
+    "items",
+    "notesigns",
+    "numbered"
+   ],
+   "drop": "leçon|livre|section",
+   "split": "\\.+(?:\\s+|$)"
+  },
+  {
+   "key": "surya-siddhanta",
+   "en": "Sūrya Siddhānta",
+   "sa": "सूर्यसिद्धान्तः",
+   "shelf": "shastra",
+   "file": "sa_sUryasiddhAnta",
+   "mode": "lead",
+   "input": "Michio Yano",
+   "about": "Astronomy taught by the Sun to the asura Maya: the ages of the world, the motions of the planets, eclipses and the making of instruments. The Kali Yuga Tracker counts by it.",
+   "work": "jyotisha",
+   "depth": 1,
+   "ch": "Adhyāya",
+   "lead": "^(\\d+\\.\\d+)([a-z]):\\s*",
+   "clean": [
+    "surya"
+   ],
+   "edition": "F.-E. Hall’s edition (Calcutta, 1854–59) and others"
+  }
+ ]
+}

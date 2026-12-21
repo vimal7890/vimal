@@ -8,7 +8,7 @@ work, for more of a work that is here in part, and for a text in any language.
 
 ## The layers
 
-| Layer | In `data/texts.json` | What it is |
+| Layer | In `data/layers.json` | What it is |
 | --- | --- | --- |
 | The text | `original` | in its own script (Devanagari for Sanskrit, Prakrit and Pāli; Tamil script for Tamil) |
 | Transliteration | `translit` | IAST, or the usual scheme for the language (ISO 15919 for Tamil) |
@@ -21,12 +21,14 @@ work, for more of a work that is here in part, and for a text in any language.
 
 A layer may be missing for one reason only: it cannot be had. No recording under a licence
 that allows it, or no commentary that survives, is a reason. That it is long, or was not
-mentioned, is not. Search properly first, then write in `texts.json` what is missing, why,
+mentioned, is not. Search properly first, then write in `layers.json` what is missing, why,
 and where it was looked for.
 
-`node vamsha/scripts/texts.mjs` prints what every reader has and lacks. The build reads the
+`node vamsha/scripts/layers.mjs` prints what every reader has and lacks. The build reads the
 same register, checks it against the pages, and **fails** for a new text with a layer
-unaccounted for. Never mark a new text `older` or weaken the check to get past it.
+unaccounted for, a new work in `data/texts/catalogue.json` included. Never mark a new text
+`older`, put one in `older_works`, or weaken the check to get past it. A work that is in
+`older_works` gets an entry of its own once its missing layers are made.
 
 ## Rights
 
@@ -61,24 +63,31 @@ Use the tradition's own name in the reader's heading and in "Choose what to show
 
 1. **Find the sources**: text, recordings, commentaries, translations. Look for all of them
    at the start, since the choice of edition fixes the numbering that everything else follows.
-2. **Import the text** with a `scripts/import-<text>.mjs` that stops on a gap, a repeat or an
-   unexpected count. Put the data in `data/<text>/`.
-3. **Make the reader** `scripts/<text>.mjs` and its small script on the pattern of
-   `upanisad.mjs` and `upanisad.js`, the most complete of those that show a whole chapter
-   (`gita.mjs` for a page per verse): "Choose what to show" with a box for each layer, menus,
-   arrow keys, search rows. Wire it into `build.mjs`, the menu, `works.json` and the link
-   check in `.github/workflows/site-quality.yml`.
+2. **Import the text.** From GRETIL: add the work to `data/texts/catalogue.json` and run
+   `scripts/import-texts.mjs` for its key with `REPORT=file` (see `CLAUDE.md`). From
+   elsewhere, or for a text the shared reader does not suit: a `scripts/import-<text>.mjs` of its own
+   that stops on a gap, a repeat or an unexpected count, with the data in `data/<text>/`.
+3. **The reader.** A work in the catalogue is shown by the shared reader,
+   `scripts/texts.mjs`, which has the text, the transliteration, the anvaya and the English.
+   The first work there with a commentary or a recording adds those to it, as `upanisad.mjs`
+   does them. A text with a reader of its own follows `upanisad.mjs` (a page per chapter) or
+   `gita.mjs` (a page per verse), with `readerBar` and `reader.js`; wire it into
+   `build.mjs`, the All Texts menu, the home page's cards, `OWN` in `scripts/texts.mjs`
+   and the link check in `.github/workflows/site-quality.yml`. Either way: a box in "Choose
+   what to show" for each layer, search rows, and the work in `works.json`.
 4. **English**: to `tools/translation/STYLE-bhagavata.md`, or a guide of its own; checked
-   with `check.mjs` and added with a merge script that refuses verses that do not match.
-5. **Anvaya**: add the text to `scripts/anvaya-texts.mjs`, write
-   `data/<text>/anvaya/<part>.txt` to `tools/translation/STYLE-anvaya.md`, and check each
-   part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit and
+   with `check.mjs` and added with a merge script that refuses verses that do not match. For
+   a work in the catalogue it goes in `data/texts/en/<key>.json`.
+5. **Anvaya**: written to `tools/translation/STYLE-anvaya.md`, a file per chapter:
+   `data/texts/anvaya/<key>/<chapter id>.txt` for a work in the catalogue, otherwise
+   `data/<text>/anvaya/<part>.txt`, with the text added to `scripts/anvaya-texts.mjs`.
+   Check each part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit and
    Pāli; for another language extend its sound classes first, and try them on verses with a
    word taken out.
 6. **Commentaries**: in the original, then in English to `STYLE-commentaries.md`. Notes on
    doubtful places to `STYLE-notes.md`.
 7. **Recording and following along**: see below.
-8. **Register, credit, test**: `data/texts.json`, `attributions.html`, `CLAUDE.md` and
+8. **Register, credit, test**: `data/layers.json`, `attributions.html`, `CLAUDE.md` and
    `AGENTS.md`, `README.md`, a suite in `tools/tests/`. Then the build, `--check`, the tests,
    and a look at the pages on a wide screen and a phone.
 9. **Publish** as the root `CLAUDE.md` says, and tell Vimal what each layer has, and which
@@ -91,7 +100,7 @@ sample of what comes back yourself: the checks find what is missing, not what is
 
 **A very large text** (the Mahābhārata, a whole Nikāya) will not be finished in one
 session. Say so at the start with the size of it, then go book by book with every layer done
-for each before the next. Publish finished books, mark the layer in `texts.json` with `part`
+for each before the next. Publish finished books, mark the layer in `layers.json` with `part`
 and how far it has got, and carry on from there next time without being asked again.
 
 ## Following along with the recording
