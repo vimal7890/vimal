@@ -25,8 +25,9 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Upaniṣads, Family
-Trees, Directory, Kali Yuga Tracker, Attributions, then the search glass. Pages have no footer:
+reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Upaniṣads,
+Family Trees, Directory, Kali Yuga Tracker, Attributions, then the search
+glass. Pages have no footer:
 Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
@@ -39,6 +40,7 @@ node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary
 node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
 node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
+node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
 ```
 
 ## Publishing
@@ -66,7 +68,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the four readers.
+  `seo` and `header` blocks on every page, and writes the five readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -126,6 +128,17 @@ included.
   `scripts/import-ramayana.mjs` from GRETIL's text (CC BY-NC-SA 4.0). The file
   is clean (7 kāṇḍas, 606 sargas, 18,761 verses), so no mends are needed; the
   import stops on a gap, a repeat or a wrong count.
+- `rigveda/` (generated, do not edit): the Ṛgveda-Saṃhitā, with an index,
+  one page per maṇḍala and one per sūkta. Every verse is shown in Devanagari
+  and transliteration with udātta and anudātta accents retained; the maṇḍala,
+  sūkta and verse menus and arrow-key navigation are handled by `rigveda.js`,
+  which remembers the display choice under its own key. The English
+  translation has not been made yet.
+- `data/rigveda/`: `text-N.json` per maṇḍala, made by
+  `scripts/import-rigveda.mjs` from GRETIL's Ṛgveda-Saṃhitā (CC BY-NC-SA 4.0).
+  The import preserves the source's accent marks and stops on a gap, repeat,
+  unexpected order or a changed maṇḍala, sūkta or verse count; no mends are
+  needed.
 - `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
   `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
   Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
