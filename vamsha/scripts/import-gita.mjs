@@ -325,7 +325,9 @@ function fourComm() {
         parts = {}; who = null;
     };
     for (const b of tei("sa_bhagavadgItA-4comm.xml")) {
-        let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim(); // editorial markers such as [*ENDNOTE]
+        let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim() // editorial markers such as [*ENDNOTE]
+            // two names in the file are mistyped, so their parts were taken for the commentator before them
+            .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
         if (b.kind === "lg") b.lines = b.lines.map((l) => l.replace(/\[\*[^\]]*\]/g, "").trim()).filter(Boolean);
         if (!t) continue;
         const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?$/);
