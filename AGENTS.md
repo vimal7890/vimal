@@ -100,6 +100,13 @@ for him.
 - `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
   for the Courant masthead only
 
+## Adding a text to Vaṃśa
+
+When Vimal asks to add a text to the readers, he wants every layer of it (original script,
+transliteration, anvaya, English, recording, following along, commentaries and those in
+English) without having to list them. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
+enforces it.
+
 ## Conventions
 
 - Colours come from the tokens in `site.css` (`var(--ink)`, `var(--accent)`,

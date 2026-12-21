@@ -19,6 +19,7 @@ teachers who hand a text down. The site follows both.
 - `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration (generated)
 - `harivamsha/`: the Harivaṃśa in 118 chapters and 6,072 numbered verses, with star passages in Sanskrit in IAST and Devanagari (generated)
 - `dhammapada/`: the first Pāli Canon reader, with all 423 verses in 26 vaggas, in Pāli (IAST and Devanagari) with Bhikkhu Sujato's English (generated)
+- `ADDING-A-TEXT.md`: what every new text comes with, and how it is added; `node vamsha/scripts/texts.mjs` prints what each reader has
 - `pali-canon-plan.md`: the staged plan for readers covering the full Pāli Mūla Tipiṭaka; commentaries and later literature are scoped separately
 - `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
 - `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud

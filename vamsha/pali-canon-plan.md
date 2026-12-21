@@ -48,6 +48,10 @@ only after their separate text, translation and licence are verified.
 
 ## Delivery stages
 
+Each book comes with every layer in `ADDING-A-TEXT.md`, the commentaries (the
+Aṭṭhakathā on that book) included, shown as commentary under the text and never
+mixed into it. That replaces what this plan says elsewhere about adding them later.
+
 1. **Dhammapada (done):** import SuttaCentral's Pāli root text,
    validate its 26 vaggas and 423 verse numbers, render the Pāli in IAST and
    Devanagari, and test chapter/verse navigation and `Dhp n` search.

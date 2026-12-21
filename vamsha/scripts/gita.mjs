@@ -5,6 +5,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { anvayaHtml, loadAnvaya } from "./anvaya.mjs";
+import { gitaLines } from "./anvaya-texts.mjs";
 import { gitaNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
 
@@ -34,6 +36,7 @@ const IN_ENGLISH = COMMENTARIES.filter((c) => Object.keys(EN[c.key]).length > 0)
 export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
+    { key: "anvaya", label: "Anvaya (word by word)", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
     ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: `${c.name}, in English`, group: "English commentaries", on: false })),
     ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
@@ -139,6 +142,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     /* ---- verse pages ---- */
     for (const ch of chapters) {
         this_c = ch.n;
+        const anvaya = loadAnvaya("gita", ch.n, ch.verses.map((vs) => ({ id: `v${vs.v}`, l: gitaLines(vs) })));
         for (const vs of ch.verses) {
             const c = ch.n, v = vs.v, id = `${c}.${v}`;
             const i = at.get(id);
@@ -149,6 +153,16 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             const b = besant[id];
             const avail = new Set(["sa", "iast", "besant"]);
             const blocks = [];
+            if (anvaya) {
+                avail.add("anvaya");
+                blocks.push([
+                    `<section class="text" data-show="anvaya" aria-labelledby="h-anvaya">`,
+                    `    <h2 id="h-anvaya">Anvaya <span class="by">word by word, in prose order</span></h2>`,
+                    `    ${anvayaHtml(anvaya[`v${v}`], esc)}`,
+                    `    <p class="lic">Made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="../../attributions.html#anvaya">About the anvaya</a>.</p>`,
+                    `</section>`,
+                ].join("\n"));
+            }
             blocks.push([
                 `<section class="text" data-show="besant" aria-labelledby="h-besant">`,
                 `    <h2 id="h-besant">English translation <span class="by">Annie Besant, 1922</span></h2>`,
@@ -232,7 +246,7 @@ ${blocks.join("\n")}
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
                 title: `Bhagavad Gītā ${id} · Indology 101`,
-                description: `Bhagavad Gītā ${id} in Sanskrit, with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
+                description: `Bhagavad Gītā ${id} in Sanskrit, ${anvaya ? "word by word, " : ""}with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
                 current: "gita/index.html",
                 body,
                 bodyClass: "reader-page",
@@ -319,7 +333,7 @@ ${introBlock("ramanuja")}
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
             title: "Bhagavad Gītā · Indology 101",
-            description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
+            description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, a word-by-word anvaya, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
             current: "gita/index.html",
             body,
         });

@@ -32,6 +32,7 @@ import { ramayanaPages, ramayanaSearchRows } from "./ramayana.mjs";
 import { rigvedaPages, rigvedaSearchRows } from "./rigveda.mjs";
 import { harivamshaPages, harivamshaSearchRows } from "./harivamsha.mjs";
 import { dhammapadaPages, dhammapadaSearchRows } from "./dhammapada.mjs";
+import { checkTexts } from "./texts.mjs";
 import { upanisadPages, upanisadSearchRows } from "./upanisad.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -799,6 +800,8 @@ for (const [file, html] of Object.entries(dhammapada)) {
     }
 }
 const upanisad = upanisadPages({ esc, seoLines, headerLines });
+// every text has every layer, or says why not (data/texts.json, ADDING-A-TEXT.md)
+checkTexts({ ...gita, ...bhagavata, ...ramayana, ...rigveda, ...harivamsha, ...dhammapada, ...upanisad }).forEach(fail);
 for (const [file, html] of Object.entries(upanisad)) {
     const filePath = path.join(root, file);
     if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== html) {

@@ -38,6 +38,7 @@ node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
+node vamsha/tools/translation/anvaya.mjs check TEXT PART   # checks an anvaya file against its verses (`show` prints them, `status` says what is made)
 node vamsha/tools/translation/notes-check.mjs FILE    # checks a draft of "Notes on the text" before it goes into data/*/notes.json
 node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
@@ -46,6 +47,16 @@ node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigved
 node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
 node vamsha/scripts/import-dhammapada.mjs PALI_DIR EN_DIR # writes vamsha/data/dhammapada/{text,en}.json from SuttaCentral
 ```
+
+## Adding a text
+
+Standing instruction from Vimal: a request to add a text, or more of one, is a request
+for **all** of its layers, wherever they can be had, without his naming them: the original
+script, the transliteration, the anvaya (under the name its language uses), the English
+translation, a recording, the text lit in time with it, the commentaries, and the
+commentaries in English. Read `ADDING-A-TEXT.md` and follow it. `data/texts.json` records
+what each reader has; the build stops for a new text with a layer missing and no reason
+given. `node vamsha/scripts/texts.mjs` prints what is there and what is still to do.
 
 ## Publishing
 
@@ -81,7 +92,7 @@ the site should behave differently, change the test in the same commit.
   `data/gita/chant.json`, CC BY-NC-ND 4.0 and so streamed whole from the
   Internet Archive, and the LibriVox reading of Arnold's translation) and a
   page per verse (`gita/<c>/<v>.html`). Each verse page has
-  "Choose what to show" (the verse, the transliteration, Besant's translation,
+  "Choose what to show" (the verse, the transliteration, the anvaya, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
   If a commentator has no passage on a verse (or no English there), that
@@ -134,6 +145,17 @@ the site should behave differently, change the test in the same commit.
   Sanskrit or its `en` not in the English, so after changing a translation
   or mending a text, bring its notes into line. Write them to
   `tools/translation/STYLE-notes.md`: nothing that cannot be checked.
+- `data/<text>/anvaya/<part>.txt`: the anvaya, a verse's words in prose order
+  with the sandhi undone, each with its meaning, made for the site by Claude (an
+  AI model) and labelled as such; a block per verse, a line per word. The Gītā
+  (a file per chapter), the Dhammapada (per vagga) and the nine Upaniṣads
+  (`<key>-<part>`) have it; the Bhāgavata, Rāmāyaṇa, Harivaṃśa and Ṛgveda do not
+  yet. `scripts/anvaya.mjs` reads, checks and shows it, and
+  `scripts/anvaya-texts.mjs` lists the texts and their verses. The build stops
+  if a word is not in its verse or part of a verse has no word, so after mending
+  a text, bring its anvaya into line. Write it to
+  `tools/translation/STYLE-anvaya.md`; to give it to another text, add the text
+  to `anvaya-texts.mjs` and show it in its reader as `upanisad.mjs` does.
 - `ramayana/` (generated, do not edit): the Rāmāyaṇa reader, written by
   `scripts/ramayana.mjs`: `ramayana/index.html`, a page per kāṇḍa
   (`ramayana/<k>/index.html`) and a page per sarga (`ramayana/<k>/<s>.html`,
