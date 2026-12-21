@@ -24,6 +24,13 @@ suite(async ({ browser, ok, watch, V }) => {
     }
     ok(`all ${works.length} works open whole`, !bad.length, bad.join(', '));
 
+    // English, where a work has it: beside every verse, with whose it is
+    for (const [f, begins, by] of [['yoga-sutra/1', /^Now the exposition of yoga/, 'Woods'], ['brahma-sutra/2-2', /^Not that which is inferred/, 'Thibaut'], ['ashtavakra-gita/1', /^How is one to acquire knowledge/, 'Richards'], ['atharvaveda-paippalada/1-1', /^Let the goddesses/, 'Zehnder']]) {
+        await p.goto(V + `texts/${f}.html`);
+        const r = await p.evaluate(() => [document.querySelectorAll('.bv').length, document.querySelectorAll('.bv .bv-en').length, document.querySelector('.bv .bv-en').innerText, document.querySelector('.bhp-credits').innerText]);
+        ok(`${f} is in English, by ${by}`, r[0] === r[1] && begins.test(r[2]) && r[3].includes(by), r.slice(0, 3).join(' / '));
+    }
+
     await p.goto(V + 'texts/manusmriti/1.html');
     ok('Manu 1.1 is there in both scripts', await p.evaluate(() => /^manum ekāgram/.test(document.querySelector('#v1 .iast').textContent) && /^मनुमेकाग्रमासीनम/.test(document.querySelector('#v1 .sloka').textContent)));
     ok('the verse menu has every verse', await p.evaluate(() => document.querySelector('.jump select').length === document.querySelectorAll('.bv').length + 1));
