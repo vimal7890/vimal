@@ -104,7 +104,8 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         const c = ch.n, file = `bhagavata/${b}/${c}.html`, up = "../../";
         const prev = allChapters[i - 1], next = allChapters[i + 1];
         const href = (x) => (x.b === b ? `${x.ch.n}.html` : `../${x.b}/${x.ch.n}.html`);
-        const pager = (label) => `<nav class="pager" aria-label="${label}">${prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${prev.b}.${prev.ch.n}</a>` : `<span class="prev"></span>`}<a class="up" href="index.html">Book ${b}</a>${next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`}</nav>`;
+        const prevA = prev ? `<a class="prev" rel="prev" href="${href(prev)}">← ${prev.b}.${prev.ch.n}</a>` : `<span class="prev"></span>`;
+        const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`;
         const en = ch.en;
         const verses = ch.verses.map((vs) => {
             const t = en && en[vs.id];
@@ -142,8 +143,9 @@ ${showPanel()}
 </aside>
 <article class="reader-main">
 <header class="verse-head">
+${prevA}
 <h1>Bhāgavata Purāṇa <span class="ref">${b}.${c}</span> <span class="ref-sa" lang="sa">${devNum(b)}.${devNum(c)}</span></h1>
-${pager("Chapters")}
+${nextA}
 </header>
 <p class="ch-sub">Book ${b}, chapter ${c}: ${ch.verses.length} verses.${en ? "" : " The English translation of this chapter has not been made yet."}</p>
 ${listen(b, c, up)}
@@ -183,7 +185,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhāgavata Purāṇa</a> › Book ${b}</nav>
 <h1>Book ${b} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
 <p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}</p>
-<nav class="pager" aria-label="Books">${prevB}<a class="up" href="1.html">Begin reading</a>${nextB}</nav>
+<nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 <ol class="verse-list">
 ${items}
 </ol>
