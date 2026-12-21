@@ -180,7 +180,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                         `<section class="text" data-show="${cm.key}-en" aria-labelledby="h-${cm.key}-en">`,
                         `    <h2 id="h-${cm.key}-en">${esc(cm.name)}, in English <span class="by">${esc(cm.work)}, translated by Claude</span></h2>`,
                         body,
-                        `    <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>`,
+                        `    <p class="lic">Translated for this site from ${rec.src ? "the Sanskrit above" : "GRETIL's Sanskrit"} by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>`,
                         `</section>`,
                     ].join("\n"));
                 }
