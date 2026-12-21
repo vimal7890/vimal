@@ -33,6 +33,7 @@ const OWN = [
     { href: "harivamsha/index.html", en: "Harivaṃśa", sa: "हरिवंशः", shelf: "itihasa", about: "The supplement to the Mahābhārata, on Kṛṣṇa’s line and life.", count: "118 chapters, 6,072 verses" },
     { href: "bhagavata/index.html", en: "Bhāgavata Purāṇa", sa: "भागवतपुराणम्", shelf: "purana", about: "The avatars of Viṣṇu and the life of Kṛṣṇa, chanted and in English.", count: "335 chapters, 14,096 verses", eng: true },
     { href: "dhammapada/index.html", en: "Dhammapada", sa: "धम्मपदं", lang: "pi", shelf: "buddhism", about: "The Buddha’s sayings in verse, in Pāli.", count: "26 vaggas, 423 verses", eng: true },
+    { href: "pali/index.html", en: "The Pāli Canon", sa: "तिपिटक", lang: "pi", shelf: "buddhism", about: "The whole Tipiṭaka of Theravāda Buddhism: the discourses, the discipline and the Abhidhamma, with the ancient commentaries.", count: "36 books", eng: true },
 ];
 const SHELVES = (own) => [own[0], { id: "itihasa", en: "Itihāsa" }, ...own.slice(1), { id: "buddhism", en: "Buddhism" }];
 

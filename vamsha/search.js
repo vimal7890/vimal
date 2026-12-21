@@ -5,13 +5,13 @@
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
    Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
    Reference shortcuts resolve verses such as "rv 3.62.10", "hv 1.1", "dhp 1" and
-   "manusmriti 8.20". */
+   "manusmriti 8.20"; "mn 10" and "sn 56.11" the texts of the Pāli canon. */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', d: 'Dhammapada', u: 'Upaniṣads', x: 'Other texts', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', d: 'Dhammapada vagga', u: 'Upaniṣad', x: 'Text', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, d: 9, u: 10, x: 11, g: 12 };
+    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', d: 'Dhammapada', u: 'Upaniṣads', x: 'Other texts', l: 'Pāli canon', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', d: 'Dhammapada vagga', u: 'Upaniṣad', x: 'Text', l: 'Pāli canon', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, d: 9, u: 10, x: 11, l: 12, g: 13 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -76,6 +76,7 @@
                         nameKeys: [plain(bare(names)), plain(english(names))],
                         textKeys: [plain(bare(r[4] + ' ' + r[6])), plain(english(r[6]))],
                         one: r[0] === 'x' && r[6] === 'one',
+                        no: r[0] === 'l' ? r[6] : '',
                         raw: (r[2] + ' ' + r[1]).toLowerCase(),
                         rawAka: r[3].toLowerCase()
                     };
@@ -197,6 +198,17 @@
                 xver.url = xch.url + '#v' + last;
                 hits = [{ it: xver, s: 200 }].concat(hits.filter(function (h) { return h.it !== xch; }));
             }
+        }
+        // a text of the Pāli canon by its usual number: mn 10, sn 56.11, an 1.5 (in a range), bu vb pj 1
+        var lref = /^([a-z]+(?: (?:vb|ap))?)\.? ?((?:(?:pj|ss|ay|np|pc|pd|sk|as) ?)?)([\d.]+)$/.exec(raw.replace(/\s+/g, ' '));
+        if (lref) {
+            var lno = lref[3].split('.'), lend = +lno.pop(), lhead = lref[1] + ' ' + lref[2].trim() + lno.map(function (n) { return n + '.'; }).join('');
+            var ltext = items.filter(function (it) {
+                if (it.kind !== 'l' || it.no.indexOf(lhead) !== 0) return false;
+                var span = /^(\d+)(?:-(\d+))?$/.exec(it.no.slice(lhead.length));
+                return span && lend >= +span[1] && lend <= +(span[2] || span[1]);
+            })[0];
+            if (ltext) hits = [{ it: ltext, s: 200 }].concat(hits.filter(function (h) { return h.it !== ltext; }));
         }
         if (!hits.length) return { hits: run(true), loose: true };
         return { hits: hits, loose: false };
