@@ -21,6 +21,7 @@ teachers who hand a text down. The site follows both.
 - `dhammapada/`: the first Pāli Canon reader, with all 423 verses in 26 vaggas, in Pāli (IAST and Devanagari) with Bhikkhu Sujato's English (generated)
 - `pali-canon-plan.md`: the staged plan for readers covering the full Pāli Mūla Tipiṭaka; commentaries and later literature are scoped separately
 - `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
+- `texts/`: All Texts, and 81 other works in one shared reader, from the Purāṇas and law-books to the Arthaśāstra and the Kāma Sūtra: about 205,000 verses and sūtras in Sanskrit and transliteration (generated)
 - `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
 - `attributions.html`: every source and its terms
 
@@ -63,6 +64,9 @@ SuttaCentral states that original Pāli texts are in the public domain. The
 pinned source, import decisions and linked public-domain English translation
 are documented in Attributions. The Pāli Canon reader plan is in
 `pali-canon-plan.md`; the English is Bhikkhu Sujato's translation, CC0.
+
+The other texts (`texts/`) are GRETIL's, CC BY-NC-SA 4.0; Attributions names each
+file, its typist, its terms and what was changed.
 
 The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
 Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its

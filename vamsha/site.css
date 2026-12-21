@@ -148,7 +148,7 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px clamp(16px, 4vw, 34px);
+    gap: 4px clamp(15px, 1.2vw, 34px);
     margin-top: 14px;
     list-style: none;
 }
@@ -2544,4 +2544,92 @@ html:has(.search-dialog[open]) {
 
 .infobox dt {
     color: var(--muted);
+}
+
+/* ---- The other texts, and the All Texts page --------------------------------- */
+
+.tx-index h2,
+.tx-part {
+    margin-top: 34px;
+    color: var(--ink-strong);
+    font-size: 1.3rem;
+    font-weight: 400;
+    scroll-margin-top: 16px;
+}
+
+.tx-index h2 .count,
+.tx-part .count {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.tx-index .chapter-list,
+.tx-part + .verse-list {
+    margin-top: 12px;
+}
+
+.tx-index .chapter-list .about {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+.tx-index .chapter-list .count b {
+    color: var(--ink-strong);
+    font-weight: 400;
+}
+
+.tx-parts {
+    margin-top: 16px;
+}
+
+.tx-parts ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    justify-content: center;
+    list-style: none;
+}
+
+.tx-parts a {
+    color: var(--ink);
+    text-underline-offset: 0.3em;
+}
+
+.tx-contents .verse-list .first {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tx-chapter .lede {
+    margin-top: 14px;
+}
+
+.tx-contents > header {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.tx-contents > header .up-facts {
+    margin-top: 6px;
+}
+
+/* On a phone the title has a line of its own above the arrows: some are long. */
+@media (max-width: 640px) {
+    .tx-chapter .verse-head {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tx-chapter .verse-head h1 {
+        order: -1;
+        grid-column: 1 / -1;
+    }
+}
+
+#texts h4 {
+    margin-top: 16px;
+    color: var(--ink-strong);
+    font-weight: 400;
 }
