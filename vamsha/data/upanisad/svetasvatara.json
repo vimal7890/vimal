@@ -1,0 +1,941 @@
+{
+ "_about": "Made by scripts/import-upanisad.mjs from GRETIL; see the comment at its top.",
+ "key": "svetasvatara",
+ "source": "sa_zvetAzvataropaniSad",
+ "parts": [
+  {
+   "n": 1,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "1.1",
+     "l": [
+      "kiṃkāraṇaṃ brahma kutaḥ sma jātā jīvāmaḥ kena kva ca saṃpratiṣṭhāḥ",
+      "adhiṣṭhitāḥ kena sukhetareṣu vartāmahe brahmavido vyavasthām"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "1.2",
+     "l": [
+      "kālaḥ svabhāvo niyatir yadṛcchā bhūtāni yoniḥ puruṣeti cintyam",
+      "saṃyoga eṣāṃ na tv ātmabhāvād ātmā hy anīśaḥ sukhaduḥkhahetoḥ"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "1.3",
+     "l": [
+      "te dhyānayogānugatā apaśyan devātmaśaktiṃ svaguṇair nigūḍhām",
+      "yaḥ kāraṇāni nikhilāni tāni kālātmayuktāny adhitiṣṭhaty ekaḥ"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "1.4",
+     "l": [
+      "tam ekanemiṃ trivṛtaṃ ṣoḍaśāntaṃ śatārdhāraṃ viṃśatipratyarābhiḥ",
+      "aṣṭakaiḥ ṣaḍbhir viśvarūpaikapāśaṃ trimārgabhedaṃ dvinimittaikamoham"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "1.5",
+     "l": [
+      "pañcasroto'mbuṃ pañcayonyugravaktrāṃ pañcaprāṇormiṃ pañcabuddhyādimūlāṃ",
+      "pañcāvartāṃ pañcaduḥkhaughavegāṃ pañcāśadbhedāṃ pañcaparvām adhīmaḥ"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "1.6",
+     "l": [
+      "sarvājīve sarvasaṃsthe bṛhante tasmin haṃso bhrāmyate brahmacakre",
+      "pṛthag ātmānaṃ preritāraṃ ca matvā juṣṭas tatas tenāmṛtatvam eti"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "1.7",
+     "l": [
+      "udgītam etat paramaṃ tu brahma tasmiṃs trayaṃ svapratiṣṭhākṣaraṃ ca",
+      "atrāntaraṃ brahmavido viditvā līnā brahmaṇi tatparā yonimuktāḥ"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "1.8",
+     "l": [
+      "saṃyuktam etat kṣaram akṣaraṃ ca vyaktāvyaktaṃ bharate viśvam īśaḥ",
+      "anīśaś cātmā badhyate bhoktṛbhāvāj jñātvā devaṃ mucyate sarvapāśaiḥ"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "1.9",
+     "l": [
+      "jñājñau dvāv ajāv īśanīśāv ajā hy ekā bhoktṛbhogārthayuktā",
+      "anantaś cātmā viśvarūpo hy akartā trayaṃ yadā vindate brahmam etat"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "1.10",
+     "l": [
+      "kṣaraṃ pradhānam amṛtākṣaraṃ haraḥ kṣarātmānāv īśate deva ekaḥ",
+      "tasyābhidhyānād yojanāt tattvabhāvād bhūyaś cānte viśvamāyānivṛttiḥ"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "1.11",
+     "l": [
+      "jñātvā devaṃ sarvapāśāpahāniḥ kṣīnaiḥ kleśair janmamṛtyuprahāṇiḥ",
+      "tasyābhidhyānāt tṛtīyaṃ dehabhede viśvaiśvaryaṃ kevala āptakāmaḥ"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "1.12",
+     "l": [
+      "etaj jñeyaṃ nityam evātmasaṃsthaṃ nātaḥ paraṃ veditavyaṃ hi kiṃcit",
+      "bhoktā bhogyaṃ preritāraṃ ca matvā sarvaṃ proktaṃ trividhaṃ brahmam etat"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "1.13",
+     "l": [
+      "vahner yathā yonigatasya mūrtir na dṛśyate naiva ca liṅganāśaḥ",
+      "sa bhūya evendhanayonigṛhyas tadvobhayaṃ vai praṇavena dehe"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "1.14",
+     "l": [
+      "svadeham araṇiṃ kṛtvā praṇavaṃ cottarāraṇiṃ",
+      "dhyānanirmathanābhyāsād devaṃ paśyen nigūḍhavat"
+     ]
+    },
+    {
+     "id": "v15",
+     "ref": "1.15",
+     "l": [
+      "tileṣu tailaṃ dadhanīva sarpir āpaḥ srotaḥsv araṇīṣu cāgniḥ",
+      "evam ātmā ātmani gṛhyate 'sau satyenainaṃ tapasā yo 'nupaśyati"
+     ]
+    },
+    {
+     "id": "v16",
+     "ref": "1.16",
+     "l": [
+      "sarvavyāpinam ātmānaṃ kṣīre sarpir ivārpitam",
+      "ātmavidyātapomūlaṃ tad brahmopaniṣatparaṃ tad brahmopaniṣatparam"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "2.1",
+     "l": [
+      "yuñjānaḥ prathamaṃ manas tatvāya savitā dhiyaḥ",
+      "agner jyotir nicāyya pṛthivyā adhy ābharat"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "2.2",
+     "l": [
+      "yuktena manasā vayaṃ devasya savituḥ save",
+      "suvargeyāya śaktyā %"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "2.3",
+     "l": [
+      "yuktvāya manasā devān suvar yato dhiyā divaṃ",
+      "bṛhaj jyotiḥ kariṣyataḥ savitā prasuvāti tān"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "2.4",
+     "l": [
+      "yuñjate mana uta yuñjate dhiyo viprā viprasya bṛhato vipaścitaḥ",
+      "vi hotrā dadhe vayunāvid eka in mahī devasya savituḥ pariṣṭutiḥ"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "2.5",
+     "l": [
+      "yuje vāṃ brahma pūrvyaṃ namobhir vi śloka etu pathyeva sūreḥ",
+      "śṛṇvanti viśve amṛtasya putrā ā ye dhāmāni diviyāni tasthuḥ"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "2.6",
+     "l": [
+      "agnir yatrābhimathyate vāyur yatrādhirudhyate",
+      "somo yatrātiricyate tatra saṃjāyate manaḥ"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "2.7",
+     "l": [
+      "savitrā prasavena juṣeta brahma pūrvyam",
+      "tatra yoniṃ kṛṇavase nahi te pūrtam akṣipat"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "2.8",
+     "l": [
+      "trirunnataṃ sthāpya samaṃ śarīraṃ hṛdīndriyāṇi manasā saṃniveśya",
+      "brahmoḍupena pratareta vidvān srotāṃsi sarvāṇi bhayāvahāni"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "2.9",
+     "l": [
+      "prāṇān prapīḍyeha sa yuktaceṣṭaḥ kṣīne prāṇe nāsikayocchvasīta",
+      "duṣṭāśvayuktam iva vāham enaṃ vidvān mano dhārayetāpramattaḥ"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "2.10",
+     "l": [
+      "same śucau śarkarāvahnivālukā vivarjite śabdajalāśrayādibhiḥ",
+      "mano'nukūle na tu cakṣupīḍane guhānivātāśrayaṇe prayojayet"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "2.11",
+     "l": [
+      "nīhāradhūmārkānalānilānāṃ khadyotavidyutsphaṭikāśaśīnām",
+      "etāni rūpāṇi puraḥsarāṇi brahmaṇy abhivyaktikarāṇi yoge"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "2.12",
+     "l": [
+      "pṛthvyaptejo'nilakhe samutthite pañcātmake yogaguṇe pravṛtte",
+      "na tasya rogo na jarā na mṛtyuḥ prāptasya yogāgnimayaṃ śarīram"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "2.13",
+     "l": [
+      "laghutvam ārogyam alolupatvaṃ varṇaprasādaḥ svarasauṣṭhavaṃ ca",
+      "gandhaḥ śubho mūtrapurīṣam alpaṃ yogapravṛttiṃ prathamāṃ vadanti"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "2.14",
+     "l": [
+      "yathaiva bimbaṃ mṛdayopaliptaṃ tejomayaṃ bhrājate tat sudhāntam",
+      "tad vātmatattvaṃ prasamīkṣya dehī ekaḥ kṛtārtho bhavate vītaśokaḥ"
+     ]
+    },
+    {
+     "id": "v15",
+     "ref": "2.15",
+     "l": [
+      "yad ātmatattvena tu brahmatattvaṃ dīpopameneha yuktaḥ prapaśyet",
+      "ajaṃ dhruvaṃ sarvatattvair viśuddhaṃ jñātvā devaṃ mucyate sarvapāśaiḥ"
+     ]
+    },
+    {
+     "id": "v16",
+     "ref": "2.16",
+     "l": [
+      "eṣa ha devaḥ pradiśo 'nu sarvāḥ pūrvo ha jātaḥ sa u garbhe antaḥ",
+      "sa eva jātaḥ sa janiṣyamānaḥ pratyaṅ janās tiṣṭhati sarvatomukhaḥ"
+     ]
+    },
+    {
+     "id": "v17",
+     "ref": "2.17",
+     "l": [
+      "yo devo agnau yo apsu yo viśvaṃ bhuvanam āviveśa",
+      "ya oṣadhīṣu yo vanaspatīṣu tasmai devāya namo namaḥ"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "3.1",
+     "l": [
+      "ya eko jālavān īśata īśanībhiḥ sarvāṃl lokān īśata īśanībhiḥ",
+      "ya evaika udbhave saṃbhave ca ya etad vidur amṛtās te bhavanti"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "3.2",
+     "l": [
+      "eko hi rudro na dvitīyāya tasthe ya imāṃl lokān īśata īśanībhiḥ",
+      "pratyaṅ janās tiṣṭhati saṃcukocāntakāle saṃsṛjya viśvā bhuvanāni gopāḥ"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "3.3",
+     "l": [
+      "viśvataścakṣur uta viśvatomukho viśvatobāhur uta viśvataspāt",
+      "saṃ bāhubhyāṃ dhamati saṃ patatrair dyāvābhūmī janayan deva ekaḥ"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "3.4",
+     "l": [
+      "yo devānāṃ prabhavaś codbhavaś ca viśvādhipo rudro maharṣiḥ",
+      "hiraṇyagarbhaṃ janayāmāsa pūrvaṃ sa no buddhyā śubhayā saṃyunaktu"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "3.5",
+     "l": [
+      "yā te rudra śivā tanūr aghorāpāpakāśinī",
+      "tayā nas tanuvā śaṃtamayā giriśantābhicākaśīhi"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "3.6",
+     "l": [
+      "yām iṣuṃ giriśanta haste bibharṣy astave",
+      "śivāṃ giritra tāṃ kuru mā hiṃsīḥ puruṣaṃ jagat"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "3.7",
+     "l": [
+      "tataḥ paraṃ brahma paraṃ bṛhantaṃ yathānikāyaṃ sarvabhūteṣu gūḍhaṃ",
+      "viśvasyaikaṃ pariveṣṭitāram īśaṃ taṃ jñātvāmṛtā bhavanti"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "3.8",
+     "l": [
+      "vedāham etaṃ puruṣaṃ mahāntam ādityavarṇaṃ tamasaḥ parastāt",
+      "tam eva viditvāti mṛtyum eti nānyaḥ panthā vidyate 'yanāya"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "3.9",
+     "l": [
+      "yasmāt paraṃ nāparam asti kiṃcid yasmān nāṇīyo na jyāyo 'sti kiṃcit",
+      "vṛkṣa iva stabdho divi tiṣṭhaty ekas tenedaṃ pūrṇaṃ puruṣeṇa sarvam"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "3.10",
+     "l": [
+      "tato yad uttarataraṃ yad arūpam anāmayam",
+      "ya etad vidur amṛtās te bhavanti athetare duḥkham evāpiyanti"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "3.11",
+     "l": [
+      "sarvānanaśirogrīvaḥ sarvabhūtaguhāśayaḥ",
+      "sarvavyāpī sa bhagavāṃs tasmāt sarvagataḥ śivaḥ"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "3.12",
+     "l": [
+      "mahān prabhur vai puruṣaḥ sattvasyaiṣa pravartakaḥ",
+      "sunirmalām imāṃ prāptim īśāno jyotir avyayaḥ"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "3.13",
+     "l": [
+      "aṅguṣṭhamātraḥ puruṣo 'ntarātmā sadā janānāṃ hṛdaye saṃniviṣṭaḥ",
+      "hṛdā manīṣā manasābhikḷpto ya etad vidur amṛtās te bhavanti"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "3.14",
+     "l": [
+      "sahasraśīrṣā puruṣaḥ sahasrākṣaḥ sahasrapāt",
+      "sa bhūmiṃ viśvato vṛtvā atyatiṣṭhad daśāṅgulam"
+     ]
+    },
+    {
+     "id": "v15",
+     "ref": "3.15",
+     "l": [
+      "puruṣa evedaṃ sarvaṃ yad bhūtaṃ yac ca bhavyam",
+      "utāmṛtatvasyeśāno yad annenātirohati"
+     ]
+    },
+    {
+     "id": "v16",
+     "ref": "3.16",
+     "l": [
+      "sarvataḥpāṇipādaṃ tat sarvato'kṣiśiromukhaṃ",
+      "sarvataḥśrutimal loke sarvam āvṛtya tiṣṭhati"
+     ]
+    },
+    {
+     "id": "v17",
+     "ref": "3.17",
+     "l": [
+      "sarvendriyaguṇābhāsaṃ sarvendriyavivarjitaṃ",
+      "sarvasya prabhum īśānaṃ sarvasya śaraṇaṃ suhṛt"
+     ]
+    },
+    {
+     "id": "v18",
+     "ref": "3.18",
+     "l": [
+      "navadvāre pure dehī haṃso lelāyate bahiḥ",
+      "vaśī sarvasya lokasya sthāvarasya carasya ca"
+     ]
+    },
+    {
+     "id": "v19",
+     "ref": "3.19",
+     "l": [
+      "apāṇipādo javano grahītā paśyaty acakṣuḥ sa śṛṇoty akarṇaḥ",
+      "sa vetti vedyaṃ na ca tasyāsti vettā tam āhur agryaṃ puruṣaṃ mahāntam"
+     ]
+    },
+    {
+     "id": "v20",
+     "ref": "3.20",
+     "l": [
+      "aṇor aṇīyān mahato mahīyān ātmā guhāyāṃ nihito 'sya jantoḥ",
+      "tam akratuṃ paśyati vītaśoko dhātuprasādān mahimānam īśam"
+     ]
+    },
+    {
+     "id": "v21",
+     "ref": "3.21",
+     "l": [
+      "vedāham etam ajaraṃ purāṇaṃ sarvātmānaṃ sarvagataṃ vibhutvāt",
+      "janmanirodhaṃ pravadanti yasya brahmavādino hi pravadanti nityam"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "4.1",
+     "l": [
+      "ya eko 'varṇo bahudhā śaktiyogād varṇān anekān nihitārtho dadhāti",
+      "vi caiti cānte viśvam ādau sa devaḥ sa no buddhyā śubhayā saṃyunaktu"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "4.2",
+     "l": [
+      "tad evāgnis tad ādityas tad vāyus tad u candramāḥ",
+      "tad eva śukraṃ tad brahma tad āpas tat prajāpatiḥ"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "4.3",
+     "l": [
+      "tvaṃ strī tvaṃ pumān asi tvaṃ kumāra uta vā kumārī",
+      "tvaṃ jīrṇo daṇḍena vañcasi tvaṃ jāto bhavasi viśvatomukhaḥ"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "4.4",
+     "l": [
+      "nīlaḥ pataṅgo harito lohitākṣas taḍidgarbha ṛtavaḥ samudrāḥ",
+      "anādimāṃs tvaṃ vibhutvena vartase yato jātāni bhuvanāni viśvā"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "4.5",
+     "l": [
+      "ajām ekāṃ lohitaśuklakṛṣṇāṃ bahvīḥ prajāḥ sṛjamānāṃ sarūpāḥ",
+      "ajo hy eko juṣamāṇo 'nuśete jahāty enāṃ bhuktabhogām ajo 'nyaḥ"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "4.6",
+     "l": [
+      "dvā suparṇā sayujā sakhāyā samānaṃ vṛkṣaṃ pariṣasvajāte",
+      "tayor anyaḥ pippalaṃ svādv atty anaśnann anyo abhicākaśīti"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "4.7",
+     "l": [
+      "samāne vṛkṣe puruṣo nimagno anīśayā śocati muhyamānaḥ",
+      "juṣṭaṃ yadā paśyaty anyam īśaṃ asya mahimānam iti vītaśokaḥ"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "4.8",
+     "l": [
+      "ṛco akṣare parame vyoman yasmin devā adhi viśve niṣedhuḥ",
+      "yas tan na veda kim ṛcā kariṣyati ya it tad vidus ta ime samāsate"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "4.9",
+     "l": [
+      "chandāṃsi yajñāḥ kratavo vratāni bhūtaṃ bhavyaṃ yac ca vedā vadanti",
+      "asmān māyī sṛjate viśvam etat tasmiṃś cānyo māyayā saṃniruddhaḥ"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "4.10",
+     "l": [
+      "māyāṃ tu prakṛtiṃ vidyān māyinaṃ tu maheśvaraṃ",
+      "tasyāvayavabhūtais tu vyāptaṃ sarvaṃ idaṃ jagat"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "4.11",
+     "l": [
+      "yo yoniṃ-yonim adhitiṣṭhaty eko yasminn idaṃ saṃ ca vi caiti sarvam",
+      "tam īśānaṃ varadaṃ devam īḍyaṃ nicāyyemāṃ śāntim atyantam eti"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "4.12",
+     "l": [
+      "yo devānāṃ prabhavaś codbhavaś ca viśvādhiko rudro maharṣiḥ",
+      "hiraṇyagarbhaṃ paśyata jāyamānaṃ sa no buddhyā śubhayā saṃyunaktu"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "4.13",
+     "l": [
+      "yo devānām adhipo yasmiṃl lokā adhiśritāḥ",
+      "ya īśe asya dvipadaś catuṣpadaḥ kasmai devāya haviṣā vidhema"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "4.14",
+     "l": [
+      "sūkṣmātisūkṣmaṃ kalilasya madhye viśvasya sraṣṭāram anekarūpaṃ",
+      "viśvasyaikaṃ pariveṣṭitāraṃ jñātvā śivaṃ śāntim atyantam eti"
+     ]
+    },
+    {
+     "id": "v15",
+     "ref": "4.15",
+     "l": [
+      "sa eva kāle bhuvanasya goptā viśvādhipaḥ sarvabhūteṣu gūḍhaḥ",
+      "yasmin yuktā brahmarṣayo devatāś ca tam evaṃ jñātvā mṛtyupāśāṃś chinatti"
+     ]
+    },
+    {
+     "id": "v16",
+     "ref": "4.16",
+     "l": [
+      "ghṛtāt paraṃ maṇḍam ivātisūkṣmaṃ jñātvā śivaṃ sarvabhūteṣu gūḍhaṃ",
+      "viśvasyaikaṃ pariveṣṭitāraṃ jñātvā devaṃ mucyate sarvapāśaiḥ"
+     ]
+    },
+    {
+     "id": "v17",
+     "ref": "4.17",
+     "l": [
+      "eṣa devo viśvakarmā mahātmā sadā janānāṃ hṛdaye saṃniviṣṭaḥ",
+      "hṛdā manīṣā manasābhikḷpto ya etad vidur amṛtās te bhavanti"
+     ]
+    },
+    {
+     "id": "v18",
+     "ref": "4.18",
+     "l": [
+      "yadātamas tan na divā na rātrir na san na cāsac chiva eva kevalaḥ",
+      "tad akṣaraṃ tat savitur vareṇyaṃ prajñā ca tasmāt prasṛtā purāṇī"
+     ]
+    },
+    {
+     "id": "v19",
+     "ref": "4.19",
+     "l": [
+      "nainam ūrdhvaṃ na tiryañcaṃ na madhye parijagrabhat",
+      "na tasya pratimā asti yasya nāma mahad yaśaḥ"
+     ]
+    },
+    {
+     "id": "v20",
+     "ref": "4.20",
+     "l": [
+      "na saṃdṛśe tiṣṭhati rūpam asya na cakṣuṣā paśyati kaścanainaṃ",
+      "hṛdā hṛdisthaṃ manasā ya enam evaṃ vidur amṛtās te bhavanti"
+     ]
+    },
+    {
+     "id": "v21",
+     "ref": "4.21",
+     "l": [
+      "ajāta ity evaṃ kaścid bhīruḥ prapadyate",
+      "rudra yat dakṣiṇaṃ mukham tena māṃ pāhi nityam"
+     ]
+    },
+    {
+     "id": "v22",
+     "ref": "4.22",
+     "l": [
+      "mā nas toke tanaye mā na āyuṣi mā no goṣu mā no aśveṣu rīriṣaḥ",
+      "vīrān mā no rudra bhāmito vadhīr haviṣmantaḥ sadam it tvā havāmahe"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "5.1",
+     "l": [
+      "dve akṣare brahmapare tv anante vidyāvidye nihite yatra gūḍhe",
+      "kṣaraṃ tv avidyā hy amṛtaṃ tu vidyā vidyāvidye īśate yas tu so 'nyaḥ"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "5.2",
+     "l": [
+      "yo yoniṃ yonim adhitiṣṭhaty eko viśvāni rūpāṇi yonīś ca sarvāḥ",
+      "ṛṣiṃ prasūtaṃ kapilaṃ yas tam agre jñānair bibharti jāyamānaṃ ca paśyet"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "5.3",
+     "l": [
+      "ekaikaṃ jālaṃ bahudhā vikurvann asmin kṣetre saṃharaty eṣa devaḥ",
+      "bhūyaḥ sṛṣṭvā patayas tatheśaḥ sarvādhipatyaṃ kurute mahātmā"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "5.4",
+     "l": [
+      "sarvā diśa ūrdhvam adhaś ca tiryak prakāśayan bhrājate yad vānaḍvān",
+      "evaṃ sa devo bhagavān vareṇyo yonisvabhāvān adhitiṣṭhaty ekaḥ"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "5.5",
+     "l": [
+      "yac ca svabhāvaṃ pacati viśvayoniḥ pācyāṃś ca sarvān pariṇāmayed yaḥ",
+      "sarvam etad viśvam adhitiṣṭhaty eko guṇāṃś ca sarvān viniyojayed yaḥ"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "5.6",
+     "l": [
+      "tad vedaguhyopaniṣatsu gūḍhaṃ tad brahmā vedate brahmayoniṃ",
+      "ye pūrvaṃ devā ṛṣayaś ca tad vidus te tanmayā amṛtā vai babhūvuḥ"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "5.7",
+     "l": [
+      "guṇānvayo yaḥ phalakarmakartā kṛtasya tasyaiva sa copabhoktā",
+      "sa viśvarūpas triguṇas trivartmā prāṇādhipaḥ saṃcarati svakarmabhiḥ"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "5.8",
+     "l": [
+      "aṅguṣṭhamātro ravitulyarūpaḥ saṃkalpāhaṃkārasamanvito yaḥ",
+      "buddher guṇenātmaguṇena caiva ārāgramātro hy avaro 'pi dṛṣṭaḥ"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "5.9",
+     "l": [
+      "vālāgraśatabhāgasya śatadhā kalpitasya ca",
+      "bhāgo jīvaḥ sa vijñeyaḥ sa cānantyāya kalpate"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "5.10",
+     "l": [
+      "naiva strī na pumān eṣa na caivāyaṃ napuṃsakaḥ",
+      "yad yac charīram ādatte tena tena sa yujyate"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "5.11",
+     "l": [
+      "saṃkalpanasparśanadṛṣṭimohair grāsāmbuvṛṣṭyā cātmavivṛddhijanma",
+      "karmānugāny anukramena dehī sthāneṣu rūpāṇy abhisaṃprapadyate"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "5.12",
+     "l": [
+      "sthūlāni sūkṣmāṇi bahūni caiva rūpāṇi dehī svaguṇair vṛṇoti",
+      "kriyāguṇair ātmaguṇaiś ca teṣāṃ saṃyogahetur aparo 'pi dṛṣṭaḥ"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "5.13",
+     "l": [
+      "anādyanantaṃ kalilasya madhye viśvasya sraṣṭāram anekarūpaṃ",
+      "viśvasyaikaṃ pariveṣṭitāraṃ jñātvā devaṃ mucyate sarvapāśaiḥ"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "5.14",
+     "l": [
+      "bhāvagrāhyam anīḍākhyaṃ bhāvābhāvakaraṃ śivaṃ",
+      "kalāsargakaraṃ devaṃ ye vidus te jahus tanum"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "verses": [
+    {
+     "id": "v1",
+     "ref": "6.1",
+     "l": [
+      "svabhāvam eke kavayo vadanti kālaṃ tathānye parimuhyamānāḥ",
+      "devasyaiṣa mahimā tu loke yenedaṃ bhrāmyate brahmacakram"
+     ]
+    },
+    {
+     "id": "v2",
+     "ref": "6.2",
+     "l": [
+      "yenāvṛtaṃ nityam idaṃ hi sarvaṃ jñaḥ kālakālo guṇī sarvavidyaḥ",
+      "teneśitaṃ karma vivartate ha pṛthivyāptejo'nilakhāni cintyam"
+     ]
+    },
+    {
+     "id": "v3",
+     "ref": "6.3",
+     "l": [
+      "tat karma kṛtvā vinivartya bhūyas tattvasya tattvena sametya yogam",
+      "ekena dvābhyāṃ tribhir aṣṭabhir vā kālena caivātmaguṇaiś ca sūkṣmaiḥ"
+     ]
+    },
+    {
+     "id": "v4",
+     "ref": "6.4",
+     "l": [
+      "ārabhya karmāṇi guṇānvitāni bhāvāṃś ca sarvān viniyojayed yaḥ",
+      "teṣām abhāve kṛtakarmanāśaḥ karmakṣaye yāti sa tattvato 'nyaḥ"
+     ]
+    },
+    {
+     "id": "v5",
+     "ref": "6.5",
+     "l": [
+      "ādiḥ sa saṃyoganimittahetuḥ paras trikālād akalo 'pi dṛṣṭaḥ",
+      "taṃ viśvarūpaṃ bhavabhūtam īḍyaṃ devaṃ svacittastham upāsya pūrvam"
+     ]
+    },
+    {
+     "id": "v6",
+     "ref": "6.6",
+     "l": [
+      "sa vṛkṣakālākṛtibhiḥ paro 'nyo yasmāt prapañcaḥ parivartate 'yaṃ",
+      "dharmāvahaṃ pāpanudaṃ bhageśaṃ jñātvātmastham amṛtaṃ viśvadhāma"
+     ]
+    },
+    {
+     "id": "v7",
+     "ref": "6.7",
+     "l": [
+      "tam īśvarāṇāṃ paramaṃ maheśvaraṃ taṃ devatānāṃ paramaṃ ca daivataṃ",
+      "patiṃ patīnāṃ paramaṃ parastād vidāma devaṃ bhuvaneśam īḍyam"
+     ]
+    },
+    {
+     "id": "v8",
+     "ref": "6.8",
+     "l": [
+      "na tasya kāryaṃ karaṇaṃ ca vidyate na tatsamaś cābhyadhikaś ca dṛśyate",
+      "parāsya śaktir vividhaiva śrūyate svābhāvikī jñānabalakriyā ca"
+     ]
+    },
+    {
+     "id": "v9",
+     "ref": "6.9",
+     "l": [
+      "na tasya kaścit patir asti loke na ceśitā naiva ca tasya liṅgaṃ",
+      "sa kāraṇaṃ karaṇādhipādhipo na cāsya kaścij janitā na cādhipaḥ"
+     ]
+    },
+    {
+     "id": "v10",
+     "ref": "6.10",
+     "l": [
+      "yas tantunābha iva tantubhiḥ pradhānajaiḥ svabhāvataḥ",
+      "deva ekaḥ svam āvṛṇoti sa no dadhād brahmāpyayam"
+     ]
+    },
+    {
+     "id": "v11",
+     "ref": "6.11",
+     "l": [
+      "eko devaḥ sarvabhūteṣu gūḍhaḥ sarvavyāpī sarvabhūtāntarātmā",
+      "karmādhyakṣaḥ sarvabhūtādhivāsaḥ sākṣī cetā kevalo nirguṇaś ca"
+     ]
+    },
+    {
+     "id": "v12",
+     "ref": "6.12",
+     "l": [
+      "eko vaśī niṣkriyāṇāṃ bahūṇām ekaṃ bījaṃ bahudhā yaḥ karoti",
+      "tam ātmasthaṃ ye 'nupaśyanti dhīrās teṣāṃ sukhaṃ śāśvataṃ netareṣāṃ"
+     ]
+    },
+    {
+     "id": "v13",
+     "ref": "6.13",
+     "l": [
+      "nityo nityānāṃ cetanaś cetanānām eko bahūnāṃ yo vidadhāti kāmān",
+      "tat kāraṇaṃ sāṃkhyayogādhigamyaṃ jñātvā devaṃ mucyate sarvapāśaiḥ"
+     ]
+    },
+    {
+     "id": "v14",
+     "ref": "6.14",
+     "l": [
+      "na tatra sūryo bhāti na candratārakaṃ nemā vidyuto bhānti kuto 'yam agniḥ",
+      "tam eva bhāntam anubhāti sarvaṃ tasya bhāsā sarvam idaṃ vibhāti"
+     ]
+    },
+    {
+     "id": "v15",
+     "ref": "6.15",
+     "l": [
+      "eko haṃso bhuvanasyāsya madhye sa evāgniḥ salile saṃniviṣṭaḥ",
+      "tam eva viditvāti mṛtyum eti nānyaḥ panthā vidyate 'yanāya"
+     ]
+    },
+    {
+     "id": "v16",
+     "ref": "6.16",
+     "l": [
+      "sa viśvakṛd viśvavid ātmayonir jñaḥ kālakālo guṇī sarvavidyaḥ",
+      "pradhānakṣetrajñapatir guṇeśaḥ saṃsāramokṣasthitibandhahetuḥ"
+     ]
+    },
+    {
+     "id": "v17",
+     "ref": "6.17",
+     "l": [
+      "sa tanmayo hy amṛta īśasaṃstho jñaḥ sarvago bhuvanasyāsya goptā",
+      "sa īśe asya jagato nityam eva nānyo hetur vidyata īśanāya"
+     ]
+    },
+    {
+     "id": "v18",
+     "ref": "6.18",
+     "l": [
+      "yo brahmāṇaṃ vidadhāti pūrvaṃ yo vai vedāṃś ca prahiṇoti tasmai",
+      "taṃ ha devam ātmabuddhiprakāśaṃ mumukṣur vai śaraṇam ahaṃ prapadye"
+     ]
+    },
+    {
+     "id": "v19",
+     "ref": "6.19",
+     "l": [
+      "niṣkalaṃ niṣkriyaṃ śāntaṃ niravadyaṃ nirañjanam",
+      "amṛtasya paraṃ setuṃ dagdhendhanam ivānalam"
+     ]
+    },
+    {
+     "id": "v20",
+     "ref": "6.20",
+     "l": [
+      "yadā carmavad ākāśaṃ veṣṭayiṣyanti mānavāḥ",
+      "tadā devam avijñāya duḥkhasyānto bhaviṣyati"
+     ]
+    },
+    {
+     "id": "v21",
+     "ref": "6.21",
+     "l": [
+      "tapaḥprabhāvād devaprasādāt brahma ha śvetāśvataro 'tha vidvān",
+      "atyāśramibhyaḥ paramaṃ pavitraṃ provāca samyag ṛṣisaṅghajuṣṭam"
+     ]
+    },
+    {
+     "id": "v22",
+     "ref": "6.22",
+     "l": [
+      "vedānte paramaṃ guhyaṃ purākalpe pracoditam",
+      "nāpraśāntāya dātavyaṃ nāputrāyāśiṣyāya vā punaḥ"
+     ]
+    },
+    {
+     "id": "v23",
+     "ref": "6.23",
+     "l": [
+      "yasya deve parā bhaktir yathā deve tathā gurau",
+      "tasyaite kathitā hy arthāḥ prakāśante mahātmanaḥ prakāśante mahātmanaḥ"
+     ]
+    }
+   ]
+  }
+ ]
+}

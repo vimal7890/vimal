@@ -1695,6 +1695,69 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
     }
 }
 
+/* ---- The Upaniṣads reader ----------------------------------------------------
+   As the Bhāgavata reader, with Śaṅkara's commentary under a passage, full width,
+   when it is ticked, and a heading where a khaṇḍa, brāhmaṇa or anuvāka begins. */
+
+.up-sec {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-strong);
+    font-size: 1.05rem;
+    font-weight: 400;
+    scroll-margin-top: 16px;
+}
+
+.bv-bh {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    padding: 10px 14px;
+    border-left: 2px solid var(--line);
+}
+
+.bv-bh p + p,
+.up-intro p + p {
+    margin-top: 8px;
+}
+
+.bh-h {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.up-intro {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+    padding: 10px 14px;
+    border-left: 2px solid var(--line);
+}
+
+.up-facts {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.up-list .veda {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+body:has(#show-bh:not(:checked)) [data-show="bh"] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .bv-bh {
+        padding: 8px 0 8px 10px;
+    }
+}
+
 /* ---- Attributions ----------------------------------------------------------- */
 
 .toc ul {
