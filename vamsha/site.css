@@ -1743,6 +1743,11 @@ body:has(#show-en:not(:checked)) [data-show="en"] {
         grid-template-columns: minmax(0, 1fr);
         padding: 6px 0;
     }
+
+    /* Stacked on a phone, all three lines are centred alike. */
+    .bv-body {
+        text-align: center;
+    }
 }
 
 /* ---- The Upaniṣads reader ----------------------------------------------------
