@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
 import { workLines } from "./anvaya-texts.mjs";
-import { crumbs, readerBar } from "./reader.mjs";
+import { crumbs, englishRuns, readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -48,9 +48,11 @@ export function loadTexts() {
         works: works.map((w) => {
             const enFile = path.join(dataDir, "en", `${w.key}.json`);
             const en = fs.existsSync(enFile) ? JSON.parse(fs.readFileSync(enFile, "utf8")).chapters : {};
+            // {verse id: text}, or passages [{v: [first id, last id], en}] where the translator runs verses together
             const chapters = read(`${w.key}.json`).chapters.map((c) => ({ ...c, en: en[c.id] || null }));
             for (const [id, verses] of Object.entries(en)) {
                 const c = chapters.find((x) => x.id === id);
+                if (c && Array.isArray(verses)) continue; // englishRuns() checks these
                 const stray = c ? Object.keys(verses).filter((v) => !c.verses.some((x) => x.id === v)) : [id];
                 if (stray.length) throw new Error(`data/texts/en/${w.key}.json: not in the Sanskrit: ${c ? `${id} ` : ""}${stray.join(", ")}`);
             }
@@ -132,10 +134,15 @@ export function textsPages({ esc, seoLines, headerLines }) {
             const file = fileOf(w, c);
             const prev = w.chapters[i - 1], next = w.chapters[i + 1];
             const anvaya = loadAnvaya("texts", `${w.key}/${c.id}`, c.verses.map((v) => ({ id: v.id, l: workLines(v) })));
-            const verses = c.verses.map((v) => {
-                const t = c.en && c.en[v.id];
+            const english = Array.isArray(c.en) ? c.en : c.verses.filter((v) => c.en?.[v.id]).map((v) => ({ v: [v.id, v.id], en: c.en[v.id] }));
+            const both = (v) => {
                 const sp = v.sp ? `<p class="speaker" lang="sa" data-show="sa">${esc(deva(v.sp))}</p><p class="speaker" lang="sa-Latn" data-show="iast">${esc(v.sp)}</p>` : "";
-                return `<div class="bv${w.unit ? " prose" : ""}" id="${v.id}"><p class="bv-n"><a href="#${v.id}">${esc(vRef(w, c, v))}</a></p><div class="bv-body"><div class="bv-sa">${sp}<p class="sloka" lang="sa" data-show="sa">${sanskrit(v).map(esc).join("<br>")}</p><p class="iast" lang="sa-Latn" data-show="iast">${roman(v).map(esc).join("<br>")}</p></div>${t ? `<div class="bv-en" data-show="en"><p>${esc(t)}</p></div>` : ""}</div>${anvaya ? `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[v.id], esc)}</div>` : ""}</div>`;
+                return `${sp}<p class="sloka" lang="sa" data-show="sa">${sanskrit(v).map(esc).join("<br>")}</p><p class="iast" lang="sa-Latn" data-show="iast">${roman(v).map(esc).join("<br>")}</p>`;
+            };
+            const verses = englishRuns(c.verses.map((v) => v.id), english, `${w.en} ${c.ref}`).map(({ from, to, en }) => {
+                const run = c.verses.slice(from, to + 1), [v] = run, one = run.length === 1;
+                const n = one ? vRef(w, c, v) : `${vRef(w, c, v)}–${run[run.length - 1].v}`;
+                return `<div class="bv${w.unit ? " prose" : ""}"${one ? ` id="${v.id}"` : ""}><p class="bv-n"><a href="#${v.id}">${esc(n)}</a></p><div class="bv-body"><div class="bv-sa">${one ? both(v) : run.map((x) => `<div class="bv-part" id="${x.id}" data-n="${esc(vRef(w, c, x))}">${both(x)}</div>`).join("")}</div>${en ? `<div class="bv-en" data-show="en"><p>${esc(en)}</p></div>` : ""}</div>${anvaya ? run.map((x) => `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[x.id], esc)}</div>`).join("") : ""}</div>`;
             }).join("\n");
             const title = w.single ? w.en : `${w.en} ${chRef(w, c)}`;
             const what = w.single ? "" : `${chLabel(w, c)}: `;
@@ -161,7 +168,7 @@ ${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}${anvaya ? `<p class="lic">$
 </article>
 </main>`;
             pages[file] = page(file, {
-                title: `${title} · Indology 101`,
+                title: `${title} · Hindu Library`,
                 description: w.single
                     ? `${w.en}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${c.en ? ", with an English translation" : ""}. ${w.about}`
                     : `${w.en}, ${chLabel(w, c)}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${c.en ? ", with an English translation" : ""}. It begins: ${short(c.verses[0].l[0], 80)}.`,
@@ -187,7 +194,7 @@ ${p.list.map(item).join("\n")}
         const toc = headed && parts.length > 2 ? `<nav class="tx-parts" aria-label="Parts"><ul>${parts.map((p) => `<li><a href="#p${p.id.replace(/\W+/g, "-")}">${esc(p.name)}</a></li>`).join("")}</ul></nav>\n` : "";
         const file = `texts/${w.key}/index.html`;
         pages[file] = page(file, {
-            title: `${w.en} · Indology 101`,
+            title: `${w.en} · Hindu Library`,
             description: `${w.en}, ${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${w.done ? " with an English translation" : ""}. ${w.about}`,
             body: `<main class="page chapter-page tx-contents">
 ${crumbs([["../index.html", "All Texts"]])}
@@ -221,11 +228,11 @@ ${items.join("\n")}
         }).join("\n");
         const total = works.length + OWN.length;
         pages["texts/index.html"] = page("texts/index.html", {
-            title: "All Texts · Indology 101",
-            description: `Every text that can be read on Indology 101, ${total} of them: the Vedas, epics, Purāṇas, law-books, sūtras of the six schools, Tantras, hymns, poems and the Arthaśāstra and Kāma Sūtra, in Sanskrit and transliteration.`,
+            title: "All Texts · Hindu Library",
+            description: `Every text that can be read in the Hindu Library, ${total} of them: the Vedas, epics, Purāṇas, law-books, sūtras of the six schools, Tantras, hymns, poems and the Arthaśāstra and Kāma Sūtra, in Sanskrit and transliteration.`,
             body: `<main class="page gita-index tx-index">
 <h1>All Texts <span class="name-sa" lang="sa">सर्वे ग्रन्थाः</span></h1>
-<p class="lede">Every text that can be read here, ${total} in all, each in its own script with a transliteration. Those marked “in English” have a translation too; the others are still to come. The <a href="../works.html">Corpus</a> says what each kind of text is and lists those that are not here yet.</p>
+<p class="lede">Every text that can be read here, ${total} in all, each in its own script with a transliteration. Those marked “in English” have a translation too; the others are still to come.</p>
 <nav class="tx-parts" aria-label="Kinds of text"><ul>${shelves.map((s) => `<li><a href="#t-${s.id}">${esc(s.en)}</a></li>`).join("")}</ul></nav>
 ${blocks}
 <section class="intros" aria-labelledby="h-about">
@@ -249,11 +256,12 @@ export function textsCredits({ esc }) {
     ]);
 }
 
-/** Rows for the site search: one per work and one per chapter ("x"). A work on one
+/** Rows for the site search: one per text with a reader of its own ("w"), and for the
+ *  others one per work and one per chapter ("x"). A work on one
  *  page is marked "one", so that "yoga 5" can find its verse. */
 export function textsSearchRows() {
-    return loadTexts().works.flatMap((w) => [
+    return [...OWN.map((w) => ["w", w.en, w.sa, "", w.about, w.href, ""]), ...loadTexts().works.flatMap((w) => [
         ["x", w.en, w.sa, "", w.about, `texts/${w.key}/index.html`, w.single ? "one" : ""],
         ...(w.single ? [] : w.chapters.map((c) => ["x", `${w.en} ${chRef(w, c)}`, "", "", short(c.title ? `${c.title}: ${c.verses[0].l[0]}` : c.verses[0].l[0], 90), fileOf(w, c), ""])),
-    ]);
+    ])];
 }

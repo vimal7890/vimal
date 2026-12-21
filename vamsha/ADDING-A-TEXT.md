@@ -78,7 +78,7 @@ Use the tradition's own name in the reader's heading and in "Choose what to show
    `gita.mjs` (a page per verse), with `readerBar` and `reader.js`; wire it into
    `build.mjs`, the All Texts menu, the home page's cards, `OWN` in `scripts/texts.mjs`
    and the link check in `.github/workflows/site-quality.yml`. Either way: a box in "Choose
-   what to show" for each layer, search rows, and the work in `works.json`.
+   what to show" for each layer, and search rows.
 4. **English**: to `tools/translation/STYLE-bhagavata.md`, or a guide of its own; checked
    with `check.mjs` and added with a merge script that refuses verses that do not match. For
    a work in the catalogue it goes in `data/texts/en/<key>.json`.

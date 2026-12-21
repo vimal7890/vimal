@@ -1,6 +1,6 @@
 ---
 name: add-text
-description: Add a text to Indology 101 (vamsha/), or more of one, with every layer. Use whenever Vimal asks to add, import, include or finish any scripture, work, chapter or book (Sanskrit, Prakrit, Tamil or other) in the readers or the Corpus, even if he names only the text or only one layer of it.
+description: Add a text to the Hindu Library (vamsha/), or more of one, with every layer. Use whenever Vimal asks to add, import, include or finish any scripture, work, chapter or book (Sanskrit, Prakrit, Tamil or other) in the readers, even if he names only the text or only one layer of it.
 ---
 
 Read `vamsha/ADDING-A-TEXT.md` in full and follow it. In short: a request for a text is a

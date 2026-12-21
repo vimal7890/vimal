@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## What this is
 
-Indology 101: the corpus and family trees of Hinduism, by Vimal Vivegananda. It is a
+Hindu Library: the texts and family trees of Hinduism, by Vimal Vivegananda. It is a
 site of its own inside the vimal.my repository (vimal7890/vimal), in the
 `vamsha/` folder, and GitHub Pages serves it at https://vimal.my/vamsha/ with
 the rest of vimal.my. It has its own build, styles, header and sitemap;
@@ -26,7 +26,7 @@ node vamsha/tools/tests/run.cjs         # browser tests, about a minute (needs P
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, All Texts, Family Trees, Directory, Kali Yuga, then the search
+reads All Texts, Family Trees, Kali Yuga, then the search
 glass. The texts with a reader of their own hang under All Texts for a pointer or
 the keyboard, and are the home page's cards; a new one is added to both, and to
 `OWN` in `scripts/texts.mjs`. Pages
@@ -88,13 +88,14 @@ the site should behave differently, change the test in the same commit.
   person the child is drawn under; `before` marks a child born before the
   mother's marriage; `go` points to the tree where someone's own family is drawn.
   The `_about` key in the file explains every field.
-- `data/works.json`: the catalogue, in sections and groups. `people` links a
-  work to people by role.
+- `data/works.json`: the works that people of the trees composed, told or heard,
+  which their pages list. Vimal had the Corpus page (a catalogue of the scriptures)
+  and the Directory (an A to Z of the people) removed on 21 December 2026, and the
+  site, then called Indology 101, renamed Hindu Library.
 - `scripts/build.mjs`: the build. Validates the data (unknown ids, two
   fathers or mothers for anyone, people in no tree, missing sources), works out
   everyone's parents, spouses and children from the trees, and writes the trees,
-  the catalogue and the directory into the pages between `<!-- trees -->`,
-  `<!-- works -->` and `<!-- people -->` markers. It also stamps the
+  into family-trees.html between `<!-- trees -->` markers. It also stamps the
   `seo` and `header` blocks on every page, and writes the readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
@@ -258,19 +259,14 @@ the site should behave differently, change the test in the same commit.
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
   pages that show them carry their licence line.
-- `people.html`: the directory. Its search matches names with or without
-  accents, in the usual English spelling (Krishna, Shiva) and, when nothing
-  matches, one letter off. It lists names and notes only: each name links to the
-  person's own page, which has the family and sources. The entries carry those too,
-  hidden, because the trees' panel borrows them.
 - `people/<id>.html` (generated, do not edit): a page for every person, from
   `data/people.json` and the trees: the note, an infobox (picture,
   parents, marriages, children, brothers and sisters, teachers, pupils, abode,
   trees), works and sources, and A to Z paging. Every link to a person (trees,
-  directory, works, search) goes there; in the trees a click still opens the
+  works, search) goes there; in the trees a click still opens the
   panel, whose last link opens the page.
 - `data/lives.json` (optional, keyed by person id): what a page adds beyond
-  the directory. `image` {file, w, h, alt, title, artist, date, licence,
+  people.json. `image` {file, w, h, alt, title, artist, date, licence,
   source}: only a freely licensed picture, kept in `people-images/` as WebP,
   credited on the page and in attributions.html. `abode` [{place, src}] and
   `life` [{text, src}]: each claim cited like `src` in people.json, and only
@@ -297,7 +293,7 @@ the site should behave differently, change the test in the same commit.
   underline (`.field`, `.with-glass` for a search field), and buttons and
   button-like links (pagers, letters, contents, the trees' index) are plain
   words with no outline; boxes are kept for content only.
-- `trees.js`: zoom, the details panel (it borrows entries from people.html),
+- `trees.js`: zoom, the details panel (it takes them from the person's page),
   the name finder, and lighting up a person linked to by `#t-`, `#c-` or `#l-`.
 - `kali-yuga.html`: the timer, with its own inline styles and script; see the
   comments in it. Its language switcher (English, Sanskrit, Tamil) uses each

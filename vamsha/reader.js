@@ -51,7 +51,7 @@
         } else if (!jump.hasAttribute('data-verses')) {
             // no list given: the verses on the page, by the number each one shows
             select.add(new Option('–', '', true, true));
-            [].forEach.call(document.querySelectorAll('.bv'), function (v) { select.add(new Option(v.querySelector('.bv-n').textContent, v.id)); });
+            [].forEach.call(document.querySelectorAll('.bv[id], .bv-part'), function (v) { select.add(new Option(v.dataset.n || v.querySelector('.bv-n').textContent, v.id)); });
             select.addEventListener('change', function () { if (select.value) location.hash = select.value; });
         } else {
             // every verse on this page: "anchor:number anchor:number …"

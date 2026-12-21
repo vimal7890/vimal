@@ -99,7 +99,7 @@ const PAGES = {
     // The timer moved into Vaṃśa (vamsha/, a site of its own with its own
     // build); this page only redirects old links there.
     "kali-yuga-timer.html": {
-        description: "The Kali Yuga timer has moved to Vaṃśa, at vimal.my/vamsha/kali-yuga.",
+        description: "The Kali Yuga timer has moved to the Hindu Library, at vimal.my/vamsha/kali-yuga.",
         ogType: "website",
         standalone: true,
         noindex: true,
