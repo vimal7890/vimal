@@ -1,4 +1,4 @@
-# Indology 101
+# Hindu Library
 
 The works and family trees of Hinduism: the scriptures and how they fit
 together, the families of the Mahābhārata and the Rāmāyaṇa, and a live
@@ -10,9 +10,8 @@ teachers who hand a text down. The site follows both.
 ## Pages
 
 - `index.html`: home
-- `works.html`: the catalogue of the scriptures
 - `family-trees.html`: six trees, from the beginnings of the two royal lines to the families of the epics
-- `people.html`: the directory, with parents, marriages, children, works and sources for everyone in the trees
+- `people/`: a page for everyone in the trees, with parents, marriages, children, works and sources (generated)
 - `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
 - `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition, with M. N. Dutt's English (generated)
@@ -26,10 +25,10 @@ teachers who hand a text down. The site follows both.
 
 ## Building
 
-Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
-the directory and the readers are generated from `data/`:
+Plain HTML, CSS and JavaScript, no dependencies. The trees, the
+people's pages and the readers are generated from `data/`:
 
-Indology 101 lives in the `vamsha/` folder of the vimal.my repository and is served
+The Hindu Library lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:
 
 ```bash
@@ -42,8 +41,8 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at http://127.0.0.1:812
 
 The family lines come from Kisari Mohan Ganguli's translation of the
 Mahābhārata and Ralph T. H. Griffith's translation of the Rāmāyaṇa, both in
-the public domain, with the Bhāgavata Purāṇa for Kṛṣṇa's family. See the
-sources section of the directory. The Rāmāyaṇa reader's Sanskrit is GRETIL's
+the public domain, with the Bhāgavata Purāṇa for Kṛṣṇa's family. See
+[Attributions](attributions.html). The Rāmāyaṇa reader's Sanskrit is GRETIL's
 e-text of the Baroda critical edition, whose numbering differs in places from
 Griffith's.
 

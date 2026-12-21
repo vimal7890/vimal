@@ -167,7 +167,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}${ch.anvaya ? `
 </article>
 </main>`;
         pages[file] = page(file, {
-            title: `Bhāgavata Purāṇa ${b}.${c} · Indology 101`,
+            title: `Bhāgavata Purāṇa ${b}.${c} · Hindu Library`,
             description: `Bhāgavata Purāṇa, book ${b}, chapter ${c}: all ${ch.verses.length} verses in Sanskrit and transliteration${en ? ", with an English translation" : ""}, and the chapter chanted aloud.${firstEn ? ` “${firstEn.length > 120 ? firstEn.slice(0, 120).replace(/\s\S*$/, "") + "…" : firstEn}”` : ""}`,
             body,
             bodyClass: "reader-page",
@@ -197,7 +197,7 @@ ${items}
 <nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 </main>`;
         pages[file] = page(file, {
-            title: `Bhāgavata Purāṇa, book ${b} · Indology 101`,
+            title: `Bhāgavata Purāṇa, book ${b} · Hindu Library`,
             description: `Book ${b} of the Bhāgavata Purāṇa: its ${bk.chapters.length} chapters in Sanskrit and transliteration${done ? ", with an English translation" : ""}, each chanted aloud.`,
             body,
         });
@@ -223,7 +223,7 @@ ${cards}
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {
-            title: "Bhāgavata Purāṇa · Indology 101",
+            title: "Bhāgavata Purāṇa · Hindu Library",
             description: `The Bhāgavata Purāṇa chapter by chapter: all ${num(total)} verses in Sanskrit and transliteration, an English translation, and every chapter chanted aloud.`,
             body,
         });

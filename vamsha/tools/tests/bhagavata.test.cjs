@@ -63,8 +63,8 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('the Kali Yuga Tracker\'s verse links to 12.2.33', await p.evaluate(() => document.querySelector('cite[data-l="en"] a').getAttribute('href') === 'bhagavata/12/2.html#v33'));
     await p.goto(V + 'people/krishna.html');
     ok('a person\'s Bhāgavata sources link to the chapter', await p.evaluate(() => [...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '../bhagavata/10/3.html')));
-    await p.goto(V + 'works.html');
-    ok('the Corpus links to the reader', await p.evaluate(() => [...document.querySelectorAll('#bhagavata a')].some((a) => a.getAttribute('href') === 'bhagavata/index.html')));
+    await p.goto(V + 'people/shuka.html');
+    ok('Śuka\'s page links to the Bhāgavata, which he told', await p.evaluate(() => document.querySelector('section[aria-labelledby="works-h"] a').getAttribute('href') === '../bhagavata/index.html'));
     // search
     await p.goto(V + 'index.html');
     await p.click('.search-open'); await p.fill('#sd-q', '12.2.33'); await p.waitForFunction(() => !document.querySelector('#sd-list').hidden);

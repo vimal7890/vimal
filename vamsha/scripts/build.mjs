@@ -6,8 +6,6 @@
  *   <!-- seo:start/end -->      every page: description, canonical, Open Graph
  *   <!-- header:start/end -->   every page: the name, the tagline and the menu
  *   <!-- trees:start/end -->    family-trees.html: every tree
- *   <!-- works:start/end -->    works.html: the catalogue
- *   <!-- people:start/end -->   people.html: the directory of people
  *   <!-- notes:start/end -->    attributions.html: where the notes on the text are
  *
  * It also writes the readers: the Bhagavad Gītā (gita/**, from data/gita/*.json;
@@ -41,7 +39,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 
 /* ---- Site ------------------------------------------------------------------ */
 
-const SITE_NAME = "Indology 101";
+const SITE_NAME = "Hindu Library";
 // Where the site is served. GitHub Pages serves page.html at /page as well.
 const SITE_URL = "https://vimal.my/vamsha";
 const THEME = "#ffffff";
@@ -49,37 +47,27 @@ const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {
     "index.html": {
-        title: "Indology 101: the corpus and family trees of Hinduism",
+        title: "Hindu Library: the texts and family trees of Hinduism",
         description: "The scriptures of Hinduism and the family trees of its epics: the Kurus of the Mahābhārata, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, with sources for every line.",
     },
-    "works.html": {
-        title: "Corpus · Indology 101",
-        description: "The scriptures of Hinduism, from the four Vedas and the Upaniṣads to the epics, the eighteen Purāṇas, the six schools and the Tamil hymns, with who composed, recited and heard each.",
-        nav: "works.html",
-    },
     "family-trees.html": {
-        title: "Family Trees · Indology 101",
+        title: "Family Trees · Hindu Library",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and Pāṇḍavas, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, Sītā's kings of Videha, and Vyāsa's line, each sourced chapter by chapter.",
         nav: "family-trees.html",
     },
-    "people.html": {
-        title: "Directory · Indology 101",
-        description: "Everyone in the family trees, from Brahmā to Janamejaya: parents, marriages, children, the works linked to them, and the chapters that say so.",
-        nav: "people.html",
-    },
     "kali-yuga.html": {
-        title: "Kali Yuga Tracker · Indology 101",
+        title: "Kali Yuga Tracker · Hindu Library",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
     },
     "search.html": {
-        title: "Search · Indology 101",
-        description: "Search Indology 101: the people of the family trees, the works of the corpus, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.",
+        title: "Search · Hindu Library",
+        description: "Search the Hindu Library: the people of the family trees, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.",
         nav: "search.html",
     },
     "attributions.html": {
-        title: "Attributions · Indology 101",
-        description: "Where everything on Indology 101 comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts, and the recordings.",
+        title: "Attributions · Hindu Library",
+        description: "Where everything in the Hindu Library comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts, and the recordings.",
         nav: "attributions.html",
     },
 };
@@ -89,7 +77,6 @@ const PAGES = {
  *  no pointer to hover. Attributions is
  *  linked from the home page and from every text's own credits. */
 const NAV = [
-    { href: "works.html", label: "Corpus" },
     {
         href: "texts/index.html",
         label: "All Texts",
@@ -103,24 +90,19 @@ const NAV = [
         ],
     },
     { href: "family-trees.html", label: "Family Trees" },
-    { href: "people.html", label: "Directory" },
     { href: "kali-yuga.html", label: "Kali Yuga" },
 ];
 
 /* How citations are written in the data, and how they read on the page. */
-const SOURCES = {
-    MBh: { name: "Mahābhārata", about: "Kisari Mohan Ganguli's English translation (1883–1896): book and section, as numbered there.", href: "https://archive.org/details/TheMahabharataOfKrishna-dwaipayanaVyasa" },
-    VR: { name: "Rāmāyaṇa", about: "Vālmīki's Rāmāyaṇa in Ralph T. H. Griffith's verse translation (1870–1874): book and canto. Griffith covers Book 7 in summary only. The numbers are his, from the vulgate; the Rāmāyaṇa reader follows the critical edition, whose sarga and verse numbers differ in places.", href: "https://archive.org/details/thermyanofvlmkit24869gut" },
-    BhP: { name: "Bhāgavata Purāṇa", about: "Book, chapter and verse, as numbered in GRETIL's Sanskrit text; each links to the chapter in this site's reader." },
-};
+const SOURCES = { MBh: { name: "Mahābhārata" }, VR: { name: "Rāmāyaṇa" }, BhP: { name: "Bhāgavata Purāṇa" } };
 
 /* ---- Data -------------------------------------------------------------------- */
 
 const people = read("data/people.json");
 delete people._about;
 const { trees } = read("data/trees.json");
-const { sections } = read("data/works.json");
-/* data/lives.json: what a person's own page adds to the directory: an image with
+const { works } = read("data/works.json");
+/* data/lives.json: what a person's own page adds to people.json: an image with
    its credit, abodes and a longer life, each with sources (see its _about). */
 const lives = fs.existsSync(path.join(root, "data/lives.json")) ? read("data/lives.json") : {};
 delete lives._about;
@@ -238,11 +220,12 @@ for (const tree of trees) {
 
 // The works: who composed, told or heard each one.
 const workIds = new Set();
-for (const s of sections) for (const g of s.groups) for (const w of g.works) {
+for (const w of works) {
     if (workIds.has(w.id)) fail(`Work id ${w.id} is used twice`);
     workIds.add(w.id);
-    if (!w.en || !(w.sa || w.ta)) fail(`Work ${w.id}: needs en and sa or ta`);
-    for (const r of w.people || []) for (const id of r.p) { person(id, `work ${w.id}`); R(id).works.push({ work: w, role: r.r }); }
+    if (!w.en || !w.people?.length) fail(`Work ${w.id}: needs en and people`);
+    if (w.href && !fs.existsSync(path.join(root, w.href))) fail(`Work ${w.id}: there is no ${w.href}`);
+    for (const r of w.people) for (const id of r.p) { person(id, `work ${w.id}`); R(id).works.push({ work: w, role: r.r }); }
 }
 
 for (const [id, r] of Object.entries(rel)) {
@@ -268,7 +251,7 @@ const elsewhere = (id, here) => {
     return t ? tree(t) : null;
 };
 
-// How a role in works.json reads from the person's side, in the who's who.
+// How a role in works.json reads from the person's side, on their page.
 const ROLE = {
     "Composed by": "composed it",
     "First sung by": "first sang it",
@@ -285,6 +268,9 @@ const ROLE = {
     "Hymn 10.95 is a dialogue of": "hymn 10.95 is his dialogue with Urvaśī",
     "Bādarāyaṇa, by tradition": "as Bādarāyaṇa, by tradition",
 };
+
+/** A work as a person's entry names it, linked if it can be read here. */
+const workHTML = (w, role, up = "") => `${w.href ? `<a href="${up}${w.href}">${esc(w.en)}</a>` : esc(w.en)} <span class="role">(${esc(ROLE[role] || role)})</span>`;
 
 const tree = (id) => trees.find((t) => t.id === id);
 const nameHTML = (id) => esc(people[id]?.en ?? id);
@@ -406,8 +392,6 @@ function treesHTML() {
     return [index, ...blocks, namesList()];
 }
 
-/* ---- The who's who ---------------------------------------------------------- */
-
 function parentsLine(id, up = "") {
     const whoLink = (x) => whoLinkUp(x, up);
     const r = rel[id];
@@ -424,108 +408,6 @@ function parentsLine(id, up = "") {
     if (l) s += `; ${whoLink(l)}'s ${kid.toLowerCase()} by law`;
     if (r.born === "found") s = `Found by ${whoLink(f || m)}, and raised as his daughter`;
     return s;
-}
-
-function whoEntry(id) {
-    const p = people[id], r = R(id);
-    const rows = [];
-    const add = (dt, list) => list.length && rows.push(`<dt>${dt}</dt><dd>${list.join(", ")}</dd>`);
-    const pl = parentsLine(id);
-    if (pl) rows.push(`<dt>Parents</dt><dd>${pl}</dd>`);
-    add("Married", [...r.spouses].map((x) => whoLink(x)));
-    add("Children", [...r.children].map((x) => whoLink(x)));
-    add("Teacher", [...r.teachers].map((x) => whoLink(x)));
-    add("Pupils", [...r.pupils].map((x) => whoLink(x)));
-    add("Works", r.works.map(({ work, role }) => `<a href="works.html#${work.id}">${esc(work.full || work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span>`));
-    add("In the trees", [...r.trees].map(([t, anchor]) => `<a href="family-trees.html#${anchor}">${esc(tree(t).title)}</a>`));
-    add("Sources", (p.src || []).map((c) => citeHTML(c)));
-    return (
-        `<article class="who" id="p-${id}">` +
-        `<h3><a href="people/${id}.html">${esc(p.en)}</a>${p.kind === "group" ? "" : ` <span lang="sa">${esc(p.sa)}</span>`}</h3>` +
-        (p.aka?.length ? `<p class="aka">Also called ${plural(p.aka.map(esc), "or")}</p>` : "") +
-        (p.note ? `<p>${esc(p.note)}</p>` : "") +
-        `<dl>${rows.join("")}</dl></article>`
-    );
-}
-
-function peopleHTML() {
-    const ids = Object.keys(people).sort((a, b) => sortKey(people[a]).localeCompare(sortKey(people[b])) || a.localeCompare(b));
-    const byLetter = new Map();
-    for (const id of ids) {
-        const letter = sortKey(people[id])[0].toUpperCase();
-        if (!byLetter.has(letter)) byLetter.set(letter, []);
-        byLetter.get(letter).push(id);
-    }
-    const letters = `<nav class="letters" aria-label="By letter"><ul>${[...byLetter.keys()].map((l) => `<li><a href="#letter-${l}">${l}</a></li>`).join("")}</ul></nav>`;
-    const groups = [...byLetter].map(
-        ([l, list]) => `<section class="letter" id="letter-${l}" aria-labelledby="letter-${l}-h"><h2 id="letter-${l}-h">${l}</h2>${list.map(whoEntry).join("")}</section>`
-    );
-    const sources =
-        `<section class="sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2>` +
-        `<p>Every line in the trees comes from the texts below, and each person's sources are listed with them. Where the texts disagree, the trees follow the chapter cited and say so.</p><dl>` +
-        Object.values(SOURCES)
-            .map((s) => `<dt>${esc(s.name)}</dt><dd>${esc(s.about)}${s.href ? ` <a href="${s.href}" target="_blank" rel="noopener noreferrer">Read it on the Internet Archive</a>.` : ""}</dd>`)
-            .join("") +
-        `</dl></section>`;
-    return [letters, ...groups, sources];
-}
-
-/* ---- The works -------------------------------------------------------------- */
-
-function workArticle(w) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
-    const facts = [w.gloss && `‘${esc(w.gloss)}’`, w.size && esc(w.size)].filter(Boolean).join(" · ");
-    const who = (w.people || [])
-        .map((r, i) => (i && r.r === "to" ? " " : i ? " · " : "") + `${esc(r.r)} ${plural(r.p.map((id) => whoLink(id)))}`)
-        .join("");
-    const see = (w.see || []).map((s) => `<a href="${esc(s.href)}">${esc(s.text)}</a>`).join(" · ");
-    return (
-        `<article class="work" id="${w.id}"><h4>${esc(w.en)} ${name}</h4>` +
-        (facts ? `<p class="facts">${facts}</p>` : "") +
-        (w.about ? `<p>${esc(w.about)}</p>` : "") +
-        (w.parts ? `<p class="parts">${esc(w.parts)}</p>` : "") +
-        (who ? `<p class="by">${who}</p>` : "") +
-        (see ? `<p class="see">${see}</p>` : "") +
-        `</article>`
-    );
-}
-
-function workRow(w, head) {
-    const name = w.sa ? `<span lang="sa">${esc(w.sa)}</span>` : w.ta ? `<span lang="ta">${esc(w.ta)}</span>` : "";
-    const second = w.veda ?? w.verses ?? "";
-    const about = esc(w.about || "") + (w.ref ? ` <a href="#${w.ref}">More above</a>` : "") + (w.see || []).map((s) => ` <a href="${esc(s.href)}">${esc(s.text)}</a>`).join("");
-    return `<tr id="${w.id}"><th scope="row">${esc(w.en)} ${name}</th><td>${esc(second)}</td><td>${about}</td></tr>`;
-}
-
-function worksHTML() {
-    const toc = `<nav class="shelves" aria-label="The kinds of work"><ul>${sections
-        .map((s) => `<li><a href="#s-${s.id}"><b>${esc(s.en)}</b> <span>${esc(s.gloss)}</span></a></li>`)
-        .join("")}</ul></nav>`;
-    const blocks = sections.map((s) => {
-        const name = s.sa ? `<span lang="sa">${esc(s.sa)}</span>` : s.ta ? `<span lang="ta">${esc(s.ta)}</span>` : "";
-        const groups = s.groups.map((g) => {
-            const title = g.title ? `<h3>${esc(g.title)}</h3>` : "";
-            if (g.compact) {
-                return (
-                    title +
-                    `<div class="table-wrap"><table class="list"><thead><tr>${g.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
-                    g.works.map((w) => workRow(w, g.head)).join("") +
-                    `</tbody></table></div>`
-                );
-            }
-            const more = g.see ? `<p class="see">Also: ${g.see.map((x) => `<a href="${esc(x.href)}">${esc(x.text)}</a>`).join(" · ")}</p>` : "";
-            return title + `<div class="works">${g.works.map(workArticle).join("")}</div>` + more;
-        });
-        return (
-            `<section class="shelf" id="s-${s.id}" aria-labelledby="s-${s.id}-h">` +
-            `<h2 id="s-${s.id}-h">${esc(s.en)} ${name} <span class="gloss">${esc(s.gloss)}</span></h2>` +
-            `<p class="intro">${esc(s.intro)}</p>` +
-            (s.see ? `<p class="see">${s.see.map((x) => `<a href="${esc(x.href)}">${esc(x.text)}</a>`).join(" · ")}</p>` : "") +
-            groups.join("") +
-            `</section>`
-        );
-    });
-    return [toc, ...blocks];
 }
 
 /* ---- Shared blocks ------------------------------------------------------------ */
@@ -617,15 +499,15 @@ function personPage(id, order) {
         ? `<section aria-labelledby="life-h"><h2 id="life-h">Life</h2>${life.life.map((para) => `<p>${esc(para.text)} <span class="src">(${para.src.map((c) => citeHTML(c, up)).join("; ")})</span></p>`).join("")}</section>`
         : "";
     const works = r.works.length
-        ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li><a href="${up}works.html#${work.id}">${esc(work.full || work.en)}</a> <span class="role">(${esc(ROLE[role] || role)})</span></li>`).join("")}</ul></section>`
+        ? `<section aria-labelledby="works-h"><h2 id="works-h">Works</h2><ul>${r.works.map(({ work, role }) => `<li>${workHTML(work, role, up)}</li>`).join("")}</ul></section>`
         : "";
-    // every citation on the page: the directory's, then those of the life and abodes
+    // every citation on the page: people.json's, then those of the life and abodes
     const allSrc = [...new Set([...(p.src || []), ...(life.life || []).flatMap((x) => x.src), ...(life.abode || []).flatMap((x) => x.src)])];
-    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${citeHTML(c, up)}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
+    const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${citeHTML(c, up)}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}attributions.html#family">Attributions</a>.</p></section>`;
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
-    const title = `${p.en} · Indology 101`;
+    const title = `${p.en} · Hindu Library`;
     const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
     return [
         `<!DOCTYPE html>`,
@@ -639,9 +521,9 @@ function personPage(id, order) {
         ind(seoLines(file, title, description), 4),
         `</head>`,
         `<body>`,
-        ind(headerLines(file, "people.html"), 4),
+        ind(headerLines(file, "family-trees.html"), 4),
         `<main class="page person">`,
-        `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}people.html">Directory</a></nav>`,
+        `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}family-trees.html">Family Trees</a></nav>`,
         // the name first, then (in the markup) the infobox, so on a phone the picture and
         // facts come straight after the name; on a wide screen the infobox sits on the right
         `<header class="person-head">`,
@@ -678,8 +560,6 @@ for (const [id, l] of Object.entries(lives)) {
 
 const generated = {
     "family-trees.html": { trees: treesHTML() },
-    "works.html": { works: worksHTML() },
-    "people.html": { people: peopleHTML() },
     "attributions.html": { texts: textsCredits({ esc }), notes: notesIndex(esc, COMMENTARIES) },
 };
 checkNotes({ chapters: bhagavataNotes(), commentaries: gitaNotes() }).forEach((m) => fail(`notes on the text: ${m}`));
@@ -742,20 +622,11 @@ for (const [dir, made] of [["gita", gita], ["bhagavata", bhagavata], ["ramayana"
     }
 }
 
-/* The site search's index: one row per person, work, tree, Gītā chapter and verse,
+/* The site search's index: one row per person, tree, Gītā chapter and verse,
    and page — [kind, name, Devanagari, other names, description, url, more words]. */
 const searchRows = [];
 for (const [id, p] of Object.entries(people)) {
     searchRows.push(["p", p.en, p.sa || "", (p.aka || []).join("; "), p.note || "", `people/${id}.html`, ""]);
-}
-const workRows = (list) => {
-    for (const w of list || []) {
-        if (w && w.id && w.en) searchRows.push(["w", w.full || w.en, w.sa || w.ta || "", "", [w.gloss && `‘${w.gloss}’`, w.about].filter(Boolean).join(" "), `works.html#${w.id}`, w.parts || ""]);
-    }
-};
-for (const sec of sections) {
-    workRows(sec.works);
-    for (const g of sec.groups || []) workRows(g.works);
 }
 for (const t of trees) searchRows.push(["t", `Family tree: ${t.title}`, "", "", t.intro || "", `family-trees.html#tree-${t.id}`, ""]);
 searchRows.push(...gitaSearchRows());
@@ -766,9 +637,9 @@ searchRows.push(...harivamshaSearchRows());
 searchRows.push(...upanisadSearchRows());
 searchRows.push(...textsSearchRows());
 for (const [file, page] of Object.entries(PAGES)) {
-    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Indology 101$/, ""), "", "", page.description, file, ""]);
+    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Hindu Library$/, ""), "", "", page.description, file, ""]);
 }
-const searchJSON = JSON.stringify({ about: "Indology 101's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
+const searchJSON = JSON.stringify({ about: "The Hindu Library's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
 const searchPath = path.join(root, "search.json");
 if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== searchJSON) {
     changed++;
@@ -795,7 +666,7 @@ if (errors.length) {
 const count = Object.keys(people).length;
 console.log(
     checkMode
-        ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} works.`
-        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages, ${Object.keys(bhagavata).length} Bhāgavata pages, ${Object.keys(ramayana).length} Rāmāyaṇa pages, ${Object.keys(rigveda).length} Ṛgveda pages, ${Object.keys(harivamsha).length} Harivaṃśa pages, ${Object.keys(upanisad).length} Upaniṣad pages, ${Object.keys(texts).length} pages of other texts and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} works.`
+        ? `Check complete: ${changed} file(s) out of date; ${count} people, ${trees.length} trees, ${workIds.size} linked works.`
+        : `Built ${Object.keys(PAGES).length} pages, ${Object.keys(gita).length} Gītā pages, ${Object.keys(bhagavata).length} Bhāgavata pages, ${Object.keys(ramayana).length} Rāmāyaṇa pages, ${Object.keys(rigveda).length} Ṛgveda pages, ${Object.keys(harivamsha).length} Harivaṃśa pages, ${Object.keys(upanisad).length} Upaniṣad pages, ${Object.keys(texts).length} pages of other texts and ${Object.keys(personPages).length} person pages; ${changed} file(s) updated; ${count} people, ${trees.length} trees, ${workIds.size} linked works.`
 );
 if (checkMode && changed) process.exit(1);

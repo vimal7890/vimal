@@ -1,4 +1,4 @@
-/* Indology 101's search: the magnifying glass at the end of the menu on every page,
+/* The Hindu Library's search: the magnifying glass at the end of the menu on every page,
    which opens the search panel (so do / and Ctrl+K or ⌘K), and the results on
    search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or
@@ -9,8 +9,8 @@
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', x: 'Other texts', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', x: 'Text', g: 'Page' };
+    var KINDS = { p: 'People', w: 'Texts', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', x: 'Other texts', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Text', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', x: 'Text', g: 'Page' };
     var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, x: 10, g: 11 };
 
     /* ---- reading names the forgiving way ---- */

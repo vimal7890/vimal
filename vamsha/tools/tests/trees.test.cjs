@@ -1,4 +1,4 @@
-/* The family trees and the directory, on a wide screen and on phones. */
+/* The family trees, on a wide screen and on phones. */
 const { suite, sleep } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
@@ -6,7 +6,7 @@ suite(async ({ browser, ok, watch, V }) => {
         const ctx = await browser.newContext({ viewport: { width: w, height: h } });
         const errors = await watch(ctx);
         const page = await ctx.newPage();
-        for (const f of ['index.html', 'works.html', 'family-trees.html', 'people.html', 'kali-yuga.html']) {
+        for (const f of ['index.html', 'family-trees.html', 'kali-yuga.html']) {
             await page.goto(V + f, { waitUntil: 'load' });
             const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
             ok(`${w}px ${f}: no sideways scroll of the page`, over <= 0, 'overflow ' + over);
@@ -56,15 +56,10 @@ suite(async ({ browser, ok, watch, V }) => {
         const fit = await page.evaluate(() => { const s = document.querySelector('#tree-kurus .scroll'), t = document.querySelector('#tree-kurus .tree'); return { z: getComputedStyle(t).getPropertyValue('--zoom'), over: s.scrollWidth - s.clientWidth }; });
         ok(`${w}px trees: Fit shrinks the Kurus to the frame`, fit.over <= 2, JSON.stringify(fit));
         }
-        // arriving with a hash from the who's who
+        // arriving with a hash from a person's page
         await page.goto(V + 'family-trees.html#c-kurus-draupadi', { waitUntil: 'load' });
         await sleep(900);
         ok(`${w}px trees: arriving at #c-kurus-draupadi lights her chip`, await page.evaluate(() => document.getElementById('c-kurus-draupadi').classList.contains('lit')));
-        // who's who filter
-        await page.goto(V + 'people.html', { waitUntil: 'load' });
-        await page.fill('#filter', 'krsna');
-        const shown = await page.evaluate(() => [...document.querySelectorAll('.who')].filter((e) => !e.hidden).map((e) => e.id));
-        ok(`${w}px people: filtering "krsna" finds Kṛṣṇa (and Draupadī, also called Kṛṣṇā)`, shown.includes('p-krishna') && shown.length <= 4, shown.join(','));
         ok(`${w}px: no script errors`, errors.length === 0, errors.join(' / '));
         await ctx.close();
     }

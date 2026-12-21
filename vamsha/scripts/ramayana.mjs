@@ -141,7 +141,7 @@ ${verses}
 </article>
 </main>`;
         pages[file] = page(file, {
-            title: `Rāmāyaṇa ${k}.${s.n} · Indology 101`,
+            title: `Rāmāyaṇa ${k}.${s.n} · Hindu Library`,
             description: `Rāmāyaṇa ${k}.${s.n}: kāṇḍa ${k} (${kd.en}), sarga ${s.n}, all ${verseCount(s.verses.length)} in Sanskrit, transliteration and English.${s.runs[0].en ? ` ${short(s.runs[0].en, 80)}` : ""}`,
             body,
             bodyClass: "reader-page",
@@ -169,7 +169,7 @@ ${items}
 <nav class="pager" aria-label="Kāṇḍas">${prevK}${nextK}</nav>
 </main>`;
         pages[file] = page(file, {
-            title: `Rāmāyaṇa, kāṇḍa ${k}: ${kd.en} · Indology 101`,
+            title: `Rāmāyaṇa, kāṇḍa ${k}: ${kd.en} · Hindu Library`,
             description: `Kāṇḍa ${k} of the Rāmāyaṇa, ${kd.en}: its ${kd.sargas.length} sargas and ${num(count)} verses in Sanskrit, transliteration and English.`,
             body,
         });
@@ -193,7 +193,7 @@ ${cards}
 </section>
 </main>`;
         pages["ramayana/index.html"] = page("ramayana/index.html", {
-            title: "Rāmāyaṇa · Indology 101",
+            title: "Rāmāyaṇa · Hindu Library",
             description: `The Rāmāyaṇa of Vālmīki, sarga by sarga: all ${num(total)} verses in ${allSargas.length} sargas across seven kāṇḍas, in Sanskrit from the critical edition, transliteration and M. N. Dutt’s English.`,
             body,
         });
