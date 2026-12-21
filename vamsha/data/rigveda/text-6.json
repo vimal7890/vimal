@@ -1,0 +1,6497 @@
+{
+ "_about": "Ṛgveda-Saṃhitā, maṇḍala 6: IAST with GRETIL's Vedic accent marks retained. Data entry by Barend A. Van Nooten and Gary B. Holland, revised by Detlef Eichler; CC BY-NC-SA 4.0. Written by scripts/import-rigveda.mjs; no mends.",
+ "mandala": 6,
+ "suktas": [
+  {
+   "n": 1,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tvaṁ hy a̍gne pratha̱mo ma̱notā̱syā dhi̱yo abha̍vo dasma̱ hotā̍ |",
+      "tvaṁ sī̍ṁ vṛṣann akṛṇor du̱ṣṭarī̍tu̱ saho̱ viśva̍smai̱ saha̍se̱ saha̍dhyai ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "adhā̱ hotā̱ ny a̍sīdo̱ yajī̍yān i̱ḻas pa̱da i̱ṣaya̱nn īḍya̱ḥ san |",
+      "taṁ tvā̱ nara̍ḥ pratha̱maṁ de̍va̱yanto̍ ma̱ho rā̱ye ci̱taya̍nto̱ anu̍ gman ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vṛ̱teva̱ yanta̍m ba̱hubhi̍r vasa̱vyai̱3̱̍s tve ra̱yiṁ jā̍gṛ̱vāṁso̱ anu̍ gman |",
+      "ruśa̍ntam a̱gniṁ da̍rśa̱tam bṛ̱hanta̍ṁ va̱pāva̍ntaṁ vi̱śvahā̍ dīdi̱vāṁsa̍m ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "pa̱daṁ de̱vasya̱ nama̍sā̱ vyanta̍ḥ śrava̱syava̱ḥ śrava̍ āpa̱nn amṛ̍ktam |",
+      "nāmā̍ni cid dadhire ya̱jñiyā̍ni bha̱drāyā̍ṁ te raṇayanta̱ saṁdṛ̍ṣṭau ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tvāṁ va̍rdhanti kṣi̱taya̍ḥ pṛthi̱vyāṁ tvāṁ rāya̍ u̱bhayā̍so̱ janā̍nām |",
+      "tvaṁ trā̱tā ta̍raṇe̱ cetyo̍ bhūḥ pi̱tā mā̱tā sada̱m in mānu̍ṣāṇām ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa̱pa̱ryeṇya̱ḥ sa pri̱yo vi̱kṣv a1̱̍gnir hotā̍ ma̱ndro ni ṣa̍sādā̱ yajī̍yān |",
+      "taṁ tvā̍ va̱yaṁ dama̱ ā dī̍di̱vāṁsa̱m upa̍ jñu̱bādho̱ nama̍sā sadema ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "taṁ tvā̍ va̱yaṁ su̱dhyo̱3̱̍ navya̍m agne sumnā̱yava̍ īmahe deva̱yanta̍ḥ |",
+      "tvaṁ viśo̍ anayo̱ dīdyā̍no di̱vo a̍gne bṛha̱tā ro̍ca̱nena̍ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "vi̱śāṁ ka̱viṁ vi̱śpati̱ṁ śaśva̍tīnāṁ ni̱tośa̍naṁ vṛṣa̱bhaṁ ca̍rṣaṇī̱nām |",
+      "pretī̍ṣaṇim i̱ṣaya̍ntam pāva̱kaṁ rāja̍ntam a̱gniṁ ya̍ja̱taṁ ra̍yī̱ṇām ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "so a̍gna īje śaśa̱me ca̱ marto̱ yas ta̱ āna̍ṭ sa̱midhā̍ ha̱vyadā̍tim |",
+      "ya āhu̍ti̱m pari̱ vedā̱ namo̍bhi̱r viśvet sa vā̱mā da̍dhate̱ tvota̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "a̱smā u̍ te̱ mahi̍ ma̱he vi̍dhema̱ namo̍bhir agne sa̱midho̱ta ha̱vyaiḥ |",
+      "vedī̍ sūno sahaso gī̱rbhir u̱kthair ā te̍ bha̱drāyā̍ṁ suma̱tau ya̍tema ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā yas ta̱tantha̱ roda̍sī̱ vi bhā̱sā śravo̍bhiś ca śrava̱sya1̱̍s taru̍traḥ |",
+      "bṛ̱hadbhi̱r vājai̱ḥ sthavi̍rebhir a̱sme re̱vadbhi̍r agne vita̱raṁ vi bhā̍hi ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "nṛ̱vad va̍so̱ sada̱m id dhe̍hy a̱sme bhūri̍ to̱kāya̱ tana̍yāya pa̱śvaḥ |",
+      "pū̱rvīr iṣo̍ bṛha̱tīr ā̱re-a̍ghā a̱sme bha̱drā sau̍śrava̱sāni̍ santu ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "pu̱rūṇy a̍gne puru̱dhā tvā̱yā vasū̍ni rājan va̱sutā̍ te aśyām |",
+      "pu̱rūṇi̱ hi tve pu̍ruvāra̱ santy agne̱ vasu̍ vidha̱te rāja̍ni̱ tve ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tvaṁ hi kṣaita̍va̱d yaśo 'gne̍ mi̱tro na patya̍se |",
+      "tvaṁ vi̍carṣaṇe̱ śravo̱ vaso̍ pu̱ṣṭiṁ na pu̍ṣyasi ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvāṁ hi ṣmā̍ carṣa̱ṇayo̍ ya̱jñebhi̍r gī̱rbhir īḻa̍te |",
+      "tvāṁ vā̱jī yā̍ty avṛ̱ko ra̍ja̱stūr vi̱śvaca̍rṣaṇiḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa̱joṣa̍s tvā di̱vo naro̍ ya̱jñasya̍ ke̱tum i̍ndhate |",
+      "yad dha̱ sya mānu̍ṣo̱ jana̍ḥ sumnā̱yur ju̱hve a̍dhva̱re ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ṛdha̱d yas te̍ su̱dāna̍ve dhi̱yā marta̍ḥ śa̱śama̍te |",
+      "ū̱tī ṣa bṛ̍ha̱to di̱vo dvi̱ṣo aṁho̱ na ta̍rati ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa̱midhā̱ yas ta̱ āhu̍ti̱ṁ niśi̍ti̱m martyo̱ naśa̍t |",
+      "va̱yāva̍nta̱ṁ sa pu̍ṣyati̱ kṣaya̍m agne śa̱tāyu̍ṣam ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tve̱ṣas te̍ dhū̱ma ṛ̍ṇvati di̱vi ṣañ chu̱kra āta̍taḥ |",
+      "sūro̱ na hi dyu̱tā tvaṁ kṛ̱pā pā̍vaka̱ roca̍se ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "adhā̱ hi vi̱kṣv īḍyo 'si̍ pri̱yo no̱ ati̍thiḥ |",
+      "ra̱ṇvaḥ pu̱rī̍va̱ jūrya̍ḥ sū̱nur na tra̍ya̱yāyya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "kratvā̱ hi droṇe̍ a̱jyase 'gne̍ vā̱jī na kṛtvya̍ḥ |",
+      "pari̍jmeva sva̱dhā gayo 'tyo̱ na hvā̱ryaḥ śiśu̍ḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "tvaṁ tyā ci̱d acyu̱tāgne̍ pa̱śur na yava̍se |",
+      "dhāmā̍ ha̱ yat te̍ ajara̱ vanā̍ vṛ̱ścanti̱ śikva̍saḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "veṣi̱ hy a̍dhvarīya̱tām agne̱ hotā̱ dame̍ vi̱śām |",
+      "sa̱mṛdho̍ viśpate kṛṇu ju̱ṣasva̍ ha̱vyam a̍ṅgiraḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "acchā̍ no mitramaho deva de̱vān agne̱ voca̍ḥ suma̱tiṁ roda̍syoḥ |",
+      "vī̱hi sva̱stiṁ su̍kṣi̱tiṁ di̱vo nṝn dvi̱ṣo aṁhā̍ṁsi duri̱tā ta̍rema̱ tā ta̍rema̱ tavāva̍sā tarema ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "agne̱ sa kṣe̍ṣad ṛta̱pā ṛ̍te̱jā u̱ru jyoti̍r naśate deva̱yuṣ ṭe̍ |",
+      "yaṁ tvam mi̱treṇa̱ varu̍ṇaḥ sa̱joṣā̱ deva̱ pāsi̱ tyaja̍sā̱ marta̱m aṁha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ī̱je ya̱jñebhi̍ḥ śaśa̱me śamī̍bhir ṛ̱dhadvā̍rāyā̱gnaye̍ dadāśa |",
+      "e̱vā ca̱na taṁ ya̱śasā̱m aju̍ṣṭi̱r nāṁho̱ marta̍ṁ naśate̱ na pradṛ̍ptiḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sūro̱ na yasya̍ dṛśa̱tir a̍re̱pā bhī̱mā yad eti̍ śuca̱tas ta̱ ā dhīḥ |",
+      "heṣa̍svataḥ śu̱rudho̱ nāyam a̱ktoḥ kutrā̍ cid ra̱ṇvo va̍sa̱tir va̍ne̱jāḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ti̱gmaṁ ci̱d ema̱ mahi̱ varpo̍ asya̱ bhasa̱d aśvo̱ na ya̍masā̱na ā̱sā |",
+      "vi̱jeha̍mānaḥ para̱śur na ji̱hvāṁ dra̱vir na drā̍vayati̱ dāru̱ dhakṣa̍t ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa id aste̍va̱ prati̍ dhād asi̱ṣyañ chiśī̍ta̱ tejo 'ya̍so̱ na dhārā̍m |",
+      "ci̱tradhra̍jatir ara̱tir yo a̱ktor ver na dru̱ṣadvā̍ raghu̱patma̍jaṁhāḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa ī̍ṁ re̱bho na prati̍ vasta u̱srāḥ śo̱ciṣā̍ rārapīti mi̱trama̍hāḥ |",
+      "nakta̱ṁ ya ī̍m aru̱ṣo yo divā̱ nṝn ama̍rtyo aru̱ṣo yo divā̱ nṝn ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "di̱vo na yasya̍ vidha̱to navī̍no̱d vṛṣā̍ ru̱kṣa oṣa̍dhīṣu nūnot |",
+      "ghṛṇā̱ na yo dhraja̍sā̱ patma̍nā̱ yann ā roda̍sī̱ vasu̍nā̱ daṁ su̱patnī̍ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "dhāyo̍bhir vā̱ yo yujye̍bhir a̱rkair vi̱dyun na da̍vidyo̱t svebhi̱ḥ śuṣmai̍ḥ |",
+      "śardho̍ vā̱ yo ma̱rutā̍ṁ ta̱takṣa̍ ṛ̱bhur na tve̱ṣo ra̍bhasā̱no a̍dyaut ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yathā̍ hota̱r manu̍ṣo de̱vatā̍tā ya̱jñebhi̍ḥ sūno sahaso̱ yajā̍si |",
+      "e̱vā no̍ a̱dya sa̍ma̱nā sa̍mā̱nān u̱śann a̍gna uśa̱to ya̍kṣi de̱vān ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa no̍ vi̱bhāvā̍ ca̱kṣaṇi̱r na vasto̍r a̱gnir va̱ndāru̱ vedya̱ś cano̍ dhāt |",
+      "vi̱śvāyu̱r yo a̱mṛto̱ martye̍ṣūṣa̱rbhud bhūd ati̍thir jā̱tave̍dāḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "dyāvo̱ na yasya̍ pa̱naya̱nty abhva̱m bhāsā̍ṁsi vaste̱ sūryo̱ na śu̱kraḥ |",
+      "vi ya i̱noty a̱jara̍ḥ pāva̱ko 'śna̍sya cic chiśnathat pū̱rvyāṇi̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "va̱dmā hi sū̍no̱ asy a̍dma̱sadvā̍ ca̱kre a̱gnir ja̱nuṣājmānna̍m |",
+      "sa tvaṁ na̍ ūrjasana̱ ūrja̍ṁ dhā̱ rāje̍va jer avṛ̱ke kṣe̍ṣy a̱ntaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "niti̍kti̱ yo vā̍ra̱ṇam anna̱m atti̍ vā̱yur na rāṣṭry aty e̍ty a̱ktūn |",
+      "tu̱ryāma̱ yas ta̍ ā̱diśā̱m arā̍tī̱r atyo̱ na hruta̱ḥ pata̍taḥ pari̱hrut ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ā sūryo̱ na bhā̍nu̱madbhi̍r a̱rkair agne̍ ta̱tantha̱ roda̍sī̱ vi bhā̱sā |",
+      "ci̱tro na̍ya̱t pari̱ tamā̍ṁsy a̱ktaḥ śo̱ciṣā̱ patma̍nn auśi̱jo na dīya̍n ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "tvāṁ hi ma̱ndrata̍mam arkaśo̱kair va̍vṛ̱mahe̱ mahi̍ na̱ḥ śroṣy a̍gne |",
+      "indra̱ṁ na tvā̱ śava̍sā de̱vatā̍ vā̱yum pṛ̍ṇanti̱ rādha̍sā̱ nṛta̍māḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "nū no̍ agne 'vṛ̱kebhi̍ḥ sva̱sti veṣi̍ rā̱yaḥ pa̱thibhi̱ḥ parṣy aṁha̍ḥ |",
+      "tā sū̱ribhyo̍ gṛṇa̱te rā̍si su̱mnam made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "hu̱ve va̍ḥ sū̱nuṁ saha̍so̱ yuvā̍na̱m adro̍ghavācam ma̱tibhi̱r yavi̍ṣṭham |",
+      "ya inva̍ti̱ dravi̍ṇāni̱ prace̍tā vi̱śvavā̍rāṇi puru̱vāro̍ a̱dhruk ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tve vasū̍ni purvaṇīka hotar do̱ṣā vasto̱r eri̍re ya̱jñiyā̍saḥ |",
+      "kṣāme̍va̱ viśvā̱ bhuva̍nāni̱ yasmi̱n saṁ saubha̍gāni dadhi̱re pā̍va̱ke ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvaṁ vi̱kṣu pra̱diva̍ḥ sīda ā̱su kratvā̍ ra̱thīr a̍bhavo̱ vāryā̍ṇām |",
+      "ata̍ inoṣi vidha̱te ci̍kitvo̱ vy ā̍nu̱ṣag jā̍tavedo̱ vasū̍ni ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yo na̱ḥ sanu̍tyo abhi̱dāsa̍d agne̱ yo anta̍ro mitramaho vanu̱ṣyāt |",
+      "tam a̱jare̍bhi̱r vṛṣa̍bhi̱s tava̱ svais tapā̍ tapiṣṭha̱ tapa̍sā̱ tapa̍svān ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yas te̍ ya̱jñena̍ sa̱midhā̱ ya u̱kthair a̱rkebhi̍ḥ sūno sahaso̱ dadā̍śat |",
+      "sa martye̍ṣv amṛta̱ prace̍tā rā̱yā dyu̱mnena̱ śrava̍sā̱ vi bhā̍ti ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa tat kṛ̍dhīṣi̱tas tūya̍m agne̱ spṛdho̍ bādhasva̱ saha̍sā̱ saha̍svān |",
+      "yac cha̱syase̱ dyubhi̍r a̱kto vaco̍bhi̱s taj ju̍ṣasva jari̱tur ghoṣi̱ manma̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "a̱śyāma̱ taṁ kāma̍m agne̱ tavo̱tī a̱śyāma̍ ra̱yiṁ ra̍yivaḥ su̱vīra̍m |",
+      "a̱śyāma̱ vāja̍m a̱bhi vā̱jaya̍nto̱ 'śyāma̍ dyu̱mnam a̍jarā̱jara̍ṁ te ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "pra navya̍sā̱ saha̍saḥ sū̱num acchā̍ ya̱jñena̍ gā̱tum ava̍ i̱cchamā̍naḥ |",
+      "vṛ̱ścadva̍naṁ kṛ̱ṣṇayā̍ma̱ṁ ruśa̍ntaṁ vī̱tī hotā̍raṁ di̱vyaṁ ji̍gāti ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa śvi̍tā̱nas ta̍nya̱tū ro̍cana̱sthā a̱jare̍bhi̱r nāna̍dadbhi̱r yavi̍ṣṭhaḥ |",
+      "yaḥ pā̍va̱kaḥ pu̍ru̱tama̍ḥ pu̱rūṇi̍ pṛ̱thūny a̱gnir a̍nu̱yāti̱ bharva̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vi te̱ viṣva̱g vāta̍jūtāso agne̱ bhāmā̍saḥ śuce̱ śuca̍yaś caranti |",
+      "tu̱vi̱mra̱kṣāso̍ di̱vyā nava̍gvā̱ vanā̍ vananti dhṛṣa̱tā ru̱janta̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ye te̍ śu̱krāsa̱ḥ śuca̍yaḥ śuciṣma̱ḥ kṣāṁ vapa̍nti̱ viṣi̍tāso̱ aśvā̍ḥ |",
+      "adha̍ bhra̱mas ta̍ urvi̱yā vi bhā̍ti yā̱taya̍māno̱ adhi̱ sānu̱ pṛśne̍ḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "adha̍ ji̱hvā pā̍patīti̱ pra vṛṣṇo̍ goṣu̱yudho̱ nāśani̍ḥ sṛjā̱nā |",
+      "śūra̍syeva̱ prasi̍tiḥ kṣā̱tir a̱gner du̱rvartu̍r bhī̱mo da̍yate̱ vanā̍ni ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ā bhā̱nunā̱ pārthi̍vāni̱ jrayā̍ṁsi ma̱has to̱dasya̍ dhṛṣa̱tā ta̍tantha |",
+      "sa bā̍dha̱svāpa̍ bha̱yā saho̍bhi̱ḥ spṛdho̍ vanu̱ṣyan va̱nuṣo̱ ni jū̍rva ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "sa ci̍tra ci̱traṁ ci̱taya̍ntam a̱sme citra̍kṣatra ci̱trata̍maṁ vayo̱dhām |",
+      "ca̱ndraṁ ra̱yim pu̍ru̱vīra̍m bṛ̱hanta̱ṁ candra̍ ca̱ndrābhi̍r gṛṇa̱te yu̍vasva ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "mū̱rdhāna̍ṁ di̱vo a̍ra̱tim pṛ̍thi̱vyā vai̍śvāna̱ram ṛ̱ta ā jā̱tam a̱gnim |",
+      "ka̱viṁ sa̱mrāja̱m ati̍thi̱ṁ janā̍nām ā̱sann ā pātra̍ṁ janayanta de̱vāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "nābhi̍ṁ ya̱jñānā̱ṁ sada̍naṁ rayī̱ṇām ma̱hām ā̍hā̱vam a̱bhi saṁ na̍vanta |",
+      "vai̱śvā̱na̱raṁ ra̱thya̍m adhva̱rāṇā̍ṁ ya̱jñasya̍ ke̱tuṁ ja̍nayanta de̱vāḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvad vipro̍ jāyate vā̱jy a̍gne̱ tvad vī̱rāso̍ abhimāti̱ṣāha̍ḥ |",
+      "vaiśvā̍nara̱ tvam a̱smāsu̍ dhehi̱ vasū̍ni rājan spṛha̱yāyyā̍ṇi ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tvāṁ viśve̍ amṛta̱ jāya̍māna̱ṁ śiśu̱ṁ na de̱vā a̱bhi saṁ na̍vante |",
+      "tava̱ kratu̍bhir amṛta̱tvam ā̍ya̱n vaiśvā̍nara̱ yat pi̱tror adī̍deḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "vaiśvā̍nara̱ tava̱ tāni̍ vra̱tāni̍ ma̱hāny a̍gne̱ naki̱r ā da̍dharṣa |",
+      "yaj jāya̍mānaḥ pi̱tror u̱pasthe 'vi̍ndaḥ ke̱tuṁ va̱yune̱ṣv ahnā̍m ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "vai̱śvā̱na̱rasya̱ vimi̍tāni̱ cakṣa̍sā̱ sānū̍ni di̱vo a̱mṛta̍sya ke̱tunā̍ |",
+      "tasyed u̱ viśvā̱ bhuva̱nādhi̍ mū̱rdhani̍ va̱yā i̍va ruruhuḥ sa̱pta vi̱sruha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "vi yo rajā̱ṁsy ami̍mīta su̱kratu̍r vaiśvāna̱ro vi di̱vo ro̍ca̱nā ka̱viḥ |",
+      "pari̱ yo viśvā̱ bhuva̍nāni papra̱the 'da̍bdho go̱pā a̱mṛta̍sya rakṣi̱tā ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "pṛ̱kṣasya̱ vṛṣṇo̍ aru̱ṣasya̱ nū saha̱ḥ pra nu vo̍caṁ vi̱dathā̍ jā̱tave̍dasaḥ |",
+      "vai̱śvā̱na̱rāya̍ ma̱tir navya̍sī̱ śuci̱ḥ soma̍ iva pavate̱ cāru̍r a̱gnaye̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa jāya̍mānaḥ para̱me vyo̍mani vra̱tāny a̱gnir vra̍ta̱pā a̍rakṣata |",
+      "vy a1̱̍ntari̍kṣam amimīta su̱kratu̍r vaiśvāna̱ro ma̍hi̱nā nāka̍m aspṛśat ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vy a̍stabhnā̱d roda̍sī mi̱tro adbhu̍to 'nta̱rvāva̍d akṛṇo̱j jyoti̍ṣā̱ tama̍ḥ |",
+      "vi carma̍ṇīva dhi̱ṣaṇe̍ avartayad vaiśvāna̱ro viśva̍m adhatta̱ vṛṣṇya̍m ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱pām u̱pasthe̍ mahi̱ṣā a̍gṛbhṇata̱ viśo̱ rājā̍na̱m upa̍ tasthur ṛ̱gmiya̍m |",
+      "ā dū̱to a̱gnim a̍bharad vi̱vasva̍to vaiśvāna̱ram mā̍ta̱riśvā̍ parā̱vata̍ḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yu̱ge-yu̍ge vida̱thya̍ṁ gṛ̱ṇadbhyo 'gne̍ ra̱yiṁ ya̱śasa̍ṁ dhehi̱ navya̍sīm |",
+      "pa̱vyeva̍ rājann a̱ghaśa̍ṁsam ajara nī̱cā ni vṛ̍śca va̱nina̱ṁ na teja̍sā ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "a̱smāka̍m agne ma̱ghava̍tsu dhāra̱yānā̍mi kṣa̱tram a̱jara̍ṁ su̱vīrya̍m |",
+      "va̱yaṁ ja̍yema śa̱tina̍ṁ saha̱sriṇa̱ṁ vaiśvā̍nara̱ vāja̍m agne̱ tavo̱tibhi̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "ada̍bdhebhi̱s tava̍ go̱pābhi̍r iṣṭe̱ 'smāka̍m pāhi triṣadhastha sū̱rīn |",
+      "rakṣā̍ ca no da̱duṣā̱ṁ śardho̍ agne̱ vaiśvā̍nara̱ pra ca̍ tārī̱ḥ stavā̍naḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "aha̍ś ca kṛ̱ṣṇam aha̱r arju̍naṁ ca̱ vi va̍rtete̱ raja̍sī ve̱dyābhi̍ḥ |",
+      "vai̱śvā̱na̱ro jāya̍māno̱ na rājāvā̍tira̱j jyoti̍ṣā̱gnis tamā̍ṁsi ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "nāhaṁ tantu̱ṁ na vi jā̍nā̱my otu̱ṁ na yaṁ vaya̍nti sama̱re 'ta̍mānāḥ |",
+      "kasya̍ svit pu̱tra i̱ha vaktvā̍ni pa̱ro va̍dā̱ty ava̍reṇa pi̱trā ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa it tantu̱ṁ sa vi jā̍nā̱ty otu̱ṁ sa vaktvā̍ny ṛtu̱thā va̍dāti |",
+      "ya ī̱ṁ cike̍tad a̱mṛta̍sya go̱pā a̱vaś cara̍n pa̱ro a̱nyena̱ paśya̍n ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱yaṁ hotā̍ pratha̱maḥ paśya̍te̱mam i̱daṁ jyoti̍r a̱mṛta̱m martye̍ṣu |",
+      "a̱yaṁ sa ja̍jñe dhru̱va ā niṣa̱tto 'ma̍rtyas ta̱nvā̱3̱̍ vardha̍mānaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "dhru̱vaṁ jyoti̱r nihi̍taṁ dṛ̱śaye̱ kam mano̱ javi̍ṣṭham pa̱taya̍tsv a̱ntaḥ |",
+      "viśve̍ de̱vāḥ sama̍nasa̱ḥ sake̍tā̱ eka̱ṁ kratu̍m a̱bhi vi ya̍nti sā̱dhu ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "vi me̱ karṇā̍ patayato̱ vi cakṣu̱r vī̱3̱̍daṁ jyoti̱r hṛda̍ya̱ āhi̍ta̱ṁ yat |",
+      "vi me̱ mana̍ś carati dū̱raā̍dhī̱ḥ kiṁ svi̍d va̱kṣyāmi̱ kim u̱ nū ma̍niṣye ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "viśve̍ de̱vā a̍namasyan bhiyā̱nās tvām a̍gne̱ tama̍si tasthi̱vāṁsa̍m |",
+      "vai̱śvā̱na̱ro̍ 'vatū̱taye̱ no 'ma̍rtyo 'vatū̱taye̍ naḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "pu̱ro vo̍ ma̱ndraṁ di̱vyaṁ su̍vṛ̱ktim pra̍ya̱ti ya̱jñe a̱gnim a̍dhva̱re da̍dhidhvam |",
+      "pu̱ra u̱kthebhi̱ḥ sa hi no̍ vi̱bhāvā̍ svadhva̱rā ka̍rati jā̱tave̍dāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tam u̍ dyumaḥ purvaṇīka hota̱r agne̍ a̱gnibhi̱r manu̍ṣa idhā̱naḥ |",
+      "stoma̱ṁ yam a̍smai ma̱mate̍va śū̱ṣaṁ ghṛ̱taṁ na śuci̍ ma̱taya̍ḥ pavante ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "pī̱pāya̱ sa śrava̍sā̱ martye̍ṣu̱ yo a̱gnaye̍ da̱dāśa̱ vipra̍ u̱kthaiḥ |",
+      "ci̱trābhi̱s tam ū̱tibhi̍ś ci̱traśo̍cir vra̱jasya̍ sā̱tā goma̍to dadhāti ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ā yaḥ pa̱prau jāya̍māna u̱rvī dū̍re̱dṛśā̍ bhā̱sā kṛ̱ṣṇādhvā̍ |",
+      "adha̍ ba̱hu ci̱t tama̱ ūrmyā̍yās ti̱raḥ śo̱ciṣā̍ dadṛśe pāva̱kaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "nū na̍ś ci̱tram pu̍ru̱vājā̍bhir ū̱tī agne̍ ra̱yim ma̱ghava̍dbhyaś ca dhehi |",
+      "ye rādha̍sā̱ śrava̍sā̱ cāty a̱nyān su̱vīrye̍bhiś cā̱bhi santi̱ janā̍n ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "i̱maṁ ya̱jñaṁ cano̍ dhā agna u̱śan yaṁ ta̍ āsā̱no ju̍hu̱te ha̱viṣmā̍n |",
+      "bha̱radvā̍jeṣu dadhiṣe suvṛ̱ktim avī̱r vāja̍sya̱ gadhya̍sya sā̱tau ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "vi dveṣā̍ṁsīnu̱hi va̱rdhayeḻā̱m made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yaja̍sva hotar iṣi̱to yajī̍yā̱n agne̱ bādho̍ ma̱rutā̱ṁ na prayu̍kti |",
+      "ā no̍ mi̱trāvaru̍ṇā̱ nāsa̍tyā̱ dyāvā̍ ho̱trāya̍ pṛthi̱vī va̍vṛtyāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvaṁ hotā̍ ma̱ndrata̍mo no a̱dhrug a̱ntar de̱vo vi̱dathā̱ martye̍ṣu |",
+      "pā̱va̱kayā̍ ju̱hvā̱3̱̍ vahni̍r ā̱sāgne̱ yaja̍sva ta̱nva1̱̍ṁ tava̱ svām ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "dhanyā̍ ci̱d dhi tve dhi̱ṣaṇā̱ vaṣṭi̱ pra de̱vāñ janma̍ gṛṇa̱te yaja̍dhyai |",
+      "vepi̍ṣṭho̱ aṅgi̍rasā̱ṁ yad dha̱ vipro̱ madhu̍ ccha̱ndo bhana̍ti re̱bha i̱ṣṭau ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "adi̍dyuta̱t sv apā̍ko vi̱bhāvāgne̱ yaja̍sva̱ roda̍sī urū̱cī |",
+      "ā̱yuṁ na yaṁ nama̍sā rā̱taha̍vyā a̱ñjanti̍ supra̱yasa̱m pañca̱ janā̍ḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "vṛ̱ñje ha̱ yan nama̍sā ba̱rhir a̱gnāv ayā̍mi̱ srug ghṛ̱tava̍tī suvṛ̱ktiḥ |",
+      "amya̍kṣi̱ sadma̱ sada̍ne pṛthi̱vyā aśrā̍yi ya̱jñaḥ sūrye̱ na cakṣu̍ḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "da̱śa̱syā na̍ḥ purvaṇīka hotar de̱vebhi̍r agne a̱gnibhi̍r idhā̱naḥ |",
+      "rā̱yaḥ sū̍no sahaso vāvasā̱nā ati̍ srasema vṛ̱jana̱ṁ nāṁha̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "madhye̱ hotā̍ duro̱ṇe ba̱rhiṣo̱ rāḻ a̱gnis to̱dasya̱ roda̍sī̱ yaja̍dhyai |",
+      "a̱yaṁ sa sū̱nuḥ saha̍sa ṛ̱tāvā̍ dū̱rāt sūryo̱ na śo̱ciṣā̍ tatāna ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ā yasmi̱n tve sv apā̍ke yajatra̱ yakṣa̍d rājan sa̱rvatā̍teva̱ nu dyauḥ |",
+      "tri̱ṣa̱dhastha̍s tata̱ruṣo̱ na jaṁho̍ ha̱vyā ma̱ghāni̱ mānu̍ṣā̱ yaja̍dhyai ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "teji̍ṣṭhā̱ yasyā̍ra̱tir va̍ne̱rāṭ to̱do adhva̱n na vṛ̍dhasā̱no a̍dyaut |",
+      "a̱dro̱gho na dra̍vi̱tā ce̍tati̱ tmann ama̍rtyo 'va̱rtra oṣa̍dhīṣu ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sāsmāke̍bhir e̱tarī̱ na śū̱ṣair a̱gniḥ ṣṭa̍ve̱ dama̱ ā jā̱tave̍dāḥ |",
+      "drva̍nno va̱nvan kratvā̱ nārvo̱sraḥ pi̱teva̍ jāra̱yāyi̍ ya̱jñaiḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "adha̍ smāsya panayanti̱ bhāso̱ vṛthā̱ yat takṣa̍d anu̱yāti̍ pṛ̱thvīm |",
+      "sa̱dyo yaḥ sya̱ndro viṣi̍to̱ dhavī̍yān ṛ̱ṇo na tā̱yur ati̱ dhanvā̍ rāṭ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa tvaṁ no̍ arva̱n nidā̍yā̱ viśve̍bhir agne a̱gnibhi̍r idhā̱naḥ |",
+      "veṣi̍ rā̱yo vi yā̍si du̱cchunā̱ made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tvad viśvā̍ subhaga̱ saubha̍gā̱ny agne̱ vi ya̍nti va̱nino̱ na va̱yāḥ |",
+      "śru̱ṣṭī ra̱yir vājo̍ vṛtra̱tūrye̍ di̱vo vṛ̱ṣṭir īḍyo̍ rī̱tir a̱pām ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvam bhago̍ na̱ ā hi ratna̍m i̱ṣe pari̍jmeva kṣayasi da̱smava̍rcāḥ |",
+      "agne̍ mi̱tro na bṛ̍ha̱ta ṛ̱tasyāsi̍ kṣa̱ttā vā̱masya̍ deva̱ bhūre̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa satpa̍ti̱ḥ śava̍sā hanti vṛ̱tram agne̱ vipro̱ vi pa̱ṇer bha̍rti̱ vāja̍m |",
+      "yaṁ tvam pra̍ceta ṛtajāta rā̱yā sa̱joṣā̱ naptrā̱pāṁ hi̱noṣi̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yas te̍ sūno sahaso gī̱rbhir u̱kthair ya̱jñair marto̱ niśi̍tiṁ ve̱dyāna̍ṭ |",
+      "viśva̱ṁ sa de̍va̱ prati̱ vāra̍m agne dha̱tte dhā̱nya1̱̍m patya̍te vasa̱vyai̍ḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tā nṛbhya̱ ā sau̍śrava̱sā su̱vīrāgne̍ sūno sahasaḥ pu̱ṣyase̍ dhāḥ |",
+      "kṛ̱ṇoṣi̱ yac chava̍sā̱ bhūri̍ pa̱śvo vayo̱ vṛkā̍yā̱raye̱ jasu̍raye ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "va̱dmā sū̍no sahaso no̱ vihā̍yā̱ agne̍ to̱kaṁ tana̍yaṁ vā̱ji no̍ dāḥ |",
+      "viśvā̍bhir gī̱rbhir a̱bhi pū̱rtim a̍śyā̱m made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "a̱gnā yo martyo̱ duvo̱ dhiya̍ṁ ju̱joṣa̍ dhī̱tibhi̍ḥ |",
+      "bhasa̱n nu ṣa pra pū̱rvya iṣa̍ṁ vurī̱tāva̍se ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱gnir id dhi prace̍tā a̱gnir ve̱dhasta̍ma̱ ṛṣi̍ḥ |",
+      "a̱gniṁ hotā̍ram īḻate ya̱jñeṣu̱ manu̍ṣo̱ viśa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "nānā̱ hy a1̱̍gne 'va̍se̱ spardha̍nte̱ rāyo̍ a̱ryaḥ |",
+      "tūrva̍nto̱ dasyu̍m ā̱yavo̍ vra̱taiḥ sīkṣa̍nto avra̱tam ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱gnir a̱psām ṛ̍tī̱ṣaha̍ṁ vī̱raṁ da̍dāti̱ satpa̍tim |",
+      "yasya̱ trasa̍nti̱ śava̍saḥ sa̱ṁcakṣi̱ śatra̍vo bhi̱yā ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "a̱gnir hi vi̱dmanā̍ ni̱do de̱vo marta̍m uru̱ṣyati̍ |",
+      "sa̱hāvā̱ yasyāvṛ̍to ra̱yir vāje̱ṣv avṛ̍taḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "acchā̍ no mitramaho deva de̱vān agne̱ voca̍ḥ suma̱tiṁ roda̍syoḥ |",
+      "vī̱hi sva̱stiṁ su̍kṣi̱tiṁ di̱vo nṝn dvi̱ṣo aṁhā̍ṁsi duri̱tā ta̍rema̱ tā ta̍rema̱ tavāva̍sā tarema ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "i̱mam ū̱ ṣu vo̱ ati̍thim uṣa̱rbudha̱ṁ viśvā̍sāṁ vi̱śām pati̍m ṛñjase gi̱rā |",
+      "vetīd di̱vo ja̱nuṣā̱ kac ci̱d ā śuci̱r jyok ci̍d atti̱ garbho̱ yad acyu̍tam ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "mi̱traṁ na yaṁ sudhi̍ta̱m bhṛga̍vo da̱dhur vana̱spatā̱v īḍya̍m ū̱rdhvaśo̍ciṣam |",
+      "sa tvaṁ suprī̍to vī̱taha̍vye adbhuta̱ praśa̍stibhir mahayase di̱ve-di̍ve ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa tvaṁ dakṣa̍syāvṛ̱ko vṛ̱dho bhū̍r a̱ryaḥ para̱syānta̍rasya̱ taru̍ṣaḥ |",
+      "rā̱yaḥ sū̍no sahaso̱ martye̱ṣv ā cha̱rdir ya̍ccha vī̱taha̍vyāya sa̱pratho̍ bha̱radvā̍jāya sa̱pratha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "dyu̱tā̱naṁ vo̱ ati̍thi̱ṁ sva̍rṇaram a̱gniṁ hotā̍ra̱m manu̍ṣaḥ svadhva̱ram |",
+      "vipra̱ṁ na dyu̱kṣava̍casaṁ suvṛ̱ktibhi̍r havya̱vāha̍m ara̱tiṁ de̱vam ṛ̍ñjase ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "pā̱va̱kayā̱ yaś ci̱taya̍ntyā kṛ̱pā kṣāma̍n ruru̱ca u̱ṣaso̱ na bhā̱nunā̍ |",
+      "tūrva̱n na yāma̱nn eta̍śasya̱ nū raṇa̱ ā yo ghṛ̱ṇe na ta̍tṛṣā̱ṇo a̱jara̍ḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "a̱gnim-a̍gniṁ vaḥ sa̱midhā̍ duvasyata pri̱yam-pri̍yaṁ vo̱ ati̍thiṁ gṛṇī̱ṣaṇi̍ |",
+      "upa̍ vo gī̱rbhir a̱mṛta̍ṁ vivāsata de̱vo de̱veṣu̱ vana̍te̱ hi vārya̍ṁ de̱vo de̱veṣu̱ vana̍te̱ hi no̱ duva̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "sami̍ddham a̱gniṁ sa̱midhā̍ gi̱rā gṛ̍ṇe̱ śuci̍m pāva̱kam pu̱ro a̍dhva̱re dhru̱vam |",
+      "vipra̱ṁ hotā̍ram puru̱vāra̍m a̱druha̍ṁ ka̱viṁ su̱mnair ī̍mahe jā̱tave̍dasam ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "tvāṁ dū̱tam a̍gne a̱mṛta̍ṁ yu̱ge-yu̍ge havya̱vāha̍ṁ dadhire pā̱yum īḍya̍m |",
+      "de̱vāsa̍ś ca̱ martā̍saś ca̱ jāgṛ̍viṁ vi̱bhuṁ vi̱śpati̱ṁ nama̍sā̱ ni ṣe̍dire ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "vi̱bhūṣa̍nn agna u̱bhayā̱m̐ anu̍ vra̱tā dū̱to de̱vānā̱ṁ raja̍sī̱ sam ī̍yase |",
+      "yat te̍ dhī̱tiṁ su̍ma̱tim ā̍vṛṇī̱mahe 'dha̍ smā nas tri̱varū̍thaḥ śi̱vo bha̍va ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "taṁ su̱pratī̍kaṁ su̱dṛśa̱ṁ svañca̱m avi̍dvāṁso vi̱duṣṭa̍raṁ sapema |",
+      "sa ya̍kṣa̱d viśvā̍ va̱yunā̍ni vi̱dvān pra ha̱vyam a̱gnir a̱mṛte̍ṣu vocat ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "tam a̍gne pāsy u̱ta tam pi̍parṣi̱ yas ta̱ āna̍ṭ ka̱vaye̍ śūra dhī̱tim |",
+      "ya̱jñasya̍ vā̱ niśi̍ti̱ṁ vodi̍tiṁ vā̱ tam it pṛ̍ṇakṣi̱ śava̍so̱ta rā̱yā ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "tvam a̍gne vanuṣya̱to ni pā̍hi̱ tvam u̍ naḥ sahasāvann ava̱dyāt |",
+      "saṁ tvā̍ dhvasma̱nvad a̱bhy e̍tu̱ pātha̱ḥ saṁ ra̱yiḥ spṛ̍ha̱yāyya̍ḥ saha̱srī ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "a̱gnir hotā̍ gṛ̱hapa̍ti̱ḥ sa rājā̱ viśvā̍ veda̱ jani̍mā jā̱tave̍dāḥ |",
+      "de̱vānā̍m u̱ta yo martyā̍nā̱ṁ yaji̍ṣṭha̱ḥ sa pra ya̍jatām ṛ̱tāvā̍ ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "agne̱ yad a̱dya vi̱śo a̍dhvarasya hota̱ḥ pāva̍kaśoce̱ veṣ ṭvaṁ hi yajvā̍ |",
+      "ṛ̱tā ya̍jāsi mahi̱nā vi yad bhūr ha̱vyā va̍ha yaviṣṭha̱ yā te̍ a̱dya ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "a̱bhi prayā̍ṁsi̱ sudhi̍tāni̱ hi khyo ni tvā̍ dadhīta̱ roda̍sī̱ yaja̍dhyai |",
+      "avā̍ no maghava̱n vāja̍sātā̱v agne̱ viśvā̍ni duri̱tā ta̍rema̱ tā ta̍rema̱ tavāva̍sā tarema ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "agne̱ viśve̍bhiḥ svanīka de̱vair ūrṇā̍vantam pratha̱maḥ sī̍da̱ yoni̍m |",
+      "ku̱lā̱yina̍ṁ ghṛ̱tava̍ntaṁ savi̱tre ya̱jñaṁ na̍ya̱ yaja̍mānāya sā̱dhu ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "i̱mam u̱ tyam a̍tharva̱vad a̱gnim ma̍nthanti ve̱dhasa̍ḥ |",
+      "yam a̍ṅkū̱yanta̱m āna̍ya̱nn amū̍raṁ śyā̱vyā̍bhyaḥ ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "jani̍ṣvā de̱vavī̍taye sa̱rvatā̍tā sva̱staye̍ |",
+      "ā de̱vān va̍kṣy a̱mṛtā̍m̐ ṛtā̱vṛdho̍ ya̱jñaṁ de̱veṣu̍ pispṛśaḥ ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "va̱yam u̍ tvā gṛhapate janānā̱m agne̱ aka̍rma sa̱midhā̍ bṛ̱hanta̍m |",
+      "a̱sthū̱ri no̱ gārha̍patyāni santu ti̱gmena̍ na̱s teja̍sā̱ saṁ śi̍śādhi ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tvam a̍gne ya̱jñānā̱ṁ hotā̱ viśve̍ṣāṁ hi̱taḥ |",
+      "de̱vebhi̱r mānu̍ṣe̱ jane̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa no̍ ma̱ndrābhi̍r adhva̱re ji̱hvābhi̍r yajā ma̱haḥ |",
+      "ā de̱vān va̍kṣi̱ yakṣi̍ ca ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vetthā̱ hi ve̍dho̱ adhva̍naḥ pa̱thaś ca̍ de̱vāñja̍sā |",
+      "agne̍ ya̱jñeṣu̍ sukrato ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tvām ī̍ḻe̱ adha̍ dvi̱tā bha̍ra̱to vā̱jibhi̍ḥ śu̱nam |",
+      "ī̱je ya̱jñeṣu̍ ya̱jñiya̍m ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tvam i̱mā vāryā̍ pu̱ru divo̍dāsāya sunva̱te |",
+      "bha̱radvā̍jāya dā̱śuṣe̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tvaṁ dū̱to ama̍rtya̱ ā va̍hā̱ daivya̱ṁ jana̍m |",
+      "śṛ̱ṇvan vipra̍sya suṣṭu̱tim ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "tvām a̍gne svā̱dhyo̱3̱̍ martā̍so de̱vavī̍taye |",
+      "ya̱jñeṣu̍ de̱vam ī̍ḻate ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "tava̱ pra ya̍kṣi sa̱ṁdṛśa̍m u̱ta kratu̍ṁ su̱dāna̍vaḥ |",
+      "viśve̍ juṣanta kā̱mina̍ḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "tvaṁ hotā̱ manu̍rhito̱ vahni̍r ā̱sā vi̱duṣṭa̍raḥ |",
+      "agne̱ yakṣi̍ di̱vo viśa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "agna̱ ā yā̍hi vī̱taye̍ gṛṇā̱no ha̱vyadā̍taye |",
+      "ni hotā̍ satsi ba̱rhiṣi̍ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "taṁ tvā̍ sa̱midbhi̍r aṅgiro ghṛ̱tena̍ vardhayāmasi |",
+      "bṛ̱hac cho̍cā yaviṣṭhya ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "sa na̍ḥ pṛ̱thu śra̱vāyya̱m acchā̍ deva vivāsasi |",
+      "bṛ̱had a̍gne su̱vīrya̍m ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "tvām a̍gne̱ puṣka̍rā̱d adhy atha̍rvā̱ nir a̍manthata |",
+      "mū̱rdhno viśva̍sya vā̱ghata̍ḥ ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "tam u̍ tvā da̱dhyaṅṅ ṛṣi̍ḥ pu̱tra ī̍dhe̱ atha̍rvaṇaḥ |",
+      "vṛ̱tra̱haṇa̍m puraṁda̱ram ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "tam u̍ tvā pā̱thyo vṛṣā̱ sam ī̍dhe dasyu̱hanta̍mam |",
+      "dha̱na̱ṁja̱yaṁ raṇe̍-raṇe ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "ehy ū̱ ṣu bravā̍ṇi̱ te 'gna̍ i̱ttheta̍rā̱ gira̍ḥ |",
+      "e̱bhir va̍rdhāsa̱ indu̍bhiḥ ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "yatra̱ kva̍ ca te̱ mano̱ dakṣa̍ṁ dadhasa̱ utta̍ram |",
+      "tatrā̱ sada̍ḥ kṛṇavase ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "na̱hi te̍ pū̱rtam a̍kṣi̱pad bhuva̍n nemānāṁ vaso |",
+      "athā̱ duvo̍ vanavase ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "āgnir a̍gāmi̱ bhāra̍to vṛtra̱hā pu̍ru̱ceta̍naḥ |",
+      "divo̍dāsasya̱ satpa̍tiḥ ||"
+     ]
+    },
+    {
+     "v": "20",
+     "id": "v20",
+     "l": [
+      "sa hi viśvāti̱ pārthi̍vā ra̱yiṁ dāśa̍n mahitva̱nā |",
+      "va̱nvann avā̍to̱ astṛ̍taḥ ||"
+     ]
+    },
+    {
+     "v": "21",
+     "id": "v21",
+     "l": [
+      "sa pra̍tna̱van navī̍ya̱sāgne̍ dyu̱mnena̍ sa̱ṁyatā̍ |",
+      "bṛ̱hat ta̍tantha bhā̱nunā̍ ||"
+     ]
+    },
+    {
+     "v": "22",
+     "id": "v22",
+     "l": [
+      "pra va̍ḥ sakhāyo a̱gnaye̱ stoma̍ṁ ya̱jñaṁ ca̍ dhṛṣṇu̱yā |",
+      "arca̱ gāya̍ ca ve̱dhase̍ ||"
+     ]
+    },
+    {
+     "v": "23",
+     "id": "v23",
+     "l": [
+      "sa hi yo mānu̍ṣā yu̱gā sīda̱d dhotā̍ ka̱vikra̍tuḥ |",
+      "dū̱taś ca̍ havya̱vāha̍naḥ ||"
+     ]
+    },
+    {
+     "v": "24",
+     "id": "v24",
+     "l": [
+      "tā rājā̍nā̱ śuci̍vratādi̱tyān māru̍taṁ ga̱ṇam |",
+      "vaso̱ yakṣī̱ha roda̍sī ||"
+     ]
+    },
+    {
+     "v": "25",
+     "id": "v25",
+     "l": [
+      "vasvī̍ te agne̱ saṁdṛ̍ṣṭir iṣaya̱te martyā̍ya |",
+      "ūrjo̍ napād a̱mṛta̍sya ||"
+     ]
+    },
+    {
+     "v": "26",
+     "id": "v26",
+     "l": [
+      "kratvā̱ dā a̍stu̱ śreṣṭho̱ 'dya tvā̍ va̱nvan su̱rekṇā̍ḥ |",
+      "marta̍ ānāśa suvṛ̱ktim ||"
+     ]
+    },
+    {
+     "v": "27",
+     "id": "v27",
+     "l": [
+      "te te̍ agne̱ tvotā̍ i̱ṣaya̍nto̱ viśva̱m āyu̍ḥ |",
+      "tara̍nto a̱ryo arā̍tīr va̱nvanto̍ a̱ryo arā̍tīḥ ||"
+     ]
+    },
+    {
+     "v": "28",
+     "id": "v28",
+     "l": [
+      "a̱gnis ti̱gmena̍ śo̱ciṣā̱ yāsa̱d viśva̱ṁ ny a1̱̍triṇa̍m |",
+      "a̱gnir no̍ vanate ra̱yim ||"
+     ]
+    },
+    {
+     "v": "29",
+     "id": "v29",
+     "l": [
+      "su̱vīra̍ṁ ra̱yim ā bha̍ra̱ jāta̍vedo̱ vica̍rṣaṇe |",
+      "ja̱hi rakṣā̍ṁsi sukrato ||"
+     ]
+    },
+    {
+     "v": "30",
+     "id": "v30",
+     "l": [
+      "tvaṁ na̍ḥ pā̱hy aṁha̍so̱ jāta̍vedo aghāya̱taḥ |",
+      "rakṣā̍ ṇo brahmaṇas kave ||"
+     ]
+    },
+    {
+     "v": "31",
+     "id": "v31",
+     "l": [
+      "yo no̍ agne du̱reva̱ ā marto̍ va̱dhāya̱ dāśa̍ti |",
+      "tasmā̍n naḥ pā̱hy aṁha̍saḥ ||"
+     ]
+    },
+    {
+     "v": "32",
+     "id": "v32",
+     "l": [
+      "tvaṁ taṁ de̍va ji̱hvayā̱ pari̍ bādhasva du̱ṣkṛta̍m |",
+      "marto̱ yo no̱ jighā̍ṁsati ||"
+     ]
+    },
+    {
+     "v": "33",
+     "id": "v33",
+     "l": [
+      "bha̱radvā̍jāya sa̱pratha̱ḥ śarma̍ yaccha sahantya |",
+      "agne̱ vare̍ṇya̱ṁ vasu̍ ||"
+     ]
+    },
+    {
+     "v": "34",
+     "id": "v34",
+     "l": [
+      "a̱gnir vṛ̱trāṇi̍ jaṅghanad draviṇa̱syur vi̍pa̱nyayā̍ |",
+      "sami̍ddhaḥ śu̱kra āhu̍taḥ ||"
+     ]
+    },
+    {
+     "v": "35",
+     "id": "v35",
+     "l": [
+      "garbhe̍ mā̱tuḥ pi̱tuṣ pi̱tā vi̍didyutā̱no a̱kṣare̍ |",
+      "sīda̍nn ṛ̱tasya̱ yoni̱m ā ||"
+     ]
+    },
+    {
+     "v": "36",
+     "id": "v36",
+     "l": [
+      "brahma̍ pra̱jāva̱d ā bha̍ra̱ jāta̍vedo̱ vica̍rṣaṇe |",
+      "agne̱ yad dī̱daya̍d di̱vi ||"
+     ]
+    },
+    {
+     "v": "37",
+     "id": "v37",
+     "l": [
+      "upa̍ tvā ra̱ṇvasa̍ṁdṛśa̱m praya̍svantaḥ sahaskṛta |",
+      "agne̍ sasṛ̱jmahe̱ gira̍ḥ ||"
+     ]
+    },
+    {
+     "v": "38",
+     "id": "v38",
+     "l": [
+      "upa̍ cchā̱yām i̍va̱ ghṛṇe̱r aga̍nma̱ śarma̍ te va̱yam |",
+      "agne̱ hira̍ṇyasaṁdṛśaḥ ||"
+     ]
+    },
+    {
+     "v": "39",
+     "id": "v39",
+     "l": [
+      "ya u̱gra i̍va śarya̱hā ti̱gmaśṛ̍ṅgo̱ na vaṁsa̍gaḥ |",
+      "agne̱ puro̍ ru̱roji̍tha ||"
+     ]
+    },
+    {
+     "v": "40",
+     "id": "v40",
+     "l": [
+      "ā yaṁ haste̱ na khā̱dina̱ṁ śiśu̍ṁ jā̱taṁ na bibhra̍ti |",
+      "vi̱śām a̱gniṁ sva̍dhva̱ram ||"
+     ]
+    },
+    {
+     "v": "41",
+     "id": "v41",
+     "l": [
+      "pra de̱vaṁ de̱vavī̍taye̱ bhara̍tā vasu̱vitta̍mam |",
+      "ā sve yonau̱ ni ṣī̍datu ||"
+     ]
+    },
+    {
+     "v": "42",
+     "id": "v42",
+     "l": [
+      "ā jā̱taṁ jā̱tave̍dasi pri̱yaṁ śi̍śī̱tāti̍thim |",
+      "syo̱na ā gṛ̱hapa̍tim ||"
+     ]
+    },
+    {
+     "v": "43",
+     "id": "v43",
+     "l": [
+      "agne̍ yu̱kṣvā hi ye tavāśvā̍so deva sā̱dhava̍ḥ |",
+      "ara̱ṁ vaha̍nti ma̱nyave̍ ||"
+     ]
+    },
+    {
+     "v": "44",
+     "id": "v44",
+     "l": [
+      "acchā̍ no yā̱hy ā va̍hā̱bhi prayā̍ṁsi vī̱taye̍ |",
+      "ā de̱vān soma̍pītaye ||"
+     ]
+    },
+    {
+     "v": "45",
+     "id": "v45",
+     "l": [
+      "ud a̍gne bhārata dyu̱mad aja̍sreṇa̱ davi̍dyutat |",
+      "śocā̱ vi bhā̍hy ajara ||"
+     ]
+    },
+    {
+     "v": "46",
+     "id": "v46",
+     "l": [
+      "vī̱tī yo de̱vam marto̍ duva̱syed a̱gnim ī̍ḻītādhva̱re ha̱viṣmā̍n |",
+      "hotā̍raṁ satya̱yaja̱ṁ roda̍syor uttā̱naha̍sto̱ nama̱sā vi̍vāset ||"
+     ]
+    },
+    {
+     "v": "47",
+     "id": "v47",
+     "l": [
+      "ā te̍ agna ṛ̱cā ha̱vir hṛ̱dā ta̱ṣṭam bha̍rāmasi |",
+      "te te̍ bhavantū̱kṣaṇa̍ ṛṣa̱bhāso̍ va̱śā u̱ta ||"
+     ]
+    },
+    {
+     "v": "48",
+     "id": "v48",
+     "l": [
+      "a̱gniṁ de̱vāso̍ agri̱yam i̱ndhate̍ vṛtra̱hanta̍mam |",
+      "yenā̱ vasū̱ny ābhṛ̍tā tṛ̱ḻhā rakṣā̍ṁsi vā̱jinā̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "pibā̱ soma̍m a̱bhi yam u̍gra̱ tarda̍ ū̱rvaṁ gavya̱m mahi̍ gṛṇā̱na i̍ndra |",
+      "vi yo dhṛ̍ṣṇo̱ vadhi̍ṣo vajrahasta̱ viśvā̍ vṛ̱tram a̍mi̱triyā̱ śavo̍bhiḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa ī̍m pāhi̱ ya ṛ̍jī̱ṣī taru̍tro̱ yaḥ śipra̍vān vṛṣa̱bho yo ma̍tī̱nām |",
+      "yo go̍tra̱bhid va̍jra̱bhṛd yo ha̍ri̱ṣṭhāḥ sa i̍ndra ci̱trām̐ a̱bhi tṛ̍ndhi̱ vājā̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "e̱vā pā̍hi pra̱tnathā̱ manda̍tu tvā śru̱dhi brahma̍ vāvṛ̱dhasvo̱ta gī̱rbhiḥ |",
+      "ā̱viḥ sūrya̍ṁ kṛṇu̱hi pī̍pi̱hīṣo̍ ja̱hi śatrū̍m̐r a̱bhi gā i̍ndra tṛndhi ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "te tvā̱ madā̍ bṛ̱had i̍ndra svadhāva i̱me pī̱tā u̍kṣayanta dyu̱manta̍m |",
+      "ma̱hām anū̍naṁ ta̱vasa̱ṁ vibhū̍tim matsa̱rāso̍ jarhṛṣanta pra̱sāha̍m ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yebhi̱ḥ sūrya̍m u̱ṣasa̍m mandasā̱no 'vā̍sa̱yo 'pa̍ dṛ̱ḻhāni̱ dardra̍t |",
+      "ma̱hām adri̱m pari̱ gā i̍ndra̱ santa̍ṁ nu̱tthā acyu̍ta̱ṁ sada̍sa̱s pari̱ svāt ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tava̱ kratvā̱ tava̱ tad da̱ṁsanā̍bhir ā̱māsu̍ pa̱kvaṁ śacyā̱ ni dī̍dhaḥ |",
+      "aurṇo̱r dura̍ u̱sriyā̍bhyo̱ vi dṛ̱ḻhod ū̱rvād gā a̍sṛjo̱ aṅgi̍rasvān ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "pa̱prātha̱ kṣām mahi̱ daṁso̱ vy u1̱̍rvīm upa̱ dyām ṛ̱ṣvo bṛ̱had i̍ndra stabhāyaḥ |",
+      "adhā̍rayo̱ roda̍sī de̱vapu̍tre pra̱tne mā̱tarā̍ ya̱hvī ṛ̱tasya̍ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "adha̍ tvā̱ viśve̍ pu̱ra i̍ndra de̱vā eka̍ṁ ta̱vasa̍ṁ dadhire̱ bharā̍ya |",
+      "ade̍vo̱ yad a̱bhy auhi̍ṣṭa de̱vān sva̍rṣātā vṛṇata̱ indra̱m atra̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "adha̱ dyauś ci̍t te̱ apa̱ sā nu vajrā̍d dvi̱tāna̍mad bhi̱yasā̱ svasya̍ ma̱nyoḥ |",
+      "ahi̱ṁ yad indro̍ a̱bhy oha̍sāna̱ṁ ni ci̍d vi̱śvāyu̍ḥ śa̱yathe̍ ja̱ghāna̍ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "adha̱ tvaṣṭā̍ te ma̱ha u̍gra̱ vajra̍ṁ sa̱hasra̍bhṛṣṭiṁ vavṛtac cha̱tāśri̍m |",
+      "nikā̍mam a̱rama̍ṇasa̱ṁ yena̱ nava̍nta̱m ahi̱ṁ sam pi̍ṇag ṛjīṣin ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "vardhā̱n yaṁ viśve̍ ma̱ruta̍ḥ sa̱joṣā̱ḥ paca̍c cha̱tam ma̍hi̱ṣām̐ i̍ndra̱ tubhya̍m |",
+      "pū̱ṣā viṣṇu̱s trīṇi̱ sarā̍ṁsi dhāvan vṛtra̱haṇa̍m madi̱ram a̱ṁśum a̍smai ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "ā kṣodo̱ mahi̍ vṛ̱taṁ na̱dīnā̱m pari̍ṣṭhitam asṛja ū̱rmim a̱pām |",
+      "tāsā̱m anu̍ pra̱vata̍ indra̱ panthā̱m prārda̍yo̱ nīcī̍r a̱pasa̍ḥ samu̱dram ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "e̱vā tā viśvā̍ cakṛ̱vāṁsa̱m indra̍m ma̱hām u̱gram a̍ju̱ryaṁ sa̍ho̱dām |",
+      "su̱vīra̍ṁ tvā svāyu̱dhaṁ su̱vajra̱m ā brahma̱ navya̱m ava̍se vavṛtyāt ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "sa no̱ vājā̍ya̱ śrava̍sa i̱ṣe ca̍ rā̱ye dhe̍hi dyu̱mata̍ indra̱ viprā̍n |",
+      "bha̱radvā̍je nṛ̱vata̍ indra sū̱rīn di̱vi ca̍ smaidhi̱ pārye̍ na indra ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "a̱yā vāja̍ṁ de̱vahi̍taṁ sanema̱ made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tam u̍ ṣṭuhi̱ yo a̱bhibhū̍tyojā va̱nvann avā̍taḥ puruhū̱ta indra̍ḥ |",
+      "aṣā̍ḻham u̱graṁ saha̍mānam ā̱bhir gī̱rbhir va̍rdha vṛṣa̱bhaṁ ca̍rṣaṇī̱nām ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa yu̱dhmaḥ satvā̍ khaja̱kṛt sa̱madvā̍ tuvimra̱kṣo na̍danu̱mām̐ ṛ̍jī̱ṣī |",
+      "bṛ̱hadre̍ṇu̱ś cyava̍no̱ mānu̍ṣīṇā̱m eka̍ḥ kṛṣṭī̱nām a̍bhavat sa̱hāvā̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvaṁ ha̱ nu tyad a̍damāyo̱ dasyū̱m̐r eka̍ḥ kṛ̱ṣṭīr a̍vano̱r āryā̍ya |",
+      "asti̍ svi̱n nu vī̱rya1̱̍ṁ tat ta̍ indra̱ na svi̍d asti̱ tad ṛ̍tu̱thā vi vo̍caḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sad id dhi te̍ tuvijā̱tasya̱ manye̱ saha̍ḥ sahiṣṭha tura̱tas tu̱rasya̍ |",
+      "u̱gram u̱grasya̍ ta̱vasa̱s tavī̱yo 'ra̍dhrasya radhra̱turo̍ babhūva ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tan na̍ḥ pra̱tnaṁ sa̱khyam a̍stu yu̱ṣme i̱tthā vada̍dbhir va̱lam aṅgi̍robhiḥ |",
+      "hann a̍cyutacyud dasme̱ṣaya̍ntam ṛ̱ṇoḥ puro̱ vi duro̍ asya̱ viśvā̍ḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa hi dhī̱bhir havyo̱ asty u̱gra ī̍śāna̱kṛn ma̍ha̱ti vṛ̍tra̱tūrye̍ |",
+      "sa to̱kasā̍tā̱ tana̍ye̱ sa va̱jrī vi̍tanta̱sāyyo̍ abhavat sa̱matsu̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "sa ma̱jmanā̱ jani̍ma̱ mānu̍ṣāṇā̱m ama̍rtyena̱ nāmnāti̱ pra sa̍rsre |",
+      "sa dyu̱mnena̱ sa śava̍so̱ta rā̱yā sa vī̱rye̍ṇa̱ nṛta̍ma̱ḥ samo̍kāḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "sa yo na mu̱he na mithū̱ jano̱ bhūt su̱mantu̍nāmā̱ cumu̍ri̱ṁ dhuni̍ṁ ca |",
+      "vṛ̱ṇak pipru̱ṁ śamba̍ra̱ṁ śuṣṇa̱m indra̍ḥ pu̱rāṁ cyau̱tnāya̍ śa̱yathā̍ya̱ nū ci̍t ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "u̱dāva̍tā̱ tvakṣa̍sā̱ panya̍sā ca vṛtra̱hatyā̍ya̱ ratha̍m indra tiṣṭha |",
+      "dhi̱ṣva vajra̱ṁ hasta̱ ā da̍kṣiṇa̱trābhi pra ma̍nda purudatra mā̱yāḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "a̱gnir na śuṣka̱ṁ vana̍m indra he̱tī rakṣo̱ ni dha̍kṣy a̱śani̱r na bhī̱mā |",
+      "ga̱mbhī̱raya̍ ṛ̱ṣvayā̱ yo ru̱rojādhvā̍nayad duri̱tā da̱mbhaya̍c ca ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā sa̱hasra̍m pa̱thibhi̍r indra rā̱yā tuvi̍dyumna tuvi̱vāje̍bhir a̱rvāk |",
+      "yā̱hi sū̍no sahaso̱ yasya̱ nū ci̱d ade̍va̱ īśe̍ puruhūta̱ yoto̍ḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "pra tu̍vidyu̱mnasya̱ sthavi̍rasya̱ ghṛṣve̍r di̱vo ra̍rapśe mahi̱mā pṛ̍thi̱vyāḥ |",
+      "nāsya̱ śatru̱r na pra̍ti̱māna̍m asti̱ na pra̍ti̱ṣṭhiḥ pu̍rumā̱yasya̱ sahyo̍ḥ ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "pra tat te̍ a̱dyā kara̍ṇaṁ kṛ̱tam bhū̱t kutsa̱ṁ yad ā̱yum a̍tithi̱gvam a̍smai |",
+      "pu̱rū sa̱hasrā̱ ni śi̍śā a̱bhi kṣām ut tūrva̍yāṇaṁ dhṛṣa̱tā ni̍netha ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "anu̱ tvāhi̍ghne̱ adha̍ deva de̱vā mada̱n viśve̍ ka̱vita̍maṁ kavī̱nām |",
+      "karo̱ yatra̱ vari̍vo bādhi̱tāya̍ di̱ve janā̍ya ta̱nve̍ gṛṇā̱naḥ ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "anu̱ dyāvā̍pṛthi̱vī tat ta̱ ojo 'ma̍rtyā jihata indra de̱vāḥ |",
+      "kṛ̱ṣvā kṛ̍tno̱ akṛ̍ta̱ṁ yat te̱ asty u̱kthaṁ navī̍yo janayasva ya̱jñaiḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ma̱hām̐ indro̍ nṛ̱vad ā ca̍rṣaṇi̱prā u̱ta dvi̱barhā̍ ami̱naḥ saho̍bhiḥ |",
+      "a̱sma̱drya̍g vāvṛdhe vī̱ryā̍yo̱ruḥ pṛ̱thuḥ sukṛ̍taḥ ka̱rtṛbhi̍r bhūt ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "indra̍m e̱va dhi̱ṣaṇā̍ sā̱taye̍ dhād bṛ̱hanta̍m ṛ̱ṣvam a̱jara̱ṁ yuvā̍nam |",
+      "aṣā̍ḻhena̱ śava̍sā śūśu̱vāṁsa̍ṁ sa̱dyaś ci̱d yo vā̍vṛ̱dhe asā̍mi ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "pṛ̱thū ka̱rasnā̍ bahu̱lā gabha̍stī asma̱drya1̱̍k sam mi̍mīhi̱ śravā̍ṁsi |",
+      "yū̱theva̍ pa̱śvaḥ pa̍śu̱pā damū̍nā a̱smām̐ i̍ndrā̱bhy ā va̍vṛtsvā̱jau ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "taṁ va̱ indra̍ṁ ca̱tina̍m asya śā̱kair i̱ha nū̱naṁ vā̍ja̱yanto̍ huvema |",
+      "yathā̍ ci̱t pūrve̍ jari̱tāra̍ ā̱sur ane̍dyā anava̱dyā ari̍ṣṭāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "dhṛ̱tavra̍to dhana̱dāḥ soma̍vṛddha̱ḥ sa hi vā̱masya̱ vasu̍naḥ puru̱kṣuḥ |",
+      "saṁ ja̍gmire pa̱thyā̱3̱̍ rāyo̍ asmin samu̱dre na sindha̍vo̱ yāda̍mānāḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "śavi̍ṣṭhaṁ na̱ ā bha̍ra śūra̱ śava̱ oji̍ṣṭha̱m ojo̍ abhibhūta u̱gram |",
+      "viśvā̍ dyu̱mnā vṛṣṇyā̱ mānu̍ṣāṇām a̱smabhya̍ṁ dā harivo māda̱yadhyai̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "yas te̱ mada̍ḥ pṛtanā̱ṣāḻ amṛ̍dhra̱ indra̱ taṁ na̱ ā bha̍ra śūśu̱vāṁsa̍m |",
+      "yena̍ to̱kasya̱ tana̍yasya sā̱tau ma̍ṁsī̱mahi̍ jigī̱vāṁsa̱s tvotā̍ḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "ā no̍ bhara̱ vṛṣa̍ṇa̱ṁ śuṣma̍m indra dhana̱spṛta̍ṁ śūśu̱vāṁsa̍ṁ su̱dakṣa̍m |",
+      "yena̱ vaṁsā̍ma̱ pṛta̍nāsu̱ śatrū̱n tavo̱tibhi̍r u̱ta jā̱mīm̐r ajā̍mīn ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "ā te̱ śuṣmo̍ vṛṣa̱bha e̍tu pa̱ścād otta̱rād a̍dha̱rād ā pu̱rastā̍t |",
+      "ā vi̱śvato̍ a̱bhi sam e̍tv a̱rvāṅ indra̍ dyu̱mnaṁ sva̍rvad dhehy a̱sme ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "nṛ̱vat ta̍ indra̱ nṛta̍mābhir ū̱tī va̍ṁsī̱mahi̍ vā̱maṁ śroma̍tebhiḥ |",
+      "īkṣe̱ hi vasva̍ u̱bhaya̍sya rāja̱n dhā ratna̱m mahi̍ sthū̱ram bṛ̱hanta̍m ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ma̱rutva̍ntaṁ vṛṣa̱bhaṁ vā̍vṛdhā̱nam aka̍vāriṁ di̱vyaṁ śā̱sam indra̍m |",
+      "vi̱śvā̱sāha̱m ava̍se̱ nūta̍nāyo̱graṁ sa̍ho̱dām i̱ha taṁ hu̍vema ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "jana̍ṁ vajri̱n mahi̍ ci̱n manya̍mānam e̱bhyo nṛbhyo̍ randhayā̱ yeṣv asmi̍ |",
+      "adhā̱ hi tvā̍ pṛthi̱vyāṁ śūra̍sātau̱ havā̍mahe̱ tana̍ye̱ goṣv a̱psu ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "va̱yaṁ ta̍ e̱bhiḥ pu̍ruhūta sa̱khyaiḥ śatro̍ḥ-śatro̱r utta̍ra̱ it syā̍ma |",
+      "ghnanto̍ vṛ̱trāṇy u̱bhayā̍ni śūra rā̱yā ma̍dema bṛha̱tā tvotā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "dyaur na ya i̍ndrā̱bhi bhūmā̱ryas ta̱sthau ra̱yiḥ śava̍sā pṛ̱tsu janā̍n |",
+      "taṁ na̍ḥ sa̱hasra̍bharam urvarā̱sāṁ da̱ddhi sū̍no sahaso vṛtra̱tura̍m ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "di̱vo na tubhya̱m anv i̍ndra sa̱trāsu̱rya̍ṁ de̱vebhi̍r dhāyi̱ viśva̍m |",
+      "ahi̱ṁ yad vṛ̱tram a̱po va̍vri̱vāṁsa̱ṁ hann ṛ̍jīṣi̱n viṣṇu̍nā sacā̱naḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tūrva̱nn ojī̍yān ta̱vasa̱s tavī̍yān kṛ̱tabra̱hmendro̍ vṛ̱ddhama̍hāḥ |",
+      "rājā̍bhava̱n madhu̍naḥ so̱myasya̱ viśvā̍sā̱ṁ yat pu̱rāṁ da̱rtnum āva̍t ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "śa̱tair a̍padran pa̱ṇaya̍ i̱ndrātra̱ daśo̍ṇaye ka̱vaye̱ 'rkasā̍tau |",
+      "va̱dhaiḥ śuṣṇa̍syā̱śuṣa̍sya mā̱yāḥ pi̱tvo nāri̍recī̱t kiṁ ca̱na pra ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "ma̱ho dru̱ho apa̍ vi̱śvāyu̍ dhāyi̱ vajra̍sya̱ yat pata̍ne̱ pādi̱ śuṣṇa̍ḥ |",
+      "u̱ru ṣa sa̱ratha̱ṁ sāra̍thaye ka̱r indra̱ḥ kutsā̍ya̱ sūrya̍sya sā̱tau ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "pra śye̱no na ma̍di̱ram a̱ṁśum a̍smai̱ śiro̍ dā̱sasya̱ namu̍cer mathā̱yan |",
+      "prāva̱n namī̍ṁ sā̱pyaṁ sa̱santa̍m pṛ̱ṇag rā̱yā sam i̱ṣā saṁ sva̱sti ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "vi pipro̱r ahi̍māyasya dṛ̱ḻhāḥ puro̍ vajri̱ñ chava̍sā̱ na da̍rdaḥ |",
+      "sudā̍ma̱n tad rekṇo̍ apramṛ̱ṣyam ṛ̱jiśva̍ne dā̱traṁ dā̱śuṣe̍ dāḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "sa ve̍ta̱suṁ daśa̍māya̱ṁ daśo̍ṇi̱ṁ tūtu̍ji̱m indra̍ḥ svabhi̱ṣṭisu̍mnaḥ |",
+      "ā tugra̱ṁ śaśva̱d ibha̱ṁ dyota̍nāya mā̱tur na sī̱m upa̍ sṛjā i̱yadhyai̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "sa ī̱ṁ spṛdho̍ vanate̱ apra̍tīto̱ bibhra̱d vajra̍ṁ vṛtra̱haṇa̱ṁ gabha̍stau |",
+      "tiṣṭha̱d dharī̱ adhy aste̍va̱ garte̍ vaco̱yujā̍ vahata̱ indra̍m ṛ̱ṣvam ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "sa̱nema̱ te 'va̍sā̱ navya̍ indra̱ pra pū̱rava̍ḥ stavanta e̱nā ya̱jñaiḥ |",
+      "sa̱pta yat pura̱ḥ śarma̱ śāra̍dī̱r dard dhan dāsī̍ḥ puru̱kutsā̍ya̱ śikṣa̍n ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "tvaṁ vṛ̱dha i̍ndra pū̱rvyo bhū̍r variva̱syann u̱śane̍ kā̱vyāya̍ |",
+      "parā̱ nava̍vāstvam anu̱deya̍m ma̱he pi̱tre da̍dātha̱ svaṁ napā̍tam ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "tvaṁ dhuni̍r indra̱ dhuni̍matīr ṛ̱ṇor a̱paḥ sī̱rā na srava̍ntīḥ |",
+      "pra yat sa̍mu̱dram ati̍ śūra̱ parṣi̍ pā̱rayā̍ tu̱rvaśa̱ṁ yadu̍ṁ sva̱sti ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "tava̍ ha̱ tyad i̍ndra̱ viśva̍m ā̱jau sa̱sto dhunī̱cumu̍rī̱ yā ha̱ siṣva̍p |",
+      "dī̱daya̱d it tubhya̱ṁ some̍bhiḥ su̱nvan da̱bhīti̍r i̱dhmabhṛ̍tiḥ pa̱kthy a1̱̍rkaiḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "i̱mā u̍ tvā puru̱tama̍sya kā̱ror havya̍ṁ vīra̱ havyā̍ havante |",
+      "dhiyo̍ rathe̱ṣṭhām a̱jara̱ṁ navī̍yo ra̱yir vibhū̍tir īyate vaca̱syā ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tam u̍ stuṣa̱ indra̱ṁ yo vidā̍no̱ girvā̍hasaṁ gī̱rbhir ya̱jñavṛ̍ddham |",
+      "yasya̱ diva̱m ati̍ ma̱hnā pṛ̍thi̱vyāḥ pu̍rumā̱yasya̍ riri̱ce ma̍hi̱tvam ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa it tamo̍ 'vayu̱naṁ ta̍ta̱nvat sūrye̍ṇa va̱yuna̍vac cakāra |",
+      "ka̱dā te̱ martā̍ a̱mṛta̍sya̱ dhāmeya̍kṣanto̱ na mi̍nanti svadhāvaḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yas tā ca̱kāra̱ sa kuha̍ svi̱d indra̱ḥ kam ā jana̍ṁ carati̱ kāsu̍ vi̱kṣu |",
+      "kas te̍ ya̱jño mana̍se̱ śaṁ varā̍ya̱ ko a̱rka i̍ndra kata̱maḥ sa hotā̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "i̱dā hi te̱ vevi̍ṣataḥ purā̱jāḥ pra̱tnāsa̍ ā̱suḥ pu̍rukṛ̱t sakhā̍yaḥ |",
+      "ye ma̍dhya̱māsa̍ u̱ta nūta̍nāsa u̱tāva̱masya̍ puruhūta bodhi ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tam pṛ̱cchanto 'va̍rāsa̱ḥ parā̍ṇi pra̱tnā ta̍ indra̱ śrutyānu̍ yemuḥ |",
+      "arcā̍masi vīra brahmavāho̱ yād e̱va vi̱dma tāt tvā̍ ma̱hānta̍m ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "a̱bhi tvā̱ pājo̍ ra̱kṣaso̱ vi ta̍sthe̱ mahi̍ jajñā̱nam a̱bhi tat su ti̍ṣṭha |",
+      "tava̍ pra̱tnena̱ yujye̍na̱ sakhyā̱ vajre̍ṇa dhṛṣṇo̱ apa̱ tā nu̍dasva ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "sa tu śru̍dhīndra̱ nūta̍nasya brahmaṇya̱to vī̍ra kārudhāyaḥ |",
+      "tvaṁ hy ā̱3̱̍piḥ pra̱divi̍ pitṝ̱ṇāṁ śaśva̍d ba̱bhūtha̍ su̱hava̱ eṣṭau̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "protaye̱ varu̍ṇam mi̱tram indra̍m ma̱ruta̍ḥ kṛ̱ṣvāva̍se no a̱dya |",
+      "pra pū̱ṣaṇa̱ṁ viṣṇu̍m a̱gnim pura̍ṁdhiṁ savi̱tāra̱m oṣa̍dhī̱ḥ parva̍tām̐ś ca ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "i̱ma u̍ tvā puruśāka prayajyo jari̱tāro̍ a̱bhy a̍rcanty a̱rkaiḥ |",
+      "śru̱dhī hava̱m ā hu̍va̱to hu̍vā̱no na tvāvā̍m̐ a̱nyo a̍mṛta̱ tvad a̍sti ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "nū ma̱ ā vāca̱m upa̍ yāhi vi̱dvān viśve̍bhiḥ sūno sahaso̱ yaja̍traiḥ |",
+      "ye a̍gniji̱hvā ṛ̍ta̱sāpa̍ ā̱sur ye manu̍ṁ ca̱krur upa̍ra̱ṁ dasā̍ya ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "sa no̍ bodhi purae̱tā su̱geṣū̱ta du̱rgeṣu̍ pathi̱kṛd vidā̍naḥ |",
+      "ye aśra̍māsa u̱ravo̱ vahi̍ṣṭhā̱s tebhi̍r na indrā̱bhi va̍kṣi̱ vāja̍m ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ya eka̱ id dhavya̍ś carṣaṇī̱nām indra̱ṁ taṁ gī̱rbhir a̱bhy a̍rca ā̱bhiḥ |",
+      "yaḥ patya̍te vṛṣa̱bho vṛṣṇyā̍vān sa̱tyaḥ satvā̍ purumā̱yaḥ saha̍svān ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tam u̍ na̱ḥ pūrve̍ pi̱taro̱ nava̍gvāḥ sa̱pta viprā̍so a̱bhi vā̱jaya̍ntaḥ |",
+      "na̱kṣa̱ddā̱bhaṁ tatu̍rim parvate̱ṣṭhām adro̍ghavācam ma̱tibhi̱ḥ śavi̍ṣṭham ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tam ī̍maha̱ indra̍m asya rā̱yaḥ pu̍ru̱vīra̍sya nṛ̱vata̍ḥ puru̱kṣoḥ |",
+      "yo askṛ̍dhoyur a̱jara̱ḥ sva̍rvā̱n tam ā bha̍ra harivo māda̱yadhyai̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tan no̱ vi vo̍co̱ yadi̍ te pu̱rā ci̍j jari̱tāra̍ āna̱śuḥ su̱mnam i̍ndra |",
+      "kas te̍ bhā̱gaḥ kiṁ vayo̍ dudhra khidva̱ḥ puru̍hūta purūvaso 'sura̱ghnaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tam pṛ̱cchantī̱ vajra̍hastaṁ rathe̱ṣṭhām indra̱ṁ vepī̱ vakva̍rī̱ yasya̱ nū gīḥ |",
+      "tu̱vi̱grā̱bhaṁ tu̍vikū̱rmiṁ ra̍bho̱dāṁ gā̱tum i̍ṣe̱ nakṣa̍te̱ tumra̱m accha̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "a̱yā ha̱ tyam mā̱yayā̍ vāvṛdhā̱nam ma̍no̱juvā̍ svatava̱ḥ parva̍tena |",
+      "acyu̍tā cid vīḻi̱tā svo̍jo ru̱jo vi dṛ̱ḻhā dhṛ̍ṣa̱tā vi̍rapśin ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "taṁ vo̍ dhi̱yā navya̍syā̱ śavi̍ṣṭham pra̱tnam pra̍tna̱vat pa̍ritaṁsa̱yadhyai̍ |",
+      "sa no̍ vakṣad animā̱naḥ su̱vahmendro̱ viśvā̱ny ati̍ du̱rgahā̍ṇi ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "ā janā̍ya̱ druhva̍ṇe̱ pārthi̍vāni di̱vyāni̍ dīpayo̱ 'ntari̍kṣā |",
+      "tapā̍ vṛṣan vi̱śvata̍ḥ śo̱ciṣā̱ tān bra̍hma̱dviṣe̍ śocaya̱ kṣām a̱paś ca̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "bhuvo̱ jana̍sya di̱vyasya̱ rājā̱ pārthi̍vasya̱ jaga̍tas tveṣasaṁdṛk |",
+      "dhi̱ṣva vajra̱ṁ dakṣi̍ṇa indra̱ haste̱ viśvā̍ ajurya dayase̱ vi mā̱yāḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "ā sa̱ṁyata̍m indra ṇaḥ sva̱stiṁ śa̍tru̱tūryā̍ya bṛha̱tīm amṛ̍dhrām |",
+      "yayā̱ dāsā̱ny āryā̍ṇi vṛ̱trā karo̍ vajrin su̱tukā̱ nāhu̍ṣāṇi ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "sa no̍ ni̱yudbhi̍ḥ puruhūta vedho vi̱śvavā̍rābhi̱r ā ga̍hi prayajyo |",
+      "na yā ade̍vo̱ vara̍te̱ na de̱va ābhi̍r yāhi̱ tūya̱m ā ma̍drya̱drik ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "su̱ta it tvaṁ nimi̍śla indra̱ some̱ stome̱ brahma̍ṇi śa̱syamā̍na u̱kthe |",
+      "yad vā̍ yu̱ktābhyā̍m maghava̱n hari̍bhyā̱m bibhra̱d vajra̍m bā̱hvor i̍ndra̱ yāsi̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "yad vā̍ di̱vi pārye̱ suṣvi̍m indra vṛtra̱hatye 'va̍si̱ śūra̍sātau |",
+      "yad vā̱ dakṣa̍sya bi̱bhyuṣo̱ abi̍bhya̱d ara̍ndhaya̱ḥ śardha̍ta indra̱ dasyū̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "pātā̍ su̱tam indro̍ astu̱ soma̍m praṇe̱nīr u̱gro ja̍ri̱tāra̍m ū̱tī |",
+      "kartā̍ vī̱rāya̱ suṣva̍ya u lo̱kaṁ dātā̱ vasu̍ stuva̱te kī̱raye̍ cit ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ganteyā̍nti̱ sava̍nā̱ hari̍bhyām ba̱bhrir vajra̍m pa̱piḥ soma̍ṁ da̱dir gāḥ |",
+      "kartā̍ vī̱raṁ narya̱ṁ sarva̍vīra̱ṁ śrotā̱ hava̍ṁ gṛṇa̱taḥ stoma̍vāhāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "asmai̍ va̱yaṁ yad vā̱vāna̱ tad vi̍viṣma̱ indrā̍ya̱ yo na̍ḥ pra̱divo̱ apa̱s kaḥ |",
+      "su̱te some̍ stu̱masi̱ śaṁsa̍d u̱kthendrā̍ya̱ brahma̱ vardha̍na̱ṁ yathāsa̍t ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "brahmā̍ṇi̱ hi ca̍kṛ̱ṣe vardha̍nāni̱ tāva̍t ta indra ma̱tibhi̍r viviṣmaḥ |",
+      "su̱te some̍ sutapā̱ḥ śaṁta̍māni̱ rāṇḍyā̍ kriyāsma̱ vakṣa̍ṇāni ya̱jñaiḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "sa no̍ bodhi puro̱ḻāśa̱ṁ rarā̍ṇa̱ḥ pibā̱ tu soma̱ṁ goṛ̍jīkam indra |",
+      "edam ba̱rhir yaja̍mānasya sīdo̱ruṁ kṛ̍dhi tvāya̱ta u̍ lo̱kam ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "sa ma̍ndasvā̱ hy anu̱ joṣa̍m ugra̱ pra tvā̍ ya̱jñāsa̍ i̱me a̍śnuvantu |",
+      "preme havā̍saḥ puruhū̱tam a̱sme ā tve̱yaṁ dhīr ava̍sa indra yamyāḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "taṁ va̍ḥ sakhāya̱ḥ saṁ yathā̍ su̱teṣu̱ some̍bhir īm pṛṇatā bho̱jam indra̍m |",
+      "ku̱vit tasmā̱ asa̍ti no̱ bharā̍ya̱ na suṣvi̱m indro 'va̍se mṛdhāti ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "e̱ved indra̍ḥ su̱te a̍stāvi̱ some̍ bha̱radvā̍jeṣu̱ kṣaya̱d in ma̱ghona̍ḥ |",
+      "asa̱d yathā̍ jari̱tra u̱ta sū̱rir indro̍ rā̱yo vi̱śvavā̍rasya dā̱tā ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "vṛṣā̱ mada̱ indre̱ śloka̍ u̱kthā sacā̱ some̍ṣu suta̱pā ṛ̍jī̱ṣī |",
+      "a̱rca̱tryo̍ ma̱ghavā̱ nṛbhya̍ u̱kthair dyu̱kṣo rājā̍ gi̱rām akṣi̍totiḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tatu̍rir vī̱ro naryo̱ vice̍tā̱ḥ śrotā̱ hava̍ṁ gṛṇa̱ta u̱rvyū̍tiḥ |",
+      "vasu̱ḥ śaṁso̍ na̱rāṁ kā̱rudhā̍yā vā̱jī stu̱to vi̱dathe̍ dāti̱ vāja̍m ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "akṣo̱ na ca̱kryo̍ḥ śūra bṛ̱han pra te̍ ma̱hnā ri̍rice̱ roda̍syoḥ |",
+      "vṛ̱kṣasya̱ nu te̍ puruhūta va̱yā vy ū̱3̱̍tayo̍ ruruhur indra pū̱rvīḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "śacī̍vatas te puruśāka̱ śākā̱ gavā̍m iva sru̱taya̍ḥ sa̱ṁcara̍ṇīḥ |",
+      "va̱tsānā̱ṁ na ta̱ntaya̍s ta indra̱ dāma̍nvanto adā̱māna̍ḥ sudāman ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "a̱nyad a̱dya karva̍ram a̱nyad u̱ śvo 'sa̍c ca̱ san muhu̍r āca̱krir indra̍ḥ |",
+      "mi̱tro no̱ atra̱ varu̍ṇaś ca pū̱ṣāryo vaśa̍sya parye̱tāsti̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "vi tvad āpo̱ na parva̍tasya pṛ̱ṣṭhād u̱kthebhi̍r indrānayanta ya̱jñaiḥ |",
+      "taṁ tvā̱bhiḥ su̍ṣṭu̱tibhi̍r vā̱jaya̍nta ā̱jiṁ na ja̍gmur girvāho̱ aśvā̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "na yaṁ jara̍nti śa̱rado̱ na māsā̱ na dyāva̱ indra̍m avaka̱rśaya̍nti |",
+      "vṛ̱ddhasya̍ cid vardhatām asya ta̱nūḥ stome̍bhir u̱kthaiś ca̍ śa̱syamā̍nā ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "na vī̱ḻave̱ nama̍te̱ na sthi̱rāya̱ na śardha̍te̱ dasyu̍jūtāya sta̱vān |",
+      "ajrā̱ indra̍sya gi̱raya̍ś cid ṛ̱ṣvā ga̍mbhī̱re ci̍d bhavati gā̱dham a̍smai ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "ga̱mbhī̱reṇa̍ na u̱ruṇā̍matri̱n preṣo ya̍ndhi sutapāva̱n vājā̍n |",
+      "sthā ū̱ ṣu ū̱rdhva ū̱tī ari̍ṣaṇyann a̱ktor vyu̍ṣṭau̱ pari̍takmyāyām ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "saca̍sva nā̱yam ava̍se a̱bhīka̍ i̱to vā̱ tam i̍ndra pāhi ri̱ṣaḥ |",
+      "a̱mā cai̍na̱m ara̍ṇye pāhi ri̱ṣo made̍ma śa̱tahi̍māḥ su̱vīrā̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yā ta̍ ū̱tir a̍va̱mā yā pa̍ra̱mā yā ma̍dhya̱mendra̍ śuṣmi̱nn asti̍ |",
+      "tābhi̍r ū̱ ṣu vṛ̍tra̱hatye̍ 'vīr na e̱bhiś ca̱ vājai̍r ma̱hān na̍ ugra ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ābhi̱ḥ spṛdho̍ mitha̱tīr ari̍ṣaṇyann a̱mitra̍sya vyathayā ma̱nyum i̍ndra |",
+      "ābhi̱r viśvā̍ abhi̱yujo̱ viṣū̍cī̱r āryā̍ya̱ viśo 'va̍ tārī̱r dāsī̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "indra̍ jā̱maya̍ u̱ta ye 'jā̍mayo 'rvācī̱nāso̍ va̱nuṣo̍ yuyu̱jre |",
+      "tvam e̍ṣāṁ vithu̱rā śavā̍ṁsi ja̱hi vṛṣṇyā̍ni kṛṇu̱hī parā̍caḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "śūro̍ vā̱ śūra̍ṁ vanate̱ śarī̍rais tanū̱rucā̱ taru̍ṣi̱ yat kṛ̱ṇvaite̍ |",
+      "to̱ke vā̱ goṣu̱ tana̍ye̱ yad a̱psu vi kranda̍sī u̱rvarā̍su̱ bravai̍te ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "na̱hi tvā̱ śūro̱ na tu̱ro na dhṛ̱ṣṇur na tvā̍ yo̱dho manya̍māno yu̱yodha̍ |",
+      "indra̱ naki̍ṣ ṭvā̱ praty a̍sty eṣā̱ṁ viśvā̍ jā̱tāny a̱bhy a̍si̱ tāni̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "sa pa̍tyata u̱bhayo̍r nṛ̱mṇam a̱yor yadī̍ ve̱dhasa̍ḥ sami̱the hava̍nte |",
+      "vṛ̱tre vā̍ ma̱ho nṛ̱vati̱ kṣaye̍ vā̱ vyaca̍svantā̱ yadi̍ vitanta̱saite̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "adha̍ smā te carṣa̱ṇayo̱ yad ejā̱n indra̍ trā̱tota bha̍vā varū̱tā |",
+      "a̱smākā̍so̱ ye nṛta̍māso a̱rya indra̍ sū̱rayo̍ dadhi̱re pu̱ro na̍ḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "anu̍ te dāyi ma̱ha i̍ndri̱yāya̍ sa̱trā te̱ viśva̱m anu̍ vṛtra̱hatye̍ |",
+      "anu̍ kṣa̱tram anu̱ saho̍ yaja̱trendra̍ de̱vebhi̱r anu̍ te nṛ̱ṣahye̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "e̱vā na̱ḥ spṛdha̱ḥ sam a̍jā sa̱matsv indra̍ rāra̱ndhi mi̍tha̱tīr ade̍vīḥ |",
+      "vi̱dyāma̱ vasto̱r ava̍sā gṛ̱ṇanto̍ bha̱radvā̍jā u̱ta ta̍ indra nū̱nam ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "śru̱dhī na̍ indra̱ hvayā̍masi tvā ma̱ho vāja̍sya sā̱tau vā̍vṛṣā̱ṇāḥ |",
+      "saṁ yad viśo 'ya̍nta̱ śūra̍sātā u̱graṁ no 'va̱ḥ pārye̱ aha̍n dāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvāṁ vā̱jī ha̍vate vājine̱yo ma̱ho vāja̍sya̱ gadhya̍sya sā̱tau |",
+      "tvāṁ vṛ̱treṣv i̍ndra̱ satpa̍ti̱ṁ taru̍tra̱ṁ tvāṁ ca̍ṣṭe muṣṭi̱hā goṣu̱ yudhya̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvaṁ ka̱viṁ co̍dayo̱ 'rkasā̍tau̱ tvaṁ kutsā̍ya̱ śuṣṇa̍ṁ dā̱śuṣe̍ vark |",
+      "tvaṁ śiro̍ ama̱rmaṇa̱ḥ parā̍hann atithi̱gvāya̱ śaṁsya̍ṁ kari̱ṣyan ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tvaṁ ratha̱m pra bha̍ro yo̱dham ṛ̱ṣvam āvo̱ yudhya̍ntaṁ vṛṣa̱bhaṁ daśa̍dyum |",
+      "tvaṁ tugra̍ṁ veta̱save̱ sacā̍ha̱n tvaṁ tuji̍ṁ gṛ̱ṇanta̍m indra tūtoḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tvaṁ tad u̱ktham i̍ndra ba̱rhaṇā̍ ka̱ḥ pra yac cha̱tā sa̱hasrā̍ śūra̱ darṣi̍ |",
+      "ava̍ gi̱rer dāsa̱ṁ śamba̍raṁ ha̱n prāvo̱ divo̍dāsaṁ ci̱trābhi̍r ū̱tī ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tvaṁ śra̱ddhābhi̍r mandasā̱naḥ somai̍r da̱bhīta̍ye̱ cumu̍rim indra siṣvap |",
+      "tvaṁ ra̱jim piṭhī̍nase daśa̱syan ṣa̱ṣṭiṁ sa̱hasrā̱ śacyā̱ sacā̍han ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "a̱haṁ ca̱na tat sū̱ribhi̍r ānaśyā̱ṁ tava̱ jyāya̍ indra su̱mnam oja̍ḥ |",
+      "tvayā̱ yat stava̍nte sadhavīra vī̱rās tri̱varū̍thena̱ nahu̍ṣā śaviṣṭha ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "va̱yaṁ te̍ a̱syām i̍ndra dyu̱mnahū̍tau̱ sakhā̍yaḥ syāma mahina̱ preṣṭhā̍ḥ |",
+      "prāta̍rdaniḥ kṣatra̱śrīr a̍stu̱ śreṣṭho̍ gha̱ne vṛ̱trāṇā̍ṁ sa̱naye̱ dhanā̍nām ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "kim a̍sya̱ made̱ kim v a̍sya pī̱tāv indra̱ḥ kim a̍sya sa̱khye ca̍kāra |",
+      "raṇā̍ vā̱ ye ni̱ṣadi̱ kiṁ te a̍sya pu̱rā vi̍vidre̱ kim u̱ nūta̍nāsaḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sad a̍sya̱ made̱ sad v a̍sya pī̱tāv indra̱ḥ sad a̍sya sa̱khye ca̍kāra |",
+      "raṇā̍ vā̱ ye ni̱ṣadi̱ sat te a̍sya pu̱rā vi̍vidre̱ sad u̱ nūta̍nāsaḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "na̱hi nu te̍ mahi̱mana̍ḥ samasya̱ na ma̍ghavan maghava̱ttvasya̍ vi̱dma |",
+      "na rādha̍so-rādhaso̱ nūta̍na̱syendra̱ naki̍r dadṛśa indri̱yaṁ te̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "e̱tat tyat ta̍ indri̱yam a̍ceti̱ yenāva̍dhīr va̱raśi̍khasya̱ śeṣa̍ḥ |",
+      "vajra̍sya̱ yat te̱ niha̍tasya̱ śuṣmā̍t sva̱nāc ci̍d indra para̱mo da̱dāra̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "vadhī̱d indro̍ va̱raśi̍khasya̱ śeṣo̍ 'bhyāva̱rtine̍ cāyamā̱nāya̱ śikṣa̍n |",
+      "vṛ̱cīva̍to̱ yad dha̍riyū̱pīyā̍yā̱ṁ han pūrve̱ ardhe̍ bhi̱yasāpa̍ro̱ dart ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tri̱ṁśaccha̍taṁ va̱rmiṇa̍ indra sā̱kaṁ ya̱vyāva̍tyām puruhūta śrava̱syā |",
+      "vṛ̱cīva̍nta̱ḥ śara̍ve̱ patya̍mānā̱ḥ pātrā̍ bhindā̱nā nya̱rthāny ā̍yan ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "yasya̱ gāvā̍v aru̱ṣā sū̍yava̱syū a̱ntar ū̱ ṣu cara̍to̱ reri̍hāṇā |",
+      "sa sṛñja̍yāya tu̱rvaśa̱m parā̍dād vṛ̱cīva̍to daivavā̱tāya̱ śikṣa̍n ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "dva̱yām̐ a̍gne ra̱thino̍ viṁśa̱tiṁ gā va̱dhūma̍to ma̱ghavā̱ mahya̍ṁ sa̱mrāṭ |",
+      "a̱bhyā̱va̱rtī cā̍yamā̱no da̍dāti dū̱ṇāśe̱yaṁ dakṣi̍ṇā pārtha̱vānā̍m ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ā gāvo̍ agmann u̱ta bha̱dram a̍kra̱n sīda̍ntu go̱ṣṭhe ra̱ṇaya̍ntv a̱sme |",
+      "pra̱jāva̍tīḥ puru̱rūpā̍ i̱ha syu̱r indrā̍ya pū̱rvīr u̱ṣaso̱ duhā̍nāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "indro̱ yajva̍ne pṛṇa̱te ca̍ śikṣa̱ty uped da̍dāti̱ na svam mu̍ṣāyati |",
+      "bhūyo̍-bhūyo ra̱yim id a̍sya va̱rdhaya̱nn abhi̍nne khi̱lye ni da̍dhāti deva̱yum ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "na tā na̍śanti̱ na da̍bhāti̱ taska̍ro̱ nāsā̍m āmi̱tro vyathi̱r ā da̍dharṣati |",
+      "de̱vām̐ś ca̱ yābhi̱r yaja̍te̱ dadā̍ti ca̱ jyog it tābhi̍ḥ sacate̱ gopa̍tiḥ sa̱ha ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "na tā arvā̍ re̱ṇuka̍kāṭo aśnute̱ na sa̍ṁskṛta̱tram upa̍ yanti̱ tā a̱bhi |",
+      "u̱ru̱gā̱yam abha̍ya̱ṁ tasya̱ tā anu̱ gāvo̱ marta̍sya̱ vi ca̍ranti̱ yajva̍naḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "gāvo̱ bhago̱ gāva̱ indro̍ me acchā̱n gāva̱ḥ soma̍sya pratha̱masya̍ bha̱kṣaḥ |",
+      "i̱mā yā gāva̱ḥ sa ja̍nāsa̱ indra̍ i̱cchāmīd dhṛ̱dā mana̍sā ci̱d indra̍m ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "yū̱yaṁ gā̍vo medayathā kṛ̱śaṁ ci̍d aśrī̱raṁ ci̍t kṛṇuthā su̱pratī̍kam |",
+      "bha̱draṁ gṛ̱haṁ kṛ̍ṇutha bhadravāco bṛ̱had vo̱ vaya̍ ucyate sa̱bhāsu̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "pra̱jāva̍tīḥ sū̱yava̍saṁ ri̱śantī̍ḥ śu̱ddhā a̱paḥ su̍prapā̱ṇe piba̍ntīḥ |",
+      "mā va̍ḥ ste̱na ī̍śata̱ māghaśa̍ṁsa̱ḥ pari̍ vo he̱tī ru̱drasya̍ vṛjyāḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "upe̱dam u̍pa̱parca̍nam ā̱su goṣūpa̍ pṛcyatām |",
+      "upa̍ ṛṣa̱bhasya̱ reta̱sy upe̍ndra̱ tava̍ vī̱rye̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "indra̍ṁ vo̱ nara̍ḥ sa̱khyāya̍ sepur ma̱ho yanta̍ḥ suma̱taye̍ cakā̱nāḥ |",
+      "ma̱ho hi dā̱tā vajra̍hasto̱ asti̍ ma̱hām u̍ ra̱ṇvam ava̍se yajadhvam ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ā yasmi̱n haste̱ naryā̍ mimi̱kṣur ā rathe̍ hira̱ṇyaye̍ rathe̱ṣṭhāḥ |",
+      "ā ra̱śmayo̱ gabha̍styoḥ sthū̱rayo̱r ādhva̱nn aśvā̍so̱ vṛṣa̍ṇo yujā̱nāḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "śri̱ye te̱ pādā̱ duva̱ ā mi̍mikṣur dhṛ̱ṣṇur va̱jrī śava̍sā̱ dakṣi̍ṇāvān |",
+      "vasā̍no̱ atka̍ṁ sura̱bhiṁ dṛ̱śe kaṁ sva1̱̍r ṇa nṛ̍tav iṣi̱ro ba̍bhūtha ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa soma̱ āmi̍ślatamaḥ su̱to bhū̱d yasmi̍n pa̱ktiḥ pa̱cyate̱ santi̍ dhā̱nāḥ |",
+      "indra̱ṁ nara̍ḥ stu̱vanto̍ brahmakā̱rā u̱kthā śaṁsa̍nto de̱vavā̍tatamāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "na te̱ anta̱ḥ śava̍so dhāyy a̱sya vi tu bā̍badhe̱ roda̍sī mahi̱tvā |",
+      "ā tā sū̱riḥ pṛ̍ṇati̱ tūtu̍jāno yū̱thevā̱psu sa̱mīja̍māna ū̱tī ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "e̱ved indra̍ḥ su̱hava̍ ṛ̱ṣvo a̍stū̱tī anū̍tī hiriśi̱praḥ satvā̍ |",
+      "e̱vā hi jā̱to asa̍mātyojāḥ pu̱rū ca̍ vṛ̱trā ha̍nati̱ ni dasyū̍n ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "bhūya̱ id vā̍vṛdhe vī̱ryā̍ya̱m̐ eko̍ aju̱ryo da̍yate̱ vasū̍ni |",
+      "pra ri̍rice di̱va indra̍ḥ pṛthi̱vyā a̱rdham id a̍sya̱ prati̱ roda̍sī u̱bhe ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "adhā̍ manye bṛ̱had a̍su̱rya̍m asya̱ yāni̍ dā̱dhāra̱ naki̱r ā mi̍nāti |",
+      "di̱ve-di̍ve̱ sūryo̍ darśa̱to bhū̱d vi sadmā̍ny urvi̱yā su̱kratu̍r dhāt ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "a̱dyā ci̱n nū ci̱t tad apo̍ na̱dīnā̱ṁ yad ā̍bhyo̱ ara̍do gā̱tum i̍ndra |",
+      "ni parva̍tā adma̱sado̱ na se̍du̱s tvayā̍ dṛ̱ḻhāni̍ sukrato̱ rajā̍ṁsi ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa̱tyam it tan na tvāvā̍m̐ a̱nyo a̱stīndra̍ de̱vo na martyo̱ jyāyā̍n |",
+      "aha̱nn ahi̍m pari̱śayā̍na̱m arṇo 'vā̍sṛjo a̱po acchā̍ samu̱dram ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tvam a̱po vi duro̱ viṣū̍cī̱r indra̍ dṛ̱ḻham a̍ruja̱ḥ parva̍tasya |",
+      "rājā̍bhavo̱ jaga̍taś carṣaṇī̱nāṁ sā̱kaṁ sūrya̍ṁ ja̱naya̱n dyām u̱ṣāsa̍m ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "abhū̱r eko̍ rayipate rayī̱ṇām ā hasta̍yor adhithā indra kṛ̱ṣṭīḥ |",
+      "vi to̱ke a̱psu tana̍ye ca̱ sūre 'vo̍canta carṣa̱ṇayo̱ vivā̍caḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvad bhi̱yendra̱ pārthi̍vāni̱ viśvācyu̍tā cic cyāvayante̱ rajā̍ṁsi |",
+      "dyāvā̱kṣāmā̱ parva̍tāso̱ vanā̍ni̱ viśva̍ṁ dṛ̱ḻham bha̍yate̱ ajma̱nn ā te̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvaṁ kutse̍nā̱bhi śuṣṇa̍m indrā̱śuṣa̍ṁ yudhya̱ kuya̍va̱ṁ gavi̍ṣṭau |",
+      "daśa̍ prapi̱tve adha̱ sūrya̍sya muṣā̱yaś ca̱kram avi̍ve̱ rapā̍ṁsi ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tvaṁ śa̱tāny ava̱ śamba̍rasya̱ puro̍ jaghanthāpra̱tīni̱ dasyo̍ḥ |",
+      "aśi̍kṣo̱ yatra̱ śacyā̍ śacīvo̱ divo̍dāsāya sunva̱te su̍takre bha̱radvā̍jāya gṛṇa̱te vasū̍ni ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa sa̍tyasatvan maha̱te raṇā̍ya̱ ratha̱m ā ti̍ṣṭha tuvinṛmṇa bhī̱mam |",
+      "yā̱hi pra̍pathi̱nn ava̱sopa̍ ma̱drik pra ca̍ śruta śrāvaya carṣa̱ṇibhya̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "apū̍rvyā puru̱tamā̍ny asmai ma̱he vī̱rāya̍ ta̱vase̍ tu̱rāya̍ |",
+      "vi̱ra̱pśine̍ va̱jriṇe̱ śaṁta̍māni̱ vacā̍ṁsy ā̱sā sthavi̍rāya takṣam ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa mā̱tarā̱ sūrye̍ṇā kavī̱nām avā̍sayad ru̱jad adri̍ṁ gṛṇā̱naḥ |",
+      "svā̱dhībhi̱r ṛkva̍bhir vāvaśā̱na ud u̱sriyā̍ṇām asṛjan ni̱dāna̍m ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sa vahni̍bhi̱r ṛkva̍bhi̱r goṣu̱ śaśva̍n mi̱tajñu̍bhiḥ puru̱kṛtvā̍ jigāya |",
+      "pura̍ḥ puro̱hā sakhi̍bhiḥ sakhī̱yan dṛ̱ḻhā ru̍roja ka̱vibhi̍ḥ ka̱viḥ san ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa nī̱vyā̍bhir jari̱tāra̱m acchā̍ ma̱ho vāje̍bhir ma̱hadbhi̍ś ca̱ śuṣmai̍ḥ |",
+      "pu̱ru̱vīrā̍bhir vṛṣabha kṣitī̱nām ā gi̍rvaṇaḥ suvi̱tāya̱ pra yā̍hi ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa sarge̍ṇa̱ śava̍sā ta̱kto atyai̍r a̱pa indro̍ dakṣiṇa̱tas tu̍rā̱ṣāṭ |",
+      "i̱tthā sṛ̍jā̱nā ana̍pāvṛ̱d artha̍ṁ di̱ve-di̍ve viviṣur apramṛ̱ṣyam ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ya oji̍ṣṭha indra̱ taṁ su no̍ dā̱ mado̍ vṛṣan svabhi̱ṣṭir dāsvā̍n |",
+      "sauva̍śvya̱ṁ yo va̱nava̱t svaśvo̍ vṛ̱trā sa̱matsu̍ sā̱saha̍d a̱mitrā̍n ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tvāṁ hī̱3̱̍ndrāva̍se̱ vivā̍co̱ hava̍nte carṣa̱ṇaya̱ḥ śūra̍sātau |",
+      "tvaṁ vipre̍bhi̱r vi pa̱ṇīm̐r a̍śāya̱s tvota̱ it sani̍tā̱ vāja̱m arvā̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tvaṁ tām̐ i̍ndro̱bhayā̍m̐ a̱mitrā̱n dāsā̍ vṛ̱trāṇy āryā̍ ca śūra |",
+      "vadhī̱r vane̍va̱ sudhi̍tebhi̱r atkai̱r ā pṛ̱tsu da̍rṣi nṛ̱ṇāṁ nṛ̍tama ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa tvaṁ na̍ i̱ndrāka̍vābhir ū̱tī sakhā̍ vi̱śvāyu̍r avi̱tā vṛ̱dhe bhū̍ḥ |",
+      "sva̍rṣātā̱ yad dhvayā̍masi tvā̱ yudhya̍nto ne̱madhi̍tā pṛ̱tsu śū̍ra ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "nū̱naṁ na̍ indrāpa̱rāya̍ ca syā̱ bhavā̍ mṛḻī̱ka u̱ta no̍ a̱bhiṣṭau̍ |",
+      "i̱tthā gṛ̱ṇanto̍ ma̱hina̍sya̱ śarma̍n di̱vi ṣyā̍ma̱ pārye̍ go̱ṣata̍māḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "saṁ ca̱ tve ja̱gmur gira̍ indra pū̱rvīr vi ca̱ tvad ya̍nti vi̱bhvo̍ manī̱ṣāḥ |",
+      "pu̱rā nū̱naṁ ca̍ stu̱taya̱ ṛṣī̍ṇām paspṛ̱dhra indre̱ adhy u̍kthā̱rkā ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "pu̱ru̱hū̱to yaḥ pu̍rugū̱rta ṛbhvā̱m̐ eka̍ḥ purupraśa̱sto asti̍ ya̱jñaiḥ |",
+      "ratho̱ na ma̱he śava̍se yujā̱no̱3̱̍ 'smābhi̱r indro̍ anu̱mādyo̍ bhūt ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "na yaṁ hiṁsa̍nti dhī̱tayo̱ na vāṇī̱r indra̱ṁ nakṣa̱ntīd a̱bhi va̱rdhaya̍ntīḥ |",
+      "yadi̍ sto̱tāra̍ḥ śa̱taṁ yat sa̱hasra̍ṁ gṛ̱ṇanti̱ girva̍ṇasa̱ṁ śaṁ tad a̍smai ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "asmā̍ e̱tad di̱vy a1̱̍rceva̍ mā̱sā mi̍mi̱kṣa indre̱ ny a̍yāmi̱ soma̍ḥ |",
+      "jana̱ṁ na dhanva̍nn a̱bhi saṁ yad āpa̍ḥ sa̱trā vā̍vṛdhu̱r hava̍nāni ya̱jñaiḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "asmā̍ e̱tan mahy ā̍ṅgū̱ṣam a̍smā̱ indrā̍ya sto̱tram ma̱tibhi̍r avāci |",
+      "asa̱d yathā̍ maha̱ti vṛ̍tra̱tūrya̱ indro̍ vi̱śvāyu̍r avi̱tā vṛ̱dhaś ca̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ka̱dā bhu̍va̱n ratha̍kṣayāṇi̱ brahma̍ ka̱dā sto̱tre sa̍hasrapo̱ṣya̍ṁ dāḥ |",
+      "ka̱dā stoma̍ṁ vāsayo 'sya rā̱yā ka̱dā dhiya̍ḥ karasi̱ vāja̍ratnāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "karhi̍ svi̱t tad i̍ndra̱ yan nṛbhi̱r nṝn vī̱rair vī̱rān nī̱ḻayā̍se̱ jayā̱jīn |",
+      "tri̱dhātu̱ gā adhi̍ jayāsi̱ goṣv indra̍ dyu̱mnaṁ sva̍rvad dhehy a̱sme ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "karhi̍ svi̱t tad i̍ndra̱ yaj ja̍ri̱tre vi̱śvapsu̱ brahma̍ kṛ̱ṇava̍ḥ śaviṣṭha |",
+      "ka̱dā dhiyo̱ na ni̱yuto̍ yuvāse ka̱dā goma̍ghā̱ hava̍nāni gacchāḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa goma̍ghā jari̱tre aśva̍ścandrā̱ vāja̍śravaso̱ adhi̍ dhehi̱ pṛkṣa̍ḥ |",
+      "pī̱pi̱hīṣa̍ḥ su̱dughā̍m indra dhe̱num bha̱radvā̍jeṣu su̱ruco̍ rurucyāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tam ā nū̱naṁ vṛ̱jana̍m a̱nyathā̍ ci̱c chūro̱ yac cha̍kra̱ vi duro̍ gṛṇī̱ṣe |",
+      "mā nir a̍raṁ śukra̱dugha̍sya dhe̱nor ā̍ṅgira̱sān brahma̍ṇā vipra jinva ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "sa̱trā madā̍sa̱s tava̍ vi̱śvaja̍nyāḥ sa̱trā rāyo 'dha̱ ye pārthi̍vāsaḥ |",
+      "sa̱trā vājā̍nām abhavo vibha̱ktā yad de̱veṣu̍ dhā̱raya̍thā asu̱rya̍m ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "anu̱ pra ye̍je̱ jana̱ ojo̍ asya sa̱trā da̍dhire̱ anu̍ vī̱ryā̍ya |",
+      "syū̱ma̱gṛbhe̱ dudha̱ye 'rva̍te ca̱ kratu̍ṁ vṛñja̱nty api̍ vṛtra̱hatye̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "taṁ sa̱dhrīcī̍r ū̱tayo̱ vṛṣṇyā̍ni̱ pauṁsyā̍ni ni̱yuta̍ḥ saścu̱r indra̍m |",
+      "sa̱mu̱draṁ na sindha̍va u̱kthaśu̍ṣmā uru̱vyaca̍sa̱ṁ gira̱ ā vi̍śanti ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sa rā̱yas khām upa̍ sṛjā gṛṇā̱naḥ pu̍ruśca̱ndrasya̱ tvam i̍ndra̱ vasva̍ḥ |",
+      "pati̍r babhū̱thāsa̍mo̱ janā̍nā̱m eko̱ viśva̍sya̱ bhuva̍nasya̱ rājā̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa tu śru̍dhi̱ śrutyā̱ yo du̍vo̱yur dyaur na bhūmā̱bhi rāyo̍ a̱ryaḥ |",
+      "aso̱ yathā̍ na̱ḥ śava̍sā cakā̱no yu̱ge-yu̍ge̱ vaya̍sā̱ ceki̍tānaḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "a̱rvāg ratha̍ṁ vi̱śvavā̍raṁ ta u̱grendra̍ yu̱ktāso̱ hara̍yo vahantu |",
+      "kī̱riś ci̱d dhi tvā̱ hava̍te̱ sva̍rvān ṛdhī̱mahi̍ sadha̱māda̍s te a̱dya ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "pro droṇe̱ hara̍ya̱ḥ karmā̍gman punā̱nāsa̱ ṛjya̍nto abhūvan |",
+      "indro̍ no a̱sya pū̱rvyaḥ pa̍pīyād dyu̱kṣo mada̍sya so̱myasya̱ rājā̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ā̱sa̱srā̱ṇāsa̍ḥ śavasā̱nam acchendra̍ṁ suca̱kre ra̱thyā̍so̱ aśvā̍ḥ |",
+      "a̱bhi śrava̱ ṛjya̍nto vaheyu̱r nū ci̱n nu vā̱yor a̱mṛta̱ṁ vi da̍syet ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "vari̍ṣṭho asya̱ dakṣi̍ṇām iya̱rtīndro̍ ma̱ghonā̍ṁ tuvikū̱rmita̍maḥ |",
+      "yayā̍ vajrivaḥ pari̱yāsy aṁho̍ ma̱ghā ca̍ dhṛṣṇo̱ daya̍se̱ vi sū̱rīn ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "indro̱ vāja̍sya̱ sthavi̍rasya dā̱tendro̍ gī̱rbhir va̍rdhatāṁ vṛ̱ddhama̍hāḥ |",
+      "indro̍ vṛ̱traṁ hani̍ṣṭho astu̱ satvā tā sū̱riḥ pṛ̍ṇati̱ tūtu̍jānaḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "apā̍d i̱ta ud u̍ naś ci̱trata̍mo ma̱hīm bha̍rṣad dyu̱matī̱m indra̍hūtim |",
+      "panya̍sīṁ dhī̱tiṁ daivya̍sya̱ yāma̱ñ jana̍sya rā̱tiṁ va̍nate su̱dānu̍ḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "dū̱rāc ci̱d ā va̍sato asya̱ karṇā̱ ghoṣā̱d indra̍sya tanyati bruvā̱ṇaḥ |",
+      "eyam e̍naṁ de̱vahū̍tir vavṛtyān ma̱drya1̱̍g indra̍m i̱yam ṛ̱cyamā̍nā ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "taṁ vo̍ dhi̱yā pa̍ra̱mayā̍ purā̱jām a̱jara̱m indra̍m a̱bhy a̍nūṣy a̱rkaiḥ |",
+      "brahmā̍ ca̱ giro̍ dadhi̱re sam a̍smin ma̱hām̐ś ca̱ stomo̱ adhi̍ vardha̱d indre̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "vardhā̱d yaṁ ya̱jña u̱ta soma̱ indra̱ṁ vardhā̱d brahma̱ gira̍ u̱kthā ca̱ manma̍ |",
+      "vardhāhai̍nam u̱ṣaso̱ yāma̍nn a̱ktor vardhā̱n māsā̍ḥ śa̱rado̱ dyāva̱ indra̍m ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "e̱vā ja̍jñā̱naṁ saha̍se̱ asā̍mi vāvṛdhā̱naṁ rādha̍se ca śru̱tāya̍ |",
+      "ma̱hām u̱gram ava̍se vipra nū̱nam ā vi̍vāsema vṛtra̱tūrye̍ṣu ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ma̱ndrasya̍ ka̱ver di̱vyasya̱ vahne̱r vipra̍manmano vaca̱nasya̱ madhva̍ḥ |",
+      "apā̍ na̱s tasya̍ saca̱nasya̍ de̱veṣo̍ yuvasva gṛṇa̱te goa̍grāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱yam u̍śā̱naḥ pary adri̍m u̱srā ṛ̱tadhī̍tibhir ṛta̱yug yu̍jā̱naḥ |",
+      "ru̱jad aru̍gṇa̱ṁ vi va̱lasya̱ sānu̍m pa̱ṇīm̐r vaco̍bhir a̱bhi yo̍dha̱d indra̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "a̱yaṁ dyo̍tayad a̱dyuto̱ vy a1̱̍ktūn do̱ṣā vasto̍ḥ śa̱rada̱ indu̍r indra |",
+      "i̱maṁ ke̱tum a̍dadhu̱r nū ci̱d ahnā̱ṁ śuci̍janmana u̱ṣasa̍ś cakāra ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱yaṁ ro̍cayad a̱ruco̍ rucā̱no̱3̱̍ 'yaṁ vā̍saya̱d vy ṛ1̱̍tena̍ pū̱rvīḥ |",
+      "a̱yam ī̍yata ṛta̱yugbhi̱r aśvai̍ḥ sva̱rvidā̱ nābhi̍nā carṣaṇi̱prāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "nū gṛ̍ṇā̱no gṛ̍ṇa̱te pra̍tna rāja̱nn iṣa̍ḥ pinva vasu̱deyā̍ya pū̱rvīḥ |",
+      "a̱pa oṣa̍dhīr avi̱ṣā vanā̍ni̱ gā arva̍to̱ nṝn ṛ̱case̍ rirīhi ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "indra̱ piba̱ tubhya̍ṁ su̱to madā̱yāva̍ sya̱ harī̱ vi mu̍cā̱ sakhā̍yā |",
+      "u̱ta pra gā̍ya ga̱ṇa ā ni̱ṣadyāthā̍ ya̱jñāya̍ gṛṇa̱te vayo̍ dhāḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "asya̍ piba̱ yasya̍ jajñā̱na i̍ndra̱ madā̍ya̱ kratve̱ api̍bo virapśin |",
+      "tam u̍ te̱ gāvo̱ nara̱ āpo̱ adri̱r indu̱ṁ sam a̍hyan pī̱taye̱ sam a̍smai ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sami̍ddhe a̱gnau su̱ta i̍ndra̱ soma̱ ā tvā̍ vahantu̱ hara̍yo̱ vahi̍ṣṭhāḥ |",
+      "tvā̱ya̱tā mana̍sā johavī̱mīndrā yā̍hi suvi̱tāya̍ ma̱he na̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ā yā̍hi̱ śaśva̍d uśa̱tā ya̍yā̱thendra̍ ma̱hā mana̍sā soma̱peya̍m |",
+      "upa̱ brahmā̍ṇi śṛṇava i̱mā no 'thā̍ te ya̱jñas ta̱nve̱3̱̍ vayo̍ dhāt ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yad i̍ndra di̱vi pārye̱ yad ṛdha̱g yad vā̱ sve sada̍ne̱ yatra̱ vāsi̍ |",
+      "ato̍ no ya̱jñam ava̍se ni̱yutvā̍n sa̱joṣā̍ḥ pāhi girvaṇo ma̱rudbhi̍ḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ahe̍ḻamāna̱ upa̍ yāhi ya̱jñaṁ tubhya̍m pavanta̱ inda̍vaḥ su̱tāsa̍ḥ |",
+      "gāvo̱ na va̍jri̱n svam oko̱ acchendrā ga̍hi pratha̱mo ya̱jñiyā̍nām ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "yā te̍ kā̱kut sukṛ̍tā̱ yā vari̍ṣṭhā̱ yayā̱ śaśva̱t piba̍si̱ madhva̍ ū̱rmim |",
+      "tayā̍ pāhi̱ pra te̍ adhva̱ryur a̍sthā̱t saṁ te̱ vajro̍ vartatām indra ga̱vyuḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "e̱ṣa dra̱pso vṛ̍ṣa̱bho vi̱śvarū̍pa̱ indrā̍ya̱ vṛṣṇe̱ sam a̍kāri̱ soma̍ḥ |",
+      "e̱tam pi̍ba harivaḥ sthātar ugra̱ yasyeśi̍ṣe pra̱divi̱ yas te̱ anna̍m ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "su̱taḥ somo̱ asu̍tād indra̱ vasyā̍n a̱yaṁ śreyā̍ñ ciki̱tuṣe̱ raṇā̍ya |",
+      "e̱taṁ ti̍tirva̱ upa̍ yāhi ya̱jñaṁ tena̱ viśvā̱s tavi̍ṣī̱r ā pṛ̍ṇasva ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "hvayā̍masi̱ tvendra̍ yāhy a̱rvāṅ ara̍ṁ te̱ soma̍s ta̱nve̍ bhavāti |",
+      "śata̍krato mā̱daya̍svā su̱teṣu̱ prāsmām̐ a̍va̱ pṛta̍nāsu̱ pra vi̱kṣu ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "praty a̍smai̱ pipī̍ṣate̱ viśvā̍ni vi̱duṣe̍ bhara |",
+      "a̱ra̱ṁga̱māya̱ jagma̱ye 'pa̍ścāddaghvane̱ nare̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "em e̍nam pra̱tyeta̍na̱ some̍bhiḥ soma̱pāta̍mam |",
+      "ama̍trebhir ṛjī̱ṣiṇa̱m indra̍ṁ su̱tebhi̱r indu̍bhiḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yadī̍ su̱tebhi̱r indu̍bhi̱ḥ some̍bhiḥ prati̱bhūṣa̍tha |",
+      "vedā̱ viśva̍sya̱ medhi̍ro dhṛ̱ṣat taṁ-ta̱m id eṣa̍te ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱smā-a̍smā̱ id andha̱so 'dhva̍ryo̱ pra bha̍rā su̱tam |",
+      "ku̱vit sa̍masya̱ jenya̍sya̱ śardha̍to̱ 'bhiśa̍ster ava̱spara̍t ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yasya̱ tyac chamba̍ra̱m made̱ divo̍dāsāya ra̱ndhaya̍ḥ |",
+      "a̱yaṁ sa soma̍ indra te su̱taḥ piba̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "yasya̍ tīvra̱suta̱m mada̱m madhya̱m anta̍ṁ ca̱ rakṣa̍se |",
+      "a̱yaṁ sa soma̍ indra te su̱taḥ piba̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yasya̱ gā a̱ntar aśma̍no̱ made̍ dṛ̱ḻhā a̱vāsṛ̍jaḥ |",
+      "a̱yaṁ sa soma̍ indra te su̱taḥ piba̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yasya̍ mandā̱no andha̍so̱ māgho̍naṁ dadhi̱ṣe śava̍ḥ |",
+      "a̱yaṁ sa soma̍ indra te su̱taḥ piba̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yo ra̍yivo ra̱yiṁta̍mo̱ yo dyu̱mnair dyu̱mnava̍ttamaḥ |",
+      "soma̍ḥ su̱taḥ sa i̍ndra̱ te 'sti̍ svadhāpate̱ mada̍ḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "yaḥ śa̱gmas tu̍viśagma te rā̱yo dā̱mā ma̍tī̱nām |",
+      "soma̍ḥ su̱taḥ sa i̍ndra̱ te 'sti̍ svadhāpate̱ mada̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yena̍ vṛ̱ddho na śava̍sā tu̱ro na svābhi̍r ū̱tibhi̍ḥ |",
+      "soma̍ḥ su̱taḥ sa i̍ndra̱ te 'sti̍ svadhāpate̱ mada̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tyam u̍ vo̱ apra̍haṇaṁ gṛṇī̱ṣe śava̍sa̱s pati̍m |",
+      "indra̍ṁ viśvā̱sāha̱ṁ nara̱m maṁhi̍ṣṭhaṁ vi̱śvaca̍rṣaṇim ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yaṁ va̱rdhaya̱ntīd gira̱ḥ pati̍ṁ tu̱rasya̱ rādha̍saḥ |",
+      "tam in nv a̍sya̱ roda̍sī de̱vī śuṣma̍ṁ saparyataḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tad va̍ u̱kthasya̍ ba̱rhaṇendrā̍yopastṛṇī̱ṣaṇi̍ |",
+      "vipo̱ na yasyo̱tayo̱ vi yad roha̍nti sa̱kṣita̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "avi̍da̱d dakṣa̍m mi̱tro navī̍yān papā̱no de̱vebhyo̱ vasyo̍ acait |",
+      "sa̱sa̱vān stau̱lābhi̍r dhau̱tarī̍bhir uru̱ṣyā pā̱yur a̍bhava̱t sakhi̍bhyaḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "ṛ̱tasya̍ pa̱thi ve̱dhā a̍pāyi śri̱ye manā̍ṁsi de̱vāso̍ akran |",
+      "dadhā̍no̱ nāma̍ ma̱ho vaco̍bhi̱r vapu̍r dṛ̱śaye̍ ve̱nyo vy ā̍vaḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "dyu̱matta̍ma̱ṁ dakṣa̍ṁ dhehy a̱sme sedhā̱ janā̍nām pū̱rvīr arā̍tīḥ |",
+      "varṣī̍yo̱ vaya̍ḥ kṛṇuhi̱ śacī̍bhi̱r dhana̍sya sā̱tāv a̱smām̐ a̍viḍḍhi ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "indra̱ tubhya̱m in ma̍ghavann abhūma va̱yaṁ dā̱tre ha̍rivo̱ mā vi ve̍naḥ |",
+      "naki̍r ā̱pir da̍dṛśe martya̱trā kim a̱ṅga ra̍dhra̱coda̍naṁ tvāhuḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "mā jasva̍ne vṛṣabha no rarīthā̱ mā te̍ re̱vata̍ḥ sa̱khye ri̍ṣāma |",
+      "pū̱rvīṣ ṭa̍ indra ni̱ṣṣidho̱ jane̍ṣu ja̱hy asu̍ṣvī̱n pra vṛ̱hāpṛ̍ṇataḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "ud a̱bhrāṇī̍va sta̱naya̍nn iya̱rtīndro̱ rādhā̱ṁsy aśvyā̍ni̱ gavyā̍ |",
+      "tvam a̍si pra̱diva̍ḥ kā̱rudhā̍yā̱ mā tvā̍dā̱māna̱ ā da̍bhan ma̱ghona̍ḥ ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "adhva̍ryo vīra̱ pra ma̱he su̱tānā̱m indrā̍ya bhara̱ sa hy a̍sya̱ rājā̍ |",
+      "yaḥ pū̱rvyābhi̍r u̱ta nūta̍nābhir gī̱rbhir vā̍vṛ̱dhe gṛ̍ṇa̱tām ṛṣī̍ṇām ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "a̱sya made̍ pu̱ru varpā̍ṁsi vi̱dvān indro̍ vṛ̱trāṇy a̍pra̱tī ja̍ghāna |",
+      "tam u̱ pra ho̍ṣi̱ madhu̍mantam asmai̱ soma̍ṁ vī̱rāya̍ śi̱priṇe̱ piba̍dhyai ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "pātā̍ su̱tam indro̍ astu̱ soma̱ṁ hantā̍ vṛ̱traṁ vajre̍ṇa mandasā̱naḥ |",
+      "gantā̍ ya̱jñam pa̍rā̱vata̍ś ci̱d acchā̱ vasu̍r dhī̱nām a̍vi̱tā kā̱rudhā̍yāḥ ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "i̱daṁ tyat pātra̍m indra̱pāna̱m indra̍sya pri̱yam a̱mṛta̍m apāyi |",
+      "matsa̱d yathā̍ saumana̱sāya̍ de̱vaṁ vy a1̱̍smad dveṣo̍ yu̱yava̱d vy aṁha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "e̱nā ma̍ndā̱no ja̱hi śū̍ra̱ śatrū̍ñ jā̱mim ajā̍mim maghavann a̱mitrā̍n |",
+      "a̱bhi̱ṣe̱ṇām̐ a̱bhy ā̱3̱̍dedi̍śānā̱n parā̍ca indra̱ pra mṛ̍ṇā ja̱hī ca̍ ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "ā̱su ṣmā̍ ṇo maghavann indra pṛ̱tsv a1̱̍smabhya̱m mahi̱ vari̍vaḥ su̱gaṁ ka̍ḥ |",
+      "a̱pāṁ to̱kasya̱ tana̍yasya je̱ṣa indra̍ sū̱rīn kṛ̍ṇu̱hi smā̍ no a̱rdham ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "ā tvā̱ hara̍yo̱ vṛṣa̍ṇo yujā̱nā vṛṣa̍rathāso̱ vṛṣa̍raśma̱yo 'tyā̍ḥ |",
+      "a̱sma̱trāñco̱ vṛṣa̍ṇo vajra̱vāho̱ vṛṣṇe̱ madā̍ya su̱yujo̍ vahantu ||"
+     ]
+    },
+    {
+     "v": "20",
+     "id": "v20",
+     "l": [
+      "ā te̍ vṛṣa̱n vṛṣa̍ṇo̱ droṇa̍m asthur ghṛta̱pruṣo̱ normayo̱ mada̍ntaḥ |",
+      "indra̱ pra tubhya̱ṁ vṛṣa̍bhiḥ su̱tānā̱ṁ vṛṣṇe̍ bharanti vṛṣa̱bhāya̱ soma̍m ||"
+     ]
+    },
+    {
+     "v": "21",
+     "id": "v21",
+     "l": [
+      "vṛṣā̍si di̱vo vṛ̍ṣa̱bhaḥ pṛ̍thi̱vyā vṛṣā̱ sindhū̍nāṁ vṛṣa̱bhaḥ stiyā̍nām |",
+      "vṛṣṇe̍ ta̱ indu̍r vṛṣabha pīpāya svā̱dū raso̍ madhu̱peyo̱ varā̍ya ||"
+     ]
+    },
+    {
+     "v": "22",
+     "id": "v22",
+     "l": [
+      "a̱yaṁ de̱vaḥ saha̍sā̱ jāya̍māna̱ indre̍ṇa yu̱jā pa̱ṇim a̍stabhāyat |",
+      "a̱yaṁ svasya̍ pi̱tur āyu̍dhā̱nīndu̍r amuṣṇā̱d aśi̍vasya mā̱yāḥ ||"
+     ]
+    },
+    {
+     "v": "23",
+     "id": "v23",
+     "l": [
+      "a̱yam a̍kṛṇod u̱ṣasa̍ḥ su̱patnī̍r a̱yaṁ sūrye̍ adadhā̱j jyoti̍r a̱ntaḥ |",
+      "a̱yaṁ tri̱dhātu̍ di̱vi ro̍ca̱neṣu̍ tri̱teṣu̍ vindad a̱mṛta̱ṁ nigū̍ḻham ||"
+     ]
+    },
+    {
+     "v": "24",
+     "id": "v24",
+     "l": [
+      "a̱yaṁ dyāvā̍pṛthi̱vī vi ṣka̍bhāyad a̱yaṁ ratha̍m ayunak sa̱ptara̍śmim |",
+      "a̱yaṁ goṣu̱ śacyā̍ pa̱kvam a̱ntaḥ somo̍ dādhāra̱ daśa̍yantra̱m utsa̍m ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ya āna̍yat parā̱vata̱ḥ sunī̍tī tu̱rvaśa̱ṁ yadu̍m |",
+      "indra̱ḥ sa no̱ yuvā̱ sakhā̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱vi̱pre ci̱d vayo̱ dadha̍d anā̱śunā̍ ci̱d arva̍tā |",
+      "indro̱ jetā̍ hi̱taṁ dhana̍m ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ma̱hīr a̍sya̱ praṇī̍tayaḥ pū̱rvīr u̱ta praśa̍stayaḥ |",
+      "nāsya̍ kṣīyanta ū̱taya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "sakhā̍yo̱ brahma̍vāha̱se 'rca̍ta̱ pra ca̍ gāyata |",
+      "sa hi na̱ḥ prama̍tir ma̱hī ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tvam eka̍sya vṛtrahann avi̱tā dvayo̍r asi |",
+      "u̱tedṛśe̱ yathā̍ va̱yam ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "naya̱sīd v ati̱ dviṣa̍ḥ kṛ̱ṇoṣy u̍kthaśa̱ṁsina̍ḥ |",
+      "nṛbhi̍ḥ su̱vīra̍ ucyase ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "bra̱hmāṇa̱m brahma̍vāhasaṁ gī̱rbhiḥ sakhā̍yam ṛ̱gmiya̍m |",
+      "gāṁ na do̱hase̍ huve ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yasya̱ viśvā̍ni̱ hasta̍yor ū̱cur vasū̍ni̱ ni dvi̱tā |",
+      "vī̱rasya̍ pṛtanā̱ṣaha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "vi dṛ̱ḻhāni̍ cid adrivo̱ janā̍nāṁ śacīpate |",
+      "vṛ̱ha mā̱yā a̍nānata ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "tam u̍ tvā satya somapā̱ indra̍ vājānām pate |",
+      "ahū̍mahi śrava̱syava̍ḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "tam u̍ tvā̱ yaḥ pu̱rāsi̍tha̱ yo vā̍ nū̱naṁ hi̱te dhane̍ |",
+      "havya̱ḥ sa śru̍dhī̱ hava̍m ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "dhī̱bhir arva̍dbhi̱r arva̍to̱ vājā̍m̐ indra śra̱vāyyā̍n |",
+      "tvayā̍ jeṣma hi̱taṁ dhana̍m ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "abhū̍r u vīra girvaṇo ma̱hām̐ i̍ndra̱ dhane̍ hi̱te |",
+      "bhare̍ vitanta̱sāyya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "yā ta̍ ū̱tir a̍mitrahan ma̱kṣūja̍vasta̱māsa̍ti |",
+      "tayā̍ no hinuhī̱ ratha̍m ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "sa rathe̍na ra̱thīta̍mo̱ 'smāke̍nābhi̱yugva̍nā |",
+      "jeṣi̍ jiṣṇo hi̱taṁ dhana̍m ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "ya eka̱ it tam u̍ ṣṭuhi kṛṣṭī̱nāṁ vica̍rṣaṇiḥ |",
+      "pati̍r ja̱jñe vṛṣa̍kratuḥ ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "yo gṛ̍ṇa̱tām id āsi̍thā̱pir ū̱tī śi̱vaḥ sakhā̍ |",
+      "sa tvaṁ na̍ indra mṛḻaya ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "dhi̱ṣva vajra̱ṁ gabha̍styo rakṣo̱hatyā̍ya vajrivaḥ |",
+      "sā̱sa̱hī̱ṣṭhā a̱bhi spṛdha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "pra̱tnaṁ ra̍yī̱ṇāṁ yuja̱ṁ sakhā̍yaṁ kīri̱coda̍nam |",
+      "brahma̍vāhastamaṁ huve ||"
+     ]
+    },
+    {
+     "v": "20",
+     "id": "v20",
+     "l": [
+      "sa hi viśvā̍ni̱ pārthi̍vā̱m̐ eko̱ vasū̍ni̱ patya̍te |",
+      "girva̍ṇastamo̱ adhri̍guḥ ||"
+     ]
+    },
+    {
+     "v": "21",
+     "id": "v21",
+     "l": [
+      "sa no̍ ni̱yudbhi̱r ā pṛ̍ṇa̱ kāma̱ṁ vāje̍bhir a̱śvibhi̍ḥ |",
+      "goma̍dbhir gopate dhṛ̱ṣat ||"
+     ]
+    },
+    {
+     "v": "22",
+     "id": "v22",
+     "l": [
+      "tad vo̍ gāya su̱te sacā̍ puruhū̱tāya̱ satva̍ne |",
+      "śaṁ yad gave̱ na śā̱kine̍ ||"
+     ]
+    },
+    {
+     "v": "23",
+     "id": "v23",
+     "l": [
+      "na ghā̱ vasu̱r ni ya̍mate dā̱naṁ vāja̍sya̱ goma̍taḥ |",
+      "yat sī̱m upa̱ śrava̱d gira̍ḥ ||"
+     ]
+    },
+    {
+     "v": "24",
+     "id": "v24",
+     "l": [
+      "ku̱vitsa̍sya̱ pra hi vra̱jaṁ goma̍ntaṁ dasyu̱hā gama̍t |",
+      "śacī̍bhi̱r apa̍ no varat ||"
+     ]
+    },
+    {
+     "v": "25",
+     "id": "v25",
+     "l": [
+      "i̱mā u̍ tvā śatakrato̱ 'bhi pra ṇo̍nuvu̱r gira̍ḥ |",
+      "indra̍ va̱tsaṁ na mā̱tara̍ḥ ||"
+     ]
+    },
+    {
+     "v": "26",
+     "id": "v26",
+     "l": [
+      "dū̱ṇāśa̍ṁ sa̱khyaṁ tava̱ gaur a̍si vīra gavya̱te |",
+      "aśvo̍ aśvāya̱te bha̍va ||"
+     ]
+    },
+    {
+     "v": "27",
+     "id": "v27",
+     "l": [
+      "sa ma̍ndasvā̱ hy andha̍so̱ rādha̍se ta̱nvā̍ ma̱he |",
+      "na sto̱tāra̍ṁ ni̱de ka̍raḥ ||"
+     ]
+    },
+    {
+     "v": "28",
+     "id": "v28",
+     "l": [
+      "i̱mā u̍ tvā su̱te-su̍te̱ nakṣa̍nte girvaṇo̱ gira̍ḥ |",
+      "va̱tsaṁ gāvo̱ na dhe̱nava̍ḥ ||"
+     ]
+    },
+    {
+     "v": "29",
+     "id": "v29",
+     "l": [
+      "pu̱rū̱tama̍m purū̱ṇāṁ sto̍tṝ̱ṇāṁ vivā̍ci |",
+      "vāje̍bhir vājaya̱tām ||"
+     ]
+    },
+    {
+     "v": "30",
+     "id": "v30",
+     "l": [
+      "a̱smāka̍m indra bhūtu te̱ stomo̱ vāhi̍ṣṭho̱ anta̍maḥ |",
+      "a̱smān rā̱ye ma̱he hi̍nu ||"
+     ]
+    },
+    {
+     "v": "31",
+     "id": "v31",
+     "l": [
+      "adhi̍ bṛ̱buḥ pa̍ṇī̱nāṁ varṣi̍ṣṭhe mū̱rdhann a̍sthāt |",
+      "u̱ruḥ kakṣo̱ na gā̱ṅgyaḥ ||"
+     ]
+    },
+    {
+     "v": "32",
+     "id": "v32",
+     "l": [
+      "yasya̍ vā̱yor i̍va dra̱vad bha̱drā rā̱tiḥ sa̍ha̱sriṇī̍ |",
+      "sa̱dyo dā̱nāya̱ maṁha̍te ||"
+     ]
+    },
+    {
+     "v": "33",
+     "id": "v33",
+     "l": [
+      "tat su no̱ viśve̍ a̱rya ā sadā̍ gṛṇanti kā̱rava̍ḥ |",
+      "bṛ̱buṁ sa̍hasra̱dāta̍maṁ sū̱riṁ sa̍hasra̱sāta̍mam ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "tvām id dhi havā̍mahe sā̱tā vāja̍sya kā̱rava̍ḥ |",
+      "tvāṁ vṛ̱treṣv i̍ndra̱ satpa̍ti̱ṁ nara̱s tvāṁ kāṣṭhā̱sv arva̍taḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sa tvaṁ na̍ś citra vajrahasta dhṛṣṇu̱yā ma̱haḥ sta̍vā̱no a̍drivaḥ |",
+      "gām aśva̍ṁ ra̱thya̍m indra̱ saṁ ki̍ra sa̱trā vāja̱ṁ na ji̱gyuṣe̍ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yaḥ sa̍trā̱hā vica̍rṣaṇi̱r indra̱ṁ taṁ hū̍mahe va̱yam |",
+      "saha̍sramuṣka̱ tuvi̍nṛmṇa̱ satpa̍te̱ bhavā̍ sa̱matsu̍ no vṛ̱dhe ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "bādha̍se̱ janā̍n vṛṣa̱bheva̍ ma̱nyunā̱ ghṛṣau̍ mī̱ḻha ṛ̍cīṣama |",
+      "a̱smāka̍m bodhy avi̱tā ma̍hādha̱ne ta̱nūṣv a̱psu sūrye̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "indra̱ jyeṣṭha̍ṁ na̱ ā bha̍ra̱m̐ oji̍ṣṭha̱m papu̍ri̱ śrava̍ḥ |",
+      "yene̱me ci̍tra vajrahasta̱ roda̍sī̱ obhe su̍śipra̱ prāḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tvām u̱gram ava̍se carṣaṇī̱saha̱ṁ rāja̍n de̱veṣu̍ hūmahe |",
+      "viśvā̱ su no̍ vithu̱rā pi̍bda̱nā va̍so̱ 'mitrā̍n su̱ṣahā̍n kṛdhi ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "yad i̍ndra̱ nāhu̍ṣī̱ṣv ām̐ ojo̍ nṛ̱mṇaṁ ca̍ kṛ̱ṣṭiṣu̍ |",
+      "yad vā̱ pañca̍ kṣitī̱nāṁ dyu̱mnam ā bha̍ra sa̱trā viśvā̍ni̱ pauṁsyā̍ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yad vā̍ tṛ̱kṣau ma̍ghavan dru̱hyāv ā jane̱ yat pū̱rau kac ca̱ vṛṣṇya̍m |",
+      "a̱smabhya̱ṁ tad ri̍rīhi̱ saṁ nṛ̱ṣāhye̱ 'mitrā̍n pṛ̱tsu tu̱rvaṇe̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "indra̍ tri̱dhātu̍ śara̱ṇaṁ tri̱varū̍thaṁ svasti̱mat |",
+      "cha̱rdir ya̍ccha ma̱ghava̍dbhyaś ca̱ mahya̍ṁ ca yā̱vayā̍ di̱dyum e̍bhyaḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "ye ga̍vya̱tā mana̍sā̱ śatru̍m āda̱bhur a̍bhipra̱ghnanti̍ dhṛṣṇu̱yā |",
+      "adha̍ smā no maghavann indra girvaṇas tanū̱pā anta̍mo bhava ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "adha̍ smā no vṛ̱dhe bha̱vendra̍ nā̱yam a̍vā yu̱dhi |",
+      "yad a̱ntari̍kṣe pa̱taya̍nti pa̱rṇino̍ di̱dyava̍s ti̱gmamū̍rdhānaḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "yatra̱ śūrā̍sas ta̱nvo̍ vitanva̱te pri̱yā śarma̍ pitṝ̱ṇām |",
+      "adha̍ smā yaccha ta̱nve̱3̱̍ tane̍ ca cha̱rdir a̱citta̍ṁ yā̱vaya̱ dveṣa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "yad i̍ndra̱ sarge̱ arva̍taś co̱dayā̍se mahādha̱ne |",
+      "a̱sa̱ma̱ne adhva̍ni vṛji̱ne pa̱thi śye̱nām̐ i̍va śravasya̱taḥ ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "sindhū̍m̐r iva prava̱ṇa ā̍śu̱yā ya̱to yadi̱ klośa̱m anu̱ ṣvaṇi̍ |",
+      "ā ye vayo̱ na varvṛ̍ta̱ty āmi̍ṣi gṛbhī̱tā bā̱hvor gavi̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "svā̱duṣ kilā̱yam madhu̍mām̐ u̱tāyaṁ tī̱vraḥ kilā̱yaṁ rasa̍vām̐ u̱tāyam |",
+      "u̱to nv a1̱̍sya pa̍pi̱vāṁsa̱m indra̱ṁ na kaś ca̱na sa̍hata āha̱veṣu̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱yaṁ svā̱dur i̱ha madi̍ṣṭha āsa̱ yasyendro̍ vṛtra̱hatye̍ ma̱māda̍ |",
+      "pu̱rūṇi̱ yaś cyau̱tnā śamba̍rasya̱ vi na̍va̱tiṁ nava̍ ca de̱hyo̱3̱̍ han ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "a̱yam me̍ pī̱ta ud i̍yarti̱ vāca̍m a̱yam ma̍nī̱ṣām u̍śa̱tīm a̍jīgaḥ |",
+      "a̱yaṁ ṣaḻ u̱rvīr a̍mimīta̱ dhīro̱ na yābhyo̱ bhuva̍na̱ṁ kac ca̱nāre ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "a̱yaṁ sa yo va̍ri̱māṇa̍m pṛthi̱vyā va̱rṣmāṇa̍ṁ di̱vo akṛ̍ṇod a̱yaṁ saḥ |",
+      "a̱yam pī̱yūṣa̍ṁ ti̱sṛṣu̍ pra̱vatsu̱ somo̍ dādhāro̱rv a1̱̍ntari̍kṣam ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "a̱yaṁ vi̍dac citra̱dṛśī̍ka̱m arṇa̍ḥ śu̱krasa̍dmanām u̱ṣasā̱m anī̍ke |",
+      "a̱yam ma̱hān ma̍ha̱tā skambha̍ne̱nod dyām a̍stabhnād vṛṣa̱bho ma̱rutvā̍n ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "dhṛ̱ṣat pi̍ba ka̱laśe̱ soma̍m indra vṛtra̱hā śū̍ra sama̱re vasū̍nām |",
+      "mādhya̍ṁdine̱ sava̍na̱ ā vṛ̍ṣasva rayi̱sthāno̍ ra̱yim a̱smāsu̍ dhehi ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "indra̱ pra ṇa̍ḥ purae̱teva̍ paśya̱ pra no̍ naya prata̱raṁ vasyo̱ accha̍ |",
+      "bhavā̍ supā̱ro a̍tipāra̱yo no̱ bhavā̱ sunī̍tir u̱ta vā̱manī̍tiḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "u̱ruṁ no̍ lo̱kam anu̍ neṣi vi̱dvān sva̍rva̱j jyoti̱r abha̍yaṁ sva̱sti |",
+      "ṛ̱ṣvā ta̍ indra̱ sthavi̍rasya bā̱hū upa̍ stheyāma śara̱ṇā bṛ̱hantā̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "vari̍ṣṭhe na indra va̱ndhure̍ dhā̱ vahi̍ṣṭhayoḥ śatāva̱nn aśva̍yo̱r ā |",
+      "iṣa̱m ā va̍kṣī̱ṣāṁ varṣi̍ṣṭhā̱m mā na̍s tārīn maghava̱n rāyo̍ a̱ryaḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "indra̍ mṛ̱ḻa mahya̍ṁ jī̱vātu̍m iccha co̱daya̱ dhiya̱m aya̍so̱ na dhārā̍m |",
+      "yat kiṁ cā̱haṁ tvā̱yur i̱daṁ vadā̍mi̱ taj ju̍ṣasva kṛ̱dhi mā̍ de̱vava̍ntam ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "trā̱tāra̱m indra̍m avi̱tāra̱m indra̱ṁ have̍-have su̱hava̱ṁ śūra̱m indra̍m |",
+      "hvayā̍mi śa̱kram pu̍ruhū̱tam indra̍ṁ sva̱sti no̍ ma̱ghavā̍ dhā̱tv indra̍ḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "indra̍ḥ su̱trāmā̱ svavā̱m̐ avo̍bhiḥ sumṛḻī̱ko bha̍vatu vi̱śvave̍dāḥ |",
+      "bādha̍tā̱ṁ dveṣo̱ abha̍yaṁ kṛṇotu su̱vīrya̍sya̱ pata̍yaḥ syāma ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "tasya̍ va̱yaṁ su̍ma̱tau ya̱jñiya̱syāpi̍ bha̱dre sau̍mana̱se syā̍ma |",
+      "sa su̱trāmā̱ svavā̱m̐ indro̍ a̱sme ā̱rāc ci̱d dveṣa̍ḥ sanu̱tar yu̍yotu ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "ava̱ tve i̍ndra pra̱vato̱ normir giro̱ brahmā̍ṇi ni̱yuto̍ dhavante |",
+      "u̱rū na rādha̱ḥ sava̍nā pu̱rūṇy a̱po gā va̍jrin yuvase̱ sam indū̍n ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "ka ī̍ṁ stava̱t kaḥ pṛ̍ṇā̱t ko ya̍jāte̱ yad u̱gram in ma̱ghavā̍ vi̱śvahāve̍t |",
+      "pādā̍v iva pra̱hara̍nn a̱nyam-a̍nyaṁ kṛ̱ṇoti̱ pūrva̱m apa̍ra̱ṁ śacī̍bhiḥ ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "śṛ̱ṇve vī̱ra u̱gram-u̍graṁ damā̱yann a̱nyam-a̍nyam atinenī̱yamā̍naḥ |",
+      "e̱dha̱mā̱na̱dviḻ u̱bhaya̍sya̱ rājā̍ coṣkū̱yate̱ viśa̱ indro̍ manu̱ṣyā̍n ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "parā̱ pūrve̍ṣāṁ sa̱khyā vṛ̍ṇakti vi̱tartu̍rāṇo̱ apa̍rebhir eti |",
+      "anā̍nubhūtīr avadhūnvā̱naḥ pū̱rvīr indra̍ḥ śa̱rada̍s tartarīti ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "rū̱paṁ-rū̍pa̱m prati̍rūpo babhūva̱ tad a̍sya rū̱pam pra̍ti̱cakṣa̍ṇāya |",
+      "indro̍ mā̱yābhi̍ḥ puru̱rūpa̍ īyate yu̱ktā hy a̍sya̱ hara̍yaḥ śa̱tā daśa̍ ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "yu̱jā̱no ha̱ritā̱ rathe̱ bhūri̱ tvaṣṭe̱ha rā̍jati |",
+      "ko vi̱śvāhā̍ dviṣa̱taḥ pakṣa̍ āsata u̱tāsī̍neṣu sū̱riṣu̍ ||"
+     ]
+    },
+    {
+     "v": "20",
+     "id": "v20",
+     "l": [
+      "a̱ga̱vyū̱ti kṣetra̱m āga̍nma devā u̱rvī sa̱tī bhūmi̍r aṁhūra̱ṇābhū̍t |",
+      "bṛha̍spate̱ pra ci̍kitsā̱ gavi̍ṣṭāv i̱tthā sa̱te ja̍ri̱tra i̍ndra̱ panthā̍m ||"
+     ]
+    },
+    {
+     "v": "21",
+     "id": "v21",
+     "l": [
+      "di̱ve-di̍ve sa̱dṛśī̍r a̱nyam ardha̍ṁ kṛ̱ṣṇā a̍sedha̱d apa̱ sadma̍no̱ jāḥ |",
+      "aha̍n dā̱sā vṛ̍ṣa̱bho va̍sna̱yanto̱davra̍je va̱rcina̱ṁ śamba̍raṁ ca ||"
+     ]
+    },
+    {
+     "v": "22",
+     "id": "v22",
+     "l": [
+      "pra̱sto̱ka in nu rādha̍sas ta indra̱ daśa̱ kośa̍yī̱r daśa̍ vā̱jino̍ 'dāt |",
+      "divo̍dāsād atithi̱gvasya̱ rādha̍ḥ śāmba̱raṁ vasu̱ praty a̍grabhīṣma ||"
+     ]
+    },
+    {
+     "v": "23",
+     "id": "v23",
+     "l": [
+      "daśāśvā̱n daśa̱ kośā̱n daśa̱ vastrādhi̍bhojanā |",
+      "daśo̍ hiraṇyapi̱ṇḍān divo̍dāsād asāniṣam ||"
+     ]
+    },
+    {
+     "v": "24",
+     "id": "v24",
+     "l": [
+      "daśa̱ rathā̱n praṣṭi̍mataḥ śa̱taṁ gā atha̍rvabhyaḥ |",
+      "a̱śva̱thaḥ pā̱yave̍ 'dāt ||"
+     ]
+    },
+    {
+     "v": "25",
+     "id": "v25",
+     "l": [
+      "mahi̱ rādho̍ vi̱śvaja̍nya̱ṁ dadhā̍nān bha̱radvā̍jān sārñja̱yo a̱bhy a̍yaṣṭa ||"
+     ]
+    },
+    {
+     "v": "26",
+     "id": "v26",
+     "l": [
+      "vana̍spate vī̱ḍva̍ṅgo̱ hi bhū̱yā a̱smatsa̍khā pra̱tara̍ṇaḥ su̱vīra̍ḥ |",
+      "gobhi̱ḥ saṁna̍ddho asi vī̱ḻaya̍svāsthā̱tā te̍ jayatu̱ jetvā̍ni ||"
+     ]
+    },
+    {
+     "v": "27",
+     "id": "v27",
+     "l": [
+      "di̱vas pṛ̍thi̱vyāḥ pary oja̱ udbhṛ̍ta̱ṁ vana̱spati̍bhya̱ḥ pary ābhṛ̍ta̱ṁ saha̍ḥ |",
+      "a̱pām o̱jmāna̱m pari̱ gobhi̱r āvṛ̍ta̱m indra̍sya̱ vajra̍ṁ ha̱viṣā̱ ratha̍ṁ yaja ||"
+     ]
+    },
+    {
+     "v": "28",
+     "id": "v28",
+     "l": [
+      "indra̍sya̱ vajro̍ ma̱rutā̱m anī̍kam mi̱trasya̱ garbho̱ varu̍ṇasya̱ nābhi̍ḥ |",
+      "semāṁ no̍ ha̱vyadā̍tiṁ juṣā̱ṇo deva̍ ratha̱ prati̍ ha̱vyā gṛ̍bhāya ||"
+     ]
+    },
+    {
+     "v": "29",
+     "id": "v29",
+     "l": [
+      "upa̍ śvāsaya pṛthi̱vīm u̱ta dyām pu̍ru̱trā te̍ manutā̱ṁ viṣṭhi̍ta̱ṁ jaga̍t |",
+      "sa du̍ndubhe sa̱jūr indre̍ṇa de̱vair dū̱rād davī̍yo̱ apa̍ sedha̱ śatrū̍n ||"
+     ]
+    },
+    {
+     "v": "30",
+     "id": "v30",
+     "l": [
+      "ā kra̍ndaya̱ bala̱m ojo̍ na̱ ā dhā̱ niḥ ṣṭa̍nihi duri̱tā bādha̍mānaḥ |",
+      "apa̍ protha dundubhe du̱cchunā̍ i̱ta indra̍sya mu̱ṣṭir a̍si vī̱ḻaya̍sva ||"
+     ]
+    },
+    {
+     "v": "31",
+     "id": "v31",
+     "l": [
+      "āmūr a̍ja pra̱tyāva̍rtaye̱māḥ ke̍tu̱mad du̍ndu̱bhir vā̍vadīti |",
+      "sam aśva̍parṇā̱ś cara̍nti no̱ naro̱ 'smāka̍m indra ra̱thino̍ jayantu ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ya̱jñā-ya̍jñā vo a̱gnaye̍ gi̱rā-gi̍rā ca̱ dakṣa̍se |",
+      "pra-pra̍ va̱yam a̱mṛta̍ṁ jā̱tave̍dasam pri̱yam mi̱traṁ na śa̍ṁsiṣam ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ū̱rjo napā̍ta̱ṁ sa hi̱nāyam a̍sma̱yur dāśe̍ma ha̱vyadā̍taye |",
+      "bhuva̱d vāje̍ṣv avi̱tā bhuva̍d vṛ̱dha u̱ta trā̱tā ta̱nūnā̍m ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vṛṣā̱ hy a̍gne a̱jaro̍ ma̱hān vi̱bhāsy a̱rciṣā̍ |",
+      "aja̍sreṇa śo̱ciṣā̱ śośu̍cac chuce sudī̱tibhi̱ḥ su dī̍dihi ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ma̱ho de̱vān yaja̍si̱ yakṣy ā̍nu̱ṣak tava̱ kratvo̱ta da̱ṁsanā̍ |",
+      "a̱rvāca̍ḥ sīṁ kṛṇuhy a̱gne 'va̍se̱ rāsva̱ vājo̱ta va̍ṁsva ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yam āpo̱ adra̍yo̱ vanā̱ garbha̍m ṛ̱tasya̱ pipra̍ti |",
+      "saha̍sā̱ yo ma̍thi̱to jāya̍te̱ nṛbhi̍ḥ pṛthi̱vyā adhi̱ sāna̍vi ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ā yaḥ pa̱prau bhā̱nunā̱ roda̍sī u̱bhe dhū̱mena̍ dhāvate di̱vi |",
+      "ti̱ras tamo̍ dadṛśa̱ ūrmyā̱sv ā śyā̱vāsv a̍ru̱ṣo vṛṣā śyā̱vā a̍ru̱ṣo vṛṣā̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "bṛ̱hadbhi̍r agne a̱rcibhi̍ḥ śu̱kreṇa̍ deva śo̱ciṣā̍ |",
+      "bha̱radvā̍je samidhā̱no ya̍viṣṭhya re̱van na̍ḥ śukra dīdihi dyu̱mat pā̍vaka dīdihi ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "viśvā̍sāṁ gṛ̱hapa̍tir vi̱śām a̍si̱ tvam a̍gne̱ mānu̍ṣīṇām |",
+      "śa̱tam pū̱rbhir ya̍viṣṭha pā̱hy aṁha̍saḥ same̱ddhāra̍ṁ śa̱taṁ himā̍ḥ sto̱tṛbhyo̱ ye ca̱ dada̍ti ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "tvaṁ na̍ś ci̱tra ū̱tyā vaso̱ rādhā̍ṁsi codaya |",
+      "a̱sya rā̱yas tvam a̍gne ra̱thīr a̍si vi̱dā gā̱dhaṁ tu̱ce tu na̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "parṣi̍ to̱kaṁ tana̍yam pa̱rtṛbhi̱ṣ ṭvam ada̍bdhai̱r apra̍yutvabhiḥ |",
+      "agne̱ heḻā̍ṁsi̱ daivyā̍ yuyodhi̱ no 'de̍vāni̱ hvarā̍ṁsi ca ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā sa̍khāyaḥ saba̱rdughā̍ṁ dhe̱num a̍jadhva̱m upa̱ navya̍sā̱ vaca̍ḥ |",
+      "sṛ̱jadhva̱m ana̍pasphurām ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "yā śardhā̍ya̱ māru̍tāya̱ svabhā̍nave̱ śravo 'mṛ̍tyu̱ dhukṣa̍ta |",
+      "yā mṛ̍ḻī̱ke ma̱rutā̍ṁ tu̱rāṇā̱ṁ yā su̱mnair e̍va̱yāva̍rī ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "bha̱radvā̍jā̱yāva̍ dhukṣata dvi̱tā |",
+      "dhe̱nuṁ ca̍ vi̱śvado̍hasa̱m iṣa̍ṁ ca vi̱śvabho̍jasam ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "taṁ va̱ indra̱ṁ na su̱kratu̱ṁ varu̍ṇam iva mā̱yina̍m |",
+      "a̱rya̱maṇa̱ṁ na ma̱ndraṁ sṛ̱prabho̍jasa̱ṁ viṣṇu̱ṁ na stu̍ṣa ā̱diśe̍ ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "tve̱ṣaṁ śardho̱ na māru̍taṁ tuvi̱ṣvaṇy a̍na̱rvāṇa̍m pū̱ṣaṇa̱ṁ saṁ yathā̍ śa̱tā |",
+      "saṁ sa̱hasrā̱ kāri̍ṣac carṣa̱ṇibhya̱ ām̐ ā̱vir gū̱ḻhā vasū̍ karat su̱vedā̍ no̱ vasū̍ karat ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "ā mā̍ pūṣa̱nn upa̍ drava̱ śaṁsi̍ṣa̱ṁ nu te̍ apika̱rṇa ā̍ghṛṇe |",
+      "a̱ghā a̱ryo arā̍tayaḥ ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "mā kā̍ka̱mbīra̱m ud vṛ̍ho̱ vana̱spati̱m aśa̍stī̱r vi hi nīna̍śaḥ |",
+      "mota sūro̱ aha̍ e̱vā ca̱na grī̱vā ā̱dadha̍te̱ veḥ ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "dṛte̍r iva te 'vṛ̱kam a̍stu sa̱khyam |",
+      "acchi̍drasya dadha̱nvata̱ḥ supū̍rṇasya dadha̱nvata̍ḥ ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "pa̱ro hi martyai̱r asi̍ sa̱mo de̱vair u̱ta śri̱yā |",
+      "a̱bhi khya̍ḥ pūṣa̱n pṛta̍nāsu na̱s tvam avā̍ nū̱naṁ yathā̍ pu̱rā ||"
+     ]
+    },
+    {
+     "v": "20",
+     "id": "v20",
+     "l": [
+      "vā̱mī vā̱masya̍ dhūtaya̱ḥ praṇī̍tir astu sū̱nṛtā̍ |",
+      "de̱vasya̍ vā maruto̱ martya̍sya vejā̱nasya̍ prayajyavaḥ ||"
+     ]
+    },
+    {
+     "v": "21",
+     "id": "v21",
+     "l": [
+      "sa̱dyaś ci̱d yasya̍ carkṛ̱tiḥ pari̱ dyāṁ de̱vo naiti̱ sūrya̍ḥ |",
+      "tve̱ṣaṁ śavo̍ dadhire̱ nāma̍ ya̱jñiya̍m ma̱ruto̍ vṛtra̱haṁ śavo̱ jyeṣṭha̍ṁ vṛtra̱haṁ śava̍ḥ ||"
+     ]
+    },
+    {
+     "v": "22",
+     "id": "v22",
+     "l": [
+      "sa̱kṛd dha̱ dyaur a̍jāyata sa̱kṛd bhūmi̍r ajāyata |",
+      "pṛśnyā̍ du̱gdhaṁ sa̱kṛt paya̱s tad a̱nyo nānu̍ jāyate ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "stu̱ṣe jana̍ṁ suvra̱taṁ navya̍sībhir gī̱rbhir mi̱trāvaru̍ṇā sumna̱yantā̍ |",
+      "ta ā ga̍mantu̱ ta i̱ha śru̍vantu sukṣa̱trāso̱ varu̍ṇo mi̱tro a̱gniḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "vi̱śo-vi̍śa̱ īḍya̍m adhva̱reṣv adṛ̍ptakratum ara̱tiṁ yu̍va̱tyoḥ |",
+      "di̱vaḥ śiśu̱ṁ saha̍saḥ sū̱num a̱gniṁ ya̱jñasya̍ ke̱tum a̍ru̱ṣaṁ yaja̍dhyai ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "a̱ru̱ṣasya̍ duhi̱tarā̱ virū̍pe̱ stṛbhi̍r a̱nyā pi̍pi̱śe sūro̍ a̱nyā |",
+      "mi̱tha̱sturā̍ vi̱cara̍ntī pāva̱ke manma̍ śru̱taṁ na̍kṣata ṛ̱cyamā̍ne ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "pra vā̱yum acchā̍ bṛha̱tī ma̍nī̱ṣā bṛ̱hadra̍yiṁ vi̱śvavā̍raṁ ratha̱prām |",
+      "dyu̱tadyā̍mā ni̱yuta̱ḥ patya̍mānaḥ ka̱viḥ ka̱vim i̍yakṣasi prayajyo ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa me̱ vapu̍ś chadayad a̱śvino̱r yo ratho̍ vi̱rukmā̱n mana̍sā yujā̱naḥ |",
+      "yena̍ narā nāsatyeṣa̱yadhyai̍ va̱rtir yā̱thas tana̍yāya̱ tmane̍ ca ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "parja̍nyavātā vṛṣabhā pṛthi̱vyāḥ purī̍ṣāṇi jinvata̱m apyā̍ni |",
+      "satya̍śrutaḥ kavayo̱ yasya̍ gī̱rbhir jaga̍taḥ sthāta̱r jaga̱d ā kṛ̍ṇudhvam ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "pāvī̍ravī ka̱nyā̍ ci̱trāyu̱ḥ sara̍svatī vī̱rapa̍tnī̱ dhiya̍ṁ dhāt |",
+      "gnābhi̱r acchi̍draṁ śara̱ṇaṁ sa̱joṣā̍ durā̱dharṣa̍ṁ gṛṇa̱te śarma̍ yaṁsat ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "pa̱thas-pa̍tha̱ḥ pari̍patiṁ vaca̱syā kāme̍na kṛ̱to a̱bhy ā̍naḻ a̱rkam |",
+      "sa no̍ rāsac chu̱rudha̍ś ca̱ndrāgrā̱ dhiya̍ṁ-dhiyaṁ sīṣadhāti̱ pra pū̱ṣā ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "pra̱tha̱ma̱bhāja̍ṁ ya̱śasa̍ṁ vayo̱dhāṁ su̍pā̱ṇiṁ de̱vaṁ su̱gabha̍sti̱m ṛbhva̍m |",
+      "hotā̍ yakṣad yaja̱tam pa̱styā̍nām a̱gnis tvaṣṭā̍raṁ su̱hava̍ṁ vi̱bhāvā̍ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "bhuva̍nasya pi̱tara̍ṁ gī̱rbhir ā̱bhī ru̱draṁ divā̍ va̱rdhayā̍ ru̱dram a̱ktau |",
+      "bṛ̱hanta̍m ṛ̱ṣvam a̱jara̍ṁ suṣu̱mnam ṛdha̍g ghuvema ka̱vine̍ṣi̱tāsa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā yu̍vānaḥ kavayo yajñiyāso̱ maru̍to ga̱nta gṛ̍ṇa̱to va̍ra̱syām |",
+      "a̱ci̱traṁ ci̱d dhi jinva̍thā vṛ̱dhanta̍ i̱tthā nakṣa̍nto naro aṅgira̱svat ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "pra vī̱rāya̱ pra ta̱vase̍ tu̱rāyājā̍ yū̱theva̍ paśu̱rakṣi̱r asta̍m |",
+      "sa pi̍spṛśati ta̱nvi̍ śru̱tasya̱ stṛbhi̱r na nāka̍ṁ vaca̱nasya̱ vipa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "yo rajā̍ṁsi vima̱me pārthi̍vāni̱ triś ci̱d viṣṇu̱r mana̍ve bādhi̱tāya̍ |",
+      "tasya̍ te̱ śarma̍nn upada̱dyamā̍ne rā̱yā ma̍dema ta̱nvā̱3̱̍ tanā̍ ca ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "tan no 'hi̍r bu̱dhnyo̍ a̱dbhir a̱rkais tat parva̍ta̱s tat sa̍vi̱tā cano̍ dhāt |",
+      "tad oṣa̍dhībhir a̱bhi rā̍ti̱ṣāco̱ bhaga̱ḥ pura̍ṁdhir jinvatu̱ pra rā̱ye ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "nu no̍ ra̱yiṁ ra̱thya̍ṁ carṣaṇi̱prām pu̍ru̱vīra̍m ma̱ha ṛ̱tasya̍ go̱pām |",
+      "kṣaya̍ṁ dātā̱jara̱ṁ yena̱ janā̱n spṛdho̱ ade̍vīr a̱bhi ca̱ kramā̍ma̱ viśa̱ āde̍vīr a̱bhy a1̱̍śnavā̍ma ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "hu̱ve vo̍ de̱vīm adi̍ti̱ṁ namo̍bhir mṛḻī̱kāya̱ varu̍ṇam mi̱tram a̱gnim |",
+      "a̱bhi̱kṣa̱dām a̍rya̱maṇa̍ṁ su̱śeva̍ṁ trā̱tṝn de̱vān sa̍vi̱tāra̱m bhaga̍ṁ ca ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "su̱jyoti̍ṣaḥ sūrya̱ dakṣa̍pitṝn anāgā̱stve su̍maho vīhi de̱vān |",
+      "dvi̱janmā̍no̱ ya ṛ̍ta̱sāpa̍ḥ sa̱tyāḥ sva̍rvanto yaja̱tā a̍gniji̱hvāḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "u̱ta dyā̍vāpṛthivī kṣa̱tram u̱ru bṛ̱had ro̍dasī śara̱ṇaṁ su̍ṣumne |",
+      "ma̱has ka̍ratho̱ vari̍vo̱ yathā̍ no̱ 'sme kṣayā̍ya dhiṣaṇe ane̱haḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ā no̍ ru̱drasya̍ sū̱navo̍ namantām a̱dyā hū̱tāso̱ vasa̱vo 'dhṛ̍ṣṭāḥ |",
+      "yad ī̱m arbhe̍ maha̱ti vā̍ hi̱tāso̍ bā̱dhe ma̱ruto̱ ahvā̍ma de̱vān ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "mi̱myakṣa̱ yeṣu̍ roda̱sī nu de̱vī siṣa̍kti pū̱ṣā a̍bhyardha̱yajvā̍ |",
+      "śru̱tvā hava̍m maruto̱ yad dha̍ yā̱tha bhūmā̍ rejante̱ adhva̍ni̱ pravi̍kte ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "a̱bhi tyaṁ vī̱raṁ girva̍ṇasam a̱rcendra̱m brahma̍ṇā jarita̱r nave̍na |",
+      "śrava̱d id dhava̱m upa̍ ca̱ stavā̍no̱ rāsa̱d vājā̱m̐ upa̍ ma̱ho gṛ̍ṇā̱naḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "o̱māna̍m āpo mānuṣī̱r amṛ̍kta̱ṁ dhāta̍ to̱kāya̱ tana̍yāya̱ śaṁ yoḥ |",
+      "yū̱yaṁ hi ṣṭhā bhi̱ṣajo̍ mā̱tṛta̍mā̱ viśva̍sya sthā̱tur jaga̍to̱ jani̍trīḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "ā no̍ de̱vaḥ sa̍vi̱tā trāya̍māṇo̱ hira̍ṇyapāṇir yaja̱to ja̍gamyāt |",
+      "yo datra̍vām̐ u̱ṣaso̱ na pratī̍kaṁ vyūrṇu̱te dā̱śuṣe̱ vāryā̍ṇi ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "u̱ta tvaṁ sū̍no sahaso no a̱dyā de̱vām̐ a̱sminn a̍dhva̱re va̍vṛtyāḥ |",
+      "syām a̱haṁ te̱ sada̱m id rā̱tau tava̍ syām a̱gne 'va̍sā su̱vīra̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "u̱ta tyā me̱ hava̱m ā ja̍gmyāta̱ṁ nāsa̍tyā dhī̱bhir yu̱vam a̱ṅga vi̍prā |",
+      "atri̱ṁ na ma̱has tama̍so 'mumukta̱ṁ tūrva̍taṁ narā duri̱tād a̱bhīke̍ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "te no̍ rā̱yo dyu̱mato̱ vāja̍vato dā̱tāro̍ bhūta nṛ̱vata̍ḥ puru̱kṣoḥ |",
+      "da̱śa̱syanto̍ di̱vyāḥ pārthi̍vāso̱ gojā̍tā̱ apyā̍ mṛ̱ḻatā̍ ca devāḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "te no̍ ru̱draḥ sara̍svatī sa̱joṣā̍ mī̱ḻhuṣma̍nto̱ viṣṇu̍r mṛḻantu vā̱yuḥ |",
+      "ṛ̱bhu̱kṣā vājo̱ daivyo̍ vidhā̱tā pa̱rjanyā̱vātā̍ pipyatā̱m iṣa̍ṁ naḥ ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "u̱ta sya de̱vaḥ sa̍vi̱tā bhago̍ no̱ 'pāṁ napā̍d avatu̱ dānu̱ papri̍ḥ |",
+      "tvaṣṭā̍ de̱vebhi̱r jani̍bhiḥ sa̱joṣā̱ dyaur de̱vebhi̍ḥ pṛthi̱vī sa̍mu̱draiḥ ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "u̱ta no 'hi̍r bu̱dhnya̍ḥ śṛṇotv a̱ja eka̍pāt pṛthi̱vī sa̍mu̱draḥ |",
+      "viśve̍ de̱vā ṛ̍tā̱vṛdho̍ huvā̱nāḥ stu̱tā mantrā̍ḥ kaviśa̱stā a̍vantu ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "e̱vā napā̍to̱ mama̱ tasya̍ dhī̱bhir bha̱radvā̍jā a̱bhy a̍rcanty a̱rkaiḥ |",
+      "gnā hu̱tāso̱ vasa̱vo 'dhṛ̍ṣṭā̱ viśve̍ stu̱tāso̍ bhūtā yajatrāḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ud u̱ tyac cakṣu̱r mahi̍ mi̱trayo̱r ām̐ eti̍ pri̱yaṁ varu̍ṇayo̱r ada̍bdham |",
+      "ṛ̱tasya̱ śuci̍ darśa̱tam anī̍kaṁ ru̱kmo na di̱va udi̍tā̱ vy a̍dyaut ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "veda̱ yas trīṇi̍ vi̱dathā̍ny eṣāṁ de̱vānā̱ṁ janma̍ sanu̱tar ā ca̱ vipra̍ḥ |",
+      "ṛ̱ju marte̍ṣu vṛji̱nā ca̱ paśya̍nn a̱bhi ca̍ṣṭe̱ sūro̍ a̱rya evā̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "stu̱ṣa u̍ vo ma̱ha ṛ̱tasya̍ go̱pān adi̍tim mi̱traṁ varu̍ṇaṁ sujā̱tān |",
+      "a̱rya̱maṇa̱m bhaga̱m ada̍bdhadhītī̱n acchā̍ voce sadha̱nya̍ḥ pāva̱kān ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ri̱śāda̍sa̱ḥ satpa̍tī̱m̐r ada̍bdhān ma̱ho rājña̍ḥ suvasa̱nasya̍ dā̱tṝn |",
+      "yūna̍ḥ sukṣa̱trān kṣaya̍to di̱vo nṝn ā̍di̱tyān yā̱my adi̍tiṁ duvo̱yu ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "dyau̱3̱̍ṣ pita̱ḥ pṛthi̍vi̱ māta̱r adhru̱g agne̍ bhrātar vasavo mṛ̱ḻatā̍ naḥ |",
+      "viśva̍ ādityā adite sa̱joṣā̍ a̱smabhya̱ṁ śarma̍ bahu̱laṁ vi ya̍nta ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "mā no̱ vṛkā̍ya vṛ̱kye̍ samasmā aghāya̱te rī̍radhatā yajatrāḥ |",
+      "yū̱yaṁ hi ṣṭhā ra̱thyo̍ nas ta̱nūnā̍ṁ yū̱yaṁ dakṣa̍sya̱ vaca̍so babhū̱va ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "mā va̱ eno̍ a̱nyakṛ̍tam bhujema̱ mā tat ka̍rma vasavo̱ yac caya̍dhve |",
+      "viśva̍sya̱ hi kṣaya̍tha viśvadevāḥ sva̱yaṁ ri̱pus ta̱nva̍ṁ rīriṣīṣṭa ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "nama̱ id u̱graṁ nama̱ ā vi̍vāse̱ namo̍ dādhāra pṛthi̱vīm u̱ta dyām |",
+      "namo̍ de̱vebhyo̱ nama̍ īśa eṣāṁ kṛ̱taṁ ci̱d eno̱ nama̱sā vi̍vāse ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "ṛ̱tasya̍ vo ra̱thya̍ḥ pū̱tada̍kṣān ṛ̱tasya̍ pastya̱sado̱ ada̍bdhān |",
+      "tām̐ ā namo̍bhir uru̱cakṣa̍so̱ nṝn viśvā̍n va̱ ā na̍me ma̱ho ya̍jatrāḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "te hi śreṣṭha̍varcasa̱s ta u̍ nas ti̱ro viśvā̍ni duri̱tā naya̍nti |",
+      "su̱kṣa̱trāso̱ varu̍ṇo mi̱tro a̱gnir ṛ̱tadhī̍tayo vakma̱rāja̍satyāḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "te na̱ indra̍ḥ pṛthi̱vī kṣāma̍ vardhan pū̱ṣā bhago̱ adi̍ti̱ḥ pañca̱ janā̍ḥ |",
+      "su̱śarmā̍ṇa̱ḥ svava̍saḥ sunī̱thā bhava̍ntu naḥ sutrā̱trāsa̍ḥ sugo̱pāḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "nū sa̱dmāna̍ṁ di̱vyaṁ naṁśi̍ devā̱ bhāra̍dvājaḥ suma̱tiṁ yā̍ti̱ hotā̍ |",
+      "ā̱sā̱nebhi̱r yaja̍māno mi̱yedhai̍r de̱vānā̱ṁ janma̍ vasū̱yur va̍vanda ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "apa̱ tyaṁ vṛ̍ji̱naṁ ri̱puṁ ste̱nam a̍gne durā̱dhya̍m |",
+      "da̱vi̱ṣṭham a̍sya satpate kṛ̱dhī su̱gam ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "grāvā̍ṇaḥ soma no̱ hi ka̍ṁ sakhitva̱nāya̍ vāva̱śuḥ |",
+      "ja̱hī ny a1̱̍triṇa̍m pa̱ṇiṁ vṛko̱ hi ṣaḥ ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "yū̱yaṁ hi ṣṭhā su̍dānava̱ indra̍jyeṣṭhā a̱bhidya̍vaḥ |",
+      "kartā̍ no̱ adhva̱nn ā su̱gaṁ go̱pā a̱mā ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "api̱ panthā̍m aganmahi svasti̱gām a̍ne̱hasa̍m |",
+      "yena̱ viśvā̱ḥ pari̱ dviṣo̍ vṛ̱ṇakti̍ vi̱ndate̱ vasu̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "na tad di̱vā na pṛ̍thi̱vyānu̍ manye̱ na ya̱jñena̱ nota śamī̍bhir ā̱bhiḥ |",
+      "u̱bjantu̱ taṁ su̱bhva1̱̍ḥ parva̍tāso̱ ni hī̍yatām atiyā̱jasya̍ ya̱ṣṭā ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ati̍ vā̱ yo ma̍ruto̱ manya̍te no̱ brahma̍ vā̱ yaḥ kri̱yamā̍ṇa̱ṁ nini̍tsāt |",
+      "tapū̍ṁṣi̱ tasmai̍ vṛji̱nāni̍ santu brahma̱dviṣa̍m a̱bhi taṁ śo̍catu̱ dyauḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "kim a̱ṅga tvā̱ brahma̍ṇaḥ soma go̱pāṁ kim a̱ṅga tvā̍hur abhiśasti̱pāṁ na̍ḥ |",
+      "kim a̱ṅga na̍ḥ paśyasi ni̱dyamā̍nān brahma̱dviṣe̱ tapu̍ṣiṁ he̱tim a̍sya ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ava̍ntu̱ mām u̱ṣaso̱ jāya̍mānā̱ ava̍ntu mā̱ sindha̍va̱ḥ pinva̍mānāḥ |",
+      "ava̍ntu mā̱ parva̍tāso dhru̱vāso 'va̍ntu mā pi̱taro̍ de̱vahū̍tau ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "vi̱śva̱dānī̍ṁ su̱mana̍saḥ syāma̱ paśye̍ma̱ nu sūrya̍m u̱ccara̍ntam |",
+      "tathā̍ kara̱d vasu̍pati̱r vasū̍nāṁ de̱vām̐ ohā̱no 'va̱sāga̍miṣṭhaḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "indro̱ nedi̍ṣṭha̱m ava̱sāga̍miṣṭha̱ḥ sara̍svatī̱ sindhu̍bhi̱ḥ pinva̍mānā |",
+      "pa̱rjanyo̍ na̱ oṣa̍dhībhir mayo̱bhur a̱gniḥ su̱śaṁsa̍ḥ su̱hava̍ḥ pi̱teva̍ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "viśve̍ devāsa̱ ā ga̍ta śṛṇu̱tā ma̍ i̱maṁ hava̍m |",
+      "edam ba̱rhir ni ṣī̍data ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yo vo̍ devā ghṛ̱tasnu̍nā ha̱vyena̍ prati̱bhūṣa̍ti |",
+      "taṁ viśva̱ upa̍ gacchatha ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "upa̍ naḥ sū̱navo̱ gira̍ḥ śṛ̱ṇvantv a̱mṛta̍sya̱ ye |",
+      "su̱mṛ̱ḻī̱kā bha̍vantu naḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "viśve̍ de̱vā ṛ̍tā̱vṛdha̍ ṛ̱tubhi̍r havana̱śruta̍ḥ |",
+      "ju̱ṣantā̱ṁ yujya̱m paya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "sto̱tram indro̍ ma̱rudga̍ṇa̱s tvaṣṭṛ̍mān mi̱tro a̍rya̱mā |",
+      "i̱mā ha̱vyā ju̍ṣanta naḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "i̱maṁ no̍ agne adhva̱raṁ hota̍r vayuna̱śo ya̍ja |",
+      "ci̱ki̱tvān daivya̱ṁ jana̍m ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "viśve̍ devāḥ śṛṇu̱temaṁ hava̍m me̱ ye a̱ntari̍kṣe̱ ya upa̱ dyavi̱ ṣṭha |",
+      "ye a̍gniji̱hvā u̱ta vā̱ yaja̍trā ā̱sadyā̱smin ba̱rhiṣi̍ mādayadhvam ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "viśve̍ de̱vā mama̍ śṛṇvantu ya̱jñiyā̍ u̱bhe roda̍sī a̱pāṁ napā̍c ca̱ manma̍ |",
+      "mā vo̱ vacā̍ṁsi pari̱cakṣyā̍ṇi vocaṁ su̱mneṣv id vo̱ anta̍mā madema ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "ye ke ca̱ jmā ma̱hino̱ ahi̍māyā di̱vo ja̍jñi̱re a̱pāṁ sa̱dhasthe̍ |",
+      "te a̱smabhya̍m i̱ṣaye̱ viśva̱m āyu̱ḥ kṣapa̍ u̱srā va̍rivasyantu de̱vāḥ ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "agnī̍parjanyā̱v ava̍ta̱ṁ dhiya̍m me̱ 'smin have̍ suhavā suṣṭu̱tiṁ na̍ḥ |",
+      "iḻā̍m a̱nyo ja̱naya̱d garbha̍m a̱nyaḥ pra̱jāva̍tī̱r iṣa̱ ā dha̍ttam a̱sme ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "stī̱rṇe ba̱rhiṣi̍ samidhā̱ne a̱gnau sū̱ktena̍ ma̱hā nama̱sā vi̍vāse |",
+      "a̱smin no̍ a̱dya vi̱dathe̍ yajatrā̱ viśve̍ devā ha̱viṣi̍ mādayadhvam ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "va̱yam u̍ tvā pathas pate̱ ratha̱ṁ na vāja̍sātaye |",
+      "dhi̱ye pū̍ṣann ayujmahi ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱bhi no̱ narya̱ṁ vasu̍ vī̱ram praya̍tadakṣiṇam |",
+      "vā̱maṁ gṛ̱hapa̍tiṁ naya ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "adi̍tsantaṁ cid āghṛṇe̱ pūṣa̱n dānā̍ya codaya |",
+      "pa̱ṇeś ci̱d vi mra̍dā̱ mana̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "vi pa̱tho vāja̍sātaye cinu̱hi vi mṛdho̍ jahi |",
+      "sādha̍ntām ugra no̱ dhiya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "pari̍ tṛndhi paṇī̱nām āra̍yā̱ hṛda̍yā kave |",
+      "athe̍m a̱smabhya̍ṁ randhaya ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "vi pū̍ṣa̱nn āra̍yā tuda pa̱ṇer i̍ccha hṛ̱di pri̱yam |",
+      "athe̍m a̱smabhya̍ṁ randhaya ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "ā ri̍kha kiki̱rā kṛ̍ṇu paṇī̱nāṁ hṛda̍yā kave |",
+      "athe̍m a̱smabhya̍ṁ randhaya ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yām pū̍ṣan brahma̱coda̍nī̱m ārā̱m bibha̍rṣy āghṛṇe |",
+      "tayā̍ samasya̱ hṛda̍ya̱m ā ri̍kha kiki̱rā kṛ̍ṇu ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "yā te̱ aṣṭrā̱ goo̍pa̱śāghṛ̍ṇe paśu̱sādha̍nī |",
+      "tasyā̍s te su̱mnam ī̍mahe ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "u̱ta no̍ go̱ṣaṇi̱ṁ dhiya̍m aśva̱sāṁ vā̍ja̱sām u̱ta |",
+      "nṛ̱vat kṛ̍ṇuhi vī̱taye̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "sam pū̍ṣan vi̱duṣā̍ naya̱ yo añja̍sānu̱śāsa̍ti |",
+      "ya e̱vedam iti̱ brava̍t ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "sam u̍ pū̱ṣṇā ga̍memahi̱ yo gṛ̱hām̐ a̍bhi̱śāsa̍ti |",
+      "i̱ma e̱veti̍ ca̱ brava̍t ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "pū̱ṣṇaś ca̱kraṁ na ri̍ṣyati̱ na kośo 'va̍ padyate |",
+      "no a̍sya vyathate pa̱viḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yo a̍smai ha̱viṣāvi̍dha̱n na tam pū̱ṣāpi̍ mṛṣyate |",
+      "pra̱tha̱mo vi̍ndate̱ vasu̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "pū̱ṣā gā anv e̍tu naḥ pū̱ṣā ra̍kṣa̱tv arva̍taḥ |",
+      "pū̱ṣā vāja̍ṁ sanotu naḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "pūṣa̱nn anu̱ pra gā i̍hi̱ yaja̍mānasya sunva̱taḥ |",
+      "a̱smāka̍ṁ stuva̱tām u̱ta ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "māki̍r neśa̱n mākī̍ṁ riṣa̱n mākī̱ṁ saṁ śā̍ri̱ keva̍ṭe |",
+      "athāri̍ṣṭābhi̱r ā ga̍hi ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "śṛ̱ṇvanta̍m pū̱ṣaṇa̍ṁ va̱yam irya̱m ana̍ṣṭavedasam |",
+      "īśā̍naṁ rā̱ya ī̍mahe ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "pūṣa̱n tava̍ vra̱te va̱yaṁ na ri̍ṣyema̱ kadā̍ ca̱na |",
+      "sto̱tāra̍s ta i̱ha sma̍si ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "pari̍ pū̱ṣā pa̱rastā̱d dhasta̍ṁ dadhātu̱ dakṣi̍ṇam |",
+      "puna̍r no na̱ṣṭam āja̍tu ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ehi̱ vāṁ vi̍muco napā̱d āghṛ̍ṇe̱ saṁ sa̍cāvahai |",
+      "ra̱thīr ṛ̱tasya̍ no bhava ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ra̱thīta̍maṁ kapa̱rdina̱m īśā̍na̱ṁ rādha̍so ma̱haḥ |",
+      "rā̱yaḥ sakhā̍yam īmahe ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "rā̱yo dhārā̍sy āghṛṇe̱ vaso̍ rā̱śir a̍jāśva |",
+      "dhīva̍to-dhīvata̱ḥ sakhā̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "pū̱ṣaṇa̱ṁ nv a1̱̍jāśva̱m upa̍ stoṣāma vā̱jina̍m |",
+      "svasu̱r yo jā̱ra u̱cyate̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "mā̱tur di̍dhi̱ṣum a̍brava̱ṁ svasu̍r jā̱raḥ śṛ̍ṇotu naḥ |",
+      "bhrātendra̍sya̱ sakhā̱ mama̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ājāsa̍ḥ pū̱ṣaṇa̱ṁ rathe̍ niśṛ̱mbhās te ja̍na̱śriya̍m |",
+      "de̱vaṁ va̍hantu̱ bibhra̍taḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ya e̍nam ā̱dide̍śati kara̱mbhād iti̍ pū̱ṣaṇa̍m |",
+      "na tena̍ de̱va ā̱diśe̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "u̱ta ghā̱ sa ra̱thīta̍ma̱ḥ sakhyā̱ satpa̍tir yu̱jā |",
+      "indro̍ vṛ̱trāṇi̍ jighnate ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "u̱tādaḥ pa̍ru̱ṣe gavi̱ sūra̍ś ca̱kraṁ hi̍ra̱ṇyaya̍m |",
+      "ny ai̍rayad ra̱thīta̍maḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yad a̱dya tvā̍ puruṣṭuta̱ bravā̍ma dasra mantumaḥ |",
+      "tat su no̱ manma̍ sādhaya ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "i̱maṁ ca̍ no ga̱veṣa̍ṇaṁ sā̱taye̍ sīṣadho ga̱ṇam |",
+      "ā̱rāt pū̍ṣann asi śru̱taḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ā te̍ sva̱stim ī̍maha ā̱rea̍ghā̱m upā̍vasum |",
+      "a̱dyā ca̍ sa̱rvatā̍taye̱ śvaś ca̍ sa̱rvatā̍taye ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "indrā̱ nu pū̱ṣaṇā̍ va̱yaṁ sa̱khyāya̍ sva̱staye̍ |",
+      "hu̱vema̱ vāja̍sātaye ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "soma̍m a̱nya upā̍sada̱t pāta̍ve ca̱mvo̍ḥ su̱tam |",
+      "ka̱ra̱mbham a̱nya i̍cchati ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "a̱jā a̱nyasya̱ vahna̍yo̱ harī̍ a̱nyasya̱ sambhṛ̍tā |",
+      "tābhyā̍ṁ vṛ̱trāṇi̍ jighnate ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "yad indro̱ ana̍ya̱d rito̍ ma̱hīr a̱po vṛṣa̍ntamaḥ |",
+      "tatra̍ pū̱ṣābha̍va̱t sacā̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tām pū̱ṣṇaḥ su̍ma̱tiṁ va̱yaṁ vṛ̱kṣasya̱ pra va̱yām i̍va |",
+      "indra̍sya̱ cā ra̍bhāmahe ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ut pū̱ṣaṇa̍ṁ yuvāmahe̱ 'bhīśū̍m̐r iva̱ sāra̍thiḥ |",
+      "ma̱hyā indra̍ṁ sva̱staye̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "śu̱kraṁ te̍ a̱nyad ya̍ja̱taṁ te̍ a̱nyad viṣu̍rūpe̱ aha̍nī̱ dyaur i̍vāsi |",
+      "viśvā̱ hi mā̱yā ava̍si svadhāvo bha̱drā te̍ pūṣann i̱ha rā̱tir a̍stu ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "a̱jāśva̍ḥ paśu̱pā vāja̍pastyo dhiyaṁji̱nvo bhuva̍ne̱ viśve̱ arpi̍taḥ |",
+      "aṣṭrā̍m pū̱ṣā śi̍thi̱rām u̱dvarī̍vṛjat sa̱ṁcakṣā̍ṇo̱ bhuva̍nā de̱va ī̍yate ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yās te̍ pūṣa̱n nāvo̍ a̱ntaḥ sa̍mu̱dre hi̍ra̱ṇyayī̍r a̱ntari̍kṣe̱ cara̍nti |",
+      "tābhi̍r yāsi dū̱tyāṁ sūrya̍sya̱ kāme̍na kṛta̱ śrava̍ i̱cchamā̍naḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "pū̱ṣā su̱bandhu̍r di̱va ā pṛ̍thi̱vyā i̱ḻas pati̍r ma̱ghavā̍ da̱smava̍rcāḥ |",
+      "yaṁ de̱vāso̱ ada̍duḥ sū̱ryāyai̱ kāme̍na kṛ̱taṁ ta̱vasa̱ṁ svañca̍m ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "pra nu vo̍cā su̱teṣu̍ vāṁ vī̱ryā̱3̱̍ yāni̍ ca̱krathu̍ḥ |",
+      "ha̱tāso̍ vām pi̱taro̍ de̱vaśa̍trava̱ indrā̍gnī̱ jīva̍tho yu̱vam ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "baḻ i̱tthā ma̍hi̱mā vā̱m indrā̍gnī̱ pani̍ṣṭha̱ ā |",
+      "sa̱mā̱no vā̍ṁ jani̱tā bhrāta̍rā yu̱vaṁ ya̱māv i̱heha̍mātarā ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "o̱ki̱vāṁsā̍ su̱te sacā̱m̐ aśvā̱ saptī̍ i̱vāda̍ne |",
+      "indrā̱ nv a1̱̍gnī ava̍se̱ha va̱jriṇā̍ va̱yaṁ de̱vā ha̍vāmahe ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ya i̍ndrāgnī su̱teṣu̍ vā̱ṁ stava̱t teṣv ṛ̍tāvṛdhā |",
+      "jo̱ṣa̱vā̱kaṁ vada̍taḥ pajrahoṣiṇā̱ na de̍vā bha̱satha̍ś ca̱na ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "indrā̍gnī̱ ko a̱sya vā̱ṁ devau̱ marta̍ś ciketati |",
+      "viṣū̍co̱ aśvā̍n yuyujā̱na ī̍yata̱ eka̍ḥ samā̱na ā rathe̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "indrā̍gnī a̱pād i̱yam pūrvāgā̍t pa̱dvatī̍bhyaḥ |",
+      "hi̱tvī śiro̍ ji̱hvayā̱ vāva̍da̱c cara̍t tri̱ṁśat pa̱dā ny a̍kramīt ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "indrā̍gnī̱ ā hi ta̍nva̱te naro̱ dhanvā̍ni bā̱hvoḥ |",
+      "mā no̍ a̱smin ma̍hādha̱ne parā̍ varkta̱ṁ gavi̍ṣṭiṣu ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "indrā̍gnī̱ tapa̍nti mā̱ghā a̱ryo arā̍tayaḥ |",
+      "apa̱ dveṣā̱ṁsy ā kṛ̍taṁ yuyu̱taṁ sūryā̱d adhi̍ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "indrā̍gnī yu̱vor api̱ vasu̍ di̱vyāni̱ pārthi̍vā |",
+      "ā na̍ i̱ha pra ya̍cchataṁ ra̱yiṁ vi̱śvāyu̍poṣasam ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "indrā̍gnī ukthavāhasā̱ stome̍bhir havanaśrutā |",
+      "viśvā̍bhir gī̱rbhir ā ga̍tam a̱sya soma̍sya pī̱taye̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "śnatha̍d vṛ̱tram u̱ta sa̍noti̱ vāja̱m indrā̱ yo a̱gnī sahu̍rī sapa̱ryāt |",
+      "i̱ra̱jyantā̍ vasa̱vya̍sya̱ bhūre̱ḥ saha̍stamā̱ saha̍sā vāja̱yantā̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tā yo̍dhiṣṭam a̱bhi gā i̍ndra nū̱nam a̱paḥ sva̍r u̱ṣaso̍ agna ū̱ḻhāḥ |",
+      "diśa̱ḥ sva̍r u̱ṣasa̍ indra ci̱trā a̱po gā a̍gne yuvase ni̱yutvā̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ā vṛ̍trahaṇā vṛtra̱habhi̱ḥ śuṣmai̱r indra̍ yā̱taṁ namo̍bhir agne a̱rvāk |",
+      "yu̱vaṁ rādho̍bhi̱r aka̍vebhir i̱ndrāgne̍ a̱sme bha̍vatam utta̱mebhi̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tā hu̍ve̱ yayo̍r i̱dam pa̱pne viśva̍m pu̱rā kṛ̱tam |",
+      "i̱ndrā̱gnī na ma̍rdhataḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "u̱grā vi̍gha̱ninā̱ mṛdha̍ indrā̱gnī ha̍vāmahe |",
+      "tā no̍ mṛḻāta ī̱dṛśe̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ha̱to vṛ̱trāṇy āryā̍ ha̱to dāsā̍ni̱ satpa̍tī |",
+      "ha̱to viśvā̱ apa̱ dviṣa̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "indrā̍gnī yu̱vām i̱me̱3̱̍ 'bhi stomā̍ anūṣata |",
+      "piba̍taṁ śambhuvā su̱tam ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yā vā̱ṁ santi̍ puru̱spṛho̍ ni̱yuto̍ dā̱śuṣe̍ narā |",
+      "indrā̍gnī̱ tābhi̱r ā ga̍tam ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "tābhi̱r ā ga̍cchataṁ na̱rope̱daṁ sava̍naṁ su̱tam |",
+      "indrā̍gnī̱ soma̍pītaye ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "tam ī̍ḻiṣva̱ yo a̱rciṣā̱ vanā̱ viśvā̍ pari̱ṣvaja̍t |",
+      "kṛ̱ṣṇā kṛ̱ṇoti̍ ji̱hvayā̍ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ya i̱ddha ā̱vivā̍sati su̱mnam indra̍sya̱ martya̍ḥ |",
+      "dyu̱mnāya̍ su̱tarā̍ a̱paḥ ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "tā no̱ vāja̍vatī̱r iṣa̍ ā̱śūn pi̍pṛta̱m arva̍taḥ |",
+      "indra̍m a̱gniṁ ca̱ voḻha̍ve ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "u̱bhā vā̍m indrāgnī āhu̱vadhyā̍ u̱bhā rādha̍saḥ sa̱ha mā̍da̱yadhyai̍ |",
+      "u̱bhā dā̱tārā̍v i̱ṣāṁ ra̍yī̱ṇām u̱bhā vāja̍sya sā̱taye̍ huve vām ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "ā no̱ gavye̍bhi̱r aśvyai̍r vasa̱vyai̱3̱̍r upa̍ gacchatam |",
+      "sakhā̍yau de̱vau sa̱khyāya̍ śa̱mbhuve̍ndrā̱gnī tā ha̍vāmahe ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "indrā̍gnī śṛṇu̱taṁ hava̱ṁ yaja̍mānasya sunva̱taḥ |",
+      "vī̱taṁ ha̱vyāny ā ga̍ta̱m piba̍taṁ so̱myam madhu̍ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "i̱yam a̍dadād rabha̱sam ṛ̍ṇa̱cyuta̱ṁ divo̍dāsaṁ vadhrya̱śvāya̍ dā̱śuṣe̍ |",
+      "yā śaśva̍ntam āca̱khādā̍va̱sam pa̱ṇiṁ tā te̍ dā̱trāṇi̍ tavi̱ṣā sa̍rasvati ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "i̱yaṁ śuṣme̍bhir bisa̱khā i̍vāruja̱t sānu̍ girī̱ṇāṁ ta̍vi̱ṣebhi̍r ū̱rmibhi̍ḥ |",
+      "pā̱rā̱va̱ta̱ghnīm ava̍se suvṛ̱ktibhi̱ḥ sara̍svatī̱m ā vi̍vāsema dhī̱tibhi̍ḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "sara̍svati deva̱nido̱ ni ba̍rhaya pra̱jāṁ viśva̍sya̱ bṛsa̍yasya mā̱yina̍ḥ |",
+      "u̱ta kṣi̱tibhyo̱ 'vanī̍r avindo vi̱ṣam e̍bhyo asravo vājinīvati ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "pra ṇo̍ de̱vī sara̍svatī̱ vāje̍bhir vā̱jinī̍vatī |",
+      "dhī̱nām a̍vi̱try a̍vatu ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "yas tvā̍ devi sarasvaty upabrū̱te dhane̍ hi̱te |",
+      "indra̱ṁ na vṛ̍tra̱tūrye̍ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tvaṁ de̍vi sarasva̱ty avā̱ vāje̍ṣu vājini |",
+      "radā̍ pū̱ṣeva̍ naḥ sa̱nim ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "u̱ta syā na̱ḥ sara̍svatī gho̱rā hira̍ṇyavartaniḥ |",
+      "vṛ̱tra̱ghnī va̍ṣṭi suṣṭu̱tim ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yasyā̍ ana̱nto ahru̍tas tve̱ṣaś ca̍ri̱ṣṇur a̍rṇa̱vaḥ |",
+      "ama̱ś cara̍ti̱ roru̍vat ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "sā no̱ viśvā̱ ati̱ dviṣa̱ḥ svasṝ̍r a̱nyā ṛ̱tāva̍rī |",
+      "ata̱nn ahe̍va̱ sūrya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "u̱ta na̍ḥ pri̱yā pri̱yāsu̍ sa̱ptasva̍sā̱ suju̍ṣṭā |",
+      "sara̍svatī̱ stomyā̍ bhūt ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā̱pa̱pruṣī̱ pārthi̍vāny u̱ru rajo̍ a̱ntari̍kṣam |",
+      "sara̍svatī ni̱das pā̍tu ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "tri̱ṣa̱dhasthā̍ sa̱ptadhā̍tu̱ḥ pañca̍ jā̱tā va̱rdhaya̍ntī |",
+      "vāje̍-vāje̱ havyā̍ bhūt ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "pra yā ma̍hi̱mnā ma̱hinā̍su̱ ceki̍te dyu̱mnebhi̍r a̱nyā a̱pasā̍m a̱pasta̍mā |",
+      "ratha̍ iva bṛha̱tī vi̱bhvane̍ kṛ̱topa̱stutyā̍ ciki̱tuṣā̱ sara̍svatī ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "sara̍svaty a̱bhi no̍ neṣi̱ vasyo̱ māpa̍ spharī̱ḥ paya̍sā̱ mā na̱ ā dha̍k |",
+      "ju̱ṣasva̍ naḥ sa̱khyā ve̱śyā̍ ca̱ mā tvat kṣetrā̱ṇy ara̍ṇāni ganma ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "stu̱ṣe narā̍ di̱vo a̱sya pra̱santā̱śvinā̍ huve̱ jara̍māṇo a̱rkaiḥ |",
+      "yā sa̱dya u̱srā vyuṣi̱ jmo antā̱n yuyū̍ṣata̱ḥ pary u̱rū varā̍ṁsi ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tā ya̱jñam ā śuci̍bhiś cakramā̱ṇā ratha̍sya bhā̱nuṁ ru̍rucū̱ rajo̍bhiḥ |",
+      "pu̱rū varā̱ṁsy ami̍tā̱ mimā̍nā̱po dhanvā̱ny ati̍ yātho̱ ajrā̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tā ha̱ tyad va̱rtir yad ara̍dhram ugre̱tthā dhiya̍ ūhathu̱ḥ śaśva̱d aśvai̍ḥ |",
+      "mano̍javebhir iṣi̱raiḥ śa̱yadhyai̱ pari̱ vyathi̍r dā̱śuṣo̱ martya̍sya ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "tā navya̍so̱ jara̍māṇasya̱ manmopa̍ bhūṣato yuyujā̱nasa̍ptī |",
+      "śubha̱m pṛkṣa̱m iṣa̱m ūrja̱ṁ vaha̍ntā̱ hotā̍ yakṣat pra̱tno a̱dhrug yuvā̍nā ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "tā va̱lgū da̱srā pu̍ru̱śāka̍tamā pra̱tnā navya̍sā̱ vaca̱sā vi̍vāse |",
+      "yā śaṁsa̍te stuva̱te śambha̍viṣṭhā babhū̱vatu̍r gṛṇa̱te ci̱trarā̍tī ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tā bhu̱jyuṁ vibhi̍r a̱dbhyaḥ sa̍mu̱drāt tugra̍sya sū̱num ū̍hathū̱ rajo̍bhiḥ |",
+      "a̱re̱ṇubhi̱r yoja̍nebhir bhu̱jantā̍ pata̱tribhi̱r arṇa̍so̱ nir u̱pasthā̍t ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "vi ja̱yuṣā̍ rathyā yāta̱m adri̍ṁ śru̱taṁ hava̍ṁ vṛṣaṇā vadhrima̱tyāḥ |",
+      "da̱śa̱syantā̍ śa̱yave̍ pipyathu̱r gām iti̍ cyavānā suma̱tim bhu̍raṇyū ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "yad ro̍dasī pra̱divo̱ asti̱ bhūmā̱ heḻo̍ de̱vānā̍m u̱ta ma̍rtya̱trā |",
+      "tad ā̍dityā vasavo rudriyāso rakṣo̱yuje̱ tapu̍r a̱ghaṁ da̍dhāta ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "ya ī̱ṁ rājā̍nāv ṛtu̱thā vi̱dadha̱d raja̍so mi̱tro varu̍ṇa̱ś cike̍tat |",
+      "ga̱mbhī̱rāya̱ rakṣa̍se he̱tim a̍sya̱ droghā̍ya ci̱d vaca̍sa̱ āna̍vāya ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "anta̍raiś ca̱krais tana̍yāya va̱rtir dyu̱matā yā̍taṁ nṛ̱vatā̱ rathe̍na |",
+      "sanu̍tyena̱ tyaja̍sā̱ martya̍sya vanuṣya̱tām api̍ śī̱rṣā va̍vṛktam ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā pa̍ra̱mābhi̍r u̱ta ma̍dhya̱mābhi̍r ni̱yudbhi̍r yātam ava̱mābhi̍r a̱rvāk |",
+      "dṛ̱ḻhasya̍ ci̱d goma̍to̱ vi vra̱jasya̱ duro̍ vartaṁ gṛṇa̱te ci̍trarātī ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "kva1̱̍ tyā va̱lgū pu̍ruhū̱tādya dū̱to na stomo̍ 'vida̱n nama̍svān |",
+      "ā yo a̱rvāṅ nāsa̍tyā va̱varta̱ preṣṭhā̱ hy asa̍tho asya̱ manma̍n ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ara̍m me ganta̱ṁ hava̍nāyā̱smai gṛ̍ṇā̱nā yathā̱ pibā̍tho̱ andha̍ḥ |",
+      "pari̍ ha̱ tyad va̱rtir yā̍tho ri̱ṣo na yat paro̱ nānta̍ras tutu̱ryāt ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "akā̍ri vā̱m andha̍so̱ varī̍ma̱nn astā̍ri ba̱rhiḥ su̍prāya̱ṇata̍mam |",
+      "u̱ttā̱naha̍sto yuva̱yur va̍va̱ndā vā̱ṁ nakṣa̍nto̱ adra̍ya āñjan ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ū̱rdhvo vā̍m a̱gnir a̍dhva̱reṣv a̍sthā̱t pra rā̱tir e̍ti jū̱rṇinī̍ ghṛ̱tācī̍ |",
+      "pra hotā̍ gū̱rtama̍nā urā̱ṇo 'yu̍kta̱ yo nāsa̍tyā̱ havī̍man ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "adhi̍ śri̱ye du̍hi̱tā sūrya̍sya̱ ratha̍ṁ tasthau purubhujā śa̱toti̍m |",
+      "pra mā̱yābhi̍r māyinā bhūta̱m atra̱ narā̍ nṛtū̱ jani̍man ya̱jñiyā̍nām ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "yu̱vaṁ śrī̱bhir da̍rśa̱tābhi̍r ā̱bhiḥ śu̱bhe pu̱ṣṭim ū̍hathuḥ sū̱ryāyā̍ḥ |",
+      "pra vā̱ṁ vayo̱ vapu̱ṣe 'nu̍ papta̱n nakṣa̱d vāṇī̱ suṣṭu̍tā dhiṣṇyā vām ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "ā vā̱ṁ vayo 'śvā̍so̱ vahi̍ṣṭhā a̱bhi prayo̍ nāsatyā vahantu |",
+      "pra vā̱ṁ ratho̱ mano̍javā asarjī̱ṣaḥ pṛ̱kṣa i̱ṣidho̱ anu̍ pū̱rvīḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "pu̱ru hi vā̍m purubhujā de̱ṣṇaṁ dhe̱nuṁ na̱ iṣa̍m pinvata̱m asa̍krām |",
+      "stuta̍ś ca vām mādhvī suṣṭu̱tiś ca̱ rasā̍ś ca̱ ye vā̱m anu̍ rā̱tim agma̍n ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "u̱ta ma̍ ṛ̱jre pura̍yasya ra̱ghvī su̍mī̱ḻhe śa̱tam pe̍ru̱ke ca̍ pa̱kvā |",
+      "śā̱ṇḍo dā̍d dhira̱ṇina̱ḥ smaddi̍ṣṭī̱n daśa̍ va̱śāso̍ abhi̱ṣāca̍ ṛ̱ṣvān ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "saṁ vā̍ṁ śa̱tā nā̍satyā sa̱hasrāśvā̍nām puru̱panthā̍ gi̱re dā̍t |",
+      "bha̱radvā̍jāya vīra̱ nū gi̱re dā̍d dha̱tā rakṣā̍ṁsi purudaṁsasā syuḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "ā vā̍ṁ su̱mne vari̍man sū̱ribhi̍ḥ ṣyām ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ud u̍ śri̱ya u̱ṣaso̱ roca̍mānā̱ asthu̍r a̱pāṁ normayo̱ ruśa̍ntaḥ |",
+      "kṛ̱ṇoti̱ viśvā̍ su̱pathā̍ su̱gāny abhū̍d u̱ vasvī̱ dakṣi̍ṇā ma̱ghonī̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "bha̱drā da̍dṛkṣa urvi̱yā vi bhā̱sy ut te̍ śo̱cir bhā̱navo̱ dyām a̍paptan |",
+      "ā̱vir vakṣa̍ḥ kṛṇuṣe śu̱mbhamā̱noṣo̍ devi̱ roca̍mānā̱ maho̍bhiḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "vaha̍nti sīm aru̱ṇāso̱ ruśa̍nto̱ gāva̍ḥ su̱bhagā̍m urvi̱yā pra̍thā̱nām |",
+      "ape̍jate̱ śūro̱ aste̍va̱ śatrū̱n bādha̍te̱ tamo̍ aji̱ro na voḻhā̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "su̱gota te̍ su̱pathā̱ parva̍teṣv avā̱te a̱pas ta̍rasi svabhāno |",
+      "sā na̱ ā va̍ha pṛthuyāmann ṛṣve ra̱yiṁ di̍vo duhitar iṣa̱yadhyai̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sā va̍ha̱ yokṣabhi̱r avā̱toṣo̱ vara̱ṁ vaha̍si̱ joṣa̱m anu̍ |",
+      "tvaṁ di̍vo duhita̱r yā ha̍ de̱vī pū̱rvahū̍tau ma̱ṁhanā̍ darśa̱tā bhū̍ḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ut te̱ vaya̍ś cid vasa̱ter a̍papta̱n nara̍ś ca̱ ye pi̍tu̱bhājo̱ vyu̍ṣṭau |",
+      "a̱mā sa̱te va̍hasi̱ bhūri̍ vā̱mam uṣo̍ devi dā̱śuṣe̱ martyā̍ya ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "e̱ṣā syā no̍ duhi̱tā di̍vo̱jāḥ kṣi̱tīr u̱cchantī̱ mānu̍ṣīr ajīgaḥ |",
+      "yā bhā̱nunā̱ ruśa̍tā rā̱myāsv ajñā̍yi ti̱ras tama̍saś cid a̱ktūn ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "vi tad ya̍yur aruṇa̱yugbhi̱r aśvai̍ś ci̱tram bhā̍nty u̱ṣasa̍ś ca̱ndrara̍thāḥ |",
+      "agra̍ṁ ya̱jñasya̍ bṛha̱to naya̍ntī̱r vi tā bā̍dhante̱ tama̱ ūrmyā̍yāḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "śravo̱ vāja̱m iṣa̱m ūrja̱ṁ vaha̍ntī̱r ni dā̱śuṣa̍ uṣaso̱ martyā̍ya |",
+      "ma̱ghonī̍r vī̱rava̱t patya̍mānā̱ avo̍ dhāta vidha̱te ratna̍m a̱dya ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "i̱dā hi vo̍ vidha̱te ratna̱m astī̱dā vī̱rāya̍ dā̱śuṣa̍ uṣāsaḥ |",
+      "i̱dā viprā̍ya̱ jara̍te̱ yad u̱kthā ni ṣma̱ māva̍te vahathā pu̱rā ci̍t ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "i̱dā hi ta̍ uṣo adrisāno go̱trā gavā̱m aṅgi̍raso gṛ̱ṇanti̍ |",
+      "vy a1̱̍rkeṇa̍ bibhidu̱r brahma̍ṇā ca sa̱tyā nṛ̱ṇām a̍bhavad de̱vahū̍tiḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "u̱cchā di̍vo duhitaḥ pratna̱van no̍ bharadvāja̱vad vi̍dha̱te ma̍ghoni |",
+      "su̱vīra̍ṁ ra̱yiṁ gṛ̍ṇa̱te ri̍rīhy urugā̱yam adhi̍ dhehi̱ śravo̍ naḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "vapu̱r nu tac ci̍ki̱tuṣe̍ cid astu samā̱naṁ nāma̍ dhe̱nu patya̍mānam |",
+      "marte̍ṣv a̱nyad do̱hase̍ pī̱pāya̍ sa̱kṛc chu̱kraṁ du̍duhe̱ pṛśni̱r ūdha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "ye a̱gnayo̱ na śośu̍cann idhā̱nā dvir yat trir ma̱ruto̍ vāvṛ̱dhanta̍ |",
+      "a̱re̱ṇavo̍ hira̱ṇyayā̍sa eṣāṁ sā̱kaṁ nṛ̱mṇaiḥ pauṁsye̍bhiś ca bhūvan ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ru̱drasya̱ ye mī̱ḻhuṣa̱ḥ santi̍ pu̱trā yām̐ś co̱ nu dādhṛ̍vi̱r bhara̍dhyai |",
+      "vi̱de hi mā̱tā ma̱ho ma̱hī ṣā set pṛśni̍ḥ su̱bhve̱3̱̍ garbha̱m ādhā̍t ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "na ya īṣa̍nte ja̱nuṣo 'yā̱ nv a1̱̍ntaḥ santo̍ 'va̱dyāni̍ punā̱nāḥ |",
+      "nir yad du̱hre śuca̱yo 'nu̱ joṣa̱m anu̍ śri̱yā ta̱nva̍m u̱kṣamā̍ṇāḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "ma̱kṣū na yeṣu̍ do̱hase̍ cid a̱yā ā nāma̍ dhṛ̱ṣṇu māru̍ta̱ṁ dadhā̍nāḥ |",
+      "na ye stau̱nā a̱yāso̍ ma̱hnā nū ci̍t su̱dānu̱r ava̍ yāsad u̱grān ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ta id u̱grāḥ śava̍sā dhṛ̱ṣṇuṣe̍ṇā u̱bhe yu̍janta̱ roda̍sī su̱meke̍ |",
+      "adha̍ smaiṣu roda̱sī svaśo̍ci̱r āma̍vatsu tasthau̱ na roka̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "a̱ne̱no vo̍ maruto̱ yāmo̍ astv ana̱śvaś ci̱d yam aja̱ty ara̍thīḥ |",
+      "a̱na̱va̱so a̍nabhī̱śū ra̍ja̱stūr vi roda̍sī pa̱thyā̍ yāti̱ sādha̍n ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "nāsya̍ va̱rtā na ta̍ru̱tā nv a̍sti̱ maru̍to̱ yam ava̍tha̱ vāja̍sātau |",
+      "to̱ke vā̱ goṣu̱ tana̍ye̱ yam a̱psu sa vra̱jaṁ dartā̱ pārye̱ adha̱ dyoḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "pra ci̱tram a̱rkaṁ gṛ̍ṇa̱te tu̱rāya̱ māru̍tāya̱ svata̍vase bharadhvam |",
+      "ye sahā̍ṁsi̱ saha̍sā̱ saha̍nte̱ reja̍te agne pṛthi̱vī ma̱khebhya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "tviṣī̍manto adhva̱rasye̍va di̱dyut tṛ̍ṣu̱cyava̍so ju̱hvo̱3̱̍ nāgneḥ |",
+      "a̱rcatra̍yo̱ dhuna̍yo̱ na vī̱rā bhrāja̍jjanmāno ma̱ruto̱ adhṛ̍ṣṭāḥ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "taṁ vṛ̱dhanta̱m māru̍ta̱m bhrāja̍dṛṣṭiṁ ru̱drasya̍ sū̱nuṁ ha̱vasā vi̍vāse |",
+      "di̱vaḥ śardhā̍ya̱ śuca̍yo manī̱ṣā gi̱rayo̱ nāpa̍ u̱grā a̍spṛdhran ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "viśve̍ṣāṁ vaḥ sa̱tāṁ jyeṣṭha̍tamā gī̱rbhir mi̱trāvaru̍ṇā vāvṛ̱dhadhyai̍ |",
+      "saṁ yā ra̱śmeva̍ ya̱matu̱r yami̍ṣṭhā̱ dvā janā̱m̐ asa̍mā bā̱hubhi̱ḥ svaiḥ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "i̱yam mad vā̱m pra stṛ̍ṇīte manī̱ṣopa̍ pri̱yā nama̍sā ba̱rhir accha̍ |",
+      "ya̱ntaṁ no̍ mitrāvaruṇā̱v adhṛ̍ṣṭaṁ cha̱rdir yad vā̍ṁ varū̱thya̍ṁ sudānū ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ā yā̍tam mitrāvaruṇā suśa̱sty upa̍ pri̱yā nama̍sā hū̱yamā̍nā |",
+      "saṁ yāv a̍pna̱ḥstho a̱pase̍va̱ janā̍ñ chrudhīya̱taś ci̍d yatatho mahi̱tvā ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "aśvā̱ na yā vā̱jinā̍ pū̱taba̍ndhū ṛ̱tā yad garbha̱m adi̍ti̱r bhara̍dhyai |",
+      "pra yā mahi̍ ma̱hāntā̱ jāya̍mānā gho̱rā martā̍ya ri̱pave̱ ni dī̍dhaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "viśve̱ yad vā̍m ma̱ṁhanā̱ manda̍mānāḥ kṣa̱traṁ de̱vāso̱ ada̍dhuḥ sa̱joṣā̍ḥ |",
+      "pari̱ yad bhū̱tho roda̍sī cid u̱rvī santi̱ spaśo̱ ada̍bdhāso̱ amū̍rāḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "tā hi kṣa̱traṁ dhā̱raye̍the̱ anu̱ dyūn dṛ̱ṁhethe̱ sānu̍m upa̱mād i̍va̱ dyoḥ |",
+      "dṛ̱ḻho nakṣa̍tra u̱ta vi̱śvade̍vo̱ bhūmi̱m ātā̱n dyāṁ dhā̱sinā̱yoḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "tā vi̱graṁ dhai̍the ja̱ṭhara̍m pṛ̱ṇadhyā̱ ā yat sadma̱ sabhṛ̍tayaḥ pṛ̱ṇanti̍ |",
+      "na mṛ̍ṣyante yuva̱tayo 'vā̍tā̱ vi yat payo̍ viśvajinvā̱ bhara̍nte ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "tā ji̱hvayā̱ sada̱m edaṁ su̍me̱dhā ā yad vā̍ṁ sa̱tyo a̍ra̱tir ṛ̱te bhūt |",
+      "tad vā̍m mahi̱tvaṁ ghṛ̍tānnāv astu yu̱vaṁ dā̱śuṣe̱ vi ca̍yiṣṭa̱m aṁha̍ḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "pra yad vā̍m mitrāvaruṇā spū̱rdhan pri̱yā dhāma̍ yu̱vadhi̍tā mi̱nanti̍ |",
+      "na ye de̱vāsa̱ oha̍sā̱ na martā̱ aya̍jñasāco̱ apyo̱ na pu̱trāḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "vi yad vāca̍ṁ kī̱stāso̱ bhara̍nte̱ śaṁsa̍nti̱ ke ci̍n ni̱vido̍ manā̱nāḥ |",
+      "ād vā̍m bravāma sa̱tyāny u̱kthā naki̍r de̱vebhi̍r yatatho mahi̱tvā ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "a̱vor i̱tthā vā̍ṁ cha̱rdiṣo̍ a̱bhiṣṭau̍ yu̱vor mi̍trāvaruṇā̱v askṛ̍dhoyu |",
+      "anu̱ yad gāva̍ḥ sphu̱rān ṛ̍ji̱pyaṁ dhṛ̱ṣṇuṁ yad raṇe̱ vṛṣa̍ṇaṁ yu̱naja̍n ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "śru̱ṣṭī vā̍ṁ ya̱jña udya̍taḥ sa̱joṣā̍ manu̱ṣvad vṛ̱ktaba̍rhiṣo̱ yaja̍dhyai |",
+      "ā ya indrā̱varu̍ṇāv i̱ṣe a̱dya ma̱he su̱mnāya̍ ma̱ha ā̍va̱varta̍t ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "tā hi śreṣṭhā̍ de̱vatā̍tā tu̱jā śūrā̍ṇā̱ṁ śavi̍ṣṭhā̱ tā hi bhū̱tam |",
+      "ma̱ghonā̱m maṁhi̍ṣṭhā tuvi̱śuṣma̍ ṛ̱tena̍ vṛtra̱turā̱ sarva̍senā ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "tā gṛ̍ṇīhi nama̱sye̍bhiḥ śū̱ṣaiḥ su̱mnebhi̱r indrā̱varu̍ṇā cakā̱nā |",
+      "vajre̍ṇā̱nyaḥ śava̍sā̱ hanti̍ vṛ̱traṁ siṣa̍kty a̱nyo vṛ̱jane̍ṣu̱ vipra̍ḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "gnāś ca̱ yan nara̍ś ca vāvṛ̱dhanta̱ viśve̍ de̱vāso̍ na̱rāṁ svagū̍rtāḥ |",
+      "praibhya̍ indrāvaruṇā mahi̱tvā dyauś ca̍ pṛthivi bhūtam u̱rvī ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "sa it su̱dānu̱ḥ svavā̍m̐ ṛ̱tāvendrā̱ yo vā̍ṁ varuṇa̱ dāśa̍ti̱ tman |",
+      "i̱ṣā sa dvi̱ṣas ta̍re̱d dāsvā̱n vaṁsa̍d ra̱yiṁ ra̍yi̱vata̍ś ca̱ janā̍n ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "yaṁ yu̱vaṁ dā̱śva̍dhvarāya devā ra̱yiṁ dha̱ttho vasu̍mantam puru̱kṣum |",
+      "a̱sme sa i̍ndrāvaruṇā̱v api̍ ṣyā̱t pra yo bha̱nakti̍ va̱nuṣā̱m aśa̍stīḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "u̱ta na̍ḥ sutrā̱tro de̱vago̍pāḥ sū̱ribhya̍ indrāvaruṇā ra̱yiḥ ṣyā̍t |",
+      "yeṣā̱ṁ śuṣma̱ḥ pṛta̍nāsu sā̱hvān pra sa̱dyo dyu̱mnā ti̱rate̱ tatu̍riḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "nū na̍ indrāvaruṇā gṛṇā̱nā pṛ̱ṅktaṁ ra̱yiṁ sau̍śrava̱sāya̍ devā |",
+      "i̱tthā gṛ̱ṇanto̍ ma̱hina̍sya̱ śardho̱ 'po na nā̱vā du̍ri̱tā ta̍rema ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "pra sa̱mrāje̍ bṛha̱te manma̱ nu pri̱yam arca̍ de̱vāya̱ varu̍ṇāya sa̱pratha̍ḥ |",
+      "a̱yaṁ ya u̱rvī ma̍hi̱nā mahi̍vrata̱ḥ kratvā̍ vi̱bhāty a̱jaro̱ na śo̱ciṣā̍ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "indrā̍varuṇā sutapāv i̱maṁ su̱taṁ soma̍m pibata̱m madya̍ṁ dhṛtavratā |",
+      "yu̱vo ratho̍ adhva̱raṁ de̱vavī̍taye̱ prati̱ svasa̍ra̱m upa̍ yāti pī̱taye̍ ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "indrā̍varuṇā̱ madhu̍mattamasya̱ vṛṣṇa̱ḥ soma̍sya vṛṣa̱ṇā vṛ̍ṣethām |",
+      "i̱daṁ vā̱m andha̱ḥ pari̍ṣiktam a̱sme ā̱sadyā̱smin ba̱rhiṣi̍ mādayethām ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "saṁ vā̱ṁ karma̍ṇā̱ sam i̱ṣā hi̍no̱mīndrā̍viṣṇū̱ apa̍sas pā̱re a̱sya |",
+      "ju̱ṣethā̍ṁ ya̱jñaṁ dravi̍ṇaṁ ca dhatta̱m ari̍ṣṭair naḥ pa̱thibhi̍ḥ pā̱raya̍ntā ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "yā viśvā̍sāṁ jani̱tārā̍ matī̱nām indrā̱viṣṇū̍ ka̱laśā̍ soma̱dhānā̍ |",
+      "pra vā̱ṁ gira̍ḥ śa̱syamā̍nā avantu̱ pra stomā̍so gī̱yamā̍nāso a̱rkaiḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "indrā̍viṣṇū madapatī madānā̱m ā soma̍ṁ yāta̱ṁ dravi̍ṇo̱ dadhā̍nā |",
+      "saṁ vā̍m añjantv a̱ktubhi̍r matī̱nāṁ saṁ stomā̍saḥ śa̱syamā̍nāsa u̱kthaiḥ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ā vā̱m aśvā̍so abhimāti̱ṣāha̱ indrā̍viṣṇū sadha̱mādo̍ vahantu |",
+      "ju̱ṣethā̱ṁ viśvā̱ hava̍nā matī̱nām upa̱ brahmā̍ṇi śṛṇuta̱ṁ giro̍ me ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "indrā̍viṣṇū̱ tat pa̍na̱yāyya̍ṁ vā̱ṁ soma̍sya̱ mada̍ u̱ru ca̍kramāthe |",
+      "akṛ̍ṇutam a̱ntari̍kṣa̱ṁ varī̱yo 'pra̍thataṁ jī̱vase̍ no̱ rajā̍ṁsi ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "indrā̍viṣṇū ha̱viṣā̍ vāvṛdhā̱nāgrā̍dvānā̱ nama̍sā rātahavyā |",
+      "ghṛtā̍sutī̱ dravi̍ṇaṁ dhattam a̱sme sa̍mu̱draḥ stha̍ḥ ka̱laśa̍ḥ soma̱dhāna̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "indrā̍viṣṇū̱ piba̍ta̱m madhvo̍ a̱sya soma̍sya dasrā ja̱ṭhara̍m pṛṇethām |",
+      "ā vā̱m andhā̍ṁsi madi̱rāṇy a̍gma̱nn upa̱ brahmā̍ṇi śṛṇuta̱ṁ hava̍m me ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "u̱bhā ji̍gyathu̱r na parā̍ jayethe̱ na parā̍ jigye kata̱raś ca̱naino̍ḥ |",
+      "indra̍ś ca viṣṇo̱ yad apa̍spṛdhethāṁ tre̱dhā sa̱hasra̱ṁ vi tad ai̍rayethām ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ghṛ̱tava̍tī̱ bhuva̍nānām abhi̱śriyo̱rvī pṛ̱thvī ma̍dhu̱dughe̍ su̱peśa̍sā |",
+      "dyāvā̍pṛthi̱vī varu̍ṇasya̱ dharma̍ṇā̱ viṣka̍bhite a̱jare̱ bhūri̍retasā ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "asa̍ścantī̱ bhūri̍dhāre̱ paya̍svatī ghṛ̱taṁ du̍hāte su̱kṛte̱ śuci̍vrate |",
+      "rāja̍ntī a̱sya bhuva̍nasya rodasī a̱sme reta̍ḥ siñcata̱ṁ yan manu̍rhitam ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "yo vā̍m ṛ̱jave̱ krama̍ṇāya rodasī̱ marto̍ da̱dāśa̍ dhiṣaṇe̱ sa sā̍dhati |",
+      "pra pra̱jābhi̍r jāyate̱ dharma̍ṇa̱s pari̍ yu̱voḥ si̱ktā viṣu̍rūpāṇi̱ savra̍tā ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ghṛ̱tena̱ dyāvā̍pṛthi̱vī a̱bhīvṛ̍te ghṛta̱śriyā̍ ghṛta̱pṛcā̍ ghṛtā̱vṛdhā̍ |",
+      "u̱rvī pṛ̱thvī ho̍tṛ̱vūrye̍ pu̱rohi̍te̱ te id viprā̍ īḻate su̱mnam i̱ṣṭaye̍ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "madhu̍ no̱ dyāvā̍pṛthi̱vī mi̍mikṣatām madhu̱ścutā̍ madhu̱dughe̱ madhu̍vrate |",
+      "dadhā̍ne ya̱jñaṁ dravi̍ṇaṁ ca de̱vatā̱ mahi̱ śravo̱ vāja̍m a̱sme su̱vīrya̍m ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "ūrja̍ṁ no̱ dyauś ca̍ pṛthi̱vī ca̍ pinvatām pi̱tā mā̱tā vi̍śva̱vidā̍ su̱daṁsa̍sā |",
+      "sa̱ṁra̱rā̱ṇe roda̍sī vi̱śvaśa̍mbhuvā sa̱niṁ vāja̍ṁ ra̱yim a̱sme sam i̍nvatām ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "ud u̱ ṣya de̱vaḥ sa̍vi̱tā hi̍ra̱ṇyayā̍ bā̱hū a̍yaṁsta̱ sava̍nāya su̱kratu̍ḥ |",
+      "ghṛ̱tena̍ pā̱ṇī a̱bhi pru̍ṣṇute ma̱kho yuvā̍ su̱dakṣo̱ raja̍so̱ vidha̍rmaṇi ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "de̱vasya̍ va̱yaṁ sa̍vi̱tuḥ savī̍mani̱ śreṣṭhe̍ syāma̱ vasu̍naś ca dā̱vane̍ |",
+      "yo viśva̍sya dvi̱pado̱ yaś catu̍ṣpado ni̱veśa̍ne prasa̱ve cāsi̱ bhūma̍naḥ ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "ada̍bdhebhiḥ savitaḥ pā̱yubhi̱ṣ ṭvaṁ śi̱vebhi̍r a̱dya pari̍ pāhi no̱ gaya̍m |",
+      "hira̍ṇyajihvaḥ suvi̱tāya̱ navya̍se̱ rakṣā̱ māki̍r no a̱ghaśa̍ṁsa īśata ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ud u̱ ṣya de̱vaḥ sa̍vi̱tā damū̍nā̱ hira̍ṇyapāṇiḥ pratido̱ṣam a̍sthāt |",
+      "ayo̍hanur yaja̱to ma̱ndraji̍hva̱ ā dā̱śuṣe̍ suvati̱ bhūri̍ vā̱mam ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "ud ū̍ ayām̐ upava̱kteva̍ bā̱hū hi̍ra̱ṇyayā̍ savi̱tā su̱pratī̍kā |",
+      "di̱vo rohā̍ṁsy aruhat pṛthi̱vyā arī̍ramat pa̱taya̱t kac ci̱d abhva̍m ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "vā̱mam a̱dya sa̍vitar vā̱mam u̱ śvo di̱ve-di̍ve vā̱mam a̱smabhya̍ṁ sāvīḥ |",
+      "vā̱masya̱ hi kṣaya̍sya deva̱ bhūre̍r a̱yā dhi̱yā vā̍ma̱bhāja̍ḥ syāma ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "indrā̍somā̱ mahi̱ tad vā̍m mahi̱tvaṁ yu̱vam ma̱hāni̍ pratha̱māni̍ cakrathuḥ |",
+      "yu̱vaṁ sūrya̍ṁ vivi̱dathu̍r yu̱vaṁ sva1̱̍r viśvā̱ tamā̍ṁsy ahataṁ ni̱daś ca̍ ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "indrā̍somā vā̱saya̍tha u̱ṣāsa̱m ut sūrya̍ṁ nayatho̱ jyoti̍ṣā sa̱ha |",
+      "upa̱ dyāṁ ska̱mbhathu̱ḥ skambha̍ne̱nāpra̍thatam pṛthi̱vīm mā̱tara̱ṁ vi ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "indrā̍somā̱v ahi̍m a̱paḥ pa̍ri̱ṣṭhāṁ ha̱tho vṛ̱tram anu̍ vā̱ṁ dyaur a̍manyata |",
+      "prārṇā̍ṁsy airayataṁ na̱dīnā̱m ā sa̍mu̱drāṇi̍ paprathuḥ pu̱rūṇi̍ ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "indrā̍somā pa̱kvam ā̱māsv a̱ntar ni gavā̱m id da̍dhathur va̱kṣaṇā̍su |",
+      "ja̱gṛ̱bhathu̱r ana̍pinaddham āsu̱ ruśa̍c ci̱trāsu̱ jaga̍tīṣv a̱ntaḥ ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "indrā̍somā yu̱vam a̱ṅga taru̍tram apatya̱sāca̱ṁ śrutya̍ṁ rarāthe |",
+      "yu̱vaṁ śuṣma̱ṁ narya̍ṁ carṣa̱ṇibhya̱ḥ saṁ vi̍vyathuḥ pṛtanā̱ṣāha̍m ugrā ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "yo a̍dri̱bhit pra̍thama̱jā ṛ̱tāvā̱ bṛha̱spati̍r āṅgira̱so ha̱viṣmā̍n |",
+      "dvi̱barha̍jmā prāgharma̱sat pi̱tā na̱ ā roda̍sī vṛṣa̱bho ro̍ravīti ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "janā̍ya ci̱d ya īva̍ta u lo̱kam bṛha̱spati̍r de̱vahū̍tau ca̱kāra̍ |",
+      "ghnan vṛ̱trāṇi̱ vi puro̍ dardarīti̱ jaya̱ñ chatrū̍m̐r a̱mitrā̍n pṛ̱tsu sāha̍n ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "bṛha̱spati̱ḥ sam a̍jaya̱d vasū̍ni ma̱ho vra̱jān goma̍to de̱va e̱ṣaḥ |",
+      "a̱paḥ siṣā̍sa̱n sva1̱̍r apra̍tīto̱ bṛha̱spati̱r hanty a̱mitra̍m a̱rkaiḥ ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "somā̍rudrā dhā̱raye̍thām asu̱rya1̱̍m pra vā̍m i̱ṣṭayo 'ra̍m aśnuvantu |",
+      "dame̍-dame sa̱pta ratnā̱ dadhā̍nā̱ śaṁ no̍ bhūtaṁ dvi̱pade̱ śaṁ catu̍ṣpade ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "somā̍rudrā̱ vi vṛ̍hata̱ṁ viṣū̍cī̱m amī̍vā̱ yā no̱ gaya̍m āvi̱veśa̍ |",
+      "ā̱re bā̍dhethā̱ṁ nirṛ̍tim parā̱cair a̱sme bha̱drā sau̍śrava̱sāni̍ santu ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "somā̍rudrā yu̱vam e̱tāny a̱sme viśvā̍ ta̱nūṣu̍ bheṣa̱jāni̍ dhattam |",
+      "ava̍ syatam mu̱ñcata̱ṁ yan no̱ asti̍ ta̱nūṣu̍ ba̱ddhaṁ kṛ̱tam eno̍ a̱smat ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "ti̱gmāyu̍dhau ti̱gmahe̍tī su̱śevau̱ somā̍rudrāv i̱ha su mṛ̍ḻataṁ naḥ |",
+      "pra no̍ muñcata̱ṁ varu̍ṇasya̱ pāśā̍d gopā̱yata̍ṁ naḥ sumana̱syamā̍nā ||"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "verses": [
+    {
+     "v": "1",
+     "id": "v1",
+     "l": [
+      "jī̱mūta̍syeva bhavati̱ pratī̍ka̱ṁ yad va̱rmī yāti̍ sa̱madā̍m u̱pasthe̍ |",
+      "anā̍viddhayā ta̱nvā̍ jaya̱ tvaṁ sa tvā̱ varma̍ṇo mahi̱mā pi̍partu ||"
+     ]
+    },
+    {
+     "v": "2",
+     "id": "v2",
+     "l": [
+      "dhanva̍nā̱ gā dhanva̍nā̱jiṁ ja̍yema̱ dhanva̍nā tī̱vrāḥ sa̱mado̍ jayema |",
+      "dhanu̱ḥ śatro̍r apakā̱maṁ kṛ̍ṇoti̱ dhanva̍nā̱ sarvā̍ḥ pra̱diśo̍ jayema ||"
+     ]
+    },
+    {
+     "v": "3",
+     "id": "v3",
+     "l": [
+      "va̱kṣyantī̱ved ā ga̍nīganti̱ karṇa̍m pri̱yaṁ sakhā̍yam pariṣasvajā̱nā |",
+      "yoṣe̍va śiṅkte̱ vita̱tādhi̱ dhanva̱ñ jyā i̱yaṁ sama̍ne pā̱raya̍ntī ||"
+     ]
+    },
+    {
+     "v": "4",
+     "id": "v4",
+     "l": [
+      "te ā̱cara̍ntī̱ sama̍neva̱ yoṣā̍ mā̱teva̍ pu̱tram bi̍bhṛtām u̱pasthe̍ |",
+      "apa̱ śatrū̍n vidhyatāṁ saṁvidā̱ne ārtnī̍ i̱me vi̍ṣphu̱rantī̍ a̱mitrā̍n ||"
+     ]
+    },
+    {
+     "v": "5",
+     "id": "v5",
+     "l": [
+      "ba̱hvī̱nām pi̱tā ba̱hur a̍sya pu̱traś ci̱ścā kṛ̍ṇoti̱ sama̍nāva̱gatya̍ |",
+      "i̱ṣu̱dhiḥ saṅkā̱ḥ pṛta̍nāś ca̱ sarvā̍ḥ pṛ̱ṣṭhe nina̍ddho jayati̱ prasū̍taḥ ||"
+     ]
+    },
+    {
+     "v": "6",
+     "id": "v6",
+     "l": [
+      "rathe̱ tiṣṭha̍n nayati vā̱jina̍ḥ pu̱ro yatra̍-yatra kā̱maya̍te suṣāra̱thiḥ |",
+      "a̱bhīśū̍nām mahi̱māna̍m panāyata̱ mana̍ḥ pa̱ścād anu̍ yacchanti ra̱śmaya̍ḥ ||"
+     ]
+    },
+    {
+     "v": "7",
+     "id": "v7",
+     "l": [
+      "tī̱vrān ghoṣā̍n kṛṇvate̱ vṛṣa̍pāṇa̱yo 'śvā̱ rathe̍bhiḥ sa̱ha vā̱jaya̍ntaḥ |",
+      "a̱va̱krāma̍nta̱ḥ prapa̍dair a̱mitrā̍n kṣi̱ṇanti̱ śatrū̱m̐r ana̍pavyayantaḥ ||"
+     ]
+    },
+    {
+     "v": "8",
+     "id": "v8",
+     "l": [
+      "ra̱tha̱vāha̍naṁ ha̱vir a̍sya̱ nāma̱ yatrāyu̍dha̱ṁ nihi̍tam asya̱ varma̍ |",
+      "tatrā̱ ratha̱m upa̍ śa̱gmaṁ sa̍dema vi̱śvāhā̍ va̱yaṁ su̍mana̱syamā̍nāḥ ||"
+     ]
+    },
+    {
+     "v": "9",
+     "id": "v9",
+     "l": [
+      "svā̱du̱ṣa̱ṁsada̍ḥ pi̱taro̍ vayo̱dhāḥ kṛ̍cchre̱śrita̱ḥ śaktī̍vanto gabhī̱rāḥ |",
+      "ci̱trase̍nā̱ iṣu̍balā̱ amṛ̍dhrāḥ sa̱tovī̍rā u̱ravo̍ vrātasā̱hāḥ ||"
+     ]
+    },
+    {
+     "v": "10",
+     "id": "v10",
+     "l": [
+      "brāhma̍ṇāsa̱ḥ pita̍ra̱ḥ somyā̍saḥ śi̱ve no̱ dyāvā̍pṛthi̱vī a̍ne̱hasā̍ |",
+      "pū̱ṣā na̍ḥ pātu duri̱tād ṛ̍tāvṛdho̱ rakṣā̱ māki̍r no a̱ghaśa̍ṁsa īśata ||"
+     ]
+    },
+    {
+     "v": "11",
+     "id": "v11",
+     "l": [
+      "su̱pa̱rṇaṁ va̍ste mṛ̱go a̍syā̱ danto̱ gobhi̱ḥ saṁna̍ddhā patati̱ prasū̍tā |",
+      "yatrā̱ nara̱ḥ saṁ ca̱ vi ca̱ drava̍nti̱ tatrā̱smabhya̱m iṣa̍va̱ḥ śarma̍ yaṁsan ||"
+     ]
+    },
+    {
+     "v": "12",
+     "id": "v12",
+     "l": [
+      "ṛjī̍te̱ pari̍ vṛṅdhi̱ no 'śmā̍ bhavatu nas ta̱nūḥ |",
+      "somo̱ adhi̍ bravītu̱ no 'di̍ti̱ḥ śarma̍ yacchatu ||"
+     ]
+    },
+    {
+     "v": "13",
+     "id": "v13",
+     "l": [
+      "ā ja̍ṅghanti̱ sānv e̍ṣāṁ ja̱ghanā̱m̐ upa̍ jighnate |",
+      "aśvā̍jani̱ prace̍ta̱so 'śvā̍n sa̱matsu̍ codaya ||"
+     ]
+    },
+    {
+     "v": "14",
+     "id": "v14",
+     "l": [
+      "ahi̍r iva bho̱gaiḥ pary e̍ti bā̱huṁ jyāyā̍ he̱tim pa̍ri̱bādha̍mānaḥ |",
+      "ha̱sta̱ghno viśvā̍ va̱yunā̍ni vi̱dvān pumā̱n pumā̍ṁsa̱m pari̍ pātu vi̱śvata̍ḥ ||"
+     ]
+    },
+    {
+     "v": "15",
+     "id": "v15",
+     "l": [
+      "ālā̍ktā̱ yā ruru̍śī̱rṣṇy atho̱ yasyā̱ ayo̱ mukha̍m |",
+      "i̱dam pa̱rjanya̍retasa̱ iṣvai̍ de̱vyai bṛ̱han nama̍ḥ ||"
+     ]
+    },
+    {
+     "v": "16",
+     "id": "v16",
+     "l": [
+      "ava̍sṛṣṭā̱ parā̍ pata̱ śara̍vye̱ brahma̍saṁśite |",
+      "gacchā̱mitrā̱n pra pa̍dyasva̱ māmīṣā̱ṁ kaṁ ca̱noc chi̍ṣaḥ ||"
+     ]
+    },
+    {
+     "v": "17",
+     "id": "v17",
+     "l": [
+      "yatra̍ bā̱ṇāḥ sa̱mpata̍nti kumā̱rā vi̍śi̱khā i̍va |",
+      "tatrā̍ no̱ brahma̍ṇa̱s pati̱r adi̍ti̱ḥ śarma̍ yacchatu vi̱śvāhā̱ śarma̍ yacchatu ||"
+     ]
+    },
+    {
+     "v": "18",
+     "id": "v18",
+     "l": [
+      "marmā̍ṇi te̱ varma̍ṇā chādayāmi̱ soma̍s tvā̱ rājā̱mṛte̱nānu̍ vastām |",
+      "u̱ror varī̍yo̱ varu̍ṇas te kṛṇotu̱ jaya̍nta̱ṁ tvānu̍ de̱vā ma̍dantu ||"
+     ]
+    },
+    {
+     "v": "19",
+     "id": "v19",
+     "l": [
+      "yo na̱ḥ svo ara̍ṇo̱ yaś ca̱ niṣṭyo̱ jighā̍ṁsati |",
+      "de̱vās taṁ sarve̍ dhūrvantu̱ brahma̱ varma̱ mamānta̍ram ||"
+     ]
+    }
+   ]
+  }
+ ]
+}

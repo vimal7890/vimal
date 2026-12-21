@@ -39,6 +39,8 @@ function tokenize(text) {
         const ch = s[i];
         if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });
         else if (ch === "ḥ") out.push({ t: "X", s: "ः", mark: true });
+        else if (ch === "\u030d") out.push({ t: "X", s: "॑", mark: true });
+        else if (ch === "\u0331") out.push({ t: "X", s: "॒", mark: true });
         else if (s.startsWith("m̐", i)) { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; }
         else if (ch >= "0" && ch <= "9") out.push({ t: "X", s: DIGITS[+ch] });
         else out.push({ t: "X", s: ch });
@@ -97,6 +99,8 @@ export function toIAST(text) {
         else if (ch === "ं") out += "ṃ";
         else if (ch === "ः") out += "ḥ";
         else if (ch === "ँ") out += "m̐";
+        else if (ch === "॑") out += "\u030d";
+        else if (ch === "॒") out += "\u0331";
         else if (ch === "ऽ") out += "'";
         else if (ch === "ॐ") out += "oṃ";
         else if (ch === "॥") out += "||";

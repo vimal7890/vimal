@@ -16,6 +16,7 @@ teachers who hand a text down. The site follows both.
 - `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
 - `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition (generated)
+- `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration (generated)
 - `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
 - `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
 - `attributions.html`: every source and its terms
@@ -23,7 +24,7 @@ teachers who hand a text down. The site follows both.
 ## Building
 
 Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
-the directory and the four readers are generated from `data/`:
+the directory and the five readers are generated from `data/`:
 
 Vaṃśa lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:
@@ -42,6 +43,10 @@ the public domain, with the Bhāgavata Purāṇa for Kṛṣṇa's family. See t
 sources section of the directory. The Rāmāyaṇa reader's Sanskrit is GRETIL's
 e-text of the Baroda critical edition, whose numbering differs in places from
 Griffith's.
+
+The Ṛgveda reader uses GRETIL's Sanskrit with its Vedic accents retained.
+Its English translation is not made yet; the public-domain Griffith
+translation is linked from Attributions, not reproduced.
 
 The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
 Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its
