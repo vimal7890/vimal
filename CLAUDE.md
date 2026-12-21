@@ -58,7 +58,7 @@ for him.
   an English translation made for the site by Claude and labelled as such, and
   each chapter chanted), the
   Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
-  translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
+  and A. K. Aruna's translations and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
   118 chapters and 6,072 numbered verses from GRETIL's Poona critical edition,
   with star passages, in Sanskrit in IAST and Devanagari and in M. N. Dutt's

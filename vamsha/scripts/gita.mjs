@@ -1,6 +1,6 @@
 /* The Bhagavad Gītā reader: gita/index.html, a page per chapter (gita/<c>/index.html)
  * and a page per verse (gita/<c>/<v>.html), all generated from data/gita/*.json
- * (made by scripts/import-gita.mjs). scripts/build.mjs calls gitaPages() and writes
+ * (made by scripts/import-gita.mjs and import-gita-aruna.mjs). scripts/build.mjs calls gitaPages() and writes
  * or checks what it returns, as it does for the other generated blocks. */
 import fs from "node:fs";
 import path from "node:path";
@@ -38,7 +38,8 @@ export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
     { key: "anvaya", label: "Anvaya (word by word)", group: "The verse", on: true },
-    { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
+    { key: "besant", label: "Annie Besant, 1922", group: "English translations", on: true },
+    { key: "aruna", label: "A. K. Aruna, 2019", group: "English translations", on: false },
     ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: c.name, group: "English commentaries", on: false })),
     ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
 ];
@@ -59,6 +60,12 @@ const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
 export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const chapters = read("verses.json").chapters;
     const besant = read("besant.json");
+    // Aruna's passages, each under every verse it covers
+    const aruna = {};
+    for (const [id, p] of Object.entries(read("aruna.json").passages)) {
+        const [c, from] = id.split(".").map(Number);
+        for (let v = from; v <= p.to; v++) aruna[`${c}.${v}`] = { from, ...p };
+    }
     const audio = read("audio.json");
     const chant = read("chant.json");
     const chantFile = (f) => `https://archive.org/download/${chant.item}/${encodeURIComponent(f)}`;
@@ -108,6 +115,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             : "";
         return body + notes;
     };
+    const arunaText = (p) => p.en.map((t) => `    <p${/ said:$/.test(t) ? ' class="speaker"' : ""}>${esc(t).replace(/&lt;(\/?)i&gt;/g, "<$1i>")}</p>`).join("\n");
     // where the Sanskrit is doubtful, and what the English did about it (data/gita/notes.json)
     const allNotes = gitaNotes();
     const textNotes = (key, passage, up, h) => {
@@ -133,7 +141,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 ? `<a class="${rel}" rel="${rel}" href="${cv[0] === c ? "" : `../${cv[0]}/`}${cv[1]}.html">${rel === "prev" ? "← " : ""}${cv[0]}.${cv[1]}${rel === "next" ? " →" : ""}</a>`
                 : `<span class="${rel}"></span>`;
             const b = besant[id];
-            const avail = new Set(["sa", "iast", "besant"]);
+            const avail = new Set(["sa", "iast", "besant", "aruna"]);
             const blocks = [];
             if (anvaya) {
                 avail.add("anvaya");
@@ -152,6 +160,15 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 b.speaker ? `    <p class="speaker">${esc(b.speaker)}</p>` : "",
                 besantText(b, "besant"),
                 `    <p class="lic">Public domain. Text from <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)/Discourse_${c}">Wikisource</a>.</p>`,
+                `</section>`,
+            ].filter(Boolean).join("\n"));
+            const ar = aruna[id];
+            blocks.push([
+                `<section class="text" data-show="aruna" aria-labelledby="h-aruna">`,
+                `    <h2 id="h-aruna">English translation <span class="by">A. K. Aruna, 2019</span></h2>`,
+                ar.from !== ar.to ? `    <p class="range">Verses ${c}.${ar.from}–${ar.to}, translated together</p>` : "",
+                arunaText(ar),
+                `    <p class="lic">From <a href="https://upasanayoga.org/BhG-T.htm">UpasanaYoga</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The words in brackets are the translator's own. <a href="../../attributions.html#gita-aruna">About this translation</a>.</p>`,
                 `</section>`,
             ].filter(Boolean).join("\n"));
             for (const cm of COMMENTARIES) {
@@ -227,7 +244,7 @@ ${blocks.join("\n")}
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
                 title: `Bhagavad Gītā ${id} · Hindu Library`,
-                description: `Bhagavad Gītā ${id} in Sanskrit, ${anvaya ? "word by word, " : ""}with Annie Besant's translation and six Sanskrit commentaries: “${snippet}”`,
+                description: `Bhagavad Gītā ${id} in Sanskrit, ${anvaya ? "word by word, " : ""}with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries: “${snippet}”`,
                 current: "gita/index.html",
                 body,
                 bodyClass: "reader-page",
@@ -266,7 +283,7 @@ ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
             title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Hindu Library`,
-            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's translation and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
+            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
         });
@@ -314,7 +331,7 @@ ${introBlock("ramanuja")}
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
             title: "Bhagavad Gītā · Hindu Library",
-            description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, a word-by-word anvaya, Annie Besant's translation and six classical Sanskrit commentaries, all ${total} verses.`,
+            description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, a word-by-word anvaya, Annie Besant's and A. K. Aruna's translations and six classical Sanskrit commentaries, all ${total} verses.`,
             current: "gita/index.html",
             body,
         });

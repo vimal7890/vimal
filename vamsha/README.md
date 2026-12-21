@@ -12,7 +12,7 @@ teachers who hand a text down. The site follows both.
 - `index.html`: home
 - `family-trees.html`: six trees, from the beginnings of the two royal lines to the families of the epics
 - `people/`: a page for everyone in the trees, with parents, marriages, children, works and sources (generated)
-- `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
+- `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries (generated)
 - `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition, with M. N. Dutt's English (generated)
 - `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration, and Griffith's English (generated)
