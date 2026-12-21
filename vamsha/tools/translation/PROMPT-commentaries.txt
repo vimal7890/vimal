@@ -1,0 +1,12 @@
+Translate part of a classical Sanskrit commentary on the Bhagavad Gītā into English for a non-commercial study website, passage by passage, following a style guide exactly.
+
+- Read the style guide first, in full: vamsha/tools/translation/STYLE-commentaries.md
+- Commentary: __NAME__.
+- Input: WORK/in-__KEY____N__.json — passages __FROM__ to __TO__ (about __WORDS__ Sanskrit words), GRETIL's Sanskrit in IAST.
+- Output: one JSON file per passage in WORK/out/__KEY__/, named by the passage's key (for example 2.11-11.json, or intro.json), in the format the guide gives. Other translators are writing other parts into the same folder at the same time: write only the keys in your input, and do not change files you did not write.
+- For the manner and the shared terms, read a few passages of Śaṅkara's commentary already translated to this guide: vamsha/data/gita/sankara-en.json (read only).
+- After every few passages, run: node vamsha/tools/translation/check.mjs WORK/in-__KEY____N__.json WORK/out/__KEY__ — and fix whatever it reports. "not written yet" for later passages is expected.
+
+Translate every passage yourself, directly from the Sanskrit. Do not look up, fetch or reproduce any existing translation of this commentary or of the Gītā; the site credits this translation as Claude's own. Never pad the English to satisfy the checker, and do not soften or rearrange what the commentator says: translate what he says. Work through the passages in order and do not skip or abridge any. Do not create or change any other files, and do not change anything in the repository.
+
+When you finish, reply in under 150 words: how many passage files you wrote, the checker's final line, and any passage whose Sanskrit looked corrupt or unclear to you (key and why).

@@ -66,10 +66,38 @@ jobs:
             "./vamsha/gita/**/*.html"
             "./vamsha/bhagavata/**/*.html"
             "./vamsha/ramayana/**/*.html"
+            "./vamsha/rigveda/**/*.html"
             "./vamsha/harivamsha/**/*.html"
             "./vamsha/upanisad/**/*.html"
             "./vamsha/people/*.html"
           fail: true
+
+  # Vaṃśa's readers, trees, search and timer, tried in a real browser. Non-blocking
+  # for now: a red run here is worth reading, but does not hold back a publish.
+  browser-tests:
+    name: Browser tests (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Check chapter 18 against its transcription
+        run: node vamsha/tools/sankara-18/assemble.mjs
+
+      - name: Run the browser tests
+        run: node vamsha/tools/tests/run.cjs
 
   lighthouse:
     name: Lighthouse (non-blocking)
