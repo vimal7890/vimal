@@ -1,4 +1,4 @@
-/* Vaṃśa: the shared stylesheet. Design tokens, the starfield, the header and
+/* Vaṃśa: the shared stylesheet. Design tokens, the header and
    menu, and the components of each page: the corpus, the family trees, the
    directory, the Gītā reader and the attributions. Pages fill the screen, with
    slim margins. The Kali Yuga Tracker keeps its own rules inline. */
@@ -11,24 +11,24 @@
     font-display: swap;
 }
 
-/* ---- Tokens: the colours of bhagavad-gita.org, read from its source -------- */
+/* ---- Tokens: plain black on white, with gold kept for the boxes ---------- */
 
 :root {
-    color-scheme: dark;
+    color-scheme: light;
     --font: 'Bagnard', Georgia, 'Times New Roman', serif;
-    --bg: #000066;           /* its bgcolor */
-    --ink: #f8e7cd;          /* its text */
-    --ink-strong: #fae5ae;   /* the gold of its title lettering */
-    --muted: #d1c195;        /* the same lettering in shade */
-    --soft: #d1c195;
-    --accent: #e8e7fd;       /* its links */
-    --link: #e8e7fd;
-    --border: rgba(250, 229, 174, 0.3);
-    --rule: rgba(250, 229, 174, 0.3);
-    --line: rgba(250, 229, 174, 0.5);
-    --panel: #0a0a58;
-    --card: rgba(0, 0, 40, 0.55);
-    --gilt: linear-gradient(#fae5ae 30%, #e5d6a8 55%, #b39f72 95%);
+    --bg: #ffffff;
+    --ink: #111111;
+    --ink-strong: #000000;
+    --muted: #555555;
+    --soft: #555555;
+    --accent: #7d5f12;       /* dark gold: focus rings, hover, the lit bead */
+    --link: #111111;
+    --border: #c9a54a;       /* gold: the boxes' borders */
+    --rule: #dddddd;
+    --line: #999999;         /* the trees' connecting lines, field underlines */
+    --panel: #ffffff;
+    --card: #ffffff;
+    --tint: rgba(201, 165, 74, 0.14);   /* a lit row or verse */
 }
 
 /* ---- Base ----------------------------------------------------------------- */
@@ -44,30 +44,12 @@ html {
     scroll-padding-top: 16px;
 }
 
-/* A starfield drawn for this site: faint points everywhere, and brighter stars
-   kept to the margins below the header, clear of the text. */
 body {
-    position: relative;
     min-height: 100vh;
     background-color: var(--bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='263'%3E%3Cg fill='none' stroke='%23eef0ff' stroke-linecap='round'%3E%3Cpath stroke-width='1' opacity='.3' d='M83 82h.01M166 102h.01M27 145h.01M196 246h.01M249 218h.01M153 140h.01M107 209h.01M232 125h.01M136 173h.01M26 60h.01M239 50h.01M170 20h.01M66 234h.01'/%3E%3Cpath stroke-width='1.4' opacity='.45' d='M198 164h.01M81 128h.01M32 190h.01M60 11h.01M117 43h.01M152 236h.01'/%3E%3C/g%3E%3C/svg%3E");
     color: var(--ink);
     font-family: var(--font);
     line-height: 1.6;
-}
-
-body::before {
-            content: "";
-            position: absolute;
-            inset: 14rem 0 0;
-            z-index: -1;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='541'%3E%3Cpath fill='%23eef0ff' opacity='.85' d='M476 287Q476 294 483 294Q476 294 476 301Q476 294 469 294Q476 294 476 287Z'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='479' height='727'%3E%3Cpath fill='%23eef0ff' opacity='.8' d='M47 233.5Q47 239 52.5 239Q47 239 47 244.5Q47 239 41.5 239Q47 239 47 233.5Z'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='397' height='397'%3E%3Cpath fill='none' stroke='%23eef0ff' stroke-linecap='round' stroke-width='2' opacity='.8' d='M204 220h.01M148 30h.01M79 129h.01M384 211h.01M144 290h.01M365 377h.01'/%3E%3C/svg%3E");
-            background-position: 40px 0, 0 120px, 0 0;
-            -webkit-mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
-            mask-image: linear-gradient(90deg, #000 calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 27rem));
 }
 
 img, svg {
@@ -81,7 +63,7 @@ a {
 
 a:hover,
 a:focus-visible {
-    color: var(--ink-strong);
+    color: var(--accent);
 }
 
 :focus-visible {
@@ -699,7 +681,7 @@ h1 {
     padding: 6px 10px 7px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #050562;
+    background: var(--card);
     color: var(--ink-strong);
     line-height: 1.25;
     text-decoration: none;
@@ -735,7 +717,7 @@ h1 {
 .card:focus-visible,
 .card.lit {
     border-color: var(--ink-strong);
-    box-shadow: 0 0 0 3px rgba(250, 229, 174, 0.18);
+    box-shadow: 0 0 0 3px var(--tint);
     color: var(--ink-strong);
 }
 
@@ -744,7 +726,7 @@ h1 {
 }
 
 @keyframes lit {
-    50% { box-shadow: 0 0 0 8px rgba(250, 229, 174, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(201, 165, 74, 0.35); }
 }
 
 .chip {
@@ -753,7 +735,7 @@ h1 {
     padding: 1px 9px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: #050562;
+    background: var(--card);
     color: var(--muted);
     font-size: 0.74rem;
     line-height: 1.5;
@@ -923,7 +905,7 @@ a.chip:focus-visible,
     overflow-y: auto;
     border-left: 1px solid var(--border);
     background: var(--panel);
-    box-shadow: -18px 0 40px rgba(0, 0, 20, 0.5);
+    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.12);
 }
 
 .panel[hidden] {
@@ -1000,7 +982,7 @@ a.chip:focus-visible,
 
 .field.with-glass {
     padding-left: 30px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23d1c195' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 4px 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 4px 50%;
 }
 
 .field::placeholder {
@@ -1258,7 +1240,7 @@ a.chip:focus-visible,
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fae5ae' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px top 40%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23555555' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px top 40%;
     color: var(--ink-strong);
     font: inherit;
     font-size: 1rem;
@@ -1624,7 +1606,7 @@ body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
 }
 
 .bv:target {
-    background: rgba(250, 229, 174, 0.08);
+    background: var(--tint);
 }
 
 .bv-n {
@@ -1839,7 +1821,7 @@ html:has(.search-dialog[open]) {
     border-radius: 6px;
     background: var(--panel);
     color: var(--ink);
-    box-shadow: 0 24px 64px rgba(0, 0, 20, 0.75);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
 }
 
 .search-dialog[open] {
@@ -1848,7 +1830,7 @@ html:has(.search-dialog[open]) {
 }
 
 .search-dialog::backdrop {
-    background: rgba(0, 0, 25, 0.7);
+    background: rgba(0, 0, 0, 0.35);
 }
 
 .search-bar {
@@ -1927,7 +1909,7 @@ html:has(.search-dialog[open]) {
 
 /* one row is lit at a time: the pointer moves the choice, as the arrow keys do */
 .search-list li[aria-selected="true"] a {
-    background: rgba(250, 229, 174, 0.1);
+    background: var(--tint);
     color: var(--ink);
 }
 

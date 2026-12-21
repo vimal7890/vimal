@@ -30,7 +30,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 const SITE_NAME = "Vaṃśa";
 // Where the site is served. GitHub Pages serves page.html at /page as well.
 const SITE_URL = "https://vimal.my/vamsha";
-const THEME = "#000066";
+const THEME = "#ffffff";
 const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {

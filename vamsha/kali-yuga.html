@@ -7,7 +7,7 @@
     <title>Kali Yuga Tracker · Vaṃśa</title>
     <link rel="stylesheet" href="site.css">
     <style>
-        /* The palette and starfield come from site.css; what follows is this
+        /* The palette comes from site.css; what follows is this
            page's own: the switcher, the emblem, the count and the verse. */
         .kali {
             max-width: 44rem;
@@ -79,7 +79,7 @@
         }
         .mala .beads {
             fill: none;
-            stroke: #8d784c;   /* that lettering at its darkest */
+            stroke: var(--border);
             stroke-width: 2.8;
             stroke-linecap: round;
             stroke-dasharray: 0 4.88693;   /* 2π × 84 / 108: one dot a bead */
@@ -89,8 +89,7 @@
             fill: var(--ink-strong);
         }
         .mala .om {
-            fill: url(#kali-gilt);
-            filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ink-strong) 50%, transparent));
+            fill: var(--ink-strong);
         }
         .mala .tassel {
             stroke: var(--ink-strong);
@@ -125,18 +124,6 @@
             color: var(--ink-strong);
             line-height: 1.1;
             white-space: nowrap;
-        }
-        /* The figures are gilded like that site's title lettering. A gradient
-           clipped to text stops at the edge of its box, and the ticking digits
-           overhang their cells, so each of those carries its own gilding. */
-        @supports (background-clip: text) or (-webkit-background-clip: text) {
-            .num:not(.cells),
-            .cells span {
-                background: var(--gilt);
-                -webkit-background-clip: text;
-                background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
         }
         @media (forced-colors: active) {
             .num:not(.cells),
@@ -365,7 +352,7 @@
     <meta property="og:description" content="A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.">
     <meta property="og:url" content="https://vimal.my/vamsha/kali-yuga">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#000066">
+    <meta name="theme-color" content="#ffffff">
     <!-- seo:end -->
 </head>
 <body>
@@ -400,11 +387,6 @@
              age is on (until the Kali year 8000). The guru bead and its tassel
              sit at the top. Om outline: Tiro Devanagari Sanskrit (SIL OFL 1.1). -->
         <svg class="mala" viewBox="-100 -104 200 204" aria-hidden="true" focusable="false">
-            <linearGradient id="kali-gilt" x2="0" y1="1" y2="0">
-                <stop offset=".3" stop-color="#fae5ae"/>
-                <stop offset=".55" stop-color="#e5d6a8"/>
-                <stop offset=".95" stop-color="#b39f72"/>
-            </linearGradient>
             <circle class="beads" r="84" transform="rotate(-88.3333)"/>
             <circle class="told" cx="2.44" cy="-83.96" r="2.1"/>
             <circle class="now" cx="7.32" cy="-83.68" r="2.1"/>
