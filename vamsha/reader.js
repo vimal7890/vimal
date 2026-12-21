@@ -48,6 +48,11 @@
             var here = +jump.getAttribute('data-verse');
             for (var v = 1; v <= count; v++) select.add(new Option(String(v), String(v), false, v === here));
             select.addEventListener('change', function () { location.href = select.value + '.html'; });
+        } else if (!jump.hasAttribute('data-verses')) {
+            // no list given: the verses on the page, by the number each one shows
+            select.add(new Option('–', '', true, true));
+            [].forEach.call(document.querySelectorAll('.bv'), function (v) { select.add(new Option(v.querySelector('.bv-n').textContent, v.id)); });
+            select.addEventListener('change', function () { if (select.value) location.hash = select.value; });
         } else {
             // every verse on this page: "anchor:number anchor:number …"
             var seen = {};

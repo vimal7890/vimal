@@ -26,9 +26,10 @@ node vamsha/tools/tests/run.cjs         # browser tests, about a minute (needs P
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Family Trees, Directory, Kali Yuga, then the search glass. The texts
-hang under Corpus for a pointer or the keyboard, and are the home page's
-cards, which is how a phone reaches them; a new reader is added to both. Pages
+reads Corpus, All Texts, Family Trees, Directory, Kali Yuga, then the search
+glass. The texts with a reader of their own hang under All Texts for a pointer or
+the keyboard, and are the home page's cards; a new one is added to both, and to
+`OWN` in `scripts/texts.mjs`. Pages
 have no footer: Attributions is linked from the home page and the texts' credits.
 
 One way to do each thing, so the text is what people see (Vimal, 21 December
@@ -53,6 +54,7 @@ node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramaya
 node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
 node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
 node vamsha/scripts/import-dhammapada.mjs PALI_DIR EN_DIR # writes vamsha/data/dhammapada/{text,en}.json from SuttaCentral
+node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY…]     # writes vamsha/data/texts/<key>.json, one per work in catalogue.json, from GRETIL
 ```
 
 ## Publishing
@@ -212,6 +214,26 @@ the site should behave differently, change the test in the same commit.
   made for the site by Claude (an AI model) passage by passage and labelled
   as such, added with `scripts/merge-upanisad-en.mjs`, which refuses a part
   whose passages do not match the Sanskrit.
+- `texts/` (generated, do not edit): every other text, 81 works in one shared
+  reader written by `scripts/texts.mjs`: `texts/index.html` is All Texts (it
+  also lists the readers above, from `OWN` in that script);
+  `texts/<key>/index.html` is a work's contents, or the work itself when it has
+  one chapter; `texts/<key>/<id>.html` is a chapter (`12.html`, or `1-2.html`
+  for book 1, chapter 2), every verse anchored `#v<n>` (`#v12-1` for 12.1,
+  `#v12-2` too for a second verse 12, `#u1` for one without a number).
+  `reader.js` fills the verse menu from the page itself. No English yet; the contents page and All Texts say how much
+  of a work is in English.
+- `data/texts/`: `catalogue.json`, each work's names, shelf, source file, how
+  its lines are marked and which clean-up it needs (`scripts/import-texts.mjs`
+  explains the fields), and what the pages say about it (`about`, `edition`,
+  `partial`, `terms`, `mends`); `<key>.json`, the Sanskrit in IAST, made by the
+  import and never edited by hand: a slip in one file is mended by a `fix` pair
+  in the catalogue, which the import insists on finding. To add a work, add it
+  to the catalogue, run the import for its key with `REPORT=file` to see what
+  was left out, and read some of it against the source. English goes in
+  `en/<key>.json`, `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`,
+  with `english` in the catalogue if it is not the site's own translation. Every work's
+  file, typist and terms are listed in Attributions by the build.
 - `attributions.html`: where everything comes from and on what terms, and what
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
@@ -237,9 +259,10 @@ the site should behave differently, change the test in the same commit.
   ends in a magnifying glass (top right on phones) that opens the search
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
-  also shows results as you type. A number (2.47) finds its verse, and
-  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, `HV 1.1` finds a verse of
-  the Harivaṃśa, and `Dhp 143` finds a verse of the Dhammapada.
+  also shows results as you type. A number (2.47) finds its verse,
+  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, `HV 1.1` finds a verse
+  of the Harivaṃśa, `Dhp 143` finds a verse of the Dhammapada, and any other
+  text answers to its name (`manusmriti 8.20`, `yoga sutra 1.2`).
 - `tools/`: not part of any page (`tools/README.md` explains each).
   `tools/translation/`: the style guides the English and the notes were made to, `input.mjs`
   (a translator's input from the site's Sanskrit) and `check.mjs` (checks the
