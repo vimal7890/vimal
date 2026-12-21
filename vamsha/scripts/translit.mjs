@@ -77,6 +77,8 @@ export function toDevanagari(text) {
     // "स्त्व् अ" was folded into "स्त्वअ" above; make the vowel a sign instead
     const signFor = Object.fromEntries(VOWELS.map(([, ind, mat]) => [ind, mat]));
     out = out.replace(new RegExp(VIRAMA + "([अआइईउऊऋॠऌॡएऐओऔ])", "g"), (m, v) => signFor[v]);
+    // ṃ, ḥ and m̐ come before the Vedic accent: after it they would hang on a dotted circle
+    out = out.replace(/([\u0951\u0952])([\u0901-\u0903])/g, "$2$1");
     return out.replace(/ +([।॥])/g, " $1").replace(/ {2,}/g, " ");
 }
 
