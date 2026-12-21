@@ -114,10 +114,33 @@ function place(w, v, used, fee) {
     return { cost: prev[to], from: from[to], to };
 }
 
+/** A compound's sounds with the vowels run together where its members meet (vṛka-ādīn: vṛkādīn); null if none do. */
+function joined(w) {
+    const parts = w.split("-").map(sounds).filter((s) => s.length);
+    let met = false;
+    const out = parts.reduce((a, b) => {
+        const x = a.at(-1), y = b[0], rest = b.slice(1), head = a.slice(0, -1);
+        const to = /^[aā]$/.test(x) ? { a: ["ā"], ā: ["ā"], i: ["e"], ī: ["e"], u: ["o"], ū: ["o"], ṛ: ["a", "r"], e: ["ai"], ai: ["ai"], o: ["au"], au: ["au"] }[y]
+            : /^[iī]$/.test(x) && VOWEL.has(y) ? (/^[iī]$/.test(y) ? ["ī"] : ["y", y])
+                : /^[uū]$/.test(x) && VOWEL.has(y) ? (/^[uū]$/.test(y) ? ["ū"] : ["v", y]) : null;
+        if (!to) return [...a, ...b];
+        met = true;
+        return [...head, ...to, ...rest];
+    }, parts.shift() || []);
+    return met ? out : null;
+}
+
 /** What is wrong with a verse's anvaya: words not in the verse, and parts of the verse with no word. */
 export function problems(words, lines) {
+    const wrong = attempt(words, lines, false);
+    if (!wrong.length) return wrong;
+    const again = attempt(words, lines, true); // a wrong place can cost less than the right one while a compound's vowels stand apart
+    return again.length < wrong.length ? again : wrong;
+}
+
+function attempt(words, lines, join) {
     const verse = sounds(lines.join(" "));
-    const pieces = words.flatMap(([w]) => w.replace(/\([^)]*\)/g, " ").split(/\s+/)).map((w) => [w, sounds(w)]).filter(([, s]) => s.length);
+    const pieces = words.flatMap(([w]) => w.replace(/\([^)]*\)/g, " ").split(/\s+/)).map((w) => [w, sounds(w), join && joined(w)]).filter(([, s]) => s.length);
     // The longest words first, since they can stand in one place only; then every word again
     // with the others in place, a shared sound costing more each time, until each has its own.
     // Long passages say the same thing over and over, and one round does not sort them out.
@@ -129,9 +152,11 @@ export function problems(words, lines) {
     const shared = (p) => { let n = 0; for (let j = p.from; j < p.to; j++) if (used[j]) n++; return n; };
     let best = null;
     for (const [round, fee] of [0.3, 0.3, 0.3, 0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8].entries()) {
-        pieces.forEach(([, s], i) => {
+        pieces.forEach(([, s, run], i) => {
             mark(at[i], -1);
-            const p = place(s, verse, used, fee);
+            let p = place(s, verse, used, fee);
+            const q = run && place(run, verse, used, fee);
+            if (q && q.cost < p.cost) p = q;
             const full = p.cost;
             p.cost -= shared(p) * fee;
             // a word may take a place only another word's sounds give it from the fourth round on: that word may then move
