@@ -38,6 +38,7 @@ node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
+node vamsha/tools/translation/notes-check.mjs FILE    # checks a draft of "Notes on the text" before it goes into data/*/notes.json
 node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
 node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
 node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
@@ -99,7 +100,10 @@ the site should behave differently, change the test in the same commit.
   Wikisource (public domain) and GRETIL's commentaries (CC BY-NC-SA 4.0), kept
   in IAST; `scripts/translit.mjs` turns them into Devanagari. The import matches
   each commentary passage to Besant's verse by its words, and stops on anything
-  it cannot place. `audio.json` lists the LibriVox chapters and readers.
+  it cannot place. `VERSE_FIXES` there mends thirteen misprints in the
+  Wikisource verses; other differences from GRETIL are Besant's readings and
+  stay. `clean` there mends two encoding faults in the commentaries (Q for ṝ,
+  a garbled “[Gītā”). `audio.json` lists the LibriVox chapters and readers.
 - `bhagavata/` (generated, do not edit): the Bhāgavata Purāṇa reader, written
   by `scripts/bhagavata.mjs`: `bhagavata/index.html`, a page per book
   (`bhagavata/<b>/index.html`) and a page per chapter (`bhagavata/<b>/<c>.html`,
@@ -120,6 +124,16 @@ the site should behave differently, change the test in the same commit.
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
   the recording's file for each chapter.
+- `data/bhagavata/notes.json`, `data/gita/notes.json`: the "Notes on the
+  text" under the English, one entry per doubtful place: the Sanskrit words,
+  the reading the English follows or that it keeps to the letter, and why.
+  `scripts/notes.mjs` gives the format and shows them (at the foot of a
+  Bhāgavata chapter, with a small "note" link at the verse; under a Gītā
+  commentary's English), and `notesIndex` lists the pages in
+  `attributions.html#notes`. The build stops if a note's `sa` is not in the
+  Sanskrit or its `en` not in the English, so after changing a translation
+  or mending a text, bring its notes into line. Write them to
+  `tools/translation/STYLE-notes.md`: nothing that cannot be checked.
 - `ramayana/` (generated, do not edit): the Rāmāyaṇa reader, written by
   `scripts/ramayana.mjs`: `ramayana/index.html`, a page per kāṇḍa
   (`ramayana/<k>/index.html`) and a page per sarga (`ramayana/<k>/<s>.html`,
@@ -218,7 +232,7 @@ the site should behave differently, change the test in the same commit.
   `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, `HV 1.1` finds a verse
   of the Harivaṃśa, and `Dhp 143` finds a verse of the Dhammapada.
 - `tools/`: not part of any page (`tools/README.md` explains each).
-  `tools/translation/`: the style guides the English was made to, `input.mjs`
+  `tools/translation/`: the style guides the English and the notes were made to, `input.mjs`
   (a translator's input from the site's Sanskrit) and `check.mjs` (checks the
   result before a merge script takes it). `tools/sankara-18/`: the
   transcription behind Śaṅkara's chapter 18; `assemble.mjs` rebuilds it and
