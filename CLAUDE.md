@@ -75,9 +75,10 @@ for him.
   generated: 81 other works from GRETIL in one shared reader, among them
   sixteen Purāṇa texts, the law-books, the sūtras of the six schools, Tantras,
   hymns, the court poems, the Arthaśāstra and the Kāma Sūtra; Sanskrit and
-  transliteration, English to follow), the Ṛgveda reader
+  transliteration, four works in English so far, the rest planned in
+  `vamsha/english-plan.md`), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
-  accents and transliteration from GRETIL), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
+  accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does

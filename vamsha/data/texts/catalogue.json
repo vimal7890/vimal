@@ -1,5 +1,5 @@
 {
- "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
+ "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks), english (whose the English is, if not the site's own: by, from, url, terms, notes). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
  "shelves": [
   {
    "id": "shruti",
@@ -587,7 +587,14 @@
     4,
     195
    ],
-   "edition": "K. Ś. Āgāśe’s edition (Pune, 1904)"
+   "edition": "K. Ś. Āgāśe’s edition (Pune, 1904)",
+   "english": {
+    "by": "James Haughton Woods",
+    "from": "The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+    "url": "https://archive.org/details/yogasystemofpata00wooduoft",
+    "terms": "in the public domain",
+    "notes": "The sūtras are given as he set them together at the front of the book, taken from a scan and proofread for this site; words in square brackets are his additions. His Içvara is written Īśvara."
+   }
   },
   {
    "key": "samkhya-karika",
@@ -690,7 +697,14 @@
    "count": [
     16,
     545
-   ]
+   ],
+   "english": {
+    "by": "George Thibaut",
+    "from": "The Vedânta-Sûtras with the Commentary by Râmânuja (Sacred Books of the East 48, 1904), Project Gutenberg’s edition",
+    "url": "https://www.gutenberg.org/ebooks/7297",
+    "terms": "in the public domain",
+    "notes": "Only his English for the sūtras is given here, which follows Rāmānuja’s reading of them; his edition passes over the number 2.2.32, so its later sūtras in that pāda stand one lower here."
+   }
   },
   {
    "key": "gaudapada-karika",
@@ -761,7 +775,13 @@
    "about": "The sage Aṣṭāvakra and King Janaka on the self that is already free.",
    "work": "vedanta",
    "depth": 1,
-   "ch": "Adhyāya"
+   "ch": "Adhyāya",
+   "english": {
+    "by": "John Henry Richards",
+    "from": "The Ashtavakra Gita (second edition, 1997)",
+    "url": "https://realization.org/p/ashtavakra-gita/richards.ashtavakra-gita/richards.ashtavakra-gita.html",
+    "terms": "he gave his translation to the public domain"
+   }
   },
   {
    "key": "hatha-yoga-pradipika",
@@ -1004,7 +1024,14 @@
    "edition": "Dipak Bhattacharya’s edition (Calcutta, from 1997)",
    "mends": [
     "The editors’ corrections are taken into the text; their notes and doubtful readings are not shown."
-   ]
+   ],
+   "english": {
+    "by": "Thomas Zehnder, Robert Leach, Oliver Hellwig, Magdalena Plamada, Angelika Malinar and Paul Widmer",
+    "from": "the Zurich edition of the Paippalāda recension",
+    "url": "https://www.atharvaveda-online.uzh.ch/",
+    "terms": "CC BY-NC-SA 4.0",
+    "notes": "Books 1, 4, 10, 12 and 19 are in English there, and so here. Words in square brackets are the translators’ additions, and … stands where they leave a word untranslated."
+   }
   },
   {
    "key": "kaushitaki-brahmana",
