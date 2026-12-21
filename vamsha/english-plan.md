@@ -14,7 +14,7 @@ Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and
 (Dutt), Sāṃkhya Kārikā (Davies), Sāṃkhya Sūtra (Ballantyne), Nyāya Sūtra (Vidyābhūṣaṇa),
 Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
 Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu Smṛti (Jolly), Parāśara
-(Bhattacharyya), Yājñavalkya (Mandlik); and before them the Gītā, the Upaniṣads and the Bhāgavata.
+(Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt); and before them the Gītā, the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
@@ -24,7 +24,6 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 | Sūrya Siddhānta | E. Burgess, 1860, PD | |
 | Mārkaṇḍeya Purāṇa | F. E. Pargiter, 1904, PD | |
 | Arthaśāstra | R. Shamasastry, 1915, PD | by paragraph |
-| Viṣṇu Purāṇa | M. N. Dutt, 1896, PD; Gutenberg 66208 | by passage |
 | Agni Purāṇa | M. N. Dutt, 1903–04, PD | our chapters 348–366 missing |
 | Garuḍa Purāṇa, book 1 | M. N. Dutt, 1908, PD | nothing for the other books |
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |

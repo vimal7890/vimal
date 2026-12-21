@@ -249,6 +249,8 @@ the site should behave differently, change the test in the same commit.
   to the catalogue, run the import for its key with `REPORT=file` to see what
   was left out, and read some of it against the source. English goes in
   `en/<key>.json`, `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`,
+  or, where a passage covers several verses, a chapter as
+  `[{"v": ["<first id>", "<last id>"], "en": "text"}]`,
   with `english` ({by, from, url, terms, notes}) in the catalogue if it is not the
   site's own translation; `english-plan.md` says which translations can be used for
   which works, and what must be made; the anvaya
