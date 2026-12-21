@@ -16,7 +16,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('the chapter plays Manda Kulkarni\'s recording of 12.2', await p.evaluate(() => /Shrimad-Bhagawat-Samhita-sanskrit\/13skandha12\/BH-samhita-12-02\.mp3$/.test(document.querySelector('.listen audio').src)));
     ok('a speaker line is shown', await p.evaluate(() => /श्रीशुक उवाच/.test(document.getElementById('v1').textContent) && /Śuka said:/.test(document.getElementById('v1').textContent)));
     // the anvaya, in the books that have one; the others say nothing of it
-    for (const f of ['1/1', '2/10', '3/1', '3/33', '4/29', '4/31']) {
+    for (const f of ['1/1', '3/33', '4/29', '5/5', '5/26', '6/19', '7/10', '8/7', '9/24']) {
         await p.goto(V + `bhagavata/${f}.html`);
         const n = await p.evaluate(() => [document.querySelectorAll('.bverses .bv').length, [...document.querySelectorAll('.bverses .bv > .bv-anvaya')].filter((e) => e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none').length]);
         ok(`${f}: every verse has its anvaya, shown`, n[0] > 0 && n[0] === n[1], n.join(' / '));

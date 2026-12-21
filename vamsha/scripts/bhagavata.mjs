@@ -211,6 +211,10 @@ ${items}
             return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}: ${esc(BOOK_EN[bk.n - 1])}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
         }).join("\n");
         const withAnvaya = books.filter((bk) => bk.chapters.every((ch) => ch.anvaya)).map((bk) => bk.n);
+        const [first, last] = [withAnvaya[0], withAnvaya.at(-1)];
+        const reached = first === last ? `book ${first}`
+            : last - first === withAnvaya.length - 1 ? `books ${first} to ${last}` // no gap between them
+                : `books ${withAnvaya.slice(0, -1).join(", ")} and ${last}`;
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
 <p class="lede">The Purāṇa of the Lord's devotees, told by Śuka to King Parīkṣit on the banks of the Gaṅgā: the creation, the avatāras, the lines of kings, the life of Kṛṣṇa in its tenth book, and, in its twelfth, the coming of the Kali Yuga.</p>
@@ -219,7 +223,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar.${withAnvaya.length ? ` The anvaya, a verse's words in prose order, each with its meaning, was made in the same way, and so far has reached ${withAnvaya.length === 12 ? "all twelve books" : withAnvaya.length === 1 ? `book ${withAnvaya[0]}` : `books ${withAnvaya.slice(0, -1).join(", ")} and ${withAnvaya.at(-1)}`}.` : ""} The recording is Manda Kulkarni's chanting of every chapter. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
+<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar.${withAnvaya.length ? ` The anvaya, a verse's words in prose order, each with its meaning, was made in the same way, and ${withAnvaya.length === books.length ? "covers all twelve books" : `so far has reached ${reached}`}.` : ""} The recording is Manda Kulkarni's chanting of every chapter. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {
