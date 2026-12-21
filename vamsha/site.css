@@ -199,6 +199,72 @@ h1 {
     text-underline-offset: 0.35em;
 }
 
+.menu li {
+    position: relative;
+}
+
+.menu-submenu,
+.menu-flyout ul {
+    position: absolute;
+    z-index: 20;
+    display: none;
+    min-width: 15rem;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    list-style: none;
+    text-align: left;
+}
+
+.menu-submenu {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.menu-flyout ul {
+    top: -9px;
+    left: 100%;
+}
+
+.menu-dropdown:hover > .menu-submenu,
+.menu-dropdown:focus-within > .menu-submenu,
+.menu-flyout:hover > ul,
+.menu-flyout:focus-within > ul {
+    display: block;
+}
+
+.menu-submenu li,
+.menu-flyout ul li {
+    width: 100%;
+}
+
+.menu-submenu a,
+.menu-submenu .menu-empty {
+    display: block;
+    width: 100%;
+    padding: 7px 8px;
+    white-space: nowrap;
+}
+
+.menu-submenu .menu-empty {
+    color: var(--muted);
+}
+
+.menu-flyout > a {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-arrow {
+    margin-left: 16px;
+    color: var(--muted);
+    font-size: 1.1em;
+}
+
 /* A hairline with a diamond at its centre. */
 .rule {
     display: flex;
@@ -1992,6 +2058,27 @@ table.data th {
 
     .menu .search-open {
         padding: 10px;
+    }
+
+    .menu-submenu,
+    .menu-flyout ul {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 4px 10px;
+    }
+
+    .menu-submenu {
+        margin-top: 4px;
+    }
+
+    .menu-flyout ul {
+        margin-left: 8px;
     }
 }
 
