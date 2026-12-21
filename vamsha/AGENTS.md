@@ -131,12 +131,12 @@ included.
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
   also shows results as you type. A number (2.47) finds its verse.
-- `site.css`: tokens (the blue and gold of bhagavad-gita.org), the starfield,
+- `site.css`: tokens (plain black on white, gold borders on the boxes),
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts. Controls share one look: fields are an
   underline (`.field`, `.with-glass` for a search field), and buttons and
   button-like links (pagers, letters, contents, the trees' index) are plain
-  gold words with no outline; boxes are kept for content only.
+  words with no outline; boxes are kept for content only.
 - `trees.js`: zoom, the details panel (it borrows entries from people.html),
   the name finder, and lighting up a person linked to by `#t-`, `#c-` or `#l-`.
 - `kali-yuga.html`: the timer, with its own inline styles and script; see the
