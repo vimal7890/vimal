@@ -190,6 +190,7 @@ const clean = (t) => t
     .replace(/(\|\||\/\/)\s*Bh[A-Za-z]*_[\d.]*\*?\s*(\|\||\/\/)/g, "$1")
     .replace(/\s*\bBh[A-Za-z]*_[\d.]*\*?/g, "")
     .replace(/(^|\n)\s*={3,}\s*/g, "$1")
+    .replace(/\s*_{4,}\s*/g, " ") // the editor's rules of underscores, as dividers
     .trim();
 
 /** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all. */
@@ -338,6 +339,8 @@ function fourComm() {
     const blocks4 = tei("sa_bhagavadgItA-4comm.xml").flatMap((b) => (b.kind === "p" && INLINE.test(b.text.slice(1))
         ? b.text.split(INLINE).map((text) => ({ kind: "p", text, attrs: b.attrs })) : [b]));
     for (const b of blocks4) {
+        // a paragraph that opens with the editor's "[*ENDNOTE]" is his note (on readings, sources), not commentary
+        if (/^\s*\[\*ENDNOTE\]/.test(blockText(b))) continue;
         let t = blockText(b).replace(/\[\*[^\]]*\]/g, "").trim() // editorial markers such as [*ENDNOTE]
             // two names in the file are mistyped, so their parts were taken for the commentator before them
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
