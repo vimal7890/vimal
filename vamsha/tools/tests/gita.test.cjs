@@ -1,5 +1,5 @@
 /* The Bhagavad Gītā reader: what is shown, what is remembered, the commentaries and their English. */
-const { suite } = require('./lib.cjs');
+const { suite, choose } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const B = V + 'gita/';
@@ -10,8 +10,10 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.goto(B + '2/47.html');
     let v = await vis();
     ok('default: the verse, its transliteration and Besant shown; every commentary hidden', v.sa && v.iast && v.besant && Object.entries(v).every(([k, on]) => on === ['sa', 'iast', 'besant'].includes(k)), JSON.stringify(v));
-    ok('the choices are open on a wide screen', await p.evaluate(() => document.querySelector('details.show').open));
-    await p.check('#show-ramanuja'); await p.uncheck('#show-besant');
+    ok('the choices are closed until pressed, on a wide screen too', await p.evaluate(() => !document.querySelector('details.show').open));
+    await p.click('.show summary'); await p.click('h1');
+    ok('a press elsewhere closes them', await p.evaluate(() => !document.querySelector('details.show').open));
+    await choose(p, 'ramanuja'); await choose(p, 'besant', false);
     v = await vis();
     ok('ticking and unticking shows and hides', v.ramanuja && !v.besant);
     await p.click('.verse-head a[rel="next"]'); await p.waitForURL(/2\/48\.html$/);
@@ -20,10 +22,12 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.keyboard.press('ArrowRight'); await p.waitForURL(/2\/49\.html$/);
     await p.keyboard.press('ArrowLeft'); await p.waitForURL(/2\/48\.html$/);
     ok('arrow keys step through the verses', /2\/48\.html$/.test(p.url()));
-    await p.selectOption('.jump select[name="c"]', '3'); await p.waitForURL(/3\/1\.html$/);
-    await p.selectOption('.jump select[name="v"]', '10'); await p.waitForURL(/3\/10\.html$/);
-    ok('the chapter and verse menus go where they say', /3\/10\.html$/.test(p.url()));
-    await p.check('#show-sankara'); await p.check('#show-sridhara');
+    await p.selectOption('.jump select', '10'); await p.waitForURL(/2\/10\.html$/);
+    ok('the verse menu goes where it says', /2\/10\.html$/.test(p.url()));
+    await p.click('.crumbs a:last-child'); await p.waitForURL(/2\/index\.html$/);
+    ok('the way up opens the chapter', /2\/index\.html$/.test(p.url()));
+    await p.goto(B + '3/10.html');
+    await choose(p, 'sankara'); await choose(p, 'sridhara');
     // chapter 13: Besant counts the extra verse as 13.1
     await p.goto(B + '13/2.html');
     const s132 = await p.evaluate(() => document.querySelector('[data-show="sankara"] .comm')?.textContent.slice(0, 40));
@@ -49,12 +53,12 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('on a phone the choices start folded', await q.evaluate(() => !document.querySelector('details.show').open));
     ok('no sideways scroll on a phone', await q.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     await p.goto(B + '2/11.html');
-    await p.check('#show-sankara-en');
+    await choose(p, 'sankara-en');
     const s = await p.evaluate(() => { const e = document.querySelector('[data-show="sankara-en"]'); return e && { shown: getComputedStyle(e).display !== 'none', paras: e.querySelectorAll('.comm-en p').length, after: e.previousElementSibling.getAttribute('data-show') }; });
     ok('ticking Śaṅkara in English shows it right after his Sanskrit, a paragraph for each', s && s.shown && s.paras === 2 && s.after === 'sankara', JSON.stringify(s));
-    await p.uncheck('#show-sankara-en');
+    await choose(p, 'sankara-en', false);
     ok('unticking hides it', await p.evaluate(() => getComputedStyle(document.querySelector('[data-show="sankara-en"]')).display === 'none'));
-    await p.check('#show-sankara-en');
+    await choose(p, 'sankara-en');
     await p.goto(B + '2/5.html');
     ok('on 2.5 the long passage on 2.1–10 points to 2.10', await p.evaluate(() => /see 2\.10/.test(document.querySelector('[data-show="sankara-en"]').textContent)));
     await p.goto(B + '2/10.html');
