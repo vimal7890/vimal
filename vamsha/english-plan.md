@@ -1,4 +1,4 @@
-# English for the texts, and the Jain and Sikh readers: what can be used
+# English for the texts: what can be used
 
 Vimal's instruction (21 December 2026): for each text find an English translation that already
 exists and may be used here; where there is none, translate it for the site. This is the
@@ -11,7 +11,7 @@ known when). Whether those may be used is Vimal's to decide; until then they are
 
 Ṛgveda (Griffith), Yoga Sūtra (Woods), Brahma Sūtra (Thibaut), Aṣṭāvakra Gītā (Richards),
 Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition); and before them the Gītā, the
-Upaniṣads, the Bhāgavata, the Dhammapada and most of the Pāli Canon.
+Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
@@ -67,38 +67,3 @@ Nārāyaṇīya, Gītagovinda (Arnold and Jones cannot be set against its verses
 Kirātārjunīya 4–18, Kumārasambhava 8.
 
 These come to about 117,000 verses, the great Purāṇas most of them. The short works come first.
-
-## Jain texts
-
-There is no single book. Mahāvīra's teaching was held in fourteen Pūrvas, now lost, and twelve
-Aṅgas, of which the twelfth, the Dṛṣṭivāda, is lost. The Śvetāmbaras keep 45 Āgamas (11 Aṅgas, 12
-Upāṅgas, 6 Chedasūtras, 4 Mūlasūtras, 10 Prakīrṇakas, 2 Cūlikās), in Ardhamāgadhī, written down at
-Valabhī in the fifth century; Sthānakavāsīs and Terāpanthīs accept 32. The Digambaras hold that the
-originals were lost, and go by the Ṣaṭkhaṇḍāgama, the Kasāyapāhuḍa and Kundakunda, in
-Śaurasenī. Both honour the Tattvārthasūtra, in Sanskrit. Commentaries come in layers: niryukti, bhāṣya,
-cūrṇi, ṭīkā.
-
-In this order:
-
-1. Tattvārthasūtra with Pūjyapāda's Sarvārthasiddhi (SARIT, CC BY-SA 4.0: what is made from it must be
-   shared on the same terms) and J. L. Jaini's English (1920, PD).
-2. Samayasāra and Kundakunda's other works, from Vijay K. Jain's editions marked non-copyright (not
-   those of 2022, nor the Samādhitantra).
-3. Uttarādhyayana: J. Charpentier's text of 1922, to be transcribed, with H. Jacobi's English (SBE 45).
-4. Kalpasūtra (Jacobi, SBE 22), Uvāsagadasāo (Hoernle), Gommaṭasāra (Jaini, 1927), Daśavaikālika.
-
-Not usable: GRETIL's Prakrit Āgamas (for reference only), the Āgamas of Jain Education International
-(in copyright). Vimal could write to both and ask.
-
-## Sikh texts
-
-1. The daily prayers (Nitnem), then 2. the whole Guru Granth Sahib: 1,430 aṅgs, 5,543 hymns, 60,555
-   lines, from Shabad OS's database, with a transliteration made by its `gurmukhi` package (MIT)
-   and the Farīdkoṭ Ṭīkā as the commentary. M. A. Macauliffe (1909, PD) has English for a
-   part; the rest is to be made. The modern translations in Shabad OS (Sant Singh Khalsa, Manmohan Singh and
-   others) are in copyright and must not be used.
-3. Vārs of Bhai Gurdas; Dasam Granth.
-
-Shown with respect: complete, nothing altered silently, cited by aṅg and line, the Rāgmālā kept with a
-neutral note, any English made for the site labelled as a help and not as scripture. It would be courteous to
-write to the SGPC first.

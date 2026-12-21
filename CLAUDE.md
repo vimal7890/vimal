@@ -60,12 +60,7 @@ for him.
   translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
   118 chapters and 6,072 numbered verses from GRETIL's Poona critical edition,
-  with star passages, in Sanskrit in IAST and Devanagari), the Dhammapada reader
-  (`vamsha/dhammapada/`, generated: all 423 Pāli verses in 26 vaggas, in IAST
-  and Devanagari), the Pāli Canon (`vamsha/pali/`, generated: all 36 books of
-  the Tipiṭaka from SuttaCentral, in English too for the discourses and the
-  Vinaya, with the Pāli commentaries; what is missing is in
-  `vamsha/pali-canon-plan.md`), the Rāmāyaṇa reader
+  with star passages, in Sanskrit in IAST and Devanagari), the Rāmāyaṇa reader
   (`vamsha/ramayana/`, generated:
   all seven kāṇḍas, 606 sargas and 18,761 verses from GRETIL's critical
   edition, in Sanskrit and transliteration; the English translation is to

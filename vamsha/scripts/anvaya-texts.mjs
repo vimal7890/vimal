@@ -44,10 +44,6 @@ export const TEXTS = {
             }),
         }));
     },
-    dhammapada: () => {
-        const en = read("dhammapada", "en.json").verses;
-        return read("dhammapada", "text.json").vaggas.map((g) => ({ part: String(g.n), verses: g.verses.map((v) => ({ id: v.id, l: v.l, en: en[v.v].join(" ") })) }));
-    },
     upanisad: () => ["isa", "katha", "prasna", "mandukya", "taittiriya", "aitareya", "chandogya", "brhadaranyaka", "svetasvatara"].flatMap((key) => {
         const en = read("upanisad", `${key}-en.json`).parts;
         return read("upanisad", `${key}.json`).parts.map((p) => ({ part: `${key}-${p.n}`, verses: p.verses.map((v) => ({ id: v.id, l: v.l, en: (en[p.n] || {})[v.id] })) }));

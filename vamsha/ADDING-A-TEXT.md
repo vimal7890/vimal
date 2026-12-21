@@ -6,11 +6,15 @@ to name them. "Add the Yoga Sūtras" means the whole list. Do not stop after the
 whether he also wants the rest, and do not offer layers one by one. This holds for a new
 work, for more of a work that is here in part, and for a text in any language.
 
+**Hindu texts and secular classics only.** On the same day he asked for every Buddhist, Jain
+and Sikh text to be taken off the site, "even the ones already done". Do not add one, or bring
+back those that were here, unless he asks for it.
+
 ## The layers
 
 | Layer | In `data/layers.json` | What it is |
 | --- | --- | --- |
-| The text | `original` | in its own script (Devanagari for Sanskrit, Prakrit and Pāli; Tamil script for Tamil) |
+| The text | `original` | in its own script (Devanagari for Sanskrit and Prakrit; Tamil script for Tamil) |
 | Transliteration | `translit` | IAST, or the usual scheme for the language (ISO 15919 for Tamil) |
 | Anvaya | `anvaya` | every word in prose order, sandhi undone, with its meaning |
 | English | `english` | a translation of every verse |
@@ -35,10 +39,10 @@ unaccounted for, a new work in `data/texts/catalogue.json` included. Never mark 
 Settle the licence of each source before importing it, and record it in
 `attributions.html`, with what was left out and why.
 
-- **The text**: an e-text with an open licence (GRETIL's CC BY-NC-SA, SuttaCentral) or a
+- **The text**: an e-text with an open licence (GRETIL's CC BY-NC-SA) or a
   public-domain edition. The age of the work does not free a modern e-text or edition.
 - **English and commentaries in English**: a good public-domain or CC0 translation set
-  against the same numbering if there is one (Besant, Sujato). Otherwise translate it for
+  against the same numbering if there is one (Besant, Griffith). Otherwise translate it for
   the site from the original, without consulting published translations, and label it as made by
   Claude and not checked by a scholar, as the other readers do.
 - **Anvaya**: always written for the site. A published word-by-word translation is its
@@ -52,7 +56,7 @@ Settle the licence of each source before importing it, and record it in
 Use the tradition's own name in the reader's heading and in "Choose what to show", with
 "(word by word)" after it:
 
-- Sanskrit, Pāli: **Anvaya**.
+- Sanskrit: **Anvaya**.
 - Prakrit: **Anvaya**, and give the Sanskrit **chāyā** (the same words in Sanskrit) with it
   where the text has one that may be used or one can be made.
 - Tamil: **Patavurai** (பதவுரை).
@@ -81,8 +85,8 @@ Use the tradition's own name in the reader's heading and in "Choose what to show
 5. **Anvaya**: written to `tools/translation/STYLE-anvaya.md`, a file per chapter:
    `data/texts/anvaya/<key>/<chapter id>.txt` for a work in the catalogue, otherwise
    `data/<text>/anvaya/<part>.txt`, with the text added to `scripts/anvaya-texts.mjs`.
-   Check each part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit and
-   Pāli; for another language extend its sound classes first, and try them on verses with a
+   Check each part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit;
+   for another language extend its sound classes first, and try them on verses with a
    word taken out.
 6. **Commentaries**: in the original, then in English to `STYLE-commentaries.md`. Notes on
    doubtful places to `STYLE-notes.md`.
