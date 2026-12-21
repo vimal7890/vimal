@@ -13,7 +13,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "data", "gita", f
 /* The commentaries, in the order the options panel lists them. The Sanskrit texts are
  * GRETIL's (CC BY-NC-SA 4.0); see attributions.html. */
 export const COMMENTARIES = [
-    { key: "sankara", name: "Śaṅkara", work: "Gītābhāṣya", school: "Advaita", gretil: "sa_bhagavadgItA-comm.xml", input: "Gaudiya Grantha Mandira", note: "the commentary ascribed to Śaṅkara; GRETIL's text covers chapters 1–17" },
+    { key: "sankara", name: "Śaṅkara", work: "Gītābhāṣya", school: "Advaita", gretil: "sa_bhagavadgItA-comm.xml", input: "Gaudiya Grantha Mandira", note: "the commentary ascribed to Śaṅkara; GRETIL's text covers chapters 1–17, and chapter 18 is transcribed from the 1910 Srirangam edition" },
     { key: "ramanuja", name: "Rāmānuja", work: "Gītābhāṣya", school: "Viśiṣṭādvaita", gretil: "sa_rAmAnuja-bhagavadgItAbhASya.xml", input: "Sadanori Ishitobi" },
     { key: "sridhara", name: "Śrīdhara Svāmī", work: "Subodhinī", school: "", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
     { key: "madhusudana", name: "Madhusūdana Sarasvatī", work: "Gūḍhārthadīpikā", school: "Advaita", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira", note: "missing from GRETIL's text for most of chapters 1 and 18" },
@@ -58,6 +58,8 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const chant = read("chant.json");
     const chantFile = (f) => `https://archive.org/download/${chant.item}/${encodeURIComponent(f)}`;
     const comm = Object.fromEntries(COMMENTARIES.map((c) => [c.key, read(`${c.key}.json`)]));
+    // Śaṅkara on chapter 18, which GRETIL lacks: transcribed from the 1910 Srirangam edition (see sankara-18.json)
+    for (const [id, rec] of Object.entries(read("sankara-18.json").passages)) comm.sankara[id] = rec;
     const counts = chapters.map((c) => c.verses.length);
     const pages = {};
 
@@ -151,19 +153,21 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 const rec = comm[cm.key][id];
                 let inner;
                 if (!rec) {
-                    const why = cm.key === "sankara" && c === 18 ? "GRETIL's text of this commentary ends with chapter 17." : "No comment on this verse in GRETIL's text.";
+                    const why = "No comment on this verse in GRETIL's text.";
                     inner = `<p class="none">${why}</p>`;
                 } else if (rec.to - rec.from + 1 > 8 && v !== rec.to) {
                     inner = `<p class="none">${cm.name} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`;
                 } else {
                     inner = (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "")
-                        + `<div class="comm" lang="sa">\n${paras(rec.text)}\n</div>`;
+                        + `<div class="comm" lang="sa">\n${rec.deva ? rec.deva.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("\n") : paras(rec.text)}\n</div>`;
                 }
                 blocks.push([
                     `<section class="text" data-show="${cm.key}" aria-labelledby="h-${cm.key}">`,
                     `    <h2 id="h-${cm.key}">${esc(cm.name)} <span class="by">${esc(cm.work)}</span></h2>`,
                     inner,
-                    `    <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>`,
+                    rec && rec.src
+                        ? `    <p class="lic">Sanskrit transcribed for this site by Claude, an AI model, from the page images of <i>The Works of Sri Sankaracharya</i>, vol. 12 (Srirangam, 1910), public domain${rec.src.includes("poona1929") ? "; part of this passage, missing from that copy, is from the Poona edition of 1929" : ""}. Not checked by a scholar. Shown in Devanagari. <a href="../../attributions.html#sankara-18">About this text</a>.</p>`
+                        : `    <p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/${cm.gretil}">GRETIL</a>, input by ${esc(cm.input)}; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari.</p>`,
                     `</section>`,
                 ].join("\n"));
                 // the commentary in English, right after its Sanskrit, by the same rules for long passages
