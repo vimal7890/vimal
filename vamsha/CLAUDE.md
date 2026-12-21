@@ -21,6 +21,7 @@ Run from the repository root:
 node vamsha/scripts/build.mjs           # check the data, regenerate the generated blocks and vamsha/sitemap.xml
 node vamsha/scripts/build.mjs --check   # exit 1 if the data is inconsistent or any page is out of date (CI)
 python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees' details panel needs http, not file://)
+node vamsha/tools/tests/run.cjs         # browser tests, about a minute (needs Playwright); name suites to run only those
 ```
 
 Run the build after any change to `data/` or to anything between marker
@@ -48,7 +49,9 @@ node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/hariva
 
 As for the rest of vimal.my: see Publishing in the repository's root
 CLAUDE.md. CI runs this site's build check and its link check, fragments
-included.
+included, and the browser tests (non-blocking for now, but read a red run).
+Run the suites a change touches before publishing it, and when a change means
+the site should behave differently, change the test in the same commit.
 
 ## Layout
 
@@ -198,6 +201,14 @@ included.
   also shows results as you type. A number (2.47) finds its verse,
   `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, and `HV 1.1` finds a verse
   of the Harivaṃśa.
+- `tools/`: not part of any page (`tools/README.md` explains each).
+  `tools/translation/`: the style guides the English was made to, `input.mjs`
+  (a translator's input from the site's Sanskrit) and `check.mjs` (checks the
+  result before a merge script takes it). `tools/sankara-18/`: the
+  transcription behind Śaṅkara's chapter 18; `assemble.mjs` rebuilds it and
+  fails if `data/gita/sankara-18.json` differs, so mend a reading in the
+  transcription or `corrections.json`, never in the data. `tools/tests/`: the
+  browser tests, one `<name>.test.cjs` per part of the site, on `lib.cjs`.
 - `site.css`: tokens (plain black on white, gold borders on the boxes),
   and every component. On screens up to 640px the trees become indented
   outlines instead of wide charts. Controls share one look: fields are an

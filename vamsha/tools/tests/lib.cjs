@@ -1,0 +1,44 @@
+/* What every suite here shares. A suite is suite(async ({ browser, ok, watch, V }) => …):
+ *   V      the address of /vamsha/ (from BASE, which run.cjs sets)
+ *   ok     ok(name, condition, detail): one check; a failed one prints its detail
+ *   watch  watch(page or context): keeps requests on this machine and collects script errors
+ * The process ends with 1 if a check failed or the suite broke off. */
+const { chromium } = require('playwright');
+const { start } = require('./serve.cjs');
+
+exports.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+exports.suite = async (run, launch = {}) => {
+    const server = process.env.BASE ? null : await start();
+    const BASE = process.env.BASE || server.url;
+    let passed = 0, failed = 0;
+    const ok = (name, cond, detail = '') => {
+        if (cond) { passed++; if (process.env.VERBOSE) console.log(`  ok    ${name}`); return; }
+        failed++;
+        console.log(`  FAIL  ${name}${detail ? `\n        ${detail}` : ''}`);
+    };
+    const watch = async (target) => {
+        const errors = [];
+        // the font's CDN and the Internet Archive's recordings are left out: the tests must not hang on them
+        await target.route((url) => url.origin !== new URL(BASE).origin, (r) => r.abort());
+        const listen = (page) => {
+            page.on('pageerror', (e) => errors.push(e.message));
+            page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
+        };
+        if (target.pages) target.on('page', listen); else listen(target);
+        return errors;
+    };
+    let browser;
+    try {
+        browser = await chromium.launch(launch);
+        await run({ browser, ok, watch, BASE, V: `${BASE}/vamsha/` });
+    } catch (e) {
+        failed++;
+        console.log(`  BROKE OFF  ${e.stack || e}`);
+    } finally {
+        if (browser) await browser.close();
+        if (server) server.stop();
+    }
+    console.log(`  ${passed} passed, ${failed} failed`);
+    process.exitCode = failed ? 1 : 0;
+};
