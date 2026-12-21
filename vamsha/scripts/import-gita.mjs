@@ -178,7 +178,7 @@ const blockText = (b) => (b.kind === "lg" ? b.lines.join("\n") : b.text);
 const NOISE = /^(=+|bhagavat-śaṅkarācārya-kṛta-bhāṣyam|upodghāṭaḥ|oṃ)$/i;
 // not text: a printed ornament (Śaṅkara, chapter 5), the editor's English chapter headings
 // ("Bhagavadgita 3") and one English note in the file of four commentaries
-const APPARATUS = /^(-?\s*o\)O\(o\s*-?|Bhagavadgita \d+|Only found in Manu\..*)$/;
+const APPARATUS = /^(-?\s*o\)O\(o\s*-?|Bhagavadgita \d+|Only found in Manu\..*|_{5,}|Verses ?\d+(-\d+)?|All the verses quoted here are found in .*)$/;
 // "atha … prathamo 'dhyāyaḥ" and "iti … 'dhyāyaḥ": the a of adhyāyaḥ is often elided
 // a short chapter heading, such as "tṛtīyo 'dhyāyaḥ śaṅkara-bhāṣyam" or "atha caturtho 'dhyāyaḥ (…)"
 const isHeading = (t) => t.length < 100 && /^(atha\s+)?\S+\s+'?dhyāyaḥ/i.test(t.trim());
@@ -341,8 +341,9 @@ function fourComm() {
             .replace(/^ṃadhusūdanaḥ\s*:/, "madhusūdanaḥ:").replace(/^vīśvāṇaṭḥaḥ\s*:/, "viśvanāthaḥ:");
         if (b.kind === "lg") b.lines = b.lines.map((l) => l.replace(/\[\*[^\]]*\]/g, "").trim()).filter(Boolean);
         if (!t) continue;
-        // "BhG 8.11" opens a verse group; once (8.11) the verse itself is inside that paragraph
-        const gm = b.kind === "p" && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?(?:\s+([\s\S]*))?$/);
+        // "BhG 8.11" opens a verse group; once (8.11) the verse itself is inside that paragraph,
+        // and once (13.34) the heading is the first line of the verse's own <lg>
+        const gm = (b.kind === "p" || (b.kind === "lg" && /^BhG \d+\.\d+(?:-\d+)?$/.test(b.lines[0]))) && t.match(/^BhG (\d+)\.(\d+)(?:-(\d+))?(?:\s+([\s\S]*))?$/);
         if (gm) {
             flush();
             const c = +gm[1], v1 = +gm[2], v2 = gm[3] ? +gm[3] : v1;
