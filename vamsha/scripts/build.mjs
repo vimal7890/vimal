@@ -85,63 +85,28 @@ const PAGES = {
     },
 };
 
+/** The texts with a reader of their own hang under All Texts, one press from any page;
+ *  that page lists them too, and they are the home page's cards, for a phone, which has
+ *  no pointer to hover. Attributions is
+ *  linked from the home page and from every text's own credits. */
 const NAV = [
+    { href: "works.html", label: "Corpus" },
     {
-        href: "works.html",
-        label: "Corpus",
+        href: "texts/index.html",
+        label: "All Texts",
         children: [
-            {
-                label: "Hinduism",
-                href: "works.html#hinduism",
-                children: [
-                    { href: "works.html#s-shruti", label: "Śruti" },
-                    { href: "works.html#s-vedanga", label: "Vedāṅga" },
-                    { href: "works.html#s-itihasa", label: "Itihāsa" },
-                    { href: "works.html#s-purana", label: "Purāṇa" },
-                    { href: "works.html#s-dharmashastra", label: "Dharmaśāstra" },
-                    { href: "works.html#s-darshana", label: "Darśana" },
-                    { href: "works.html#s-agama", label: "Āgama" },
-                    { href: "works.html#s-stotra", label: "Stotra" },
-                    { href: "works.html#s-tamil", label: "In Tamil" },
-                ],
-            },
-            {
-                label: "Buddhism",
-                href: "works.html#s-buddhism",
-                children: [
-                    { href: "dhammapada/index.html", label: "Dhammapada" },
-                ],
-            },
-            { label: "Jainism", empty: true },
-            {
-                label: "Political texts",
-                href: "works.html#s-political",
-                children: [
-                    { href: "works.html#arthashastra", label: "Arthaśāstra" },
-                ],
-            },
-            { label: "Sikhism", empty: true },
-            {
-                label: "Ancient Indian texts",
-                href: "works.html#s-ancient",
-                children: [
-                    { href: "works.html#s-kavya", label: "Kāvya" },
-                    { href: "works.html#kama-sutra", label: "Kāma Sūtra" },
-                    { href: "works.html#gaha-sattasai", label: "Gāhā Sattasaī" },
-                ],
-            },
+            { href: "rigveda/index.html", label: "Ṛgveda" },
+            { href: "upanisad/index.html", label: "Upaniṣads" },
+            { href: "gita/index.html", label: "Bhagavad Gītā" },
+            { href: "ramayana/index.html", label: "Rāmāyaṇa" },
+            { href: "harivamsha/index.html", label: "Harivaṃśa" },
+            { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
+            { href: "dhammapada/index.html", label: "Dhammapada" },
         ],
     },
-    { href: "texts/index.html", label: "All Texts" },
-    { href: "rigveda/index.html", label: "Ṛgveda" },
-    { href: "gita/index.html", label: "Bhagavad Gītā" },
-    { href: "bhagavata/index.html", label: "Bhāgavata Purāṇa" },
-    { href: "ramayana/index.html", label: "Rāmāyaṇa" },
-    { href: "upanisad/index.html", label: "Upaniṣads" },
     { href: "family-trees.html", label: "Family Trees" },
     { href: "people.html", label: "Directory" },
-    { href: "kali-yuga.html", label: "Kali Yuga Tracker" },
-    { href: "attributions.html", label: "Attributions" },
+    { href: "kali-yuga.html", label: "Kali Yuga" },
 ];
 
 /* How citations are written in the data, and how they read on the page. */
@@ -590,24 +555,11 @@ function seoLines(file, title = PAGES[file].title, description = PAGES[file].des
 
 function headerLines(file, current = PAGES[file] && PAGES[file].nav) {
     const up = upFrom(file);
-    const navItem = (n) => {
-        if (!n.children) {
-            return `<li><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""}>${n.label}</a></li>`;
-        }
-        const submenu = n.children.map((child) => {
-            if (child.empty) {
-                return `<li><span class="menu-empty">${child.label}</span></li>`;
-            }
-            if (child.children) {
-                const nested = child.children.map((item) =>
-                    `<li><a href="${up}${item.href}">${item.label}</a></li>`
-                ).join("");
-                return `<li class="menu-flyout"><a href="${up}${child.href}">${child.label}<span class="menu-arrow" aria-hidden="true">›</span></a><ul>${nested}</ul></li>`;
-            }
-            return `<li><a href="${up}${child.href}">${child.label}</a></li>`;
-        }).join("");
-        return `<li class="menu-dropdown"><a href="${up}${n.href}"${n.href === current ? ` aria-current="page"` : ""} aria-haspopup="true">${n.label}</a><ul class="menu-submenu">${submenu}</ul></li>`;
-    };
+    const mark = (n) => (n.href === current ? ` aria-current="page"` : (n.children || []).some((c) => c.href === current) ? ` aria-current="true"` : "");
+    const navItem = (n) => n.children
+        ? `<li class="menu-dropdown"><a href="${up}${n.href}"${mark(n)}>${n.label}</a><ul class="menu-submenu">${n.children.map((c) => `<li>${navLink(c)}</li>`).join("")}</ul></li>`
+        : `<li>${navLink(n)}</li>`;
+    const navLink = (n) => `<a href="${up}${n.href}"${mark(n)}>${n.label}</a>`;
     return [
         `<header class="top">`,
         `    <a class="brand" href="${up}index.html"${file === "index.html" ? ` aria-current="page"` : ""}><span class="brand-en">${SITE_NAME}</span></a>`,
@@ -652,8 +604,6 @@ function personPage(id, order) {
     for (const par of [...r.fathers, ...r.mothers, ...r.legal]) for (const c of R(par).children) if (c !== id) sibs.add(c);
     const rows = [];
     const add = (dt, html) => { if (html) rows.push(`<dt>${dt}</dt><dd>${html}</dd>`); };
-    if (p.kind !== "group") add("Sanskrit", `<span lang="sa">${esc(p.sa)}</span>`);
-    add("Also called", (p.aka || []).map(esc).join(", "));
     add("Parents", parentsLine(id, up));
     add("Married", [...r.spouses].map(link).join(", "));
     add("Children", [...r.children].map(link).join(", "));
@@ -675,7 +625,7 @@ function personPage(id, order) {
     const allSrc = [...new Set([...(p.src || []), ...(life.life || []).flatMap((x) => x.src), ...(life.abode || []).flatMap((x) => x.src)])];
     const sources = `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>${allSrc.map((c) => `<li>${citeHTML(c, up)}</li>`).join("")}</ul><p class="src-note">How the sources are cited: <a href="${up}people.html#sources">the directory's sources</a>.</p></section>`;
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
-    const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}<a class="up" href="${up}people.html">Directory</a>${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
+    const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
     const title = `${p.en} · Indology 101`;
     const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
@@ -693,7 +643,7 @@ function personPage(id, order) {
         `<body>`,
         ind(headerLines(file, "people.html"), 4),
         `<main class="page person">`,
-        `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}people.html">Directory</a> › ${esc(p.en)}</nav>`,
+        `<nav class="crumbs" aria-label="Breadcrumb"><a href="${up}people.html">Directory</a></nav>`,
         // the name first, then (in the markup) the infobox, so on a phone the picture and
         // facts come straight after the name; on a wide screen the infobox sits on the right
         `<header class="person-head">`,
@@ -701,10 +651,7 @@ function personPage(id, order) {
         p.aka?.length ? `<p class="aka">Also called ${plural(p.aka.map(esc), "or")}</p>` : "",
         `</header>`,
         `<div class="person-grid">`,
-        `<aside class="infobox" aria-label="At a glance">`,
-        img,
-        `<dl>${rows.join("")}</dl>`,
-        `</aside>`,
+        img || rows.length ? `<aside class="infobox" aria-label="At a glance">${img}${rows.length ? `<dl>${rows.join("")}</dl>` : ""}</aside>` : "",
         `<article class="person-main">`,
         p.note ? `<p class="lead">${esc(p.note)}</p>` : "",
         lifeHTML,

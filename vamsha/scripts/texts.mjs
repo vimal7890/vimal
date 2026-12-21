@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { crumbs, readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,19 +78,6 @@ const numbered = (v) => (/^[1-9][\d.]*$/.test(v.v) ? ` ॥ ${devNum(v.v)} ॥` :
 const sanskrit = (v) => v.l.map((l, i) => deva(l) + (i < v.l.length - 1 ? " ।" : numbered(v)));
 const roman = (v) => v.l.map((l, i) => l + (i < v.l.length - 1 ? " |" : " ||"));
 
-/* The chapters for the page's menu, short: a run of numbers under one prefix is
-   "1-1~24", any other chapter "id=label". */
-function chapterRuns(w) {
-    const out = [];
-    let run = null;
-    for (const c of w.chapters) {
-        const m = /^((?:\d+-)*)(\d+)$/.exec(c.id);
-        if (m && run && run.p === m[1] && +m[2] === run.b + 1) { run.b++; continue; }
-        if (m) { run = { p: m[1], a: +m[2], b: +m[2] }; out.push(run); } else { run = null; out.push(`${c.id}=${chRef(w, c)}`); }
-    }
-    return out.map((r) => (typeof r === "string" ? r : `${r.p}${r.a}~${r.b}`)).join("|");
-}
-
 export function textsPages({ esc, seoLines, headerLines }) {
     const { shelves, works } = loadTexts();
     const pages = {};
@@ -106,7 +94,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
             `<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `<link rel="stylesheet" href="${up}site.css">`,
             ...seoLines(file, title, description),
-            `<script src="${up}texts.js" defer></script>`,
+            `<script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ...headerLines(file, "texts/index.html").map((l) => l.trim()),
@@ -119,24 +107,14 @@ export function textsPages({ esc, seoLines, headerLines }) {
 
     const saCredit = (w) => `Sanskrit e-text from <a href="${GRETIL}${w.file}.xml">GRETIL</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.${w.terms ? ` ${esc(w.terms)}` : ""} <a href="../../attributions.html#text-${w.key}">About this text</a>.`;
     const enCredit = (w) => w.english ? esc(w.english) : `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit.`;
-    const showPanel = (w, en) => [
-        `<details class="show">`,
-        `<summary>Choose what to show</summary>`,
-        `<div class="show-form" role="group" aria-label="What to show">`,
-        `<fieldset>`,
-        `<legend>Each ${esc(w.unit || "verse")}</legend>`,
-        `<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>`,
-        `<label><input type="checkbox" id="show-iast" checked> Transliteration</label>`,
-        ...(en ? [`<label><input type="checkbox" id="show-en" checked> English translation</label>`] : []),
-        `</fieldset>`,
-        `</div>`,
-        `</details>`,
-    ].join("\n");
+    const show = (w, en) => [[`Each ${esc(w.unit || "verse")}`, [
+        { key: "sa", label: "Sanskrit", on: true },
+        { key: "iast", label: "Transliteration", on: true },
+        ...(en ? [{ key: "en", label: "English translation", on: true }] : []),
+    ]]];
     const about = (w) => `${esc(w.about)}${w.partial ? ` ${esc(w.partial)}` : ""}`;
 
     for (const w of works) {
-        const runs = w.single ? "" : esc(chapterRuns(w));
-
         /* ---- the reading pages ---- */
         w.chapters.forEach((c, i) => {
             const file = fileOf(w, c);
@@ -150,29 +128,24 @@ export function textsPages({ esc, seoLines, headerLines }) {
             const what = w.single ? "" : `${chLabel(w, c)}: `;
             const numeric = /^[\d.]+$/.test(c.ref);
             const body = `<main class="page reader tx-chapter">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › ${w.single ? esc(w.en) : `<a href="index.html">${esc(w.en)}</a> › ${esc(chLabel(w, c))}`}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel(w, c.en)}
-<div class="jump" role="group"${w.single ? "" : ` data-chapters="${runs}" data-here="${c.id}"`} aria-label="Go to a ${w.single ? "" : `${esc(lower(w.ch))} or `}${esc(w.unit || "verse")}" hidden>
-${w.single ? "" : `<label>${esc(w.ch)} <select name="c"></select></label>\n`}<label>${esc((w.unit || "verse").replace(/^./, (x) => x.toUpperCase()))} <select name="v"></select></label>
-</div>
-</aside>
+${readerBar({
+                up: [["../index.html", "All Texts"], ...(w.single ? [] : [["index.html", esc(w.en)]])],
+                key: "vamsha-texts-show",
+                groups: show(w, c.en),
+                jump: "",
+                label: esc((w.unit || "verse").replace(/^./, (x) => x.toUpperCase())),
+            })}
 <article class="reader-main">
-<header class="verse-head">
-${prev ? `<a class="prev" rel="prev" href="${prev.id}.html">← ${esc(chRef(w, prev))}</a>` : `<span class="prev"></span>`}
 <h1>${w.single ? esc(w.en) : `${esc(w.en)} <span class="ref">${esc(chRef(w, c))}</span>`} <span class="ref-sa" lang="sa">${w.single ? w.sa : numeric ? devNum(c.ref) : ""}</span></h1>
-${next ? `<a class="next" rel="next" href="${next.id}.html">${esc(chRef(w, next))} →</a>` : `<span class="next"></span>`}
-</header>
 ${w.single ? `<p class="lede">${about(w)}</p>\n` : ""}<p class="ch-sub">${c.title ? `<i lang="sa-Latn">${esc(c.title)}</i>. ` : ""}${esc(what)}${unit(w, c.verses.length)}.${c.en ? "" : " The English translation has not been made yet."}</p>
 ${c.notes ? `<p class="ch-notes">${esc(c.notes.join(" "))}</p>\n` : ""}<div class="bverses${c.en ? "" : " no-en"}">
 ${verses}
 </div>
-<footer class="bhp-credits">
+${prev || next ? `<nav class="pager" aria-label="Before and after">${prev ? `<a class="prev" rel="prev" href="${prev.id}.html">← ${esc(chRef(w, prev))}</a>` : `<span></span>`}${next ? `<a class="next" rel="next" href="${next.id}.html">${esc(chRef(w, next))} →</a>` : `<span></span>`}</nav>
+` : ""}<footer class="bhp-credits">
 <p class="lic">${saCredit(w)}</p>
 ${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}</footer>
 </article>
-</div>
 </main>`;
             pages[file] = page(file, {
                 title: `${title} · Indology 101`,
@@ -204,7 +177,7 @@ ${p.list.map(item).join("\n")}
             title: `${w.en} · Indology 101`,
             description: `${w.en}, ${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${w.done ? " with an English translation" : ""}. ${w.about}`,
             body: `<main class="page chapter-page tx-contents">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › ${esc(w.en)}</nav>
+${crumbs([["../index.html", "All Texts"]])}
 <header>
 <h1>${esc(w.en)} <span class="name-sa" lang="sa">${w.sa}</span></h1>
 <p class="lede">${about(w)}</p>

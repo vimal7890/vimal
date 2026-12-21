@@ -2,7 +2,7 @@
    choices, the menus and their place in search. */
 const fs = require('fs');
 const path = require('path');
-const { suite } = require('./lib.cjs');
+const { suite, choose } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const { works } = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/texts/catalogue.json'), 'utf8'));
@@ -26,18 +26,20 @@ suite(async ({ browser, ok, watch, V }) => {
 
     await p.goto(V + 'texts/manusmriti/1.html');
     ok('Manu 1.1 is there in both scripts', await p.evaluate(() => /^manum ekāgram/.test(document.querySelector('#v1 .iast').textContent) && /^मनुमेकाग्रमासीनम/.test(document.querySelector('#v1 .sloka').textContent)));
-    ok('the chapter menu has 12 chapters, the verse menu every verse', await p.evaluate(() => document.querySelectorAll('.jump select')[0].length === 12 && document.querySelectorAll('.jump select')[1].length === document.querySelectorAll('.bv').length + 1));
-    await p.uncheck('#show-iast'); await p.reload();
+    ok('the verse menu has every verse', await p.evaluate(() => document.querySelector('.jump select').length === document.querySelectorAll('.bv').length + 1));
+    await choose(p, 'iast', false); await p.reload();
     ok('what is unticked stays hidden after a reload', await p.evaluate(() => getComputedStyle(document.querySelector('#v1 .iast')).display === 'none'));
-    await p.check('#show-iast');
-    await p.selectOption('.jump select[name="c"]', '8'); await p.waitForURL(/manusmriti\/8\.html/);
-    await p.selectOption('.jump select[name="v"]', 'v20');
-    ok('the menus go to a chapter and a verse', /8\.html#v20$/.test(p.url()), p.url());
+    await choose(p, 'iast');
+    await p.click('.crumbs a:last-child'); await p.waitForURL(/manusmriti\/index\.html/);
+    ok('the way up from a chapter is the work, with its 12 chapters', await p.locator('.verse-list li').count() === 12);
+    await p.click('.verse-list a[href="8.html"]'); await p.waitForURL(/manusmriti\/8\.html/);
+    await p.selectOption('.jump select', 'v20');
+    ok('the menu goes to a verse', /8\.html#v20$/.test(p.url()), p.url());
     await p.evaluate(() => document.activeElement.blur());
     await p.keyboard.press('ArrowRight'); await p.waitForURL(/manusmriti\/9\.html/);
     ok('the right arrow goes to the next chapter', true);
     await p.goto(V + 'texts/vishnu-purana/2-1.html');
-    ok('a chapter of a second book is picked in its menu', await p.evaluate(() => document.querySelector('.jump select[name="c"]').selectedOptions[0].textContent === '2.1'));
+    ok('the first chapter of a second book follows the last of the first', await p.evaluate(() => /^← 1\.\d+$/.test(document.querySelector('.pager a[rel="prev"]').textContent) && document.querySelector('.pager a[rel="next"]').textContent === '2.2 →'));
 
     for (const [q, to] of [['yoga sutra 1.2', 'texts/yoga-sutra/1.html#v2'], ['agni purana 12.3', 'texts/agni-purana/12.html#v3'], ['vishnu purana 1.2.3', 'texts/vishnu-purana/1-2.html#v3'], ['samkhya karika 5', 'texts/samkhya-karika/index.html#v5']]) {
         await p.goto(V + 'texts/index.html');

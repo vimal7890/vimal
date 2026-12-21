@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bhagavataNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari } from "./translit.mjs";
+import { crumbs, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "bhagavata");
@@ -66,7 +67,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}bhagavata.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "bhagavata/index.html"), 4),
@@ -82,24 +83,12 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
     const listen = (b, c, up) => {
         const a = audio.chapters[`${b}.${c}`];
         if (!a) return "";
-        return `<section class="listen" aria-labelledby="h-listen">
-<h2 id="h-listen">Listen</h2>
-<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).</p>
+        return `<details class="listen">
+<summary>Listen <span class="by">chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)})</span></summary>
 <audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
-</section>`;
+</details>`;
     };
-    const showPanel = () => [
-        `<details class="show">`,
-        `    <summary>Choose what to show</summary>`,
-        `    <div class="show-form" role="group" aria-label="What to show">`,
-        `        <fieldset>`,
-        `            <legend>Each verse</legend>`,
-        ...BHP_SHOW.map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
-        `        </fieldset>`,
-        `    </div>`,
-        `</details>`,
-    ].join("\n");
     const counts = books.map((bk) => bk.chapters.map((ch) => ch.verses.map((v) => `${v.id}:${v.v}`).join(" ")));
 
     /* ---- chapter pages ---- */
@@ -145,34 +134,26 @@ ${noted.map((vs) => `<li id="note-${vs.id}"><a href="#${vs.id}">${b}.${c}.${esc(
         const first = ch.verses[0];
         const firstEn = en && en[first.id] && en[first.id].en;
         const body = `<main class="page reader bhp-chapter">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhāgavata Purāṇa</a> › <a href="index.html">Book ${b}</a> › Chapter ${c}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel()}
-<div class="jump" role="group" data-books="${books.map((bk) => bk.chapters.length).join(",")}" data-book="${b}" data-chapter="${c}" data-verses="${esc(counts[b - 1][c - 1])}" aria-label="Go to a book, chapter or verse" hidden>
-    <label>Book <select name="b"></select></label>
-    <label>Chapter <select name="c"></select></label>
-    <label>Verse <select name="v"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["../index.html", "Bhāgavata Purāṇa"], ["index.html", `Book ${b}`]],
+            key: "vamsha-bhagavata-show",
+            groups: [["Each verse", BHP_SHOW]],
+            jump: `data-verses="${esc(counts[b - 1][c - 1])}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Bhāgavata Purāṇa <span class="ref">${b}.${c}</span> <span class="ref-sa" lang="sa">${devNum(b)}.${devNum(c)}</span></h1>
-${nextA}
-</header>
-<p class="ch-sub">Book ${b}, chapter ${c}: ${ch.verses.length} verses.${en ? "" : " The English translation of this chapter has not been made yet."}</p>
+<p class="ch-sub">${ch.verses.length} verses.${en ? "" : " The English translation of this chapter has not been made yet."}</p>
 ${listen(b, c, up)}
 ${notes}
 <div class="bverses${en ? "" : " no-en"}">
 ${verses}
 </div>
-${textNotes}<footer class="bhp-credits">
+${textNotes}<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
+<footer class="bhp-credits">
 <p class="lic">${saCredit}</p>
 ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
 </footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
             title: `Bhāgavata Purāṇa ${b}.${c} · Indology 101`,
@@ -196,13 +177,13 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
         const prevB = b > 1 ? `<a class="prev" rel="prev" href="../${b - 1}/index.html">← Book ${b - 1}</a>` : `<span class="prev"></span>`;
         const nextB = b < 12 ? `<a class="next" rel="next" href="../${b + 1}/index.html">Book ${b + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page bhp-book">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhāgavata Purāṇa</a> › Book ${b}</nav>
+${crumbs([["../index.html", "Bhāgavata Purāṇa"]])}
 <h1>Book ${b}: ${esc(BOOK_EN[b - 1])} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
 <p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}</p>
-<nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 <ol class="verse-list">
 ${items}
 </ol>
+<nav class="pager" aria-label="Books">${prevB}${nextB}</nav>
 </main>`;
         pages[file] = page(file, {
             title: `Bhāgavata Purāṇa, book ${b} · Indology 101`,
