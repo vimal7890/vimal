@@ -13,6 +13,9 @@ commentaries) followed these guides:
 - `PROMPT-commentaries.txt`: what each translator was asked; `__KEY__` and the like
   stand for the commentary and the passages, `WORK` for a working folder.
 
+- `STYLE-notes.md`: how the "Notes on the text" are written; `notes-check.mjs` checks a
+  draft of them, and with `--show` prints any passage's Sanskrit beside its English.
+
 To translate or redo a part, from the repository root:
 
 ```bash

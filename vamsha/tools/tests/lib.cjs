@@ -6,6 +6,13 @@
 const { chromium } = require('playwright');
 const { start } = require('./serve.cjs');
 
+/** Ticks (or unticks) a text in a reader's "Choose what to show", which is closed until pressed. */
+exports.choose = async (page, id, on = true) => {
+    if (!await page.evaluate(() => document.querySelector('details.show').open)) await page.click('.show summary');
+    await page.setChecked(`#show-${id}`, on);
+    await page.keyboard.press('Escape');
+};
+
 exports.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 exports.suite = async (run, launch = {}) => {

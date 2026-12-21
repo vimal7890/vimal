@@ -16,35 +16,31 @@
     <meta property="og:url" content="https://vimal.my/vamsha/gita/3/3">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffffff">
-    <script src="../../gita.js" defer></script>
+    <script src="../../reader.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
         <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li class="menu-flyout"><a href="../../works.html#s-buddhism">Buddhism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../dhammapada/index.html">Dhammapada</a></li></ul></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
-                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
-                <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
-                <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
-                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
-                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
+                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../texts/index.html" aria-current="true">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li><li><a href="../../dhammapada/index.html">Dhammapada</a></li></ul></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
-                <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
-                <li><a href="../../attributions.html">Attributions</a></li>
+                <li><a href="../../kali-yuga.html">Kali Yuga</a></li>
                 <li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
             </ul>
         </nav>
     </header>
     <script src="../../search.js" defer></script>
 <main class="page reader">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter 3: Karmayoga</a> › Verse 3</nav>
-<div class="reader-grid">
-<aside class="reader-side">
+<div class="reader-bar">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter 3</a></nav>
+<div class="reader-tools">
+<div class="jump" data-count="43" data-verse="3" hidden><label>Verse <select></select></label></div>
 <details class="show">
     <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show">
+    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-gita-show-v2">
         <fieldset>
             <legend>The verse</legend>
             <label><input type="checkbox" id="show-sa" checked> Sanskrit verse</label>
@@ -56,12 +52,12 @@
         </fieldset>
         <fieldset>
             <legend>English commentaries</legend>
-            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
-            <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
-            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
-            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
-            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
+            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara</label>
+            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja</label>
+            <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -74,11 +70,8 @@
         </fieldset>
     </div>
 </details>
-<div class="jump" role="group" data-counts="47,72,43,42,29,47,30,28,34,42,55,20,35,27,20,24,28,78" data-chapter="3" data-verse="3" aria-label="Go to a verse" hidden>
-    <label>Chapter <select name="c"></select></label>
-    <label>Verse <select name="v"></select></label>
 </div>
-</aside>
+</div>
 <article class="reader-main">
 <header class="verse-head">
 <a class="prev" rel="prev" href="2.html">← 3.2</a>
@@ -110,7 +103,7 @@
 <p class="q">न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते ।<br>न च संन्यसनादेव सिद्धिं समधिगच्छति ॥</p>
 <p>न कर्मणा क्रियाणां यज्ञादीनामिह जन्मनि जन्मान्तरे वा अनुष्ठितानामुपात्तदुरितक्षयहेतुत्वेन सत्त्वशुद्धिकारणानां तत्कारणत्वेन च ज्ञानोत्पत्तिद्वारेण ज्ञाननिष्ठाहेतूनाम्,</p>
 <p>ज्ञानमुत्पद्यते पुंसां क्षयात्पापस्य कर्मणः । यथादर्शतलप्रख्ये पश्यत्यात्मानमात्मनि ॥ [म्भ् १२ २०८.८] इत्यादि स्मरणात् ।</p>
-<p>अनारम्भादननुष्ठानात्नैष्कर्म्यं निष्कर्मभावं कर्मशून्यतां ज्ञानयोगेन निष्ठां निष्क्रियात्मस्वरूपेणैवावस्थानमिति यावत् । पुरुषो नाश्नुते न प्राप्नोतीत्यर्थः । कर्मणामनारम्भान्नैष्कर्म्यं नाश्नुत इति वचनात्तद्विपर्ययात्तेषामारम्भान्नैष्कर्म्यमश्नुत इति गम्यते । कस्मात्पुनः कारणात्कर्मणामनारम्भान्नैष्कर्म्यं नाश्नुते इति ? उच्यते, कर्मारम्भस्यैव नैष्कर्म्योपायत्वात् । न ह्युपायमन्तरेण उपेयप्राप्तिरस्ति । कर्मयोगोपायत्वं च नैष्कर्म्यलक्षणस्य ज्ञानयोगस्य, श्रुतौ इह च प्रतिपादनात् । श्रुतौ तावत्प्रकृतस्यात्मलोकस्य वेद्यस्य वेदनोपायत्वेन तमेतं वेदानुवचनेन ब्राह्मणा विविदिषन्ति यज्ञेन [बौ ४.४.२२] इत्यादिना कर्मयोगस्य ज्ञानयोगोपायत्वं प्रतिपादितम् । इहापि च - संन्यासस्तु महाबाहो दुःखमाप्तुमयोगतः [क्रईता ५.६], योगिनः कर्म कुर्वन्ति सङ्गं त्यक्त्वात्मशुद्धये [क्रईता ५.११], यज्ञो दानं तपश्चैव पावनानि मनीषिणाम् [क्रईता १८.५] इत्यादि प्रतिपादयिष्यति ।</p>
+<p>अनारम्भादननुष्ठानात्नैष्कर्म्यं निष्कर्मभावं कर्मशून्यतां ज्ञानयोगेन निष्ठां निष्क्रियात्मस्वरूपेणैवावस्थानमिति यावत् । पुरुषो नाश्नुते न प्राप्नोतीत्यर्थः । कर्मणामनारम्भान्नैष्कर्म्यं नाश्नुत इति वचनात्तद्विपर्ययात्तेषामारम्भान्नैष्कर्म्यमश्नुत इति गम्यते । कस्मात्पुनः कारणात्कर्मणामनारम्भान्नैष्कर्म्यं नाश्नुते इति ? उच्यते, कर्मारम्भस्यैव नैष्कर्म्योपायत्वात् । न ह्युपायमन्तरेण उपेयप्राप्तिरस्ति । कर्मयोगोपायत्वं च नैष्कर्म्यलक्षणस्य ज्ञानयोगस्य, श्रुतौ इह च प्रतिपादनात् । श्रुतौ तावत्प्रकृतस्यात्मलोकस्य वेद्यस्य वेदनोपायत्वेन तमेतं वेदानुवचनेन ब्राह्मणा विविदिषन्ति यज्ञेन [बौ ४.४.२२] इत्यादिना कर्मयोगस्य ज्ञानयोगोपायत्वं प्रतिपादितम् । इहापि च - संन्यासस्तु महाबाहो दुःखमाप्तुमयोगतः [गीता ५.६], योगिनः कर्म कुर्वन्ति सङ्गं त्यक्त्वात्मशुद्धये [गीता ५.११], यज्ञो दानं तपश्चैव पावनानि मनीषिणाम् [गीता १८.५] इत्यादि प्रतिपादयिष्यति ।</p>
 <p>ननु चाभयं सर्वभूतेभ्यो दत्त्वा नैष्कर्म्यमाचरेतित्यादौ कर्तव्यकर्मसंन्यासादपि नैष्कर्म्यप्राप्तिं दर्शयति । लोके च कर्मणामनारम्भान्नैष्कर्म्यमिति प्रसिद्धतरम् । अतश्च नैष्कर्म्यार्थिनः किं कर्मारम्भेण ? इति प्राप्तम् । अत आह- न च संन्यसनादेवेति । नापि संन्यसनादेव केवलात्कर्मपरित्यागमात्रादेव ज्ञानरहितात्सिद्धिं नैष्कर्म्यलक्षणां ज्ञानयोगेन निष्ठां समधिगच्छति न प्राप्नोति ॥</p>
 <p>कस्मात्पुनः कारणात्कर्मसंन्यासमात्रादेव केवलात्ज्ञानरहितात्सिद्धिं नैष्कर्म्यलक्षणां पुरुषो नाधिगच्छति इति हेत्वाकाङ्क्षायामाह -</p>
 </div>
@@ -126,7 +119,7 @@
 <p>&quot;Not by not undertaking actions does a person attain actionlessness, nor by renunciation alone does he reach perfection.&quot;</p>
 <p>&quot;Not by&quot; &quot;actions&quot;, by rites, sacrifice and the rest, performed in this birth or in another, which are causes of the purity of mind by destroying the sins accumulated, and, by being causes of that, are causes of steadfastness in knowledge by way of the arising of knowledge,</p>
 <p>as the Smṛti says, &quot;Knowledge arises in men from the destruction of sinful action; as in the surface of a mirror, one sees the Self in the self&quot; [Mbh 12 208.8], and so on;</p>
-<p>&quot;by not undertaking&quot; them, by not performing them, &quot;actionlessness&quot;, the state of being without action, the absence of action, steadfastness through the yoga of knowledge, that is to say, abiding in the very nature of the actionless Self, &quot;a person does not attain&quot;, does not reach. This is the meaning. From the statement that one does not attain actionlessness by not undertaking actions, it is understood, by the converse, that one does attain actionlessness by undertaking them. For what reason, then, does one not attain actionlessness by not undertaking actions? We reply: because the undertaking of action is itself the means to actionlessness. For there is no attaining the goal without the means. And that karma-yoga is the means to the yoga of knowledge, which is characterized as actionlessness, is set forth in the Śruti and here. In the Śruti, to begin with, it is set forth that karma-yoga is the means to the yoga of knowledge, as the means of knowing the world of the Self, which is the topic and what is to be known, with &quot;Brāhmaṇas seek to know Him through the recitation of the Veda, through sacrifice&quot; [BAU 4.4.22] and so on. And here too He will set it forth: &quot;But renunciation, mighty-armed one, is hard to attain without yoga&quot; [kraītā 5.6], &quot;Yogins perform action, giving up attachment, for the purification of the self&quot; [kraītā 5.11], &quot;Sacrifice, giving and austerity are purifiers of the wise&quot; [kraītā 18.5], and so on.</p>
+<p>&quot;by not undertaking&quot; them, by not performing them, &quot;actionlessness&quot;, the state of being without action, the absence of action, steadfastness through the yoga of knowledge, that is to say, abiding in the very nature of the actionless Self, &quot;a person does not attain&quot;, does not reach. This is the meaning. From the statement that one does not attain actionlessness by not undertaking actions, it is understood, by the converse, that one does attain actionlessness by undertaking them. For what reason, then, does one not attain actionlessness by not undertaking actions? We reply: because the undertaking of action is itself the means to actionlessness. For there is no attaining the goal without the means. And that karma-yoga is the means to the yoga of knowledge, which is characterized as actionlessness, is set forth in the Śruti and here. In the Śruti, to begin with, it is set forth that karma-yoga is the means to the yoga of knowledge, as the means of knowing the world of the Self, which is the topic and what is to be known, with &quot;Brāhmaṇas seek to know Him through the recitation of the Veda, through sacrifice&quot; [BAU 4.4.22] and so on. And here too He will set it forth: &quot;But renunciation, mighty-armed one, is hard to attain without yoga&quot; [Gītā 5.6], &quot;Yogins perform action, giving up attachment, for the purification of the self&quot; [Gītā 5.11], &quot;Sacrifice, giving and austerity are purifiers of the wise&quot; [Gītā 18.5], and so on.</p>
 <p>But, it may be objected, in such texts as &quot;Having given freedom from fear to all beings, one should practise actionlessness&quot;, the attainment of actionlessness even by renouncing the actions that ought to be done is shown. And in the world it is more widely known that actionlessness comes from not undertaking actions. And so it follows: what use is undertaking action to one who seeks actionlessness? Therefore He says, &quot;nor by renunciation alone&quot;. Nor &quot;by renunciation alone&quot;, by itself, by the mere abandonment of actions without knowledge, &quot;does he reach&quot;, does he attain, &quot;perfection&quot;, steadfastness through the yoga of knowledge, characterized as actionlessness.</p>
 <p>For what reason, then, does a person not attain perfection, characterized as actionlessness, by the mere renunciation of action alone, without knowledge? In answer to this expectation of a reason, He says:</p>
 </div>
@@ -194,6 +187,13 @@
 <p>Here is the answer. If I had spoken of the yoga of action and the yoga of knowledge as means to liberation independent of each other, then your question, &quot;Decide and tell me the one&quot;, would fit. But the twofoldness I spoke of, as steadfastness in action and steadfastness in knowledge, is surely only because of the difference between an earlier and a later stage, not because there are in truth two kinds of persons qualified for liberation, he says in two verses beginning &quot;In the world&quot;. &quot;Twofold&quot;, of two kinds, &quot;steadfastness&quot;: the meaning is, a fixed rule of abiding. &quot;Taught before&quot;: told in the previous chapter. He tells what it is: &quot;of the Sāṃkhyas&quot;, of those who have sāṃkhya, knowledge. For them, who, being pure in the inner organ, have risen to the stage of knowledge, steadfastness is &quot;through the yoga of knowledge&quot; alone; that is, the rule is set by that alone. The meaning is: here &quot;in the world&quot; they are made known as men of knowledge alone, by &quot;Restraining them all, let him sit yoked, intent on me&quot; [Gītā 2.61] and so on. Likewise, for &quot;the yogins&quot;, those who, not being pure in the inner organ, are unable to rise to the stage of knowledge, and who have the means of rising to it, steadfastness, the rule, is set &quot;through the yoga of action&quot;, through desireless action offered to me. The meaning is: they are made known as men of action alone, by &quot;For a kṣatriya there is nothing better than a righteous battle&quot; [Gītā 2.31] and so on. So the twofoldness, &quot;men of action&quot; and &quot;men of knowledge&quot;, is in name only. But in truth men of action themselves, purified in mind by their actions, become men of knowledge, and men of knowledge are freed by devotion. This is the meaning of my words taken together. This is the sense.</p>
 <p>Here is the answer. If I had spoken of the yoga of action and the yoga of knowledge as means to liberation independent of each other, then your question, &quot;Decide and tell me the one&quot;, would fit. But the twofoldness I spoke of, as steadfastness in action and steadfastness in knowledge, is surely only because of the difference between an earlier and a later stage, not because there are in truth two kinds of persons qualified for liberation, he says in two verses beginning &quot;In the world&quot;. &quot;Twofold&quot;, of two kinds, &quot;steadfastness&quot;: the meaning is, a fixed rule of abiding. &quot;Taught before&quot;: told in the previous chapter. He tells what it is: &quot;of the Sāṃkhyas&quot;, of those who have sāṃkhya, knowledge. For them, who, being pure in the inner organ, have risen to the stage of knowledge, steadfastness is &quot;through the yoga of knowledge&quot; alone; that is, the rule is set by that alone. The meaning is: here &quot;in the world&quot; they are made known as men of knowledge alone, by &quot;Restraining them all, let him sit yoked, intent on me&quot; [Gītā 2.61] and so on. Likewise, for &quot;the yogins&quot;, those who, not being pure in the inner organ, are unable to rise to the stage of knowledge, and who have the means of rising to it, steadfastness, the rule, is set &quot;through the yoga of action&quot;, through desireless action offered to me. The meaning is: they are made known as men of action alone, by &quot;For a kṣatriya there is nothing better than a righteous battle&quot; [Gītā 2.31] and so on. So the twofoldness, &quot;men of action&quot; and &quot;men of knowledge&quot;, is in name only. But in truth men of action themselves, purified in mind by their actions, become men of knowledge, and men of knowledge are freed by devotion. This is the meaning of my words taken together. This is the sense.</p>
 </div>
+<div class="tnotes" id="notes-visvanatha">
+<h3>Notes on the text</h3>
+<ul>
+<li>This paragraph is the first one typed a second time, and the English translates both.</li>
+</ul>
+<p class="tnotes-about"><a href="../../attributions.html#notes">About these notes</a></p>
+</div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="baladeva" aria-labelledby="h-baladeva">
@@ -212,7 +212,6 @@
 </section>
 </div>
 </article>
-</div>
 </main>
 </body>
 </html>

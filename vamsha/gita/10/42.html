@@ -16,35 +16,31 @@
     <meta property="og:url" content="https://vimal.my/vamsha/gita/10/42">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffffff">
-    <script src="../../gita.js" defer></script>
+    <script src="../../reader.js" defer></script>
 </head>
 <body class="reader-page">
     <header class="top">
         <a class="brand" href="../../index.html"><span class="brand-en">Indology 101</span></a>
         <nav class="menu" aria-label="Site">
             <ul>
-                <li class="menu-dropdown"><a href="../../works.html" aria-haspopup="true">Corpus</a><ul class="menu-submenu"><li class="menu-flyout"><a href="../../works.html#hinduism">Hinduism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#s-shruti">Śruti</a></li><li><a href="../../works.html#s-vedanga">Vedāṅga</a></li><li><a href="../../works.html#s-itihasa">Itihāsa</a></li><li><a href="../../works.html#s-purana">Purāṇa</a></li><li><a href="../../works.html#s-dharmashastra">Dharmaśāstra</a></li><li><a href="../../works.html#s-darshana">Darśana</a></li><li><a href="../../works.html#s-agama">Āgama</a></li><li><a href="../../works.html#s-tamil">In Tamil</a></li></ul></li><li class="menu-flyout"><a href="../../works.html#s-buddhism">Buddhism<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../dhammapada/index.html">Dhammapada</a></li></ul></li><li><span class="menu-empty">Jainism</span></li><li class="menu-flyout"><a href="../../works.html#s-political">Political texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#arthashastra">Arthaśāstra</a></li></ul></li><li><span class="menu-empty">Sikhism</span></li><li class="menu-flyout"><a href="../../works.html#s-ancient">Ancient Indian texts<span class="menu-arrow" aria-hidden="true">›</span></a><ul><li><a href="../../works.html#kama-sutra">Kāma Sūtra</a></li><li><a href="../../works.html#gaha-sattasai">Gāhā Sattasaī</a></li></ul></li></ul></li>
-                <li><a href="../../rigveda/index.html">Ṛgveda</a></li>
-                <li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li>
-                <li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li>
-                <li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li>
-                <li><a href="../../upanisad/index.html">Upaniṣads</a></li>
+                <li><a href="../../works.html">Corpus</a></li>
+                <li class="menu-dropdown"><a href="../../texts/index.html" aria-current="true">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html" aria-current="page">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li><li><a href="../../dhammapada/index.html">Dhammapada</a></li></ul></li>
                 <li><a href="../../family-trees.html">Family Trees</a></li>
                 <li><a href="../../people.html">Directory</a></li>
-                <li><a href="../../kali-yuga.html">Kali Yuga Tracker</a></li>
-                <li><a href="../../attributions.html">Attributions</a></li>
+                <li><a href="../../kali-yuga.html">Kali Yuga</a></li>
                 <li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
             </ul>
         </nav>
     </header>
     <script src="../../search.js" defer></script>
 <main class="page reader">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter 10: Vibhūtiyoga</a> › Verse 42</nav>
-<div class="reader-grid">
-<aside class="reader-side">
+<div class="reader-bar">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter 10</a></nav>
+<div class="reader-tools">
+<div class="jump" data-count="42" data-verse="42" hidden><label>Verse <select></select></label></div>
 <details class="show">
     <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show">
+    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-gita-show-v2">
         <fieldset>
             <legend>The verse</legend>
             <label><input type="checkbox" id="show-sa" checked> Sanskrit verse</label>
@@ -56,12 +52,12 @@
         </fieldset>
         <fieldset>
             <legend>English commentaries</legend>
-            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara, in English</label>
-            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja, in English</label>
-            <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī, in English</label>
-            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī, in English</label>
-            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī, in English</label>
-            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa, in English</label>
+            <label><input type="checkbox" id="show-sankara-en"> Śaṅkara</label>
+            <label><input type="checkbox" id="show-ramanuja-en"> Rāmānuja</label>
+            <label><input type="checkbox" id="show-sridhara-en"> Śrīdhara Svāmī</label>
+            <label><input type="checkbox" id="show-madhusudana-en"> Madhusūdana Sarasvatī</label>
+            <label><input type="checkbox" id="show-visvanatha-en"> Viśvanātha Cakravartī</label>
+            <label><input type="checkbox" id="show-baladeva-en"> Baladeva Vidyābhūṣaṇa</label>
         </fieldset>
         <fieldset>
             <legend>Sanskrit commentaries</legend>
@@ -74,11 +70,8 @@
         </fieldset>
     </div>
 </details>
-<div class="jump" role="group" data-counts="47,72,43,42,29,47,30,28,34,42,55,20,35,27,20,24,28,78" data-chapter="10" data-verse="42" aria-label="Go to a verse" hidden>
-    <label>Chapter <select name="c"></select></label>
-    <label>Verse <select name="v"></select></label>
 </div>
-</aside>
+</div>
 <article class="reader-main">
 <header class="verse-head">
 <a class="prev" rel="prev" href="41.html">← 10.41</a>
@@ -129,6 +122,13 @@
 <p>&quot;What use is this&quot; knowledge, being told &quot;at length&quot;? I abide, &quot;upholding this whole world&quot;, made up of the sentient and the non-sentient, in the state of effect and the state of cause, gross and subtle, with a ten-thousandth part of a ten-thousandth part of my greatness, in such a way that in the existence of its own nature, in its continuance and in the differences of its activity it does not go beyond my will. As the Lord Parāśara has said: &quot;in a part of a ten-thousandth part of a ten-thousandth part of whom this power of the universe abides&quot;.</p>
 <p>Thus, for the accomplishment of bhakti-yoga and for its growth, there has been stated the Lord's being the Self of all, together with his host of auspicious qualities, natural, distinct from everything else and peculiar to the Lord; and, for that very reason, the fact that the whole range of things other than him, made up of the sentient and the non-sentient, being his body, has its own nature, existence and activity depending on him. Having heard from the Lord this nature peculiar to the Lord, and the fact that the own nature, existence and activity of everything depend on him, and having resolved &quot;it is just so&quot;, Arjuna, wishing to see directly the Lord who is such, spoke. And just so, by the Lord's grace, he will see him next; for it will be said: &quot;the God made of all wonders, infinite, facing everywhere ... there, standing in one place, the whole world divided in many ways&quot;.</p>
 </div>
+<div class="tnotes" id="notes-ramanuja">
+<h3>Notes on the text</h3>
+<ul>
+<li><span class="w"><span lang="sa">नित्यश्च</span> (<i lang="sa-Latn">nityaś ca</i>)</span>: the English follows <i lang="sa-Latn">niścitya</i> instead (“having resolved”). As it stands it is “and eternal”, which has nothing to go with in the sentence.</li>
+</ul>
+<p class="tnotes-about"><a href="../../attributions.html#notes">About these notes</a></p>
+</div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 <section class="text" data-show="sridhara" aria-labelledby="h-sridhara">
@@ -146,6 +146,13 @@
 <p>Or else, what is the use of this seeing of limited glories? Make your vision everywhere a vision of me alone: so he says &quot;Or else&quot;. &quot;What need have you of&quot; knowing &quot;much&quot; separately? Because I myself &quot;stand, supporting&quot;, holding, or else pervading, &quot;this whole&quot; world &quot;with a single part&quot;, with a mere single portion. There is nothing apart from me; says the Śruti: &quot;A quarter of him is all beings; three quarters of him, the immortal, are in heaven&quot; [Rv 8.4.17.3]. Therefore, what is the use of this limited seeing? Make your vision everywhere a vision of me alone: this is the intention.</p>
 <p>Though the mind runs outward through the doors of the senses, he told of his glory in the tenth, to establish the vision of the Lord.</p>
 <p>10</p>
+</div>
+<div class="tnotes" id="notes-sridhara">
+<h3>Notes on the text</h3>
+<ul>
+<li><span class="w"><span lang="sa">मद्व्यतिरिक्तं किंचिदस्ति</span> (<i lang="sa-Latn">mad-vyatiriktaṃ kiṃcid asti</i>)</span>: the English follows <i lang="sa-Latn">mad-vyatiriktaṃ kiṃcin nāsti</i> instead (“There is nothing apart from me”). The word “not” is missing. As it stands it says that there is something apart from him.</li>
+</ul>
+<p class="tnotes-about"><a href="../../attributions.html#notes">About these notes</a></p>
 </div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
@@ -197,11 +204,17 @@
 <p>Having thus described the glories part by part, he states them collectively, with &quot;Or rather&quot;. What use to you is the &quot;much&quot; knowledge concerning the glories, taught one by one? O Arjuna! I abide, having &quot;supported&quot; the &quot;whole&quot; world, made of the conscious and the non-conscious, headed by Hara and Viriñci, with &quot;a single&quot; &quot;portion&quot;, called Puruṣa, the indwelling controller of Prakṛti and the rest: as creator, since I create; having upheld it, since I uphold; having pervaded it, since I pervade; and having protected it, since I protect. So creation and the rest are my glories; and all things, lordship and the rest, in all that I pervade, are to be understood as my glories.</p>
 <p>He by a fraction of whose power the sun and the rest become of fiercest splendour, by a portion of whom the universe is upheld: that Kṛṣṇa would extol them in the tenth.</p>
 </div>
+<div class="tnotes" id="notes-baladeva">
+<h3>Notes on the text</h3>
+<ul>
+<li><span class="w"><span lang="sa">दशमेऽर्चयेत्</span> (<i lang="sa-Latn">daśame 'rcayet</i>)</span>: translated as it is written (“would extol them in the tenth”), though doubtful. Perhaps 'rcyate is meant, “is worshipped”.</li>
+</ul>
+<p class="tnotes-about"><a href="../../attributions.html#notes">About these notes</a></p>
+</div>
     <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar, so read it with the Sanskrit. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the Sanskrit. <a href="../../attributions.html#commentaries-en">About the translation</a>.</p>
 </section>
 </div>
 </article>
-</div>
 </main>
 </body>
 </html>

@@ -5,7 +5,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitaNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
+import { crumbs, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "data", "gita", f), "utf8"));
@@ -34,7 +36,7 @@ export const SHOW = [
     { key: "sa", label: "Sanskrit verse", group: "The verse", on: true },
     { key: "iast", label: "Transliteration", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translation", on: true },
-    ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: `${c.name}, in English`, group: "English commentaries", on: false })),
+    ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: c.name, group: "English commentaries", on: false })),
     ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
 ];
 
@@ -80,7 +82,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}gita.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, current), 4),
@@ -103,31 +105,18 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             : "";
         return body + notes;
     };
+    // where the Sanskrit is doubtful, and what the English did about it (data/gita/notes.json)
+    const allNotes = gitaNotes();
+    const textNotes = (key, passage, up, h) => {
+        const list = (allNotes[key] || {})[passage];
+        return list ? `\n<div class="tnotes" id="notes-${key}">\n<${h}>Notes on the text</${h}>\n<ul>\n${list.map((n) => `<li>${noteHtml(n, esc)}</li>`).join("\n")}\n</ul>\n<p class="tnotes-about"><a href="${up}attributions.html#notes">About these notes</a></p>\n</div>` : "";
+    };
     const verseLink = (c, v, label) => `<a href="${c === this_c ? "" : `../${c}/`}${v}.html">${label}</a>`;
     let this_c = 0;
 
-    const showPanel = (avail) => {
-        const groups = [...new Set(SHOW.map((s) => s.group))];
-        return [
-            `<details class="show">`,
-            `    <summary>Choose what to show</summary>`,
-            `    <div class="show-form" role="group" aria-label="What to show">`,
-            ...groups.map((g) => [
-                `        <fieldset>`,
-                `            <legend>${g}</legend>`,
-                ...SHOW.filter((s) => s.group === g).map((s) => avail.has(s.key)
-                    ? `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`
-                    : `            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-${s.key}" disabled> ${esc(s.label)}</label>`),
-                `        </fieldset>`,
-            ].join("\n")),
-            `    </div>`,
-            `</details>`,
-        ].join("\n");
-    };
-    const jump = (c, v) => `<div class="jump" role="group" data-counts="${counts.join(",")}" data-chapter="${c}" data-verse="${v || ""}" aria-label="Go to a verse" hidden>
-    <label>Chapter <select name="c"></select></label>
-    <label>Verse <select name="v"></select></label>
-</div>`;
+    // what this page can show, by group; a commentary with nothing on the verse is there, greyed out
+    const showGroups = (avail) => [...new Set(SHOW.map((s) => s.group))]
+        .map((g) => [g, SHOW.filter((s) => s.group === g).map((s) => ({ ...s, label: esc(s.label), na: !avail.has(s.key) }))]);
 
     /* ---- verse pages ---- */
     for (const ch of chapters) {
@@ -179,7 +168,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                     avail.add(`${cm.key}-en`);
                     const body = rec.to - rec.from + 1 > 8 && v !== rec.to
                         ? `<p class="none">${esc(cm.name)} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
-                        : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
+                        : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>${textNotes(cm.key, `${c}.${rec.from}-${rec.to}`, "../../", "h3")}`;
                     blocks.push([
                         `<section class="text" data-show="${cm.key}-en" aria-labelledby="h-${cm.key}-en">`,
                         `    <h2 id="h-${cm.key}-en">${esc(cm.name)}, in English <span class="by">${esc(cm.work)}, translated by Claude</span></h2>`,
@@ -199,12 +188,12 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             ].filter(Boolean).join("\n");
             const snippet = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ").slice(0, 150).replace(/\s\S*$/, "") + "…";
             const body = `<main class="page reader">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter ${c}: ${esc(NAMES[c - 1][1])}</a> › Verse ${v}</nav>
-<div class="reader-grid">
-<aside class="reader-side">
-${showPanel(avail)}
-${jump(c, v)}
-</aside>
+${readerBar({
+                up: [["../index.html", "Bhagavad Gītā"], ["index.html", `Chapter ${c}`]],
+                key: "vamsha-gita-show-v2",
+                groups: showGroups(avail),
+                jump: `data-count="${counts[c - 1]}" data-verse="${v}"`,
+            })}
 <article class="reader-main">
 <header class="verse-head">
 ${link(prev, "prev")}
@@ -221,7 +210,6 @@ ${iast}
 ${blocks.join("\n")}
 </div>
 </article>
-</div>
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
                 title: `Bhagavad Gītā ${id} · Indology 101`,
@@ -244,23 +232,23 @@ ${blocks.join("\n")}
         const prevC = c > 1 ? `<a class="prev" rel="prev" href="../${c - 1}/index.html">← Chapter ${c - 1}</a>` : `<span class="prev"></span>`;
         const nextC = c < 18 ? `<a class="next" rel="next" href="../${c + 1}/index.html">Chapter ${c + 1} →</a>` : `<span class="next"></span>`;
         const body = `<main class="page chapter-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › Chapter ${c}</nav>
+${crumbs([["../index.html", "Bhagavad Gītā"]])}
 <h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
 <p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
-<nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
-<section class="listen" aria-labelledby="h-listen">
-<h2 id="h-listen">Listen</h2>
+<details class="listen">
+<summary>Listen <span class="by">in Sanskrit, or in Arnold's English</span></summary>
 <p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
 <audio controls preload="none" src="${chantFile(chant.chapters[String(c)].file)}"></audio>
 <p class="lic">Recording from the <a href="https://archive.org/details/${chant.item}">Internet Archive</a>, <a href="${chant.licenseurl}">${esc(chant.licence)}</a>, played as published.</p>
 <p>Chapter ${c} of Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read for LibriVox by ${esc(a.reader)} (${esc(a.length)}). It follows Arnold's English, not the Sanskrit verse by verse.</p>
 <audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>, from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>.</p>
-</section>
+</details>
 <ol class="verse-list">
 ${items}
 </ol>
 ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : ""}
+<nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
             title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Indology 101`,
@@ -287,7 +275,7 @@ ${paras(intros[key])}
 <h4 class="intro-en-h">In English</h4>
 <div class="comm comm-en">
 ${EN[key].intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
-</div>
+</div>${textNotes(key, "intro", "../", "h4")}
 <p class="lic">Translated for this site from GRETIL's Sanskrit by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>` : ""}
 </details>`;
         };

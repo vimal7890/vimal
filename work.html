@@ -15,8 +15,6 @@
             color: var(--ink-strong);
             font-size: clamp(1.45rem, 5vw, 1.7rem);
             line-height: 1.3;
-            text-decoration: underline;
-            text-underline-offset: 0.15em;
         }
         .work-grid {
             display: grid;
@@ -26,8 +24,7 @@
             margin-bottom: 36px;
         }
         .work-item {
-            display: flex;
-            flex-direction: column;
+            position: relative;
             padding: 20px 0;
             min-width: 0;
         }
@@ -39,31 +36,25 @@
         .work-item p {
             color: var(--soft);
             line-height: 1.6;
-            margin-bottom: 15px;
         }
+        /* The title is the link, and the whole of its entry answers to it. */
         .work-title-link {
             color: var(--ink);
-            text-decoration: none;
-            transition: color 0.2s ease;
+            text-decoration: underline;
+            text-decoration-color: var(--link);
+            text-decoration-thickness: 0.1em;
+            text-underline-offset: 0.18em;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
         }
-        .work-title-link:hover,
+        .work-title-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+        .work-item:hover .work-title-link,
         .work-title-link:focus-visible {
             color: var(--accent);
-        }
-        .work-link {
-            display: inline-flex;
-            align-items: center;
-            margin-top: auto;
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease, transform 0.2s ease;
-            transform-origin: left center;
-        }
-        .work-link:hover,
-        .work-link:focus-visible {
-            color: var(--accent);
-            transform: scale(1.04);
+            text-decoration-color: var(--accent);
         }
         @media (max-width: 640px) {
             .work-item {
@@ -95,24 +86,6 @@
     <!-- header:start -->
     <header class="site-header">
         <p class="site-name">Vimal</p>
-        <div class="social-links">
-            <a href="https://substack.com/@vimal0?" class="social-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-                Substack
-            </a>
-            <a href="https://www.linkedin.com/in/vimalvivegananda/" class="social-link linkedin-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-                LinkedIn
-            </a>
-            <a href="mailto:vimal134@pm.me" class="social-link email-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Email
-            </a>
-            <a href="https://github.com/vimal7890" class="social-link github-link" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                GitHub
-            </a>
-        </div>
         <nav class="site-nav" aria-label="Site navigation">
             <ul>
                 <li><a href="/">About Me</a></li>
@@ -131,26 +104,22 @@
             <div class="work-grid">
                 <div class="work-item">
                     <h3><a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-title-link" target="_blank" rel="noopener noreferrer">Inside Croydon Journalism</a></h3>
-                    <p>Explore the work that I did with Inside Croydon below.</p>
-                    <a href="https://insidecroydon.com/?s=Vimal+Vivegananda" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
+                    <p>Explore the work that I did with Inside Croydon.</p>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="report-calgary-cambridge.html" class="work-title-link">Mining Social &amp; Geographic Datasets</a></h3>
                     <p>Report analysing mobility patterns in Cambridge and machine-learning sentiment classification of Calgary restaurant reviews.</p>
-                    <a href="report-calgary-cambridge.html" class="work-link">View Report →</a>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="report-london-house-prices.html" class="work-title-link">Spatial Deep Learning for House Prices</a></h3>
                     <p>Report using a Graph Neural Network (GraphSAGE) on London's LSOA adjacency graph to predict median house prices, beating non-spatial baselines.</p>
-                    <a href="report-london-house-prices.html" class="work-link">View Report →</a>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="report-housing-fertility.html" class="work-title-link">Housing Constraints &amp; European Fertility</a></h3>
                     <p>Video brief arguing that housing constraints significantly contribute to Europe's fertility decline through space, affordability, and tenure insecurity, with three policy recommendations.</p>
-                    <a href="report-housing-fertility.html" class="work-link">View Report →</a>
                 </div>
             </div>
         </section>
@@ -161,31 +130,26 @@
                 <div class="work-item">
                     <h3><a href="https://censorship.my" class="work-title-link" target="_blank" rel="noopener noreferrer">Censorship Tracker</a></h3>
                     <p>Created a simple tracker looking at the censorship of Social Media around the world.</p>
-                    <a href="https://censorship.my" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="mapping-the-papacy.html" class="work-title-link">Mapping the Papacy</a></h3>
                     <p>Data visualisation tracing where the last eleven popes were born.</p>
-                    <a href="mapping-the-papacy.html" class="work-link">View Project →</a>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="polio.html" class="work-title-link">Polio Tracker</a></h3>
                     <p>Vaccination campaigns have pushed polio to the brink of eradication, with endemic transmission now limited to just two countries.</p>
-                    <a href="polio.html" class="work-link">View Project →</a>
                 </div>
 
                 <div class="work-item">
                     <h3><a href="courant.html" class="work-title-link" target="_blank" rel="noopener noreferrer">Nieuw-Amsterdamsche Courant</a></h3>
                     <p>The New York Times of 1658: a daily bulletin from New Amsterdam, as Lower Manhattan might have read it. In Dutch, with an English edition.</p>
-                    <a href="courant.html" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
                 </div>
 
                 <div class="work-item">
-                    <h3><a href="vamsha/index.html" class="work-title-link" target="_blank" rel="noopener noreferrer">Vaṃśa</a></h3>
+                    <h3><a href="vamsha/index.html" class="work-title-link" target="_blank" rel="noopener noreferrer">Indology 101</a></h3>
                     <p>The corpus and family trees of Hinduism: the scriptures and how they fit together, readers for the Bhagavad Gītā and the Bhāgavata Purāṇa with the Sanskrit, English and chanting, the families of the epics with every line sourced, and a live Kali Yuga tracker in English, Sanskrit and Tamil.</p>
-                    <a href="vamsha/index.html" class="work-link" target="_blank" rel="noopener noreferrer">View Project →</a>
                 </div>
             </div>
         </section>
