@@ -8,10 +8,11 @@
         var boxes = [].slice.call(form.querySelectorAll('input[type="checkbox"]'));
         var saved = null;
         try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
-        if (saved) boxes.forEach(function (b) { if (b.id in saved) b.checked = !!saved[b.id]; });
+        if (saved) boxes.forEach(function (b) { if (!b.disabled && b.id in saved) b.checked = !!saved[b.id]; });
         form.addEventListener('change', function () {
             var state = {};
-            boxes.forEach(function (b) { state[b.id] = b.checked; });
+            try { state = JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { state = {}; }
+            boxes.forEach(function (b) { if (!b.disabled) state[b.id] = b.checked; });
             try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: not remembered */ }
         });
         var details = form.closest('details');

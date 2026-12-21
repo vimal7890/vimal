@@ -1212,6 +1212,16 @@ a.chip:focus-visible,
     accent-color: var(--ink-strong);
 }
 
+.show-form label.na {
+    color: var(--muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.show-form label.na input {
+    pointer-events: none;
+}
+
 .jump {
     display: flex;
     flex-wrap: wrap;

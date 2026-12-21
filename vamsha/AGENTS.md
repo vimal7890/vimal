@@ -75,6 +75,9 @@ included.
   "Choose what to show" (the verse, the transliteration, Besant's translation,
   six Sanskrit commentaries), remembered by `gita.js`; CSS hides what is
   unticked, and what is ticked follows one another down the page, full width.
+  If a commentator has no passage on a verse (or no English there), that
+  checkbox is disabled and greyed out, with "Not available for this verse" on
+  hover, and `gita.js` keeps it out of the remembered choice.
   The commentaries "in English" ("Śaṅkara, in English" and so on) are a
   translation made for the site by Claude (an AI model), one file per
   commentary, `data/gita/<key>-en.json`, keyed chapter.from-to like

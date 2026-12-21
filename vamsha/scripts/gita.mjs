@@ -106,7 +106,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
     const verseLink = (c, v, label) => `<a href="${c === this_c ? "" : `../${c}/`}${v}.html">${label}</a>`;
     let this_c = 0;
 
-    const showPanel = () => {
+    const showPanel = (avail) => {
         const groups = [...new Set(SHOW.map((s) => s.group))];
         return [
             `<details class="show">`,
@@ -115,7 +115,9 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             ...groups.map((g) => [
                 `        <fieldset>`,
                 `            <legend>${g}</legend>`,
-                ...SHOW.filter((s) => s.group === g).map((s) => `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`),
+                ...SHOW.filter((s) => s.group === g).map((s) => avail.has(s.key)
+                    ? `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${esc(s.label)}</label>`
+                    : `            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-${s.key}" disabled> ${esc(s.label)}</label>`),
                 `        </fieldset>`,
             ].join("\n")),
             `    </div>`,
@@ -139,6 +141,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 : `<span class="${rel}"></span>`;
             const pager = `<nav class="pager" aria-label="Verses">${link(prev, "prev")}<a class="up" href="index.html">Chapter ${c}</a>${link(next, "next")}</nav>`;
             const b = besant[id];
+            const avail = new Set(["sa", "iast", "besant"]);
             const blocks = [];
             blocks.push([
                 `<section class="text" data-show="besant" aria-labelledby="h-besant">`,
@@ -151,6 +154,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             ].filter(Boolean).join("\n"));
             for (const cm of COMMENTARIES) {
                 const rec = comm[cm.key][id];
+                if (rec) avail.add(cm.key);
                 let inner;
                 if (!rec) {
                     const why = "No comment on this verse in GRETIL's text.";
@@ -173,6 +177,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
                 // the commentary in English, right after its Sanskrit, by the same rules for long passages
                 const en = rec && EN[cm.key][`${c}.${rec.from}-${rec.to}`];
                 if (en) {
+                    avail.add(`${cm.key}-en`);
                     const body = rec.to - rec.from + 1 > 8 && v !== rec.to
                         ? `<p class="none">${esc(cm.name)} comments on verses ${c}.${rec.from}–${rec.to} together, after the last of them: <a href="${rec.to}.html">see ${c}.${rec.to}</a>.</p>`
                         : (rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "") + `<div class="comm comm-en">\n${en.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</div>`;
@@ -198,7 +203,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bhagavad Gītā</a> › <a href="index.html">Chapter ${c}: ${esc(NAMES[c - 1][1])}</a> › Verse ${v}</nav>
 <div class="reader-grid">
 <aside class="reader-side">
-${showPanel()}
+${showPanel(avail)}
 ${jump(c, v)}
 </aside>
 <article class="reader-main">
