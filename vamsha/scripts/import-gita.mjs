@@ -176,6 +176,9 @@ function tei(file) {
 }
 const blockText = (b) => (b.kind === "lg" ? b.lines.join("\n") : b.text);
 const NOISE = /^(=+|bhagavat-śaṅkarācārya-kṛta-bhāṣyam|upodghāṭaḥ|oṃ)$/i;
+// not text: a printed ornament (Śaṅkara, chapter 5), the editor's English chapter headings
+// ("Bhagavadgita 3") and one English note in the file of four commentaries
+const APPARATUS = /^(-?\s*o\)O\(o\s*-?|Bhagavadgita \d+|Only found in Manu\..*)$/;
 // "atha … prathamo 'dhyāyaḥ" and "iti … 'dhyāyaḥ": the a of adhyāyaḥ is often elided
 // a short chapter heading, such as "tṛtīyo 'dhyāyaḥ śaṅkara-bhāṣyam" or "atha caturtho 'dhyāyaḥ (…)"
 const isHeading = (t) => t.length < 100 && /^(atha\s+)?\S+\s+'?dhyāyaḥ/i.test(t.trim());
@@ -191,7 +194,7 @@ const clean = (t) => t
 
 /** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all. */
 function addPassage(map, c, from, to, paras) {
-    const textOut = paras.map(clean).filter(Boolean).join("\n\n");
+    const textOut = paras.map(clean).flatMap((p) => p.split(/\n\n+/)).filter((p) => p && !APPARATUS.test(p.trim())).join("\n\n");
     if (!textOut) return;
     const rec = { from, to, text: textOut };
     for (let v = from; v <= to; v++) {

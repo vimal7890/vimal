@@ -16,7 +16,7 @@ export const COMMENTARIES = [
     { key: "sankara", name: "Śaṅkara", work: "Gītābhāṣya", school: "Advaita", gretil: "sa_bhagavadgItA-comm.xml", input: "Gaudiya Grantha Mandira", note: "the commentary ascribed to Śaṅkara; GRETIL's text covers chapters 1–17, and chapter 18 is transcribed from the 1910 Srirangam edition" },
     { key: "ramanuja", name: "Rāmānuja", work: "Gītābhāṣya", school: "Viśiṣṭādvaita", gretil: "sa_rAmAnuja-bhagavadgItAbhASya.xml", input: "Sadanori Ishitobi" },
     { key: "sridhara", name: "Śrīdhara Svāmī", work: "Subodhinī", school: "", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
-    { key: "madhusudana", name: "Madhusūdana Sarasvatī", work: "Gūḍhārthadīpikā", school: "Advaita", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira", note: "missing from GRETIL's text for most of chapters 1 and 18" },
+    { key: "madhusudana", name: "Madhusūdana Sarasvatī", work: "Gūḍhārthadīpikā", school: "Advaita", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira", note: "missing from GRETIL's text for most of chapters 1 and 18, and for 2.11–2.17" },
     { key: "visvanatha", name: "Viśvanātha Cakravartī", work: "Sārārthavarṣiṇī", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
     { key: "baladeva", name: "Baladeva Vidyābhūṣaṇa", work: "Gītābhūṣaṇa", school: "Gauḍīya", gretil: "sa_bhagavadgItA-4comm.xml", input: "Gaudiya Grantha Mandira" },
 ];
