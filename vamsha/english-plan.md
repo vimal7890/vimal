@@ -17,7 +17,9 @@ Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and
 Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
 Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu Smṛti (Jolly), Parāśara
 (Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt), Sūrya Siddhānta (Burgess), Mārkaṇḍeya Purāṇa
-(Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+(Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry), Devī Gītā (Vijnanananda),
+Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
+Kauṣītaki Brāhmaṇa (Keith); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
@@ -27,15 +29,10 @@ December 2026), the Upaniṣads and the Bhāgavata.
 | Agni Purāṇa | M. N. Dutt, 1903–04, PD | our chapters 348–366 missing |
 | Garuḍa Purāṇa, book 1 | M. N. Dutt, 1908, PD | nothing for the other books |
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
-| Devī Gītā | Swami Vijnanananda, 1921–23, PD | groups of verses |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
 | Mīmāṃsā Sūtra | G. Jha (books 1–3), PD; M. L. Sandal, PD (US) | |
 | Haṭhayogapradīpikā, Vivekacūḍāmaṇi | Pancham Sinh; Madhavananda | PD (US) |
-| Kauṣītaki Brāhmaṇa | A. B. Keith, 1920, PD | by sentence |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
-| Nirukta 1–12 | L. Sarup, 1921, PD | |
-| Brahmabindu, Kaivalya Upaniṣads | A. Mahadeva Sastri, 1898, PD | |
-| Nādabindu, Garbha Upaniṣads | K. N. Aiyar, 1914, PD | |
 | Meghadūta | A. Ryder, 1912, PD | in verse |
 | Kumārasambhava 1–7, Raghuvaṃśa, Kirātārjunīya 1–3 | M. R. Kale; G. R. Nandargikar | PD (US); Griffith's verse Kumārasambhava is PD |
 | Ṛtusaṃhāra | anonymous, 1867, PD | some stanzas in Latin |
