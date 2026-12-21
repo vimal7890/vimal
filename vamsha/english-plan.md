@@ -10,15 +10,15 @@ known when). Whether those may be used is Vimal's to decide; until then they are
 ## Done
 
 Ṛgveda (Griffith), Yoga Sūtra (Woods), Brahma Sūtra (Thibaut), Aṣṭāvakra Gītā (Richards),
-Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition); and before them the Gītā, the
-Upaniṣads and the Bhāgavata.
+Paippalāda books 1, 4, 10, 12 and 19 (the Zurich edition), the Rāmāyaṇa and the Harivaṃśa
+(Dutt), Sāṃkhya Kārikā (Davies), Sāṃkhya Sūtra (Ballantyne), Nyāya Sūtra (Vidyābhūṣaṇa),
+Vaiśeṣika Sūtra (Gough), Gauḍapāda Kārikā (Dvivedi), Gheraṇḍa Saṃhitā (Vasu), Nārada
+Pañcarātra (Vijnanananda); and before them the Gītā, the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Rāmāyaṇa | M. N. Dutt, 1891–94, PD; Gutenberg 57265, 57826, 60188, 62496 | prose, no verse numbers, of the longer vulgate; the Itihasa corpus can serve as the map between them (its own English is not free). Not Griffith: he leaves cantos out |
-| Harivaṃśa | M. N. Dutt, 1897, PD | 233 chapters of the vulgate against our 118 |
 | Manusmṛti | G. Bühler, SBE 25, 1886, PD | verse by verse; one off near the end of ch. 11 |
 | Viṣṇu Smṛti | J. Jolly, SBE 7, 1880, PD | |
 | Gautama, Baudhāyana Dharmasūtras | G. Bühler, SBE 2 and 14, PD | |
@@ -34,14 +34,7 @@ Upaniṣads and the Bhāgavata.
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
 | Devī Gītā | Swami Vijnanananda, 1921–23, PD | groups of verses |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
-| Sāṃkhya Kārikā | J. Davies, 1881, PD | |
-| Sāṃkhya Sūtra | J. R. Ballantyne, PD | |
-| Vaiśeṣika Sūtra | A. E. Gough, 1873, PD | |
-| Nyāya Sūtra | S. C. Vidyabhusana, 1913, PD | |
 | Mīmāṃsā Sūtra | G. Jha (books 1–3), PD; M. L. Sandal, PD (US) | |
-| Gauḍapāda Kārikā | M. N. Dvivedi, 1894, PD | |
-| Gheraṇḍa Saṃhitā | S. C. Vasu, PD | |
-| Nārada Pāñcarātra | Swami Vijnanananda, PD | the first part only |
 | Haṭhayogapradīpikā, Vivekacūḍāmaṇi | Pancham Sinh; Madhavananda | PD (US) |
 | Kauṣītaki Brāhmaṇa | A. B. Keith, 1920, PD | by sentence |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |

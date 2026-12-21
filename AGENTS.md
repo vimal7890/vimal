@@ -60,8 +60,7 @@ for him.
   translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Rāmāyaṇa reader (`vamsha/ramayana/`, generated:
   all seven kāṇḍas, 606 sargas and 18,761 verses from GRETIL's critical
-  edition, in Sanskrit and transliteration; the English translation is to
-  follow), the Upaniṣads reader (`vamsha/upanisad/`, generated:
+  edition, in Sanskrit and transliteration, with M. N. Dutt's English), the Upaniṣads reader (`vamsha/upanisad/`, generated:
   nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
   translation made for the site by Claude) and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
