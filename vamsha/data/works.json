@@ -117,6 +117,17 @@
       ]
     },
     {
+      "id": "buddhism", "en": "Buddhism", "gloss": "The Buddha's teaching",
+      "intro": "The Pāli Canon (Tipiṭaka) is the canon of Theravāda Buddhism, arranged in the Vinaya, Sutta and Abhidhamma Piṭakas. The Sutta Piṭaka contains five Nikāyas; the Dhammapada is one of the works of the Khuddaka Nikāya. This is the first reader in a staged project to build readers for the Pāli Mūla Tipiṭaka. See the <a href=\"pali-canon-plan.md\">Pāli Canon reader plan</a>.",
+      "groups": [
+        {"title": "Khuddaka Nikāya · Sutta Piṭaka", "works": [
+          {"id": "dhammapada", "en": "Dhammapada", "sa": "धम्मपद", "gloss": "verses of the Dhamma", "size": "26 vaggas, 423 verses",
+           "about": "A collection of the Buddha's verses in the Khuddaka Nikāya. The reader follows SuttaCentral's Pāli root text, in IAST and Devanagari.",
+           "see": [{"href": "dhammapada/index.html", "text": "Read all 26 vaggas in Pāli, in IAST and Devanagari"}]}
+        ]}
+      ]
+    },
+    {
       "id": "dharmashastra", "en": "Dharmaśāstra", "sa": "धर्मशास्त्र", "gloss": "The teaching on dharma",
       "intro": "Texts on dharma: duty, conduct, law, and the rites that mark a life.",
       "groups": [
