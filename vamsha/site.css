@@ -106,6 +106,12 @@ h1 {
     text-wrap: pretty;
 }
 
+/* Landing pages start with their navigation or content, not a repeated title. */
+.page > h1,
+.page > .lede {
+    display: none;
+}
+
 /* ---- Header and menu (stamped by scripts/build.mjs) ------------------------- */
 
 .top {
