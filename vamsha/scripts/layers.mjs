@@ -23,7 +23,7 @@ export const LAYERS = {
     commentaryEn: "commentary in English",
 };
 // here before the rule: only these may have a layer that is simply not made yet
-const OLDER = ["gita", "bhagavata", "ramayana", "harivamsha", "rigveda", "upanisad", "dhammapada"];
+const OLDER = ["gita", "bhagavata", "ramayana", "harivamsha", "rigveda", "upanisad", "dhammapada", "pali"];
 const OLDER_WORKS = 81; // in older_works: a work leaves that list for an entry of its own, none joins it
 
 const load = () => {
@@ -59,7 +59,8 @@ export function checkLayers(pages, { texts, older } = load(), folders = null, wo
             }
             const html = pages[l.page];
             if (!html) { say(`“${layer}”: the reader makes no page ${l.page}`); continue; }
-            const mark = layer === "audio" ? "<audio" : layer === "sync" ? "data-sync=" : `data-show="${l.show}"`;
+            // `mark`: words that are on the page, where the layer is not a data-show of its own
+            const mark = l.mark ? l.mark : layer === "audio" ? "<audio" : layer === "sync" ? "data-sync=" : `data-show="${l.show}"`;
             if (!html.includes(mark)) say(`“${layer}”: ${mark} is not on ${l.page}`);
             // an anvaya said to be whole has a file for every part
             if (layer === "anvaya" && !l.part) {

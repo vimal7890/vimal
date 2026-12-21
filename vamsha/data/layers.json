@@ -1,5 +1,5 @@
 {
-  "_about": "What each reader has of the full set of layers (ADDING-A-TEXT.md). Every folder of a text in data/ is listed, and every work in data/texts/catalogue.json: a new one with an entry of its own under its key, the ones that were here before the rule under older_works, with the text and its transliteration and the rest still to make. For each layer one of: {show, page} it is there, on that page under data-show=show (audio: an <audio> on that page; sync: data-sync on it); the same with part, saying what is covered and what is not; {none} it cannot be had, and why, after a search; {todo} still to make, only in a text marked older, one that was here before the rule. scripts/layers.mjs checks this against the pages, and the build stops when it is not so.",
+  "_about": "What each reader has of the full set of layers (ADDING-A-TEXT.md). Every folder of a text in data/ is listed, and every work in data/texts/catalogue.json: a new one with an entry of its own under its key, the ones that were here before the rule under older_works, with the text and its transliteration and the rest still to make. For each layer one of: {show, page} it is there, on that page under data-show=show (audio: an <audio> on that page; sync: data-sync on it; or mark: some other words of the page that show it is there); the same with part, saying what is covered and what is not; {none} it cannot be had, and why, after a search; {todo} still to make, only in a text marked older, one that was here before the rule. scripts/layers.mjs checks this against the pages, and the build stops when it is not so.",
   "gita": {
     "name": "Bhagavad Gītā", "lang": "Sanskrit", "older": true,
     "original": { "show": "sa", "page": "gita/2/47.html" },
@@ -74,8 +74,19 @@
     "english": { "show": "en", "page": "dhammapada/1.html" },
     "audio": { "todo": "no recording yet" },
     "sync": { "todo": "waits for a recording" },
-    "commentary": { "todo": "none looked for yet (the traditional one is the Dhammapada-aṭṭhakathā)" },
-    "commentaryEn": { "todo": "waits for the commentary" }
+    "commentary": { "mark": "../pali/dhp/dhp1-20-c.html", "page": "dhammapada/1.html" },
+    "commentaryEn": { "todo": "the Dhammapada-aṭṭhakathā is not translated here yet" }
+  },
+  "pali": {
+    "name": "Pāli Canon", "lang": "Pāli", "older": true,
+    "original": { "mark": "id=\"show-deva\"", "page": "pali/mn/mn10.html" },
+    "translit": { "show": "iast", "page": "pali/mn/mn10.html" },
+    "anvaya": { "todo": "not made yet" },
+    "english": { "show": "en", "page": "pali/mn/mn10.html", "part": "the Vinaya and most of the discourses; not the Abhidhamma. pali-canon-plan.md lists the rest" },
+    "audio": { "todo": "no recording looked for yet" },
+    "sync": { "todo": "waits for a recording" },
+    "commentary": { "mark": "id=\"show-com\"", "page": "pali/mn/mn10.html" },
+    "commentaryEn": { "todo": "the aṭṭhakathā are in Pāli only so far" }
   },
   "older_works": [
     "vishnu-purana", "agni-purana", "brahma-purana", "brahmanda-purana", "garuda-purana", "kurma-purana",

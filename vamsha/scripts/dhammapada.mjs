@@ -4,6 +4,7 @@
  * Sujato's English translation (CC0) under it. */
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
 import { readerBar } from "./reader.mjs";
@@ -33,6 +34,8 @@ export function loadDhammapada() {
 }
 
 // Pali ḷ is consonantal here; the converter's ḷ represents the vocalic liquid.
+// the commentary's pages, made by scripts/pali.mjs, in the vaggas' order
+const COMMENTARY = Object.keys(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root, "data", "pali", "dhp-c.json.gz")))).pages);
 const paliDevanagari = (line) => toDevanagari(line.replace(/ḷ/g, "ḻ"));
 
 export function dhammapadaPages({ esc, seoLines, headerLines }) {
@@ -111,7 +114,7 @@ ${readerBar({
         })}
 <article class="reader-main">
 <h1>Dhammapada <span class="ref">${n}</span></h1>
-<p class="ch-sub">${esc(vagga.name)}, ‘${esc(EN.titles[n])}’: verses ${first}–${last}.</p>
+<p class="ch-sub">${esc(vagga.name)}, ‘${esc(EN.titles[n])}’: verses ${first}–${last}. <a href="../pali/dhp/${COMMENTARY[i]}-c.html">The stories and commentary on these verses</a>, in Pāli.</p>
 <div class="bverses">
 ${verses}
 ${colophon}
@@ -143,7 +146,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Pāli is SuttaCentral's root text, with its verse numbers, in the usual Roman letters and set mechanically in Devanagari. The English is by Bhikkhu Sujato, a scholar and monk of the Theravāda, who gave his translation to the public domain; it follows the Pāli line by line. The anvaya under each verse sets its words in prose order, each with its meaning; it was made for this site by Claude, an AI model, and has not been checked by a scholar. The headings that tie each verse to a story in the commentary are left out. The Dhammapada is the first of the site's readers from the Pāli Canon. See <a href="../attributions.html#dhammapada">Attributions</a>.</p>
+<p>The Pāli is SuttaCentral's root text, with its verse numbers, in the usual Roman letters and set mechanically in Devanagari. The English is by Bhikkhu Sujato, a scholar and monk of the Theravāda, who gave his translation to the public domain; it follows the Pāli line by line. The anvaya under each verse sets its words in prose order, each with its meaning; it was made for this site by Claude, an AI model, and has not been checked by a scholar. The headings that tie each verse to a story in the commentary are left out. It is one book of <a href="../pali/index.html">the Pāli Canon</a>, which can be read here whole; the stories are in <a href="../pali/dhp/${COMMENTARY[0]}-c.html">its commentary</a>. See <a href="../attributions.html#dhammapada">Attributions</a>.</p>
 </section>
 <footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
 </main>`;
