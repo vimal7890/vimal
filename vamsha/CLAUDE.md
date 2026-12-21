@@ -25,10 +25,10 @@ node vamsha/tools/tests/run.cjs         # browser tests, about a minute (needs P
 ```
 
 Run the build after any change to `data/` or to anything between marker
-comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Harivaṃśa, Upaniṣads,
-Family Trees, Directory, Kali Yuga Tracker, Attributions, then the search
-glass. Pages have no footer:
+comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The Corpus menu includes the Buddhism section and Dhammapada reader; the rest
+of the menu reads Ṛgveda, Bhagavad Gītā, Bhāgavata Purāṇa, Rāmāyaṇa, Harivaṃśa,
+Upaniṣads, Family Trees, Directory, Kali Yuga Tracker, Attributions, then the
+search glass. Pages have no footer:
 Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
@@ -44,6 +44,7 @@ node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English par
 node vamsha/scripts/import-ramayana.mjs SOURCE_DIR   # writes vamsha/data/ramayana/text-N.json from GRETIL's Rāmāyaṇa
 node vamsha/scripts/import-rigveda.mjs SOURCE_DIR    # writes vamsha/data/rigveda/text-N.json from GRETIL's Ṛgveda
 node vamsha/scripts/import-harivamsha.mjs SOURCE_DIR # writes vamsha/data/harivamsha/text-N.json from GRETIL
+node vamsha/scripts/import-dhammapada.mjs PALI_DIR EN_DIR # writes vamsha/data/dhammapada/{text,en}.json from SuttaCentral
 ```
 
 ## Publishing
@@ -73,7 +74,7 @@ the site should behave differently, change the test in the same commit.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the six readers.
+  `seo` and `header` blocks on every page, and writes the readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -169,6 +170,21 @@ the site should behave differently, change the test in the same commit.
   65.28 numbering gap, unusual source IDs and split star-passage order.
   GRETIL's unresolved copyright notice and the exact corrections are in
   `attributions.html`.
+- `dhammapada/` (generated, do not edit): the Dhammapada, with an index and
+  one page per vagga, all 423 Pāli verses in IAST and Devanagari. Its source
+  numbering is retained; search references such as `Dhp 143` go straight to
+  the verse. The English under each verse is Bhikkhu Sujato's (CC0). It has no
+  recording.
+- `data/dhammapada/text.json`: made by `scripts/import-dhammapada.mjs` from
+  SuttaCentral's Pāli root text in the `ms` edition. The importer validates 26
+  vagga headings and boundaries, contiguous source segments, and all 423 verse
+  numbers; it omits story headings and the identical duplicate of verse 416,
+  while retaining the colophons, source recitation marker and final unnumbered
+  uddāna separately. SuttaCentral states that original Pāli texts are public
+  domain; the pinned source and import decisions are in Attributions.
+  `en.json`, from the same repository, is Sujato's translation, segment by
+  segment on the Pāli. `pali-canon-plan.md` records the staged scope for the entire Pāli Mūla
+  Tipiṭaka and keeps commentaries and later literature separate.
 - `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
   `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
   Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
@@ -213,8 +229,8 @@ the site should behave differently, change the test in the same commit.
   panel, a native `<dialog>` with results as you type; `/` and Ctrl+K open it
   too, and without the script the glass is a link to `search.html`, which
   also shows results as you type. A number (2.47) finds its verse,
-  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, and `HV 1.1` finds a verse
-  of the Harivaṃśa.
+  `ramayana 1.1.1` finds a verse of the Rāmāyaṇa, `HV 1.1` finds a verse
+  of the Harivaṃśa, and `Dhp 143` finds a verse of the Dhammapada.
 - `tools/`: not part of any page (`tools/README.md` explains each).
   `tools/translation/`: the style guides the English and the notes were made to, `input.mjs`
   (a translator's input from the site's Sanskrit) and `check.mjs` (checks the

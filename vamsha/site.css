@@ -1876,6 +1876,26 @@ body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
     font-size: 1.1rem;
 }
 
+.dhp-endmatter {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.dhp-endmatter h2 {
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.dhp-endmatter .sloka {
+    font-size: clamp(1rem, 1.8vw, 1.1rem);
+    line-height: 1.6;
+}
+
+.dhp-endmatter .iast {
+    font-size: 0.92rem;
+}
+
 .bv .iast {
     margin-top: 4px;
     color: var(--ink);

@@ -1,5 +1,5 @@
 {
-  "_about": "The works, in sections and groups. A work has an id, en (name), sa (Devanagari) or ta (Tamil script), gloss (what the name means), size, about, parts, people ([{r: role, p: [ids]}], ids from people.json) and see ([{href, text}]). In a compact group, works are listed in a table: veda or verses fill the second column.",
+  "_about": "The works, in sections and groups. A work has an id, en (name), sa (Devanagari) or ta (Tamil script), gloss (what the name means), size, about, parts, people ([{r: role, p: [ids]}], ids from people.json) and see ([{href, text}]). In a compact group, works are listed in a table: veda or verses fill the second column, and full is the name used outside the table (people's pages, search) when en is short for it.",
   "sections": [
     {
       "id": "shruti", "en": "Śruti", "sa": "श्रुति", "gloss": "What was heard",
@@ -85,19 +85,16 @@
       "intro": "Eighteen great Purāṇas (Mahāpurāṇas), and many lesser ones. A Purāṇa is said to have five subjects: creation, its renewal after each dissolution, the genealogies of gods and sages (vaṃśa), the ages of the Manus, and the histories of the royal lines. The trees on this site are the vaṃśa. Tradition makes Vyāsa their compiler and his pupil Romaharṣaṇa their first teller. The Bhāgavata lists all eighteen with their lengths (12.13.4–9): 400,000 verses in all.",
       "see": [{"href": "family-trees.html", "text": "The family trees"}],
       "groups": [
-        {"title": "Two that tell the lines", "works": [
+        {"title": "Available in the reader", "works": [
           {"id": "bhagavata", "en": "Bhāgavata Purāṇa", "sa": "भागवतपुराण", "gloss": "the Purāṇa of the Lord", "size": "12 books (skandhas), 18,000 verses",
            "about": "The lives of Viṣṇu's avatars, the tenth book given to Kṛṣṇa's life at Vraja and Dvārakā, with both royal lines in the ninth. Śuka tells it to King Parīkṣit in the last seven days of the king's life. Book 12 describes the Kali Yuga, and its verse 12.2.33 says when the age began.",
            "people": [{"r": "Told by", "p": ["shuka"]}, {"r": "to", "p": ["parikshit"]}, {"r": "Retold by", "p": ["ugrashravas"]}],
-           "see": [{"href": "bhagavata/index.html", "text": "Read it chapter by chapter, chanted and in English"}, {"href": "bhagavata/12/2.html#v33", "text": "Verse 12.2.33"}, {"href": "kali-yuga.html", "text": "The Kali Yuga Tracker"}]},
-          {"id": "vishnu-purana", "en": "Viṣṇu Purāṇa", "sa": "विष्णुपुराण", "gloss": "the Purāṇa of Viṣṇu", "size": "6 books (aṃśas), 23,000 verses by the traditional count",
-           "about": "One of the oldest Purāṇas, with long genealogies of the royal lines in its fourth book. Parāśara tells it to his pupil Maitreya.",
-           "people": [{"r": "Told by", "p": ["parashara"]}]}
+           "see": [{"href": "bhagavata/index.html", "text": "Read it chapter by chapter, chanted and in English"}, {"href": "bhagavata/12/2.html#v33", "text": "Verse 12.2.33"}, {"href": "kali-yuga.html", "text": "The Kali Yuga Tracker"}]}
         ]},
         {"title": "The eighteen", "compact": true, "head": ["Purāṇa", "Verses", ""], "works": [
           {"id": "brahma-purana", "en": "Brahma", "sa": "ब्रह्म", "verses": "10,000", "about": "Often listed first, and so also called the Ādi ('first') Purāṇa."},
           {"id": "padma-purana", "en": "Padma", "sa": "पद्म", "verses": "55,000", "about": "The second longest, in books (khaṇḍas), mostly devoted to Viṣṇu."},
-          {"id": "vishnu-purana-2", "en": "Viṣṇu", "sa": "विष्णु", "verses": "23,000", "about": "Told by Parāśara to Maitreya.", "ref": "vishnu-purana"},
+          {"id": "vishnu-purana", "en": "Viṣṇu", "full": "Viṣṇu Purāṇa", "sa": "विष्णु", "verses": "23,000", "about": "Told by Parāśara to Maitreya.", "people": [{"r": "Told by", "p": ["parashara"]}]},
           {"id": "shiva-purana", "en": "Śiva", "sa": "शिव", "verses": "24,000", "about": "Śiva, Pārvatī and their sons, and the worship of the liṅga."},
           {"id": "bhagavata-2", "en": "Bhāgavata", "sa": "भागवत", "verses": "18,000", "about": "Told by Śuka to Parīkṣit.", "ref": "bhagavata"},
           {"id": "narada-purana", "en": "Nārada", "sa": "नारद", "verses": "25,000", "about": "Summarises all eighteen Purāṇas."},
@@ -113,6 +110,17 @@
           {"id": "matsya-purana", "en": "Matsya", "sa": "मत्स्य", "verses": "14,000", "about": "Opens with Viṣṇu as a fish (Matsya) saving Manu from the flood."},
           {"id": "garuda-purana", "en": "Garuḍa", "sa": "गरुड", "verses": "19,000", "about": "Viṣṇu's teaching to his eagle Garuḍa; its part on death and the afterlife is read after a death in the family."},
           {"id": "brahmanda-purana", "en": "Brahmāṇḍa", "sa": "ब्रह्माण्ड", "verses": "12,000", "about": "'Of the cosmic egg'; it contains the Lalitā Sahasranāma."}
+        ]}
+      ]
+    },
+    {
+      "id": "buddhism", "en": "Buddhism", "gloss": "The Buddha's teaching",
+      "intro": "The Pāli Canon (Tipiṭaka) is the canon of Theravāda Buddhism, arranged in the Vinaya, Sutta and Abhidhamma Piṭakas. The Sutta Piṭaka contains five Nikāyas; the Dhammapada is one of the works of the Khuddaka Nikāya. This is the first reader in a staged project to build readers for the Pāli Mūla Tipiṭaka. See the <a href=\"pali-canon-plan.md\">Pāli Canon reader plan</a>.",
+      "groups": [
+        {"title": "Khuddaka Nikāya · Sutta Piṭaka", "works": [
+          {"id": "dhammapada", "en": "Dhammapada", "sa": "धम्मपद", "gloss": "verses of the Dhamma", "size": "26 vaggas, 423 verses",
+           "about": "A collection of the Buddha's verses in the Khuddaka Nikāya. In 26 chapters, by theme: the mind, the fool, the wise, anger, craving, the monk, the brahmin.",
+           "see": [{"href": "dhammapada/index.html", "text": "Read it in Pāli and English"}]}
         ]}
       ]
     },
