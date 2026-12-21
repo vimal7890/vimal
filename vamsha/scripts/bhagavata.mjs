@@ -7,6 +7,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
+import { bhagavataVerses } from "./anvaya-texts.mjs";
 import { bhagavataNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari } from "./translit.mjs";
 import { crumbs, readerBar } from "./reader.mjs";
@@ -27,17 +29,21 @@ const CCNCSA = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 export const BHP_SHOW = [
     { key: "sa", label: "Sanskrit verse", on: true },
     { key: "iast", label: "Transliteration", on: true },
+    ANVAYA_SHOW,
     { key: "en", label: "English translation", on: true },
 ];
 
-/** The books, each with its chapters and, where made, the English. */
+let books = null;
+/** The books, each with its chapters and, where made, the English and the anvaya. */
 export function loadBhagavata() {
-    const books = [];
+    if (books) return books;
+    books = [];
+    const noted = bhagavataNotes();
     for (let b = 1; b <= 12; b++) {
         const t = read(`text-${pad(b)}.json`);
         const enFile = path.join(dataDir, `en-${pad(b)}.json`);
         const en = fs.existsSync(enFile) ? JSON.parse(fs.readFileSync(enFile, "utf8")).chapters : {};
-        books.push({ n: b, chapters: t.chapters.map((ch) => ({ ...ch, en: en[String(ch.n)] || null })) });
+        books.push({ n: b, chapters: t.chapters.map((ch) => ({ ...ch, en: en[String(ch.n)] || null, anvaya: loadAnvaya("bhagavata", `${b}.${ch.n}`, bhagavataVerses(ch, noted[`${b}.${ch.n}`])) })) });
     }
     return books;
 }
@@ -115,7 +121,11 @@ ${sp}<p class="sloka" lang="sa" data-show="sa">${saLines}</p>
 <div class="bv-en" data-show="en">
 <p>${t.sp ? `<span class="sp">${esc(t.sp)}</span> ` : ""}${esc(t.en)}${doubts[vs.id] ? ` <a class="nref" href="#note-${vs.id}" aria-label="Note on the text of ${b}.${c}.${esc(vs.v)}">note</a>` : ""}</p>
 </div>` : ""}
-</div>
+</div>${ch.anvaya ? `
+<div class="bv-anvaya" data-show="anvaya">
+<p class="bh-h">Anvaya</p>
+${anvayaHtml(ch.anvaya[vs.id], esc)}
+</div>` : ""}
 </div>`;
         }).join("\n");
         const notes = (ch.notes || []).length
@@ -137,7 +147,7 @@ ${noted.map((vs) => `<li id="note-${vs.id}"><a href="#${vs.id}">${b}.${c}.${esc(
 ${readerBar({
             up: [["../index.html", "Bhāgavata Purāṇa"], ["index.html", `Book ${b}`]],
             key: "vamsha-bhagavata-show",
-            groups: [["Each verse", BHP_SHOW]],
+            groups: [["Each verse", BHP_SHOW.filter((s) => s !== ANVAYA_SHOW || ch.anvaya)]],
             jump: `data-verses="${esc(counts[b - 1][c - 1])}"`,
         })}
 <article class="reader-main">
@@ -151,7 +161,8 @@ ${verses}
 ${textNotes}<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
 <footer class="bhp-credits">
 <p class="lic">${saCredit}</p>
-${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
+${en ? `<p class="lic">${enCredit(up)}</p>` : ""}${ch.anvaya ? `
+<p class="lic">${ANVAYA_CREDIT(up)}</p>` : ""}
 </footer>
 </article>
 </main>`;
@@ -179,7 +190,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}
         const body = `<main class="page chapter-page bhp-book">
 ${crumbs([["../index.html", "Bhāgavata Purāṇa"]])}
 <h1>Book ${b}: ${esc(BOOK_EN[b - 1])} <span class="name-sa" lang="sa">${BOOK_SA[b - 1]}</span></h1>
-<p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}</p>
+<p class="lede">${bk.chapters.length} chapters, ${num(verses)} verses. ${done === bk.chapters.length ? "Every chapter has an English translation." : done ? `${done} of its chapters have an English translation so far.` : "In Sanskrit and transliteration; the English translation of this book has not been made yet."}${bk.chapters.every((ch) => ch.anvaya) ? " Every verse has its anvaya, word by word." : ""}</p>
 <ol class="verse-list">
 ${items}
 </ol>
@@ -199,6 +210,7 @@ ${items}
             const done = bk.chapters.filter((ch) => ch.en).length;
             return `<li><a href="${bk.n}/index.html"><span class="n">Book ${bk.n}: ${esc(BOOK_EN[bk.n - 1])}</span> <span class="name-sa" lang="sa">${BOOK_SA[bk.n - 1]}</span> <span class="count">${bk.chapters.length} chapters, ${num(verses)} verses${done ? (done === bk.chapters.length ? ", in English" : `, ${done} in English`) : ""}</span></a></li>`;
         }).join("\n");
+        const withAnvaya = books.filter((bk) => bk.chapters.every((ch) => ch.anvaya)).map((bk) => bk.n);
         const body = `<main class="page gita-index bhp-index">
 <h1>Bhāgavata Purāṇa <span class="name-sa" lang="sa">श्रीमद्भागवतपुराणम्</span></h1>
 <p class="lede">The Purāṇa of the Lord's devotees, told by Śuka to King Parīkṣit on the banks of the Gaṅgā: the creation, the avatāras, the lines of kings, the life of Kṛṣṇa in its tenth book, and, in its twelfth, the coming of the Kali Yuga.</p>
@@ -207,7 +219,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The recording is Manda Kulkarni's chanting of every chapter. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
+<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar.${withAnvaya.length ? ` The anvaya, a verse's words in prose order, each with its meaning, was made in the same way, and so far has reached ${withAnvaya.length === 12 ? "all twelve books" : withAnvaya.length === 1 ? `book ${withAnvaya[0]}` : `books ${withAnvaya.slice(0, -1).join(", ")} and ${withAnvaya.at(-1)}`}.` : ""} The recording is Manda Kulkarni's chanting of every chapter. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {

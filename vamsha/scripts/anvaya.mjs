@@ -64,7 +64,11 @@ export function checkPart(data, verses) {
     const wrong = Object.keys(data).filter((id) => !ids.has(id)).map((id) => `[${id}]: no such verse`);
     for (const v of verses) {
         if (!data[v.id]) wrong.push(`[${v.id}]: missing`);
-        else for (const p of problems(data[v.id], v.l)) wrong.push(`[${v.id}]: ${p}`);
+        else {
+            const found = problems(data[v.id], v.l);
+            // `alt`: the verse as the site's notes mend it
+            if (found.length && !(v.alt && !problems(data[v.id], v.alt).length)) for (const p of found) wrong.push(`[${v.id}]: ${p}`);
+        }
     }
     return wrong;
 }
