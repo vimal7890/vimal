@@ -160,8 +160,10 @@ the site should behave differently, change the test in the same commit.
   with the sandhi undone, each with its meaning, made for the site by Claude (an
   AI model) and labelled as such; a block per verse, a line per word. The Gītā
   (a file per chapter), the Dhammapada (per vagga) and the nine Upaniṣads
-  (`<key>-<part>`) have it; the Bhāgavata, Rāmāyaṇa, Harivaṃśa and Ṛgveda do not
-  yet. `scripts/anvaya.mjs` reads, checks and shows it, and
+  (`<key>-<part>`) have it. The Bhāgavata (`<book>.<chapter>`) is getting it book
+  by book, each published when it is whole: `data/layers.json` says how far it is, and
+  the next book is made and added there, in Attributions and in the test. The other
+  texts have none yet. `scripts/anvaya.mjs` reads, checks and shows it, and
   `scripts/anvaya-texts.mjs` lists the texts and their verses. The build stops
   if a word is not in its verse or part of a verse has no word, so after mending
   a text, bring its anvaya into line. Write it to

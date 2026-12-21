@@ -15,6 +15,14 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('the verse linked to is lit', await p.evaluate(() => getComputedStyle(document.getElementById('v33')).backgroundColor !== 'rgba(0, 0, 0, 0)'));
     ok('the chapter plays Manda Kulkarni\'s recording of 12.2', await p.evaluate(() => /Shrimad-Bhagawat-Samhita-sanskrit\/13skandha12\/BH-samhita-12-02\.mp3$/.test(document.querySelector('.listen audio').src)));
     ok('a speaker line is shown', await p.evaluate(() => /श्रीशुक उवाच/.test(document.getElementById('v1').textContent) && /Śuka said:/.test(document.getElementById('v1').textContent)));
+    // the anvaya, in the books that have one; the others say nothing of it
+    for (const f of ['1/1', '1/19', '2/7', '2/10']) {
+        await p.goto(V + `bhagavata/${f}.html`);
+        const n = await p.evaluate(() => [document.querySelectorAll('.bverses .bv').length, [...document.querySelectorAll('.bverses .bv > .bv-anvaya')].filter((e) => e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none').length]);
+        ok(`${f}: every verse has its anvaya, shown`, n[0] > 0 && n[0] === n[1], n.join(' / '));
+    }
+    await p.goto(V + 'bhagavata/12/2.html#v33');
+    ok('a chapter without an anvaya has no box for it', await p.evaluate(() => !document.querySelector('#show-anvaya') && !document.querySelector('.bv-anvaya')));
     // what to show
     await choose(p, 'en', false);
     ok('unticking English hides it', await p.evaluate(() => getComputedStyle(document.querySelector('.bv-en')).display === 'none'));
@@ -66,7 +74,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const ch = await p.evaluate(() => document.querySelector('#sd-list a').href);
     ok('searching “bhagavata 10.33” finds the chapter', ch === V + 'bhagavata/10/33.html', ch);
     ok('no script errors', errs.length === 0, errs.join(' / '));
-    for (const [w, url] of [[390, 'bhagavata/12/2.html'], [320, 'bhagavata/10/33.html'], [320, 'bhagavata/5/24.html'], [390, 'bhagavata/index.html']]) {
+    for (const [w, url] of [[390, 'bhagavata/12/2.html'], [320, 'bhagavata/10/33.html'], [320, 'bhagavata/5/24.html'], [320, 'bhagavata/2/7.html'], [390, 'bhagavata/index.html']]) {
         const s = await browser.newPage({ viewport: { width: w, height: 800 } });
         await watch(s);
         await s.goto(V + url);

@@ -4,7 +4,7 @@
  *   node vamsha/tools/translation/anvaya.mjs check gita 2 [FILE]        checks data/gita/anvaya/2.txt, or FILE
  *   node vamsha/tools/translation/anvaya.mjs status                     what is made and what is not
  *
- * texts: gita (chapter), dhammapada (vagga), upanisad (key-part: katha-1, isa-1), and every
+ * texts: bhagavata (book.chapter: 1.8), gita (chapter), dhammapada (vagga), upanisad (key-part: katha-1, isa-1), and every
  * work in data/texts/catalogue.json by its key (chapter: yoga-sutra 1). */
 import fs from "node:fs";
 import { checkPart, parseAnvaya } from "../../scripts/anvaya.mjs";
@@ -27,7 +27,7 @@ if (cmd === "status") {
     if (cmd === "show") {
         const ids = found.verses.map((v) => v.id);
         const from = a ? ids.indexOf(a) : 0, to = b ? ids.indexOf(b) : ids.length - 1;
-        for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n`);
+        for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n${(v.doubts || []).map((d) => `   note: ${d.sa}${d.read ? `, read ${d.read}` : ""}: ${d.en}${d.note ? `. ${d.note}` : ""}\n`).join("")}`);
     } else {
         const file = a || anvayaFile(text, part);
         let wrong;
