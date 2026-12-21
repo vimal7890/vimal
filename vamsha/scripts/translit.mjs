@@ -30,6 +30,7 @@ function tokenize(text) {
     const out = [];
     let i = 0;
     outer: while (i < s.length) {
+        if (s.startsWith("m̐", i)) { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; } // before m alone is read
         for (const [r, ind, mat] of VOWELS) {
             if (s.startsWith(r, i)) { out.push({ t: "V", s: ind, m: mat }); i += r.length; continue outer; }
         }
@@ -41,7 +42,6 @@ function tokenize(text) {
         else if (ch === "ḥ") out.push({ t: "X", s: "ः", mark: true });
         else if (ch === "\u030d") out.push({ t: "X", s: "॑", mark: true });
         else if (ch === "\u0331") out.push({ t: "X", s: "॒", mark: true });
-        else if (s.startsWith("m̐", i)) { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; }
         else if (ch >= "0" && ch <= "9") out.push({ t: "X", s: DIGITS[+ch] });
         else out.push({ t: "X", s: ch });
         i += 1;

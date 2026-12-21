@@ -69,7 +69,11 @@ for him.
   edition, in Sanskrit and transliteration; the English translation is to
   follow), the Upaniṣads reader (`vamsha/upanisad/`, generated:
   nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
-  translation made for the site by Claude), the Ṛgveda reader
+  translation made for the site by Claude), All Texts (`vamsha/texts/`,
+  generated: 81 other works from GRETIL in one shared reader, among them
+  sixteen Purāṇa texts, the law-books, the sūtras of the six schools, Tantras,
+  hymns, the court poems, the Arthaśāstra and the Kāma Sūtra; Sanskrit and
+  transliteration, English to follow), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
   accents and transliteration from GRETIL), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
