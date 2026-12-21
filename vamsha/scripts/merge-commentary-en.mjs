@@ -22,6 +22,8 @@ const comm = JSON.parse(fs.readFileSync(path.join(data, `${key}.json`), "utf8"))
 const intros = JSON.parse(fs.readFileSync(path.join(data, "intros.json"), "utf8"));
 const split = (t) => t.split(/\n\n+/).filter((p) => p.trim());
 const source = intros[key] ? { intro: split(intros[key]) } : {};
+// Śaṅkara on chapter 18 comes from data/gita/sankara-18.json (transcribed; see its _about)
+if (key === "sankara" && fs.existsSync(path.join(data, "sankara-18.json"))) Object.assign(comm, JSON.parse(fs.readFileSync(path.join(data, "sankara-18.json"), "utf8")).passages);
 for (const [id, rec] of Object.entries(comm)) source[`${id.split(".")[0]}.${rec.from}-${rec.to}`] = split(rec.text);
 const file = path.join(data, `${key}-en.json`);
 const out = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).passages : {};
