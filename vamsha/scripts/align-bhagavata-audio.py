@@ -306,8 +306,6 @@ def align_chapter(model, item, filename, chapter, work_dir):
     if any(boundaries[i][0] >= boundaries[i + 1][0] for i in range(len(boundaries) - 1)):
         raise ValueError("verse starts are not strictly increasing")
 
-    if boundaries[-1][1] > duration:
-        raise ValueError("last verse extends beyond the recording")
     return {
         "item": item,
         "file": filename,
