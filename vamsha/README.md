@@ -15,13 +15,14 @@ teachers who hand a text down. The site follows both.
 - `people.html`: the directory, with parents, marriages, children, works and sources for everyone in the trees
 - `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's translation and six Sanskrit commentaries (generated)
 - `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
+- `upanisad/`: nine of the principal Upaniṣads part by part, every passage in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and Śaṅkara's Sanskrit commentary where GRETIL has it (generated)
 - `kali-yuga.html`: the Kali Yuga Tracker, in English, Sanskrit and Tamil, with the verse that dates the age read aloud
 - `attributions.html`: every source and its terms
 
 ## Building
 
 Plain HTML, CSS and JavaScript, no dependencies. The trees, the catalogue and
-the directory and the two readers are generated from `data/`:
+the directory and the three readers are generated from `data/`:
 
 Vaṃśa lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:

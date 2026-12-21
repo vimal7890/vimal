@@ -25,8 +25,8 @@ python3 -m http.server 8123 --bind 127.0.0.1   # preview at /vamsha/ (the trees'
 
 Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
-reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Family Trees, Directory, Kali
-Yuga Tracker, Attributions, then the search glass. Pages have no footer:
+reads Corpus, Bhagavad Gītā, Bhāgavata Purāṇa, Upaniṣads, Family Trees,
+Directory, Kali Yuga Tracker, Attributions, then the search glass. Pages have no footer:
 Attributions is reached from the menu.
 
 The readers' data is made by hand, from downloaded sources:
@@ -36,6 +36,8 @@ node vamsha/scripts/import-gita.mjs SOURCE_DIR        # writes vamsha/data/gita/
 node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR   # writes vamsha/data/bhagavata/text-NN.json from GRETIL
 node vamsha/scripts/merge-bhagavata-en.mjs DIR        # adds checked English chapters (DIR/B.C.json) to data/bhagavata/en-NN.json
 node vamsha/scripts/merge-commentary-en.mjs KEY DIR   # adds a Gītā commentary's checked English passages (DIR/C.F-T.json) to data/gita/KEY-en.json
+node vamsha/scripts/import-upanisad.mjs SOURCE_DIR    # writes vamsha/data/upanisad/<key>.json from GRETIL's nine files
+node vamsha/scripts/merge-upanisad-en.mjs DIR         # adds checked English parts (DIR/KEY.PART.json) to data/upanisad/<key>-en.json
 ```
 
 ## Publishing
@@ -63,7 +65,7 @@ included.
   everyone's parents, spouses and children from the trees, and writes the trees,
   the catalogue and the directory into the pages between `<!-- trees -->`,
   `<!-- works -->` and `<!-- people -->` markers. It also stamps the
-  `seo` and `header` blocks on every page, and writes the Gītā reader.
+  `seo` and `header` blocks on every page, and writes the three readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
   chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
@@ -107,6 +109,26 @@ included.
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
   the recording's file for each chapter.
+- `upanisad/` (generated, do not edit): the Upaniṣads reader, written by
+  `scripts/upanisad.mjs`: `upanisad/index.html` and, for each of the nine
+  Upaniṣads, `upanisad/<key>/index.html`, which is the reading page for one in
+  a single part (Īśa, Māṇḍūkya) and a contents page for the others, whose parts
+  (vallī, praśna, adhyāya, prapāṭhaka) are `upanisad/<key>/<n>.html`. A part
+  page is laid out like a Bhāgavata chapter, every passage anchored by its
+  number within the part (`#v3`, or `#v8-7` for khaṇḍa 8, passage 7, with a
+  heading where a khaṇḍa, brāhmaṇa or anuvāka begins), and refs written as the
+  Upaniṣads are cited (Kaṭha 1.2.3, Chāndogya 6.8.7). "Choose what to show"
+  adds Śaṅkara's Sanskrit commentary under each passage, off at first;
+  `upanisad.js` remembers the choice and fills the menus. The Kena, Muṇḍaka,
+  Kauṣītaki and Maitrī are not here: no text with a licence that allows it.
+- `data/upanisad/`: `<key>.json` per Upaniṣad, made by
+  `scripts/import-upanisad.mjs` from GRETIL (CC BY-NC-SA 4.0; the comment at
+  its top lists what it mends), each part with its passages (`l`, lines in
+  IAST; `bh`, Śaṅkara's commentary, one string per paragraph) and, where
+  GRETIL has one, his introduction (`intro`); `<key>-en.json`, the English,
+  made for the site by Claude (an AI model) passage by passage and labelled
+  as such, added with `scripts/merge-upanisad-en.mjs`, which refuses a part
+  whose passages do not match the Sanskrit.
 - `attributions.html`: where everything comes from and on what terms, and what
   was left out and why. Keep it up to date with any new source. Because the
   commentaries are CC BY-NC-SA, the site must stay non-commercial, and the
