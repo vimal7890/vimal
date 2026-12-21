@@ -196,7 +196,6 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
 <aside class="reader-side">
 ${showPanel()}
 ${jump(c, v)}
-<p class="side-links"><a href="index.html">All verses of chapter ${c}</a><br><a href="../../attributions.html#gita">Attributions</a></p>
 </aside>
 <article class="reader-main">
 <header class="verse-head">
@@ -212,7 +211,6 @@ ${iast}
 <div class="texts">
 ${blocks.join("\n")}
 </div>
-${pager.replace('aria-label="Verses"', 'aria-label="Verses, again"')}
 </article>
 </div>
 </main>`;
@@ -286,8 +284,7 @@ ${EN[key].intro.map((p) => `<p>${esc(p)}</p>`).join("\n")}
         };
         const body = `<main class="page gita-index">
 <h1>Bhagavad Gītā <span class="name-sa" lang="sa">श्रीमद्भगवद्गीता</span></h1>
-<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters. Each verse here has its Sanskrit, a transliteration, Annie Besant's English translation, and the Sanskrit commentaries of ${COMMENTARIES.map((c) => c.name).slice(0, -1).join(", ")} and ${COMMENTARIES[COMMENTARIES.length - 1].name}${IN_ENGLISH.length === COMMENTARIES.length ? ", every one of them also in English, translated for this site by Claude, an AI model" : IN_ENGLISH.length ? `, with ${IN_ENGLISH.map((c) => `${c.name}'s`).join(", ").replace(/, ([^,]*)$/, " and $1")} also in English, translated for this site by Claude, an AI model` : ""}. Choose which to show on any verse; the choice is remembered.</p>
-<nav class="pager" aria-label="Start"><span class="prev"></span><a class="up" href="1/1.html">Begin with 1.1</a><span class="next"></span></nav>
+<p class="lede">The dialogue of Kṛṣṇa and Arjuna on the field of Kurukṣetra, from the Bhīṣmaparvan of the Mahābhārata: ${total} verses in eighteen chapters.</p>
 <ol class="chapter-list">
 ${cards}
 </ol>
