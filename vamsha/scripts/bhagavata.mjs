@@ -47,6 +47,8 @@ function loadSync(b, ch) {
     const t = JSON.parse(fs.readFileSync(file, "utf8"));
     const wrong = (what) => { throw new Error(`data/bhagavata/sync/${part}.json: ${what}`); };
     const parts = t.parts || [{ src: t.src, bytes: t.bytes, duration: t.duration }];
+    const known = JSON.parse(fs.readFileSync(path.join(dataDir, "audio.json"), "utf8"));
+    if (t.item === known.item && t.src !== `https://archive.org/download/${known.item}/${known.chapters[part].file}`) wrong("it is not the chapter's own file");
     if (parts.some((p) => !p.src?.startsWith(`https://archive.org/download/${t.item}/`) || !(p.bytes > 0) || !(p.duration > 0))) wrong("the recording's address, size or length is missing");
     if (!(t.error <= 0.22)) wrong("the transcript is too far from the text");
     const missing = t.missing || [];
@@ -148,6 +150,18 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
 <summary>Listen <span class="by">chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)})</span></summary>
 ${whole}
 </details>`;
+        // the verses the reader leaves out have no times; the page says which
+        const left = ch.verses.filter((vs) => sync.missing.includes(vs.id)).map((vs) => esc(vs.v));
+        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
+        const hint = `<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
+<p class="audio-hint audio-status" aria-live="polite"></p>`;
+        const press = "with each word lit as it is chanted. Press a Sanskrit or transliterated word to hear from there to the end of its verse, or a verse's number to play on from it.";
+        // where only the one recording can be used, it is the one that is timed
+        if (sync.item === audio.item) return `<details class="listen">
+<summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}), ${press}</p>
+${whole.replace('preload="none"', `preload="none" data-sync="${b}.${c}"`).replace("\n", `\n${hint}\n`)}
+</details>`;
         const length = clock(sync.parts.reduce((sum, p) => sum + p.duration, 0));
         const players = sync.parts.map((p, i) => {
             const player = (label) => `<audio controls preload="none" data-sync="${b}.${c}" aria-label="${label}" src="${esc(p.src)}"></audio>`;
@@ -156,17 +170,13 @@ ${whole}
             const label = `Part ${i + 1}, verses ${esc(own[0].v)}–${esc(own[own.length - 1].v)}`;
             return `<p class="audio-hint">${label} (${clock(p.duration)})</p>\n${player(label)}`;
         }).join("\n");
-        // verses the reader leaves out have no times; the page says which
-        const left = ch.verses.filter((vs) => sync.missing.includes(vs.id)).map((vs) => esc(vs.v));
-        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
         return `<details class="listen">
 <summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
 <p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).</p>
 ${whole}
-<p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), with each word lit as it is chanted. Press a Sanskrit or transliterated word to hear from there to the end of its verse, or a verse's number to play on from it.</p>
+<p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), ${press}</p>
 ${players}
-<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
-<p class="audio-hint audio-status" aria-live="polite"></p>
+${hint}
 <p class="lic">Recording from the <a href="https://archive.org/details/${sync.item}">Internet Archive</a>. Its uploader marks it <a href="${by.licenseurl}">${esc(by.licence)}</a>, a claim that has not been independently verified. Played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
 </details>`;
     };

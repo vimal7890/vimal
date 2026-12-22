@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate verse/word timings for the Bhāgavata's PDM-marked recordings.
+"""Generate verse/word timings for the Bhāgavata's recordings.
+
+Dr. M. V. R. Sharma's, marked public domain, where he has the chapter; otherwise
+Mrs. Manda Kulkarni's (CC BY-NC-ND 3.0), which Vimal chose for the rest on
+22 December 2026. Hers is only listened to: the file is streamed whole and unaltered,
+and the times are kept apart from it.
 
 Optional offline tooling; the site build does not need these Python packages.
 Requires PyTorch, torchaudio, NeMo, huggingface_hub, imageio-ffmpeg and
@@ -166,15 +171,15 @@ def load_model():
     return model.eval()
 
 
-def archive_metadata(item):
+def archive_metadata(item, licence=PDM, creator="M.V.R.Sharma"):
     url = f"https://archive.org/metadata/{urllib.parse.quote(item)}"
     with urllib.request.urlopen(url, timeout=40) as response:
         metadata = json.load(response)
     details = metadata.get("metadata", {})
     license_url = str(details.get("licenseurl", "")).replace("http://", "https://")
-    if license_url != PDM:
-        raise ValueError(f"{item} is not marked Public Domain Mark 1.0")
-    if "M.V.R.Sharma" not in str(details.get("creator", "")):
+    if license_url != licence:
+        raise ValueError(f"{item} is not marked {licence}")
+    if creator not in str(details.get("creator", "")):
         raise ValueError(f"{item} has an unexpected recording creator")
     return metadata
 
@@ -516,6 +521,21 @@ def selected_chapters(args):
                     filenames[0] if len(filenames) == 1 else sorted(filenames),
                     chapters[number],
                 ))
+    # the chapters Dr. Sharma's marked uploads lack
+    whole = json.loads((DATA / "audio.json").read_text())
+    covered = {(book, number) for book, number, *_ in selection}
+    for book in range(1, 13):
+        if args.book is not None and args.book != book:
+            continue
+        text = json.loads((DATA / f"text-{book:02d}.json").read_text())
+        for chapter in text["chapters"]:
+            number, recording = chapter["n"], whole["chapters"].get(f"{book}.{chapter['n']}")
+            if args.chapter is not None and args.chapter != number:
+                continue
+            if recording and (book, number) not in covered:
+                selection.append((book, number, whole["item"], recording["file"], chapter))
+    if any(item == whole["item"] for _, _, item, *_ in selection):
+        archive_metadata(whole["item"], whole["licenseurl"], "")
     return selection
 
 
@@ -577,9 +597,10 @@ def main():
                 print(f"SKIP {key}: {error}", file=sys.stderr)
                 continue
             if item not in sizes:
+                with urllib.request.urlopen(f"https://archive.org/metadata/{item}/files", timeout=40) as reply:
+                    listed = json.load(reply)["result"]
                 sizes[item] = {
-                    Path(entry["name"]).name: int(entry["size"])
-                    for entry in archive_metadata(item)["files"] if entry.get("size")
+                    entry["name"]: int(entry["size"]) for entry in listed if entry.get("size")
                 }
             write_sync(key, timing, sizes[item])
             print(
