@@ -292,10 +292,27 @@ def extra_speech(verse, timing, recognized, char_times):
         return []
     found = []
     if first >= 10:
-        found.append((char_times[low] - 0.05, char_times[low + first] - 0.1))
+        found.append((timing["starts"][speaker] - 0.05, char_times[low + first] - 0.1))
     if len(heard) - last >= 10:
         found.append((char_times[low + last] - 0.05, timing["end"]))
     return found
+
+
+def pace(verse, timing):
+    """Seconds for each letter of a verse."""
+    return (timing["end"] - timing["starts"][0]) / len("".join(verse["l"]))
+
+
+def is_unclear(verse, timing, usual_pace, recognized, char_times):
+    """Whether there is time for the verse but the model makes out little in it.
+
+    Such a verse is chanted, only faintly; one that is left out has no time of its
+    own, or has other words in its place.
+    """
+    low = bisect.bisect_left(char_times, timing["starts"][0])
+    high = bisect.bisect_left(char_times, timing["end"])
+    letters = len(clean(devanagari(" ".join(verse["l"]))).replace(" ", ""))
+    return high - low < 0.5 * letters and pace(verse, timing) > 0.6 * usual_pace
 
 
 def find_first_verse(verse, recognized, char_frames, frame_seconds):
@@ -407,17 +424,20 @@ def align_chapter(model, item, filename, chapter, work_dir):
 
     # Silence speech that is not in the text, and leave out, one at a time, any verse
     # the reader does not recite; align again after each change.
-    verses, missing, silenced = list(chapter["verses"]), [], 0
+    verses, missing, silenced, onsets = list(chapter["verses"]), [], 0, {}
     while True:
         char_times = [frame * frame_seconds for frame in char_frames]
         result, crop_seconds, expected = align_verses(
             {**chapter, "verses": verses}, log_probs[:end_frame], frame_seconds,
             tokenizer, recognized, char_frames, end_frame * frame_seconds,
         )
-        extras = [
-            stretch for verse in verses
-            for stretch in extra_speech(verse, result[verse["id"]], recognized, char_times)
-        ]
+        extras = []
+        for verse in verses:
+            timing = result[verse["id"]]
+            for start, stop in extra_speech(verse, timing, recognized, char_times):
+                extras.append((start, stop))
+                if start < timing["starts"][len(words(verse.get("sp", "")))]:
+                    onsets[verse["id"]] = stop
         if extras and silenced < 10:
             silenced += 1
             log_probs = log_probs.clone()
@@ -427,9 +447,11 @@ def align_chapter(model, item, filename, chapter, work_dir):
                 log_probs[stretch, 0] = 0.0
             recognized, char_frames = ctc_text(log_probs, tokenizer)
             continue
+        usual_pace = float(np.median([pace(verse, result[verse["id"]]) for verse in verses]))
         heard, worst = min(
             (heard_share(verse, result[verse["id"]], recognized, char_times), index)
             for index, verse in enumerate(verses)
+            if not is_unclear(verse, result[verse["id"]], usual_pace, recognized, char_times)
         )
         if heard >= NOT_RECITED:
             break
@@ -439,6 +461,16 @@ def align_chapter(model, item, filename, chapter, work_dir):
     start_frame = round(crop_seconds / frame_seconds)
     transcript, _ = ctc_text(log_probs[start_frame:end_frame], tokenizer)
     cer = edit_distance(expected, transcript) / max(1, len(expected))
+    # A short first word can be left stranded before the speech that was silenced.
+    for verse in verses:
+        starts, speaker = result[verse["id"]]["starts"], len(words(verse.get("sp", "")))
+        onset = onsets.get(verse["id"], 0)
+        later = [time for time in starts[speaker:] if time >= onset]
+        if onset and later:
+            starts[speaker:] = [
+                time if time >= onset else round(min(onset, later[0]), 2)
+                for time in starts[speaker:]
+            ]
     if cer > 0.22:
         raise ValueError(f"transcript error {cer:.1%} exceeds 22%")
     missing = [verse["id"] for verse in chapter["verses"] if verse["id"] in missing]
