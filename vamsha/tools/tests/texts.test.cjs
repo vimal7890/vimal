@@ -31,6 +31,23 @@ suite(async ({ browser, ok, watch, V }) => {
         ok(`${f} is in English, by ${by}`, r[0] === r[1] && begins.test(r[2]) && r[3].includes(by), r.slice(0, 3).join(' / '));
     }
 
+    // the Kāma Sūtra's anvaya: on every sūtra but those left out by choice, and the page says which
+    {
+        const w = works.find((x) => x.key === 'kama-sutra'), { chapters } = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/texts/kama-sutra.json'), 'utf8'));
+        const wrong = [];
+        let n = 0;
+        for (const c of chapters) {
+            const ids = c.verses.map((v) => v.id), out = (w.noAnvaya[c.id] || []).flatMap(([a, b]) => ids.slice(ids.indexOf(a), ids.indexOf(b) + 1));
+            await p.goto(V + `texts/kama-sutra/${c.id}.html`);
+            const r = await p.evaluate(() => [document.querySelectorAll('.bv-anvaya').length, document.querySelector('.bhp-credits').innerText]);
+            n += r[0];
+            if (r[0] !== ids.length - out.length || (r[0] > 0) !== r[1].includes('Anvaya (the words') || (out.length > 0) !== r[1].includes(w.noAnvayaWhy)) wrong.push(`${c.id} ${r[0]}`);
+        }
+        ok('the Kāma Sūtra has its anvaya, but for the sūtras left out by choice', !wrong.length && n === 1424, `${n} ${wrong.join(', ')}`);
+        await p.goto(V + 'texts/kama-sutra/2-8.html');
+        ok('a sūtra left out has no anvaya, and the page names it', await p.evaluate(() => !document.querySelector('#v11 .bv-anvaya') && /By choice, 2\.8\.11 to 2\.8\.12 and 2\.8\.14 have none/.test(document.querySelector('.bhp-credits').innerText)));
+    }
+
     // the two hymns whose English covers only part of the page
     for (const [f, n, last] of [['shiva-mahimna-stava/index', 35, /^With him who reads this hymn\n/], ['saundarya-lahari/index', 41, /^Oh Mother-Father/]]) {
         await p.goto(V + `texts/${f}.html`);

@@ -40,7 +40,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 
 /* ---- Site ------------------------------------------------------------------ */
 
-const SITE_NAME = "Hindu Library";
+const SITE_NAME = "Indic Library";
 // Where the site is served. GitHub Pages serves page.html at /page as well.
 const SITE_URL = "https://vimal.my/vamsha";
 const THEME = "#ffffff";
@@ -48,27 +48,27 @@ const FONT_URL = "https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf";
 
 const PAGES = {
     "index.html": {
-        title: "Hindu Library: the texts and family trees of Hinduism",
+        title: "Indic Library: the texts and family trees of Hinduism",
         description: "The scriptures of Hinduism and the family trees of its epics: the Kurus of the Mahābhārata, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, with sources for every line.",
     },
     "family-trees.html": {
-        title: "Family Trees · Hindu Library",
+        title: "Family Trees · Indic Library",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and Pāṇḍavas, Kṛṣṇa's Yādavas, Rāma's Ikṣvākus, Sītā's kings of Videha, and Vyāsa's line, each sourced chapter by chapter.",
         nav: "family-trees.html",
     },
     "kali-yuga.html": {
-        title: "Kali Yuga Tracker · Hindu Library",
+        title: "Kali Yuga Tracker · Indic Library",
         description: "A live countdown of the time left in the Kali Yuga, the present age in Hindu cosmology, which began when Krishna left the earth in 3102 BCE.",
         nav: "kali-yuga.html",
     },
     "search.html": {
-        title: "Search · Hindu Library",
-        description: "Search the Hindu Library: the people of the family trees, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.",
+        title: "Search · Indic Library",
+        description: "Search the Indic Library: the people of the family trees, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.",
         nav: "search.html",
     },
     "attributions.html": {
-        title: "Attributions · Hindu Library",
-        description: "Where everything in the Hindu Library comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts, and the recordings.",
+        title: "Attributions · Indic Library",
+        description: "Where everything in the Indic Library comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts, and the recordings.",
         nav: "attributions.html",
     },
 };
@@ -508,7 +508,7 @@ function personPage(id, order) {
     const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
     const pager = `<nav class="pager" aria-label="People, A to Z">${prev ? `<a class="prev" rel="prev" href="${prev}.html">← ${nameHTML(prev)}</a>` : `<span class="prev"></span>`}${next ? `<a class="next" rel="next" href="${next}.html">${nameHTML(next)} →</a>` : `<span class="next"></span>`}</nav>`;
     const description = p.note ? (p.note.length > 155 ? p.note.slice(0, 155).replace(/\s\S*$/, "") + "…" : p.note) : `${p.en} in the family trees of the Mahābhārata and the Rāmāyaṇa.`;
-    const title = `${p.en} · Hindu Library`;
+    const title = `${p.en} · Indic Library`;
     const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
     return [
         `<!DOCTYPE html>`,
@@ -642,9 +642,9 @@ searchRows.push(...harivamshaSearchRows());
 searchRows.push(...upanisadSearchRows());
 searchRows.push(...textsSearchRows());
 for (const [file, page] of Object.entries(PAGES)) {
-    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Hindu Library$/, ""), "", "", page.description, file, ""]);
+    if (file !== "search.html") searchRows.push(["g", page.title.replace(/ · Indic Library$/, ""), "", "", page.description, file, ""]);
 }
-const searchJSON = JSON.stringify({ about: "The Hindu Library's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
+const searchJSON = JSON.stringify({ about: "The Indic Library's search index, written by scripts/build.mjs.", rows: searchRows }) + "\n";
 const searchPath = path.join(root, "search.json");
 if (!fs.existsSync(searchPath) || fs.readFileSync(searchPath, "utf8") !== searchJSON) {
     changed++;

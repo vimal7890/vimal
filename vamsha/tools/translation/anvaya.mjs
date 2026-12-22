@@ -27,13 +27,13 @@ if (cmd === "status") {
     if (cmd === "show") {
         const ids = found.verses.map((v) => v.id);
         const from = a ? ids.indexOf(a) : 0, to = b ? ids.indexOf(b) : ids.length - 1;
-        for (const v of found.verses.slice(from, to + 1)) console.log(`[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n${(v.doubts || []).map((d) => `   note: ${d.sa || "the verse"}${d.read ? `, read ${d.read}` : ""}${d.en ? `: ${d.en}` : ""}${d.note ? `. ${d.note}` : ""}\n`).join("")}`);
+        for (const v of found.verses.slice(from, to + 1)) console.log(v.without ? `[${v.id}] has no anvaya, by choice: leave it out\n` : `[${v.id}]\n${v.l.join("\n")}\n   ${v.en || ""}\n${(v.doubts || []).map((d) => `   note: ${d.sa || "the verse"}${d.read ? `, read ${d.read}` : ""}${d.en ? `: ${d.en}` : ""}${d.note ? `. ${d.note}` : ""}\n`).join("")}`);
     } else {
         const file = a || anvayaFile(text, part);
         let wrong;
         try { wrong = checkPart(parseAnvaya(fs.readFileSync(file, "utf8"), file), found.verses); } catch (e) { wrong = [e.message]; }
         for (const w of wrong) console.log(w);
-        console.log(wrong.length ? `${wrong.length} to mend` : `all ${found.verses.length} verses are in order`);
+        console.log(wrong.length ? `${wrong.length} to mend` : `all ${found.verses.filter((v) => !v.without).length} verses are in order`);
         process.exitCode = wrong.length ? 1 : 0;
     }
 }

@@ -1,4 +1,4 @@
-# Translating Śaṅkara's Gītābhāṣya for the Hindu Library: style guide
+# Translating Śaṅkara's Gītābhāṣya for the Indic Library: style guide
 
 You are translating the commentary on the Bhagavad Gītā ascribed to Śaṅkara (GRETIL's
 Sanskrit, in IAST) into English for a non-commercial study site, vimal.my/vamsha. Each
