@@ -8,6 +8,7 @@ never copied into the repository.
 """
 
 import argparse
+import bisect
 import json
 import math
 import re
@@ -45,6 +46,10 @@ SOURCES = {
     9: ["sravanam09"],
     10: ["sravananam10a", "skanda10b"],
 }
+# How the closing formula sounds in the transcript, and the share of a verse that must
+# be heard for it to count as recited (chance likeness between verses is about 0.2).
+COLOPHON = "इतिश्रीमद्भागवतेमहापुराणे"
+NOT_RECITED = 0.35
 DROP = re.compile(r"[\u0966-\u096f।॥ऽॐ\u0951-\u0954\u1cd0-\u1cff]")
 KEEP = re.compile(r"[^\u0900-\u097f\s]")
 
@@ -256,16 +261,38 @@ def split_parts(result, verses, filenames, lengths):
     ]
 
 
-def align_chapter(model, item, filename, chapter, work_dir):
-    """Align a chapter; filename is a list when the recording is in parts."""
-    filenames = [filename] if isinstance(filename, str) else filename
-    loaded = [load_waveform(item, name, work_dir) for name in filenames]
-    sample_rate = loaded[0][1]
-    waveform = np.concatenate([part for part, _ in loaded])
-    log_probs = infer_ctc_log_probs(model, waveform, sample_rate)
-    frame_seconds = len(waveform) / sample_rate / len(log_probs)
-    tokenizer = model.tokenizer.tokenizers_dict["sa"]
+def heard_share(verse, timing, recognized, char_times):
+    """How much of a verse, its speaker line aside, is heard between its bounds (0 to 1)."""
+    all_words = chapter_words({"verses": [verse]})[0]
+    speaker = len(words(verse.get("sp", "")))
+    expected = "".join(clean(devanagari(word)).replace(" ", "") for word in all_words[speaker:])
+    low = bisect.bisect_left(char_times, timing["starts"][speaker] - 0.25)
+    high = bisect.bisect_left(char_times, timing["end"] + 0.25)
+    heard = recognized[low:high]
+    return 1 - edit_distance(heard, expected) / max(len(heard), len(expected), 1)
 
+
+def find_first_verse(verse, recognized, char_frames, frame_seconds):
+    """The frame to start from: the first verse, with or without its speaker line."""
+    best = None
+    for speaker in {verse.get("sp", ""), ""}:
+        verse_words = chapter_words({"verses": [{**verse, "sp": speaker}]})[0]
+        text = "".join(clean(devanagari(word)).replace(" ", "") for word in verse_words)
+        position, match_error = find_subsequence(text[:80], recognized)
+        # Without the speaker line, leave room before the verse for a shortened one.
+        margin = 2.5 if verse.get("sp") and not speaker else 0.18
+        # The full opening wins unless leaving the speaker line out is clearly better.
+        rank = match_error + (0.05 if margin > 1 else 0)
+        if best is None or rank < best[0]:
+            best = (rank, match_error, position, margin)
+    _, match_error, position, margin = best
+    if match_error > 0.30:
+        raise ValueError(f"could not locate first verse (match error {match_error:.1%})")
+    return max(0, char_frames[position] - math.ceil(margin / frame_seconds))
+
+
+def align_verses(chapter, log_probs, frame_seconds, tokenizer, recognized, char_frames, duration):
+    """Word starts and an end for every verse, from the first verse to the end of log_probs."""
     verse_words = chapter_words(chapter)
     devanagari_words = [
         [clean(devanagari(word)) for word in verse] for verse in verse_words
@@ -273,20 +300,11 @@ def align_chapter(model, item, filename, chapter, work_dir):
     expected = "".join(
         word.replace(" ", "") for verse in devanagari_words for word in verse
     )
-    recognized, char_frames = ctc_text(log_probs, tokenizer)
-    first_verse = "".join(word.replace(" ", "") for word in devanagari_words[0])
-    prefix = first_verse[: min(80, len(first_verse))]
-    position, match_error = find_subsequence(prefix, recognized)
-    if match_error > 0.30:
-        raise ValueError(f"could not locate first verse (match error {match_error:.1%})")
-
-    crop_frame = max(0, char_frames[position] - math.ceil(0.18 / frame_seconds))
+    crop_frame = find_first_verse(chapter["verses"][0], recognized, char_frames, frame_seconds)
     crop_seconds = crop_frame * frame_seconds
     cropped = log_probs[crop_frame:]
     recognized_after_start, _ = ctc_text(cropped, tokenizer)
     cer = edit_distance(expected, recognized_after_start) / max(1, len(expected))
-    if cer > 0.22:
-        raise ValueError(f"transcript error {cer:.1%} exceeds 22%")
 
     word_ids = [
         [tokenizer.text_to_ids(clean(word)) for word in verse]
@@ -328,7 +346,6 @@ def align_chapter(model, item, filename, chapter, work_dir):
         boundaries.append((starts[0], last_word_end))
         result[verse["id"]] = {"starts": starts}
 
-    duration = len(waveform) / sample_rate
     for index, (start, spoken_end) in enumerate(boundaries):
         next_start = boundaries[index + 1][0] if index + 1 < len(boundaries) else None
         end = (
@@ -341,17 +358,62 @@ def align_chapter(model, item, filename, chapter, work_dir):
         result[chapter["verses"][index]["id"]]["end"] = round(end, 2)
     if any(boundaries[i][0] >= boundaries[i + 1][0] for i in range(len(boundaries) - 1)):
         raise ValueError("verse starts are not strictly increasing")
+    return result, crop_seconds, cer
+
+
+def align_chapter(model, item, filename, chapter, work_dir):
+    """Align a chapter; filename is a list when the recording is in parts."""
+    filenames = [filename] if isinstance(filename, str) else filename
+    loaded = [load_waveform(item, name, work_dir) for name in filenames]
+    sample_rate = loaded[0][1]
+    waveform = np.concatenate([part for part, _ in loaded])
+    log_probs = infer_ctc_log_probs(model, waveform, sample_rate)
+    frame_seconds = len(waveform) / sample_rate / len(log_probs)
+    tokenizer = model.tokenizer.tokenizers_dict["sa"]
+
+    recognized, char_frames = ctc_text(log_probs, tokenizer)
+    char_times = [frame * frame_seconds for frame in char_frames]
+
+    # The reader closes with "iti śrīmad-bhāgavate mahāpurāṇe ..."; stop before it,
+    # or the last verse is stretched over words that are not its own.
+    end_frame = len(log_probs)
+    tail = len(recognized) * 2 // 3
+    position, match_error = find_subsequence(COLOPHON, recognized[tail:])
+    if match_error <= 0.30:
+        end_frame = max(1, char_frames[tail + position] - math.ceil(0.08 / frame_seconds))
+
+    # Leave out, one at a time, any verse the reader does not recite, and align again.
+    verses, missing = list(chapter["verses"]), []
+    while True:
+        result, crop_seconds, cer = align_verses(
+            {**chapter, "verses": verses}, log_probs[:end_frame], frame_seconds,
+            tokenizer, recognized, char_frames, end_frame * frame_seconds,
+        )
+        heard, worst = min(
+            (heard_share(verse, result[verse["id"]], recognized, char_times), index)
+            for index, verse in enumerate(verses)
+        )
+        if heard >= NOT_RECITED:
+            break
+        missing.append(verses.pop(worst)["id"])
+        if len(missing) > max(2, len(chapter["verses"]) // 10):
+            raise ValueError(f"too many verses are not heard: {', '.join(missing)}")
+    if cer > 0.22:
+        raise ValueError(f"transcript error {cer:.1%} exceeds 22%")
+    missing = [verse["id"] for verse in chapter["verses"] if verse["id"] in missing]
+    duration = len(waveform) / sample_rate
 
     if len(filenames) == 1:
         source = {"file": filenames[0], "duration": round(duration, 2)}
     else:
         lengths = [len(part) / sample_rate for part, _ in loaded]
-        source = {"parts": split_parts(result, chapter["verses"], filenames, lengths)}
+        source = {"parts": split_parts(result, verses, filenames, lengths)}
     return {
         "item": item,
         **source,
         "crop": round(crop_seconds, 2),
         "transcriptError": round(cer, 4),
+        **({"missing": missing} if missing else {}),
         "verses": result,
     }
 

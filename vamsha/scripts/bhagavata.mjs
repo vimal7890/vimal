@@ -101,10 +101,13 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         if (!source) throw new Error(`Missing verse-audio source ${timed.item}`);
         const parts = partsOf(timed);
         const length = clock(parts.reduce((sum, part) => sum + part.duration, 0));
+        // Verses the reader leaves out have no timings; the page says which.
+        const left = ch.verses.filter((vs) => (timed.missing || []).includes(vs.id)).map((vs) => esc(vs.v));
+        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted in this recording.`;
         const players = parts.map((part, i) => {
             const src = `https://archive.org/download/${encodeURIComponent(timed.item)}/${part.file.split("/").map(encodeURIComponent).join("/")}`;
             if (parts.length === 1) return `<audio controls preload="none" data-verse-audio src="${src}"></audio>`;
-            const inPart = ch.verses.filter((vs) => (timed.verses[vs.id].part || 0) === i);
+            const inPart = ch.verses.filter((vs) => timed.verses[vs.id] && (timed.verses[vs.id].part || 0) === i);
             const label = `Part ${i + 1}, verses ${esc(inPart[0].v)}–${esc(inPart[inPart.length - 1].v)}`;
             return `<p class="audio-part">${label} (${clock(part.duration)})</p>
 <audio controls preload="none" data-verse-audio aria-label="${label}" src="${src}"></audio>`;
@@ -113,7 +116,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
 <h2 id="h-listen-verses">Listen by verse</h2>
 <p>The chapter chanted in Sanskrit by ${esc(source.reader)} (${length}).</p>
 ${players}
-<p class="verse-audio-hint">Word timings are approximate. Click any Sanskrit or transliteration word to play from there to the end of its verse.</p>
+<p class="verse-audio-hint">Word timings are approximate. Click any Sanskrit or transliteration word to play from there to the end of its verse.${gap}</p>
 <p class="audio-status" aria-live="polite"></p>
 <p class="lic">Recording from the <a href="${esc(source.url)}">Internet Archive</a>. Its uploader marks it <a href="${esc(source.licenseurl)}">${esc(source.licence)}</a>; that rights claim has not been independently verified. The recording is streamed as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
 </section>`;
@@ -179,7 +182,12 @@ ${players}
                 throw new Error(`Bhāgavata ${b}.${c}: invalid verse-audio source`);
             }
             let part = 0;
+            const left = timedChapter.missing || [];
+            if (left.some((id) => timedChapter.verses[id] || !ch.verses.some((vs) => vs.id === id))) {
+                throw new Error(`Bhāgavata ${b}.${c}: a verse marked missing has timings or does not exist`);
+            }
             for (const vs of ch.verses) {
+                if (left.includes(vs.id)) continue;
                 const timing = timedChapter.verses[vs.id];
                 // Verses run through the parts in order.
                 if (timing && (timing.part || 0) !== part && (timing.part || 0) !== ++part) {
