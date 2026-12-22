@@ -31,6 +31,13 @@ suite(async ({ browser, ok, watch, V }) => {
         ok(`${f} is in English, by ${by}`, r[0] === r[1] && begins.test(r[2]) && r[3].includes(by), r.slice(0, 3).join(' / '));
     }
 
+    // the two hymns whose English covers only part of the page
+    for (const [f, n, last] of [['shiva-mahimna-stava/index', 35, /^With him who reads this hymn\n/], ['saundarya-lahari/index', 41, /^Oh Mother-Father/]]) {
+        await p.goto(V + `texts/${f}.html`);
+        const r = await p.evaluate(() => [[...document.querySelectorAll('.bv .bv-en')].map(e => e.innerText), document.querySelector('.bhp-credits').innerText]);
+        ok(`${f} has Avalon’s English for ${n} verses`, r[0].length === n && last.test(r[0][n - 1]) && r[1].includes('Avalon'), `${r[0].length} / ${r[0][n - 1]}`);
+    }
+
     await p.goto(V + 'texts/manusmriti/1.html');
     ok('Manu 1.1 is there in both scripts', await p.evaluate(() => /^manum ekāgram/.test(document.querySelector('#v1 .iast').textContent) && /^मनुमेकाग्रमासीनम/.test(document.querySelector('#v1 .sloka').textContent)));
     ok('the verse menu has every verse', await p.evaluate(() => document.querySelector('.jump select').length === document.querySelectorAll('.bv').length + 1));
