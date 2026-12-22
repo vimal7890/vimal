@@ -49,8 +49,10 @@ Raghuvaṃśa lacks 11.7–8, 11.12–40, 12.63–74, 13.53–61, 15.66–69 and
 missing or unreadable in the only scan of cantos 11–15 (its title page is missing too: the date, 1924,
 is the catalogue's). P. de Lacy Johnstone's verse, 1902 (he died in 1927), PD, could fill them.
 
-GRETIL's Sanskrit of the Raghuvaṃśa repeats a neighbouring line by mistake at 2.27, 3.27, 3.36, 3.43,
-4.4, 4.18, 10.69, 17.2 and 19.22, so the English there does not match it.
+GRETIL's Sanskrit of the Raghuvaṃśa was full of slips (some forty lines typed in place of a neighbour's,
+several hundred misprints). It was corrected from Kale's print on 22 December 2026, at Vimal's
+request: `data/texts/fixes/raghuvamsha.json`, listed on `texts/raghuvamsha/corrections.html`. Left
+as they stand, being doubtful: 1.82*, 2.42*, 8.53 and 11.43*.
 
 Narasiṃha Purāṇa: a thesis on Shodhganga (10603/189786) may hold one under CC BY-NC-SA; the
 site refuses programs, so a person has to look.
