@@ -1,47 +1,30 @@
 /* The visual library: the bookcase on the home page, and the books that open from it.
    Laid over site.css by scripts/book.mjs. The pictures are in library/; the pages wait for
-   none of them. book.js does the paging. */
+   none of them. book.js does the paging, and leaf.js the turning. */
 
-/* ---- Turning from page to page ---------------------------------------------
-   The browser takes a picture of the page before and the page after, and these turn it
-   about the spine. The same rules serve inside a chapter and from one chapter's file to
-   the next. A browser without view transitions changes the page at once. */
-@view-transition {
-    navigation: auto;
-}
+/* ---- Turning a leaf (leaf.js) ------------------------------------------------
+   Over the book while a leaf is in the air: each page as it was, the shadow on it, and the
+   leaf itself in upright strips, each with a front and a back. */
+@view-transition { navigation: auto; } /* from the shelf to a book: the one fades into the other */
 
-.book .pg-l { view-transition-name: page-l; }
-.book .pg-r { view-transition-name: page-r; }
-.book[data-turn="next"],
-.book[data-turn="prev"] { view-transition-name: none; }
+.turning, .turning .half, .turning .air, .turning .strip, .turning .face, .turning .sheet, .turning .dark, .turning .shadow, .turning span, .turning i { position: absolute; }
 
-.book::view-transition-old(page-l),
-.book::view-transition-new(page-l),
-.book::view-transition-old(page-r),
-.book::view-transition-new(page-r) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-.book::view-transition-group(page-l),
-.book::view-transition-group(page-r) { animation-duration: 0.5s; }
-
-@media (min-width: 860px) and (min-height: 440px) {
-    .book[data-turn="next"]::view-transition-old(page-r) { z-index: 1; transform-origin: left; animation: lift-r 0.24s ease-in both; }
-    .book[data-turn="next"]::view-transition-new(page-l) { transform-origin: right; animation: lay-l 0.26s 0.24s ease-out both; }
-    .book[data-turn="prev"]::view-transition-old(page-l) { z-index: 1; transform-origin: right; animation: lift-l 0.24s ease-in both; }
-    .book[data-turn="prev"]::view-transition-new(page-r) { transform-origin: left; animation: lay-r 0.26s 0.24s ease-out both; }
-}
-
-@media (max-width: 859.98px), (max-height: 439.98px) {
-    .book[data-turn="next"]::view-transition-old(page-r) { z-index: 1; transform-origin: left; animation: lift-r 0.32s ease-in both; }
-    .book[data-turn="prev"]::view-transition-new(page-r) { transform-origin: left; animation: lay-r 0.32s ease-out both; }
-}
-
-@keyframes lift-r { to { transform: perspective(1800px) rotateY(-90deg); filter: brightness(0.8); } }
-@keyframes lay-l { from { transform: perspective(1800px) rotateY(90deg); filter: brightness(0.8); } }
-@keyframes lift-l { to { transform: perspective(1800px) rotateY(90deg); filter: brightness(0.8); } }
-@keyframes lay-r { from { transform: perspective(1800px) rotateY(-90deg); filter: brightness(0.8); } }
+.turning { inset: 0; z-index: 3; pointer-events: none; user-select: none; }
+.turning .half { overflow: hidden; }
+.turning .half > .face { inset: 0; }
+.turning .room { position: absolute; inset: 0; transform-style: preserve-3d; }
+.turning .strip { top: 0; left: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.turning .face { inset: 0; overflow: hidden; backface-visibility: hidden; background: var(--paper); }
+.turning .face.back { transform: rotateY(180deg); }
+.turning .sheet { top: 0; height: 100%; }
+.turning .sheet.blank { left: 0; width: 100%; }
+.turning span { white-space: nowrap; }
+.turning i { box-sizing: border-box; }
+.turning .dark { inset: 0; opacity: 0; background: #2a1a08; will-change: opacity; }
+.turning .slope { background: linear-gradient(to left, #2a1a08, transparent); }
+.turning .shadow { inset: 0; opacity: 0; will-change: transform, opacity; }
+.turning .shadow-r { background: linear-gradient(to right, rgba(40, 24, 6, 0.75), rgba(40, 24, 6, 0.25) 35%, transparent); transform-origin: left; }
+.turning .shadow-l { background: linear-gradient(to left, rgba(40, 24, 6, 0.75), rgba(40, 24, 6, 0.25) 35%, transparent); transform-origin: right; }
 
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
@@ -350,18 +333,20 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
     color: var(--ink);
 }
 
+/* the paper, darker where it goes down to the spine: a page, and its picture as it turns */
+.pg-l, .sheet-l { background: linear-gradient(to left, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper); }
+.pg-r, .sheet-r { background: linear-gradient(to right, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper); }
+
 /* the leaves under each page: more on the left the further you have read */
 .pg-l {
     padding-left: 26px;
     border-radius: 3px 0 0 3px;
-    background: linear-gradient(to left, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper);
     box-shadow: calc(var(--read, 0.5) * -6px - 1px) 0 0 var(--edge), inset 1px 0 0 rgba(90, 65, 20, 0.12);
 }
 
 .pg-r {
     padding-right: 26px;
     border-radius: 0 3px 3px 0;
-    background: linear-gradient(to right, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper);
     box-shadow: calc((1 - var(--read, 0.5)) * 6px + 1px) 0 0 var(--edge), inset -1px 0 0 rgba(90, 65, 20, 0.12);
 }
 
@@ -552,7 +537,8 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
     .book { --bar: 40px; --foot: calc(50px + env(safe-area-inset-bottom)); --side: 0px; }
     .boards { grid-template-columns: 1fr; width: 100vw; height: 100%; padding: 0 0 3px; border-radius: 0; box-shadow: none; }
     .pg-l { display: none; }
-    .pg-r { padding: 8px clamp(16px, 5vw, 48px) 4px; border-radius: 0; box-shadow: inset -2px 0 0 var(--edge); background: linear-gradient(to right, rgba(90, 65, 20, 0.14), transparent 22px), var(--paper); }
+    .pg-r { padding: 8px clamp(16px, 5vw, 48px) 4px; border-radius: 0; box-shadow: inset -2px 0 0 var(--edge); }
+    .pg-r, .sheet-r { background: linear-gradient(to right, rgba(90, 65, 20, 0.14), transparent 22px), var(--paper); }
     .pg-r .rh { margin-bottom: 4px; }
     .pg-r .fo { display: none; }
     .turn { top: auto; bottom: calc(-1 * var(--foot)); width: 52px; height: 50px; z-index: 6; }

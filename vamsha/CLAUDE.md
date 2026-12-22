@@ -62,9 +62,16 @@ It is a layer over the plain pages, which the readers' scripts write as before:
   or it is not in the book.
   A long chapter is set in pieces, the first at once and the rest just after
   (`waiting`): anything that needs all of it calls `through()` first.
-- `book.css`: the shelf, the opening book, the pages, and turning them (view
-  transitions, inside a chapter and from file to file; a browser without them turns at
-  once).
+- `leaf.js`: turning a leaf, made realistic as Vimal asked on 22 December 2026. The
+  page is read off the screen as a list of words and their places (`picture`) and
+  printed on a leaf cut into strips, each at its own angle, so the paper bends, with
+  the page before on its front and the one after on its back. The page under it changes
+  at once; the leaf is only laid over it (`.turning`) and is gone when it is down. On a
+  touch screen it follows the finger. From one chapter's file to the next the picture
+  goes over in `sessionStorage`. Something new on a page that is neither text, a ground
+  nor a border (a picture, say) must be added to `picture`, or it is missing from the
+  leaf while it turns. With reduced motion pages change at once.
+- `book.css`: the shelf, the opening book, the pages and the leaf.
 - `library/` and `data/library.json`: the bookcase itself, an old wooden case with
   leather books, a lamp and brass, as Vimal asked the same day ("more visual and also more
   rustic and realistic"). They are pictures of a 3D scene in three shapes (computer,
