@@ -17,7 +17,7 @@ const pc = (n) => +(n * 100).toFixed(2);
 /** A box as custom properties: --desk: top right bottom left, as an inset. */
 const inset = ([x0, y0, x1, y1]) => `${pc(y0)}% ${pc(1 - x1)}% ${pc(1 - y1)}% ${pc(x0)}%`;
 const places = (box) => CASES.map(([c]) => `--${c}:${inset(box(SCENE[c]))}`).join(";");
-// (a phone's screen is finer than the eye, so it is sent two thirds of what it could show)
+// (a phone's screen is finer than the eye, so it is sent three fifths of what it could show)
 const srcset = (c) => SCENE[c].widths.map((w) => `library/${c}-${w}.webp ${w}w`).join(", ");
 
 /** The books, in the order they stand. `at` is the folder a book's pages are in; `w` and
@@ -75,7 +75,7 @@ export const SHELF = [`<link rel="stylesheet" href="book.css">`, `<script>${QUIE
 export const shelves = (esc) => [
     `<div class="case">`,
     `<picture>`,
-    ...CASES.filter(([, media]) => media).map(([c, media]) => `<source media="${media}" srcset="${srcset(c)}" sizes="${c === "phone" ? "67vw" : "100vw"}" width="${SCENE[c].w}" height="${SCENE[c].h}">`),
+    ...CASES.filter(([, media]) => media).map(([c, media]) => `<source media="${media}" srcset="${srcset(c)}" sizes="${c === "phone" ? "60vw" : "100vw"}" width="${SCENE[c].w}" height="${SCENE[c].h}">`),
     `<img class="scene" src="library/desk-${SCENE.desk.widths[0]}.webp" srcset="${srcset("desk")}" sizes="100vw" width="${SCENE.desk.w}" height="${SCENE.desk.h}" alt="" fetchpriority="high">`,
     `</picture>`,
     `<span class="flame" style="${places((s) => [...s.flame, ...s.flame])}" aria-hidden="true"></span>`,
