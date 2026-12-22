@@ -68,7 +68,7 @@ const PAGES = {
     },
     "attributions.html": {
         title: "Attributions · Indic Library",
-        description: "Where everything in the Indic Library comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts, and the recordings.",
+        description: "Where everything in the Indic Library comes from and on what terms: the sources of the family lines, the texts, translations and commentaries of the Gītā, the Bhāgavata, the Harivaṃśa, the Rāmāyaṇa, the Ṛgveda, the Upaniṣads and 81 other texts.",
         nav: "attributions.html",
     },
 };

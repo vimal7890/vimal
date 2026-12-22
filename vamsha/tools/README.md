@@ -51,6 +51,6 @@ node vamsha/tools/tests/run.cjs gita search  # only these
 They need Playwright and its Chromium (`npm install --no-save playwright`, then
 `npx playwright install chromium`); the site needs neither. `VERBOSE=1` lists the
 checks that passed; `BASE=https://vimal.my` tests the live site. The suites are
-`bhagavata`, `gita`, `upanisad`, `rigveda`, `epics` (the Rāmāyaṇa and Harivaṃśa), `texts`, `people`, `trees`, `search`, `timer` and
-`chant` (the Kali Yuga Tracker). They block every other host, so nothing depends on
-the font's CDN or the Internet Archive.
+`bhagavata`, `gita`, `upanisad`, `rigveda`, `epics` (the Rāmāyaṇa and Harivaṃśa), `texts`, `people`, `trees`, `search`, `book` (the visual library) and
+`timer` (the Kali Yuga Tracker). They block every other host, so nothing depends on
+the font's CDN.

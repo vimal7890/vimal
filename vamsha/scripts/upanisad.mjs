@@ -83,7 +83,6 @@ const roman = (v) => v.l.map((l, i) => l + (i < v.l.length - 1 ? " |" : " ||"));
 
 export function upanisadPages({ esc, seoLines, headerLines }) {
     const ups = loadUpanisads();
-    const audio = read("audio.json");
     const pages = {};
     const total = ups.reduce((a, u) => a + verseCount(u), 0);
 
@@ -113,19 +112,6 @@ export function upanisadPages({ esc, seoLines, headerLines }) {
 
     const saCredit = (u) => `Sanskrit e-text from <a href="${GRETIL}${u.source}.xml">GRETIL</a>, data entry by ${esc(u.input)}${u.edition ? `, from ${esc(u.edition)}` : ""}${u.comm ? ", with the commentary ascribed to Śaṅkara" : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.`;
     const enCredit = (up) => `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit. <a href="${up}attributions.html#upanisad">About the translation</a>.`;
-    /* Max Müller's translation read for LibriVox: public domain, so the file
-       could be cut verse by verse; for now each part's file is played whole. */
-    const listen = (u, n, up) => {
-        const book = audio.books[u.key];
-        const a = book && book.parts[String(n)];
-        if (!a) return "";
-        return `<details class="listen">
-<summary>Listen <span class="by">in F. Max Müller’s English</span></summary>
-<p>${u.parts.length === 1 ? "The Upaniṣad" : "This part"} in F. Max Müller’s English translation (1879–84), read for LibriVox by ${esc(book.reader)} (${esc(a.length)}). It is an older translation than the one on this page, and words and numbering differ in places.</p>
-<audio controls preload="none" src="https://archive.org/download/${book.item}/${a.file}"></audio>
-<p class="lic">Recording from <a href="${book.page}">LibriVox</a>, in the public domain, streamed from the Internet Archive. <a href="${up}attributions.html#upanisad">Attributions</a>.</p>
-</details>`;
-    };
     const bh = (paras) => `<div class="bv-bh comm" data-show="bh">
 <p class="bh-h">Śaṅkara</p>
 ${paras.map((p) => `<p lang="sa">${esc(toDevanagari(p))}</p>`).join("\n")}
@@ -184,7 +170,6 @@ ${readerBar({
 <article class="reader-main">
 <h1>${esc(title)}${single ? ` <span class="ref-sa" lang="sa">${nameSa}</span>` : ` <span class="ref-sa" lang="sa">${esc(nameSa)}</span>`}</h1>
 <p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? (LIBRARY ? " With Śaṅkara’s commentary." : " Śaṅkara’s commentary can be shown under each passage.") : ""}</p>
-${listen(u, p.n, up)}
 ${intro}
 <div class="bverses${en ? "" : " no-en"}">
 ${verses}
@@ -246,7 +231,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL’s, from the files listed on each page; the numbering is theirs, in the form the Upaniṣads are usually cited (Kaṭha 1.2.3, Chāndogya 6.8.7). The English is a new translation made for this site by Claude, an AI model, passage by passage from that Sanskrit; it has not been checked by a scholar. The anvaya under each passage, also by Claude, sets its words in prose order with the sandhi undone, each with its meaning. The commentary is the one ascribed to Śaṅkara, in Sanskrit. Seven of the Upaniṣads can also be heard, part by part, in F. Max Müller’s older English translation, read for LibriVox. The ${UPANISADS_MISSING.slice(0, -1).join(", ")} and ${UPANISADS_MISSING.slice(-1)} Upaniṣads are not here yet: no Sanskrit text of them with a licence that allows it here has been found. See <a href="../attributions.html#upanisad">Attributions</a>.</p>
+<p>The Sanskrit is GRETIL’s, from the files listed on each page; the numbering is theirs, in the form the Upaniṣads are usually cited (Kaṭha 1.2.3, Chāndogya 6.8.7). The English is a new translation made for this site by Claude, an AI model, passage by passage from that Sanskrit; it has not been checked by a scholar. The anvaya under each passage, also by Claude, sets its words in prose order with the sandhi undone, each with its meaning. The commentary is the one ascribed to Śaṅkara, in Sanskrit. The ${UPANISADS_MISSING.slice(0, -1).join(", ")} and ${UPANISADS_MISSING.slice(-1)} Upaniṣads are not here yet: no Sanskrit text of them with a licence that allows it here has been found. See <a href="../attributions.html#upanisad">Attributions</a>.</p>
 </section>
 </main>`;
         pages["upanisad/index.html"] = page("upanisad/index.html", {

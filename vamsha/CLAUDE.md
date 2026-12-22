@@ -37,8 +37,13 @@ One way to do each thing, so the text is what people see (Vimal, 21 December
 the way up on the left, ending at the page's parent; the verse menu and "Choose
 what to show", closed until pressed, on the right. The pages before and after are
 linked once, where the text ends (beside the title on the Gītā's short verse
-pages), and the arrow keys step too. Recordings are folded into one "Listen" line.
-`reader.js` runs every reader, and `follow.js` lights the text as a timed recording plays.
+pages), and the arrow keys step too.
+`reader.js` runs every reader.
+
+**No audio.** Vimal had every recording taken off the site on 22 December 2026 (the chanted
+chapters, the LibriVox readings, the Kali Yuga Tracker's verse, and the text lit in time with
+them). Do not add a recording, or look for one, unless he asks. The site with them is commit
+`bdcd694b5`.
 
 ## The visual library
 
@@ -110,8 +115,7 @@ node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY…]     # writes vamsha/dat
 Standing instruction from Vimal: a request to add a text, or more of one, is a request
 for **all** of its layers, wherever they can be had, without his naming them: the original
 script, the transliteration, the anvaya (under the name its language uses), the English
-translation, a recording, the text lit in time with it, the commentaries, and the
-commentaries in English. Read `ADDING-A-TEXT.md` and follow it. `data/layers.json` records
+translation, the commentaries, and the commentaries in English. Read `ADDING-A-TEXT.md` and follow it. `data/layers.json` records
 what each reader has; the build stops for a new text with a layer missing and no reason
 given. `node vamsha/scripts/layers.mjs` prints what is there and what is still to do.
 
@@ -147,10 +151,7 @@ the site should behave differently, change the test in the same commit.
   `seo` and `header` blocks on every page, and writes the readers.
 - `gita/` (generated, do not edit): the Bhagavad Gītā reader, written by
   `scripts/gita.mjs` from `data/gita/*.json`: `gita/index.html`, a page per
-  chapter (`gita/<c>/index.html`, with P R Iyer's chanting of the chapter,
-  `data/gita/chant.json`, CC BY-NC-ND 4.0 and so streamed whole from the
-  Internet Archive, and the LibriVox reading of Arnold's translation) and a
-  page per verse (`gita/<c>/<v>.html`). Each verse page has
+  chapter (`gita/<c>/index.html`) and a page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, the anvaya, Besant's translation,
   A. K. Aruna's, off at first, and six Sanskrit commentaries, of which Śaṅkara's is on at first), remembered by `reader.js`; CSS hides what is
   unticked, and what is ticked is set round the verse (`book.js`).
@@ -175,19 +176,14 @@ the site should behave differently, change the test in the same commit.
   stay. `clean` there mends two encoding faults in the commentaries (Q for ṝ,
   a garbled “[Gītā”). `aruna.json` is A. K. Aruna's translation (2019, CC BY-NC-SA
   4.0), made by `scripts/import-gita-aruna.mjs`, which places each passage by its
-  Sanskrit; its words are the translator's and are not edited. `audio.json` lists the LibriVox chapters and readers.
+  Sanskrit; its words are the translator's and are not edited.
 - `bhagavata/` (generated, do not edit): the Bhāgavata Purāṇa reader, written
   by `scripts/bhagavata.mjs`: `bhagavata/index.html`, a page per book
   (`bhagavata/<b>/index.html`) and a page per chapter (`bhagavata/<b>/<c>.html`,
   335 of them). A chapter page has every verse, anchored `#v<n>` (`#v<n>-2` for
   a second verse GRETIL gives the same number), with the Sanskrit and its
   transliteration beside the English where there is room; "Choose what to show"
-  and the verse menu are handled by `reader.js`, which remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
-  from the Internet Archive (CC BY-NC-ND 3.0, so the file is played whole, as
-  published). 225 chapters also have Dr. M. V. R. Sharma's chanting, marked public
-  domain by its uploader (not verified; see `attributions.html`). `follow.js` follows
-  the chanting word by word, his where he has the chapter and hers in the other 110:
-  see `sync/` below. A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
+  and the verse menu are handled by `reader.js`, which remembers the choice. A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
   the chapter (and verse); the Kali Yuga Tracker's verse links to 12.2.33.
 - `data/bhagavata/`: `text-NN.json` per book, made by
   `scripts/import-bhagavata.mjs` from GRETIL's text (CC BY-NC-SA 4.0, under
@@ -196,18 +192,7 @@ the site should behave differently, change the test in the same commit.
   notes skipped or repeated numbers on the chapter); `en-NN.json`, the English, made for the site by
   Claude (an AI model) verse by verse from that Sanskrit and labelled as such on
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
-  which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
-  the recording's file for each chapter (`ends`, the last verse in full where the file
-  stops early), and in `byVerse` who chants the second recording; `sync/<b>.<c>.json`, when each verse and word of that one is chanted, in
-  seconds (`src`, `bytes`, `duration`, or `parts` where it is in several files, with
-  `part` giving the file of a verse in a later one; `error`, how far the machine's
-  transcript is from the text; `missing`, verses the reader leaves out; `verses`,
-  `words`). It is made offline by `scripts/align-bhagavata-audio.py`, which needs
-  Python, NeMo and a speech model; the build only reads it, and stops if a time does
-  not fit the text, so after mending a verse's words, time its chapter again.
-  Books 3, 5, 11 and 12, 6.14–17 and 7.13–15 have no recording by Dr. Sharma marked
-  public domain, so there Mrs. Kulkarni's is timed (Vimal's choice, 22 December 2026).
-  Its licence allows no altered copies: never cut, copy or re-encode it.
+  which refuses a chapter whose verses do not match the Sanskrit.
 - `data/bhagavata/notes.json`, `data/gita/notes.json`: the "Notes on the
   text" under the English, one entry per doubtful place: the Sanskrit words,
   the reading the English follows or that it keeps to the letter, and why.
@@ -241,7 +226,7 @@ the site should behave differently, change the test in the same commit.
   key. The numbering is the Baroda critical edition's, which differs in places
   from Griffith's (vulgate) numbering used by the family-tree citations. The
   English is M. N. Dutt's prose: where a passage of it covers several verses,
-  they share one `.bv`, each a `.bv-part` with its own anchor. No recording yet.
+  they share one `.bv`, each a `.bv-part` with its own anchor.
 - `data/ramayana/`: `text-N.json` per kāṇḍa, made by
   `scripts/import-ramayana.mjs` from GRETIL's text (CC BY-NC-SA 4.0). The file
   is clean (7 kāṇḍas, 606 sargas, 18,761 verses), so no mends are needed; the
@@ -369,12 +354,6 @@ the site should behave differently, change the test in the same commit.
 - `kali-yuga.html`: the timer, with its own inline styles and script; see the
   comments in it. Its language switcher (English, Sanskrit, Tamil) uses each
   language's own numerals.
-- `assets/audio/`: the timer page's verse (Bhāgavata Purāṇa 12.2.33), chanted
-  by Jaya Ramamurthy and cut from a recording of the whole chapter, with
-  `CREDITS.txt` (source, where it was cut, checksum). The uploader marked the
-  recording public domain, which could not be confirmed: keep the credit line
-  on the page, and if a rights holder objects, take the clip down
-  (`CREDITS.txt` names the licensed fallbacks and their terms).
 
 ## Sources and accuracy
 

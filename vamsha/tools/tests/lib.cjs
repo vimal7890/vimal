@@ -31,7 +31,7 @@ exports.suite = async (run, launch = {}) => {
     };
     const watch = async (target) => {
         const errors = [];
-        // the font's CDN and the Internet Archive's recordings are left out: the tests must not hang on them
+        // the font's CDN is left out: the tests must not hang on it
         await target.route((url) => url.origin !== new URL(BASE).origin, (r) => r.abort());
         const listen = (page) => {
             page.on('pageerror', (e) => errors.push(e.message));

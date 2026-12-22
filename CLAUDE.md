@@ -55,8 +55,7 @@ for him.
 - `vamsha/` — Indic Library (Vaṃśa in these notes; Indology 101 until
   21 December 2026, then Hindu Library until 22 December 2026), the texts and family trees of Hinduism, with the
   Bhāgavata Purāṇa reader (`vamsha/bhagavata/`, generated: GRETIL's Sanskrit,
-  an English translation made for the site by Claude and labelled as such, and
-  each chapter chanted), the
+  an English translation made for the site by Claude and labelled as such), the
   Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
   and A. K. Aruna's translations and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
@@ -74,14 +73,13 @@ for him.
   transliteration, forty-three works in English so far, the rest planned in
   `vamsha/english-plan.md`), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
-  accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
-  its verse chanted word by word). Its home page is a shelf of fourteen books which
+  accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`). Its home page is a shelf of fourteen books which
   open and are read page by page (the visual library, 22 December 2026; one switch in
   `vamsha/scripts/book.mjs` turns it off). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does
   not touch it (it only stamps pages in the root). Its My Work card opens it in
-  a new tab. See `vamsha/CLAUDE.md`, including the rights note on its audio
+  a new tab. See `vamsha/CLAUDE.md`
 - `kali-yuga-timer.html` — only redirects old links to `vamsha/kali-yuga.html`
   (keeping `?lang=` and any fragment); `standalone` and `noindex` in `PAGES`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
@@ -118,7 +116,7 @@ for him.
 ## Adding a text to Vaṃśa
 
 When Vimal asks to add a text to the readers, he wants every layer of it (original script,
-transliteration, anvaya, English, recording, following along, commentaries and those in
+transliteration, anvaya, English, commentaries and those in
 English) without having to list them. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
 enforces it.
 

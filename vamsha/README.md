@@ -13,7 +13,7 @@ teachers who hand a text down. The site follows both.
 - `family-trees.html`: six trees, from the beginnings of the two royal lines to the families of the epics
 - `people/`: a page for everyone in the trees, with parents, marriages, children, works and sources (generated)
 - `gita/`: the Bhagavad Gītā verse by verse, with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries (generated)
-- `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, an English translation made for the site by Claude (an AI model), and each chapter chanted (generated)
+- `bhagavata/`: the Bhāgavata Purāṇa chapter by chapter, every verse in Sanskrit and transliteration, and an English translation made for the site by Claude (an AI model) (generated)
 - `ramayana/`: the Rāmāyaṇa in seven kāṇḍas, 606 sargas and 18,761 verses, every verse in Sanskrit and transliteration from GRETIL's critical edition, with M. N. Dutt's English (generated)
 - `rigveda/`: the Ṛgveda-Saṃhitā in ten maṇḍalas, 1,028 sūktas and 10,552 verses, with Vedic accents in Sanskrit and transliteration, and Griffith's English (generated)
 - `harivamsha/`: the Harivaṃśa in 118 chapters and 6,072 numbered verses, with star passages in Sanskrit in IAST and Devanagari, and M. N. Dutt's English (generated)
@@ -59,9 +59,5 @@ documented there.
 
 The other texts (`texts/`) are GRETIL's, CC BY-NC-SA 4.0; Attributions names each
 file, its typist, its terms and what was changed.
-
-The chant on the Kali Yuga page is Srimathi Jaya Ramamurthy's recitation of
-Bhāgavata Purāṇa 12.2.33, cut from a recording on the Internet Archive that its
-uploader marked public domain; see `assets/audio/CREDITS.txt`.
 
 By [Vimal Vivegananda](https://vimal.my).

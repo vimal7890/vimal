@@ -36,7 +36,7 @@ const OWN = [
     { href: "gita/index.html", en: "Bhagavad Gītā", sa: "भगवद्गीता", shelf: "itihasa", about: "Kṛṣṇa’s teaching to Arjuna before the battle, with six commentaries.", count: "18 chapters, 701 verses", eng: true },
     { href: "ramayana/index.html", en: "Rāmāyaṇa", sa: "रामायणम्", shelf: "itihasa", about: "Vālmīki’s poem of Rāma, in seven books.", count: "606 sargas, 18,761 verses", eng: true },
     { href: "harivamsha/index.html", en: "Harivaṃśa", sa: "हरिवंशः", shelf: "itihasa", about: "The supplement to the Mahābhārata, on Kṛṣṇa’s line and life.", count: "118 chapters, 6,072 verses", eng: true },
-    { href: "bhagavata/index.html", en: "Bhāgavata Purāṇa", sa: "भागवतपुराणम्", shelf: "purana", about: "The avatars of Viṣṇu and the life of Kṛṣṇa, chanted and in English.", count: "335 chapters, 14,096 verses", eng: true },
+    { href: "bhagavata/index.html", en: "Bhāgavata Purāṇa", sa: "भागवतपुराणम्", shelf: "purana", about: "The avatars of Viṣṇu and the life of Kṛṣṇa, in English.", count: "335 chapters, 14,096 verses", eng: true },
 ];
 const SHELVES = (own) => [own[0], { id: "itihasa", en: "Itihāsa" }, ...own.slice(1)];
 

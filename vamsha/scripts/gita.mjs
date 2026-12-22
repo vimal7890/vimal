@@ -69,9 +69,6 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
         const [c, from] = id.split(".").map(Number);
         for (let v = from; v <= p.to; v++) aruna[`${c}.${v}`] = { from, ...p };
     }
-    const audio = read("audio.json");
-    const chant = read("chant.json");
-    const chantFile = (f) => `https://archive.org/download/${chant.item}/${encodeURIComponent(f)}`;
     const comm = Object.fromEntries(COMMENTARIES.map((c) => [c.key, read(`${c.key}.json`)]));
     // Śaṅkara on chapter 18, which GRETIL lacks: transcribed from the 1910 Srirangam edition (see sankara-18.json)
     for (const [id, rec] of Object.entries(read("sankara-18.json").passages)) comm.sankara[id] = rec;
@@ -257,21 +254,12 @@ ${blocks.join("\n")}
 
     /* ---- chapter pages ---- */
     for (const ch of chapters) {
-        const c = ch.n, a = audio.chapters[String(c)];
+        const c = ch.n;
         const items = ch.verses.map((vs) => {
             const b = besant[`${c}.${vs.v}`];
             const en = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ");
             return `<li><a href="${vs.v}.html"><span class="n">${c}.${vs.v}</span> <span class="first" lang="sa">${esc(vs.sa[0])}</span> <span class="en">${esc(en.length > 110 ? en.slice(0, 110).replace(/\s\S*$/, "") + "…" : en)}</span></a></li>`;
         }).join("\n");
-        const listen = `<details class="listen">
-<summary>Listen <span class="by">in Sanskrit, or in Arnold's English</span></summary>
-<p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
-<audio controls preload="none" src="${chantFile(chant.chapters[String(c)].file)}"></audio>
-<p class="lic">Recording from the <a href="https://archive.org/details/${chant.item}">Internet Archive</a>, <a href="${chant.licenseurl}">${esc(chant.licence)}</a>, played as published.</p>
-<p>Chapter ${c} of Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read for LibriVox by ${esc(a.reader)} (${esc(a.length)}). It follows Arnold's English, not the Sanskrit verse by verse.</p>
-<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
-<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>, from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>.</p>
-</details>`;
         const colophon = ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : "";
         // as a book, the chapter is read here, several verses to a page; a verse's number opens
         // the page where it stands with its commentaries
@@ -314,7 +302,6 @@ ${readerBar({
 <article class="reader-main">
 <h1>Bhagavad Gītā <span class="ref">${c}</span> <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
 <p class="ch-sub">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses. Press a verse’s number to read it with its commentaries.</p>
-${listen}
 <div class="bverses">
 ${whole()}
 ${colophon}
@@ -329,7 +316,6 @@ ${pager}
 ${crumbs([["../index.html", "Bhagavad Gītā"]])}
 <h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
 <p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
-${listen}
 <ol class="verse-list">
 ${items}
 </ol>
@@ -338,7 +324,7 @@ ${colophon}
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
             title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Indic Library`,
-            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
+            description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries.`,
             current: "gita/index.html",
             body,
             bodyClass: LIBRARY ? "reader-page" : "",
@@ -349,7 +335,6 @@ ${colophon}
     {
         const cards = chapters.map((ch) => `<li><a href="${ch.n}/index.html"><span class="n">${ch.n}</span> <span class="name-sa" lang="sa">${esc(NAMES[ch.n - 1][0])}</span> <span class="name">${esc(NAMES[ch.n - 1][1])}</span> <span class="en">${esc(ch.title)}</span> <span class="count">${ch.verses.length} verses</span></a></li>`).join("\n");
         const total = counts.reduce((a, b) => a + b, 0);
-        const a0 = audio.chapters["0"];
         const intros = read("intros.json");
         const introBlock = (key) => {
             const cm = COMMENTARIES.find((c) => c.key === key);
@@ -377,12 +362,6 @@ ${cards}
 <p>Before the first verse, Śaṅkara and Rāmānuja each set out what the Gītā is for. Open either to read it in Sanskrit.</p>
 ${introBlock("sankara")}
 ${introBlock("ramanuja")}
-</section>
-<section class="listen" aria-labelledby="h-listen">
-<h2 id="h-listen">Listen</h2>
-<p>Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read in full for LibriVox; each chapter page has its own part. The introductory note is read by ${esc(a0.reader)} (${esc(a0.length)}).</p>
-<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a0.file}"></audio>
-<p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>. Each chapter page also has the chapter chanted in Sanskrit by ${esc(chant.reader)}; see <a href="../attributions.html#gita">Attributions</a>.</p>
 </section>
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
