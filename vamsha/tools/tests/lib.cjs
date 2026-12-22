@@ -46,7 +46,20 @@ exports.suite = async (run, launch = {}) => {
         // with less motion the pages of a book change at once; book.test.cjs turns them
         for (const make of ['newContext', 'newPage']) {
             const real = browser[make].bind(browser);
-            browser[make] = (options) => real({ reducedMotion: 'reduce', ...options });
+            browser[make] = async (options) => {
+                const made = await real({ reducedMotion: 'reduce', ...options });
+                // a long chapter is set piece by piece after it opens: the tests wait for all of it (page.open does not)
+                const whole = (page) => {
+                    if (page.open) return page; // newPage goes by newContext
+                    page.open = page.goto.bind(page);
+                    page.goto = async (...args) => { const r = await page.open(...args); await page.evaluate(() => { if (window.book) window.book.through(); }); return r; };
+                    return page;
+                };
+                if (make === 'newPage') return whole(made);
+                const page = made.newPage.bind(made);
+                made.newPage = async () => whole(await page());
+                return made;
+            };
         }
         await run({ browser, ok, watch, BASE, V: `${BASE}/vamsha/` });
     } catch (e) {
