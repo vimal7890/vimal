@@ -19,7 +19,7 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 (Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt), Sūrya Siddhānta (Burgess), Mārkaṇḍeya Purāṇa
 (Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry), Devī Gītā (Vijnanananda),
 Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
-Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder), Kumārasambhava 1–7 (Griffith), Mīmāṃsā Sūtra 1–3 (Jha); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
@@ -28,10 +28,10 @@ December 2026), the Upaniṣads and the Bhāgavata.
 | --- | --- | --- |
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
-| Mīmāṃsā Sūtra | G. Jha (books 1–3), PD; M. L. Sandal, PD (US) | |
+| Mīmāṃsā Sūtra, books 4–12 | M. L. Sandal, 1923–25 | PD (US) |
 | Haṭhayogapradīpikā, Vivekacūḍāmaṇi | Pancham Sinh; Madhavananda | PD (US) |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
-| Kumārasambhava 1–7, Raghuvaṃśa, Kirātārjunīya 1–3 | M. R. Kale; G. R. Nandargikar | PD (US); Griffith's verse Kumārasambhava is PD |
+| Raghuvaṃśa, Kirātārjunīya 1–3 | M. R. Kale; G. R. Nandargikar | PD (US) |
 | Ṛtusaṃhāra | anonymous, 1867, PD | some stanzas in Latin |
 | Śivamahimnastava; Saundaryalaharī 1–41 | A. Avalon | loose, in part |
 
