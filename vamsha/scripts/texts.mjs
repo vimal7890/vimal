@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
-import { workLines } from "./anvaya-texts.mjs";
+import { workVerses } from "./anvaya-texts.mjs";
 import { crumbs, englishRuns, readerBar } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
@@ -140,14 +140,25 @@ export function textsPages({ esc, seoLines, headerLines }) {
         ...(anvaya ? [ANVAYA_SHOW] : []),
         ...(en ? [{ key: "en", label: "English translation", on: true }] : []),
     ]]];
+    // the verses that by choice have no anvaya, said where the anvaya is credited
+    const without = (w, c, anvaya) => {
+        const out = w.noAnvaya?.[c.id];
+        if (!out) return "";
+        if (!anvaya) return `This chapter is left without an anvaya by choice. Its ${w.unit || "verse"}s are left out because ${w.noAnvayaWhy}.`;
+        const ref = (id) => `${/-2$/.test(id) ? "the second " : ""}${c.ref}.${c.verses.find((v) => v.id === id).v}`;
+        return `By choice, ${out.map(([a, b]) => (a === b ? ref(a) : `${ref(a)} to ${ref(b)}`)).join(", ").replace(/, ([^,]*)$/, " and $1")} ${out.length > 1 || out[0][0] !== out[0][1] ? "have" : "has"} none: ${w.noAnvayaWhy}.`;
+    };
+    const withs = (anvaya, en) => (anvaya && en ? ", with an anvaya and an English translation" : anvaya ? ", with an anvaya" : en ? ", with an English translation" : "");
     const about = (w) => `${esc(w.about)}${w.partial ? ` ${esc(w.partial)}` : ""}`;
 
     for (const w of works) {
+        const anvayaOf = new Map(w.chapters.map((c) => [c, loadAnvaya("texts", `${w.key}/${c.id}`, workVerses(w, c))]));
+        const made = [...anvayaOf.values()].reduce((n, a) => n + (a ? Object.keys(a).length : 0), 0), some = made > 0;
         /* ---- the reading pages ---- */
         w.chapters.forEach((c, i) => {
             const file = fileOf(w, c);
             const prev = w.chapters[i - 1], next = w.chapters[i + 1];
-            const anvaya = loadAnvaya("texts", `${w.key}/${c.id}`, c.verses.map((v) => ({ id: v.id, l: workLines(v) })));
+            const anvaya = anvayaOf.get(c);
             const english = Array.isArray(c.en) ? c.en : c.verses.filter((v) => c.en?.[v.id]).map((v) => ({ v: [v.id, v.id], en: c.en[v.id] }));
             const both = (v) => {
                 const sp = v.sp ? `<p class="speaker" lang="sa" data-show="sa">${esc(deva(v.sp))}</p><p class="speaker" lang="sa-Latn" data-show="iast">${esc(v.sp)}</p>` : "";
@@ -156,7 +167,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
             const verses = englishRuns(c.verses.map((v) => v.id), english, `${w.en} ${c.ref}`).map(({ from, to, en }) => {
                 const run = c.verses.slice(from, to + 1), [v] = run, one = run.length === 1;
                 const n = one ? vRef(w, c, v) : `${vRef(w, c, v)}–${run[run.length - 1].v}`;
-                return `<div class="bv${w.unit ? " prose" : ""}"${one ? ` id="${v.id}"` : ""}><p class="bv-n"><a href="#${v.id}">${esc(n)}</a></p><div class="bv-body"><div class="bv-sa">${one ? both(v) : run.map((x) => `<div class="bv-part" id="${x.id}" data-n="${esc(vRef(w, c, x))}">${both(x)}</div>`).join("")}</div>${en ? `<div class="bv-en" data-show="en"><p>${esc(en).replace(/\n/g, "<br>")}</p></div>` : ""}</div>${anvaya ? run.map((x) => `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[x.id], esc)}</div>`).join("") : ""}</div>`;
+                return `<div class="bv${w.unit ? " prose" : ""}"${one ? ` id="${v.id}"` : ""}><p class="bv-n"><a href="#${v.id}">${esc(n)}</a></p><div class="bv-body"><div class="bv-sa">${one ? both(v) : run.map((x) => `<div class="bv-part" id="${x.id}" data-n="${esc(vRef(w, c, x))}">${both(x)}</div>`).join("")}</div>${en ? `<div class="bv-en" data-show="en"><p>${esc(en).replace(/\n/g, "<br>")}</p></div>` : ""}</div>${anvaya ? run.filter((x) => anvaya[x.id]).map((x) => `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[x.id], esc)}</div>`).join("") : ""}</div>`;
             }).join("\n");
             const title = w.single ? w.en : `${w.en} ${chRef(w, c)}`;
             const what = w.single ? "" : `${chLabel(w, c)}: `;
@@ -178,14 +189,14 @@ ${verses}
 ${prev || next ? `<nav class="pager" aria-label="Before and after">${prev ? `<a class="prev" rel="prev" href="${prev.id}.html">← ${esc(chRef(w, prev))}</a>` : `<span></span>`}${next ? `<a class="next" rel="next" href="${next.id}.html">${esc(chRef(w, next))} →</a>` : `<span></span>`}</nav>
 ` : ""}<footer class="bhp-credits">
 <p class="lic">${saCredit(w)}</p>
-${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}${anvaya ? `<p class="lic">${ANVAYA_CREDIT("../../")}</p>\n` : ""}</footer>
+${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}${anvaya ? `<p class="lic">${ANVAYA_CREDIT("../../")}</p>\n` : ""}${w.noAnvaya?.[c.id] ? `<p class="lic">${esc(without(w, c, anvaya))}</p>\n` : ""}</footer>
 </article>
 </main>`;
             pages[file] = page(file, {
                 title: `${title} · Hindu Library`,
                 description: w.single
-                    ? `${w.en}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${c.en ? ", with an English translation" : ""}. ${w.about}`
-                    : `${w.en}, ${chLabel(w, c)}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${c.en ? ", with an English translation" : ""}. It begins: ${short(c.verses[0].l[0], 80)}.`,
+                    ? `${w.en}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${withs(anvaya, c.en)}. ${w.about}`
+                    : `${w.en}, ${chLabel(w, c)}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${withs(anvaya, c.en)}. It begins: ${short(c.verses[0].l[0], 80)}.`,
                 body,
                 bodyClass: "reader-page",
             });
@@ -209,13 +220,13 @@ ${p.list.map(item).join("\n")}
         const file = `texts/${w.key}/index.html`;
         pages[file] = page(file, {
             title: `${w.en} · Hindu Library`,
-            description: `${w.en}, ${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${w.done ? " with an English translation" : ""}. ${w.about}`,
+            description: `${w.en}, ${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${some ? withs(some, w.done) : w.done ? " with an English translation" : ""}. ${w.about}`,
             body: `<main class="page chapter-page tx-contents">
 ${crumbs([["../index.html", "All Texts"]])}
 <header>
 <h1>${esc(w.en)} <span class="name-sa" lang="sa">${w.sa}</span></h1>
 <p class="lede">${about(w)}</p>
-<p class="up-facts">${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${w.done === w.chapters.length ? ", all in English" : w.done ? `; ${w.done} in English so far` : ". The English translation has not been made yet"}.</p>
+<p class="up-facts">${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${some ? `, with an anvaya (the words in prose order, each with its meaning)${made < w.count ? ` for ${num(made)} of them` : ""}` : ""}${w.done === w.chapters.length ? (some ? ", and all in English" : ", all in English") : w.done ? `; ${w.done} in English so far` : ". The English translation has not been made yet"}.</p>
 </header>
 ${toc}${lists}
 <footer class="bhp-credits">
