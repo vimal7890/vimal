@@ -6,6 +6,7 @@
  * To go back to the plain site, set LIBRARY to false and run the build. The site as it was
  * before the library is commit a366d4700 (22 December 2026). */
 import { readFileSync } from "node:fs";
+import { posix } from "node:path";
 
 export const LIBRARY = true;
 
@@ -40,6 +41,29 @@ export const BOOKS = [
     { at: "bhagavata", en: "Bhāgavata Purāṇa", sa: "श्रीमद्भागवतपुराणम्", w: 98, h: 95, cloth: "#7a1f2b", about: "From the creation to the Kali Yuga, in twelve books." },
 ];
 
+/** The picture each book opens on, in frontispieces/: all of them CC0, from museums. */
+const FRONTS = JSON.parse(readFileSync(new URL("../data/frontispieces.json", import.meta.url), "utf8"));
+
+const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+function frontispiece(book, up) {
+    const p = FRONTS[book.at];
+    if (!p) throw new Error(`data/frontispieces.json has no picture for ${book.en}`);
+    const [[w, h], [W, H]] = p.sizes;
+    const src = (a, b) => `${up}frontispieces/${p.file}-${Math.max(a, b)}.webp`;
+    // (as with the bookcase, a phone is sent less than its screen could show)
+    return `<figure class="frontis" style="--r:${(w / h).toFixed(3)}"><img src="${src(w, h)}" srcset="${src(w, h)} ${w}w, ${src(W, H)} ${W}w" sizes="(max-width: 859px) 38vw, 32vw" width="${w}" height="${h}" alt="${attr(p.alt)}" fetchpriority="high"><figcaption><i>${p.title}</i>, ${p.origin}. <a href="${p.source}">${p.museum}</a>, public domain.</figcaption></figure>\n`;
+}
+
+/** The order a book is read in, to be turned through from its first page to its last: the
+ *  contents, then each chapter, and where the chapters are in parts, the contents of each
+ *  part before them. It is what the lists of contents say. */
+function order(pages, index) {
+    if (/class="[^"]*\breader-main\b/.test(pages[index])) return [index]; // a chapter, or a book that is all on one page
+    const list = pages[index].match(/<ol class="(?:chapter|verse)-list[^>]*>([\s\S]*?)<\/ol>/);
+    if (!list) throw new Error(`${index}: a page of contents with no list`);
+    return [index, ...[...list[1].matchAll(/<li><a href="([^"#]+)"/g)].flatMap(([, href]) => order(pages, posix.join(posix.dirname(index), href)))];
+}
+
 const bookOf = (file) => BOOKS.find((b) => file.startsWith(`${b.at}/`));
 
 /** Where the page before or after is not one that turns there is nothing to animate; the
@@ -51,22 +75,41 @@ const QUIET = `['pageswap','pagereveal'].forEach(function(t){addEventListener(t,
  *  cannot be loaded the class goes, and the plain page is there. */
 const HEAD = `<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);${QUIET}</script>`;
 
-/** A reader's page as a page of a book, or the page as it was if it is not in one. */
-export function asBook(file, html) {
-    const book = LIBRARY && bookOf(file);
-    if (!book) return html;
-    const up = "../".repeat(file.split("/").length - 1);
-    return html
+/** A reader's page as a page of its book; `prev` and `next` are the pages it is turned to. */
+function asBook(file, html, book, prev, next) {
+    const up = "../".repeat(file.split("/").length - 1), index = `${book.at}/index.html`;
+    const to = (rel, page) => page ? `<link rel="${rel}" href="${posix.relative(posix.dirname(file), page)}">` : "";
+    html = html
         .replace(`<html lang="en">`, `<html lang="en" style="--cloth:${book.cloth}">`)
         // the book is set in the reader's own serif, which has every letter of the transliteration
         .replace(/ *<link rel="preload"[^>]*Bagnard[^>]*>\n/, "")
         .replace(/( *)(<link rel="stylesheet" href="[^"]*site\.css">\n)/, (m, sp, link) => `${m}${sp}<link rel="stylesheet" href="${up}book.css">\n${sp}${HEAD}\n`)
         // last of the scripts; the page is painted once it is set, not before
-        .replace("</head>", `    <script src="${up}leaf.js" defer blocking="render"></script>\n    <script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
+        .replace("</head>", `${[to("prev", prev), to("next", next)].filter(Boolean).map((l) => `    ${l}\n`).join("")}    <script src="${up}leaf.js" defer blocking="render"></script>\n    <script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
+    if (file === index) return html
+        .replace("<h1", () => `${frontispiece(book, up)}<h1`)
+        .replace(/<ol class="(?:chapter|verse)-list/, (m) => `<h2 class="contents-h" id="contents">Contents</h2>\n${m}`);
+    // the way back from a chapter is to the contents, not to the picture
+    return html.replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, (nav) => nav.replace(/href="([^"#]+)"/g, (m, href) => posix.join(posix.dirname(file), href) === index ? `href="${href}#contents"` : m));
 }
 
-/** All a reader's pages, each as a page of its book. */
-export const asBooks = (pages) => Object.fromEntries(Object.entries(pages).map(([file, html]) => [file, asBook(file, html)]));
+/** All a reader's pages, each as a page of its book, or as it was if it is not in one. */
+export function asBooks(pages) {
+    if (!LIBRARY) return pages;
+    const turns = {};
+    for (const book of BOOKS) {
+        if (!pages[`${book.at}/index.html`]) continue;
+        const pp = order(pages, `${book.at}/index.html`);
+        pp.forEach((file, i) => { turns[file] = [pp[i - 1], pp[i + 1]]; });
+        // a verse of the Gītā by itself is turned to the next verse, as its own links say
+        const lost = Object.keys(pages).filter((f) => f.startsWith(`${book.at}/`) && !turns[f] && !(book.at === "gita" && /\/\d+\/\d+\.html$/.test(f)));
+        if (lost.length) throw new Error(`not in the order of ${book.en}: ${lost.slice(0, 5).join(", ")}`);
+    }
+    return Object.fromEntries(Object.entries(pages).map(([file, html]) => {
+        const book = bookOf(file);
+        return [file, book ? asBook(file, html, book, ...(turns[file] || [])) : html];
+    }));
+}
 
 /** What the bookcase needs in the home page's head. */
 export const SHELF = [`<link rel="stylesheet" href="book.css">`, `<script>${QUIET}</script>`, `<script src="shelf.js" defer></script>`];

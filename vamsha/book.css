@@ -34,13 +34,70 @@
    A picture (tools/library/ makes it), with a link over each book. Everything is placed by
    an inset for each of the three bookcases: --desk, --tablet and --phone. */
 
-/* the same parchment about it as about the open books */
-html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
-.page:has(> .case) { padding: 0; }
-.page:has(> .case) .home-note { margin: 0 auto; padding: 20px 12px; }
+/* It is the whole page. The picture (--ar wide to 1 high) is as wide as the window, or up to a
+   tenth wider where that is what it takes to fill the height; the name and the menu lie over
+   its top, and what is left of a tall window is more of the same wood. --least is how much of
+   that there always is above, where the books stand too near the top of the picture. */
+html:has(.case) { background: #1c0d05; }
+
+.page:has(> .case) {
+    --ar: 2.1001;
+    --least: 0px;
+    --foot: 38px;
+    --w: max(100vw, min((100svh - var(--foot)) * var(--ar), 110vw));
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    min-height: 100svh;
+    padding: 0;
+    overflow: hidden;
+}
+
+.page:has(> .case)::before,
+.page:has(> .case) .home-note { background: linear-gradient(rgba(20, 8, 2, 0.5), rgba(20, 8, 2, 0.35)), #3a1c0b url(library/plank.webp) center / 100% 100%; }
+
+.page:has(> .case)::before {
+    content: '';
+    flex: none;
+    height: clamp(var(--least), 100svh - var(--foot) - var(--w) / var(--ar), max(var(--least), 58px));
+}
+
+.page:has(> .case) .home-note {
+    display: grid;
+    flex: 1 0 var(--foot);
+    place-items: center;
+    max-width: none;
+    margin: 0;
+    box-shadow: inset 0 6px 8px -4px rgba(0, 0, 0, 0.7);
+    font-size: 0.9rem;
+}
+
+.page:has(> .case) .home-note a { padding: 6px 12px; }
+
+body:has(.case) .top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px clamp(14px, 2.6vw, 40px) 26px;
+    background: linear-gradient(rgba(18, 7, 1, 0.86), rgba(18, 7, 1, 0.6) 60%, transparent);
+    pointer-events: none;
+}
+
+.top:has(~ .page > .case) :is(a, .menu-submenu) { pointer-events: auto; }
+.top:has(~ .page > .case) :is(.brand, .menu > ul > li > a), .page:has(> .case) .home-note a { color: #f6e7c8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.top:has(~ .page > .case) .brand-en { font-size: 1.75rem; }
+.top:has(~ .page > .case) .menu > ul { margin: 0; }
 
 .case {
     position: relative;
+    flex: none;
+    width: var(--w);
+    margin-left: calc(50% - var(--w) / 2);
     overflow: hidden;
     background: #2a1509;
 }
@@ -133,13 +190,22 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .label b { font-weight: 600; font-size: 1.25em; }
 
 @media (max-width: 1080px) {
+    .page:has(> .case) { --ar: 0.7843; }
     .shelf li, .label, .flame { inset: var(--tablet); }
     .label { font-size: clamp(0.8rem, 1.9vw, 1.15rem); }
 }
 
 @media (max-width: 600px) {
+    .page:has(> .case) { --ar: 0.37706; --least: 42px; --w: 100vw; }
     .shelf li, .label, .flame { inset: var(--phone); }
     .label { font-size: clamp(0.8rem, 3.7vw, 1.1rem); }
+}
+
+@media (max-width: 640px) {
+    body:has(.case) .top { flex-direction: column; gap: 0; padding: 8px 14px 14px; background: linear-gradient(rgba(18, 7, 1, 0.8), rgba(18, 7, 1, 0.74) 82%, transparent); }
+    .top:has(~ .page > .case) .brand-en { font-size: 1.6rem; }
+    .top:has(~ .page > .case) .menu-search { top: 0; }
+    .top:has(~ .page > .case) .menu .search-open { padding: 8px 10px; }
 }
 
 /* the book that has been taken down, opening on the table */
@@ -446,7 +512,7 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .core-l { float: right; margin-left: 18px; }
 .core-r { float: left; margin-right: 18px; text-align: left; text-indent: 0; }
 .core-r { break-inside: avoid; } /* it starts at the head of its page, not at the foot of the one before */
-.core-r.brk { break-before: column; float: none; }
+.core-r.brk { break-before: column; float: none; width: auto; margin: 0; }
 .glossed { font-size: 0.93rem; line-height: 1.45; text-align: justify; hyphens: auto; }
 .core .bv { min-height: 0; padding: 0; }
 .core .bv-n { position: static; width: auto; margin-bottom: 2px; padding: 0; text-align: center; }
@@ -460,7 +526,14 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .glossed .ch-head, .prose .ch-head { text-align: center; }
 .prose .ch-head { padding-bottom: 4px; }
 .prose .ch-head-r { padding-bottom: 14px; }
-.glossed .bv-bh { margin: 0; padding: 0; border: 0; }
+.flow .bv-bh { margin: 6px 0 0; padding: 0; border: 0; }
+.glossed .bv-bh { margin: 0; }
+/* one language on both pages: a verse is not cut in two, nor a heading left at the foot */
+.spread .bv:not(.long):not(:has(.bv-bh)), .spread .bv:not(.long) :is(.bv-body, .bv-anvaya) { break-inside: avoid; }
+.spread .bv-anvaya, .spread .bv-bh { break-before: avoid; }
+.flow .bv-bh > .bh-h, .flow .up-intro > .bh-h { display: block; break-after: avoid; }
+.flow .bv:not(.long) :is(.sloka, .iast) { break-inside: avoid; }
+.flow .long :is(.sloka, .iast) { orphans: 3; widows: 3; }
 .glossed .text h2 { text-align: left; }
 .glossed .bv-bh .bh-h, .glossed .text h2 { color: var(--rubric); }
 
@@ -477,8 +550,8 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .flow .text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic) { font-size: 1.14rem; line-height: 1.5; text-align: left; }
 .flow .text:is([data-show="besant"], [data-show="aruna"]) .speaker { text-align: left; }
 .flow .comm p + p { margin-top: 5px; text-indent: 1.2em; }
-.bare { display: flex; flex-direction: column; justify-content: safe center; }
-.bare .core { float: none; width: auto; margin: 0; }
+.bare .core, .core.whole { float: none; width: auto; margin: 0; }
+.bare { box-sizing: border-box; }
 .bare .text h2 { text-align: center; }
 
 /* a title page, and the contents after it */
@@ -499,6 +572,19 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .title-page h1 { display: flex; flex-direction: column-reverse; }
 .title-page h1::before { content: '❦'; order: -1; margin-top: 16px; color: var(--rubric); font-size: 1.2rem; }
 .title-page .lede, .title-page .up-facts, .title-page .rm-facts { display: block; margin: 0; font-size: 1rem; }
+
+/* the picture a book opens on, and its title: beside it, or under it where there is one page.
+   The picture (--r wide to 1 high) is as large as the page has room for; --under is what
+   stands beneath it */
+.front:has(.frontis) { --under: 84px; padding: 0; }
+.front:has(h1) h1 .ref-sa { margin-bottom: 14px; color: var(--rubric); font-size: 0.95em; line-height: 1.5; }
+.frontis { margin: 0; padding-top: 7px; break-inside: avoid; }
+.frontis img { max-width: 100%; height: auto; }
+.front .frontis { width: 100%; }
+.front .frontis img { width: min(100% - 14px, (var(--ch) - var(--under)) * var(--r)); box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
+.front .frontis figcaption { max-width: 34em; margin: 14px auto 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+.flow .contents-h { margin: 0; padding: 4px 0 10px; color: var(--rubric); font-size: 1.2rem; text-align: center; break-after: avoid; }
+.flow .contents-h.here { background: none; box-shadow: none; }
 
 .flow .verse-list, .flow .chapter-list { display: block; margin: 0; }
 .flow .verse-list li, .flow .chapter-list li { break-inside: avoid; }
@@ -543,6 +629,8 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
     .book:has(.reader-tools > *) .stage .leaf { bottom: auto; top: 9px; right: 14px; left: auto; font-size: 0.78rem; transform: none; }
     .pg-r .rh { padding-right: 48px; padding-left: 48px; }
 
+    .front:has(.frontis) { --under: 224px; gap: 14px; }
+    .front:has(.frontis) h1::before { display: none; }
     .ch-head { padding: 2px 0; }
     .ch-head-r { padding-bottom: 12px; }
     .flow .bv { padding: 4px 0 14px; }
@@ -552,9 +640,14 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
     .flow .bv .iast { font-size: 1.04rem; }
     .flow .bv-en { margin-top: 5px; }
     .flow .bv-en p { font-size: 1.12rem; line-height: 1.5; }
-    .flow .bv-sa { break-inside: avoid; }
+    .flow .bv:not(.long) .bv-sa { break-inside: avoid; }
     .flow .anvaya { font-size: 0.96rem; }
     .flow .comm, .flow .comm-en { font-size: 1.03rem; line-height: 1.5; }
     .flow .lic, .flow .bhp-credits .lic { font-size: 0.8rem; }
     .flow .verse { text-align: center; }
+}
+
+/* a phone on its side */
+@media (max-height: 439.98px) {
+    .front:has(.frontis) { --under: 84px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 }
