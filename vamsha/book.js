@@ -18,7 +18,7 @@
     var make = function (cls, tag) { var el = document.createElement(tag || 'div'); el.className = cls; return el; };
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var two = window.matchMedia('(min-width: 860px) and (min-height: 440px)');
-    var main, stage, winL, winR, book, runL, runR, folL, folR, count;
+    var main, stage, store, winL, winR, book, runL, runR, folL, folR, count;
     var rows = [], flows = [], openings = [], cores = [], split = [], at = 0, size = '', spot = null;
     var before, after, kind;
 
@@ -116,9 +116,68 @@
         cores = [];
         split = [];
         rows.forEach(function (r) { [r.node, r.r].forEach(function (el) { if (el) el.style.minHeight = ''; }); });
+        // what is waiting to be laid out keeps a place in the page, unseen, in its order
+        rows.forEach(function (r) { [r.node, r.r].concat(r.sa, r.en, r.saNotes, r.enNotes).forEach(function (el) { if (el) store.appendChild(el); }); });
         flows.forEach(function (f) { f.remove(); });
         flows = [];
         openings = [];
+        clearTimeout(later);
+        waiting = [];
+    }
+
+    // A long chapter is laid out a piece at a time, so that its first pages can be read while the
+    // rest is set. A piece ends where a section does, if one ends soon enough.
+    var waiting = [], later = 0, PIECE = 24000;
+    var on = function (key) { var box = document.getElementById('show-' + key); return !box || box.checked; };
+    function pieces() {
+        if (kind !== 'verses') return [rows];
+        var bh = on('bh'), all = [], piece = [], length = 0;
+        var sizes = rows.map(function (r) { return r.alone && !bh ? 0 : r.node.textContent.length - (r.gloss && !bh ? r.gloss.textContent.length : 0); });
+        if (sizes.reduce(function (a, b) { return a + b; }, 0) < 1.6 * PIECE) return [rows];
+        rows.forEach(function (r, i) {
+            var starts = r.node.matches('h2'), under = i && rows[i - 1].node.matches('h2, h3');
+            if ((starts && length > PIECE) || (!under && length > 1.6 * PIECE)) { all.push(piece); piece = []; length = 0; }
+            piece.push(r);
+            length += sizes[i];
+        });
+        all.push(piece);
+        return all;
+    }
+
+    // lays out the next piece, and says how many pages each of its openings has
+    function next() {
+        var from = openings.length, piece = waiting.shift();
+        if (!two.matches) single(piece);
+        else if (kind === 'gloss') glossed(piece[0]);
+        else if (kind === 'contents') openings.push(run(flow(piece.map(function (r) { return r.node; }), 'contents')));
+        else facing(piece);
+        var fresh = openings.slice(from);
+        fresh.forEach(function (o) {
+            o.n = o.single ? columns(o.f) : o.run ? Math.ceil(columns(o.f) / 2) : Math.max(columns(o.l), columns(o.r));
+        });
+        fresh.forEach(function (o) { // a text across both pages needs its double for the right-hand one
+            if (!o.run) return;
+            o.r = o.f.cloneNode(true);
+            o.r.classList.add('double');
+            o.r.setAttribute('aria-hidden', 'true');
+            $$('[id]', o.r).forEach(function (el) { el.removeAttribute('id'); });
+            $$('a, summary, audio', o.r).forEach(function (el) { el.tabIndex = -1; });
+            winR.appendChild(o.r);
+            flows.push(o.r);
+        });
+        fresh.forEach(function (o) { [o.f, o.l, o.r].forEach(hide); });
+    }
+    function rest() {
+        if (!waiting.length) return;
+        next();
+        tally();
+        later = setTimeout(rest, 20);
+    }
+    // all of it, or as far as something that is asked for
+    function through(el) {
+        if (!waiting.length) return;
+        while (waiting.length && !(el && el.closest('.flow'))) next();
+        tally();
     }
 
     var cw, ch, gap; // a page's text: its width, its height, and what lies between two columns
@@ -160,11 +219,11 @@
     function layout() {
         var keep = spot;
         undo();
+        waiting = pieces();
         var pair = two.matches;
         stage.classList.toggle('two', pair);
         // whole pixels, or the columns drift
-        book.style.removeProperty('--pw');
-        var win = pair ? winL : winR, style = getComputedStyle(win);
+        var win = pair ? winL : winR;
         cw = Math.floor(win.clientWidth);
         ch = Math.floor(win.clientHeight);
         gap = 40;
@@ -172,36 +231,23 @@
         stage.style.setProperty('--ch', ch + 'px');
         size = window.innerWidth + 'x' + window.innerHeight;
 
-        if (!pair) {
-            var parts = [];
-            rows.forEach(function (r) {
-                if (kind === 'gloss') { parts = parts.concat(r.sa, r.en, r.enNotes, r.saNotes); return; }
-                parts.push(r.node);
-                if (r.r && !r.r.moved) parts.push(r.r);
-            });
-            var f = flow(parts, 'single');
-            winR.appendChild(f);
-            openings = [{ f: f, single: true }];
-        } else if (kind === 'gloss') glossed(rows[0]);
-        else if (kind === 'contents') openings = [run(flow(rows.map(function (r) { return r.node; }), 'contents'))];
-        else facing();
-
-        openings.forEach(function (o) {
-            o.n = o.single ? columns(o.f) : o.run ? Math.ceil(columns(o.f) / 2) : Math.max(columns(o.l), columns(o.r));
-        });
-        openings.forEach(function (o) { // a text across both pages needs its double for the right-hand one
-            if (!o.run) return;
-            o.r = o.f.cloneNode(true);
-            o.r.classList.add('double');
-            o.r.setAttribute('aria-hidden', 'true');
-            $$('[id]', o.r).forEach(function (el) { el.removeAttribute('id'); });
-            $$('a, summary, audio', o.r).forEach(function (el) { el.tabIndex = -1; });
-            winR.appendChild(o.r);
-            flows.push(o.r);
-        });
-        openings.forEach(function (o) { [o.f, o.l, o.r].forEach(hide); });
+        next();
         if (keep) show(keep, true); else at = Math.min(at, total() - 1);
         paint();
+        if (waiting.length) later = setTimeout(rest, 60);
+    }
+
+    // one page: each verse with everything under it, one after another
+    function single(piece) {
+        var parts = [];
+        piece.forEach(function (r) {
+            if (kind === 'gloss') { parts = parts.concat(r.sa, r.en, r.enNotes, r.saNotes); return; }
+            parts.push(r.node);
+            if (r.r && !r.r.moved) parts.push(r.r);
+        });
+        var f = flow(parts, 'single');
+        winR.appendChild(f);
+        openings.push({ f: f, single: true, rows: kind === 'verses' ? piece : null });
     }
 
     function newCore(cls) { var c = make('core ' + cls); cores.push(c); return c; }
@@ -218,40 +264,37 @@
             var L = flow([l].concat(r.saNotes), sa ? 'glossed' : 'bare'), R = flow([rr].concat(r.enNotes), sa ? 'glossed' : 'bare');
             winL.appendChild(L);
             winR.appendChild(R);
-            openings = [{ l: L, r: R }];
+            openings.push({ l: L, r: R });
             return;
         }
         var f = flow([l].concat(sa ? r.saNotes : r.enNotes), 'glossed');
-        openings = [run(f)];
+        openings.push(run(f));
         // the texts not shown keep a place, for when they are
         (sa ? r.enNotes : r.saNotes).forEach(function (el) { f.appendChild(el); });
         placeRight(f, rr);
     }
 
     // verses side by side: as many as fit on both pages, then the next opening
-    function facing() {
+    function facing(rows) {
+        // with only one language chosen there is nothing to set side by side: it fills both pages
+        var beside = (on('sa') || on('iast')) && rows.some(function (r) { return r.r && r.r.moved && r.r.moved.some(function (m) { return on(m.el.dataset.show); }); });
+        if (!beside) {
+            var all = [];
+            rows.forEach(function (r) { all.push(r.node); if (r.r && !r.r.moved) all.push(r.r); });
+            openings.push(run(flow(all, 'single'), { rows: rows }));
+            return;
+        }
         rows.forEach(function (r) {
             if (r.r && r.r.moved) r.r.moved.forEach(function (m) { r.r.lastChild.appendChild(m.el); });
         });
         var L = flow(rows.map(function (r) { return r.node; }), 'measure'), R = flow(rows.map(function (r) { return r.r; }), 'measure');
         winL.appendChild(L);
         winR.appendChild(R);
-        // with only one language chosen there is nothing to set side by side: it fills both pages
-        var hasL = rows.some(function (r) { return r.r && r.r.moved && shown($('.bv-sa [data-show]', r.node)) || r.r && r.r.moved && $$('.bv-sa [data-show]', r.node).some(shown); });
-        var hasR = rows.some(function (r) { return r.r && r.r.moved && r.r.moved.some(function (m) { return shown(m.el); }); });
-        if (!hasL || !hasR) {
-            rows.forEach(function (r) { if (r.r && r.r.moved) r.r.moved.forEach(function (m) { m.home.insertBefore(m.el, m.next); }); });
-            var all = [];
-            rows.forEach(function (r) { all.push(r.node); if (r.r && !r.r.moved) all.push(r.r); });
-            openings = [run(flow(all, 'single'))];
-            L.remove(); R.remove();
-            return;
-        }
         var sizes = rows.map(function (r) {
-            return { l: r.node.offsetHeight, r: r.r ? r.r.offsetHeight : 0, gloss: shown(r.gloss), none: !r.node.offsetHeight && !(r.r && r.r.offsetHeight) };
+            return { l: r.node.offsetHeight - (shown(r.gloss) ? r.gloss.offsetHeight : 0), r: r.r ? r.r.offsetHeight : 0, gloss: shown(r.gloss), none: !r.node.offsetHeight && !(r.r && r.r.offsetHeight) };
         });
         L.remove(); R.remove();
-        flows = [];
+        flows = flows.filter(function (f) { return f !== L && f !== R; });
         var group = null, used = 0;
         var close = function () {
             if (!group) return;
@@ -262,28 +305,50 @@
             group = null;
             used = 0;
         };
+        // the chapter's title does not stand on a page by itself: what comes first goes under it
+        var heading = function () {
+            if (!group || !group[0].node.matches('.ch-head') || !group.every(function (r, i) { return !i || sizes[i].none; })) return null;
+            var top = group[0];
+            group = null;
+            return top;
+        };
         rows.forEach(function (r, i) {
             var s = sizes[i], h = Math.max(s.l, s.r);
             if (r.alone) { // an introduction in one language
                 if (s.none) { (group = group || []).push(r); return; }
+                var top = heading();
                 close();
-                openings.push(run(flow([r.node], 'prose'), { rows: [r] }));
+                openings.push(run(flow(top ? [top.node, top.r, r.node] : [r.node], 'prose'), { rows: [r] }));
+                return;
+            }
+            if (s.gloss && h > 0.55 * ch) { // too long to be set round: the two pages of it, then the commentary by itself
+                var gloss = flow([r.gloss], 'glossed');
+                stand(r, i, s, h);
+                close();
+                openings.push(run(gloss, { rows: [r] }));
                 return;
             }
             if (s.gloss) { // the verse, with its commentary round it on both pages
                 // a heading alone at the foot of the last opening goes with it
                 var lead = group && group.length && group[group.length - 1].node.matches('h2, h3') ? group.pop() : null;
                 if (group && !group.length) group = null;
+                var title = heading();
                 close();
                 var l = newCore('core-l'), rr = newCore('core-r');
                 if (lead) l.appendChild(lead.node);
-                var f = flow([l, r.gloss], 'glossed');
+                var f = flow([title && title.node, l, r.gloss], 'glossed');
+                if (title) rr.appendChild(title.r);
                 l.appendChild(r.node);
                 rr.appendChild(r.r);
                 openings.push(run(f, { rows: lead ? [lead, r] : [r] }));
                 placeRight(f, rr);
                 return;
             }
+            stand(r, i, s, h);
+        });
+        close();
+
+        function stand(r, i, s, h) {
             var room = ch - used;
             // a heading does not stand at the foot of a page, away from its verse
             var need = r.node.matches('h2, h3') && sizes[i + 1] ? h + Math.min(ch * 0.4, Math.max(sizes[i + 1].l, sizes[i + 1].r)) : h;
@@ -297,8 +362,7 @@
             if (!r.r) { r.r = make('blank'); }
             r.r.style.minHeight = h + 'px';
             used += h;
-        });
-        close();
+        }
     }
 
     /* ---- where we are ---------------------------------------------------------- */
@@ -323,6 +387,7 @@
 
     /** Turns to the page a thing is on. Returns whether it is in the book. */
     function show(el, still) {
+        if (el && main.contains(el)) through(el);
         var f = el && el.closest('.flow');
         if (!f) return false;
         var i = 0;
@@ -351,7 +416,7 @@
         var list = o.rows ? o.rows.map(function (r) { return r.node; }) : $$('.bv[id], .bv:has(.bv-part)', o.f);
         if (o.n > 1 || o.single) {
             var f = o.f || o.l, here = o.run ? [page * 2, page * 2 + 1] : [page, page];
-            o.cols = o.cols || new Map(list.map(function (el) { return [el, column(el, f)]; }));
+            o.cols = o.cols || new Map(list.map(function (el) { return [el, f.contains(el) ? column(el, f) : 0]; }));
             var on = list.filter(function (el) { var c = o.cols.get(el); return c >= here[0] && c <= here[1]; });
             // in the middle of a long verse, it is that verse
             if (!on.length) on = list.filter(function (el) { return o.cols.get(el) < here[0]; }).slice(-1);
@@ -378,14 +443,21 @@
         var verses = verseNumbers(o, p.page);
         if (!spot && at) spot = first();
         runR.textContent = verses ? (/–/.test(verses) ? 'verses ' : 'verse ') + verses : '';
+        if (waiting.length && at >= n - 1) { through(); n = total(); }
         folL.textContent = 2 * at + 1;
         folR.textContent = two.matches ? 2 * at + 2 : '';
-        count.textContent = (at + 1) + ' / ' + n;
-        stage.style.setProperty('--read', n > 1 ? at / (n - 1) : 0.5);
-        $('.turn.prev', stage).disabled = !at && !before;
-        $('.turn.next', stage).disabled = at === n - 1 && !after;
+        tally();
         if (at >= n - 2) fetchAhead(after);
         if (!at) fetchAhead(before);
+    }
+
+    // how far through, once it is known how many pages there are
+    function tally() {
+        var n = total(), whole = !waiting.length;
+        count.textContent = whole ? (at + 1) + ' / ' + n : at + 1;
+        stage.style.setProperty('--read', whole && n > 1 ? at / (n - 1) : whole ? 0.5 : 0);
+        $('.turn.prev', stage).disabled = !at && !before;
+        $('.turn.next', stage).disabled = whole && at === n - 1 && !after;
     }
 
     var asked = {};
@@ -401,6 +473,7 @@
     function turn(by) {
         var to = at + by, way = by > 0 ? 'next' : 'prev';
         window.dispatchEvent(new CustomEvent('bookturn'));
+        if (to >= total()) through();
         if (to < 0 || to >= total()) {
             var link = by > 0 ? after : before;
             if (!link) return;
@@ -446,6 +519,9 @@
 
         stage = make('stage');
         stage.innerHTML = '<button class="turn prev" type="button" aria-label="Page before"></button><div class="boards"><div class="pg pg-l"><p class="rh"></p><div class="win"></div><p class="fo"></p></div><div class="pg pg-r"><p class="rh"></p><div class="win"></div><p class="fo"></p></div></div><button class="turn next" type="button" aria-label="Page after"></button><p class="leaf" aria-live="polite"></p>';
+        store = make('store');
+        store.hidden = true;
+        stage.appendChild(store);
         main.appendChild(stage);
         book = $('.boards', stage);
         winL = $('.pg-l .win', stage);
@@ -484,7 +560,7 @@
             var k = event.key, press = t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName);
             var by = k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !press && !event.shiftKey) ? 1 : k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && !press) ? -1 : 0;
             if (k === 'Home') by = -at;
-            if (k === 'End') by = total() - 1 - at;
+            if (k === 'End') { through(); by = total() - 1 - at; }
             if (!by) return;
             event.preventDefault();
             event.stopImmediatePropagation();
@@ -536,7 +612,9 @@
     function goTo(move) {
         $$('.here', main).forEach(function (el) { el.classList.remove('here'); });
         var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
-        if (!el || !el.closest('.flow')) return;
+        if (!el) return;
+        through(el);
+        if (!el.closest('.flow')) return;
         var bv = el.closest('.bv') || el;
         el.classList.add('here');
         if (bv.twin && bv === el) bv.twin.classList.add('here');
@@ -548,7 +626,7 @@
     furnish();
     read();
     layout();
-    if (root.dataset.turn === 'prev' && !location.hash) at = total() - 1;
+    if (root.dataset.turn === 'prev' && !location.hash) { through(); at = total() - 1; }
     paint();
     goTo(false);
     listenTo();
@@ -558,5 +636,5 @@
     window.addEventListener('pageshow', function (event) { if (event.persisted) delete root.dataset.turn; });
     // letters of another width, once they have loaded, move the lines
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(layout);
-    window.book = { show: show };
+    window.book = { show: show, through: through };
 })();

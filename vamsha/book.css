@@ -472,6 +472,7 @@
 .core { width: 60%; padding-bottom: 8px; }
 .core-l { float: right; margin-left: 18px; }
 .core-r { float: left; margin-right: 18px; text-align: left; text-indent: 0; }
+.core-r { break-inside: avoid; } /* it starts at the head of its page, not at the foot of the one before */
 .core-r.brk { break-before: column; float: none; }
 .glossed { font-size: 0.93rem; line-height: 1.45; text-align: justify; hyphens: auto; }
 .core .bv { min-height: 0; padding: 0; }
@@ -483,6 +484,9 @@
 .glossed .comm, .prose.flow .comm { font-size: 0.95rem; line-height: 1.5; }
 .glossed .comm-en { font-size: 0.93rem; line-height: 1.42; }
 .glossed [lang="sa"], .glossed .comm[lang="sa"] { line-height: 1.55; }
+.glossed .ch-head, .prose .ch-head { text-align: center; }
+.prose .ch-head { padding-bottom: 4px; }
+.prose .ch-head-r { padding-bottom: 14px; }
 .glossed .bv-bh { margin: 0; padding: 0; border: 0; }
 .glossed .text h2 { text-align: left; }
 .glossed .bv-bh .bh-h, .glossed .text h2 { color: var(--rubric); }

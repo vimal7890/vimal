@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { ANVAYA_CREDIT, ANVAYA_SHOW, anvayaHtml, loadAnvaya } from "./anvaya.mjs";
 import { toDevanagari } from "./translit.mjs";
 import { crumbs, readerBar } from "./reader.mjs";
+import { LIBRARY } from "./book.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "upanisad");
@@ -56,7 +57,7 @@ export const UP_SHOW = [
     { key: "iast", label: "Transliteration", on: true },
     ANVAYA_SHOW,
     { key: "en", label: "English translation", on: true },
-    { key: "bh", label: "Śaṅkara’s commentary (Sanskrit)", on: false },
+    { key: "bh", label: "Śaṅkara’s commentary (Sanskrit)", on: LIBRARY },
 ];
 
 const partLabel = (u, n) => (u.names ? u.names[n - 1] : u.partName ? u.partName(n) : `${u.part} ${n}`);
@@ -175,14 +176,14 @@ ${anvayaHtml(anvaya[v.id], esc)}
         const body = `<main class="page reader up-part">
 ${readerBar({
             up: [["../index.html", "Upaniṣads"], ...(single ? [] : [["index.html", esc(u.en)]])],
-            key: "vamsha-upanisad-show",
+            key: LIBRARY ? "vamsha-upanisad-show-v2" : "vamsha-upanisad-show",
             groups: [["Each passage", UP_SHOW.filter((s) => s.key !== "bh" || u.comm)]],
             jump: `data-verses="${esc(p.verses.map((v) => `${v.id}:${v.ref}`).join(" "))}"`,
             label: "Passage",
         })}
 <article class="reader-main">
 <h1>${esc(title)}${single ? ` <span class="ref-sa" lang="sa">${nameSa}</span>` : ` <span class="ref-sa" lang="sa">${esc(nameSa)}</span>`}</h1>
-<p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? " Śaṅkara’s commentary can be shown with each passage." : ""}</p>
+<p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? (LIBRARY ? " With Śaṅkara’s commentary." : " Śaṅkara’s commentary can be shown under each passage.") : ""}</p>
 ${listen(u, p.n, up)}
 ${intro}
 <div class="bverses${en ? "" : " no-en"}">

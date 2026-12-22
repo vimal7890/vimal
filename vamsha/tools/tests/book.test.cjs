@@ -32,7 +32,7 @@ suite(async ({ browser, ok, watch, V }) => {
     // turning the pages, moving
     await q.goto(V + 'bhagavata/1/1.html');
     for (let i = 0; i < 3; i++) await q.keyboard.press('ArrowRight');
-    await q.waitForTimeout(700);
+    await q.waitForFunction(() => !document.documentElement.dataset.turn, null, { timeout: 8000 }).catch(() => {});
     ok('three quick presses turn three leaves', await q.evaluate(() => /^4 \//.test(document.querySelector('.leaf').textContent) && !document.documentElement.dataset.turn), await q.locator('.leaf').textContent());
 
     // …and without the movement
@@ -75,6 +75,8 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('a commentary stands beside the verse and runs on beneath it', g.beside && g.under, JSON.stringify(g));
     ok('…its English on the page facing', await p.evaluate(() => !!document.querySelector('.pg-r [data-show="sankara-en"]') && !!document.querySelector('.pg-r .core-r [data-show="besant"]')));
     await p.goto(V + 'upanisad/isa/index.html');
+    ok('an Upaniṣad opens with its title over Śaṅkara\'s introduction', await p.evaluate(() => { const f = document.querySelector('.pg-l .flow:not([hidden])'); return !!f.querySelector('h1') && !!f.querySelector('.up-intro p[lang="sa"]'); }));
+    await choose(p, 'bh', false);
     const plain = await leaf(), words = () => p.evaluate(() => [...document.querySelectorAll('.bv-bh')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).join('|'));
     const was = await words();
     await choose(p, 'bh');
@@ -95,7 +97,7 @@ suite(async ({ browser, ok, watch, V }) => {
         await watch(s);
         for (const all of [false, true]) for (const f of pages) {
             await s.goto(V + f + '.html');
-            if (all) await s.evaluate(() => { document.querySelectorAll('.show-form input:not(:disabled)').forEach((i) => { i.checked = true; }); const form = document.querySelector('.show-form'); if (form) form.dispatchEvent(new Event('change')); });
+            if (all) await s.evaluate(() => { document.querySelectorAll('.show-form input:not(:disabled)').forEach((i) => { i.checked = true; }); const form = document.querySelector('.show-form'); if (form) form.dispatchEvent(new Event('change')); window.book.through(); });
             const cut = await s.evaluate(() => {
                 const bad = [], range = document.createRange();
                 for (const f of document.querySelectorAll('.flow')) {
@@ -120,6 +122,36 @@ suite(async ({ browser, ok, watch, V }) => {
         }
         await s.close();
     }));
+
+    // a long chapter can be read before all of it is set, and nothing of it is missed
+    for (const width of [390, 1280]) {
+        const s = await browser.newPage({ viewport: { width, height: 700 } });
+        await watch(s);
+        await s.goto(V + 'upanisad/brhadaranyaka/4.html');
+        const whole = await s.evaluate(() => ({ leaf: document.querySelector('.leaf').textContent, ids: [...document.querySelectorAll('.flow .bv[id]')].map((v) => v.id).join() }));
+        if (width > 860) {
+            const early = await s.evaluate(() => [...document.querySelectorAll('.flow:not(.double) .core-r')].filter((c) => {
+                const f = c.closest('.flow'), hid = f.hidden; f.hidden = false;
+                const F = f.getBoundingClientRect(), b = c.getClientRects()[0], col = Math.floor((b.left - F.left + 1) / (F.width + 40));
+                if (hid) f.setAttribute('hidden', 'until-found');
+                return col !== 1 || b.top - F.top > 2;
+            }).map((c) => c.textContent.trim().slice(0, 40)));
+            ok('every verse with its commentary round it has its English at the head of the right-hand page', !early.length, `${early.length}: ${early.slice(0, 3).join(' / ')}`);
+        }
+        await s.open(V + 'upanisad/brhadaranyaka/4.html?again');
+        ok(`at ${width}px a long chapter opens at once`, await s.evaluate(() => !!document.querySelector('.flow:not([hidden]) h1')));
+        await s.keyboard.press('ArrowRight');
+        await s.waitForFunction(() => / \/ /.test(document.querySelector('.leaf').textContent), null, { timeout: 8000 });
+        const later = await s.evaluate(() => ({ leaf: document.querySelector('.leaf').textContent, ids: [...document.querySelectorAll('.flow .bv[id]')].map((v) => v.id).join(), store: document.querySelector('.store').childElementCount }));
+        ok('…and the rest follows, every passage in its order', later.ids === whole.ids && later.leaf === whole.leaf.replace(/^1 /, '2 '), `${whole.leaf} / ${later.leaf}`);
+        await s.open(V + 'upanisad/brhadaranyaka/4.html?end');
+        await s.keyboard.press('End');
+        ok('…and its last page can be had at once', await s.evaluate(() => { const [a, b] = document.querySelector('.leaf').textContent.split(' / '); return a === b; }));
+        const last = whole.ids.split(',').pop();
+        await s.open(V + `upanisad/brhadaranyaka/4.html?to#${last}`);
+        ok('…or a verse near its end', await s.evaluate((id) => { const v = document.getElementById(id); return v.classList.contains('here') && !v.closest('.flow').hidden; }, last), last);
+        await s.close();
+    }
 
     // a phone: swiping
     const phone = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
