@@ -52,23 +52,29 @@ for him.
   paper, and its My Work card opens it in a new tab; one credit line at the
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
-- `vamsha/` — Vaṃśa, the corpus and family trees of Hinduism, with the
+- `vamsha/` — Hindu Library (Vaṃśa in these notes; Indology 101 until
+  21 December 2026), the texts and family trees of Hinduism, with the
   Bhāgavata Purāṇa reader (`vamsha/bhagavata/`, generated: GRETIL's Sanskrit,
   an English translation made for the site by Claude and labelled as such, and
   each chapter chanted), the
   Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
-  translation and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
+  and A. K. Aruna's translations and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
   stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
   118 chapters and 6,072 numbered verses from GRETIL's Poona critical edition,
-  with star passages, in Sanskrit in IAST and Devanagari), the Rāmāyaṇa reader
+  with star passages, in Sanskrit in IAST and Devanagari and in M. N. Dutt's
+  English), the Rāmāyaṇa reader
   (`vamsha/ramayana/`, generated:
   all seven kāṇḍas, 606 sargas and 18,761 verses from GRETIL's critical
-  edition, in Sanskrit and transliteration; the English translation is to
-  follow), the Upaniṣads reader (`vamsha/upanisad/`, generated:
+  edition, in Sanskrit and transliteration, with M. N. Dutt's English), the Upaniṣads reader (`vamsha/upanisad/`, generated:
   nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
-  translation made for the site by Claude), the Ṛgveda reader
+  translation made for the site by Claude), All Texts (`vamsha/texts/`,
+  generated: 81 other works from GRETIL in one shared reader, among them
+  sixteen Purāṇa texts, the law-books, the sūtras of the six schools, Tantras,
+  hymns, the court poems, the Arthaśāstra and the Kāma Sūtra; Sanskrit and
+  transliteration, thirty-five works in English so far, the rest planned in
+  `vamsha/english-plan.md`), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
-  accents and transliteration from GRETIL), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
+  accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
   its verse chanted word by word). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does
@@ -87,17 +93,19 @@ for him.
 - `404.html` — GitHub Pages not-found page (root-relative URLs only)
 - `site.css` — the single shared stylesheet: Bagnard @font-face, design tokens
   (CSS custom properties with dark-mode values swapped once), reset, `.container`,
-  `.back-link`, the `.site-header` band (name + `.social-links` + `.site-nav`),
+  the `.site-header` band (name + `.site-nav`, and `.social-links` on some pages),
   `.article` typography, the `.post` blog-post layout, `.data-table`, and the
   Song of the Month widget classes.
   Page-specific rules stay inline in each page.
 - `scripts/build.mjs` — the only tooling. Stamps `<!-- header:start/end -->` —
-  the name, the Substack / LinkedIn / Email / GitHub links and the menu bar (in the style
-  of aadi.net.in), first thing in `<body>` on every page that is not
-  `standalone` — and
+  the name and the menu bar (in the style of aadi.net.in), first thing in `<body>`
+  on every page that is not `standalone`, with the Substack / LinkedIn / Email /
+  GitHub links on the homepage and the resume only (`WITH_SOCIALS`) — and
   `<!-- seo:start/end -->` (in `<head>`), and writes `sitemap.xml`. The name is
   the `<h1>` on the homepage and a plain `<p>` elsewhere (not a link); menu
-  labels, hrefs and the social links all live in that script.
+  labels, hrefs and the social links all live in that script. A blog post lights up
+  Blog in the menu, and a project or report My Work (`navParent`): that is the way
+  back, so pages carry no back links.
 - `world-map.svg` — minified world map fetched by `mapping-the-papacy.html`
 - `report-images/*.webp`, `blog-images/*.webp` (each post photo at two widths
   for `srcset`, plus a 3:2 `-thumb` for the index), `courant-images/*.webp`
@@ -105,8 +113,19 @@ for him.
 - `assets/fonts/` — UnifrakturMaguntia (SIL OFL, licence alongside), self-hosted
   for the Courant masthead only
 
+## Adding a text to Vaṃśa
+
+When Vimal asks to add a text to the readers, he wants every layer of it (original script,
+transliteration, anvaya, English, recording, following along, commentaries and those in
+English) without having to list them. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
+enforces it.
+
 ## Conventions
 
+- Minimal, so the text is what people see (Vimal, 21 December 2026): one way to
+  do each thing. Before adding a button or link, check that nothing on the page
+  already goes there; a title that links needs no "View" link under it, and only
+  links are underlined.
 - Colours come from the tokens in `site.css` (`var(--ink)`, `var(--accent)`,
   `var(--card)`, …). Never duplicate a dark-mode rule that only re-colours;
   change the token instead.

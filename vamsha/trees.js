@@ -6,7 +6,7 @@
     var body = panel.querySelector('.who-body');
     var closeButton = panel.querySelector('.close');
     var opener = null;
-    var people = null;
+    var pages = {};
 
     /* ---- Zoom: the tools under each tree, and centring on its root ---- */
     [].forEach.call(document.querySelectorAll('.family'), function (family) {
@@ -42,30 +42,54 @@
         centre();
     });
 
-    /* ---- The panel: a person's entry, borrowed from the directory ---- */
-    function load() {
-        if (!people) {
-            people = fetch('people.html').then(function (response) {
+    /* ---- The panel: the name, note, family, works and sources, from the person's page ---- */
+    function load(id) {
+        if (!pages[id]) {
+            pages[id] = fetch('people/' + id + '.html').then(function (response) {
                 if (!response.ok) throw new Error(response.status);
                 return response.text();
             }).then(function (text) {
                 return new DOMParser().parseFromString(text, 'text/html');
             });
         }
-        return people;
+        return pages[id];
+    }
+    function entry(doc) {
+        var who = document.createElement('article');
+        who.className = 'who';
+        var add = function (tag, from, cls) {
+            if (!from) return;
+            var el = document.createElement(tag);
+            if (cls) el.className = cls;
+            el.innerHTML = from.innerHTML;
+            who.appendChild(el);
+        };
+        add('h3', doc.querySelector('.person-head h1'));
+        add('p', doc.querySelector('.person-head .aka'), 'aka');
+        add('p', doc.querySelector('.person-main .lead'));
+        var list = document.createElement('dl');
+        var facts = doc.querySelector('.infobox dl');
+        if (facts) list.innerHTML = facts.innerHTML;
+        [['Works', 'works-h'], ['Sources', 'src-h']].forEach(function (part) {
+            var items = doc.querySelectorAll('[aria-labelledby="' + part[1] + '"] li');
+            if (!items.length) return;
+            var dt = document.createElement('dt'), dd = document.createElement('dd');
+            dt.textContent = part[0];
+            dd.innerHTML = [].map.call(items, function (li) { return li.innerHTML; }).join(', ');
+            list.appendChild(dt);
+            list.appendChild(dd);
+        });
+        who.appendChild(list);
+        // The person's page is one folder down; links into the trees stay on this page.
+        [].forEach.call(who.querySelectorAll('a[href^="../"]'), function (a) {
+            a.setAttribute('href', a.getAttribute('href').replace(/^\.\.\/(family-trees\.html(?=#))?/, ''));
+        });
+        return who;
     }
     function show(id, from) {
-        load().then(function (doc) {
-            var entry = doc.getElementById('p-' + id);
-            if (!entry) throw new Error('missing');
-            var copy = document.importNode(entry, true);
-            copy.removeAttribute('id');
-            // Links into the trees stay on this page.
-            [].forEach.call(copy.querySelectorAll('a[href^="family-trees.html#"]'), function (a) {
-                a.setAttribute('href', a.getAttribute('href').replace('family-trees.html', ''));
-            });
+        load(id).then(function (doc) {
             body.innerHTML = '';
-            body.appendChild(copy);
+            body.appendChild(entry(doc));
             var more = document.createElement('p');
             more.className = 'see';
             more.innerHTML = '<a href="people/' + id + '.html">Open their page</a>';

@@ -118,6 +118,25 @@ const BESANT_FIXES = {
     "18.14": "(14)", // "The body, the actor, the various organs…" is 18.14, printed (15)
 };
 
+/* Evident misprints in the Sanskrit verses of the Wikisource text, each checked against the
+ * verse in GRETIL's commentary files. Real differences of reading (2.3, 7.11, 12.14 and
+ * others) are Besant's text and are left alone. */
+const VERSE_FIXES = {
+    "2.3": ["त्यक्त्वोत्तिष्ट", "त्यक्त्वोत्तिष्ठ"],
+    "2.6": ["जिजीविषाम: तेऽवस्थिताः", "जिजीविषामस्तेऽवस्थिताः"],
+    "2.41": ["व्ययसायात्मिका", "व्यवसायात्मिका"],
+    "2.64": ["रागद्वेषवियुक्तैस्तुं", "रागद्वेषवियुक्तैस्तु"],
+    "4.6": ["स्वामधिष्टाय", "स्वामधिष्ठाय"],
+    "6.24": ["सङ्कल्पप्रभावान्", "सङ्कल्पप्रभवान्"],
+    "12.18": ["मानपमानयोः", "मानापमानयोः"],
+    "13.33": ["तथाऽऽमा", "तथाऽऽत्मा"],
+    "15.2": ["शाखाः गुण", "शाखा गुण"],
+    "15.8": ["गृहित्वैतानि", "गृहीत्वैतानि"],
+    "16.9": ["एतव दृष्टि", "एतां दृष्टि"],
+    "18.51": ["नियस्य च", "नियम्य च"],
+    "18.73": ["स्मूतिर्", "स्मृतिर्"],
+};
+
 const chapters = [];
 const besant = {};
 for (let n = 1; n <= 18; n++) {
@@ -152,6 +171,11 @@ for (let n = 1; n <= 18; n++) {
         .replace(/[a-zâîûêô]+/g, (w, i) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)))
         .replace("Indesctructible", "Indestructible"); // chapter 8's title is misspelt in the Wikisource text
     chapters.push({ n, title, colophon, verses: verses.map((v) => ({ v: v.v, speaker: v.speaker, sa: v.lines })) });
+}
+for (const [id, [printed, right]] of Object.entries(VERSE_FIXES)) {
+    const [c, n] = id.split("."), v = chapters[c - 1].verses[n - 1], i = v.sa.findIndex((l) => l.includes(printed));
+    if (i < 0) throw new Error(`verse ${id}: ${printed} is not there to correct`);
+    v.sa[i] = v.sa[i].replace(printed, right);
 }
 const count = (c) => chapters[c - 1].verses.length;
 
@@ -191,6 +215,8 @@ const clean = (t) => t
     .replace(/\s*\bBh[A-Za-z]*_[\d.]*\*?/g, "")
     .replace(/(^|\n)\s*={3,}\s*/g, "$1")
     .replace(/\s*_{4,}\s*/g, " ") // the editor's rules of underscores, as dividers
+    .replace(/(?<=[a-z])Q/g, "ṝ") // Rāmānuja's file: a lost ṝ (pitQn for pitṝn)
+    .replace(/\[kraītā (?=\d)/g, "[Gītā ") // Śaṅkara, chapter 3: the reference garbled
     .trim();
 
 /** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all. */
@@ -401,6 +427,20 @@ const four = fourComm();
 const commentaries = { sankara: sk.map, ramanuja: ra.map, ...four };
 
 /* ---------- write ---------- */
+
+/* The first half of 1.28 stands in the Wikisource text as a stray line at the end of 1.27's
+ * English, before "Arjuna said": put it back in its verse, with the speaker's line after it
+ * in both languages, as Besant's translation has it. */
+{
+    const HALF = "कृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत् ।";
+    const v = chapters[0].verses[27], before = besant["1.27"], after = besant["1.28"];
+    if (!before.text.endsWith(`\n\n${HALF}`) || v.sa.length !== 1) throw new Error("1.28: the half-verse is not where it was");
+    before.text = before.text.slice(0, -HALF.length - 2);
+    v.sa = [HALF, `${v.speaker} ।`, ...v.sa];
+    v.speaker = "";
+    after.text = after.text.replace("\n\n", `\n\n${after.speaker}\n\n`);
+    after.speaker = "";
+}
 
 const write = (name, data) => fs.writeFileSync(path.join(out, name), JSON.stringify(data, null, 1) + "\n");
 write("verses.json", { chapters });
