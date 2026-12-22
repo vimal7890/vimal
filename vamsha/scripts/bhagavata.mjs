@@ -298,7 +298,9 @@ ${items}
 
     /* ---- the index ---- */
     {
-        const timed = fs.readdirSync(path.join(dataDir, "sync")).length;
+        const timings = fs.readdirSync(path.join(dataDir, "sync")).map((f) => JSON.parse(fs.readFileSync(path.join(dataDir, "sync", f), "utf8")).item);
+        const byOne = timings.filter((item) => item === audio.item).length;
+        const total = Object.keys(audio.chapters).length;
         const cards = books.map((bk) => {
             const verses = bk.chapters.reduce((a, ch) => a + ch.verses.length, 0);
             const done = bk.chapters.filter((ch) => ch.en).length;
@@ -312,7 +314,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. ${timed} of the chapters can also be followed word by word as Dr. M. V. R. Sharma chants them. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
+<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. ${timings.length === total ? "Every chapter" : `${timings.length} of the ${total} chapters`} can be followed word by word: ${timings.length - byOne} as Dr. M. V. R. Sharma chants them, and ${byOne} in Manda Kulkarni's own recording. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {

@@ -72,10 +72,16 @@ suite(async ({ browser, ok, watch, V }) => {
 
     await open('9.5');
     ok('a verse the reader leaves out has no times, and the page says so', await p.evaluate(() => !document.getElementById('v28').hasAttribute('data-times') && !document.querySelector('#v28 .chant-word') && /Verse 28 is not chanted/.test(document.querySelector('.listen').textContent)));
-    await p.goto(V + 'bhagavata/12/2.html');
-    ok('a chapter with no timed recording is as before', await p.evaluate(() => !document.querySelector('audio[data-sync], .chant-word, script[src$="follow.js"]') && document.querySelectorAll('.listen audio').length === 1));
+    // where Dr. Sharma's recording is wanting, Mrs. Kulkarni's is the one followed
+    const one = await open('12.2');
+    ok('a chapter with one recording has one player, and it is the one followed', await p.evaluate(() => document.querySelectorAll('.listen audio').length === 1 && !!document.querySelector('.listen audio[data-sync]')));
+    ok('…credited to its own reader and licence, not the other\'s', await p.evaluate(() => { const t = document.querySelector('.listen').textContent; return /Manda Kulkarni/.test(t) && /CC BY-NC-ND 3\.0/.test(t) && !/Sharma|Public Domain/.test(t); }));
+    ok('…played whole, from the file as published', await p.evaluate(() => document.querySelector('.listen audio').currentSrc || document.querySelector('.listen audio').src || document.querySelector('.listen audio source').src) === one.src);
+    await p.click('#v33 .sloka .chant-word'); await playing();
+    s = await state();
+    ok('…and a word plays from its own time', s.verse === 'v33' && s.t >= one.words.v33[0] - 0.05 && s.t < one.verses.v33[1], JSON.stringify(s));
     ok('no script errors', errs.length === 0, errs.join(' / '));
-    for (const url of ['1/4', '2/4', '10/89']) {
+    for (const url of ['1/4', '2/4', '10/89', '12/2']) {
         const q = await browser.newPage({ viewport: { width: 320, height: 800 } });
         await watch(q); await q.goto(V + `bhagavata/${url}.html`);
         await q.evaluate(() => { document.querySelector('details.listen').open = true; });
