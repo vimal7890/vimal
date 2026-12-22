@@ -427,6 +427,10 @@ def align_chapter(model, item, filename, chapter, work_dir, ends=None):
     tail = len(recognized) * 2 // 3
     position, match_error = find_subsequence(COLOPHON, recognized[tail:])
     if match_error <= 0.30:
+        # Said twice, the first of them slurred: stop before the first.
+        if position:
+            first, first_error = find_subsequence(COLOPHON[:17], recognized[tail:tail + position])
+            position = first if first_error <= 0.15 else position
         end_frame = max(1, char_frames[tail + position] - math.ceil(0.08 / frame_seconds))
     recited = chapter["verses"]
     if ends:

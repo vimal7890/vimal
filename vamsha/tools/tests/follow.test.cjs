@@ -80,6 +80,8 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.click('#v33 .sloka .chant-word'); await playing();
     s = await state();
     ok('…and a word plays from its own time', s.verse === 'v33' && s.t >= one.words.v33[0] - 0.05 && s.t < one.verses.v33[1], JSON.stringify(s));
+    await open('3.16');
+    ok('a recording that stops early says where, and only what it has is timed', await p.evaluate(() => /The recording stops after verse 20\./.test(document.querySelector('.listen').textContent) && document.getElementById('v20').hasAttribute('data-times') && !document.getElementById('v21').hasAttribute('data-times')));
     ok('no script errors', errs.length === 0, errs.join(' / '));
     for (const url of ['1/4', '2/4', '10/89', '12/2']) {
         const q = await browser.newPage({ viewport: { width: 320, height: 800 } });
