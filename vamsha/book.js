@@ -46,7 +46,7 @@
             var num = make('bv-n', 'p');
             num.textContent = a.dataset.n;
             num.setAttribute('aria-hidden', 'true');
-            r.appendChild(num);
+            if (r.moved.length) r.appendChild(num);
         }
         r.appendChild(make('bv-side'));
         bv.twin = r;
