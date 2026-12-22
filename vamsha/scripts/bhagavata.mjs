@@ -47,6 +47,8 @@ function loadSync(b, ch) {
     const t = JSON.parse(fs.readFileSync(file, "utf8"));
     const wrong = (what) => { throw new Error(`data/bhagavata/sync/${part}.json: ${what}`); };
     const parts = t.parts || [{ src: t.src, bytes: t.bytes, duration: t.duration }];
+    const known = JSON.parse(fs.readFileSync(path.join(dataDir, "audio.json"), "utf8"));
+    if (t.item === known.item && t.src !== `https://archive.org/download/${known.item}/${known.chapters[part].file}`) wrong("it is not the chapter's own file");
     if (parts.some((p) => !p.src?.startsWith(`https://archive.org/download/${t.item}/`) || !(p.bytes > 0) || !(p.duration > 0))) wrong("the recording's address, size or length is missing");
     if (!(t.error <= 0.22)) wrong("the transcript is too far from the text");
     const missing = t.missing || [];
@@ -142,11 +144,27 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
     const listen = (b, ch, sync, up) => {
         const c = ch.n, a = audio.chapters[`${b}.${c}`], by = audio.byVerse;
         if (!a) return "";
+        // some of her files are cut short; "ends" in audio.json is the last verse in full
+        const last = a.ends ? ch.verses.findIndex((vs) => vs.id === a.ends) : ch.verses.length - 1;
+        if (last < 0) throw new Error(`data/bhagavata/audio.json: ${b}.${c} has no verse ${a.ends}`);
+        const stops = a.ends ? ` The recording stops after verse ${esc(ch.verses[last].v)}.` : "";
         const whole = `<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>`;
         if (!sync) return `<details class="listen">
 <summary>Listen <span class="by">chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)})</span></summary>
 ${whole}
+</details>`;
+        // the verses the reader leaves out have no times; the page says which
+        const left = ch.verses.filter((vs, i) => sync.missing.includes(vs.id) && (sync.item !== audio.item || i <= last)).map((vs) => esc(vs.v));
+        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
+        const hint = `<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
+<p class="audio-hint audio-status" aria-live="polite"></p>`;
+        const press = "with each word lit as it is chanted. Press a Sanskrit or transliterated word to hear from there to the end of its verse, or a verse's number to play on from it.";
+        // where only the one recording can be used, it is the one that is timed
+        if (sync.item === audio.item) return `<details class="listen">
+<summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}), ${press}${stops}</p>
+${whole.replace('preload="none"', `preload="none" data-sync="${b}.${c}"`).replace("\n", `\n${hint}\n`)}
 </details>`;
         const length = clock(sync.parts.reduce((sum, p) => sum + p.duration, 0));
         const players = sync.parts.map((p, i) => {
@@ -156,17 +174,13 @@ ${whole}
             const label = `Part ${i + 1}, verses ${esc(own[0].v)}–${esc(own[own.length - 1].v)}`;
             return `<p class="audio-hint">${label} (${clock(p.duration)})</p>\n${player(label)}`;
         }).join("\n");
-        // verses the reader leaves out have no times; the page says which
-        const left = ch.verses.filter((vs) => sync.missing.includes(vs.id)).map((vs) => esc(vs.v));
-        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
         return `<details class="listen">
 <summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
-<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).</p>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).${stops}</p>
 ${whole}
-<p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), with each word lit as it is chanted. Press a Sanskrit or transliterated word to hear from there to the end of its verse, or a verse's number to play on from it.</p>
+<p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), ${press}</p>
 ${players}
-<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
-<p class="audio-hint audio-status" aria-live="polite"></p>
+${hint}
 <p class="lic">Recording from the <a href="https://archive.org/details/${sync.item}">Internet Archive</a>. Its uploader marks it <a href="${by.licenseurl}">${esc(by.licence)}</a>, a claim that has not been independently verified. Played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
 </details>`;
     };
@@ -288,7 +302,9 @@ ${items}
 
     /* ---- the index ---- */
     {
-        const timed = fs.readdirSync(path.join(dataDir, "sync")).length;
+        const timings = fs.readdirSync(path.join(dataDir, "sync")).map((f) => JSON.parse(fs.readFileSync(path.join(dataDir, "sync", f), "utf8")).item);
+        const byOne = timings.filter((item) => item === audio.item).length;
+        const total = Object.keys(audio.chapters).length;
         const cards = books.map((bk) => {
             const verses = bk.chapters.reduce((a, ch) => a + ch.verses.length, 0);
             const done = bk.chapters.filter((ch) => ch.en).length;
@@ -302,7 +318,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. ${timed} of the chapters can also be followed word by word as Dr. M. V. R. Sharma chants them. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
+<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. ${timings.length === total ? "Every chapter" : `${timings.length} of the ${total} chapters`} can be followed word by word: ${timings.length - byOne} as Dr. M. V. R. Sharma chants them, and ${byOne} in Manda Kulkarni's own recording. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {

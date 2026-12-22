@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate verse/word timings for the Bhāgavata's PDM-marked recordings.
+"""Generate verse/word timings for the Bhāgavata's recordings.
+
+Dr. M. V. R. Sharma's, marked public domain, where he has the chapter; otherwise
+Mrs. Manda Kulkarni's (CC BY-NC-ND 3.0), which Vimal chose for the rest on
+22 December 2026. Hers is only listened to: the file is streamed whole and unaltered,
+and the times are kept apart from it.
 
 Optional offline tooling; the site build does not need these Python packages.
 Requires PyTorch, torchaudio, NeMo, huggingface_hub, imageio-ffmpeg and
@@ -166,15 +171,15 @@ def load_model():
     return model.eval()
 
 
-def archive_metadata(item):
+def archive_metadata(item, licence=PDM, creator="M.V.R.Sharma"):
     url = f"https://archive.org/metadata/{urllib.parse.quote(item)}"
     with urllib.request.urlopen(url, timeout=40) as response:
         metadata = json.load(response)
     details = metadata.get("metadata", {})
     license_url = str(details.get("licenseurl", "")).replace("http://", "https://")
-    if license_url != PDM:
-        raise ValueError(f"{item} is not marked Public Domain Mark 1.0")
-    if "M.V.R.Sharma" not in str(details.get("creator", "")):
+    if license_url != licence:
+        raise ValueError(f"{item} is not marked {licence}")
+    if creator not in str(details.get("creator", "")):
         raise ValueError(f"{item} has an unexpected recording creator")
     return metadata
 
@@ -402,8 +407,10 @@ def align_verses(chapter, log_probs, frame_seconds, tokenizer, recognized, char_
     return result, crop_seconds, expected
 
 
-def align_chapter(model, item, filename, chapter, work_dir):
-    """Align a chapter; filename is a list when the recording is in parts."""
+def align_chapter(model, item, filename, chapter, work_dir, ends=None):
+    """Align a chapter; filename is a list when the recording is in parts.
+
+    ends is the last verse in full of a recording cut short (audio.json)."""
     filenames = [filename] if isinstance(filename, str) else filename
     loaded = [load_waveform(item, name, work_dir) for name in filenames]
     sample_rate = loaded[0][1]
@@ -420,11 +427,24 @@ def align_chapter(model, item, filename, chapter, work_dir):
     tail = len(recognized) * 2 // 3
     position, match_error = find_subsequence(COLOPHON, recognized[tail:])
     if match_error <= 0.30:
+        # Said twice, the first of them slurred: stop before the first.
+        if position:
+            first, first_error = find_subsequence(COLOPHON[:17], recognized[tail:tail + position])
+            position = first if first_error <= 0.15 else position
         end_frame = max(1, char_frames[tail + position] - math.ceil(0.08 / frame_seconds))
+    recited = chapter["verses"]
+    if ends:
+        stop = [verse["id"] for verse in recited].index(ends) + 1
+        opening = clean(" ".join(devanagari(word) for word in words(recited[stop]["l"][0]))).replace(" ", "")
+        position, match_error = find_subsequence(opening, recognized)
+        if match_error > 0.30:
+            raise ValueError(f"the verse after {ends}, where the recording stops, is not heard")
+        end_frame = max(1, char_frames[position] - math.ceil(0.08 / frame_seconds))
+        recited = recited[:stop]
 
     # Silence speech that is not in the text, and leave out, one at a time, any verse
     # the reader does not recite; align again after each change.
-    verses, missing, silenced, onsets = list(chapter["verses"]), [], 0, {}
+    verses, missing, silenced, onsets = list(recited), [], 0, {}
     while True:
         char_times = [frame * frame_seconds for frame in char_frames]
         result, crop_seconds, expected = align_verses(
@@ -456,7 +476,7 @@ def align_chapter(model, item, filename, chapter, work_dir):
         if heard >= NOT_RECITED:
             break
         missing.append(verses.pop(worst)["id"])
-        if len(missing) > max(2, len(chapter["verses"]) // 10):
+        if len(missing) > max(2, len(recited) // 10):
             raise ValueError(f"too many verses are not heard: {', '.join(missing)}")
     start_frame = round(crop_seconds / frame_seconds)
     transcript, _ = ctc_text(log_probs[start_frame:end_frame], tokenizer)
@@ -473,7 +493,8 @@ def align_chapter(model, item, filename, chapter, work_dir):
             ]
     if cer > 0.22:
         raise ValueError(f"transcript error {cer:.1%} exceeds 22%")
-    missing = [verse["id"] for verse in chapter["verses"] if verse["id"] in missing]
+    timed = {verse["id"] for verse in verses}
+    missing = [verse["id"] for verse in chapter["verses"] if verse["id"] not in timed]
     duration = len(waveform) / sample_rate
 
     if len(filenames) == 1:
@@ -516,6 +537,21 @@ def selected_chapters(args):
                     filenames[0] if len(filenames) == 1 else sorted(filenames),
                     chapters[number],
                 ))
+    # the chapters Dr. Sharma's marked uploads lack
+    whole = json.loads((DATA / "audio.json").read_text())
+    covered = {(book, number) for book, number, *_ in selection}
+    for book in range(1, 13):
+        if args.book is not None and args.book != book:
+            continue
+        text = json.loads((DATA / f"text-{book:02d}.json").read_text())
+        for chapter in text["chapters"]:
+            number, recording = chapter["n"], whole["chapters"].get(f"{book}.{chapter['n']}")
+            if args.chapter is not None and args.chapter != number:
+                continue
+            if recording and (book, number) not in covered:
+                selection.append((book, number, whole["item"], recording["file"], chapter))
+    if any(item == whole["item"] for _, _, item, *_ in selection):
+        archive_metadata(whole["item"], whole["licenseurl"], "")
     return selection
 
 
@@ -564,6 +600,7 @@ def main():
         raise SystemExit("No eligible chapters found")
 
     model, sizes = load_model(), {}
+    whole = json.loads((DATA / "audio.json").read_text())
     with tempfile.TemporaryDirectory(prefix="bhagavata-align-") as directory:
         work_dir = Path(directory)
         for book, number, item, filename, chapter in selection:
@@ -572,14 +609,16 @@ def main():
                 print(f"SKIP {key}: timings already exist")
                 continue
             try:
-                timing = align_chapter(model, item, filename, chapter, work_dir)
+                ends = whole["chapters"][key].get("ends") if item == whole["item"] else None
+                timing = align_chapter(model, item, filename, chapter, work_dir, ends)
             except Exception as error:
                 print(f"SKIP {key}: {error}", file=sys.stderr)
                 continue
             if item not in sizes:
+                with urllib.request.urlopen(f"https://archive.org/metadata/{item}/files", timeout=40) as reply:
+                    listed = json.load(reply)["result"]
                 sizes[item] = {
-                    Path(entry["name"]).name: int(entry["size"])
-                    for entry in archive_metadata(item)["files"] if entry.get("size")
+                    entry["name"]: int(entry["size"]) for entry in listed if entry.get("size")
                 }
             write_sync(key, timing, sizes[item])
             print(
