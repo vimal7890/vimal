@@ -144,6 +144,10 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
     const listen = (b, ch, sync, up) => {
         const c = ch.n, a = audio.chapters[`${b}.${c}`], by = audio.byVerse;
         if (!a) return "";
+        // some of her files are cut short; "ends" in audio.json is the last verse in full
+        const last = a.ends ? ch.verses.findIndex((vs) => vs.id === a.ends) : ch.verses.length - 1;
+        if (last < 0) throw new Error(`data/bhagavata/audio.json: ${b}.${c} has no verse ${a.ends}`);
+        const stops = a.ends ? ` The recording stops after verse ${esc(ch.verses[last].v)}.` : "";
         const whole = `<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>`;
         if (!sync) return `<details class="listen">
@@ -151,7 +155,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
 ${whole}
 </details>`;
         // the verses the reader leaves out have no times; the page says which
-        const left = ch.verses.filter((vs) => sync.missing.includes(vs.id)).map((vs) => esc(vs.v));
+        const left = ch.verses.filter((vs, i) => sync.missing.includes(vs.id) && (sync.item !== audio.item || i <= last)).map((vs) => esc(vs.v));
         const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
         const hint = `<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
 <p class="audio-hint audio-status" aria-live="polite"></p>`;
@@ -159,7 +163,7 @@ ${whole}
         // where only the one recording can be used, it is the one that is timed
         if (sync.item === audio.item) return `<details class="listen">
 <summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
-<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}), ${press}</p>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}), ${press}${stops}</p>
 ${whole.replace('preload="none"', `preload="none" data-sync="${b}.${c}"`).replace("\n", `\n${hint}\n`)}
 </details>`;
         const length = clock(sync.parts.reduce((sum, p) => sum + p.duration, 0));
@@ -172,7 +176,7 @@ ${whole.replace('preload="none"', `preload="none" data-sync="${b}.${c}"`).replac
         }).join("\n");
         return `<details class="listen">
 <summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
-<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).</p>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).${stops}</p>
 ${whole}
 <p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), ${press}</p>
 ${players}
