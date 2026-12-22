@@ -17,6 +17,26 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.hover('.spine[href="ramayana/index.html"]');
     ok('pointing at one says what it is', /Rāmāyaṇa.*Vālmīki/.test(await p.locator('.label').textContent()));
     ok('…and has its first page fetched', await p.evaluate(() => !!document.querySelector('link[rel="prefetch"][href$="ramayana/index.html"]')));
+    ok('…and brings it forward', await p.waitForFunction(() => { const i = document.querySelector('.out.on'); return i && i.complete && i.naturalWidth && /ramayana/.test(i.src); }, null, { timeout: 5000 }).then(() => true, () => false));
+    // the picture is one of three, and in each the links lie over the books and can be pressed
+    for (const [w, h, name] of [[1440, 900, 'desk'], [1100, 700, 'desk'], [820, 1100, 'tablet'], [390, 844, 'phone'], [320, 640, 'phone']]) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.goto(V + 'index.html');
+        await p.waitForFunction(() => { const i = document.querySelector('.scene'); return i.complete && i.naturalWidth; });
+        const c = await p.evaluate(() => {
+            const s = document.querySelector('.scene').getBoundingClientRect(), a = [...document.querySelectorAll('.spine')], l = document.querySelector('.label');
+            const box = a.map((e) => e.getBoundingClientRect());
+            return { src: document.querySelector('.scene').currentSrc, wide: document.documentElement.scrollWidth - innerWidth, thin: Math.min(...box.map((b) => b.width)),
+                inside: box.every((b) => b.left >= s.left && b.right <= s.right && b.top >= s.top && b.bottom <= s.bottom),
+                hit: a.filter((e) => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) !== e; }).length,
+                spill: l.scrollHeight - l.clientHeight };
+        });
+        ok(`${w}px: the ${name} bookcase, with every book under its link`, c.src.includes(`/${name}-`) && c.wide <= 0 && c.thin >= 24 && c.inside && !c.hit && c.spill <= 0, JSON.stringify(c));
+    }
+    await p.setViewportSize({ width: 1100, height: 700 });
+    const long = await p.evaluate(() => { const l = document.querySelector('.label'), over = []; for (const s of document.querySelectorAll('.spine')) { s.dispatchEvent(new Event('pointerover', { bubbles: true })); if (l.scrollHeight > l.clientHeight) over.push(s.dataset.id); } return over; });
+    ok('every book\'s description fits on the brass plate', !long.length, long.join());
+    await p.setViewportSize({ width: 1280, height: 800 });
     const moving = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
     errs.push(...await watch(moving));
     const q = await moving.newPage();
