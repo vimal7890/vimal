@@ -13,7 +13,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const shown = () => p.evaluate(() => Object.fromEntries(['sa', 'iast', 'en', 'anvaya', 'bh'].map((k) => { const e = document.querySelector(`[data-show="${k}"]`); return [k, !!e && getComputedStyle(e).display !== 'none']; })));
     await p.goto(V + 'upanisad/isa/index.html');
     let s = await shown();
-    ok('at first everything but the commentary is shown', s.sa && s.iast && s.en && s.anvaya && !s.bh, JSON.stringify(s));
+    ok('at first everything is shown, the commentary too', s.sa && s.iast && s.en && s.anvaya && s.bh, JSON.stringify(s));
     await choose(p, 'anvaya', false); await p.goto(V + 'upanisad/katha/1.html');
     s = await shown();
     ok('unticking the anvaya is remembered on the next page', s.sa && !s.anvaya, JSON.stringify(s));

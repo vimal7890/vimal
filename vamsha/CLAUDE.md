@@ -60,6 +60,8 @@ It is a layer over the plain pages, which the readers' scripts write as before:
   and anvaya are moved to its `twin` on the right; with one (under 860px wide) they stay
   under the Sanskrit. A reader's new kind of block must be given a place in `read()`,
   or it is not in the book.
+  A long chapter is set in pieces, the first at once and the rest just after
+  (`waiting`): anything that needs all of it calls `through()` first.
 - `book.css`: the shelf, the opening book, the pages, and turning them (view
   transitions, inside a chapter and from file to file; a browser without them turns at
   once). Nothing is a picture.
@@ -266,7 +268,8 @@ the site should behave differently, change the test in the same commit.
   number within the part (`#v3`, or `#v8-7` for khaṇḍa 8, passage 7, with a
   heading where a khaṇḍa, brāhmaṇa or anuvāka begins), and refs written as the
   Upaniṣads are cited (Kaṭha 1.2.3, Chāndogya 6.8.7). "Choose what to show"
-  adds Śaṅkara's Sanskrit commentary under each passage, off at first;
+  has Śaṅkara's Sanskrit commentary, set round each passage; it is on at first, as
+  Vimal chose on 22 December 2026 (off on the plain site);
   `reader.js` remembers the choice and fills the passage menu. The Kena, Muṇḍaka,
   Kauṣītaki and Maitrī are not here: no text with a licence that allows it.
 - `data/upanisad/`: `<key>.json` per Upaniṣad, made by
