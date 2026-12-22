@@ -52,8 +52,8 @@ for him.
   paper, and its My Work card opens it in a new tab; one credit line at the
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
-- `vamsha/` — Hindu Library (Vaṃśa in these notes; Indology 101 until
-  21 December 2026), the texts and family trees of Hinduism, with the
+- `vamsha/` — Indic Library (Vaṃśa in these notes; Indology 101 until
+  21 December 2026, then Hindu Library until 22 December 2026), the texts and family trees of Hinduism, with the
   Bhāgavata Purāṇa reader (`vamsha/bhagavata/`, generated: GRETIL's Sanskrit,
   an English translation made for the site by Claude and labelled as such, and
   each chapter chanted), the

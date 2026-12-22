@@ -1,4 +1,4 @@
-# Translating the Bhāgavata Purāṇa for the Hindu Library: style guide
+# Translating the Bhāgavata Purāṇa for the Indic Library: style guide
 
 You are translating GRETIL's Sanskrit text of the Bhāgavata Purāṇa into English,
 verse by verse, for a non-commercial study site (vimal.my/vamsha). Each verse will be

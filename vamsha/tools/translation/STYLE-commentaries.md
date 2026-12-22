@@ -1,4 +1,4 @@
-# Translating the Sanskrit commentaries on the Gītā for the Hindu Library: style guide
+# Translating the Sanskrit commentaries on the Gītā for the Indic Library: style guide
 
 You are translating one of the classical Sanskrit commentaries on the Bhagavad Gītā
 (GRETIL's Sanskrit, in IAST) into English for a non-commercial study site,

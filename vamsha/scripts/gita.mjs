@@ -246,7 +246,7 @@ ${blocks.join("\n")}
 </article>
 </main>`;
             pages[`gita/${c}/${v}.html`] = page(`gita/${c}/${v}.html`, {
-                title: `Bhagavad Gītā ${id} · Hindu Library`,
+                title: `Bhagavad Gītā ${id} · Indic Library`,
                 description: `Bhagavad Gītā ${id} in Sanskrit, ${anvaya ? "word by word, " : ""}with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries: “${snippet}”`,
                 current: "gita/index.html",
                 body,
@@ -337,7 +337,7 @@ ${colophon}
 <nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
-            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Hindu Library`,
+            title: `Bhagavad Gītā, chapter ${c}: ${NAMES[c - 1][1]} · Indic Library`,
             description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
@@ -386,7 +386,7 @@ ${introBlock("ramanuja")}
 </section>
 </main>`;
         pages["gita/index.html"] = page("gita/index.html", {
-            title: "Bhagavad Gītā · Hindu Library",
+            title: "Bhagavad Gītā · Indic Library",
             description: `The Bhagavad Gītā verse by verse: Sanskrit, transliteration, a word-by-word anvaya, Annie Besant's and A. K. Aruna's translations and six classical Sanskrit commentaries, all ${total} verses.`,
             current: "gita/index.html",
             body,

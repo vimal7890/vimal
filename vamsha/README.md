@@ -1,4 +1,4 @@
-# Hindu Library
+# Indic Library
 
 The works and family trees of Hinduism: the scriptures and how they fit
 together, the families of the Mahābhārata and the Rāmāyaṇa, and a live
@@ -28,7 +28,7 @@ teachers who hand a text down. The site follows both.
 Plain HTML, CSS and JavaScript, no dependencies. The trees, the
 people's pages and the readers are generated from `data/`:
 
-The Hindu Library lives in the `vamsha/` folder of the vimal.my repository and is served
+The Indic Library lives in the `vamsha/` folder of the vimal.my repository and is served
 at https://vimal.my/vamsha/. From the repository root:
 
 ```bash
