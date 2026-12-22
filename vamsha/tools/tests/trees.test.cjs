@@ -53,6 +53,8 @@ suite(async ({ browser, ok, watch, V }) => {
         if (w > 640) {
         await page.locator('#tree-kurus .tools').scrollIntoViewIfNeeded();
         await page.click('#tree-kurus [data-zoom="fit"]');
+        // with less motion the new size comes a frame later
+        await page.waitForFunction(() => { const s = document.querySelector('#tree-kurus .scroll'); return s.scrollWidth - s.clientWidth <= 2; }, null, { timeout: 3000 }).catch(() => {});
         const fit = await page.evaluate(() => { const s = document.querySelector('#tree-kurus .scroll'), t = document.querySelector('#tree-kurus .tree'); return { z: getComputedStyle(t).getPropertyValue('--zoom'), over: s.scrollWidth - s.clientWidth }; });
         ok(`${w}px trees: Fit shrinks the Kurus to the frame`, fit.over <= 2, JSON.stringify(fit));
         }
