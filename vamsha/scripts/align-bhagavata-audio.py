@@ -32,7 +32,7 @@ from omegaconf import DictConfig, OmegaConf
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "vamsha" / "data" / "bhagavata"
-OUTPUT = DATA / "verse-audio.json"
+OUTPUT = DATA / "sync"
 MODEL = "prathoshap/sushrota-sanskrit-asr"
 CHECKPOINT = "sushrota_sanskrit_asr_v13b.nemo"
 PDM = "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -519,6 +519,37 @@ def selected_chapters(args):
     return selection
 
 
+def write_sync(key, timing, sizes):
+    """Write data/bhagavata/sync/<key>.json: a line for each verse."""
+    base = f"https://archive.org/download/{urllib.parse.quote(timing['item'])}/"
+    parts = timing.get("parts") or [timing]
+    files = [
+        {
+            "src": base + urllib.parse.quote(part["file"]),
+            "bytes": sizes[part["file"]],
+            "duration": part["duration"],
+        }
+        for part in parts
+    ]
+    head = {"item": timing["item"], **(files[0] if len(files) == 1 else {"parts": files})}
+    head["error"] = timing["transcriptError"]
+    if timing.get("missing"):
+        head["missing"] = timing["missing"]
+    later = {id_: verse["part"] for id_, verse in timing["verses"].items() if verse.get("part")}
+    if later:
+        head["part"] = later
+    tables = {
+        "verses": {id_: [v["starts"][0], v["end"]] for id_, v in timing["verses"].items()},
+        "words": {id_: v["starts"] for id_, v in timing["verses"].items()},
+    }
+    lines = [f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in head.items()]
+    for name, table in tables.items():
+        rows = ",\n".join(f'  "{id_}": {json.dumps(times)}' for id_, times in table.items())
+        lines.append(f' "{name}": {{\n{rows}\n }}')
+    OUTPUT.mkdir(exist_ok=True)
+    (OUTPUT / f"{key}.json").write_text("{\n" + ",\n".join(lines) + "\n}\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--book", type=int, help="only process one book")
@@ -528,28 +559,16 @@ def main():
     if args.chapter is not None and args.book is None:
         parser.error("--chapter requires --book")
 
-    data = (
-        json.loads(OUTPUT.read_text())
-        if OUTPUT.exists()
-        else {"chapters": {}}
-    )
-    data["_about"] = (
-        "Automatic word timings from scripts/align-bhagavata-audio.py using "
-        "Su-srota CTC alignment. Chapters above the 22% transcript-error "
-        "threshold or with invalid alignments are omitted. Public Domain Mark "
-        "status is the uploader's unverified claim; see attributions.html."
-    )
-    data.setdefault("sources", {})
     selection = selected_chapters(args)
     if not selection:
         raise SystemExit("No eligible chapters found")
 
-    model = load_model()
+    model, sizes = load_model(), {}
     with tempfile.TemporaryDirectory(prefix="bhagavata-align-") as directory:
         work_dir = Path(directory)
         for book, number, item, filename, chapter in selection:
             key = f"{book}.{number}"
-            if key in data["chapters"] and not args.force:
+            if (OUTPUT / f"{key}.json").exists() and not args.force:
                 print(f"SKIP {key}: timings already exist")
                 continue
             try:
@@ -557,16 +576,12 @@ def main():
             except Exception as error:
                 print(f"SKIP {key}: {error}", file=sys.stderr)
                 continue
-            data["chapters"][key] = timing
-            data["sources"][item] = {
-                "reader": "Dr. M. V. R. Sharma",
-                "licence": "Public Domain Mark 1.0",
-                "licenseurl": PDM,
-                "url": f"https://archive.org/details/{item}",
-            }
-            OUTPUT.write_text(
-                json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-            )
+            if item not in sizes:
+                sizes[item] = {
+                    Path(entry["name"]).name: int(entry["size"])
+                    for entry in archive_metadata(item)["files"] if entry.get("size")
+                }
+            write_sync(key, timing, sizes[item])
             print(
                 f"OK {key}: {len(chapter['verses'])} verses, "
                 f"transcript error {timing['transcriptError']:.1%}"

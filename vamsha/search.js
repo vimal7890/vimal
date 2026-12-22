@@ -1,16 +1,17 @@
-/* Indology 101's search: the magnifying glass at the end of the menu on every page,
+/* The Hindu Library's search: the magnifying glass at the end of the menu on every page,
    which opens the search panel (so do / and Ctrl+K or ⌘K), and the results on
    search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or
    without accents (Kṛṣṇa, Krsna), the usual English way (Krishna, Shiva,
    Bheeshma), typed in Devanagari, or, when nothing matches, one letter off.
-   Reference shortcuts resolve verses such as "rv 3.62.10" and "hv 1.1". */
+   Reference shortcuts resolve verses such as "rv 3.62.10", "hv 1.1" and
+   "manusmriti 8.20". */
 (function () {
     var script = document.currentScript;
     var base = new URL('.', script.src);
-    var KINDS = { p: 'People', w: 'Works', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', g: 'Pages' };
-    var KIND = { p: 'Person', w: 'Work', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', g: 'Page' };
-    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, g: 10 };
+    var KINDS = { p: 'People', w: 'Texts', t: 'Family trees', c: 'Bhagavad Gītā', v: 'Bhagavad Gītā', b: 'Bhāgavata Purāṇa', q: 'Ṛgveda', r: 'Rāmāyaṇa', h: 'Harivaṃśa', u: 'Upaniṣads', x: 'Other texts', g: 'Pages' };
+    var KIND = { p: 'Person', w: 'Text', t: 'Family tree', c: 'Gītā chapter', v: 'Gītā verse', b: 'Bhāgavata', q: 'Ṛgveda hymn', r: 'Rāmāyaṇa', h: 'Harivaṃśa chapter', u: 'Upaniṣad', x: 'Text', g: 'Page' };
+    var ORDER = { p: 0, w: 1, t: 2, c: 3, v: 4, b: 5, q: 6, r: 7, h: 8, u: 9, x: 10, g: 11 };
 
     /* ---- reading names the forgiving way ---- */
     var EN = { 'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'ri', 'ṝ': 'ri', 'ḷ': 'li', 'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 'sh', 'ṣ': 'sh', 'ṃ': 'n', 'ṁ': 'n', 'ḥ': 'h' };
@@ -74,6 +75,7 @@
                         mainKeys: [plain(bare(r[1])), plain(english(r[1]))],
                         nameKeys: [plain(bare(names)), plain(english(names))],
                         textKeys: [plain(bare(r[4] + ' ' + r[6])), plain(english(r[6]))],
+                        one: r[0] === 'x' && r[6] === 'one',
                         raw: (r[2] + ' ' + r[1]).toLowerCase(),
                         rawAka: r[3].toLowerCase()
                     };
@@ -139,6 +141,7 @@
             if (rsarga) {
                 var rverse = {}; for (var rk in rsarga) rverse[rk] = rsarga[rk];
                 rverse.name = rname + '.' + (+rref[3]);
+                rverse.desc = '';
                 rverse.url = rsarga.url + '#v' + (+rref[3]);
                 hits = [{ it: rverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== rsarga; }));
             }
@@ -152,6 +155,7 @@
                 var qverse = {}; for (var qk in qsukta) qverse[qk] = qsukta[qk];
                 qverse.name = qname + '.' + (+qref[3]);
                 qverse.url = qsukta.url + '#v' + (+qref[3]);
+                qverse.desc = '';
                 hits = [{ it: qverse, s: 200 }].concat(hits.filter(function (h) { return h.it !== qsukta; }));
             }
         }
@@ -163,8 +167,23 @@
             if (hchapter) {
                 var hver = {}; for (var hk in hchapter) hver[hk] = hchapter[hk];
                 hver.name = hname + '.' + (+href[2]);
+                hver.desc = '';
                 hver.url = hchapter.url + '#v' + (+href[2]);
                 hits = [{ it: hver, s: 200 }].concat(hits.filter(function (h) { return h.it !== hchapter; }));
+            }
+        }
+        // any other text by name and number: manusmriti 8.20, agni purana 12.3, vishnu purana 1.2.3
+        var xref = /^(.*[^\d.\s])\s*(\d+(?:\.\d+)*)$/.exec(raw);
+        if (xref) {
+            var xname = plain(bare(/[\u0900-\u097f]/.test(xref[1]) ? iast(xref[1]) : xref[1])), nums = xref[2].split('.');
+            var named = function (it, name) { return it.kind === 'x' && it.mainKeys.indexOf(name) !== -1; };
+            var last = nums.pop(), whole = nums.length ? xname + ' ' + nums.join('.') : xname;
+            var xch = items.filter(function (it) { return named(it, whole) && (nums.length || it.one); })[0];
+            if (xch) {
+                var xver = {}; for (var xk in xch) xver[xk] = xch[xk];
+                xver.name = xch.name + (nums.length ? '.' : ' ') + last;
+                xver.url = xch.url + '#v' + last;
+                hits = [{ it: xver, s: 200 }].concat(hits.filter(function (h) { return h.it !== xch; }));
             }
         }
         if (!hits.length) return { hits: run(true), loose: true };

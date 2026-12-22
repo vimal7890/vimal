@@ -1,15 +1,19 @@
 /* The Harivaṃśa reader: an index and one page per chapter, generated from
  * data/harivamsha/text-N.json by scripts/import-harivamsha.mjs. Its IAST
  * Sanskrit is also shown in Devanagari; the source's star passages stay in
- * their textual positions. scripts/build.mjs writes or checks every page. */
+ * their textual positions. The English is M. N. Dutt's, data/harivamsha/en.json
+ * ({"chapters": {"<n>": [{"v": [first, last], "en"}]}}): he wrote prose, so a
+ * passage may cover several verses, which are then shown together. scripts/build.mjs writes or checks every page. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toDevanagari } from "./translit.mjs";
+import { englishRuns, readerBar } from "./reader.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data", "harivamsha");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), "utf8"));
+const short = (s, n) => (s.length > n ? s.slice(0, n).replace(/[\s,;:.–-]*\s\S*$/, "") + "…" : s);
 const num = (n) => n.toLocaleString("en-GB");
 const DEV = "०१२३४५६७८९";
 const devNum = (n) => String(n).replace(/\d/g, (d) => DEV[+d]);
@@ -19,10 +23,18 @@ const CCNCSA = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 export const HARIVAMSHA_SHOW = [
     { key: "sa", label: "Sanskrit in Devanagari", on: true },
     { key: "iast", label: "IAST transliteration", on: true },
+    { key: "en", label: "English translation", on: true },
 ];
 
 export function loadHarivamsha() {
-    return Array.from({ length: 118 }, (_, i) => read(`text-${i + 1}.json`));
+    const en = read("en.json").chapters;
+    const extra = Object.keys(en).filter((n) => !(+n >= 1 && +n <= 118));
+    if (extra.length) throw new Error(`harivamsha/en.json: there is no chapter ${extra.join(", ")}`);
+    return Array.from({ length: 118 }, (_, i) => {
+        const chapter = read(`text-${i + 1}.json`);
+        const verses = chapter.items.filter((item) => item.type === "verse");
+        return { ...chapter, runs: englishRuns(verses.map((v) => v.v), en[i + 1] || [], `Harivaṃśa ${i + 1}`) };
+    });
 }
 
 function stats(chapter) {
@@ -44,17 +56,6 @@ function stats(chapter) {
     return { verses, stars, starLines };
 }
 
-const showPanel = (esc) => [
-    `<details class="show">`,
-    `    <summary>Choose what to show</summary>`,
-    `    <div class="show-form" role="group" aria-label="What to show">`,
-    `        <fieldset>`,
-    `            <legend>Each passage</legend>`,
-    ...HARIVAMSHA_SHOW.map((item) => `            <label><input type="checkbox" id="show-${item.key}"${item.on ? " checked" : ""}> ${esc(item.label)}</label>`),
-    `        </fieldset>`,
-    `    </div>`,
-    `</details>`,
-].join("\n");
 
 const speakerHTML = (speaker, esc) => `<p class="speaker" lang="sa" data-show="sa">${esc(toDevanagari(speaker))}</p>
 <p class="speaker" lang="sa-Latn" data-show="iast">${esc(speaker)}</p>`;
@@ -73,23 +74,46 @@ ${starPartsHTML(star, esc)}
 </div>`;
 }
 
-function verseHTML(verse, esc) {
-    const parts = verse.parts.map((part) => {
-        if (part.type === "speaker") return speakerHTML(part.text, esc);
-        if (part.type === "star") return starHTML(part, esc);
-        return linesHTML([part.text], esc);
+const verseParts = (verse, esc) => verse.parts.map((part) => {
+    if (part.type === "speaker") return speakerHTML(part.text, esc);
+    if (part.type === "star") return starHTML(part, esc);
+    return linesHTML([part.text], esc);
+}).join("\n");
+
+/* The verses one passage of English covers, with whatever stands between them. */
+function runHTML(items, en, esc) {
+    const verses = items.filter((item) => item.type === "verse");
+    const a = verses[0], z = verses[verses.length - 1], one = verses.length === 1;
+    const label = a.opening ? "Opening invocation · HV 0.0" : `HV ${a.ref}${one ? "" : `–${z.v}`}`;
+    const parts = one ? verseParts(a, esc) : items.map((item) => {
+        if (item.type === "verse") return `<div class="bv-part" id="${esc(item.id)}">\n${verseParts(item, esc)}\n</div>`;
+        return item.type === "star" ? starHTML(item, esc) : speakerHTML(item.text, esc);
     }).join("\n");
-    const label = verse.opening ? "Opening invocation · HV 0.0" : `HV ${verse.ref}`;
-    return `<div class="bv${verse.opening ? " hv-opening" : ""}" id="${esc(verse.id)}">
-<p class="bv-n"><a href="#${esc(verse.id)}">${esc(label)}</a></p>
+    return `<div class="bv${a.opening ? " hv-opening" : ""}"${one ? ` id="${esc(a.id)}"` : ""}>
+<p class="bv-n"><a href="#${esc(a.id)}">${esc(label)}</a></p>
 <div class="bv-body"><div class="bv-sa">
 ${parts}
-</div></div>
+</div>${en ? `
+<div class="bv-en" data-show="en">
+<p>${esc(en)}</p>
+</div>` : ""}</div>
 </div>`;
 }
 
+function chapterHTML(chapter, esc) {
+    const out = [], items = chapter.items;
+    let run = 0, verse = 0;
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].type !== "verse") { out.push(itemHTML(items[i], esc)); continue; }
+        const { from, to, en } = chapter.runs[run++], start = i;
+        verse = from;
+        while (verse < to) if (items[++i].type === "verse") verse++;
+        out.push(runHTML(items.slice(start, i + 1), en, esc));
+    }
+    return out.join("\n");
+}
+
 function itemHTML(item, esc) {
-    if (item.type === "verse") return verseHTML(item, esc);
     if (item.type === "star") return `<div class="bv hv-star" id="${esc(item.id)}">
 <p class="bv-n"><a href="#${esc(item.id)}">${esc(item.ref)}</a></p>
 <div class="bv-body"><div class="bv-sa">${starPartsHTML(item, esc)}</div></div>
@@ -117,7 +141,7 @@ export function harivamshaPages({ esc, seoLines, headerLines }) {
             `    <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
-            `    <script src="${up}harivamsha.js" defer></script>`,
+            `    <script src="${up}reader.js" defer></script>`,
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "harivamsha/index.html"), 4),
@@ -129,6 +153,8 @@ export function harivamshaPages({ esc, seoLines, headerLines }) {
     };
 
     const sourceCredit = (up) => `Sanskrit e-text from <a href="${GRETIL}">GRETIL</a>, based on Parashuram Lakshman Vaidya's Poona critical edition (1969); data entry by the contributors named in its legacy header, with corrections by Peter Scharf. <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. <a href="${up}attributions.html#harivamsha">About this text</a>.`;
+
+    const enCredit = (up) => `English by Manmatha Nath Dutt (<i>A Prose English Translation of Harivamsha</i>, Calcutta, 1897), in the public domain, from <a href="https://archive.org/details/a-prose-english-translation-of-harivamsha">the Internet Archive</a>. He translates the longer vulgate text; what he has of this edition’s verses is set beside them here by a machine-assisted match. <a href="${up}attributions.html#harivamsha">About the translation</a>.`;
 
     for (let i = 0; i < chapters.length; i++) {
         const chapter = chapters[i];
@@ -147,33 +173,29 @@ export function harivamshaPages({ esc, seoLines, headerLines }) {
             ? `<div class="hv-prelude">${linesHTML(chapter.prelude, esc)}</div>`
             : "";
         const body = `<main class="page reader bhp-chapter hv-chapter">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Harivaṃśa</a> › Chapter ${n}</nav>
-<div class="reader-grid">
-<aside class="reader-side" aria-label="Reading options">
-${showPanel(esc)}
-<div class="jump" role="group" data-chapters="118" data-chapter="${n}" data-verses="${esc(verseRefs)}" aria-label="Go to a chapter or verse" hidden>
-    <label>Chapter <select name="chapter"></select></label>
-    <label>Verse <select name="verse"></select></label>
-</div>
-</aside>
+${readerBar({
+            up: [["index.html", "Harivaṃśa"]],
+            key: "vamsha-harivamsha-show",
+            groups: [["Each passage", HARIVAMSHA_SHOW]],
+            jump: `data-verses="${esc(verseRefs)}"`,
+        })}
 <article class="reader-main">
-<header class="verse-head">
-${prevA}
 <h1>Harivaṃśa <span class="ref">${n}</span> <span class="ref-sa" lang="sa">${devNum(n)}</span></h1>
-${nextA}
-</header>
-<p class="ch-sub">Chapter ${n}: ${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages. The English translation has not been made yet.</p>
+<p class="ch-sub">${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages.</p>
 ${prelude}
-<div class="bverses no-en">
-${chapter.items.map((item) => itemHTML(item, esc)).join("\n")}
+<div class="bverses">
+${chapterHTML(chapter, esc)}
 </div>
-<footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
+<nav class="pager" aria-label="Before and after">${prevA}${nextA}</nav>
+<footer class="bhp-credits">
+<p class="lic">${sourceCredit("../")}</p>
+<p class="lic">${enCredit("../")}</p>
+</footer>
 </article>
-</div>
 </main>`;
         pages[file] = page(file, {
-            title: `Harivaṃśa ${n} · Indology 101`,
-            description: `Harivaṃśa chapter ${n}: ${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages in Sanskrit, with IAST and Devanagari.`,
+            title: `Harivaṃśa ${n} · Hindu Library`,
+            description: `Harivaṃśa chapter ${n}: ${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages in Sanskrit, in Devanagari and IAST, with M. N. Dutt’s English.`,
             body,
             bodyClass: "reader-page",
         });
@@ -187,20 +209,23 @@ ${chapter.items.map((item) => itemHTML(item, esc)).join("\n")}
     }).join("\n");
     const body = `<main class="page gita-index bhp-index hv-index">
 <h1>Harivaṃśa <span class="name-sa" lang="sa">हरिवंशः</span></h1>
-<p class="lede">The supplement to the Mahābhārata: the lineage of Hari, Kṛṣṇa's family and his life. Read the constituted text of the Poona critical edition, with its star passages in place, in Sanskrit in Devanagari and IAST.</p>
+<p class="lede">The supplement to the Mahābhārata: the lineage of Hari, Kṛṣṇa's family and his life. Read the constituted text of the Poona critical edition, with its star passages in place, in Sanskrit in Devanagari and IAST, with M. N. Dutt’s English.</p>
 <ol class="chapter-list bhp-books">
 ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text of the constituted text, based on Parashuram Lakshman Vaidya's 1969 Poona critical edition. It has 118 chapters, ${num(totalVerses)} numbered verses and ${num(totalStars)} star passages. GRETIL's chapter-and-verse numbering is kept; it differs from M. N. Dutt's 1897 translation, which is linked, not reproduced, in <a href="../attributions.html#harivamsha">Attributions</a>.</p>
-<p>The English translation has not been made yet. The page shows the critical text and its star passages, not the editorial notes or apparatus.</p>
+<p>The Sanskrit is GRETIL's e-text of the constituted text, based on Parashuram Lakshman Vaidya's 1969 Poona critical edition. It has 118 chapters, ${num(totalVerses)} numbered verses and ${num(totalStars)} star passages. GRETIL's chapter-and-verse numbering is kept.</p>
+<p>The English is Manmatha Nath Dutt’s prose of 1897. He translated the longer vulgate, so a passage here and there follows other words than the Sanskrit beside it; where a sentence of his covers several verses they stand together, and the star passages, which this edition sets aside, are left in Sanskrit. See <a href="../attributions.html#harivamsha">Attributions</a>. The page shows the critical text and its star passages, not the editorial notes or apparatus.</p>
 </section>
-<footer class="bhp-credits"><p class="lic">${sourceCredit("../")}</p></footer>
+<footer class="bhp-credits">
+<p class="lic">${sourceCredit("../")}</p>
+<p class="lic">${enCredit("../")}</p>
+</footer>
 </main>`;
     pages["harivamsha/index.html"] = page("harivamsha/index.html", {
-        title: "Harivaṃśa · Indology 101",
-        description: `The Harivaṃśa in Sanskrit, with its 118 chapters, ${num(totalVerses)} numbered verses and ${num(totalStars)} star passages in Devanagari and IAST.`,
+        title: "Harivaṃśa · Hindu Library",
+        description: `The Harivaṃśa in Sanskrit, with its 118 chapters, ${num(totalVerses)} numbered verses and ${num(totalStars)} star passages in Devanagari and IAST, and M. N. Dutt’s English.`,
         body,
     });
     return pages;
@@ -209,7 +234,7 @@ ${cards}
 /** Search rows, one per chapter ("h"); the search page resolves HV c.v refs. */
 export function harivamshaSearchRows() {
     return loadHarivamsha().map((chapter) => {
-        const stat = stats(chapter);
+        const stat = stats(chapter), opening = chapter.runs.find((run) => run.en)?.en;
         const first = chapter.items.find((item) => item.type === "verse" && !item.opening);
         const firstLine = first?.parts.find((part) => part.type === "line")?.text || "";
         return [
@@ -217,7 +242,7 @@ export function harivamshaSearchRows() {
             `Harivaṃśa ${chapter.chapter}`,
             toDevanagari(firstLine),
             "",
-            `Chapter ${chapter.chapter}: ${stat.verses} numbered verses and ${stat.stars} star passages.`,
+            opening ? short(opening, 100) : `Chapter ${chapter.chapter}: ${stat.verses} numbered verses and ${stat.stars} star passages.`,
             `harivamsha/${chapter.chapter}.html`,
             firstLine,
         ];
