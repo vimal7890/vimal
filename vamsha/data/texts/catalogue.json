@@ -1,5 +1,5 @@
 {
- "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks), english (whose the English is, if not the site's own: by, from, url, terms, notes). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
+ "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks), english (whose the English is, if not the site's own: by, from, url, terms, notes), noAnvaya (the verses left without an anvaya by choice: {chapter id: [[first verse id, last], …]}) and noAnvayaWhy (why; the pages say it). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
  "shelves": [
   {
    "id": "shruti",
@@ -1708,6 +1708,14 @@
     [
      "c) saṃpratipattiḥ",
      "saṃpratipattiḥ"
+    ],
+    [
+     "tatpo",
+     "tato"
+    ],
+    [
+     "suptasaya",
+     "suptasya"
     ]
    ],
    "pre": "kama",
@@ -1718,9 +1726,24 @@
    ],
    "drop": "leçon|livre|section",
    "mends": [
-    "The file numbers 7.2 as a second 7.1; it is set right here."
+    "The file numbers 7.2 as a second 7.1; it is set right here, as are two slips of typing: suptasaya for suptasya in 2.3.24 and tatpo for tato in 4.2.61."
    ],
    "split": "\\.+(?:\\s+|$)",
+   "noAnvayaWhy": "they describe sexual contact with, or harm to, a child, a young girl or someone unwilling",
+   "noAnvaya": {
+    "2-3": [["v7", "v10"], ["v20", "v20"], ["v29", "v29"]],
+    "2-4": [["v13", "v13"]],
+    "2-8": [["v11", "v12"], ["v14", "v14"]],
+    "3-2": [["v2", "v2"], ["v7", "v12"], ["v22", "v29"], ["v30-2", "v30-2"]],
+    "3-3": [["v1", "v32"]],
+    "3-4": [["v1", "v35"], ["v40", "v40"], ["v42", "v47"]],
+    "3-5": [["v11", "v11"], ["v15", "v16"], ["v19", "v19"], ["v24", "v27"]],
+    "5-2": [["v7", "v7"]],
+    "5-3": [["v4", "v4"]],
+    "5-5": [["v20", "v20"], ["v31", "v31"]],
+    "7-1": [["v12", "v24"]],
+    "7-2": [["v15", "v15"]]
+   },
    "english": {
     "by": "Richard Burton, F. F. Arbuthnot, Bhagvanlal Indraji and Shivaram Parashuram Bhide",
     "from": "The Kama Sutra of Vatsyayana (Kama Shastra Society, 1883)",

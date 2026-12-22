@@ -175,7 +175,9 @@ the site should behave differently, change the test in the same commit.
   with the sandhi undone, each with its meaning, made for the site by Claude (an
   AI model) and labelled as such; a block per verse, a line per word. The Gītā
   (a file per chapter), the nine Upaniṣads (`<key>-<part>`) and the Bhāgavata
-  (`<book>.<chapter>`) have it whole; the other texts have none yet. A long text
+  (`<book>.<chapter>`) have it whole; so has the Kāma Sūtra but for the verses that
+  `noAnvaya` in the catalogue leaves out by choice, with the reason in `noAnvayaWhy`
+  (the page says both). The other texts have none yet. A long text
   gets it book by book, each published when it is whole: `data/layers.json` says how
   far it is, and each book is added there, in Attributions and in the test. `scripts/anvaya.mjs` reads, checks and shows it, and
   `scripts/anvaya-texts.mjs` lists the texts and their verses. The build stops
