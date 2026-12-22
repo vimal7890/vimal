@@ -4,7 +4,7 @@ Guidance for Codex and other coding agents working in this repository.
 
 ## What this is
 
-Hindu Library: the texts and family trees of Hinduism, by Vimal Vivegananda. It is a
+Indic Library: the texts and family trees of Hinduism, by Vimal Vivegananda. It is a
 site of its own inside the vimal.my repository (vimal7890/vimal), in the
 `vamsha/` folder, and GitHub Pages serves it at https://vimal.my/vamsha/ with
 the rest of vimal.my. It has its own build, styles, header and sitemap;
@@ -92,7 +92,8 @@ the site should behave differently, change the test in the same commit.
 - `data/works.json`: the works that people of the trees composed, told or heard,
   which their pages list. Vimal had the Corpus page (a catalogue of the scriptures)
   and the Directory (an A to Z of the people) removed on 21 December 2026, and the
-  site, then called Indology 101, renamed Hindu Library.
+  site, then called Indology 101, renamed Hindu Library; on 22 December he renamed it
+  Indic Library.
 - `scripts/build.mjs`: the build. Validates the data (unknown ids, two
   fathers or mothers for anyone, people in no tree, missing sources), works out
   everyone's parents, spouses and children from the trees, and writes the trees,

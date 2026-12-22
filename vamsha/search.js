@@ -1,4 +1,4 @@
-/* The Hindu Library's search: the magnifying glass at the end of the menu on every page,
+/* The Indic Library's search: the magnifying glass at the end of the menu on every page,
    which opens the search panel (so do / and Ctrl+K or ⌘K), and the results on
    search.html. The index (search.json, written by scripts/build.mjs) is fetched
    the first time it is needed. Names are found however they are spelt: with or

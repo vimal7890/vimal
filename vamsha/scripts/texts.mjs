@@ -193,7 +193,7 @@ ${c.en ? `<p class="lic">${enCredit(w)}</p>\n` : ""}${anvaya ? `<p class="lic">$
 </article>
 </main>`;
             pages[file] = page(file, {
-                title: `${title} · Hindu Library`,
+                title: `${title} · Indic Library`,
                 description: w.single
                     ? `${w.en}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${withs(anvaya, c.en)}. ${w.about}`
                     : `${w.en}, ${chLabel(w, c)}: ${unit(w, c.verses.length)} in Sanskrit and transliteration${withs(anvaya, c.en)}. It begins: ${short(c.verses[0].l[0], 80)}.`,
@@ -219,7 +219,7 @@ ${p.list.map(item).join("\n")}
         const toc = headed && parts.length > 2 ? `<nav class="tx-parts" aria-label="Parts"><ul>${parts.map((p) => `<li><a href="#p${p.id.replace(/\W+/g, "-")}">${esc(p.name)}</a></li>`).join("")}</ul></nav>\n` : "";
         const file = `texts/${w.key}/index.html`;
         pages[file] = page(file, {
-            title: `${w.en} · Hindu Library`,
+            title: `${w.en} · Indic Library`,
             description: `${w.en}, ${plural(w.ch, w.chapters.length)}, ${unit(w, w.count)}, in Sanskrit and transliteration${some ? withs(some, w.done) : w.done ? " with an English translation" : ""}. ${w.about}`,
             body: `<main class="page chapter-page tx-contents">
 ${crumbs([["../index.html", "All Texts"]])}
@@ -250,7 +250,7 @@ ${toc}${lists}
             ...twice.map((r) => `The file gives ${r} twice; it stands here once.`),
         ];
         pages[file] = page(file, {
-            title: `Corrections to the ${w.en} · Hindu Library`,
+            title: `Corrections to the ${w.en} · Indic Library`,
             description: `Every place where the Sanskrit of the ${w.en} here differs from GRETIL’s file, with what the file has.`,
             body: `<main class="page tx-contents">
 ${crumbs([["../index.html", "All Texts"], ["index.html", w.en]])}
@@ -284,8 +284,8 @@ ${items.join("\n")}
         }).join("\n");
         const total = works.length + OWN.length;
         pages["texts/index.html"] = page("texts/index.html", {
-            title: "All Texts · Hindu Library",
-            description: `Every text that can be read in the Hindu Library, ${total} of them: the Vedas, epics, Purāṇas, law-books, sūtras of the six schools, Tantras, hymns, poems and the Arthaśāstra and Kāma Sūtra, in Sanskrit and transliteration.`,
+            title: "All Texts · Indic Library",
+            description: `Every text that can be read in the Indic Library, ${total} of them: the Vedas, epics, Purāṇas, law-books, sūtras of the six schools, Tantras, hymns, poems and the Arthaśāstra and Kāma Sūtra, in Sanskrit and transliteration.`,
             body: `<main class="page gita-index tx-index">
 <h1>All Texts <span class="name-sa" lang="sa">सर्वे ग्रन्थाः</span></h1>
 <p class="lede">Every text that can be read here, ${total} in all, each in its own script with a transliteration. Those marked “in English” have a translation too; the others are still to come.</p>

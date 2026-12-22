@@ -199,7 +199,7 @@ ${anvaya ? `<p class="lic">${ANVAYA_CREDIT(up)}</p>` : ""}
 </main>`;
         const firstEn = en && en[p.verses[0].id];
         pages[file] = page(file, {
-            title: `${title} · Hindu Library`,
+            title: `${title} · Indic Library`,
             description: `The ${u.en} Upaniṣad${single ? "" : `, ${partLabel(u, p.n)}`}: ${p.verses.length} passages in Sanskrit and transliteration${en ? ", with an English translation" : ""}${u.comm ? " and Śaṅkara’s commentary" : ""}.${firstEn ? ` “${short(firstEn, 120)}”` : ""}`,
             body,
             bodyClass: "reader-page",
@@ -226,7 +226,7 @@ ${items}
 </ol>
 </main>`;
         pages[file] = page(file, {
-            title: `${u.en} Upaniṣad · Hindu Library`,
+            title: `${u.en} Upaniṣad · Indic Library`,
             description: `The ${u.en} Upaniṣad of the ${u.veda}, ${u.part.toLowerCase()} by ${u.part.toLowerCase()}: Sanskrit, transliteration${done ? ", an English translation" : ""}${u.comm ? " and Śaṅkara’s commentary" : ""}. ${u.about}`,
             body,
         });
@@ -250,7 +250,7 @@ ${cards}
 </section>
 </main>`;
         pages["upanisad/index.html"] = page("upanisad/index.html", {
-            title: "Upaniṣads · Hindu Library",
+            title: "Upaniṣads · Indic Library",
             description: `Nine of the principal Upaniṣads, passage by passage: ${num(total)} passages in Sanskrit and transliteration, with an English translation and Śaṅkara’s commentary.`,
             body,
         });

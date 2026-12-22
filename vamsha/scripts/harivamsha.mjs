@@ -194,7 +194,7 @@ ${chapterHTML(chapter, esc)}
 </article>
 </main>`;
         pages[file] = page(file, {
-            title: `Harivaṃśa ${n} · Hindu Library`,
+            title: `Harivaṃśa ${n} · Indic Library`,
             description: `Harivaṃśa chapter ${n}: ${num(chapterStats.verses)} numbered verses and ${num(chapterStats.stars)} star passages in Sanskrit, in Devanagari and IAST, with M. N. Dutt’s English.`,
             body,
             bodyClass: "reader-page",
@@ -224,7 +224,7 @@ ${cards}
 </footer>
 </main>`;
     pages["harivamsha/index.html"] = page("harivamsha/index.html", {
-        title: "Harivaṃśa · Hindu Library",
+        title: "Harivaṃśa · Indic Library",
         description: `The Harivaṃśa in Sanskrit, with its 118 chapters, ${num(totalVerses)} numbered verses and ${num(totalStars)} star passages in Devanagari and IAST, and M. N. Dutt’s English.`,
         body,
     });
