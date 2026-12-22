@@ -19,15 +19,13 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 (Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt), Sūrya Siddhānta (Burgess), Mārkaṇḍeya Purāṇa
 (Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry), Devī Gītā (Vijnanananda),
 Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
-Kauṣītaki Brāhmaṇa (Keith); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Agni Purāṇa | M. N. Dutt, 1903–04, PD | our chapters 348–366 missing |
-| Garuḍa Purāṇa, book 1 | M. N. Dutt, 1908, PD | nothing for the other books |
 | Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
 | Mīmāṃsā Sūtra | G. Jha (books 1–3), PD; M. L. Sandal, PD (US) | |
