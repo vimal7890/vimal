@@ -65,7 +65,7 @@ suite(async ({ browser, ok, watch, V }) => {
         const r = await small.evaluate(() => {
             const g = document.querySelector('.search-open').getBoundingClientRect(), n = document.querySelector('.brand').getBoundingClientRect(), m = document.querySelector('.menu a').getBoundingClientRect();
             const lang = document.querySelector('.lang'); const l = lang && lang.getBoundingClientRect();
-            return { fits: document.documentElement.scrollWidth <= document.documentElement.clientWidth, aboveMenu: g.bottom <= m.top + 2, right: innerWidth - g.right < 20, clearOfName: g.left >= n.right, clearOfLang: !l || g.top >= l.bottom };
+            return { fits: document.documentElement.scrollWidth <= document.documentElement.clientWidth, aboveMenu: !m.height || g.bottom <= m.top + 2, right: innerWidth - g.right < 20, clearOfName: g.left >= n.right, clearOfLang: !l || g.top >= l.bottom };
         });
         ok(`on a ${w}px phone (${url}) the glass sits top right, clear of the rest, with no sideways scroll`, r.fits && r.aboveMenu && r.right && r.clearOfName && r.clearOfLang, JSON.stringify(r));
         await small.close();

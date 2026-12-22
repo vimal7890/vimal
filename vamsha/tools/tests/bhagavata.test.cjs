@@ -6,23 +6,23 @@ suite(async ({ browser, ok, watch, V }) => {
     const errs = await watch(ctx);
     const p = await ctx.newPage();
     await p.goto(V + 'bhagavata/index.html');
-    ok('the index lists twelve books', await p.evaluate(() => document.querySelectorAll('.bhp-books li').length === 12));
+    ok('the index lists twelve books', await p.evaluate(() => document.querySelectorAll('.bhp-books:not(.double *) li').length === 12));
     ok('the menu has the Bhāgavata, marked current', await p.evaluate(() => { const a = [...document.querySelectorAll('.menu a')].find((x) => /Bhāgavata/.test(x.textContent)); return a && a.getAttribute('aria-current') === 'page'; }));
     await p.goto(V + 'bhagavata/12/2.html#v33');
-    const v = await p.evaluate(() => { const s = document.getElementById('v33'); return s && { sa: s.querySelector('.sloka').textContent, ia: s.querySelector('.iast').textContent, en: (s.querySelector('.bv-en') || {}).textContent || '' }; });
+    const v = await p.evaluate(() => { const s = document.getElementById('v33'); return s && { sa: s.querySelector('.sloka').textContent, ia: s.querySelector('.iast').textContent, en: (s.twin.querySelector('.bv-en') || {}).textContent || '' }; });
     ok('12.2.33 is there, in Devanagari and transliteration', v && /यस्मिन्कृष्णो/.test(v.sa) && /॥ ३३ ॥/.test(v.sa) && /kali-yugam/.test(v.ia), JSON.stringify(v).slice(0, 160));
     ok('12.2.33 has its English', v && /Kali Yuga/.test(v.en), v && v.en.slice(0, 100));
     ok('the verse linked to is lit', await p.evaluate(() => getComputedStyle(document.getElementById('v33')).backgroundColor !== 'rgba(0, 0, 0, 0)'));
     ok('the chapter plays Manda Kulkarni\'s recording of 12.2', await p.evaluate(() => /Shrimad-Bhagawat-Samhita-sanskrit\/13skandha12\/BH-samhita-12-02\.mp3$/.test(document.querySelector('.listen audio').src)));
-    ok('a speaker line is shown', await p.evaluate(() => /श्रीशुक उवाच/.test(document.getElementById('v1').textContent) && /Śuka said:/.test(document.getElementById('v1').textContent)));
+    ok('a speaker line is shown', await p.evaluate(() => /श्रीशुक उवाच/.test(document.getElementById('v1').textContent) && /Śuka said:/.test(document.getElementById('v1').twin.textContent)));
     // the anvaya, in every book
     for (const f of ['1/1', '2/10', '3/33', '4/29', '5/26', '6/19', '7/10', '8/7', '9/24', '10/87', '11/31', '12/13']) {
         await p.goto(V + `bhagavata/${f}.html`);
-        const n = await p.evaluate(() => [document.querySelectorAll('.bverses .bv').length, [...document.querySelectorAll('.bverses .bv > .bv-anvaya')].filter((e) => e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none').length]);
+        const n = await p.evaluate(() => [document.querySelectorAll('.bv[id]').length, [...document.querySelectorAll('.bv[id]')].filter((v) => { const e = v.twin.querySelector('.bv-anvaya'); return e && e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none'; }).length]);
         ok(`${f}: every verse has its anvaya, shown`, n[0] > 0 && n[0] === n[1], n.join(' / '));
     }
     await p.goto(V + 'bhagavata/12/2.html#v33');
-    ok('12.2.33 has its anvaya, word by word', await p.evaluate(() => document.querySelectorAll('#v33 .bv-anvaya .aw').length > 5));
+    ok('12.2.33 has its anvaya, word by word', await p.evaluate(() => document.querySelector('#v33').twin.querySelectorAll('.bv-anvaya .aw').length > 5));
     // what to show
     await choose(p, 'en', false);
     ok('unticking English hides it', await p.evaluate(() => getComputedStyle(document.querySelector('.bv-en')).display === 'none'));
@@ -34,17 +34,17 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('the verse menu is filled', verses.n === 45 && verses.shown, JSON.stringify(verses));
     await p.selectOption('.jump select', 'v20');
     ok('choosing a verse goes to it', /#v20$/.test(p.url()), p.url());
-    ok('the next chapter is linked once, after the verses', await p.evaluate(() => { const a = document.querySelectorAll('a[rel="next"]'); return a.length === 1 && !!(document.querySelector('.bverses').compareDocumentPosition(a[0]) & Node.DOCUMENT_POSITION_FOLLOWING); }));
-    await p.click('a[rel="next"]');
+    ok('the next chapter is linked once, and the last page turns to it', await p.evaluate(() => { const a = document.querySelectorAll('a[rel="next"]'); return a.length === 1; }));
+    await p.keyboard.press('End'); await p.click('.turn.next');
     await p.waitForURL(/bhagavata\/12\/3\.html/);
     ok('…and opens it', /12\/3\.html/.test(p.url()));
     await p.click('.crumbs a:last-child');
     await p.waitForURL(/bhagavata\/12\/index\.html/);
-    ok('the way up opens the book, with its chapters', await p.evaluate(() => document.querySelectorAll('.verse-list li').length === 13));
+    ok('the way up opens the book, with its chapters', await p.evaluate(() => document.querySelectorAll('.verse-list:not(.double *) li').length === 13));
     await p.goto(V + 'bhagavata/1/1.html');
-    await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/1\/2\.html/);
-    ok('the right arrow steps to the next chapter', /1\/2\.html/.test(p.url()));
-    await p.goto(V + 'bhagavata/2/10.html'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/3\/1\.html/);
+    await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/1\/2\.html/);
+    ok('the right arrow turns from the last page to the next chapter', /1\/2\.html/.test(p.url()));
+    await p.goto(V + 'bhagavata/2/10.html'); await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/3\/1\.html/);
     ok('…and on into the next book', /3\/1\.html/.test(p.url()));
     await p.goto(V + 'bhagavata/4/29.html');
     ok('a number GRETIL gives twice keeps both verses, with their own anchors', await p.evaluate(() => !!document.getElementById('v46') && !!document.getElementById('v46-2') && /two verses 46/.test(document.querySelector('.ch-notes').textContent)));

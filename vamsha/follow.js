@@ -12,11 +12,14 @@
     var status = document.querySelector('.listen .audio-status');
     var say = function (text) { if (status) status.textContent = text; };
     var scrolled = false; // the reader has moved about since the playing began
-    ['wheel', 'touchmove'].forEach(function (type) {
+    // as a book (book.js), the pages are turned to the verse instead, until the reader turns one
+    var asBook = document.documentElement.classList.contains('book');
+    window.addEventListener('bookturn', function () { scrolled = true; });
+    if (!asBook) ['wheel', 'touchmove'].forEach(function (type) {
         window.addEventListener(type, function () { scrolled = true; }, { passive: true });
     });
     window.addEventListener('keydown', function (event) {
-        if (/^(Page|Arrow(Up|Down)$|Home$|End$| $)/.test(event.key)) scrolled = true;
+        if (!asBook && /^(Page|Arrow(Up|Down)$|Home$|End$| $)/.test(event.key)) scrolled = true;
     });
 
     var entries = [].slice.call(document.querySelectorAll('.bv[data-times]')).map(function (node) {
@@ -33,25 +36,32 @@
 
     var tracks = players.map(function (audio, part) {
         var verses = entries.filter(function (entry) { return entry.part === part; });
-        var waiting = null, stopAt = null, frame = 0, lit = null;
+        var waiting = null, stopAt = null, frame = 0, lit = null, at = null;
 
         function light(verse, index) {
             if (lit && lit !== verse) {
                 lit.node.classList.remove('playing');
+                if (lit.node.twin) lit.node.twin.classList.remove('playing');
                 lit.words.forEach(function (word) { word.node.classList.remove('on'); });
             }
             if (verse && lit !== verse) {
                 verse.node.classList.add('playing');
+                if (verse.node.twin) verse.node.twin.classList.add('playing');
                 var box = verse.node.getBoundingClientRect();
-                if (!scrolled && (box.top < 60 || box.bottom > window.innerHeight)) {
+                if (!asBook && !scrolled && (box.top < 60 || box.bottom > window.innerHeight)) {
                     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     verse.node.scrollIntoView({ block: box.height > window.innerHeight * 0.8 ? 'start' : 'center', behavior: calm ? 'auto' : 'smooth' });
                 }
             }
             lit = verse;
+            var now = null;
             if (verse) verse.words.forEach(function (word) {
-                word.node.classList.toggle('on', index >= word.from && index <= word.to);
+                var on = index >= word.from && index <= word.to;
+                if (on && !now && word.node.getClientRects().length) now = word.node;
+                word.node.classList.toggle('on', on);
             });
+            if (window.book && verse && !scrolled && now !== at) window.book.show(now || verse.node);
+            at = now;
         }
 
         function atEnd(time) {
@@ -112,7 +122,7 @@
         return {
             play: function (time, until) {
                 var details = audio.closest('details');
-                if (details) details.open = true; // so that it can be paused
+                if (details && !asBook) details.open = true; // so that it can be paused
                 say('');
                 stopAt = until;
                 if (audio.readyState >= 1) {

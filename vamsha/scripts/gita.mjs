@@ -10,6 +10,7 @@ import { gitaLines } from "./anvaya-texts.mjs";
 import { gitaNotes, noteHtml } from "./notes.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
 import { crumbs, readerBar } from "./reader.mjs";
+import { LIBRARY } from "./book.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "data", "gita", f), "utf8"));
@@ -40,9 +41,11 @@ export const SHOW = [
     { key: "anvaya", label: "Anvaya (word by word)", group: "The verse", on: true },
     { key: "besant", label: "Annie Besant, 1922", group: "English translations", on: true },
     { key: "aruna", label: "A. K. Aruna, 2019", group: "English translations", on: false },
-    ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: c.name, group: "English commentaries", on: false })),
-    ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: false })),
+    // as a book, the verse's page is where its commentaries are read, so one is there to begin with
+    ...IN_ENGLISH.map((c) => ({ key: `${c.key}-en`, label: c.name, group: "English commentaries", on: LIBRARY && c.key === "sankara" })),
+    ...COMMENTARIES.map((c) => ({ key: c.key, label: c.name, group: "Sanskrit commentaries", on: LIBRARY && c.key === "sankara" })),
 ];
+const SHOW_KEY = LIBRARY ? "vamsha-gita-show-v3" : "vamsha-gita-show-v2";
 
 /* The chapter names as Besant's colophons print them. */
 const NAMES = [
@@ -221,7 +224,7 @@ export function gitaPages({ esc, seoLines, headerLines, siteUrl }) {
             const body = `<main class="page reader">
 ${readerBar({
                 up: [["../index.html", "Bhagavad Gītā"], ["index.html", `Chapter ${c}`]],
-                key: "vamsha-gita-show-v2",
+                key: SHOW_KEY,
                 groups: showGroups(avail),
                 jump: `data-count="${counts[c - 1]}" data-verse="${v}"`,
             })}
@@ -260,13 +263,7 @@ ${blocks.join("\n")}
             const en = b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " ");
             return `<li><a href="${vs.v}.html"><span class="n">${c}.${vs.v}</span> <span class="first" lang="sa">${esc(vs.sa[0])}</span> <span class="en">${esc(en.length > 110 ? en.slice(0, 110).replace(/\s\S*$/, "") + "…" : en)}</span></a></li>`;
         }).join("\n");
-        const prevC = c > 1 ? `<a class="prev" rel="prev" href="../${c - 1}/index.html">← Chapter ${c - 1}</a>` : `<span class="prev"></span>`;
-        const nextC = c < 18 ? `<a class="next" rel="next" href="../${c + 1}/index.html">Chapter ${c + 1} →</a>` : `<span class="next"></span>`;
-        const body = `<main class="page chapter-page">
-${crumbs([["../index.html", "Bhagavad Gītā"]])}
-<h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
-<p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
-<details class="listen">
+        const listen = `<details class="listen">
 <summary>Listen <span class="by">in Sanskrit, or in Arnold's English</span></summary>
 <p>The chapter chanted in Sanskrit by ${esc(chant.reader)} (${esc(chant.chapters[String(c)].length)}).</p>
 <audio controls preload="none" src="${chantFile(chant.chapters[String(c)].file)}"></audio>
@@ -274,11 +271,69 @@ ${crumbs([["../index.html", "Bhagavad Gītā"]])}
 <p>Chapter ${c} of Sir Edwin Arnold's verse translation, <i>The Song Celestial</i> (1885), read for LibriVox by ${esc(a.reader)} (${esc(a.length)}). It follows Arnold's English, not the Sanskrit verse by verse.</p>
 <audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
 <p class="lic">Public domain recording by <a href="${esc(audio.catalog)}">LibriVox</a>, from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>.</p>
-</details>
+</details>`;
+        const colophon = ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : "";
+        // as a book, the chapter is read here, several verses to a page; a verse's number opens
+        // the page where it stands with its commentaries
+        const whole = () => {
+            const words = loadAnvaya("gita", c, ch.verses.map((vs) => ({ id: `v${vs.v}`, l: gitaLines(vs) })));
+            return ch.verses.map((vs) => {
+                const id = `${c}.${vs.v}`, b = besant[id], ar = aruna[id];
+                const speaker = vs.speaker ? `<p class="speaker" lang="sa" data-show="sa">${esc(vs.speaker)}</p>\n<p class="speaker" lang="sa-Latn" data-show="iast">${esc(toIAST(vs.speaker))}</p>\n` : "";
+                return `<div class="bv" id="v${vs.v}">
+<p class="bv-n"><a href="${vs.v}.html" aria-label="Verse ${id}, with its commentaries">${id}</a></p>
+<div class="bv-body">
+<div class="bv-sa">
+${speaker}<p class="sloka" lang="sa" data-show="sa">${vs.sa.map(esc).join("<br>")}</p>
+<p class="iast" lang="sa-Latn" data-show="iast">${vs.sa.map((l) => esc(toIAST(l))).join("<br>")}</p>
+</div>
+<div class="bv-en" data-show="besant">
+${b.speaker ? `<p class="speaker">${esc(b.speaker)}</p>\n` : ""}<p>${esc(b.text.replace(/\[\d+\]/g, "").replace(/\s+/g, " "))}</p>
+</div>${ar.from === vs.v ? `
+<div class="bv-en aruna" data-show="aruna">
+${ar.from !== ar.to ? `<p class="range">${c}.${ar.from}–${ar.to}, together</p>\n` : ""}${arunaText(ar)}
+</div>` : ""}
+</div>
+<div class="bv-anvaya" data-show="anvaya">
+<p class="bh-h">Anvaya</p>
+${anvayaHtml(words[`v${vs.v}`], esc)}
+</div>
+</div>`;
+            }).join("\n");
+        };
+        const prevC = c > 1 ? `<a class="prev" rel="prev" href="../${c - 1}/index.html">← Chapter ${c - 1}</a>` : `<span class="prev"></span>`;
+        const nextC = c < 18 ? `<a class="next" rel="next" href="../${c + 1}/index.html">Chapter ${c + 1} →</a>` : `<span class="next"></span>`;
+        const pager = `<nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>`;
+        const body = LIBRARY ? `<main class="page reader">
+${readerBar({
+            up: [["../index.html", "Bhagavad Gītā"]],
+            key: SHOW_KEY,
+            groups: showGroups(new Set(["sa", "iast", "anvaya", "besant", "aruna"])).slice(0, 2),
+            jump: `data-verses="${ch.verses.map((vs) => `v${vs.v}:${vs.v}`).join(" ")}"`,
+        })}
+<article class="reader-main">
+<h1>Bhagavad Gītā <span class="ref">${c}</span> <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
+<p class="ch-sub">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses. Press a verse’s number to read it with its commentaries.</p>
+${listen}
+<div class="bverses">
+${whole()}
+${colophon}
+</div>
+${pager}
+<footer class="bhp-credits">
+<p class="lic">The Sanskrit and Annie Besant's English (1922) are in the public domain, from <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)/Discourse_${c}">Wikisource</a>. A. K. Aruna's English is from <a href="https://upasanayoga.org/BhG-T.htm">UpasanaYoga</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+<p class="lic">The anvaya was made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="../../attributions.html#gita">Attributions</a>.</p>
+</footer>
+</article>
+</main>` : `<main class="page chapter-page">
+${crumbs([["../index.html", "Bhagavad Gītā"]])}
+<h1>Chapter ${c} <span class="name-sa" lang="sa">${esc(NAMES[c - 1][0])}</span></h1>
+<p class="lede">${esc(NAMES[c - 1][1])}: ${esc(ch.title)}. ${ch.verses.length} verses.</p>
+${listen}
 <ol class="verse-list">
 ${items}
 </ol>
-${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${esc(ch.colophon.sa)}</p><p>${esc(ch.colophon.en)} ${esc(ch.title)}.</p></section>` : ""}
+${colophon}
 <nav class="pager" aria-label="Chapters">${prevC}${nextC}</nav>
 </main>`;
         pages[`gita/${c}/index.html`] = page(`gita/${c}/index.html`, {
@@ -286,6 +341,7 @@ ${ch.colophon ? `<section class="colophon" aria-label="Colophon"><p lang="sa">${
             description: `Chapter ${c} of the Bhagavad Gītā, ${NAMES[c - 1][1]} (“${ch.title}”): all ${ch.verses.length} verses in Sanskrit with Annie Besant's and A. K. Aruna's translations and six Sanskrit commentaries, the chapter chanted in Sanskrit, and Arnold's translation read aloud.`,
             current: "gita/index.html",
             body,
+            bodyClass: LIBRARY ? "reader-page" : "",
         });
     }
 

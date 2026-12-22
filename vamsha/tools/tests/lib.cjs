@@ -1,6 +1,8 @@
 /* What every suite here shares. A suite is suite(async ({ browser, ok, watch, V }) => …):
  *   V      the address of /vamsha/ (from BASE, which run.cjs sets)
  *   ok     ok(name, condition, detail): one check; a failed one prints its detail
+ *   In a book (book.js) with two pages a verse's English and anvaya are on the right-hand
+ *   page, in the verse's `twin`: (v.twin || v).querySelector('.bv-en').
  *   watch  watch(page or context): keeps requests on this machine and collects script errors
  * The process ends with 1 if a check failed or the suite broke off. */
 const { chromium } = require('playwright');
@@ -12,6 +14,9 @@ exports.choose = async (page, id, on = true) => {
     await page.setChecked(`#show-${id}`, on);
     await page.keyboard.press('Escape');
 };
+
+/** In a book (book.js), turns to the page something is on, as choosing it in the verse menu does. */
+exports.turnTo = (page, selector) => page.evaluate((s) => window.book.show(document.querySelector(s)), selector);
 
 exports.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -38,6 +43,11 @@ exports.suite = async (run, launch = {}) => {
     let browser;
     try {
         browser = await chromium.launch(launch);
+        // with less motion the pages of a book change at once; book.test.cjs turns them
+        for (const make of ['newContext', 'newPage']) {
+            const real = browser[make].bind(browser);
+            browser[make] = (options) => real({ reducedMotion: 'reduce', ...options });
+        }
         await run({ browser, ok, watch, BASE, V: `${BASE}/vamsha/` });
     } catch (e) {
         failed++;

@@ -28,8 +28,8 @@ Run the build after any change to `data/` or to anything between marker
 comments. A new page must be added to `PAGES` in `scripts/build.mjs`. The menu
 reads All Texts, Family Trees, Kali Yuga, then the search
 glass. The texts with a reader of their own hang under All Texts for a pointer or
-the keyboard, and are the home page's cards; a new one is added to both, and to
-`OWN` in `scripts/texts.mjs`. Pages
+the keyboard, and are the books on the home page's shelf; a new one is added to
+both (`BOOKS` in `scripts/book.mjs`), and to `OWN` in `scripts/texts.mjs`. Pages
 have no footer: Attributions is linked from the home page and the texts' credits.
 
 One way to do each thing, so the text is what people see (Vimal, 21 December
@@ -39,6 +39,36 @@ what to show", closed until pressed, on the right. The pages before and after ar
 linked once, where the text ends (beside the title on the Gītā's short verse
 pages), and the arrow keys step too. Recordings are folded into one "Listen" line.
 `reader.js` runs every reader, and `follow.js` lights the text as a timed recording plays.
+
+## The visual library
+
+Vimal asked for it on 22 December 2026: a shelf of spines on the home page, each
+opening as a real book does, the Sanskrit on one page and the English on the other,
+the commentary set round the verse as in the Talmud or a glossed Bible; quick to load
+on a phone and a computer alike, and legible on both. Fourteen books so far (Ṛgveda,
+nine Upaniṣads, Gītā, Rāmāyaṇa, Harivaṃśa, Bhāgavata); the other texts come later.
+
+It is a layer over the plain pages, which the readers' scripts write as before:
+
+- `scripts/book.mjs`: the books, and `asBooks`, which puts `book.css`, `book.js` and
+  the class `book` on their pages. **To go back to the plain site, set `LIBRARY` to
+  `false` there and run the build** (then `book.test.cjs` and the parts of the others that turn pages no
+  longer apply). The site as it was before is commit `a366d4700`. Keep both ways
+  working: he asked to be able to change his mind.
+- `book.js`: takes the page's own text apart and sets it in CSS columns the size of a
+  page. Its comments explain rows, flows and openings. With two pages a verse's English
+  and anvaya are moved to its `twin` on the right; with one (under 860px wide) they stay
+  under the Sanskrit. A reader's new kind of block must be given a place in `read()`,
+  or it is not in the book.
+- `book.css`: the shelf, the opening book, the pages, and turning them (view
+  transitions, inside a chapter and from file to file; a browser without them turns at
+  once). Nothing is a picture.
+- `shelf.js`: the shelf's label, fetching a book early, and opening it.
+- As a book, a Gītā chapter's page is the whole chapter, and each verse's number leads
+  to its own page, where Śaṅkara is shown at first in both languages.
+- `tools/tests/book.test.cjs` checks among other things that no line is cut off, in
+  every reader and at six sizes of screen. A page should be readable about a second
+  after it is asked for on a slow phone.
 
 The readers' data is made by hand, from downloaded sources:
 
@@ -105,8 +135,8 @@ the site should behave differently, change the test in the same commit.
   Internet Archive, and the LibriVox reading of Arnold's translation) and a
   page per verse (`gita/<c>/<v>.html`). Each verse page has
   "Choose what to show" (the verse, the transliteration, the anvaya, Besant's translation,
-  A. K. Aruna's, off at first, and six Sanskrit commentaries), remembered by `reader.js`; CSS hides what is
-  unticked, and what is ticked follows one another down the page, full width.
+  A. K. Aruna's, off at first, and six Sanskrit commentaries, of which Śaṅkara's is on at first), remembered by `reader.js`; CSS hides what is
+  unticked, and what is ticked is set round the verse (`book.js`).
   If a commentator has no passage on a verse (or no English there), that
   checkbox is disabled and greyed out, with "Not available for this verse" on
   hover, and `reader.js` keeps it out of the remembered choice.

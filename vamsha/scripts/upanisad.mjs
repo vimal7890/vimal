@@ -182,7 +182,7 @@ ${readerBar({
         })}
 <article class="reader-main">
 <h1>${esc(title)}${single ? ` <span class="ref-sa" lang="sa">${nameSa}</span>` : ` <span class="ref-sa" lang="sa">${esc(nameSa)}</span>`}</h1>
-<p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? " Śaṅkara’s commentary can be shown under each passage." : ""}</p>
+<p class="ch-sub">${single ? "" : `${esc(partLabel(u, p.n))}: `}${p.verses.length} ${p.verses.length === 1 ? "passage" : "passages"}.${en ? "" : " The English translation of this part has not been made yet."}${u.comm ? " Śaṅkara’s commentary can be shown with each passage." : ""}</p>
 ${listen(u, p.n, up)}
 ${intro}
 <div class="bverses${en ? "" : " no-en"}">

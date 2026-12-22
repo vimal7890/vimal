@@ -1,0 +1,149 @@
+/* The visual library (scripts/book.mjs): the bookcase on the home page, and book.js, which
+   sets the readers' pages as books. */
+const fs = require('fs'), path = require('path');
+const { suite, choose, sleep, turnTo } = require('./lib.cjs');
+
+suite(async ({ browser, ok, watch, V }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const errs = await watch(ctx);
+    const p = await ctx.newPage();
+    const leaf = () => p.evaluate(() => document.querySelector('.leaf').textContent.split(' / ').map(Number));
+
+    // the bookcase
+    await p.goto(V + 'index.html');
+    const spines = await p.evaluate(() => [...document.querySelectorAll('.spine')].map((a) => [a.getAttribute('href'), a.textContent]));
+    ok('fourteen books stand on the shelf', spines.length === 14, String(spines.length));
+    ok('…and each has a first page', spines.every(([h]) => fs.existsSync(path.join(__dirname, '../..', h))));
+    await p.hover('.spine[href="ramayana/index.html"]');
+    ok('pointing at one says what it is', /Rāmāyaṇa.*Vālmīki/.test(await p.locator('.label').textContent()));
+    ok('…and has its first page fetched', await p.evaluate(() => !!document.querySelector('link[rel="prefetch"][href$="ramayana/index.html"]')));
+    const moving = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+    errs.push(...await watch(moving));
+    const q = await moving.newPage();
+    q.on('pageerror', (e) => errs.push(e.message));
+    await q.goto(V + 'index.html');
+    await q.click('.spine[href="gita/index.html"]');
+    ok('a book that is chosen opens', await q.evaluate(() => !!document.querySelector('.taken-cover')));
+    await q.waitForURL(/gita\/index\.html$/, { timeout: 5000 });
+    ok('…at its title page, with the contents facing it', await q.evaluate(() => !!document.querySelector('.pg-l .title-page h1') && document.querySelectorAll('.pg-r .chapter-list li').length === 18));
+    await q.goBack();
+    ok('going back finds it on the shelf', await q.evaluate(() => !document.querySelector('.taken') && !!document.querySelector('.spine')));
+
+    // turning the pages, moving
+    await q.goto(V + 'bhagavata/1/1.html');
+    for (let i = 0; i < 3; i++) await q.keyboard.press('ArrowRight');
+    await q.waitForTimeout(700);
+    ok('three quick presses turn three leaves', await q.evaluate(() => /^4 \//.test(document.querySelector('.leaf').textContent) && !document.documentElement.dataset.turn), await q.locator('.leaf').textContent());
+
+    // …and without the movement
+    await p.goto(V + 'bhagavata/1/1.html');
+    let n = await leaf();
+    ok('a chapter opens at its first page', n[0] === 1 && n[1] > 3, n.join());
+    ok('the Sanskrit is on the left and the English on the right, level with it', await p.evaluate(() => { const v = document.getElementById('v1'), a = v.querySelector('.sloka').getBoundingClientRect(), b = v.twin.querySelector('.bv-en').getBoundingClientRect(); return a.right < b.left && Math.abs(a.top - b.top) < 12; }));
+    await p.keyboard.press('ArrowRight'); await p.keyboard.press(' ');
+    ok('the arrow and the space bar turn the page', (await leaf())[0] === 3);
+    await p.click('.turn.prev');
+    ok('the edge turns it back', (await leaf())[0] === 2);
+    await p.mouse.move(400, 400); await p.mouse.wheel(0, 120);
+    await p.waitForFunction(() => /^3 /.test(document.querySelector('.leaf').textContent));
+    ok('a wheel turns one', true);
+    await p.selectOption('.jump select', 'v20');
+    await p.waitForFunction(() => document.getElementById('v20').classList.contains('here'));
+    ok('the verse menu turns to the verse, lit on both pages', await p.evaluate(() => { const v = document.getElementById('v20'); return !v.closest('.flow').hidden && v.twin.classList.contains('here') && !v.twin.closest('.flow').hidden; }));
+    const before = await leaf();
+    await p.setViewportSize({ width: 390, height: 760 });
+    await p.waitForFunction((b) => document.querySelector('.leaf').textContent !== b, before.join(' / '));
+    await sleep(100); // the text is moved in the frame after
+    const narrow = await p.evaluate(() => ({ left: !!document.querySelector('.pg-l').getClientRects().length, at: document.querySelector('.leaf').textContent, v20: [...document.getElementById('v20').getClientRects()].map((b) => Math.round(b.left)) }));
+    ok('made narrow, there is one page, at the same place', !narrow.left && narrow.v20.some((x) => x >= 0 && x < 390), `${before.join(' / ')} ${JSON.stringify(narrow)}`);
+    ok('…with the English under its Sanskrit', await p.evaluate(() => [...document.querySelectorAll('.bv[id]')].every((v) => v.querySelector('.bv-body > .bv-en') && v.querySelector('.bv-anvaya'))));
+    await p.setViewportSize({ width: 1280, height: 800 });
+    await p.waitForFunction(() => document.querySelector('.pg-l').getClientRects().length > 0 && document.getElementById('v1').twin.querySelector('.bv-en'));
+    ok('…and widened, two again', true);
+    await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft');
+    ok('nothing comes before the first page of the first chapter', /1\/1\.html/.test(p.url()) && await p.evaluate(() => document.querySelector('.turn.prev').disabled));
+    await p.goto(V + 'bhagavata/1/2.html'); await p.keyboard.press('ArrowLeft'); await p.waitForURL(/1\/1\.html/);
+    n = await leaf();
+    ok('turned back to, a chapter is open at its last page', n[0] === n[1], n.join());
+    await p.goto(V + 'bhagavata/1/1.html'); await p.focus('.nref');
+    await p.waitForFunction(() => { const r = document.querySelector('.nref').getBoundingClientRect(); return !document.querySelector('.nref').closest('.flow').hidden && r.left > 0 && r.left < innerWidth; }, null, { timeout: 3000 }).catch(() => {});
+
+    // the commentaries
+    await p.goto(V + 'gita/2/47.html');
+    const gloss = () => p.evaluate(() => { const c = document.querySelector('.core-l').getBoundingClientRect(), x = [...document.querySelectorAll('.flow:not([hidden]) .comm[lang="sa"] p, .flow:not([hidden]) .bv-bh p[lang="sa"]')].filter((e) => e.getClientRects().length)[0], r = document.createRange(); r.selectNodeContents(x); const l = [...r.getClientRects()]; return { beside: l.some((b) => b.right <= c.left + 2 && b.top < c.bottom), under: l.some((b) => b.top >= c.bottom - 4 && b.right > c.left + 20) }; });
+    let g = await gloss();
+    ok('a commentary stands beside the verse and runs on beneath it', g.beside && g.under, JSON.stringify(g));
+    ok('…its English on the page facing', await p.evaluate(() => !!document.querySelector('.pg-r [data-show="sankara-en"]') && !!document.querySelector('.pg-r .core-r [data-show="besant"]')));
+    await p.goto(V + 'upanisad/isa/index.html');
+    const plain = await leaf(), words = () => p.evaluate(() => [...document.querySelectorAll('.bv-bh')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).join('|'));
+    const was = await words();
+    await choose(p, 'bh');
+    await turnTo(p, '#v1');
+    g = await gloss();
+    ok('Śaṅkara on an Upaniṣad is set round its passage', g.beside && g.under && (await leaf())[1] > plain[1], JSON.stringify(g));
+    ok('…with not a word of him lost', await p.evaluate(() => document.querySelectorAll('.flow:not(.double) .bv-bh').length === document.querySelectorAll('.bv[id]:not(.double *)').length));
+    await choose(p, 'bh', false);
+    ok('…and put away again, the pages are as they were', (await leaf())[1] === plain[1] && (await words()) === was);
+    await choose(p, 'en', false); await choose(p, 'anvaya', false);
+    ok('with the Sanskrit alone, it fills both pages', await p.evaluate(() => document.querySelectorAll('.flow.double').length > 0 && document.querySelectorAll('.pg-r .flow:not([hidden]) .sloka').length > 0));
+    await choose(p, 'en'); await choose(p, 'anvaya');
+
+    // every line is whole, on some page, in every reader and at every size
+    const pages = ['bhagavata/10/29', 'gita/18/66', 'gita/11/index', 'gita/index', 'upanisad/brhadaranyaka/4', 'upanisad/mandukya/index', 'ramayana/5/1', 'rigveda/10/129', 'rigveda/1/index', 'harivamsha/2', 'harivamsha/index'];
+    await Promise.all([[1280, 800], [1000, 620], [390, 664], [320, 568], [820, 1180], [844, 390]].map(async ([width, height]) => {
+        const s = await browser.newPage({ viewport: { width, height } });
+        await watch(s);
+        for (const all of [false, true]) for (const f of pages) {
+            await s.goto(V + f + '.html');
+            if (all) await s.evaluate(() => { document.querySelectorAll('.show-form input:not(:disabled)').forEach((i) => { i.checked = true; }); const form = document.querySelector('.show-form'); if (form) form.dispatchEvent(new Event('change')); });
+            const cut = await s.evaluate(() => {
+                const bad = [], range = document.createRange();
+                for (const f of document.querySelectorAll('.flow')) {
+                    const hid = f.hidden, was = f.style.transform;
+                    f.hidden = false; f.style.transform = '';
+                    const F = f.getBoundingClientRect(), walk = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+                    for (let t; (t = walk.nextNode());) {
+                        if (!t.data.trim() || !t.parentElement.checkVisibility()) continue;
+                        range.selectNodeContents(t);
+                        for (const b of range.getClientRects()) {
+                            const x = b.left - F.left, over = x - Math.floor((x + 1) / (F.width + 40)) * (F.width + 40) + b.width - F.width;
+                            if (b.width >= 1 && (over > 3 || b.bottom > F.bottom + 3)) { bad.push(t.data.trim().slice(0, 40)); break; }
+                        }
+                    }
+                    if (hid) f.setAttribute('hidden', 'until-found');
+                    f.style.transform = was;
+                }
+                const left = [...document.querySelectorAll('.reader-main > *')].filter((e) => !e.matches('.pager, .bverses, .texts, .verse-head') && e.textContent.trim() && !e.closest('.flow'));
+                return bad.concat(left.map((e) => `left out: ${e.className}`), document.documentElement.scrollWidth > innerWidth ? ['scrolls sideways'] : []);
+            });
+            ok(`${f} at ${width}×${height}${all ? ', everything shown' : ''}: no line is cut off or left out`, !cut.length, cut.slice(0, 3).join(' / '));
+        }
+        await s.close();
+    }));
+
+    // a phone: swiping
+    const phone = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    errs.push(...await watch(phone));
+    const m = await phone.newPage();
+    await m.goto(V + 'gita/2/index.html');
+    const cdp = await phone.newCDPSession(m);
+    const swipe = async (from, to) => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y: 300 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: (from + to) / 2, y: 302 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: to, y: 303 }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await m.waitForTimeout(100);
+        return m.evaluate(() => parseInt(document.querySelector('.leaf').textContent, 10));
+    };
+    ok('a swipe turns the page', await swipe(320, 80) === 2);
+    ok('…and back', await swipe(80, 320) === 1);
+    ok('the letters are of a size to read', await m.evaluate(() => ['.sloka', '.iast', '.bv-en p', '.anvaya'].every((s) => parseFloat(getComputedStyle(document.querySelector(`.bv ${s}`)).fontSize) >= 15)));
+
+    // without its script the page is the plain one, whole
+    const bare = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await watch(bare);
+    await bare.route(/book\.js$/, (r) => r.abort());
+    await bare.goto(V + 'bhagavata/1/1.html');
+    ok('if book.js cannot be had, the plain page is there', await bare.evaluate(() => !document.documentElement.classList.contains('book') && document.querySelector('.reader-main').offsetHeight > 2000 && getComputedStyle(document.body).overflow !== 'hidden'));
+    ok('no script errors', errs.length === 0, [...new Set(errs)].join(' / '));
+});

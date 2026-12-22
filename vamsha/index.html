@@ -18,6 +18,11 @@
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffffff">
     <!-- seo:end -->
+    <!-- shelf:start -->
+    <link rel="stylesheet" href="book.css">
+    <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+    <script src="shelf.js" defer></script>
+    <!-- shelf:end -->
 </head>
 <body>
     <!-- header:start -->
@@ -37,32 +42,27 @@
     <main class="page">
         <h1 class="visually-hidden">Hindu Library: the texts and family trees of Hinduism</h1>
 
-        <div class="doors">
-            <a class="door" href="rigveda/index.html">
-                <h2>Ṛgveda <span lang="sa">ऋग्वेदः</span></h2>
-                <p>The hymns of the oldest Veda: 10,552 verses with their Vedic accents. In Sanskrit and English.</p>
-            </a>
-            <a class="door" href="upanisad/index.html">
-                <h2>Upaniṣads <span lang="sa">उपनिषदः</span></h2>
-                <p>Nine of the principal Upaniṣads, seven of them with Śaṅkara's commentary. In Sanskrit and English.</p>
-            </a>
-            <a class="door" href="gita/index.html">
-                <h2>Bhagavad Gītā <span lang="sa">श्रीमद्भगवद्गीता</span></h2>
-                <p>Kṛṣṇa and Arjuna on the field of Kurukṣetra, verse by verse, with six commentaries. In Sanskrit and English.</p>
-            </a>
-            <a class="door" href="ramayana/index.html">
-                <h2>Rāmāyaṇa <span lang="sa">रामायणम्</span></h2>
-                <p>Vālmīki's story of Rāma in seven kāṇḍas. In Sanskrit and English.</p>
-            </a>
-            <a class="door" href="harivamsha/index.html">
-                <h2>Harivaṃśa <span lang="sa">हरिवंशः</span></h2>
-                <p>The supplement to the Mahābhārata: Kṛṣṇa's family and his life. In Sanskrit and English.</p>
-            </a>
-            <a class="door" href="bhagavata/index.html">
-                <h2>Bhāgavata Purāṇa <span lang="sa">श्रीमद्भागवतपुराणम्</span></h2>
-                <p>From the creation to the coming of the Kali Yuga, in twelve books, with every chapter chanted. In Sanskrit and English.</p>
-            </a>
+        <!-- library:start -->
+        <div class="case">
+        <ul class="shelf" aria-label="The books">
+        <li><a class="spine" href="rigveda/index.html" style="--w:88;--h:97;--n:6;--cloth:#6f2418" data-about="The hymns of the oldest Veda: 10,552 verses with their Vedic accents."><span class="back"><span class="sa" lang="sa">ऋग्वेदः</span><span class="en">Ṛgveda</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/isa/index.html" style="--w:36;--h:78;--n:12;--cloth:#9a5a17" data-about="Eighteen verses on the Lord in all that moves, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">ईशोपनिषद्</span><span class="en">Īśa Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/katha/index.html" style="--w:42;--h:80;--n:14;--cloth:#8a4a14" data-about="Death teaches the boy Naciketas what lies beyond it."><span class="back"><span class="sa" lang="sa">कठोपनिषद्</span><span class="en">Kaṭha Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/prasna/index.html" style="--w:40;--h:78;--n:15;--cloth:#9a5a17" data-about="Six questions put to the sage Pippalāda, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">प्रश्नोपनिषद्</span><span class="en">Praśna Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/mandukya/index.html" style="--w:36;--h:80;--n:17;--cloth:#8a4a14" data-about="Twelve passages on Om and the four states of the self, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">माण्डूक्योपनिषद्</span><span class="en">Māṇḍūkya Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/taittiriya/index.html" style="--w:42;--h:78;--n:19;--cloth:#9a5a17" data-about="From food to bliss: the sheaths of the self, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">तैत्तिरीयोपनिषद्</span><span class="en">Taittirīya Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/aitareya/index.html" style="--w:38;--h:80;--n:17;--cloth:#8a4a14" data-about="How the self made the worlds and entered them, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">ऐतरेयोपनिषद्</span><span class="en">Aitareya Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/chandogya/index.html" style="--w:64;--h:82;--n:18;--cloth:#9a5a17" data-about="“You are that”: Uddālaka and Śvetaketu, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">छान्दोग्योपनिषद्</span><span class="en">Chāndogya Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/brhadaranyaka/index.html" style="--w:72;--h:84;--n:22;--cloth:#8a4a14" data-about="The great forest book of Yājñavalkya, with Śaṅkara’s commentary."><span class="back"><span class="sa" lang="sa">बृहदारण्यकोपनिषद्</span><span class="en">Bṛhadāraṇyaka Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="upanisad/svetasvatara/index.html" style="--w:42;--h:78;--n:21;--cloth:#9a5a17" data-about="The one God, Rudra, who rules the worlds with his powers."><span class="back"><span class="sa" lang="sa">श्वेताश्वतरोपनिषद्</span><span class="en">Śvetāśvatara Upaniṣad</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="gita/index.html" style="--w:62;--h:88;--n:13;--cloth:#1f2f56" data-about="Kṛṣṇa and Arjuna on the field of Kurukṣetra, with six commentaries."><span class="back"><span class="sa" lang="sa">श्रीमद्भगवद्गीता</span><span class="en">Bhagavad Gītā</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="ramayana/index.html" style="--w:104;--h:99;--n:8;--cloth:#1f4634" data-about="Vālmīki’s story of Rāma, in seven kāṇḍas."><span class="back"><span class="sa" lang="sa">रामायणम्</span><span class="en">Rāmāyaṇa</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="harivamsha/index.html" style="--w:74;--h:92;--n:9;--cloth:#4a2347" data-about="The supplement to the Mahābhārata: Kṛṣṇa’s family and his life."><span class="back"><span class="sa" lang="sa">हरिवंशः</span><span class="en">Harivaṃśa</span></span><span class="front" aria-hidden="true"></span></a></li>
+        <li><a class="spine" href="bhagavata/index.html" style="--w:98;--h:95;--n:16;--cloth:#7a1f2b" data-about="From the creation to the Kali Yuga, in twelve books, every chapter chanted."><span class="back"><span class="sa" lang="sa">श्रीमद्भागवतपुराणम्</span><span class="en">Bhāgavata Purāṇa</span></span><span class="front" aria-hidden="true"></span></a></li>
+        </ul>
         </div>
+        <p class="label" aria-hidden="true">Choose a book to open it.</p>
+        <!-- library:end -->
         <p class="home-note"><a href="attributions.html">Attributions</a></p>
     </main>
 </body>
