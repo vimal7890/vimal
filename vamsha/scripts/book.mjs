@@ -5,10 +5,24 @@
  *
  * To go back to the plain site, set LIBRARY to false and run the build. The site as it was
  * before the library is commit a366d4700 (22 December 2026). */
+import { readFileSync } from "node:fs";
+
 export const LIBRARY = true;
 
+/** Where everything is in the pictures of the bookcase, in fractions of each: written by
+ *  tools/library/ when it makes them. `desk`, `tablet` and `phone` are three bookcases. */
+const SCENE = JSON.parse(readFileSync(new URL("../data/library.json", import.meta.url), "utf8"));
+const CASES = [["phone", "(max-width: 600px)"], ["tablet", "(max-width: 1080px)"], ["desk"]];
+const pc = (n) => +(n * 100).toFixed(2);
+/** A box as custom properties: --desk: top right bottom left, as an inset. */
+const inset = ([x0, y0, x1, y1]) => `${pc(y0)}% ${pc(1 - x1)}% ${pc(1 - y1)}% ${pc(x0)}%`;
+const places = (box) => CASES.map(([c]) => `--${c}:${inset(box(SCENE[c]))}`).join(";");
+// (a phone's screen is finer than the eye, so it is sent three fifths of what it could show)
+const srcset = (c) => SCENE[c].widths.map((w) => `library/${c}-${w}.webp ${w}w`).join(", ");
+
 /** The books, in the order they stand. `at` is the folder a book's pages are in; `w` and
- *  `h` how thick (by the length of the text) and how tall the spine is; `cloth` its colour. */
+ *  `h` how thick (by the length of the text) and how tall it is; `cloth` its colour. The
+ *  pictures of them are made from these (tools/library/). */
 export const BOOKS = [
     { at: "rigveda", en: "Ṛgveda", sa: "ऋग्वेदः", w: 88, h: 97, cloth: "#6f2418", about: "The hymns of the oldest Veda: 10,552 verses with their Vedic accents." },
     { at: "upanisad/isa", en: "Īśa Upaniṣad", sa: "ईशोपनिषद्", w: 36, h: 78, cloth: "#9a5a17", about: "Eighteen verses on the Lord in all that moves, with Śaṅkara’s commentary." },
@@ -60,11 +74,20 @@ export const SHELF = [`<link rel="stylesheet" href="book.css">`, `<script>${QUIE
 /** The bookcase, for the home page. */
 export const shelves = (esc) => [
     `<div class="case">`,
+    `<picture>`,
+    ...CASES.filter(([, media]) => media).map(([c, media]) => `<source media="${media}" srcset="${srcset(c)}" sizes="${c === "phone" ? "60vw" : "100vw"}" width="${SCENE[c].w}" height="${SCENE[c].h}">`),
+    `<img class="scene" src="library/desk-${SCENE.desk.widths[0]}.webp" srcset="${srcset("desk")}" sizes="100vw" width="${SCENE.desk.w}" height="${SCENE.desk.h}" alt="" fetchpriority="high">`,
+    `</picture>`,
+    `<span class="flame" style="${places((s) => [...s.flame, ...s.flame])}" aria-hidden="true"></span>`,
     `<ul class="shelf" aria-label="The books">`,
-    ...BOOKS.map((b) => `<li><a class="spine" href="${b.at}/index.html" style="--w:${b.w};--h:${b.h};--n:${b.en.normalize("NFC").length};--cloth:${b.cloth}" data-about="${esc(b.about)}"><span class="back"><span class="sa" lang="sa">${b.sa}</span><span class="en">${esc(b.en)}</span></span><span class="front" aria-hidden="true"></span></a></li>`),
+    ...BOOKS.map((b) => {
+        const id = b.at.replace("/", "-");
+        if (!CASES.every(([c]) => SCENE[c].books[id])) throw new Error(`${b.en} is not in the pictures of the bookcase: see tools/library/README.md`);
+        return `<li style="${places((s) => s.books[id])}"><a class="spine" href="${b.at}/index.html" style="--cloth:${b.cloth};--ar:${(59.4 / b.h).toFixed(3)}" data-id="${id}" data-out="${inset(SCENE.desk.out[id])}" data-about="${esc(b.about)}"><span class="sa" lang="sa">${b.sa}</span> <span class="en">${esc(b.en)}</span></a></li>`;
+    }),
     `</ul>`,
+    `<p class="label" style="${places((s) => s.plate)}" aria-hidden="true">Choose a book to open it.</p>`,
     `</div>`,
-    `<p class="label" aria-hidden="true">Choose a book to open it.</p>`,
 ];
 
 /** The home page without the library: a card for each of the six readers. */

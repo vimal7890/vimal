@@ -1,0 +1,311 @@
+"""The library, as a scene: python scene.py <desk|tablet|phone> <what> <px wide> <samples>
+what: scene | hover:<book or all> | front:<book or all>, joined with commas. Run by Blender's Python (see README.md). Writes out/*.png and, with scene, out/<layout>.json (where each book is)."""
+import bpy, sys, json, math, random, os
+from mathutils import Vector, noise, Matrix
+from bpy_extras.object_utils import world_to_camera_view as proj
+R = os.environ['LIBRARY_WORK'].rstrip('/') + '/'
+layout, whats, PX, SAMP = sys.argv[1], sys.argv[2].split(','), int(sys.argv[3]), int(sys.argv[4])
+BOOKS = json.load(open(R + 'books.json')); B = {b['id']: b for b in BOOKS}
+bpy.ops.wm.read_factory_settings(use_empty=True)
+S = bpy.context.scene
+S.render.engine = 'CYCLES'; S.cycles.samples = SAMP; S.cycles.use_denoising = True; S.cycles.max_bounces = 6
+S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = 0.02
+S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 0.35
+S.render.film_transparent = False
+
+def img(path, data=False):
+    i = bpy.data.images.load(R + path, check_existing=True)
+    if data: i.colorspace_settings.name = 'Non-Color'
+    return i
+class N:  # a small hand for building materials
+    def __init__(s, name):
+        s.m = bpy.data.materials.new(name); s.m.use_nodes = True; s.t = s.m.node_tree; s.t.nodes.clear()
+        s.out = s.add('ShaderNodeOutputMaterial'); s.b = s.add('ShaderNodeBsdfPrincipled'); s.l(s.b.outputs[0], s.out.inputs[0])
+    def add(s, k, **p):
+        n = s.t.nodes.new(k)
+        for a, v in p.items(): setattr(n, a, v)
+        return n
+    def l(s, a, b): s.t.links.new(a, b)
+    def tex(s, path, vec, data=False, box=True, scale=None):
+        n = s.add('ShaderNodeTexImage', image=img(path, data))
+        if box: n.projection = 'BOX'; n.projection_blend = 0.2
+        s.l(vec, n.inputs[0]); return n.outputs[0]
+    def coords(s, scale, rot=(0, 0, 0), loc=(0, 0, 0)):
+        c = s.add('ShaderNodeTexCoord'); m = s.add('ShaderNodeMapping'); m.inputs['Scale'].default_value = scale if isinstance(scale, tuple) else (scale,) * 3
+        m.inputs['Rotation'].default_value = rot; m.inputs['Location'].default_value = loc; s.l(c.outputs['Object'], m.inputs[0]); return m.outputs[0]
+    def noise(s, vec, scale, detail=4, rough=.55):
+        n = s.add('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = rough; s.l(vec, n.inputs['Vector']); return n.outputs[0]
+    def ramp(s, v, a, b, ca=(0, 0, 0, 1), cb=(1, 1, 1, 1)):
+        r = s.add('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = a; e[1].position = b; e[0].color = ca; e[1].color = cb; s.l(v, r.inputs[0]); return r.outputs[0]
+    def mix(s, f, a, b, mode='MIX'):
+        n = s.add('ShaderNodeMix', data_type='RGBA', blend_type=mode)
+        for sock, v in ((n.inputs[0], f), (n.inputs[6], a), (n.inputs[7], b)):
+            if hasattr(v, 'links') or hasattr(v, 'is_linked'): s.l(v, sock)
+            else: sock.default_value = v
+        return n.outputs[2]
+    def math(s, op, a, b=0.0):
+        n = s.add('ShaderNodeMath', operation=op)
+        for sock, v in ((n.inputs[0], a), (n.inputs[1], b)):
+            if hasattr(v, 'is_linked'): s.l(v, sock)
+            else: sock.default_value = v
+        return n.outputs[0]
+    def normal(s, path, vec, k=1.0, extra=None, d=.0004):
+        nm = s.add('ShaderNodeNormalMap'); nm.inputs[0].default_value = k; s.l(s.tex(path, vec, True), nm.inputs[1]); o = nm.outputs[0]
+        if extra is not None:
+            bp = s.add('ShaderNodeBump'); bp.inputs['Strength'].default_value = .6; bp.inputs['Distance'].default_value = d; s.l(extra, bp.inputs['Height']); s.l(o, bp.inputs['Normal']); o = bp.outputs[0]
+        s.l(o, s.b.inputs['Normal'])
+def lin(h, k=1.0):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple((x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4) * k for x in c) + (1,)
+
+def wood(name, tex, scale, tint=(1, 1, 1, 1), rot=(0, 0, 0), loc=(0, 0, 0), k=1.0):
+    n = N(name); v = n.coords(scale, rot, loc); c = n.tex(f'ph/t/{tex}_Diffuse.jpg', v)
+    c = n.mix(1.0, c, tint, 'MULTIPLY')
+    g = n.ramp(n.noise(n.coords(3), 3.0), .35, .75, (.45, .42, .4, 1), (1, 1, 1, 1)); c = n.mix(1.0, c, g, 'MULTIPLY')
+    ao = n.add('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .05; c = n.mix(1.0, c, n.ramp(ao.outputs[1], .1, .9, (.25, .2, .17, 1), (1, 1, 1, 1)), 'MULTIPLY')
+    # corners rubbed pale by hands
+    n.l(c, n.b.inputs['Base Color']); n.l(n.tex(f'ph/t/{tex}_Rough.jpg', v, True), n.b.inputs['Roughness']); n.normal(f'ph/t/{tex}_nor_gl.jpg', v, k)
+    return n.m
+
+def leather(b, foil=None):
+    rnd = random.Random(b['id']); n = N(b['id'] + (foil or '')); off = tuple(rnd.uniform(0, 9) for _ in range(3))
+    v = n.coords(5.5, loc=off); base = lin(b['cloth'], rnd.uniform(.85, 1.2))
+    if b['id'].startswith('upanisad'):
+        j = {'isa': 0, 'katha': -.42, 'prasna': .12, 'mandukya': -.2, 'taittiriya': .05, 'aitareya': -.5, 'chandogya': -.12, 'brhadaranyaka': -.36, 'svetasvatara': .1}[b['id'][9:]]; base = (base[0] * (1 + j * .9), base[1] * (1 + j * 1.15), base[2] * (1 + j * .9), 1)
+    lum = n.ramp(n.tex('ph/t/leather_white_Diffuse.jpg', v), .25, .75, (.62, .62, .62, 1), (1.0, 1.0, 1.0, 1))
+    c = n.mix(1.0, base, lum, 'MULTIPLY')
+    w = n.coords(1, loc=off)
+    c = n.mix(1.0, c, n.ramp(n.noise(w, 14, 6, .65), .34, .68, (.30, .26, .24, 1), (1.3, 1.26, 1.2, 1)), 'MULTIPLY')     # handling, damp, age
+    streak = n.noise(n.coords((60, 60, 6), loc=off), 1.0, 5, .7); c = n.mix(1.0, c, n.ramp(streak, .3, .62, (.66, .62, .6, 1), (1, 1, 1, 1)), 'MULTIPLY')
+    sc = n.math('MULTIPLY', n.ramp(n.noise(n.coords((26, 26, 90), loc=off), 1.0, 8, .8), .60, .70), n.ramp(n.noise(w, 9), .46, .62)); c = n.mix(n.math('MULTIPLY', sc, .55), c, tuple(min(1, x * 1.9 + .05 * y) for x, y in zip(base[:3], (1, .7, .45))) + (1,))
+    geo = n.add('ShaderNodeNewGeometry'); wear = n.math('MULTIPLY', n.ramp(geo.outputs['Pointiness'], .502, .535), n.ramp(n.noise(w, 55, 6, .7), .38, .56))
+    bev = n.add('ShaderNodeBevel'); bev.samples = 6; bev.inputs[0].default_value = .0022
+    dot = n.add('ShaderNodeVectorMath', operation='DOT_PRODUCT'); n.l(bev.outputs[0], dot.inputs[0]); n.l(geo.outputs['Normal'], dot.inputs[1])
+    edge = n.math('MULTIPLY', n.ramp(dot.outputs['Value'], .90, .995, (1, 1, 1, 1), (0, 0, 0, 1)), n.ramp(n.noise(w, 48, 6, .75), .36, .54))
+    rub = n.math('MINIMUM', n.math('ADD', wear, edge), .85)
+    tan = tuple(min(1, x * 2.1 + .09 * y) for x, y in zip(base[:3], (1, .62, .34))) + (1,)
+    c = n.mix(rub, c, tan)
+    rough = n.math('ADD', n.math('MULTIPLY', n.tex('ph/t/leather_white_Rough.jpg', v, True), .55), .22)
+    gold = None
+    if foil:
+        uv = n.add('ShaderNodeUVMap'); t = n.add('ShaderNodeTexImage', image=img(f'foil/{b["id"]}-{foil}.png', True)); t.extension = 'CLIP'; n.l(uv.outputs[0], t.inputs[0])
+        lost = n.ramp(n.noise(w, 130, 8, .75), .36, .47); lost2 = n.ramp(n.noise(w, 24, 4), .30, .40)
+        gold = n.math('MULTIPLY', n.math('MULTIPLY', t.outputs[0], lost), n.math('ADD', n.math('MULTIPLY', lost2, .55), .45))
+        gc = n.mix(n.noise(w, 40), (.93, .58, .19, 1), (1.0, .76, .36, 1)); c = n.mix(gold, c, gc); n.l(gold, n.b.inputs['Metallic'])
+        rough = n.math('ADD', n.math('MULTIPLY', rough, n.math('SUBTRACT', 1.0, gold)), n.math('MULTIPLY', gold, .36))
+    n.l(c, n.b.inputs['Base Color']); n.l(rough, n.b.inputs['Roughness']); n.b.inputs['Coat Weight'].default_value = .06; n.b.inputs['Coat Roughness'].default_value = .3
+    n.normal('ph/t/leather_white_nor_gl.jpg', v, 1.1, n.math('MULTIPLY', gold, -1.0) if gold else None)
+    return n.m
+
+def paper():
+    n = N('paper'); v = n.coords((900, 2, 2)); s = n.noise(v, 1.0, 2); w = n.noise(n.coords(1), 9, 5)
+    c = n.mix(n.ramp(s, .35, .65), (.42, .29, .15, 1), (.78, .63, .42, 1)); c = n.mix(1.0, c, n.ramp(w, .3, .7, (.55, .47, .38, 1), (1, 1, 1, 1)), 'MULTIPLY'); n.l(c, n.b.inputs['Base Color']); n.b.inputs['Roughness'].default_value = .9
+    bp = n.add('ShaderNodeBump'); bp.inputs['Strength'].default_value = .5; bp.inputs['Distance'].default_value = .0005; n.l(s, bp.inputs['Height']); n.l(bp.outputs[0], n.b.inputs['Normal']); return n.m
+
+def mesh(name, vs, fs, mat, uvs=None, smooth=True):
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    if uvs:
+        L = me.uv_layers.new()
+        for p in me.polygons:
+            for li in p.loop_indices: L.data[li].uv = uvs[me.loops[li].vertex_index]
+    for p in me.polygons: p.use_smooth = smooth
+    o = bpy.data.objects.new(name, me); S.collection.objects.link(o); o.data.materials.append(mat); return o
+def box(name, a, b, mat, bev=.002, wob=0, seg=3, cuts=0):
+    vs = [(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]
+    fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    o = mesh(name, vs, fs, mat, smooth=True)
+    if bev: m = o.modifiers.new('b', 'BEVEL'); m.width = bev; m.segments = seg; m.limit_method = 'NONE'
+    if wob:
+        s = o.modifiers.new('s', 'SUBSURF'); s.subdivision_type = 'SIMPLE'; s.levels = s.render_levels = 6
+        t = bpy.data.textures.new(name, 'CLOUDS'); t.noise_scale = .09; d = o.modifiers.new('d', 'DISPLACE'); d.texture = t; d.strength = wob; d.texture_coords = 'GLOBAL'
+    m = o.modifiers.new('n', 'WEIGHTED_NORMAL'); return o
+
+PAPER = paper()
+def book(b, depth=.205):
+    w, h, id = b['w'], b['h'], b['id']; rnd = random.Random(id + 'x'); t = .0036 if w < .06 else .0048
+    e = bpy.data.objects.new(id, None); S.collection.objects.link(e)
+    bulge = min(.2 * w, .017); NT, NZ = 40, 420; vs, uv = [], []
+    for j in range(NZ + 1):
+        z = j / NZ; ridge = sum(math.exp(-(((1 - z) - y) * h / .0042) ** 4) for y in b['bands'])
+        cap = min(z, 1 - z) * h; tuck = .004 * (1 - min(1, cap / .005)) ** 2
+        for i in range(NT + 1):
+            th = -math.pi / 2 + math.pi * i / NT; r = 1 + 0
+            x = (w / 2) * math.sin(th); y = -bulge * math.cos(th) + .003
+            nx, ny = math.sin(th), -math.cos(th); k = ridge * .0030 * min(1, math.cos(th) * 3 + .12) - tuck + .0011 * noise.noise(Vector((x * 30 + w * 99, z * h * 22, 1)))
+            vs.append((x + nx * k * .6, y + ny * k, z * h)); uv.append((.5 + math.sin(th) * .5, z))
+    fs = [(j * (NT + 1) + i, j * (NT + 1) + i + 1, (j + 1) * (NT + 1) + i + 1, (j + 1) * (NT + 1) + i) for j in range(NZ) for i in range(NT)]
+    parts = [mesh(id + '-back', vs, fs, leather(b, 'spine'), uv)]
+    # boards: the hinge dips behind the back, then the board
+    L = leather(b)
+    for sx in (-1, 1):
+        x1 = sx * w / 2; x0 = x1 - sx * t
+        o = box(f'{id}-board{sx}', (min(x0, x1), .006, 0), (max(x0, x1), depth, h), L, .0014); parts.append(o)
+        parts.append(box(f'{id}-hinge{sx}', (min(x0, x1 - sx * .0012), 0, .001), (max(x0, x1 - sx * .0012), .012, h - .001), L, .0008))
+    parts.append(box(id + '-pages', (-w / 2 + t * .8, .001, .004), (w / 2 - t * .8, depth - .004, h - .0045), PAPER, .0006))
+    # the stamped front, a skin on the right-hand board
+    X = w / 2 + .00025; f = mesh(id + '-front', [(X, .012, .003), (X, depth - .003, .003), (X, depth - .003, h - .003), (X, .012, h - .003)], [(0, 1, 2, 3)], leather(b, 'front'), [(0, 0), (1, 0), (1, 1), (0, 1)]); parts.append(f)
+    for p in parts: p.parent = e
+    return e
+
+def model(name, height, loc, rot=0, emit=None):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f'{R}ph/m/{name}/{name}.gltf')
+    new = [o for o in bpy.data.objects if o not in before]; return new
+def place(name, height, loc, rot=0, pick=None, by='z'):
+    new = model(name, height, loc); ms = [o for o in new if o.type == 'MESH' and (not pick or pick(o))]
+    for o in new:
+        if o.type == 'MESH' and o not in ms: o.hide_render = True
+    bpy.context.view_layer.update()
+    P = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]; lo = [min(p[i] for p in P) for i in range(3)]; hi = [max(p[i] for p in P) for i in range(3)]
+    k = height / (hi[2] - lo[2]); e = bpy.data.objects.new(name + '-at', None); S.collection.objects.link(e)
+    M = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(rot), 4, 'Z') @ Matrix.Scale(k, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
+    for o in new:
+        if o.parent is None or o.parent not in new: o.matrix_world = M @ o.matrix_world
+    print(name, [round((hi[i] - lo[i]) * k, 3) for i in range(3)], [o.name for o in ms]); return ms, k
+
+def light(kind, loc, energy, color, size=.1, rot=None):
+    d = bpy.data.lights.new('l', kind); d.energy = energy; d.color = color
+    if kind == 'AREA': d.size = size
+    else: d.shadow_soft_size = size
+    o = bpy.data.objects.new('l', d); S.collection.objects.link(o); o.location = loc
+    if rot: o.rotation_euler = (Vector(rot) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+# ---- the case
+DEPTH = .27; BACK = wood('back', 'wood_cabinet_worn_long', 1.5, (1.5, 1.3, 1.15, 1)); PLANK = wood('plank', 'wood_table', 1.3, (.95, .85, .76, 1), loc=(.2, .3, .1)); POST = wood('post', 'wood_cabinet_worn_long', 1.7, (.95, .85, .78, 1), loc=(.4, 0, .3))
+def row(items, x0, x1, z, props):
+    """books left to right with gaps; an item is a book id, or ('gap', metres)"""
+    tot = sum(B[i]['w'] + .0012 if isinstance(i, str) else i[1] for i in items); x = x0 + (x1 - x0 - tot) / 2
+    for i in items:
+        if not isinstance(i, str):
+            if len(i) > 2: props[i[2]] = (x + i[1] / 2, z)
+            x += i[1]; continue
+        rnd = random.Random(i + 'p'); w = B[i]['w']; e = book(B[i]); e.location = (x + w / 2, .035 + rnd.uniform(-.006, .012), z); e.rotation_euler = (0, 0, math.radians(rnd.uniform(-1.1, 1.1))); x += w + .0012
+U = 'upanisad-'; ups = [U + k for k in 'isa katha prasna mandukya taittiriya aitareya chandogya brhadaranyaka svetasvatara'.split()]
+at = {}
+if layout == 'desk':
+    W, top = 1.38, .435; z0 = 0
+    row([('gap', .105, 'vase'), 'rigveda'] + ups + [('gap', .15, 'lamp'), 'gita', 'ramayana', 'harivamsha', 'bhagavata', ('gap', .20, 'elephant')], -W / 2, W / 2, 0, at)
+    shelves = [(-.05, 0), (top, top + .06)]; H0, H1 = -.215, top + .05; PLATE = (.66, .1, -.133)
+elif layout == 'tablet':
+    W = .77
+    row([('gap', .11, 'vase'), 'rigveda'] + ups, -W / 2, W / 2, .435, at)
+    row([('gap', .16, 'lamp'), 'gita', 'ramayana', 'harivamsha', 'bhagavata', ('gap', .20, 'elephant')], -W / 2, W / 2, 0, at)
+    shelves = [(-.035, 0), (.40, .435), (.80, .85)]; H0, H1 = -.18, .84; PLATE = (.6, .098, -.106)
+else:
+    W = .43; at = {}
+    row([('gap', .068, 'vase'), 'rigveda'] + ups[:5], -W / 2, W / 2, .70, at)
+    row(ups[5:9] + ['gita', ('gap', .095, 'lamp')], -W / 2, W / 2, .355, at)
+    row([('gap', .092, 'elephant'), 'ramayana', 'harivamsha', 'bhagavata'], -W / 2, W / 2, 0, at)
+    shelves = [(-.03, 0), (.325, .355), (.67, .70), (1.035, 1.075)]; H0, H1 = -.155, 1.065; PLATE = (.39, .074, -.096)
+for i, (a, b_) in enumerate(shelves): box(f'plank{i}', (-W / 2 - .2, -.012, a), (W / 2 + .2, DEPTH, b_), PLANK, .004, .0035)
+box('back', (-W / 2 - .3, DEPTH, H0 - .3), (W / 2 + .3, DEPTH + .02, H1 + .3), BACK, 0)
+side = .05 if layout == 'desk' else .02
+for s in (-1, 1): box(f'post{s}', tuple(sorted((s * W / 2, s * (W / 2 + side + .1))))[:1] + (-.022, H0 - .2), tuple(sorted((s * W / 2, s * (W / 2 + side + .1))))[1:] + (DEPTH, H1 + .2), POST, .004, .003)
+
+# below the shelf, a rail with a brass plate for the name of the book
+box('apron', (-W / 2 - .2, .004, H0 - .1), (W / 2 + .2, .05, shelves[0][0]), PLANK, .003, .002)
+for z_ in (shelves[0][0] - .006, H0 + .012): box(f'bead{z_}', (-W / 2 - .2, -.004, z_ - .006), (W / 2 + .2, .01, z_ + .006), POST, .005)
+def brass(name, k=1.0):
+    n = N(name); w = n.coords(1); a = n.noise(w, 16, 6, .65); c = n.mix(n.ramp(a, .32, .66), (.42, .25, .085, 1), (.83, .60, .27, 1)); c = n.mix(1.0, c, n.ramp(n.noise(n.coords((5, 5, 240)), 1.0, 3), .3, .7, (.86, .84, .8, 1), (1, 1, 1, 1)), 'MULTIPLY')
+    n.l(c, n.b.inputs['Base Color']); n.b.inputs['Metallic'].default_value = .82; n.l(n.math('ADD', n.math('MULTIPLY', a, .3), .36), n.b.inputs['Roughness']); return n.m
+BR = brass('brass'); pw, ph, pz = PLATE
+box('plate', (-pw / 2, -.0035, pz - ph / 2), (pw / 2, .006, pz + ph / 2), BR, .003)
+for sx in (-1, 1):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.0048, location=(sx * (pw / 2 - .012), -.0035, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
+def pothi(x, z, L_, h):  # a palm-leaf manuscript between its boards, tied with cord
+    n = N('leaf'); q = n.noise(n.coords((3, 3, 1500)), 1.0, 3); c = n.mix(n.ramp(q, .3, .7), (.20, .11, .045, 1), (.40, .25, .11, 1)); n.l(c, n.b.inputs['Base Color']); n.b.inputs['Roughness'].default_value = .8
+    bp = n.add('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .0008; n.l(q, bp.inputs['Height']); n.l(bp.outputs[0], n.b.inputs['Normal'])
+    WD = wood('lid', 'wood_cabinet_worn_long', 4, (.9, .55, .4, 1), (0, math.pi / 2, 0)); y0, y1 = .05, .125
+    box('leaves', (x - L_ / 2 + .003, y0 + .002, z + .006), (x + L_ / 2 - .003, y1, z + h - .006), n.m, .0008); box('lid0', (x - L_ / 2, y0, z), (x + L_ / 2, y1 + .003, z + .0065), WD, .002); box('lid1', (x - L_ / 2, y0, z + h - .0065), (x + L_ / 2, y1 + .003, z + h), WD, .002)
+    k = N('cord'); k.b.inputs['Base Color'].default_value = (.42, .045, .03, 1); k.b.inputs['Roughness'].default_value = .9
+    for f_ in (-.3, -.275, .27, .3):
+        cu = bpy.data.curves.new('c', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .0013; sp = cu.splines.new('POLY'); pts = [(y0 - .001, z - .0005), (y0 - .001, z + h + .001), (y1 + .004, z + h + .001), (y1 + .004, z - .0005)]; sp.points.add(3); sp.use_cyclic_u = True
+        for a_, (yy, zz) in zip(sp.points, pts): a_.co = (x + f_ * L_ + (zz - z) * .05, yy, zz, 1)
+        o = bpy.data.objects.new('cord', cu); S.collection.objects.link(o); cu.materials.append(k.m)
+
+# ---- what else is on it
+x, z = at['vase']; place('brass_vase_01', .2 if layout == 'phone' else .27, (x, .11, z), 20)
+x, z = at['elephant']; EH, EL = (.024, .088) if layout == 'phone' else (.036, .186); pothi(x, z, EL, EH); z += EH; place('carved_wooden_elephant', .083 if layout == 'phone' else .135, (x, .09, z), 0)
+x, z = at['lamp']
+ms, k = place('brass_diya_lantern', {'desk': .62, 'tablet': .62, 'phone': .5}[layout], (x, .10, z + (.05 if layout != 'phone' else .004)), 15)
+# the chain ends at the shelf that it hangs from
+import bmesh
+roof = min(a_ for a_, _ in shelves if a_ > z) + .01; bpy.context.view_layer.update()
+for o in ms:
+    if 'chain' in o.name:
+        o.data = o.data.copy(); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (o.matrix_world @ v.co).z > roof], context='VERTS'); bm.to_mesh(o.data); bm.free()
+light('POINT', (x, .095, z + (.135 if layout != 'phone' else .072)), 5.5 if layout != 'phone' else 2.4, (1, .50, .19), .012)
+light('POINT', (x, -.03, z + .13), .55 if layout != 'phone' else .3, (1, .52, .2), .05)
+
+# old glass: nearly clear, a little smoked, so that the flame shows through it
+for m in {sl.material for o in ms for sl in o.material_slots if sl.material}:
+    print('mat', m.name, [n.type for n in m.node_tree.nodes])
+    if 'glass' in m.name.lower():
+        t = m.node_tree; t.nodes.clear(); o_ = t.nodes.new('ShaderNodeOutputMaterial'); mx = t.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .022
+        tr = t.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (1, .93, .80, 1); gl = t.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .12
+        t.links.new(tr.outputs[0], mx.inputs[1]); t.links.new(gl.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], o_.inputs[0])
+def flame(loc, h):
+    vs, fs = [], []; NR, NS = 24, 20
+    for j in range(NR + 1):
+        t = j / NR; rr = h * .21 * (math.sin(math.pi * t ** .62) ** .9 if 0 < t < 1 else 0)
+        for i in range(NS): a = 2 * math.pi * i / NS; vs.append((rr * math.cos(a) + .06 * h * t * t, rr * math.sin(a), h * t))
+    for j in range(NR):
+        for i in range(NS): k = (i + 1) % NS; fs.append((j * NS + i, j * NS + k, (j + 1) * NS + k, (j + 1) * NS + i))
+    n = N('flame'); em = n.add('ShaderNodeEmission'); g = n.add('ShaderNodeTexCoord'); sep = n.add('ShaderNodeSeparateXYZ'); n.l(g.outputs['Generated'], sep.inputs[0])
+    n.l(n.ramp(sep.outputs[2], .05, .8, (1, .55, .16, 1), (1, .36, .06, 1)), em.inputs[0]); em.inputs[1].default_value = 34; n.l(em.outputs[0], n.out.inputs[0])
+    o = mesh('flame', vs, fs, n.m); o.location = loc; o.visible_shadow = False
+flame((x, .098, z + (.112 if layout != 'phone' else .052)), .034 if layout != 'phone' else .028)
+
+# ---- light: a low sun through a window on the left, a warm room behind you
+wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = img('ph/fireplace.hdr'); nt.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
+cz = (H0 + H1) / 2
+light('AREA', (-1.15, -2.2, cz + 1.05) if layout != 'phone' else (-.7, -2.4, cz + .75), 64 if layout != 'phone' else 62, (1, .81, .60), .7, (0, .05, cz))
+light('AREA', (1.7, -1.8, cz + .5) if layout != 'phone' else (1.1, -2.2, cz - .2), 20 if layout != 'phone' else 26, (1, .84, .66), 1.2, (.3, .05, cz))
+
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); S.collection.objects.link(cam); S.camera = cam
+VW = W + 2 * side - .01; VH = H1 - H0; dist = 3.4 if layout != 'phone' else 4.2
+cam.location = (0, -dist, cz + (.10 if layout != 'phone' else .12)); cam.rotation_euler = (Vector((0, 0, cz)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36; cam.data.lens = 36 * dist / VW
+S.render.resolution_x = PX; S.render.resolution_y = round(PX * VH / VW); S.render.resolution_percentage = 100
+bpy.context.view_layer.update()
+
+def rect(e):
+    P = [proj(S, cam, o.matrix_world @ Vector(c)) for o in e.children for c in o.bound_box]
+    return [min(p.x for p in P), 1 - max(p.y for p in P), max(p.x for p in P), 1 - min(p.y for p in P)]
+def front(e):  # only its back, which is what one sees of it
+    o = next(o for o in e.children if o.name.endswith('-back')); P = [proj(S, cam, o.matrix_world @ Vector(c)) for c in o.bound_box]
+    return [min(p.x for p in P), 1 - max(p.y for p in P), max(p.x for p in P), 1 - min(p.y for p in P)]
+def render(path):
+    S.render.filepath = path; S.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True)
+info = {'w': S.render.resolution_x, 'h': S.render.resolution_y, 'books': {b['id']: front(bpy.data.objects[b['id']]) for b in BOOKS}, 'hover': {}}
+def flat(x0, x1, za, zb, y): a = proj(S, cam, Vector((x0, y, zb))); b_ = proj(S, cam, Vector((x1, y, za))); return [a.x, 1 - a.y, b_.x, 1 - b_.y]
+info['flame'] = flat(at['lamp'][0], at['lamp'][0], at['lamp'][1] + (.13 if layout != 'phone' else .066), at['lamp'][1] + .13, .098)[:2]
+info['plate'] = flat(-pw / 2, pw / 2, pz - ph / 2, pz + ph / 2, -.0035)
+info['planks'] = [1 - proj(S, cam, Vector((0, -.012, (a + b_) / 2))).y for a, b_ in shelves]
+if 'scene' in whats: json.dump(info, open(R + f'out/{layout}.json', 'w')); 
+if 'scene' in whats: render(R + f'out/{layout}.png')
+for w_ in whats:
+    if w_.startswith('crop:'):
+        a = [float(q) for q in w_[5:].split(':')]; S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = a; render(R + f'out/{layout}-crop.png'); S.render.use_border = False
+for w_ in whats:
+    if w_.startswith('hover:'):
+        for id in (B if w_ == 'hover:all' else [w_[6:]]):
+            e = bpy.data.objects[id]; keep = e.location.copy(), e.rotation_euler.copy()
+            e.location = (keep[0].x, -.155, keep[0].z + .006); e.rotation_euler = (math.radians(1.5), 0, math.radians(-19)); bpy.context.view_layer.update()
+            r = rect(e); m = .012; r = [max(0, r[0] - m), max(0, r[1] - m * 2), min(1, r[2] + m * 1.6), min(1, r[3] + m * 3)]
+            S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = r[0], r[2], 1 - r[3], 1 - r[1]
+            render(R + f'out/{layout}-{id}.png'); json.dump(r, open(R + f'out/{layout}-{id}.json', 'w'))
+            e.location, e.rotation_euler = keep
+
+    if w_.startswith('front:'):  # each front board, square on, for the book as it comes to be opened
+        for o in bpy.data.objects: o.hide_render = True
+        for l_ in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(l_)
+        bg.inputs[1].default_value = .35; S.render.use_border = False
+        for id in (B if w_ == 'front:all' else [w_[6:]]):
+            e = bpy.data.objects[id]; e.location = (0, 0, 0); e.rotation_euler = (0, 0, 0); b = B[id]; bpy.context.view_layer.update()
+            for o in e.children: o.hide_render = False
+            X = b['w'] / 2; L1 = light('AREA', (X + .75, -.15, b['h'] + .55), 17, (1, .93, .82), .3, (X, .1, b['h'] * .55))
+            c = bpy.data.cameras.new('f'); c.type = 'ORTHO'; c.ortho_scale = b['h'] ; co = bpy.data.objects.new('f', c); S.collection.objects.link(co); co.location = (X + 1, .1075, b['h'] / 2); co.rotation_euler = (math.pi / 2, 0, math.pi / 2); S.camera = co
+            S.render.resolution_y = PX; S.render.resolution_x = round(PX * .19 / b['h']); render(R + f'out/front-{id}.png')
+            for o in e.children: o.hide_render = True
+            bpy.data.objects.remove(L1)
