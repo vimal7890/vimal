@@ -8,6 +8,8 @@
  *   texts/index.html          All Texts: every text on the site that can be read
  *   texts/<key>/index.html    a work's contents, or the work itself when it has one chapter
  *   texts/<key>/<id>.html     a chapter (12.html, or 1-2.html for book 1, chapter 2)
+ *   texts/<key>/corrections.html  what was put right in a file from a printed edition,
+ *                             where data/texts/fixes/<key>.json has any
  *
  * scripts/build.mjs calls textsPages() and writes or checks what it returns. */
 import fs from "node:fs";
@@ -56,7 +58,9 @@ export function loadTexts() {
                 const stray = c ? Object.keys(verses).filter((v) => !c.verses.some((x) => x.id === v)) : [id];
                 if (stray.length) throw new Error(`data/texts/en/${w.key}.json: not in the Sanskrit: ${c ? `${id} ` : ""}${stray.join(", ")}`);
             }
-            return { ...w, chapters, single: chapters.length === 1, count: chapters.reduce((a, c) => a + c.verses.length, 0), done: chapters.filter((c) => c.en).length };
+            const fixFile = path.join(dataDir, "fixes", `${w.key}.json`);
+            const fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, "utf8")) : null;
+            return { ...w, fixes, chapters, single: chapters.length === 1, count: chapters.reduce((a, c) => a + c.verses.length, 0), done: chapters.filter((c) => c.en).length };
         }),
     };
     return loaded;
@@ -83,6 +87,16 @@ const chLabel = (w, c) => {
 const chRef = (w, c) => { const l = letter(w, c.ref); return l ? chLabel(w, c) : c.ref; };
 const vRef = (w, c, v) => (!v.v ? "no number" : /^0(\.|$)/.test(v.v) ? "opening" : w.single && !w.depth ? v.v : `${(letter(w, c.ref) || [, , c.ref])[2]}.${v.v}`);
 const fileOf = (w, c) => `texts/${w.key}/${w.single ? "index" : c.id}.html`;
+
+/** How a work's Sanskrit differs from its file (`up`: from the page to texts/). */
+const fixedCredit = (w, up, esc) => (w.fixes ? ` Mistakes of typing in ${num(Object.keys(w.fixes.lines).length)} verses were <a href="${up}${w.key}/corrections.html">corrected for this site</a> from ${esc(w.fixes.from)}.` : "");
+/** The words in which two lines differ: [as it was, as it is]. */
+const changed = (a, b) => {
+    const x = a.split(" "), y = b.split(" ");
+    while (x.length > 1 && y.length > 1 && x[0] === y[0]) { x.shift(); y.shift(); }
+    while (x.length > 1 && y.length > 1 && x[x.length - 1] === y[y.length - 1]) { x.pop(); y.pop(); }
+    return [x.join(" "), y.join(" ")];
+};
 
 /* ---- the Sanskrit ---- */
 // the editors' brackets inside a word (labdh[v]ā) cannot be set in Devanagari
@@ -118,7 +132,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
         ].join("\n");
     };
 
-    const saCredit = (w) => `Sanskrit e-text from <a href="${GRETIL}${w.file}.xml">GRETIL</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.${w.terms ? ` ${esc(w.terms)}` : ""} <a href="../../attributions.html#text-${w.key}">About this text</a>.`;
+    const saCredit = (w) => `Sanskrit e-text from <a href="${GRETIL}${w.file}.xml">GRETIL</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>.${fixedCredit(w, "../", esc)} Shown in Devanagari and transliterated.${w.terms ? ` ${esc(w.terms)}` : ""} <a href="../../attributions.html#text-${w.key}">About this text</a>.`;
     const enCredit = (w) => w.english ? `${englishCredit(w, esc)} <a href="../../attributions.html#text-${w.key}">About the translation</a>.` : `English translated from GRETIL’s Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit.`;
     const show = (w, en, anvaya) => [[`Each ${esc(w.unit || "verse")}`, [
         { key: "sa", label: "Sanskrit", on: true },
@@ -211,6 +225,37 @@ ${toc}${lists}
         });
     }
 
+    /* ---- what was put right in a work's file ---- */
+    for (const w of works.filter((x) => x.fixes)) {
+        const file = `texts/${w.key}/corrections.html`, { lines, numbers = {}, twice = [], from } = w.fixes;
+        const now = (r) => numbers[r] || r;
+        const verse = (r) => { // a link to the verse where it now stands
+            for (const c of w.chapters) { const v = c.verses.find((x) => `${c.ref}.${x.v}` === now(r)); if (v) return { c, a: `<a href="${c.id}.html#${v.id}">${esc(now(r))}</a>` }; }
+            throw new Error(`data/texts/fixes/${w.key}.json: there is no verse ${r}`);
+        };
+        const rows = Object.entries(lines).map(([r, ch]) => ({ ...verse(r), ch }));
+        const other = [
+            ...Object.entries(numbers).map(([was, is]) => `The verse numbered ${was} in the file is ${is} here.`),
+            ...twice.map((r) => `The file gives ${r} twice; it stands here once.`),
+        ];
+        pages[file] = page(file, {
+            title: `Corrections to the ${w.en} · Hindu Library`,
+            description: `Every place where the Sanskrit of the ${w.en} here differs from GRETIL’s file, with what the file has.`,
+            body: `<main class="page tx-contents">
+${crumbs([["../index.html", "All Texts"], ["index.html", w.en]])}
+<header>
+<h1>Corrections</h1>
+<p class="lede">GRETIL’s file of the ${esc(w.en)} has many mistakes of typing. ${num(rows.length)} verses were corrected for this site from ${esc(from)}: some lines had been replaced by a line of a neighbouring verse, and the rest were misprints. Readings on which the editions truly differ were left as the file has them.</p>
+<p>Each line gives what the file has, then what stands here now.${other.length ? ` ${esc(other.join(" "))}` : ""}</p>
+</header>
+${w.chapters.filter((c) => rows.some((r) => r.c === c)).map((c) => `<h2 class="tx-part">${esc(chLabel(w, c))}</h2>
+<ul class="fixes" lang="sa-Latn">
+${rows.filter((r) => r.c === c).map((r) => `<li>${r.a} ${r.ch.map(([a, b]) => changed(a, b)).map(([a, b]) => `<del>${esc(a)}</del> <ins>${esc(b)}</ins>`).join("; ")}</li>`).join("\n")}
+</ul>`).join("\n")}
+</main>`,
+        });
+    }
+
     /* ---- All Texts ---- */
     {
         const card = (href, x, count, eng) => `<li><a href="${href}"><span class="n">${esc(x.en)}</span> <span class="name-sa" lang="${x.lang || "sa"}">${x.sa}</span> <span class="about">${esc(x.about)}</span> <span class="count">${count}${eng ? ` · <b>${eng}</b>` : ""}</span></a></li>`;
@@ -251,7 +296,7 @@ export function textsCredits({ esc }) {
     return shelves.filter((s) => works.some((w) => w.shelf === s.id)).flatMap((s) => [
         `<h4>${esc(s.en)}</h4>`,
         `<ul>`,
-        ...works.filter((w) => w.shelf === s.id).map((w) => `    <li id="text-${w.key}"><b><a href="texts/${w.key}/index.html">${esc(w.en)}</a></b>: <a href="${GRETIL}${w.file}.xml">${esc(w.file)}</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}. ${[w.partial, w.terms, ...(w.mends || [])].filter(Boolean).map(esc).join(" ")}${w.english ? ` ${[englishCredit(w, esc), esc(w.english.notes || "")].filter(Boolean).join(" ")}` : ""}</li>`),
+        ...works.filter((w) => w.shelf === s.id).map((w) => `    <li id="text-${w.key}"><b><a href="texts/${w.key}/index.html">${esc(w.en)}</a></b>: <a href="${GRETIL}${w.file}.xml">${esc(w.file)}</a>${w.input ? `, data entry by ${esc(w.input)}` : ""}${w.edition ? `, from ${esc(w.edition)}` : ""}.${fixedCredit(w, "texts/", esc)} ${[w.partial, w.terms, ...(w.mends || [])].filter(Boolean).map(esc).join(" ")}${w.english ? ` ${[englishCredit(w, esc), esc(w.english.notes || "")].filter(Boolean).join(" ")}` : ""}</li>`),
         `</ul>`,
     ]);
 }

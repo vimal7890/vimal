@@ -7,7 +7,16 @@ new ones unless he asks: so ask before translating anything below. This is the s
 that day, so that it need not be made again. "PD" is the public domain, in the
 United States and in countries that count 70 years from the translator's death; "PD (US)" is the
 United States only (published before 1931, the translator died after 1955 or it is not
-known when). Whether those may be used is Vimal's to decide; until then they are not.
+known when). Asked about those, Vimal said on 22 December 2026 to check whether they are free in
+the United Kingdom too; the ones that are may be used, and the others wait for him.
+
+How the United Kingdom counts: 70 years from the translator's death, or from publication where the
+translator is anonymous (Copyright, Designs and Patents Act 1988, section 12); but a book first
+published elsewhere by someone who was not a UK national has only the term it has at home (section
+12(6)). India's is 60 years from death, or from publication where anonymous (Copyright Act 1957,
+sections 22 and 23). So a translation first published in India is free in the United Kingdom once its
+translator has been dead 60 years: in 2026, those who died in 1965 or before. Use only an edition
+published before 1931, which the United States requires.
 
 ## Done
 
@@ -19,21 +28,31 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 (Bhattacharyya), Yājñavalkya (Mandlik), Viṣṇu Purāṇa (Dutt), Sūrya Siddhānta (Burgess), Mārkaṇḍeya Purāṇa
 (Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry), Devī Gītā (Vijnanananda),
 Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
-Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder), Kumārasambhava 1–7 (Griffith), Mīmāṃsā Sūtra 1–3 (Jha); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder), Kumārasambhava 1–7 (Griffith), Mīmāṃsā Sūtra 1–3 (Jha),
+Vivekacūḍāmaṇi (Madhavananda, 1921), Raghuvaṃśa, Kirātārjunīya 1–3 and Ṛtusaṃhāra (Kale), Matsya Purāṇa
+("a Taluqdar of Oudh", 1916–17: anonymous, so free in the US, the UK since 1988, and India); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: PD (US) |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
-| Mīmāṃsā Sūtra, books 4–12 | M. L. Sandal, 1923–25 | PD (US) |
-| Haṭhayogapradīpikā, Vivekacūḍāmaṇi | Pancham Sinh; Madhavananda | PD (US) |
+| Mīmāṃsā Sūtra, books 4–12 | M. L. Sandal, 1923–25 | PD (US); no date of death found |
+| Haṭhayogapradīpikā | Pancham Sinh, 1914–15 | PD (US); no date of death found |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
-| Raghuvaṃśa, Kirātārjunīya 1–3 | M. R. Kale; G. R. Nandargikar | PD (US) |
-| Ṛtusaṃhāra | anonymous, 1867, PD | some stanzas in Latin |
 | Śivamahimnastava; Saundaryalaharī 1–41 | A. Avalon | loose, in part |
+
+Why Madhavananda's and Kale's are free in the United Kingdom: Swami Madhavananda died on 6 October 1965, and
+the 1961 title page of M. R. Kale's grammar calls him "late"; both published in India. Kale's
+Raghuvaṃśa lacks 11.7–8, 11.12–40, 12.63–74, 13.53–61, 15.66–69 and 15.90–93, whose pages are
+missing or unreadable in the only scan of cantos 11–15 (its title page is missing too: the date, 1924,
+is the catalogue's). P. de Lacy Johnstone's verse, 1902 (he died in 1927), PD, could fill them.
+
+GRETIL's Sanskrit of the Raghuvaṃśa was full of slips (some forty lines typed in place of a neighbour's,
+several hundred misprints). It was corrected from Kale's print on 22 December 2026, at Vimal's
+request: `data/texts/fixes/raghuvamsha.json`, listed on `texts/raghuvamsha/corrections.html`. Left
+as they stand, being doubtful: 1.82*, 2.42*, 8.53 and 11.43*.
 
 Narasiṃha Purāṇa: a thesis on Shodhganga (10603/189786) may hold one under CC BY-NC-SA; the
 site refuses programs, so a person has to look.

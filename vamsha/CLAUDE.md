@@ -259,7 +259,10 @@ the site should behave differently, change the test in the same commit.
   explains the fields), and what the pages say about it (`about`, `edition`,
   `partial`, `terms`, `mends`); `<key>.json`, the Sanskrit in IAST, made by the
   import and never edited by hand: a slip in one file is mended by a `fix` pair
-  in the catalogue, which the import insists on finding. To add a work, add it
+  in the catalogue, which the import insists on finding. Where many are put right from
+  a printed edition, they stand by verse in `fixes/<key>.json`, old line and new
+  (the Raghuvaṃśa, from Kale), and the build lists them on the work's
+  `corrections.html`. To add a work, add it
   to the catalogue, run the import for its key with `REPORT=file` to see what
   was left out, and read some of it against the source. English goes in
   `en/<key>.json`, `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`,
