@@ -29,21 +29,21 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 (Pargiter), Nārada Smṛti and 730 verses of Bṛhaspati (Jolly), Arthaśāstra (Shamasastry), Devī Gītā (Vijnanananda),
 Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
 Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder), Kumārasambhava 1–7 (Griffith), Mīmāṃsā Sūtra 1–3 (Jha),
-Vivekacūḍāmaṇi (Madhavananda, 1921), Raghuvaṃśa, Kirātārjunīya 1–3 and Ṛtusaṃhāra (Kale); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+Vivekacūḍāmaṇi (Madhavananda, 1921), Raghuvaṃśa, Kirātārjunīya 1–3 and Ṛtusaṃhāra (Kale), Matsya Purāṇa
+("a Taluqdar of Oudh", 1916–17: anonymous, so free in the US, the UK since 1988, and India); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Matsya Purāṇa | "A Taluqdar of Oudh", 1916–17 | anonymous: free in the US, UK (since 1988) and India |
 | Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
 | Mīmāṃsā Sūtra, books 4–12 | M. L. Sandal, 1923–25 | PD (US); no date of death found |
 | Haṭhayogapradīpikā | Pancham Sinh, 1914–15 | PD (US); no date of death found |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
 | Śivamahimnastava; Saundaryalaharī 1–41 | A. Avalon | loose, in part |
 
-Why the last four done are free in the United Kingdom: Swami Madhavananda died on 6 October 1965, and
+Why Madhavananda's and Kale's are free in the United Kingdom: Swami Madhavananda died on 6 October 1965, and
 the 1961 title page of M. R. Kale's grammar calls him "late"; both published in India. Kale's
 Raghuvaṃśa lacks 11.7–8, 11.12–40, 12.63–74, 13.53–61, 15.66–69 and 15.90–93, whose pages are
 missing or unreadable in the only scan of cantos 11–15 (its title page is missing too: the date, 1924,
