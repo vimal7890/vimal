@@ -110,8 +110,8 @@ and how far it has got, and carry on from there next time without being asked ag
 ## Following along with the recording
 
 The Kali Yuga Tracker does this for one verse, word by word (`STARTS` in `kali-yuga.html`):
-its word lights as it is sung, and a press on a word plays from there. No reader does it
-yet, so the first text to have it also makes the shared part, for all the readers to use:
+its word lights as it is sung, and a press on a word plays from there. In the readers the
+Bhāgavata does it (`scripts/bhagavata.mjs`), with the shared part for the others to use:
 
 - `data/<text>/sync/<part>.json`: `{"src": the recording, "bytes": its size, "verses":
   {"v1": [start, end], …}}`, in seconds from the start of the file, with
@@ -119,8 +119,9 @@ yet, so the first text to have it also makes the shared part, for all the reader
   verse is recited (not the anvaya's order).
 - One script for all readers, `follow.js`: lights the verse, and the word where it is timed,
   brings it into view only while the reader has not scrolled away, plays from a verse
-  when its number is pressed, and does nothing without the script. A page that has it
-  carries `data-sync="<part>"` on its player; the register looks for that.
+  when its number is pressed, or from a word to the end of its verse, and does nothing
+  without the script. It reads the times from the page: `data-times` and `data-end` on the
+  verse, `data-from` and `data-to` on each `.chant-word`. A page that has it carries `data-sync="<part>"` on its player; the register looks for that.
 - Timings: from forced alignment of the text with the sound where a tool for it can be run,
   otherwise from the pauses in the waveform. Then check them by ear or against the waveform
   at the start, middle and end of each part, and at every place where the reciter repeats,

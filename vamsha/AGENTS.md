@@ -38,7 +38,7 @@ the way up on the left, ending at the page's parent; the verse menu and "Choose
 what to show", closed until pressed, on the right. The pages before and after are
 linked once, where the text ends (beside the title on the Gītā's short verse
 pages), and the arrow keys step too. Recordings are folded into one "Listen" line.
-`reader.js` runs every reader.
+`reader.js` runs every reader, and `follow.js` lights the text as a timed recording plays.
 
 The readers' data is made by hand, from downloaded sources:
 
@@ -137,7 +137,9 @@ the site should behave differently, change the test in the same commit.
   transliteration beside the English where there is room; "Choose what to show"
   and the verse menu are handled by `reader.js`, which remembers the choice. Each chapter streams Manda Kulkarni's chanting of it
   from the Internet Archive (CC BY-NC-ND 3.0, so the file is played whole, as
-  published). A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
+  published). 225 chapters also have Dr. M. V. R. Sharma's chanting, marked public
+  domain by its uploader (not verified; see `attributions.html`), which
+  `follow.js` follows word by word: see `sync/` below. A citation `BhP b.c` or `BhP b.c.v` anywhere in the data links to
   the chapter (and verse); the Kali Yuga Tracker's verse links to 12.2.33.
 - `data/bhagavata/`: `text-NN.json` per book, made by
   `scripts/import-bhagavata.mjs` from GRETIL's text (CC BY-NC-SA 4.0, under
@@ -147,7 +149,16 @@ the site should behave differently, change the test in the same commit.
   Claude (an AI model) verse by verse from that Sanskrit and labelled as such on
   every page, added chapter by chapter with `scripts/merge-bhagavata-en.mjs`,
   which refuses a chapter whose verses do not match the Sanskrit; `audio.json`,
-  the recording's file for each chapter.
+  the recording's file for each chapter, and in `byVerse` who chants the one that is
+  timed; `sync/<b>.<c>.json`, when each verse and word of that one is chanted, in
+  seconds (`src`, `bytes`, `duration`, or `parts` where it is in several files, with
+  `part` giving the file of a verse in a later one; `error`, how far the machine's
+  transcript is from the text; `missing`, verses the reader leaves out; `verses`,
+  `words`). It is made offline by `scripts/align-bhagavata-audio.py`, which needs
+  Python, NeMo and a speech model; the build only reads it, and stops if a time does
+  not fit the text, so after mending a verse's words, time its chapter again.
+  Books 3, 5, 11 and 12, 6.14–17 and 7.13–15 have no recording marked public domain
+  by this reader, and so no times.
 - `data/bhagavata/notes.json`, `data/gita/notes.json`: the "Notes on the
   text" under the English, one entry per doubtful place: the Sanskrit words,
   the reading the English follows or that it keeps to the letter, and why.

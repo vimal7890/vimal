@@ -1515,6 +1515,18 @@ details.listen {
     color: inherit;
 }
 
+.listen .audio-next {
+    margin-top: 18px;
+}
+
+.listen .audio-hint {
+    font-size: 0.88rem;
+}
+
+.listen .audio-status:empty {
+    display: none;
+}
+
 .verse-list,
 .chapter-list {
     display: grid;
@@ -1607,7 +1619,8 @@ details.listen {
     scroll-margin-top: 16px;
 }
 
-.bv:target {
+.bv:target,
+.bv.playing {
     background: var(--tint);
 }
 
@@ -1675,6 +1688,21 @@ details.listen {
     color: var(--ink);
     font-style: italic;
     line-height: 1.6;
+}
+
+.hears .chant-word {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.hears .chant-word:hover,
+.chant-word.on {
+    color: var(--accent);
+}
+
+.chant-word.on {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .bv-en p {

@@ -2,7 +2,8 @@
  * (bhagavata/<b>/index.html) and a page per chapter (bhagavata/<b>/<c>.html), all
  * generated from data/bhagavata/: text-NN.json (GRETIL's Sanskrit, made by
  * scripts/import-bhagavata.mjs), en-NN.json (the English translation, where it has
- * been made; see attributions.html) and audio.json (the chanted recording).
+ * been made; see attributions.html), audio.json (the chanted recordings) and
+ * sync/<b>.<c>.json (when each verse and word is chanted; scripts/align-bhagavata-audio.py).
  * scripts/build.mjs calls bhagavataPages() and writes or checks what it returns. */
 import fs from "node:fs";
 import path from "node:path";
@@ -33,6 +34,53 @@ export const BHP_SHOW = [
     { key: "en", label: "English translation", on: true },
 ];
 
+const PDM = "https://creativecommons.org/publicdomain/mark/1.0/";
+const words = (text) => text.split(/\s+/).filter(Boolean);
+/* The words of a verse in the order they are chanted, its speaker line first. */
+const chanted = (vs) => [vs.sp || "", ...vs.l].flatMap(words);
+const clock = (s) => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
+
+/* A chapter's timings, or null where no recording could be timed; stops on any that do not fit the text. */
+function loadSync(b, ch) {
+    const part = `${b}.${ch.n}`, file = path.join(dataDir, "sync", `${part}.json`);
+    if (!fs.existsSync(file)) return null;
+    const t = JSON.parse(fs.readFileSync(file, "utf8"));
+    const wrong = (what) => { throw new Error(`data/bhagavata/sync/${part}.json: ${what}`); };
+    const parts = t.parts || [{ src: t.src, bytes: t.bytes, duration: t.duration }];
+    if (parts.some((p) => !p.src?.startsWith(`https://archive.org/download/${t.item}/`) || !(p.bytes > 0) || !(p.duration > 0))) wrong("the recording's address, size or length is missing");
+    if (!(t.error <= 0.22)) wrong("the transcript is too far from the text");
+    const missing = t.missing || [];
+    const ids = ch.verses.map((vs) => vs.id);
+    for (const id of [...missing, ...Object.keys(t.verses), ...Object.keys(t.words)]) if (!ids.includes(id)) wrong(`there is no verse ${id}`);
+    let at = 0, last = 0;
+    for (const vs of ch.verses) {
+        const bounds = t.verses[vs.id], starts = t.words[vs.id];
+        if (missing.includes(vs.id)) { if (bounds || starts) wrong(`${vs.id} is both missing and timed`); continue; }
+        if (!bounds || !starts || starts.length !== chanted(vs).length) wrong(`${vs.id} does not have a time for every word`);
+        const p = t.part?.[vs.id] || 0;
+        if (p !== at) { if (p !== at + 1 || !parts[p]) wrong(`${vs.id} is in the wrong part`); at = p; last = 0; }
+        const times = [last, ...starts, bounds[1], parts[p].duration];
+        if (bounds[0] !== starts[0] || times.some((time, i) => !Number.isFinite(time) || (i && time < times[i - 1]))) wrong(`the times of ${vs.id} are out of order`);
+        last = bounds[1];
+    }
+    return { ...t, parts, missing };
+}
+
+/* A line with each of its words marked, for follow.js. Devanagari writes some words as one. */
+function timedWords(text, deva, next, esc) {
+    const groups = [];
+    for (const word of words(text)) {
+        const last = groups[groups.length - 1];
+        const open = deva && toDevanagari(word).endsWith("्");
+        if (deva && last && (last.open || /^[’‘']/.test(word))) Object.assign(last, { text: `${last.text} ${word}`, to: next.i, open });
+        else groups.push({ text: word, from: next.i, to: next.i, open });
+        next.i++;
+    }
+    const show = (g) => (deva ? toDevanagari(g.text) : g.text);
+    if (groups.map(show).join(" ") !== (deva ? toDevanagari(text) : words(text).join(" "))) throw new Error(`marking the words changed the Sanskrit: ${text}`);
+    return groups.map((g) => `<span class="chant-word" data-from="${g.from}" data-to="${g.to}">${esc(show(g))}</span>`).join(" ");
+}
+
 let books = null;
 /** The books, each with its chapters and, where made, the English and the anvaya. */
 export function loadBhagavata() {
@@ -51,16 +99,20 @@ export function loadBhagavata() {
 /* A verse's half-lines with their daṇḍas, in Devanagari or in IAST. */
 const sanskrit = (vs) => vs.l.map((l, i) => toDevanagari(l) + (i < vs.l.length - 1 ? " ।" : ` ॥ ${devNum(vs.v)} ॥`));
 const roman = (vs) => vs.l.map((l, i) => l + (i < vs.l.length - 1 ? " |" : " ||"));
+/* The same, with the words marked. */
+const sanskritTimed = (vs, next, esc) => vs.l.map((l, i) => timedWords(l, true, next, esc) + (i < vs.l.length - 1 ? " ।" : ` ॥ ${devNum(vs.v)} ॥`));
+const romanTimed = (vs, next, esc) => vs.l.map((l, i) => timedWords(l, false, next, esc) + (i < vs.l.length - 1 ? " |" : " ||"));
 
 export function bhagavataPages({ esc, seoLines, headerLines }) {
     const books = loadBhagavata();
     const audio = read("audio.json");
     const pages = {};
+    if (audio.byVerse.licenseurl !== PDM) throw new Error("data/bhagavata/audio.json: the recording that is timed must be marked public domain");
     const allNotes = bhagavataNotes();
     const allChapters = books.flatMap((bk) => bk.chapters.map((ch) => ({ b: bk.n, ch })));
     const total = allChapters.reduce((a, { ch }) => a + ch.verses.length, 0);
 
-    const page = (file, { title, description, body, bodyClass = "" }) => {
+    const page = (file, { title, description, body, bodyClass = "", follow = false }) => {
         const up = "../".repeat(file.split("/").length - 1);
         const ind = (lines, n) => lines.map((l) => " ".repeat(n) + l).join("\n");
         return [
@@ -74,6 +126,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
             `    <link rel="stylesheet" href="${up}site.css">`,
             ind(seoLines(file, title, description), 4),
             `    <script src="${up}reader.js" defer></script>`,
+            ...(follow ? [`    <script src="${up}follow.js" defer></script>`] : []),
             `</head>`,
             `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
             ind(headerLines(file, "bhagavata/index.html"), 4),
@@ -86,16 +139,40 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
 
     const enCredit = (up) => `English translated from GRETIL's Sanskrit by Claude, an AI model made by Anthropic, for this site; not checked by a scholar, and to be read with the Sanskrit. <a href="${up}attributions.html#bhagavata">About the translation</a>.`;
     const saCredit = `Sanskrit e-text from <a href="${GRETIL}">GRETIL</a>, data entry by Ulrich Stiehl; <a href="${CCNCSA}">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated.`;
-    const listen = (b, c, up) => {
-        const a = audio.chapters[`${b}.${c}`];
+    const listen = (b, ch, sync, up) => {
+        const c = ch.n, a = audio.chapters[`${b}.${c}`], by = audio.byVerse;
         if (!a) return "";
-        return `<details class="listen">
+        const whole = `<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
+<p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>`;
+        if (!sync) return `<details class="listen">
 <summary>Listen <span class="by">chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)})</span></summary>
-<audio controls preload="none" src="https://archive.org/download/${audio.item}/${a.file}"></audio>
-<p class="lic">Recording from the <a href="https://archive.org/details/${audio.item}">Internet Archive</a>, <a href="${audio.licenseurl}">${esc(audio.licence)}</a>, played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
+${whole}
+</details>`;
+        const length = clock(sync.parts.reduce((sum, p) => sum + p.duration, 0));
+        const players = sync.parts.map((p, i) => {
+            const player = (label) => `<audio controls preload="none" data-sync="${b}.${c}" aria-label="${label}" src="${esc(p.src)}"></audio>`;
+            if (sync.parts.length === 1) return player(`Chanted by ${esc(by.reader)}`);
+            const own = ch.verses.filter((vs) => sync.verses[vs.id] && (sync.part?.[vs.id] || 0) === i);
+            const label = `Part ${i + 1}, verses ${esc(own[0].v)}–${esc(own[own.length - 1].v)}`;
+            return `<p class="audio-hint">${label} (${clock(p.duration)})</p>\n${player(label)}`;
+        }).join("\n");
+        // verses the reader leaves out have no times; the page says which
+        const left = ch.verses.filter((vs) => sync.missing.includes(vs.id)).map((vs) => esc(vs.v));
+        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
+        return `<details class="listen">
+<summary>Listen <span class="by">to the whole chapter, or verse by verse</span></summary>
+<p>The chapter chanted in Sanskrit by ${esc(audio.reader)} (${esc(a.length)}).</p>
+${whole}
+<p class="audio-next">The chapter chanted in Sanskrit by ${esc(by.reader)} (${length}), with each word lit as it is chanted. Press a Sanskrit or transliterated word to hear from there to the end of its verse, or a verse's number to play on from it.</p>
+${players}
+<p class="audio-hint">The timings were made by a computer and are approximate.${gap}</p>
+<p class="audio-hint audio-status" aria-live="polite"></p>
+<p class="lic">Recording from the <a href="https://archive.org/details/${sync.item}">Internet Archive</a>. Its uploader marks it <a href="${by.licenseurl}">${esc(by.licence)}</a>, a claim that has not been independently verified. Played as published. <a href="${up}attributions.html#bhagavata">Attributions</a>.</p>
 </details>`;
     };
     const counts = books.map((bk) => bk.chapters.map((ch) => ch.verses.map((v) => `${v.id}:${v.v}`).join(" ")));
+
+    for (const f of fs.readdirSync(path.join(dataDir, "sync"))) if (!allChapters.some(({ b, ch }) => f === `${b}.${ch.n}.json`)) throw new Error(`data/bhagavata/sync/${f}: there is no such chapter`);
 
     /* ---- chapter pages ---- */
     allChapters.forEach(({ b, ch }, i) => {
@@ -106,12 +183,17 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         const nextA = next ? `<a class="next" rel="next" href="${href(next)}">${next.b}.${next.ch.n} →</a>` : `<span class="next"></span>`;
         const en = ch.en;
         const doubts = allNotes[`${b}.${c}`] || {};
+        const sync = loadSync(b, ch);
         const verses = ch.verses.map((vs) => {
             const t = en && en[vs.id];
-            const sp = vs.sp ? `<p class="speaker" lang="sa" data-show="sa">${esc(toDevanagari(vs.sp))}</p>\n<p class="speaker" lang="sa-Latn" data-show="iast">${esc(vs.sp)}</p>\n` : "";
-            const saLines = sanskrit(vs).map(esc).join("<br>");
-            const iaLines = roman(vs).map(esc).join("<br>");
-            return `<div class="bv${vs.prose ? " prose" : ""}" id="${vs.id}">
+            const starts = sync?.words[vs.id], sa = { i: 0 }, ia = { i: 0 };
+            const saSpeaker = vs.sp && (starts ? timedWords(vs.sp, true, sa, esc) : esc(toDevanagari(vs.sp)));
+            const iaSpeaker = vs.sp && (starts ? timedWords(vs.sp, false, ia, esc) : esc(vs.sp));
+            const sp = vs.sp ? `<p class="speaker" lang="sa" data-show="sa">${saSpeaker}</p>\n<p class="speaker" lang="sa-Latn" data-show="iast">${iaSpeaker}</p>\n` : "";
+            const saLines = (starts ? sanskritTimed(vs, sa, esc) : sanskrit(vs).map(esc)).join("<br>");
+            const iaLines = (starts ? romanTimed(vs, ia, esc) : roman(vs).map(esc)).join("<br>");
+            const times = !starts ? "" : ` data-times="${JSON.stringify(starts)}" data-end="${sync.verses[vs.id][1]}"${sync.part?.[vs.id] ? ` data-part="${sync.part[vs.id]}"` : ""}`;
+            return `<div class="bv${vs.prose ? " prose" : ""}" id="${vs.id}"${times}>
 <p class="bv-n"><a href="#${vs.id}">${b}.${c}.${esc(vs.v)}</a></p>
 <div class="bv-body">
 <div class="bv-sa">
@@ -153,7 +235,7 @@ ${readerBar({
 <article class="reader-main">
 <h1>Bhāgavata Purāṇa <span class="ref">${b}.${c}</span> <span class="ref-sa" lang="sa">${devNum(b)}.${devNum(c)}</span></h1>
 <p class="ch-sub">${ch.verses.length} verses.${en ? "" : " The English translation of this chapter has not been made yet."}</p>
-${listen(b, c, up)}
+${listen(b, ch, sync, up)}
 ${notes}
 <div class="bverses${en ? "" : " no-en"}">
 ${verses}
@@ -171,6 +253,7 @@ ${en ? `<p class="lic">${enCredit(up)}</p>` : ""}${ch.anvaya ? `
             description: `Bhāgavata Purāṇa, book ${b}, chapter ${c}: all ${ch.verses.length} verses in Sanskrit and transliteration${en ? ", with an English translation" : ""}, and the chapter chanted aloud.${firstEn ? ` “${firstEn.length > 120 ? firstEn.slice(0, 120).replace(/\s\S*$/, "") + "…" : firstEn}”` : ""}`,
             body,
             bodyClass: "reader-page",
+            follow: !!sync,
         });
     });
 
@@ -205,6 +288,7 @@ ${items}
 
     /* ---- the index ---- */
     {
+        const timed = fs.readdirSync(path.join(dataDir, "sync")).length;
         const cards = books.map((bk) => {
             const verses = bk.chapters.reduce((a, ch) => a + ch.verses.length, 0);
             const done = bk.chapters.filter((ch) => ch.en).length;
@@ -218,7 +302,7 @@ ${cards}
 </ol>
 <section class="intros" aria-labelledby="h-about">
 <h2 id="h-about">About this reader</h2>
-<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
+<p>The Sanskrit is GRETIL's e-text, which its editors mark as under revision: where it skips or repeats a verse number, the chapter says so. The English is a new translation made for this site by Claude, an AI model, verse by verse from that Sanskrit; it has not been checked by a scholar. The anvaya, a verse's words in prose order, each with its meaning, was made in the same way. The recording is Manda Kulkarni's chanting of every chapter. ${timed} of the chapters can also be followed word by word as Dr. M. V. R. Sharma chants them. The one public-domain English translation, Manmatha Nath Dutt's prose version of 1895–96, survives in scans of <a href="https://archive.org/details/in.ernet.dli.2015.272582">books 1 to 6</a> and of <a href="https://archive.org/details/india.history.resource.40625">books 7 to 9 and part of 10</a>. A Sanskrit commentary with a licence that allows it here has not been found yet. See <a href="../attributions.html#bhagavata">Attributions</a> for all of it.</p>
 </section>
 </main>`;
         pages["bhagavata/index.html"] = page("bhagavata/index.html", {
