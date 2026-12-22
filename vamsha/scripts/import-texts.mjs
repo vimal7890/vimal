@@ -120,7 +120,8 @@ const PRE = {
     // Kangle's section codes as mistyped: KAZU2.24.17, KAZO2.22.08, KA01.20.02
     artha: (b) => b.replace(/KA(?:[ZK])?[OUYu]?(\d\d?\.\d+\.\d+[a-z]*\/)/g, (m, r) => `KAZ${/^\d\./.test(r) ? "0" : ""}${r}`)
         .replace(/(^|[\n>/])\s*(?:KAZ)?(0\d|1[0-5])(\d\d)(\d\d)([a-z]{0,2})\//gm, (m, a, x, y, z, e) => `${a}\nKAZ${x}.${+y}.${z}${e}/`),
-    kama: (b) => b.replace(/(\.)\s*(\d\.\d+\.\d+[vc]?\d?\s)/g, "$1\n$2"), // sūtras run on in one line
+    kama: (b) => b.replace(/(\.)\s*(\d\.\d+\.\d+[vc]?\d?\s)/g, "$1\n$2") // sūtras run on in one line
+        .replace(/7\.1\.1 caṇḍa-vegāṃ[\s\S]*$/, (m) => m.replace(/(^|[\n>])7\.1\.(?=\d)/g, (x, a) => `${a}7.2.`)), // the last chapter is numbered as the one before it
 };
 
 /* The body as lines, each with where it stands: inside <lg>/<l> or in a plain <p>. */

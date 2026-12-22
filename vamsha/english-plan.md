@@ -30,14 +30,13 @@ Pañcarātra (Vijnanananda), Manu, Gautama and Baudhāyana (Bühler), Viṣṇu 
 Brahmabindu and Kaivalya (Mahadeva Sastri), Nādabindu and Garbha (Aiyar), Nirukta 1–12 (Sarup),
 Kauṣītaki Brāhmaṇa (Keith), Agni and Garuḍa book 1 (Dutt), Meghadūta (Ryder), Kumārasambhava 1–7 (Griffith), Mīmāṃsā Sūtra 1–3 (Jha),
 Vivekacūḍāmaṇi (Madhavananda, 1921), Raghuvaṃśa, Kirātārjunīya 1–3 and Ṛtusaṃhāra (Kale), Matsya Purāṇa
-("a Taluqdar of Oudh", 1916–17: anonymous, so free in the US, the UK since 1988, and India); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
+("a Taluqdar of Oudh", 1916–17: anonymous, so free in the US, the UK since 1988, and India), Kāma Sūtra (Burton, 1883); and before them the Gītā (Besant; A. K. Aruna's beside it since 21
 December 2026), the Upaniṣads and the Bhāgavata.
 
 ## A translation exists: match it to our verses
 
 | Work | Translation | Notes |
 | --- | --- | --- |
-| Kāma Sūtra | R. Burton, 1883, PD | a free paraphrase: better translated afresh |
 | Mīmāṃsā Sūtra, books 4–12 | M. L. Sandal, 1923–25 | PD (US); no date of death found |
 | Haṭhayogapradīpikā | Pancham Sinh, 1914–15 | PD (US); no date of death found |
 | Pañcaviṃśa Brāhmaṇa | W. Caland, 1931 | PD in Europe; in the United States from 1 January 2027 |
