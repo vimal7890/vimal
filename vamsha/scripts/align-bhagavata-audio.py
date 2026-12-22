@@ -272,6 +272,32 @@ def heard_share(verse, timing, recognized, char_times):
     return 1 - edit_distance(heard, expected) / max(len(heard), len(expected), 1)
 
 
+def extra_speech(verse, timing, recognized, char_times):
+    """Stretches of time inside a verse's bounds where the reader chants something else.
+
+    Now and then the recording has a verse the text does not, or a verse twice.
+    """
+    all_words = chapter_words({"verses": [verse]})[0]
+    speaker = len(words(verse.get("sp", "")))
+    expected = "".join(clean(devanagari(word)).replace(" ", "") for word in all_words[speaker:])
+    low = bisect.bisect_left(char_times, timing["starts"][speaker] - 0.05)
+    high = bisect.bisect_left(char_times, timing["end"])
+    heard = recognized[low:high]
+    if len(heard) < len(expected) + 10:
+        return []
+    first, match_error = find_subsequence(expected, heard)
+    after, _ = find_subsequence(expected[::-1], heard[::-1])
+    last = len(heard) - after
+    if match_error > 0.35 or last <= first:
+        return []
+    found = []
+    if first >= 10:
+        found.append((char_times[low] - 0.05, char_times[low + first] - 0.1))
+    if len(heard) - last >= 10:
+        found.append((char_times[low + last] - 0.05, timing["end"]))
+    return found
+
+
 def find_first_verse(verse, recognized, char_frames, frame_seconds):
     """The frame to start from: the first verse, with or without its speaker line."""
     best = None
@@ -303,8 +329,6 @@ def align_verses(chapter, log_probs, frame_seconds, tokenizer, recognized, char_
     crop_frame = find_first_verse(chapter["verses"][0], recognized, char_frames, frame_seconds)
     crop_seconds = crop_frame * frame_seconds
     cropped = log_probs[crop_frame:]
-    recognized_after_start, _ = ctc_text(cropped, tokenizer)
-    cer = edit_distance(expected, recognized_after_start) / max(1, len(expected))
 
     word_ids = [
         [tokenizer.text_to_ids(clean(word)) for word in verse]
@@ -358,7 +382,7 @@ def align_verses(chapter, log_probs, frame_seconds, tokenizer, recognized, char_
         result[chapter["verses"][index]["id"]]["end"] = round(end, 2)
     if any(boundaries[i][0] >= boundaries[i + 1][0] for i in range(len(boundaries) - 1)):
         raise ValueError("verse starts are not strictly increasing")
-    return result, crop_seconds, cer
+    return result, crop_seconds, expected
 
 
 def align_chapter(model, item, filename, chapter, work_dir):
@@ -372,7 +396,6 @@ def align_chapter(model, item, filename, chapter, work_dir):
     tokenizer = model.tokenizer.tokenizers_dict["sa"]
 
     recognized, char_frames = ctc_text(log_probs, tokenizer)
-    char_times = [frame * frame_seconds for frame in char_frames]
 
     # The reader closes with "iti śrīmad-bhāgavate mahāpurāṇe ..."; stop before it,
     # or the last verse is stretched over words that are not its own.
@@ -382,13 +405,28 @@ def align_chapter(model, item, filename, chapter, work_dir):
     if match_error <= 0.30:
         end_frame = max(1, char_frames[tail + position] - math.ceil(0.08 / frame_seconds))
 
-    # Leave out, one at a time, any verse the reader does not recite, and align again.
-    verses, missing = list(chapter["verses"]), []
+    # Silence speech that is not in the text, and leave out, one at a time, any verse
+    # the reader does not recite; align again after each change.
+    verses, missing, silenced = list(chapter["verses"]), [], 0
     while True:
-        result, crop_seconds, cer = align_verses(
+        char_times = [frame * frame_seconds for frame in char_frames]
+        result, crop_seconds, expected = align_verses(
             {**chapter, "verses": verses}, log_probs[:end_frame], frame_seconds,
             tokenizer, recognized, char_frames, end_frame * frame_seconds,
         )
+        extras = [
+            stretch for verse in verses
+            for stretch in extra_speech(verse, result[verse["id"]], recognized, char_times)
+        ]
+        if extras and silenced < 10:
+            silenced += 1
+            log_probs = log_probs.clone()
+            for start, stop in extras:
+                stretch = slice(max(0, round(start / frame_seconds)), round(stop / frame_seconds))
+                log_probs[stretch] = -20.0
+                log_probs[stretch, 0] = 0.0
+            recognized, char_frames = ctc_text(log_probs, tokenizer)
+            continue
         heard, worst = min(
             (heard_share(verse, result[verse["id"]], recognized, char_times), index)
             for index, verse in enumerate(verses)
@@ -398,6 +436,9 @@ def align_chapter(model, item, filename, chapter, work_dir):
         missing.append(verses.pop(worst)["id"])
         if len(missing) > max(2, len(chapter["verses"]) // 10):
             raise ValueError(f"too many verses are not heard: {', '.join(missing)}")
+    start_frame = round(crop_seconds / frame_seconds)
+    transcript, _ = ctc_text(log_probs[start_frame:end_frame], tokenizer)
+    cer = edit_distance(expected, transcript) / max(1, len(expected))
     if cer > 0.22:
         raise ValueError(f"transcript error {cer:.1%} exceeds 22%")
     missing = [verse["id"] for verse in chapter["verses"] if verse["id"] in missing]

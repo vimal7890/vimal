@@ -103,7 +103,7 @@ export function bhagavataPages({ esc, seoLines, headerLines }) {
         const length = clock(parts.reduce((sum, part) => sum + part.duration, 0));
         // Verses the reader leaves out have no timings; the page says which.
         const left = ch.verses.filter((vs) => (timed.missing || []).includes(vs.id)).map((vs) => esc(vs.v));
-        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted in this recording.`;
+        const gap = !left.length ? "" : ` ${left.length > 1 ? `Verses ${left.slice(0, -1).join(", ")} and ${left[left.length - 1]} are` : `Verse ${left[0]} is`} not chanted, or not in full, in this recording.`;
         const players = parts.map((part, i) => {
             const src = `https://archive.org/download/${encodeURIComponent(timed.item)}/${part.file.split("/").map(encodeURIComponent).join("/")}`;
             if (parts.length === 1) return `<audio controls preload="none" data-verse-audio src="${src}"></audio>`;
