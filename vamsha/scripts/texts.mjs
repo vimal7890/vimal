@@ -142,7 +142,7 @@ export function textsPages({ esc, seoLines, headerLines }) {
             const verses = englishRuns(c.verses.map((v) => v.id), english, `${w.en} ${c.ref}`).map(({ from, to, en }) => {
                 const run = c.verses.slice(from, to + 1), [v] = run, one = run.length === 1;
                 const n = one ? vRef(w, c, v) : `${vRef(w, c, v)}–${run[run.length - 1].v}`;
-                return `<div class="bv${w.unit ? " prose" : ""}"${one ? ` id="${v.id}"` : ""}><p class="bv-n"><a href="#${v.id}">${esc(n)}</a></p><div class="bv-body"><div class="bv-sa">${one ? both(v) : run.map((x) => `<div class="bv-part" id="${x.id}" data-n="${esc(vRef(w, c, x))}">${both(x)}</div>`).join("")}</div>${en ? `<div class="bv-en" data-show="en"><p>${esc(en)}</p></div>` : ""}</div>${anvaya ? run.map((x) => `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[x.id], esc)}</div>`).join("") : ""}</div>`;
+                return `<div class="bv${w.unit ? " prose" : ""}"${one ? ` id="${v.id}"` : ""}><p class="bv-n"><a href="#${v.id}">${esc(n)}</a></p><div class="bv-body"><div class="bv-sa">${one ? both(v) : run.map((x) => `<div class="bv-part" id="${x.id}" data-n="${esc(vRef(w, c, x))}">${both(x)}</div>`).join("")}</div>${en ? `<div class="bv-en" data-show="en"><p>${esc(en).replace(/\n/g, "<br>")}</p></div>` : ""}</div>${anvaya ? run.map((x) => `<div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p>${anvayaHtml(anvaya[x.id], esc)}</div>`).join("") : ""}</div>`;
             }).join("\n");
             const title = w.single ? w.en : `${w.en} ${chRef(w, c)}`;
             const what = w.single ? "" : `${chLabel(w, c)}: `;
