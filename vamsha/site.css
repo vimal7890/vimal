@@ -2368,6 +2368,21 @@ html:has(.search-dialog[open]) {
 }
 
 .tx-index .chapter-list,
+.fixes {
+    padding: 0;
+    list-style: none;
+    line-height: 1.7;
+}
+
+.fixes del {
+    margin-left: 0.4em;
+    color: var(--muted);
+}
+
+.fixes ins {
+    text-decoration: none;
+}
+
 .tx-part + .verse-list {
     margin-top: 12px;
 }

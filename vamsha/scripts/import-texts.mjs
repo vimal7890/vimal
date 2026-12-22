@@ -24,7 +24,8 @@
  * (12, 31, 14) is mended; a line without a number goes with the verse after it, and a
  * whole verse without one stands unnumbered; a number that repeats keeps both
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
- * so in `notes`, which the page shows. What the file sets outside its verses
+ * so in `notes`, which the page shows. Slips put right from a printed edition stand
+ * line by line in data/texts/fixes/<key>.json, with what the file has. What the file sets outside its verses
  * (headings, colophons, variants) is left out, and counted in the report. */
 import fs from "node:fs";
 import path from "node:path";
@@ -271,6 +272,9 @@ for (const w of works) {
     const units = MODES[w.mode](xml, w, rep);
     const fixed = new Set();
     const fix = (s) => { for (const [a, b] of w.fix || []) if (s.includes(a)) { fixed.add(a); s = s.replace(a, b); } return s; }; // single slips, named in the catalogue
+    const fixes = path.join(out, "fixes", `${w.key}.json`);
+    const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
+    for (const r of print?.twice || []) { const i = units.findIndex((u) => u.ref === r), k = units.findIndex((u, x) => x > i && u.ref === r); if (k > 0) units.splice(k, 1); else { console.error(`${w.key}: ${r} is not twice in the file`); failed = true; } }
     for (const u of units) {
         const n = nums(u.ref ?? "0");
         const depth = w.deep?.[n[0]] ?? w.depth ?? 1;
@@ -284,8 +288,14 @@ for (const w of works) {
         if (w.split) u.l = u.l.flatMap((s) => s.split(new RegExp(w.split)).map(line).filter(Boolean));
         if (depth === 0) u.ch = "1";
         u.l = u.l.map((s) => line(polish(fix(s)))).filter(Boolean);
+        if (print?.lines[u.ref] && !met.has(u.ref)) {
+            met.add(u.ref);
+            for (const [a, b] of print.lines[u.ref]) { const k = u.l.indexOf(a); if (k < 0) { console.error(`${w.key} ${u.ref}: "${a}" is no longer in the file`); failed = true; } else u.l[k] = b; }
+        }
+        if (print?.numbers?.[u.ref]) u.v = nums(print.numbers[u.ref]).slice(depth).join(".");
         if (u.ref === null) { u.v = ""; u.next = true; }
     }
+    for (const r of Object.keys(print?.lines || {})) if (!met.has(r)) { console.error(`${w.key}: there is no ${r} in the file`); failed = true; }
     for (const [a] of w.fix || []) if (!fixed.has(a)) { console.error(`${w.key}: the slip "${a}" is no longer in the file`); failed = true; }
     // an opening verse (Mang.1) goes with the chapter that follows it
     for (let i = units.length - 1; i >= 0; i--) if (units[i].mang || units[i].next) units[i].ch = (units[i + 1] || units.slice(0, i).reverse().find((x) => x.ref !== null)).ch;

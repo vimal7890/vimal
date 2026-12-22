@@ -45,6 +45,11 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.evaluate(() => document.activeElement.blur());
     await p.keyboard.press('ArrowRight'); await p.waitForURL(/manusmriti\/9\.html/);
     ok('the right arrow goes to the next chapter', true);
+    await p.goto(V + 'texts/raghuvamsha/2.html');
+    const rv = await p.evaluate(() => ({ v: document.getElementById('v27').innerText, to: document.querySelector('.bhp-credits a[href$="corrections.html"]')?.getAttribute('href') }));
+    ok('the Raghuvaṃśa has the lines put right from print, and says so', /duṣpradharṣā/.test(rv.v) && /not assailable even in thought/.test(rv.v) && !!rv.to, JSON.stringify(rv).slice(0, 300));
+    await p.goto(V + 'texts/raghuvamsha/corrections.html');
+    ok('each correction is listed by its verse', await p.evaluate(() => { const li = [...document.querySelectorAll('.fixes li')]; return li.length > 500 && li.every((x) => x.querySelector('a[href*="#v"]') && x.querySelector('del') && x.querySelector('ins')); }));
     await p.goto(V + 'texts/vishnu-purana/5-2.html');
     const vp = await p.evaluate(() => { const part = document.getElementById('v15'), run = part.closest('.bv'); return { parts: run.querySelectorAll('.bv-part').length, en: run.querySelectorAll('.bv-en').length, credit: document.querySelector('.bhp-credits').innerText, menu: [...document.querySelectorAll('.jump option')].map((o) => o.value) }; });
     ok('a passage of English over several verses stands beside all of them, each still in the menu', vp.parts === 8 && vp.en === 1 && /Dutt/.test(vp.credit) && ['v13', 'v15', 'v18'].every((x) => vp.menu.includes(x)), JSON.stringify(vp).slice(0, 300));
