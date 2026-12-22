@@ -16,7 +16,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ];
     for (const [f, ids, en, begins, by] of texts) {
         await p.goto(V + `${f}.html`);
-        const r = await p.evaluate(() => ({ ids: [...document.querySelectorAll('.bv[id^="v"], .bv-part')].map((x) => x.id), en: [...document.querySelectorAll('.bv-en')].map((x) => x.innerText.trim()), menu: document.querySelector('.jump select').length, credit: document.querySelector('.bhp-credits').innerText }));
+        const r = await p.evaluate(() => ({ ids: [...document.querySelectorAll('.bv[id^="v"], .bv-part')].map((x) => x.id), en: [...document.querySelectorAll('.bv-en')].map((x) => x.textContent.trim()), menu: document.querySelector('.jump select').length, credit: document.querySelector('.bhp-credits').textContent }));
         ok(`${f}: every verse is there once, in order`, r.ids.join() === ids.join(), `${r.ids.length} of ${ids.length}`);
         ok(`${f}: every passage of English is there`, r.en.length === en.length && begins.test(r.en[0]) && r.en.every(Boolean), `${r.en.length} of ${en.length}`);
         ok(`${f}: the verse menu has every verse, and the translator is named`, r.menu === ids.length + 1 && by.test(r.credit), String(r.menu));
@@ -26,7 +26,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const shared = await p.evaluate(() => document.querySelectorAll('.bv-part')[1].id);
     await p.selectOption('.jump select', shared);
     ok('the menu goes to a verse that shares its English', await p.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); return location.hash === '#' + id && r.top >= 0 && r.top < innerHeight; }, shared), shared);
-    ok('and its English is beside it', await p.evaluate((id) => !!document.getElementById(id).closest('.bv').querySelector('.bv-en p').textContent, shared));
+    ok('and its English is beside it', await p.evaluate((id) => !!document.getElementById(id).closest('.bv').twin.querySelector('.bv-en p').textContent, shared));
     await choose(p, 'en', false);
     ok('the English can be hidden', await p.evaluate(() => getComputedStyle(document.querySelector('.bv-en')).display === 'none'));
     await choose(p, 'en');

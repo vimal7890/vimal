@@ -32,6 +32,7 @@ import { harivamshaPages, harivamshaSearchRows } from "./harivamsha.mjs";
 import { checkLayers } from "./layers.mjs";
 import { upanisadPages, upanisadSearchRows } from "./upanisad.mjs";
 import { textsPages, textsCredits, textsSearchRows } from "./texts.mjs";
+import { asBooks, DOORS, LIBRARY, SHELF, shelves } from "./book.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -559,6 +560,10 @@ for (const [id, l] of Object.entries(lives)) {
 }
 
 const generated = {
+    "index.html": {
+        shelf: LIBRARY ? SHELF : [],
+        library: LIBRARY ? shelves(esc) : DOORS,
+    },
     "family-trees.html": { trees: treesHTML() },
     "attributions.html": { texts: textsCredits({ esc }), notes: notesIndex(esc, COMMENTARIES) },
 };
@@ -590,17 +595,17 @@ function writePages(made) {
         if (!checkMode) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, html, "utf8"); }
     }
 }
-const gita = gitaPages({ esc, seoLines, headerLines, siteUrl: SITE_URL });
+const gita = asBooks(gitaPages({ esc, seoLines, headerLines, siteUrl: SITE_URL }));
 writePages(gita);
-const bhagavata = bhagavataPages({ esc, seoLines, headerLines });
+const bhagavata = asBooks(bhagavataPages({ esc, seoLines, headerLines }));
 writePages(bhagavata);
-const ramayana = ramayanaPages({ esc, seoLines, headerLines });
+const ramayana = asBooks(ramayanaPages({ esc, seoLines, headerLines }));
 writePages(ramayana);
-const rigveda = rigvedaPages({ esc, seoLines, headerLines });
+const rigveda = asBooks(rigvedaPages({ esc, seoLines, headerLines }));
 writePages(rigveda);
-const harivamsha = harivamshaPages({ esc, seoLines, headerLines });
+const harivamsha = asBooks(harivamshaPages({ esc, seoLines, headerLines }));
 writePages(harivamsha);
-const upanisad = upanisadPages({ esc, seoLines, headerLines });
+const upanisad = asBooks(upanisadPages({ esc, seoLines, headerLines }));
 writePages(upanisad);
 const texts = textsPages({ esc, seoLines, headerLines });
 writePages(texts);

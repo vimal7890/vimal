@@ -75,7 +75,9 @@ for him.
   `vamsha/english-plan.md`), the Ṛgveda reader
   (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
   accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`,
-  its verse chanted word by word). A site of its own, served at /vamsha/: it
+  its verse chanted word by word). Its home page is a shelf of fourteen books which
+  open and are read page by page (the visual library, 22 December 2026; one switch in
+  `vamsha/scripts/book.mjs` turns it off). A site of its own, served at /vamsha/: it
   has its own build (`node vamsha/scripts/build.mjs`, which reads
   `vamsha/data/*.json`), styles, header and sitemap, and the root build does
   not touch it (it only stamps pages in the root). Its My Work card opens it in

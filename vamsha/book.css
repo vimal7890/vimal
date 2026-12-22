@@ -1,0 +1,591 @@
+/* The visual library: the bookcase on the home page, and the books that open from it.
+   Laid over site.css by scripts/book.mjs. Everything is drawn here, with no pictures,
+   so there is nothing to wait for. book.js does the paging. */
+
+/* ---- Turning from page to page ---------------------------------------------
+   The browser takes a picture of the page before and the page after, and these turn it
+   about the spine. The same rules serve inside a chapter and from one chapter's file to
+   the next. A browser without view transitions changes the page at once. */
+@view-transition {
+    navigation: auto;
+}
+
+.book .pg-l { view-transition-name: page-l; }
+.book .pg-r { view-transition-name: page-r; }
+.book[data-turn="next"],
+.book[data-turn="prev"] { view-transition-name: none; }
+
+.book::view-transition-old(page-l),
+.book::view-transition-new(page-l),
+.book::view-transition-old(page-r),
+.book::view-transition-new(page-r) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+.book::view-transition-group(page-l),
+.book::view-transition-group(page-r) { animation-duration: 0.5s; }
+
+@media (min-width: 860px) and (min-height: 440px) {
+    .book[data-turn="next"]::view-transition-old(page-r) { z-index: 1; transform-origin: left; animation: lift-r 0.24s ease-in both; }
+    .book[data-turn="next"]::view-transition-new(page-l) { transform-origin: right; animation: lay-l 0.26s 0.24s ease-out both; }
+    .book[data-turn="prev"]::view-transition-old(page-l) { z-index: 1; transform-origin: right; animation: lift-l 0.24s ease-in both; }
+    .book[data-turn="prev"]::view-transition-new(page-r) { transform-origin: left; animation: lay-r 0.26s 0.24s ease-out both; }
+}
+
+@media (max-width: 859.98px), (max-height: 439.98px) {
+    .book[data-turn="next"]::view-transition-old(page-r) { z-index: 1; transform-origin: left; animation: lift-r 0.32s ease-in both; }
+    .book[data-turn="prev"]::view-transition-new(page-r) { transform-origin: left; animation: lay-r 0.32s ease-out both; }
+}
+
+@keyframes lift-r { to { transform: perspective(1800px) rotateY(-90deg); filter: brightness(0.8); } }
+@keyframes lay-l { from { transform: perspective(1800px) rotateY(90deg); filter: brightness(0.8); } }
+@keyframes lift-l { to { transform: perspective(1800px) rotateY(90deg); filter: brightness(0.8); } }
+@keyframes lay-r { from { transform: perspective(1800px) rotateY(-90deg); filter: brightness(0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+}
+
+/* ---- The bookcase, on the home page --------------------------------------------- */
+
+.case {
+    --u: 1.16px;                 /* one unit of a spine's width */
+    --row: 372px;                /* one shelf, plank and all */
+    --plank: 18px;
+    width: fit-content;
+    max-width: 100%;
+    margin: clamp(18px, 4vw, 34px) auto 0;
+    padding: 14px 14px 0;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(90deg, #4a2d15, #6b4423 12px, #6b4423 calc(100% - 12px), #4a2d15);
+    box-shadow: 0 18px 30px -16px rgba(50, 30, 10, 0.7);
+}
+
+.shelf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 0;
+    padding: 0 12px;
+    list-style: none;
+    /* each row of books has its own back, shadow and plank */
+    background:
+        linear-gradient(transparent calc(var(--row) - var(--plank)), #8d5f35 calc(var(--row) - var(--plank)), #774c27 calc(var(--row) - 5px), #4f3017 calc(var(--row) - 4px)) 0 0 / 100% var(--row),
+        linear-gradient(rgba(0, 0, 0, 0.5), transparent 60px) 0 0 / 100% var(--row),
+        #3a2412;
+}
+
+.shelf li {
+    display: flex;
+    align-items: flex-end;
+    height: var(--row);
+    padding-bottom: var(--plank);
+    perspective: 900px;
+}
+
+.shelf li:hover, .shelf li:focus-within { z-index: 1; }
+
+.spine {
+    position: relative;
+    display: block;
+    width: calc(var(--w) * var(--u));
+    --tall: calc((var(--row) - var(--plank) - 34px) * var(--h) / 100);
+    --fit: calc(var(--tall) * 0.82 / (var(--n) * 0.48)); /* the title, of --n letters, between the bands */
+    height: var(--tall);
+    color: #f0d58c;
+    text-decoration: none;
+    transform-style: preserve-3d;
+    transition: transform 0.28s ease;
+}
+
+.spine .back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 12% 0;
+    border-radius: 3px 3px 1px 1px;
+    /* rounded cloth, with raised gold bands at the head and the foot */
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.16) 28%, rgba(255, 255, 255, 0.05) 60%, rgba(0, 0, 0, 0.45)),
+        linear-gradient(transparent 5%, #cfa24a 5% 5.7%, transparent 5.7% 7.3%, #cfa24a 7.3% 8%, transparent 8% 92%, #cfa24a 92% 92.7%, transparent 92.7% 94.3%, #cfa24a 94.3% 95%, transparent 95%),
+        var(--cloth);
+    writing-mode: vertical-rl;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    flex-direction: column;
+}
+
+.spine .en { font-family: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', Georgia, serif; font-size: min(clamp(0.8rem, calc(var(--w) * 0.21px + 0.42rem), 1.5rem), var(--fit)); }
+.spine .sa { font-size: clamp(0.76rem, calc(var(--w) * 0.19px + 0.32rem), 1.4rem); opacity: 0.85; }
+
+/* the front cover, end on until the book is turned to you */
+.spine .front {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 170px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 14px), var(--cloth);
+    box-shadow: inset 0 0 0 9px var(--cloth), inset 0 0 0 10px #cfa24a;
+    transform: rotateY(90deg);
+    transform-origin: left;
+    backface-visibility: hidden;
+}
+
+.spine:hover, .spine:focus-visible { color: #f7e3a8; }
+
+@media (hover: hover) {
+    .spine:hover { transform: translateY(-10px) translateZ(46px) rotateY(-24deg); }
+}
+
+.spine:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; transform: translateY(-10px); }
+
+.label { min-height: 3.2em; margin: 16px auto 0; color: var(--muted); text-align: center; }
+.label b { color: var(--ink-strong); font-weight: 400; font-size: 1.15em; }
+
+/* the book that has been taken down, opening */
+.taken {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: #e9e2d2;
+    perspective: 1800px;
+    animation: dim 0.25s ease both;
+}
+
+.taken-book {
+    position: relative;
+    width: min(38vw, 420px, 56vh);
+    aspect-ratio: 0.72;
+    border-radius: 2px 5px 5px 2px;
+    background: linear-gradient(90deg, rgba(90, 65, 20, 0.25), transparent 40px), #fdf9ee;
+    box-shadow: 6px 0 0 -1px #d8ccb0, 9px 3px 0 1px var(--cloth), 0 20px 40px -12px rgba(50, 30, 10, 0.6);
+    transform-style: preserve-3d;
+    animation: open-book 0.75s ease-in-out both;
+}
+
+.taken-cover {
+    position: absolute;
+    inset: -3px -10px -3px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12%;
+    border-radius: 2px 6px 6px 2px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.1) 16px, transparent 30px), var(--cloth);
+    box-shadow: inset 0 0 0 14px var(--cloth), inset 0 0 0 15px #cfa24a, inset 0 0 0 18px var(--cloth), inset 0 0 0 19px #cfa24a;
+    color: #f0d58c;
+    font-family: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', Georgia, serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+    line-height: 1.3;
+    text-align: center;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    animation: open-cover 0.75s ease-in-out both;
+}
+
+.taken-cover span { backface-visibility: hidden; }
+
+/* its lining, seen as it opens */
+.taken-cover::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 5px 2px 2px 5px;
+    background: linear-gradient(to left, rgba(90, 65, 20, 0.25), transparent 40px), #fdf9ee;
+    transform: rotateY(180deg) translateZ(1px);
+    backface-visibility: hidden;
+}
+
+@keyframes dim { from { opacity: 0; } }
+@keyframes open-book { from { transform: translateX(0) scale(0.72); } to { transform: translateX(50%) scale(1); } }
+@keyframes open-cover { 0%, 22% { transform: rotateY(0); } 100% { transform: rotateY(-176deg); } }
+
+@media (max-width: 700px) {
+    .case { --u: 1px; --row: 226px; --plank: 13px; margin-top: 16px; padding: 8px 8px 0; }
+    .shelf { padding: 0 4px; }
+    .spine { --tall: calc((var(--row) - var(--plank) - 18px) * var(--h) / 100); }
+    .spine .en { font-size: min(clamp(0.78rem, calc(var(--w) * 0.16px + 0.42rem), 1.2rem), var(--fit)); }
+    .spine .sa { font-size: clamp(0.76rem, calc(var(--w) * 0.12px + 0.4rem), 1.1rem); }
+    .taken-book { width: min(74vw, 50vh); animation-name: open-near; }
+    @keyframes open-near { from { transform: scale(0.72); } to { transform: scale(1.12); } }
+}
+
+@media (hover: none) { .label { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
+
+/* ---- A page of a book -------------------------------------------------------- */
+
+.book {
+    /* the reader's own serif: at once, and with every letter the transliteration needs */
+    --font: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', Georgia, serif;
+    --bg: #e9e2d2;
+    --paper: #fdf9ee;
+    --edge: #d8ccb0;
+    --rubric: #8f1f17;        /* the red of the scribes' headings and verse numbers */
+    --muted: #665c4b;
+    --bar: 46px;
+    --foot: 0px;
+    --side: 52px;
+    --stage: calc(100dvh - var(--bar) - var(--foot));
+    background: var(--bg);
+}
+
+.book body {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.book .page {
+    padding: 0;
+}
+
+/* One line above the book: whose library, which book, what to show. */
+.book .top {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--bar);
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+}
+
+.book .top .brand,
+.book .top .brand-en {
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.book .top .brand { text-decoration: underline; }
+.book .top .menu { margin: 0; padding: 0; border: 0; }
+.book .top .menu > ul { display: block; margin: 0; }
+.book .top .menu > ul > li:not(.menu-search) { display: none; }
+.book .top .menu-search { position: static; margin: 0; }
+
+.book .reader-bar {
+    position: absolute;
+    top: 0;
+    right: 52px;
+    left: 118px;
+    z-index: 5;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: var(--bar);
+}
+
+.book .crumbs { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book .crumbs::before { content: '› '; }
+.book .reader-tools { align-items: center; gap: 22px; font-size: 0.95rem; }
+.book .jump label, .book .jump select { font-size: 0.95rem; }
+
+.book .listen { margin: 0; padding: 0; border: 0; background: none; }
+.book section.listen { border: 0; }
+.book .listen summary { padding-right: 18px; border-bottom: 1px solid var(--line); background: var(--arrow) no-repeat right 4px top 45%; list-style: none; }
+.book .listen summary::-webkit-details-marker { display: none; }
+.book .reader-tools .listen summary .by { display: none; }
+
+.book .stop {
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--rubric);
+    background: none;
+    color: var(--rubric);
+    font: inherit;
+    cursor: pointer;
+}
+
+.book .show-form { max-height: calc(var(--stage) - 10px); overflow: auto; font-size: 0.95rem; }
+
+/* The stage, and the book on it: two pages in their boards. */
+.book .stage {
+    position: absolute;
+    inset: var(--bar) 0 var(--foot);
+    display: grid;
+    place-items: center;
+    touch-action: pan-y pinch-zoom;
+}
+
+.book .reader-main { display: none; }
+.book .stage .flow .reader-main { display: block; }
+
+.boards {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* a page is never wider than is comfortable to read, nor squatter than a page */
+    width: min(100vw - 2 * var(--side), 1300px, (var(--stage) - 26px) * 1.72);
+    height: min(var(--stage) - 26px, 980px);
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: var(--cloth, #6f2418);
+    box-shadow: 0 1px 2px rgba(60, 40, 10, 0.5), 0 14px 34px -10px rgba(60, 40, 10, 0.55);
+}
+
+.pg {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    padding: 14px 30px 10px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* the leaves under each page: more on the left the further you have read */
+.pg-l {
+    padding-left: 26px;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(to left, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper);
+    box-shadow: calc(var(--read, 0.5) * -6px - 1px) 0 0 var(--edge), inset 1px 0 0 rgba(90, 65, 20, 0.12);
+}
+
+.pg-r {
+    padding-right: 26px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(to right, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper);
+    box-shadow: calc((1 - var(--read, 0.5)) * 6px + 1px) 0 0 var(--edge), inset -1px 0 0 rgba(90, 65, 20, 0.12);
+}
+
+.rh, .fo {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.rh { min-height: 1.4em; margin-bottom: 10px; overflow: hidden; font-style: italic; text-overflow: ellipsis; white-space: nowrap; }
+.fo { min-height: 1.4em; margin-top: 6px; }
+
+/* the window a page is, and the text that moves behind it */
+.win {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.flow {
+    width: var(--cw);
+    height: var(--ch);
+    column-width: var(--cw);
+    column-gap: 40px;
+    column-fill: auto;
+    orphans: 2;
+    widows: 2;
+}
+
+.flow[hidden] { position: absolute; top: 0; left: 0; pointer-events: none; }
+.pager { display: none; }
+.flow.measure { height: auto; column-width: auto; columns: auto; }
+
+.turn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--side);
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.turn::before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 13px;
+    margin: auto;
+    border: solid var(--muted);
+    border-width: 0 0 1.5px 1.5px;
+    transform: rotate(45deg);
+}
+
+.turn.next::before { transform: rotate(-135deg); }
+.turn.prev { left: 0; }
+.turn.next { right: 0; }
+.turn:hover::before { border-color: var(--rubric); }
+.turn:disabled { visibility: hidden; }
+.stage .leaf { display: none; }
+
+/* until the text is set, blank paper; it comes with the first paint after */
+.book:not(.set) main > :not(.stage):not(.reader-bar) { visibility: hidden; }
+
+/* ---- The text ------------------------------------------------------------------ */
+
+.flow { font-size: 1.06rem; line-height: 1.55; overflow-wrap: anywhere; }
+.flow h1 { font-size: 1.7rem; }
+.flow .ref-sa, .flow .name-sa { margin: 0; color: var(--muted); }
+
+.ch-head { padding: 4px 0 16px; text-align: center; }
+.flow .ch-head h1 { font-size: 1.5rem; }
+.flow .ch-sub, .flow .ch-notes { margin: 0; font-size: 0.92rem; font-style: italic; }
+.flow .ch-notes { margin-top: 6px; }
+
+.flow .bv {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding: 5px 0 11px 34px;
+    border-radius: 0;
+    transition: none;
+}
+
+.flow .bv-n { position: absolute; top: 5px; left: 0; width: 30px; padding: 0.2em 0 0; color: var(--rubric); font-size: 0.8rem; }
+.flow .bv-n a { color: inherit; }
+.flow .bv:target .bv-n a { color: inherit; }
+.flow .bv-body { display: block; }
+.flow .sloka, .flow .bv .sloka { color: var(--ink-strong); font-size: 1.2rem; line-height: 1.6; }
+.flow .bv .iast { margin-top: 1px; font-size: 1rem; line-height: 1.45; }
+.flow .bv-en { text-align: left; }
+.flow .bv-en p { font-size: 1.1rem; line-height: 1.5; }
+.flow .bv-part + .bv-part { margin-top: 8px; }
+.flow .bv-anvaya { margin: 5px 0 0; padding: 0; }
+.flow .anvaya { color: #3d3629; font-size: 0.9rem; line-height: 1.45; }
+.flow .bh-h { display: inline; margin-right: 6px; color: var(--rubric); font-size: 0.85rem; font-style: italic; }
+.flow .bv-anvaya .anvaya { display: inline; }
+.flow .bv-anvaya { font-size: 0.9rem; line-height: 1.45; }
+.flow .up-sec { margin: 0; padding: 12px 0 6px; border: 0; color: var(--rubric); font-size: 1rem; text-align: center; break-after: avoid; }
+.flow .hv-star, .flow .hv-star .bv { border-color: var(--edge); }
+
+.flow .bv:target, .flow .bv-part:target { background: none; }
+.flow .here, .flow .bv.here, .flow .bv.playing { background: #f8eed2; box-shadow: 0 0 0 4px #f8eed2; }
+
+.flow .bhp-credits, .flow .tnotes { margin: 0; padding-top: 16px; }
+.flow .bhp-credits .lic, .flow .lic { margin-top: 5px; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+.flow .tnotes { font-size: 0.86rem; line-height: 1.45; }
+
+/* a verse and what is said of it, set round it: the verse large at the inner side, by the
+   spine, and the commentary small down the outer margin and under it */
+.core { width: 60%; padding-bottom: 8px; }
+.core-l { float: right; margin-left: 18px; }
+.core-r { float: left; margin-right: 18px; text-align: left; text-indent: 0; }
+.core-r.brk { break-before: column; float: none; }
+.glossed { font-size: 0.93rem; line-height: 1.45; text-align: justify; hyphens: auto; }
+.core .bv { min-height: 0; padding: 0; }
+.core .bv-n { position: static; width: auto; margin-bottom: 2px; padding: 0; text-align: center; }
+.core .bv-side { padding: 0; }
+.core .sloka, .core .bv .sloka { font-size: 1.28rem; text-align: center; }
+.core .iast { text-align: center; }
+.core .bv-en p { font-size: 1.14rem; }
+.glossed .comm, .prose.flow .comm { font-size: 0.95rem; line-height: 1.5; }
+.glossed .comm-en { font-size: 0.93rem; line-height: 1.42; }
+.glossed [lang="sa"], .glossed .comm[lang="sa"] { line-height: 1.55; }
+.glossed .bv-bh { margin: 0; padding: 0; border: 0; }
+.glossed .text h2 { text-align: left; }
+.glossed .bv-bh .bh-h, .glossed .text h2 { color: var(--rubric); }
+
+.flow .up-intro { margin: 0; padding: 0; border: 0; text-align: justify; }
+
+/* the Gītā's verse pages */
+.flow .verse, .flow .text { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.flow .verse .sloka { font-size: 1.36rem; }
+.flow .verse-iast { margin-top: 6px; }
+.flow .verse-iast .sloka { font-size: 1.05rem; }
+.flow .text h2 { font-size: 0.86rem; font-style: italic; color: var(--rubric); break-after: avoid; }
+.flow .text p { margin-top: 4px; }
+.flow .text + .text { margin-top: 12px; }
+.flow .text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic) { font-size: 1.14rem; line-height: 1.5; text-align: left; }
+.flow .text:is([data-show="besant"], [data-show="aruna"]) .speaker { text-align: left; }
+.flow .comm p + p { margin-top: 5px; text-indent: 1.2em; }
+.bare { display: flex; flex-direction: column; justify-content: safe center; }
+.bare .core { float: none; width: auto; margin: 0; }
+.bare .text h2 { text-align: center; }
+
+/* a title page, and the contents after it */
+.title-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: var(--ch);
+    padding: 0 6%;
+    break-after: column;
+    text-align: center;
+}
+
+.title-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.title-page h1 .name-sa { margin-bottom: 14px; color: var(--rubric); font-size: 0.95em; line-height: 1.5; }
+.title-page h1 { display: flex; flex-direction: column-reverse; }
+.title-page h1::before { content: '❦'; order: -1; margin-top: 16px; color: var(--rubric); font-size: 1.2rem; }
+.title-page .lede, .title-page .up-facts, .title-page .rm-facts { display: block; margin: 0; font-size: 1rem; }
+
+.flow .verse-list, .flow .chapter-list { display: block; margin: 0; }
+.flow .verse-list li, .flow .chapter-list li { break-inside: avoid; }
+.flow .verse-list a, .flow .chapter-list a { position: relative; height: auto; padding: 5px 0 6px 46px; border: 0; border-bottom: 1px solid rgba(90, 65, 20, 0.14); border-radius: 0; background: none; }
+.flow .verse-list a:hover, .flow .chapter-list a:hover { background: rgba(201, 165, 74, 0.16); }
+.flow .verse-list .n, .flow .chapter-list .n { position: absolute; left: 0; margin: 0; color: var(--rubric); font-size: 0.92rem; }
+.flow .bhp-books .n, .flow .rm-books .n, .flow .up-list .n { position: static; }
+.flow .bhp-books a, .flow .rm-books a { padding-left: 0; }
+.flow .verse-list .first, .flow .chapter-list .name-sa { font-size: 1.05rem; line-height: 1.45; }
+.flow .verse-list .en, .flow .verse-list .count, .flow .chapter-list .en, .flow .chapter-list .count { margin: 0; font-size: 0.88rem; line-height: 1.4; }
+.flow .intros { margin-top: 18px; }
+.flow .intros > h2, .flow section.listen > h2 { font-size: 1.05rem; color: var(--rubric); break-after: avoid; }
+.flow .intros > p, .flow section.listen > p { font-size: 0.92rem; line-height: 1.5; }
+.flow section.listen { margin-top: 18px; }
+.flow .colophon { margin-top: 16px; font-size: 0.95rem; }
+
+/* ---- One page at a time: phones, and windows too narrow for two ------------------- */
+
+@media (max-width: 859.98px), (max-height: 439.98px) {
+    .book { --bar: 40px; --foot: calc(50px + env(safe-area-inset-bottom)); --side: 0px; }
+    .boards { grid-template-columns: 1fr; width: 100vw; height: 100%; padding: 0 0 3px; border-radius: 0; box-shadow: none; }
+    .pg-l { display: none; }
+    .pg-r { padding: 8px clamp(16px, 5vw, 48px) 4px; border-radius: 0; box-shadow: inset -2px 0 0 var(--edge); background: linear-gradient(to right, rgba(90, 65, 20, 0.14), transparent 22px), var(--paper); }
+    .pg-r .rh { margin-bottom: 4px; }
+    .pg-r .fo { display: none; }
+    .turn { top: auto; bottom: calc(-1 * var(--foot)); width: 52px; height: 50px; z-index: 6; }
+    .stage .leaf { position: absolute; bottom: -34px; left: 50%; display: block; color: var(--muted); font-size: 0.85rem; line-height: 1; transform: translateX(-50%); }
+    .book .top { padding: 0 12px; }
+    .book .top .brand-en { font-size: 0; }
+    .book .top .brand-en::after { content: 'Library'; font-size: 0.92rem; }
+    .book .reader-bar { left: 68px; right: 44px; }
+    .book .crumbs { font-size: 0.88rem; }
+    /* what the page offers sits by the thumb, between the two arrows */
+    .book .reader-tools { position: fixed; right: 52px; bottom: env(safe-area-inset-bottom); left: 52px; z-index: 6; justify-content: center; gap: 16px; height: 50px; font-size: 0.9rem; }
+    .book .reader-tools:empty { display: none; }
+    .book .jump label, .book .jump select { font-size: 1rem; }
+    .book .jump label { font-size: 0; gap: 0; }
+    .book .show summary { font-size: 0; }
+    .book .show summary::before { content: 'Show'; font-size: 0.95rem; }
+    .book .show-form { position: fixed; top: auto; right: 10px; bottom: calc(var(--foot) + 6px); left: 10px; width: auto; max-width: none; gap: 14px; }
+    .book .show-form label { padding: 3px 0; font-size: 1rem; }
+    .book:has(.reader-tools > *) .stage .leaf { bottom: auto; top: 9px; right: 14px; left: auto; font-size: 0.78rem; transform: none; }
+    .pg-r .rh { padding-right: 48px; padding-left: 48px; }
+
+    .ch-head { padding: 2px 0; }
+    .ch-head-r { padding-bottom: 12px; }
+    .flow .bv { padding: 4px 0 14px; }
+    .flow .bv-n { position: static; float: left; width: auto; margin-right: 10px; padding-top: 0.35em; }
+    .flow .bv-body { text-align: left; }
+    .flow .sloka, .flow .bv .sloka { font-size: 1.24rem; line-height: 1.6; }
+    .flow .bv .iast { font-size: 1.04rem; }
+    .flow .bv-en { margin-top: 5px; }
+    .flow .bv-en p { font-size: 1.12rem; line-height: 1.5; }
+    .flow .bv-sa { break-inside: avoid; }
+    .flow .anvaya { font-size: 0.96rem; }
+    .flow .comm, .flow .comm-en { font-size: 1.03rem; line-height: 1.5; }
+    .flow .lic, .flow .bhp-credits .lic { font-size: 0.8rem; }
+    .flow .verse { text-align: center; }
+}
+
+/* the recordings' panel hangs from its word in the bar */
+.book .reader-tools .listen { position: static; }
+.book .reader-tools .listen-panel { position: absolute; top: calc(100% + 2px); right: 0; z-index: 10; width: min(26rem, 100vw - 24px); max-height: calc(var(--stage) - 10px); overflow: auto; padding: 6px 16px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); font-size: 0.95rem; }
+
+@media (max-width: 859.98px), (max-height: 439.98px) {
+    .book .reader-tools .listen-panel { position: fixed; top: auto; right: 10px; bottom: calc(var(--foot) + 6px); left: 10px; width: auto; }
+}

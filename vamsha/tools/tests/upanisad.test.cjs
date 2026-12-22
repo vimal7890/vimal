@@ -7,7 +7,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await ctx.newPage();
     for (const f of ['isa/index', 'katha/1', 'prasna/4', 'taittiriya/2', 'chandogya/6', 'brhadaranyaka/4', 'svetasvatara/6']) {
         await p.goto(V + `upanisad/${f}.html`);
-        const n = await p.evaluate(() => [document.querySelectorAll('.bverses .bv').length, document.querySelectorAll('.bverses .bv > .bv-anvaya .anvaya').length]);
+        const n = await p.evaluate(() => [document.querySelectorAll('.bv[id]').length, [...document.querySelectorAll('.bv[id]')].filter((v) => v.twin.querySelector('.bv-anvaya .anvaya')).length]);
         ok(`${f}: every passage has its anvaya`, n[0] > 0 && n[0] === n[1], n.join(' / '));
     }
     const shown = () => p.evaluate(() => Object.fromEntries(['sa', 'iast', 'en', 'anvaya', 'bh'].map((k) => { const e = document.querySelector(`[data-show="${k}"]`); return [k, !!e && getComputedStyle(e).display !== 'none']; })));
