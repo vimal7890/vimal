@@ -13,7 +13,6 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('12.2.33 is there, in Devanagari and transliteration', v && /यस्मिन्कृष्णो/.test(v.sa) && /॥ ३३ ॥/.test(v.sa) && /kali-yugam/.test(v.ia), JSON.stringify(v).slice(0, 160));
     ok('12.2.33 has its English', v && /Kali Yuga/.test(v.en), v && v.en.slice(0, 100));
     ok('the verse linked to is lit', await p.evaluate(() => getComputedStyle(document.getElementById('v33')).backgroundColor !== 'rgba(0, 0, 0, 0)'));
-    ok('the chapter plays Manda Kulkarni\'s recording of 12.2', await p.evaluate(() => /Shrimad-Bhagawat-Samhita-sanskrit\/13skandha12\/BH-samhita-12-02\.mp3$/.test(document.querySelector('.listen audio').src)));
     ok('a speaker line is shown', await p.evaluate(() => /श्रीशुक उवाच/.test(document.getElementById('v1').textContent) && /Śuka said:/.test(document.getElementById('v1').twin.textContent)));
     // the anvaya, in every book
     for (const f of ['1/1', '2/10', '3/33', '4/29', '5/26', '6/19', '7/10', '8/7', '9/24', '10/87', '11/31', '12/13']) {

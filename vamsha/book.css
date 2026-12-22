@@ -270,22 +270,6 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .book .reader-tools { align-items: center; gap: 22px; font-size: 0.95rem; }
 .book .jump label, .book .jump select { font-size: 0.95rem; }
 
-.book .listen { margin: 0; padding: 0; border: 0; background: none; }
-.book section.listen { border: 0; }
-.book .listen summary { padding-right: 18px; border-bottom: 1px solid var(--line); background: var(--arrow) no-repeat right 4px top 45%; list-style: none; }
-.book .listen summary::-webkit-details-marker { display: none; }
-.book .reader-tools .listen summary .by { display: none; }
-
-.book .stop {
-    padding: 0 2px;
-    border: 0;
-    border-bottom: 1px solid var(--rubric);
-    background: none;
-    color: var(--rubric);
-    font: inherit;
-    cursor: pointer;
-}
-
 .book .show-form { max-height: calc(var(--stage) - 10px); overflow: auto; font-size: 0.95rem; }
 
 /* The stage, and the book on it: two pages in their boards. */
@@ -450,7 +434,7 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .flow .hv-star, .flow .hv-star .bv { border-color: var(--edge); }
 
 .flow .bv:target, .flow .bv-part:target { background: none; }
-.flow .here, .flow .bv.here, .flow .bv.playing { background: #f8eed2; box-shadow: 0 0 0 4px #f8eed2; }
+.flow .here, .flow .bv.here { background: #f8eed2; box-shadow: 0 0 0 4px #f8eed2; }
 
 .flow .bhp-credits, .flow .tnotes { margin: 0; padding-top: 16px; }
 .flow .bhp-credits .lic, .flow .lic { margin-top: 5px; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
@@ -526,9 +510,8 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
 .flow .verse-list .first, .flow .chapter-list .name-sa { font-size: 1.05rem; line-height: 1.45; }
 .flow .verse-list .en, .flow .verse-list .count, .flow .chapter-list .en, .flow .chapter-list .count { margin: 0; font-size: 0.88rem; line-height: 1.4; }
 .flow .intros { margin-top: 18px; }
-.flow .intros > h2, .flow section.listen > h2 { font-size: 1.05rem; color: var(--rubric); break-after: avoid; }
-.flow .intros > p, .flow section.listen > p { font-size: 0.92rem; line-height: 1.5; }
-.flow section.listen { margin-top: 18px; }
+.flow .intros > h2 { font-size: 1.05rem; color: var(--rubric); break-after: avoid; }
+.flow .intros > p { font-size: 0.92rem; line-height: 1.5; }
 .flow .colophon { margin-top: 16px; font-size: 0.95rem; }
 
 /* ---- One page at a time: phones, and windows too narrow for two ------------------- */
@@ -574,12 +557,4 @@ html:has(.case) { --bg: #e9e2d2; background: var(--bg); }
     .flow .comm, .flow .comm-en { font-size: 1.03rem; line-height: 1.5; }
     .flow .lic, .flow .bhp-credits .lic { font-size: 0.8rem; }
     .flow .verse { text-align: center; }
-}
-
-/* the recordings' panel hangs from its word in the bar */
-.book .reader-tools .listen { position: static; }
-.book .reader-tools .listen-panel { position: absolute; top: calc(100% + 2px); right: 0; z-index: 10; width: min(26rem, 100vw - 24px); max-height: calc(var(--stage) - 10px); overflow: auto; padding: 6px 16px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); font-size: 0.95rem; }
-
-@media (max-width: 859.98px), (max-height: 439.98px) {
-    .book .reader-tools .listen-panel { position: fixed; top: auto; right: 10px; bottom: calc(var(--foot) + 6px); left: 10px; width: auto; }
 }

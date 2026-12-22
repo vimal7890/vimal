@@ -49,8 +49,8 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.goto(B + '18/66.html');
     ok('Śaṅkara on 18.66 is there, credited to the 1910 edition it was transcribed from', await p.evaluate(() => { const e = document.querySelector('[data-show="sankara"]'); return e.querySelectorAll('.comm p').length > 0 && /Srirangam, 1910/.test(e.textContent); }));
     await p.goto(B + '2/index.html');
-    const a = await p.evaluate(() => ({ src: [...document.querySelectorAll('.listen audio')].map((x) => x.getAttribute('src')), items: document.querySelectorAll('.bv[id]').length, en: [...document.querySelectorAll('.bv[id]')].every((v) => v.twin.querySelector('[data-show="besant"]').textContent.trim() && v.twin.querySelector('.anvaya') && v.querySelector('.bv-n a').getAttribute('href') === v.id.slice(1) + '.html') }));
-    ok('chapter 2 has its 72 verses whole, each number leading to the verse with its commentaries, streams P R Iyer\'s chanting of it and its LibriVox part', a.items === 72 && a.en && /bhagavad-gita_pri\/Bhagavad%20Gita%20-%20Chapter%2002%20pri\.mp3$/.test(a.src[0]) && /bhagavad_gita_0803_librivox\/bhagavadgita_02_64kb\.mp3$/.test(a.src[1]), JSON.stringify(a));
+    const a = await p.evaluate(() => ({ items: document.querySelectorAll('.bv[id]').length, en: [...document.querySelectorAll('.bv[id]')].every((v) => v.twin.querySelector('[data-show="besant"]').textContent.trim() && v.twin.querySelector('.anvaya') && v.querySelector('.bv-n a').getAttribute('href') === v.id.slice(1) + '.html') }));
+    ok('chapter 2 has its 72 verses whole, each number leading to the verse with its commentaries', a.items === 72 && a.en, JSON.stringify(a));
     await p.goto(B + '18/78.html');
     ok('the last verse has no next link', await p.evaluate(() => !document.querySelector('a[rel="next"]')));
     const small = await browser.newContext({ viewport: { width: 390, height: 800 } });

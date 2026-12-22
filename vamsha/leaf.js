@@ -65,7 +65,7 @@
             var kind = el.tagName + '.' + el.className;
             if (!grounds.has(kind)) {
                 var s = getComputedStyle(el), bare = /^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor) && s.boxShadow === 'none' && (s.borderStyle === 'none' || !parseFloat(s.borderTopWidth) && !parseFloat(s.borderRightWidth) && !parseFloat(s.borderBottomWidth) && !parseFloat(s.borderLeftWidth));
-                grounds.set(kind, el.tagName === 'AUDIO' ? 'background-color:#f1f3f4;border-radius:27px' : bare ? '' : 'background-color:' + s.backgroundColor + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
+                grounds.set(kind, bare ? '' : 'background-color:' + s.backgroundColor + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
             }
             return grounds.get(kind);
         }

@@ -5,8 +5,7 @@ description: Add a text to the Indic Library (vamsha/), or more of one, with eve
 
 Read `vamsha/ADDING-A-TEXT.md` in full and follow it. In short: a request for a text is a
 request for all of its layers (original script, transliteration, anvaya, English
-translation, recording, following along with the recording, commentaries, and the
-commentaries in English). Do them all without asking about each; leave one out only when
+translation, commentaries, and the commentaries in English; no recordings). Do them all without asking about each; leave one out only when
 it cannot be had, and record why in `vamsha/data/layers.json`, which the build enforces.
 
 Start with `node vamsha/scripts/layers.mjs` (what every reader has and lacks), and when the

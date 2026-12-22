@@ -62,7 +62,7 @@
             $$('h1, .lede, .up-facts, .rm-facts', main).forEach(function (el) { title.appendChild(el); });
             rows.push({ node: title });
             [].slice.call(main.children).forEach(function (el) {
-                if (el !== title && !el.matches('.crumbs, .reader-bar, .pager, .stage, details.listen')) rows.push({ node: el });
+                if (el !== title && !el.matches('.crumbs, .reader-bar, .pager, .stage')) rows.push({ node: el });
             });
             return;
         }
@@ -161,7 +161,7 @@
             o.r.classList.add('double');
             o.r.setAttribute('aria-hidden', 'true');
             $$('[id]', o.r).forEach(function (el) { el.removeAttribute('id'); });
-            $$('a, summary, audio', o.r).forEach(function (el) { el.tabIndex = -1; });
+            $$('a, summary', o.r).forEach(function (el) { el.tabIndex = -1; });
             winR.appendChild(o.r);
             flows.push(o.r);
         });
@@ -512,13 +512,6 @@
             bar.appendChild(make('reader-tools'));
             main.insertBefore(bar, main.firstChild);
         }
-        var tools = $('.reader-tools', bar), listen = $('details.listen', main);
-        if (listen) {
-            var panel = make('listen-panel');
-            [].slice.call(listen.children).forEach(function (el) { if (el.tagName !== 'SUMMARY') panel.appendChild(el); });
-            listen.appendChild(panel);
-            tools.insertBefore(listen, tools.firstChild);
-        }
 
         stage = make('stage');
         stage.innerHTML = '<button class="turn prev" type="button" aria-label="Page before"></button><div class="boards"><div class="pg pg-l"><p class="rh"></p><div class="win"></div><p class="fo"></p></div><div class="pg pg-r"><p class="rh"></p><div class="win"></div><p class="fo"></p></div></div><button class="turn next" type="button" aria-label="Page after"></button><p class="leaf" aria-live="polite"></p>';
@@ -540,26 +533,13 @@
 
         $('.turn.prev', stage).addEventListener('click', function () { turn(-1); });
         $('.turn.next', stage).addEventListener('click', function () { turn(1); });
-
-        // a panel closes when you press elsewhere; the recording goes on, with a word to stop it
-        document.addEventListener('click', function (event) {
-            if (listen && listen.open && !listen.contains(event.target)) listen.open = false;
-        });
-        var stop = make('stop', 'button');
-        stop.type = 'button';
-        stop.textContent = 'Pause';
-        stop.hidden = true;
-        tools.insertBefore(stop, tools.firstChild);
-        var sounds = $$('audio', main), check = function () { stop.hidden = !sounds.some(function (a) { return !a.paused; }); };
-        sounds.forEach(function (a) { ['play', 'pause', 'ended'].forEach(function (t) { a.addEventListener(t, check); }); });
-        stop.addEventListener('click', function () { sounds.forEach(function (a) { a.pause(); }); });
     }
 
     function listenTo() {
         document.addEventListener('keydown', function (event) {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             var t = event.target;
-            if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA|AUDIO)$/.test(t.tagName) || t.closest && t.closest('dialog, .show-form'))) return;
+            if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.closest && t.closest('dialog, .show-form'))) return;
             var k = event.key, press = t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName);
             var by = k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !press && !event.shiftKey) ? 1 : k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && !press) ? -1 : 0;
             if (k === 'Home') by = -at;
@@ -606,7 +586,7 @@
             var dx = e.clientX - from.x, dy = e.clientY - from.y, quick = Date.now() - from.t < 700;
             from = null;
             if (e.pointerType !== 'mouse' && quick && Math.abs(dx) > 40 && Math.abs(dx) > 1.6 * Math.abs(dy)) { turn(dx < 0 ? 1 : -1); return; }
-            if (Math.abs(dx) + Math.abs(dy) > 8 || !quick || String(window.getSelection()) || e.target.closest('a, button, summary, audio, .chant-word')) return;
+            if (Math.abs(dx) + Math.abs(dy) > 8 || !quick || String(window.getSelection()) || e.target.closest('a, button, summary')) return;
             var box = book.getBoundingClientRect(), edge = Math.max(44, box.width * 0.08);
             if (e.clientX > box.right - edge) turn(1);
             else if (e.clientX < box.left + edge) turn(-1);

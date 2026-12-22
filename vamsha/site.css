@@ -1015,7 +1015,6 @@ a.chip:focus-visible,
 
 .text,
 .verse,
-.listen,
 .verse-list a,
 .chapter-list a,
 .attr-grid > section {
@@ -1470,63 +1469,6 @@ body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
     font-size: 0.6em;
 }
 
-.listen {
-    margin-top: 24px;
-    padding: 16px 18px;
-}
-
-/* On a text's own page the recording is one line until it is wanted. */
-.listen summary {
-    color: var(--ink-strong);
-    cursor: pointer;
-}
-
-.listen summary .by {
-    margin-left: 4px;
-    color: var(--muted);
-    font-size: 0.9em;
-}
-
-details.listen {
-    padding: 10px 18px;
-}
-
-.listen h2 {
-    color: var(--ink-strong);
-    font-size: 1.2rem;
-    font-weight: 400;
-}
-
-.listen p {
-    margin-top: 6px;
-}
-
-.listen audio {
-    width: 100%;
-    margin-top: 10px;
-}
-
-.listen .lic {
-    color: var(--muted);
-    font-size: 0.82rem;
-}
-
-.listen .lic a {
-    color: inherit;
-}
-
-.listen .audio-next {
-    margin-top: 18px;
-}
-
-.listen .audio-hint {
-    font-size: 0.88rem;
-}
-
-.listen .audio-status:empty {
-    display: none;
-}
-
 .verse-list,
 .chapter-list {
     display: grid;
@@ -1619,8 +1561,7 @@ details.listen {
     scroll-margin-top: 16px;
 }
 
-.bv:target,
-.bv.playing {
+.bv:target {
     background: var(--tint);
 }
 
@@ -1688,21 +1629,6 @@ details.listen {
     color: var(--ink);
     font-style: italic;
     line-height: 1.6;
-}
-
-.hears .chant-word {
-    cursor: pointer;
-    transition: color 0.15s ease;
-}
-
-.hears .chant-word:hover,
-.chant-word.on {
-    color: var(--accent);
-}
-
-.chant-word.on {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 .bv-en p {

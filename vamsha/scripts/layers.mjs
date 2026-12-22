@@ -17,8 +17,6 @@ export const LAYERS = {
     translit: "transliteration",
     anvaya: "anvaya (word by word)",
     english: "English translation",
-    audio: "recording",
-    sync: "words or verses followed as the recording plays",
     commentary: "commentary in the original",
     commentaryEn: "commentary in English",
 };
@@ -60,7 +58,7 @@ export function checkLayers(pages, { texts, older } = load(), folders = null, wo
             const html = pages[l.page];
             if (!html) { say(`“${layer}”: the reader makes no page ${l.page}`); continue; }
             // `mark`: words that are on the page, where the layer is not a data-show of its own
-            const mark = l.mark ? l.mark : layer === "audio" ? "<audio" : layer === "sync" ? "data-sync=" : `data-show="${l.show}"`;
+            const mark = l.mark ? l.mark : `data-show="${l.show}"`;
             if (!html.includes(mark)) say(`“${layer}”: ${mark} is not on ${l.page}`);
             // an anvaya said to be whole has a file for every part
             if (layer === "anvaya" && !l.part) {

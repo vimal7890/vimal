@@ -37,7 +37,7 @@ export const BOOKS = [
     { at: "gita", en: "Bhagavad Gītā", sa: "श्रीमद्भगवद्गीता", w: 62, h: 88, cloth: "#1f2f56", about: "Kṛṣṇa and Arjuna on the field of Kurukṣetra, with six commentaries." },
     { at: "ramayana", en: "Rāmāyaṇa", sa: "रामायणम्", w: 104, h: 99, cloth: "#1f4634", about: "Vālmīki’s story of Rāma, in seven kāṇḍas." },
     { at: "harivamsha", en: "Harivaṃśa", sa: "हरिवंशः", w: 74, h: 92, cloth: "#4a2347", about: "The supplement to the Mahābhārata: Kṛṣṇa’s family and his life." },
-    { at: "bhagavata", en: "Bhāgavata Purāṇa", sa: "श्रीमद्भागवतपुराणम्", w: 98, h: 95, cloth: "#7a1f2b", about: "From the creation to the Kali Yuga, in twelve books, every chapter chanted." },
+    { at: "bhagavata", en: "Bhāgavata Purāṇa", sa: "श्रीमद्भागवतपुराणम्", w: 98, h: 95, cloth: "#7a1f2b", about: "From the creation to the Kali Yuga, in twelve books." },
 ];
 
 const bookOf = (file) => BOOKS.find((b) => file.startsWith(`${b.at}/`));
@@ -114,6 +114,6 @@ export const DOORS = `<div class="doors">
     </a>
     <a class="door" href="bhagavata/index.html">
         <h2>Bhāgavata Purāṇa <span lang="sa">श्रीमद्भागवतपुराणम्</span></h2>
-        <p>From the creation to the coming of the Kali Yuga, in twelve books, with every chapter chanted. In Sanskrit and English.</p>
+        <p>From the creation to the coming of the Kali Yuga, in twelve books. In Sanskrit and English.</p>
     </a>
 </div>`.split("\n");
