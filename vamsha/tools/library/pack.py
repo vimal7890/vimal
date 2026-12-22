@@ -12,6 +12,7 @@ for c, widths in SIZES.items():
     im = Image.open(f'{W}/out/{c}.png'); j = json.load(open(f'{W}/out/{c}.json'))
     widths = [w for w in widths if w <= im.width] or [im.width]
     for w in widths: save(im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS), f'{c}-{w}', 70)
+    if c == 'desk': save(im.convert('RGB').crop((84, 864, 2480, 930)).resize((1600, 64), Image.LANCZOS), 'plank', 70)  # the plank under the books, for a taller window
     data[c] = {'w': im.width, 'h': im.height, 'widths': widths, 'flame': r4(j['flame']), 'plate': r4(j['plate']), 'books': {k: r4(v) for k, v in j['books'].items()}}
 books = json.load(open(f'{W}/books.json')); data['desk']['out'] = {}
 for b in books:

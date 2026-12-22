@@ -1,7 +1,7 @@
 /* What every suite here shares. A suite is suite(async ({ browser, ok, watch, V }) => …):
  *   V      the address of /vamsha/ (from BASE, which run.cjs sets)
  *   ok     ok(name, condition, detail): one check; a failed one prints its detail
- *   In a book (book.js) with two pages a verse's English and anvaya are on the right-hand
+ *   In a book (book.js) with two pages a verse's English is on the right-hand
  *   page, in the verse's `twin`: (v.twin || v).querySelector('.bv-en').
  *   watch  watch(page or context): keeps requests on this machine and collects script errors
  * The process ends with 1 if a check failed or the suite broke off. */

@@ -62,6 +62,7 @@
 
         // most kinds of element have neither, so each kind is looked at once
         function ground(el) {
+            if (el.tagName === 'IMG') return el.complete && el.naturalWidth ? 'background:url("' + el.currentSrc + '") 0 0/100% 100%;box-shadow:' + getComputedStyle(el).boxShadow : '';
             var kind = el.tagName + '.' + el.className;
             if (!grounds.has(kind)) {
                 var s = getComputedStyle(el), bare = /^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor) && s.boxShadow === 'none' && (s.borderStyle === 'none' || !parseFloat(s.borderTopWidth) && !parseFloat(s.borderRightWidth) && !parseFloat(s.borderBottomWidth) && !parseFloat(s.borderLeftWidth));

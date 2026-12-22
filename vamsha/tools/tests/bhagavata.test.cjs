@@ -17,11 +17,11 @@ suite(async ({ browser, ok, watch, V }) => {
     // the anvaya, in every book
     for (const f of ['1/1', '2/10', '3/33', '4/29', '5/26', '6/19', '7/10', '8/7', '9/24', '10/87', '11/31', '12/13']) {
         await p.goto(V + `bhagavata/${f}.html`);
-        const n = await p.evaluate(() => [document.querySelectorAll('.bv[id]').length, [...document.querySelectorAll('.bv[id]')].filter((v) => { const e = v.twin.querySelector('.bv-anvaya'); return e && e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none'; }).length]);
+        const n = await p.evaluate(() => [document.querySelectorAll('.bv[id]').length, [...document.querySelectorAll('.bv[id]')].filter((v) => { const e = v.querySelector('.bv-anvaya'); return e && e.querySelectorAll('.aw').length && getComputedStyle(e).display !== 'none'; }).length]);
         ok(`${f}: every verse has its anvaya, shown`, n[0] > 0 && n[0] === n[1], n.join(' / '));
     }
     await p.goto(V + 'bhagavata/12/2.html#v33');
-    ok('12.2.33 has its anvaya, word by word', await p.evaluate(() => document.querySelector('#v33').twin.querySelectorAll('.bv-anvaya .aw').length > 5));
+    ok('12.2.33 has its anvaya, word by word', await p.evaluate(() => document.querySelectorAll('#v33 .bv-anvaya .aw').length > 5));
     // what to show
     await choose(p, 'en', false);
     ok('unticking English hides it', await p.evaluate(() => getComputedStyle(document.querySelector('.bv-en')).display === 'none'));
@@ -43,8 +43,8 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.goto(V + 'bhagavata/1/1.html');
     await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/1\/2\.html/);
     ok('the right arrow turns from the last page to the next chapter', /1\/2\.html/.test(p.url()));
-    await p.goto(V + 'bhagavata/2/10.html'); await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/3\/1\.html/);
-    ok('…and on into the next book', /3\/1\.html/.test(p.url()));
+    await p.goto(V + 'bhagavata/2/10.html'); await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/bhagavata\/3\/index\.html/);
+    ok('…and on into the next book', /3\/index\.html/.test(p.url()));
     await p.goto(V + 'bhagavata/4/29.html');
     ok('a number GRETIL gives twice keeps both verses, with their own anchors', await p.evaluate(() => !!document.getElementById('v46') && !!document.getElementById('v46-2') && /two verses 46/.test(document.querySelector('.ch-notes').textContent)));
     // Notes on the text (data/bhagavata/notes.json)

@@ -20,7 +20,7 @@
     var two = window.matchMedia('(min-width: 860px) and (min-height: 440px)');
     var main, stage, store, winL, winR, book, runL, runR, folL, folR, count;
     var rows = [], flows = [], openings = [], cores = [], split = [], at = 0, size = '', spot = null;
-    var before, after, kind;
+    var before, after, kind, front = null;
 
     /* ---- the text, taken apart into rows ---------------------------------------
        A row is what must stand side by side: {l, r} for the two pages, and the order
@@ -30,8 +30,14 @@
     function verse(bv) {
         var r = make('bv bv-r'), n = $('.bv-n', bv), body = $('.bv-body', bv);
         r.moved = [];
-        // the English and the word-by-word go to the right-hand page; `home` is where each came from
-        $$('.bv-body > .bv-en, .bv-anvaya, [data-show="bh-en"]', bv).forEach(function (el) {
+        // a long passage may run from page to page; a short one stays whole (book.css)
+        var text = $('.sloka', bv);
+        bv.classList.toggle('long', !!text && (text.textContent.length > 240 || $$('br', text).length > 6));
+        // the anvaya goes with the Sanskrit, before the English
+        var anvaya = $('.bv-anvaya', bv), first = $('.bv-body > .bv-en', bv);
+        if (anvaya && first) first.parentNode.insertBefore(anvaya, first);
+        // the English goes to the right-hand page; `home` is where each part of it came from
+        $$('.bv-body > .bv-en, [data-show="bh-en"]', bv).forEach(function (el) {
             if (el) r.moved.push({ el: el, home: el.parentNode, next: el.nextSibling });
         });
         var a = n && $('a', n);
@@ -55,14 +61,18 @@
     }
 
     function read() {
-        var article = $('.reader-main');
+        var article = $('.reader-main'), picture = $('.frontis', main);
+        // the book opens on a picture and its title
+        if (picture) front = { picture: picture, words: $$('h1, .lede, .up-facts, .ch-sub, .ch-notes', main) };
         if (!article) { // a table of contents
             kind = 'contents';
-            var title = make('title-page');
-            $$('h1, .lede, .up-facts, .rm-facts', main).forEach(function (el) { title.appendChild(el); });
-            rows.push({ node: title });
+            var title = front ? null : make('title-page');
+            if (title) {
+                $$('h1, .lede, .up-facts, .rm-facts', main).forEach(function (el) { title.appendChild(el); });
+                rows.push({ node: title });
+            }
             [].slice.call(main.children).forEach(function (el) {
-                if (el !== title && !el.matches('.crumbs, .reader-bar, .pager, .stage')) rows.push({ node: el });
+                if (el !== title && !el.matches('.crumbs, .reader-bar, .pager, .stage') && !(front && (el === picture || front.words.indexOf(el) >= 0))) rows.push({ node: el });
             });
             return;
         }
@@ -72,8 +82,8 @@
             var by = function (s) { return $$(s, article); };
             rows.push({
                 node: null,
-                sa: by('.verse'),
-                en: by('.text:is([data-show="besant"], [data-show="aruna"], [data-show="anvaya"])').sort(function (a, b) { return (a.dataset.show === 'anvaya') - (b.dataset.show === 'anvaya'); }),
+                sa: by('.verse, .text[data-show="anvaya"]'),
+                en: by('.text:is([data-show="besant"], [data-show="aruna"])'),
                 saNotes: by('.text:has(> .comm[lang="sa"]), .text[data-show]:has(> .none):not([data-show$="-en"])'),
                 enNotes: by('.text[data-show$="-en"]')
             });
@@ -81,10 +91,11 @@
         }
         kind = 'verses';
         var head = make('ch-head'), sub = make('ch-head ch-head-r');
-        var h1 = $('h1', article);
-        head.appendChild(h1);
-        $$('.ch-sub, .ch-notes, .hv-prelude', article).forEach(function (el) { sub.appendChild(el); });
-        row(head, sub);
+        if (!front) {
+            head.appendChild($('h1', article));
+            $$('.ch-sub, .ch-notes, .hv-prelude', article).forEach(function (el) { sub.appendChild(el); });
+            row(head, sub);
+        }
         $$('.up-intro', article).forEach(function (el) { rows.push({ node: el, alone: true }); });
         [].slice.call($('.bverses', article).children).forEach(function (el) {
             if (el.classList.contains('bv')) { var v = verse(el); row(el, v.r, { gloss: v.gloss }); }
@@ -117,6 +128,7 @@
         split = [];
         rows.forEach(function (r) { [r.node, r.r].forEach(function (el) { if (el) el.style.minHeight = ''; }); });
         // what is waiting to be laid out keeps a place in the page, unseen, in its order
+        if (front) [front.picture].concat(front.words).forEach(function (el) { store.appendChild(el); });
         rows.forEach(function (r) { [r.node, r.r].concat(r.sa, r.en, r.saNotes, r.enNotes).forEach(function (el) { if (el) store.appendChild(el); }); });
         flows.forEach(function (f) { f.remove(); });
         flows = [];
@@ -146,8 +158,9 @@
 
     // lays out the next piece, and says how many pages each of its openings has
     function next() {
-        var from = openings.length, piece = waiting.shift();
-        if (!two.matches) single(piece);
+        var from = openings.length, piece = waiting.shift(), opens = front && !from;
+        if (opens) frontis();
+        if (!two.matches) single(piece, opens ? front.words.slice(1) : []);
         else if (kind === 'gloss') glossed(piece[0]);
         else if (kind === 'contents') openings.push(run(flow(piece.map(function (r) { return r.node; }), 'contents')));
         else facing(piece);
@@ -237,9 +250,27 @@
         if (waiting.length) later = setTimeout(rest, 60);
     }
 
+    // the picture on the left and the title on the right, or the one over the other
+    function frontis() {
+        var page = function (parts) {
+            var el = make('title-page front');
+            parts.forEach(function (p) { el.appendChild(p); });
+            return flow([el]);
+        };
+        if (!two.matches) {
+            var f = page([front.picture, front.words[0]]);
+            winR.appendChild(f);
+            openings.push({ f: f, single: true, rows: [] });
+            return;
+        }
+        var l = page([front.picture]), r = page(front.words);
+        winL.appendChild(l);
+        winR.appendChild(r);
+        openings.push({ l: l, r: r, rows: [] });
+    }
+
     // one page: each verse with everything under it, one after another
-    function single(piece) {
-        var parts = [];
+    function single(piece, parts) {
         piece.forEach(function (r) {
             if (kind === 'gloss') { parts = parts.concat(r.sa, r.en, r.enNotes, r.saNotes); return; }
             parts.push(r.node);
@@ -252,36 +283,63 @@
 
     function newCore(cls) { var c = make('core ' + cls); cores.push(c); return c; }
 
-    // the Gītā's verse with a commentary round it: Sanskrit round the Sanskrit, English round the English
+    // The Gītā's verse with a commentary round it: Sanskrit round the Sanskrit, English round the
+    // English. Whatever is chosen, both pages are used, and the left is never the empty one.
     function glossed(r) {
-        var probe = flow(r.saNotes.concat(r.enNotes));
+        var all = r.sa.concat(r.en, r.saNotes, r.enNotes), probe = flow(all);
         winL.appendChild(probe);
-        var sa = r.saNotes.filter(shown).length, en = r.enNotes.filter(shown).length;
+        var there = all.filter(shown), of = function (els) { return els.filter(function (el) { return there.indexOf(el) >= 0; }); };
+        var sa = of(r.sa), en = of(r.en), saNotes = of(r.saNotes), enNotes = of(r.enNotes);
         probe.remove();
+        var texts = sa.concat(en), notes = saNotes.concat(enNotes);
         var core = function (els, cls) { var c = newCore(cls); els.forEach(function (el) { c.appendChild(el); }); return c; };
-        var l = core(r.sa, 'core-l'), rr = core(r.en, 'core-r');
-        if (!sa === !en) {
-            var L = flow([l].concat(r.saNotes), sa ? 'glossed' : 'bare'), R = flow([rr].concat(r.enNotes), sa ? 'glossed' : 'bare');
+        var pages = function (l, r, cls) {
+            var L = flow(l, cls || 'glossed'), R = flow(r, cls || 'glossed');
             winL.appendChild(L);
             winR.appendChild(R);
             openings.push({ l: L, r: R });
-            return;
+            return [L, R];
+        };
+        var level = function (l, r) { // text by itself stands in the middle, both pages from the same line
+            var two = pages(l.length ? [core(l, 'core-l')] : [], r.length ? [core(r, 'core-r')] : [], 'bare');
+            var tall = Math.max.apply(null, two.map(function (f) { return f.firstChild ? f.firstChild.offsetHeight : 0; }));
+            two.forEach(function (f) { f.style.paddingTop = Math.max(0, Math.floor((ch - tall) * 0.4)) + 'px'; });
+        };
+        var beside = function (l, r) { // the one opposite the other, if there is room for that
+            var two = pages(l, r);
+            if (columns(two[0]) < 2 && columns(two[1]) < 2) return true;
+            openings.pop();
+            two.forEach(function (f) { f.remove(); });
+            flows = flows.filter(function (f) { return two.indexOf(f) < 0; });
+            return false;
+        };
+        if (!notes.length) {
+            if (sa.length && en.length) level(sa, en); else level(texts.slice(0, 1), texts.slice(1));
+        } else if (saNotes.length && enNotes.length) {
+            pages((sa.length ? [core(sa, 'core-l')] : []).concat(saNotes), (en.length ? [core(en, 'core-r')] : []).concat(enNotes));
+        } else if (!texts.length) {
+            openings.push(run(flow(notes, 'glossed')));
+        } else if (!sa.length || !en.length) {
+            // one text and one commentary: a page for each, or the commentary round it and on
+            if (!beside([core(texts, 'core-l whole')], notes)) openings.push(run(flow([core(texts, 'core-l')].concat(notes), 'glossed')));
+        } else if (!(saNotes.length ? beside([core(sa, 'core-l')].concat(notes), [core(en, 'core-r whole')]) : beside([core(sa, 'core-l whole')], [core(en, 'core-r')].concat(notes)))) {
+            var right = core(en, 'core-r'), f = flow([core(sa, 'core-l')].concat(notes), 'glossed');
+            openings.push(run(f));
+            placeRight(f, right);
         }
-        var f = flow([l].concat(sa ? r.saNotes : r.enNotes), 'glossed');
-        openings.push(run(f));
         // the texts not shown keep a place, for when they are
-        (sa ? r.enNotes : r.saNotes).forEach(function (el) { f.appendChild(el); });
-        placeRight(f, rr);
+        var o = openings[openings.length - 1];
+        all.forEach(function (el) { if (there.indexOf(el) < 0) (o.f || o.l).appendChild(el); });
     }
 
     // verses side by side: as many as fit on both pages, then the next opening
     function facing(rows) {
         // with only one language chosen there is nothing to set side by side: it fills both pages
-        var beside = (on('sa') || on('iast')) && rows.some(function (r) { return r.r && r.r.moved && r.r.moved.some(function (m) { return on(m.el.dataset.show); }); });
+        var beside = (on('sa') || on('iast') || $('#show-anvaya:checked')) && rows.some(function (r) { return r.r && r.r.moved && r.r.moved.some(function (m) { return on(m.el.dataset.show); }); });
         if (!beside) {
             var all = [];
             rows.forEach(function (r) { all.push(r.node); if (r.r && !r.r.moved) all.push(r.r); });
-            openings.push(run(flow(all, 'single'), { rows: rows }));
+            openings.push(run(flow(all, 'single spread'), { rows: rows }));
             return;
         }
         rows.forEach(function (r) {
@@ -295,15 +353,44 @@
         });
         L.remove(); R.remove();
         flows = flows.filter(function (f) { return f !== L && f !== R; });
-        var group = null, used = 0;
+        var group = null, used = 0, open = null;
+        // what the group has so far, put on its two pages
+        var put = function () {
+            if (!open) {
+                open = { l: flow([]), r: flow([]), n: 0 };
+                winL.appendChild(open.l);
+                winR.appendChild(open.r);
+            }
+            group.slice(open.n).forEach(function (r) { open.l.appendChild(r.node); if (r.r) open.r.appendChild(r.r); });
+            open.n = group.length;
+        };
         var close = function () {
             if (!group) return;
-            var l = flow(group.map(function (r) { return r.node; })), r = flow(group.map(function (x) { return x.r; }));
-            winL.appendChild(l);
-            winR.appendChild(r);
-            openings.push({ l: l, r: r, rows: group });
-            group = null;
+            put();
+            openings.push({ l: open.l, r: open.r, rows: group });
+            group = open = null;
             used = 0;
+        };
+        // After a verse that ran on to another page: the shorter of its two sides is filled out,
+        // so that what comes next stands level under it.
+        var level = function () {
+            put();
+            var ends = [open.l, open.r].map(function (f) {
+                var last = [].filter.call(f.children, shown).pop(), home = f.getBoundingClientRect(), b = last && [].slice.call(last.getClientRects()).pop();
+                return { f: f, col: b ? Math.round((b.left - home.left) / (cw + gap)) : 0, y: b ? b.bottom - home.top : 0 };
+            });
+            var col = Math.max(ends[0].col, ends[1].col);
+            used = Math.ceil(Math.max.apply(null, ends.map(function (e) { return e.col === col ? e.y : 0; })));
+            ends.forEach(function (e) {
+                var fill = function (h, fresh) {
+                    var pad = make('pad');
+                    pad.style.height = h + 'px';
+                    if (fresh) pad.style.breakBefore = 'column';
+                    e.f.appendChild(pad);
+                };
+                if (e.col === col) { if (used - e.y >= 1) fill(used - e.y); return; }
+                for (var c = e.col + 1; c <= col; c++) fill(c === col ? used : 1, true);
+            });
         };
         // the chapter's title does not stand on a page by itself: what comes first goes under it
         var heading = function () {
@@ -314,6 +401,7 @@
         };
         rows.forEach(function (r, i) {
             var s = sizes[i], h = Math.max(s.l, s.r);
+            r.none = s.none;
             if (r.alone) { // an introduction in one language
                 if (s.none) { (group = group || []).push(r); return; }
                 var top = heading();
@@ -352,12 +440,11 @@
             var room = ch - used;
             // a heading does not stand at the foot of a page, away from its verse
             var need = r.node.matches('h2, h3') && sizes[i + 1] ? h + Math.min(ch * 0.4, Math.max(sizes[i + 1].l, sizes[i + 1].r)) : h;
-            if (group && need > room && !(h > ch && room > ch * 0.4)) { close(); room = ch; }
+            // nor is a title or a heading left with a page to itself: what is too tall for the rest runs on
+            var bare = group && group.every(function (g) { return g.node.matches('.ch-head, h2, h3') || g.none; });
+            if (group && need > room && !(h > ch * 0.5 && room > ch * 0.3 || bare && room > ch * 0.4)) { close(); room = ch; }
             (group = group || []).push(r);
-            if (h > ch || h > room) { // longer than a page: it runs on, and the next verse starts afresh
-                close();
-                return;
-            }
+            if (h > room) { level(); return; } // it runs on
             r.node.style.minHeight = h + 'px';
             if (!r.r) { r.r = make('blank'); }
             r.r.style.minHeight = h + 'px';
@@ -503,8 +590,9 @@
     /* ---- the furniture ---------------------------------------------------------- */
     function furnish() {
         main = $('main');
-        before = $('.verse-head a[rel="prev"], .pager a[rel="prev"]');
-        after = $('.verse-head a[rel="next"], .pager a[rel="next"]');
+        // the build says what comes before and after in the book (a verse of the Gītā has its own links)
+        before = $('head link[rel="prev"]') || $('.verse-head a[rel="prev"]');
+        after = $('head link[rel="next"]') || $('.verse-head a[rel="next"]');
         var bar = $('.reader-bar'), crumbs = $('.crumbs');
         if (!bar) {
             bar = make('reader-bar');
