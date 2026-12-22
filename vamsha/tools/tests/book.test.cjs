@@ -55,6 +55,54 @@ suite(async ({ browser, ok, watch, V }) => {
     await q.waitForFunction(() => !document.documentElement.dataset.turn, null, { timeout: 8000 }).catch(() => {});
     ok('three quick presses turn three leaves', await q.evaluate(() => /^4 \//.test(document.querySelector('.leaf').textContent) && !document.documentElement.dataset.turn), await q.locator('.leaf').textContent());
 
+    ok('…and nothing is left in the air', await q.evaluate(() => !document.querySelector('.turning')));
+
+    { // a leaf in the air: the old page on its front, the new one on its back, and the text under it
+    await q.evaluate(() => { const t = leaf.turn; leaf.turn = (...a) => { leaf.turn = t; return (window.held = t(...a.slice(0, 5), true)); }; });
+    const onPages = () => q.evaluate(() => Object.values(leaf.picture(document.querySelector('.boards'), true)).map((pic) => pic.words.map((w) => w[0]).join(' ')));
+    const old = await onPages();
+    await q.keyboard.press('ArrowRight');
+    await q.evaluate(() => held.move(500));
+    const fresh = await onPages();
+    const printed = await q.evaluate(() => [...document.querySelectorAll('.strip')].reduce((o, s) => { [...s.children].forEach((f, k) => f.querySelectorAll('span').forEach((w) => o[k].add(w.textContent))); return o; }, [new Set(), new Set()]).map((s) => [...s].join(' ')));
+    const all = (text, on) => text.split(' ').every((w) => on.includes(w));
+    ok('a leaf carries the page before on its front and the page after on its back', old[1] !== fresh[1] && all(old[1], printed[0]) && all(fresh[0], printed[1]), JSON.stringify([old[1].slice(0, 60), printed[0].slice(0, 60)]));
+    ok('…and is bent, not flat', await q.evaluate(() => new Set([...document.querySelectorAll('.strip')].map((s) => s.style.transform.match(/rotateY\((.*?)deg/)[1])).size > 5));
+    ok('…with what it covers hidden from a screen reader', await q.evaluate(() => document.querySelector('.turning').getAttribute('aria-hidden') === 'true'));
+    await q.evaluate(() => held.drop(true));
+    await q.waitForFunction(() => !document.querySelector('.turning') && !document.documentElement.dataset.turn);
+    // from one chapter to the next it is the same leaf
+    await q.goto(V + 'bhagavata/1/2.html');
+    await q.keyboard.press('ArrowLeft');
+    await q.waitForURL(/1\/1\.html/);
+    ok('the leaf goes on turning into another chapter', await q.waitForFunction(() => { const f = document.querySelector('.turning'); return f && /1\.2/.test(f.textContent); }, null, { timeout: 3000, polling: 5 }).then(() => true, () => false));
+    await q.waitForFunction(() => !document.querySelector('.turning'));
+
+    // under a finger
+    const phone = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
+    errs.push(...await watch(phone));
+    const t = await phone.newPage(), touch = await phone.newCDPSession(t);
+    t.on('pageerror', (e) => errs.push(e.message));
+    await t.goto(V + 'bhagavata/1/1.html');
+    const finger = (type, x) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y: 300 }] : [] });
+    const drag = async (from, to) => { await finger('touchStart', from); for (let i = 1; i <= 8; i++) { await finger('touchMove', from + (to - from) * i / 8); await sleep(16); } };
+    const page = () => t.evaluate(() => +document.querySelector('.leaf').textContent.split(' / ')[0]);
+    const down = () => t.waitForFunction(() => !document.querySelector('.turning'));
+    await drag(350, 290);
+    const a1 = await t.evaluate(() => document.querySelector('.strip:last-child').getBoundingClientRect().right);
+    await finger('touchMove', 200); await sleep(40);
+    const a2 = await t.evaluate(() => document.querySelector('.strip:last-child').getBoundingClientRect().right);
+    ok('a leaf follows the finger', a2 < a1 - 50, `${a1} ${a2}`);
+    await finger('touchEnd'); await down();
+    ok('…and let go of, it turns', await page() === 2, String(await page()));
+    await drag(350, 300); await sleep(150); await finger('touchEnd'); await down();
+    ok('…or lies down again, if it was hardly lifted', await page() === 2 && await t.evaluate(() => /^2 /.test(document.querySelector('.leaf').textContent)), String(await page()));
+    await drag(60, 250); await finger('touchEnd'); await down();
+    ok('…and the other way it turns back', await page() === 1, String(await page()));
+    await phone.close();
+
+    }
+
     // …and without the movement
     await p.goto(V + 'bhagavata/1/1.html');
     let n = await leaf();

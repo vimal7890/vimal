@@ -470,7 +470,9 @@
         document.head.appendChild(hint);
     }
 
+    var laying = false; // a leaf that was let go is on its way back
     function turn(by) {
+        if (laying) leaf.clear();
         var to = at + by, way = by > 0 ? 'next' : 'prev';
         window.dispatchEvent(new CustomEvent('bookturn'));
         if (to >= total()) through();
@@ -478,6 +480,7 @@
             var link = by > 0 ? after : before;
             if (!link) return;
             root.dataset.turn = way;
+            if (window.leaf && !calm.matches) { leaf.clear(); leaf.keep(book, two.matches); }
             try { sessionStorage.turn = way; } catch (e) { /* it opens at its first page */ }
             location.href = link.href;
             return;
@@ -485,16 +488,16 @@
         go(to);
     }
 
-    var turning = 0;
-    function go(to) {
-        var mine = ++turning, way = to > at ? 'next' : 'prev';
+    /** Turns to a page of this chapter. With `held` it returns the leaf, to be moved by hand. */
+    function go(to, held) {
+        var way = to > at ? 'next' : 'prev', was = window.leaf && !calm.matches ? leaf.picture(book, two.matches) : null;
         at = to; // at once, so that a second press goes on from there
-        if (!document.startViewTransition || calm.matches) { paint(); return; }
+        paint();
+        return was ? lift(way, was, held) : null;
+    }
+    function lift(way, was, held) {
         root.dataset.turn = way;
-        var done = function () { if (mine === turning) delete root.dataset.turn; };
-        var t = document.startViewTransition(paint);
-        t.ready.catch(function () { /* another turn came before it was done */ });
-        t.finished.then(done, done);
+        return leaf.turn(book, way, was, leaf.picture(book, two.matches), function () { delete root.dataset.turn; }, held);
     }
 
     /* ---- the furniture ---------------------------------------------------------- */
@@ -568,9 +571,37 @@
         }, true);
 
         // a swipe, or a press on the outer edge of a page
-        var from = null;
-        stage.addEventListener('pointerdown', function (e) { from = e.isPrimary ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; });
+        var from = null, held = null;
+        stage.addEventListener('pointerdown', function (e) { if (!held) from = e.isPrimary ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; });
+        // under a finger the leaf goes where the finger goes
+        stage.addEventListener('pointermove', function (e) {
+            if (!e.isPrimary || !from || e.pointerType === 'mouse' || calm.matches || !window.leaf) return;
+            var dx = e.clientX - from.x, dy = e.clientY - from.y;
+            if (!held) {
+                if (Math.abs(dx) < 12 || Math.abs(dx) < 1.6 * Math.abs(dy) || String(window.getSelection())) return;
+                var by = dx < 0 ? 1 : -1;
+                if (at + by >= total()) through();
+                if (at + by < 0 || at + by >= total()) return; // another chapter: when it is let go
+                window.dispatchEvent(new CustomEvent('bookturn'));
+                held = { by: by, x: e.clientX, now: e.clientX, last: 0, far: 0, when: 0, leaf: go(at + by, true) };
+            }
+            held.last = e.clientX - held.now;
+            held.now = e.clientX;
+            held.when = e.timeStamp;
+            held.far = held.leaf.move((held.x - e.clientX) * held.by);
+        });
+        var letGo = function (on) {
+            var h = held;
+            held = from = null;
+            if (on) { h.leaf.drop(true); return; }
+            // laid back where it was: the page under it is the old one again once it is down
+            laying = true;
+            h.leaf.drop(false, function () { laying = false; at -= h.by; paint(); });
+        };
+        stage.addEventListener('pointercancel', function () { if (held) letGo(false); from = null; });
         stage.addEventListener('pointerup', function (e) {
+            if (held && e.timeStamp - held.when > 80) held.last = 0; // it was held still, not flicked
+            if (held) { letGo(held.last * held.by < 1 && (held.far > 0.35 || held.last * held.by < -1)); return; }
             if (!from) return;
             var dx = e.clientX - from.x, dy = e.clientY - from.y, quick = Date.now() - from.t < 700;
             from = null;
@@ -631,7 +662,9 @@
     goTo(false);
     listenTo();
     root.classList.add('set');
-    setTimeout(function () { if (!turning) delete root.dataset.turn; }, 900);
+    // turned to from another chapter, whose last page comes with it
+    var was = root.dataset.turn && window.leaf && !calm.matches && leaf.kept(book, two.matches);
+    if (was) lift(root.dataset.turn, was); else delete root.dataset.turn;
     // the browser may keep the page to come back to: it is not being turned any more
     window.addEventListener('pageshow', function (event) { if (event.persisted) delete root.dataset.turn; });
     // letters of another width, once they have loaded, move the lines

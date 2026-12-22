@@ -1,7 +1,7 @@
 /* The visual library: the home page's bookcase, and the fourteen texts on it laid out as
  * books. It is a layer over pages that are whole without it: the readers' scripts write
- * plain HTML, and this adds book.css, book.js and a class to it. book.js then sets the
- * page's text on facing pages.
+ * plain HTML, and this adds book.css, book.js, leaf.js and a class to it. book.js then sets
+ * the page's text on facing pages, and leaf.js turns them.
  *
  * To go back to the plain site, set LIBRARY to false and run the build. The site as it was
  * before the library is commit a366d4700 (22 December 2026). */
@@ -62,7 +62,7 @@ export function asBook(file, html) {
         .replace(/ *<link rel="preload"[^>]*Bagnard[^>]*>\n/, "")
         .replace(/( *)(<link rel="stylesheet" href="[^"]*site\.css">\n)/, (m, sp, link) => `${m}${sp}<link rel="stylesheet" href="${up}book.css">\n${sp}${HEAD}\n`)
         // last of the scripts; the page is painted once it is set, not before
-        .replace("</head>", `    <script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
+        .replace("</head>", `    <script src="${up}leaf.js" defer blocking="render"></script>\n    <script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
 }
 
 /** All a reader's pages, each as a page of its book. */
