@@ -2,13 +2,14 @@
  * Mārkaṇḍeya Purāṇa to the Sūrya Siddhānta. data/texts/<key>.json holds each one's Sanskrit
  * (GRETIL's, made by scripts/import-texts.mjs), data/texts/en/<key>.json its English
  * ({chapters: {chapter: {verse id: text}}}, or a chapter as passages [{v: [first id, last id],
- * en}] where the translator runs verses together), and data/texts/anvaya/<key>/<chapter>.txt
- * its anvaya. scripts/reader.mjs makes their pages, texts/<key>/index.html and
+ * en}] where the translator runs verses together; ours.mjs adds the verses he has not), and
+ * data/texts/anvaya/<key>/<chapter>.txt its anvaya. scripts/reader.mjs makes their pages, texts/<key>/index.html and
  * texts/<key>/<chapter>.html; allTexts() makes texts/index.html, the list of everything. */
 import fs from "node:fs";
 import { loadAnvaya } from "./anvaya.mjs";
 import { workVerses } from "./anvaya-texts.mjs";
 import { BOOKS, GROUPS } from "./book.mjs";
+import { creditOf, withOurs } from "./ours.mjs";
 import { cap, contents, curly, devNum, esc, englishRuns, page, titleOf } from "./reader.mjs";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/texts/${f}`, import.meta.url), "utf8"));
@@ -20,17 +21,20 @@ function chapters(w) {
     const en = read(`en/${w.key}.json`).chapters, all = read(`${w.key}.json`).chapters, single = all.length === 1;
     const stray = Object.keys(en).filter((id) => !all.some((c) => c.id === id));
     if (stray.length) throw new Error(`data/texts/en/${w.key}.json: there is no chapter ${stray.join(", ")}`);
-    return all.map((c) => {
-        const where = `data/texts/en/${w.key}.json: ${c.id}`, own = en[c.id] || {}, ids = c.verses.map((v) => v.id);
-        if (!Array.isArray(own)) { const lost = Object.keys(own).filter((id) => !ids.includes(id)); if (lost.length) throw new Error(`${where}: there is no verse ${lost.join(", ")}`); }
-        const passages = Array.isArray(own) ? own : ids.filter((id) => own[id]).map((id) => ({ v: [id, id], en: own[id] }));
+    const english = withOurs(`texts/${w.key}`, all.map((c) => {
+        const his = en[c.id] || {}, ids = c.verses.map((v) => v.id), lost = Array.isArray(his) ? [] : Object.keys(his).filter((id) => !ids.includes(id));
+        if (lost.length) throw new Error(`data/texts/en/${w.key}.json: ${c.id}: there is no verse ${lost.join(", ")}`);
+        return { id: c.id, ids, passages: Array.isArray(his) ? his : ids.filter((id) => his[id]).map((id) => ({ v: [id, id], en: his[id] })) };
+    }));
+    return all.map((c, i) => {
         const words = loadAnvaya("texts", `${w.key}/${c.id}`, workVerses(w, c));
         const verses = c.verses.map((v) => ({ id: v.id, n: !v.v ? "–" : /^0(\.|$)/.test(v.v) ? "Opening" : v.v, l: v.l, sp: v.sp, words: words?.[v.id] }));
         const html = (t) => t && esc(curly(t)).replace(/\n/g, "<br>");
+        const items = englishRuns(c.verses.map((v) => v.id), english[i], `data/texts/en/${w.key}.json: ${c.id}`)
+            .map(({ from, to, en, own }) => (from === to ? { ...verses[from], en: html(en), own } : { verses: verses.slice(from, to + 1), en: html(en) }));
         return {
             n: c.ref.split(".").pop(), ref: c.ref, id: c.id, file: `texts/${w.key}/${single ? "index" : c.id}.html`,
-            title: single ? "" : titleOf(`texts/${w.key}/${c.id}`), doubts: c.notes,
-            items: englishRuns(ids, passages, where).map(({ from, to, en }) => (from === to ? { ...verses[from], en: html(en) } : { verses: verses.slice(from, to + 1), en: html(en) })),
+            title: single ? "" : titleOf(`texts/${w.key}/${c.id}`), doubts: c.notes, items, ...creditOf(translator(w.english), items, w.unit),
         };
     });
 }

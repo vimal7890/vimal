@@ -22,12 +22,14 @@
  * *HV_113.44cd*1512 around other star passages; its unsuffixed lead and its
  * :1 and :2 continuation are kept in source order. Single-line prose
  * delimiters are removed for display; editorial notes are not imported.
+ * Slips of typing in the verses are put right from data/slips.json.
  * All other chapter, verse, star-passage and line counts are checked against
  * this source version. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mend, unused } from "./mend.mjs";
+import { count, left, right } from "./slips.mjs";
 
 const sourceDir = process.argv[2];
 if (!sourceDir) {
@@ -431,6 +433,8 @@ for (const chapter of chapters) {
     for (const item of chapter.items) {
         delete item.key;
         if (item.type === "verse") {
+            const lines = item.parts.filter((part) => part.type === "line"); // its slips of typing (data/slips.json)
+            right("harivamsha", chapter.chapter, item.id, lines.map((part) => part.text)).forEach((text, i) => { lines[i].text = text; });
             for (const part of item.parts) if (part.type === "star") {
                 delete part.key;
                 delete part.lineNumbers;
@@ -440,6 +444,8 @@ for (const chapter of chapters) {
         }
     }
 }
+
+if (left("harivamsha").length) throw new Error(`data/slips.json has verses that are not in the file: ${left("harivamsha").join("; ")}`);
 
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "harivamsha");
 fs.mkdirSync(out, { recursive: true });
@@ -452,4 +458,4 @@ for (const chapter of chapters) {
         items: chapter.items,
     }, null, 1) + "\n");
 }
-console.log(`118 chapters, 6,072 verses, 1,633 star passages, 4,650 star lines; 7 reference mends.`);
+console.log(`118 chapters, 6,072 verses, 1,633 star passages, 4,650 star lines; 7 reference mends, ${count("harivamsha")} slips of typing put right.`);

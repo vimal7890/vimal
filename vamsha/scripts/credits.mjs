@@ -11,6 +11,7 @@
  * or, where that does not fit, `sanskrit` and `translation`, a sentence of HTML each. */
 import { readFileSync } from "node:fs";
 import { BOOKS, GROUPS } from "./book.mjs";
+import { list, runs } from "./ours.mjs";
 import { curly, esc, num } from "./reader.mjs";
 
 export const GRETIL = "https://gretil.sub.uni-goettingen.de/gretil/corpustei/";
@@ -28,20 +29,21 @@ function translation({ english: e }) {
     return `${esc(e.by)}, ${link(e.url, `<i>${esc(title)}</i>`)}${esc(rest)}${e.terms === "in the public domain" ? "" : `; ${esc(e.terms)}`}.${e.notes ? ` ${say(e.notes)}` : ""}`;
 }
 
-/** The verses that have no English: by their numbers where they are few, otherwise how many. */
-function without(w) {
-    const unit = w.unit || "verse", parts = w.divisions.some((d) => d.over), lost = [];
-    let all = 0;
-    for (const d of w.divisions) for (const c of d.chapters) {
-        for (const x of c.extra ? [] : c.items) {
-            const verses = x.h ? [] : x.verses || [x];
-            all += verses.length;
-            if (!x.en) lost.push(...verses.map((v) => (c.ref && !c.file.endsWith("/index.html") ? `${parts && !c.ref.startsWith(d.over.toLowerCase()) && d !== w.divisions[1] ? `${d.over.toLowerCase()} ` : ""}${c.ref}.${v.n}` : v.n)));
-        }
-    }
-    if (!lost.length) return "";
-    if (lost.length > 24) return ` ${num(lost.length)} of its ${num(all)} ${unit}s have no English of their own.`;
-    return ` No English for ${lost.join(", ").replace(/, ([^,]+)$/, " or $1")}.`;
+/** Those verses of a work that `is` picks, by their numbers: "10.19, 11.7–8, 11.12–40". */
+function which(w, is) {
+    const parts = w.divisions.some((d) => d.over);
+    return w.divisions.flatMap((d) => d.chapters.filter((c) => !c.extra).flatMap((c) => {
+        const verses = c.items.flatMap((x) => (x.h ? [] : (x.verses || [x]).map((v) => ({ n: v.n, en: x.en, own: x.own }))));
+        const part = parts && !c.ref.startsWith(d.over.toLowerCase()) && d !== w.divisions[1] ? `${d.over.toLowerCase()} ` : "";
+        return runs(verses, is, "–").map((n) => (n === "Opening" ? `the opening of ${c.ref}` : c.ref && !c.file.endsWith("/index.html") ? `${part}${c.ref}.${n}` : n));
+    }));
+}
+/** What the translator has not: the verses that Claude put into English for this site, and those left without. */
+function besides(w) {
+    const verses = w.divisions.flatMap((d) => d.chapters).filter((c) => !c.extra).flatMap((c) => c.items).flatMap((x) => (x.h ? [] : x.verses ? x.verses.map(() => x) : [x]));
+    const ours = which(w, (v) => v.own), none = which(w, (v) => !v.en), units = `${w.unit || "verse"}s`, claude = `translated for this site by ${link("#claude", "Claude")}`;
+    return (!ours.length ? "" : ours.length > 24 ? ` What has no English there, ${num(verses.filter((x) => x.own).length)} of the ${num(verses.length)} ${units}, was ${claude}; each chapter says which.` : ` What has no English there was ${claude}: ${list(ours)}.`)
+        + (!none.length ? "" : none.length > 24 ? ` ${num(verses.filter((x) => !x.en).length)} of its ${num(verses.length)} ${units} have no English of their own.` : ` No English for ${none.join(", ").replace(/, ([^,]+)$/, " or $1")}.`);
 }
 
 /** The lines of attributions.html between its `books` markers. */
@@ -50,7 +52,7 @@ export const booksCredits = (works) => GROUPS.flatMap((g) => [
     `<dl class="sources">`,
     ...g.books.map((b) => {
         const w = works.find((x) => x.at === b.at), f = w.from;
-        return `<dt id="${w.source}">${link(`${b.at}/index.html`, esc(b.en))}</dt>\n<dd>Sanskrit: ${f.sanskrit || sanskrit(f)}<br>English: ${f.translation || translation(f)}${without(w)}</dd>`;
+        return `<dt id="${w.source}">${link(`${b.at}/index.html`, esc(b.en))}</dt>\n<dd>Sanskrit: ${f.sanskrit || sanskrit(f)}<br>English: ${f.translation || translation(f)}${besides(w)}</dd>`;
     }),
     `</dl>`,
 ]);

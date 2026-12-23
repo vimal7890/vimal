@@ -23,12 +23,13 @@
  *              and `extra` a chapter that is not part of the text and is not counted with it
  *   items      in the order they are read:
  *              { h, sa, id }                                 a heading within the chapter
- *              { id, n, l, sp, iast, words, en, enSp, gloss, prose }
+ *              { id, n, l, sp, iast, words, en, enSp, own, gloss, prose }
  *                                                            a verse: its number, its lines in IAST (or
  *                                                            Devanagari), who speaks (in both languages),
  *                                                            its anvaya ([[word, meaning], …]), its
- *                                                            English (HTML), its commentary (paragraphs),
- *                                                            and whether it is prose
+ *                                                            English (HTML) and whether that is Claude's
+ *                                                            where the rest is not, its commentary
+ *                                                            (paragraphs), and whether it is prose
  *              { verses: [verse, …], en }                    verses that share one passage of English
  *
  * workPages() makes the pages, and workRow() its row for the site's search. */
@@ -103,11 +104,11 @@ export const crumbs = (up) => up.length ? `<nav class="crumbs" aria-label="The w
 export function englishRuns(numbers, passages, where) {
     const runs = [];
     let at = 0;
-    for (const { v: [first, last], en } of passages) {
+    for (const { v: [first, last], en, own } of passages) {
         const from = numbers.indexOf(first), to = numbers.indexOf(last);
         if (from < at || to < from || !en.trim()) throw new Error(`${where}: the English for ${first}-${last} does not fit its verses`);
         while (at < from) runs.push({ from: at, to: at++ });
-        runs.push({ from, to, en });
+        runs.push({ from, to, en, own });
         at = to + 1;
     }
     while (at < numbers.length) runs.push({ from: at, to: at++ });
@@ -115,7 +116,7 @@ export function englishRuns(numbers, passages, where) {
 }
 /** A chapter's verses and its passages of English as items. */
 export const inRuns = (verses, passages, where) => englishRuns(verses.map((v) => v.at ?? v.n), passages, where)
-    .map(({ from, to, en }) => (from === to ? { ...verses[from], en: en && esc(curly(en)) } : { verses: verses.slice(from, to + 1), en: esc(curly(en)) }));
+    .map(({ from, to, en, own }) => (from === to ? { ...verses[from], en: en && esc(curly(en)), own } : { verses: verses.slice(from, to + 1), en: esc(curly(en)) }));
 
 /* ---- a verse ------------------------------------------------------------------------------ */
 

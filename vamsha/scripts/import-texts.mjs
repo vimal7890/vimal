@@ -25,12 +25,15 @@
  * (12, 31, 14) is mended; a line without a number goes with the verse after it, and a
  * whole verse without one stands unnumbered; a number that repeats keeps both
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
- * so in `notes`, which the page shows. Slips put right from a printed edition stand
- * line by line in data/texts/fixes/<key>.json, with what the file has. What the file sets outside its verses
- * (headings, colophons, variants) is left out, and counted in the report. */
+ * so in `notes`, which the page shows. Slips of typing are put right one word at a time
+ * (data/slips.json), or line by line from a printed edition (data/texts/fixes/<key>.json),
+ * with what the file has; what must be mended before the verses can be told apart is in the
+ * catalogue (`fix`). What the file sets outside its verses (headings, colophons, variants)
+ * is left out, and counted in the report. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { count, left, right } from "./slips.mjs";
 
 const [src, ...only] = process.argv.slice(2);
 if (!src) { console.error("usage: node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY …]"); process.exit(1); }
@@ -376,6 +379,8 @@ for (const w of works) {
         delete c.was;
         if (notes.length) c.notes = notes;
     }
+    for (const c of chapters) for (const v of c.verses) v.l = right(`texts/${w.key}`, c.id, v.id, v.l);
+    if (left(`texts/${w.key}`).length) { console.error(`${w.key}: data/slips.json has verses that are not in the file: ${left(`texts/${w.key}`).join("; ")}`); failed = true; continue; }
     const verses = chapters.reduce((a, c) => a + c.verses.length, 0);
     if (w.count && (w.count[0] !== chapters.length || w.count[1] !== verses)) { console.error(`${w.key}: ${chapters.length} chapters and ${verses} verses, expected ${w.count.join(" and ")}`); failed = true; continue; }
     fs.writeFileSync(path.join(out, `${w.key}.json`), JSON.stringify({ _about: `${w.en}: the Sanskrit in IAST from GRETIL's ${w.file}.xml, CC BY-NC-SA 4.0. Made by scripts/import-texts.mjs; do not edit by hand.`, key: w.key, chapters }) + "\n");
@@ -384,7 +389,7 @@ for (const w of works) {
         (rep.mended.length ? ` | misnumbered ${rep.mended.length}` : "") + (rep.kept ? ` | loose lines kept ${rep.kept}` : "") + (rep.unnumbered ? ` | unnumbered ${rep.unnumbered}` : "") +
         (rep.repeats.length ? ` | repeats ${rep.repeats.length}: ${rep.repeats.slice(0, 4).join(" ")}` : "") +
         (rep.gaps.length ? ` | gaps in ${rep.gaps.length} ch: ${rep.gaps.slice(0, 3).join("; ").slice(0, 90)}` : "") +
-        (rep.empty.length ? ` | empty ${rep.empty.length}` : "") + (rep.skipped ? ` | skipped ${rep.skipped}` : "") + ` | dropped lines ${rep.dropped.length}`);
+        (rep.empty.length ? ` | empty ${rep.empty.length}` : "") + (rep.skipped ? ` | skipped ${rep.skipped}` : "") + (count(`texts/${w.key}`) ? ` | slips put right ${count(`texts/${w.key}`)}` : "") + ` | dropped lines ${rep.dropped.length}`);
     if (process.env.REPORT) fs.appendFileSync(process.env.REPORT, `\n## ${w.key}\nmoved: ${rep.moved.join("; ")}\nrepeats: ${rep.repeats.join(" ")}\ngaps: ${rep.gaps.join("; ")}\nempty: ${rep.empty.join(" ")}\ndropped:\n${rep.dropped.map((x) => "  " + x.slice(0, 200)).join("\n")}\n`);
 }
 if (failed) process.exit(1);

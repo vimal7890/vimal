@@ -1,10 +1,10 @@
 /* Vālmīki's Rāmāyaṇa, from data/ramayana/: text-N.json (GRETIL's Sanskrit of the Baroda
- * critical edition, made by scripts/import-ramayana.mjs) and en-N.json (the English,
- * {"sargas": {"<sarga>": [{"v": [first, last], "en"}]}}: where a sentence of it covers
- * several verses they stand together). scripts/reader.mjs makes its pages:
- * ramayana/<kāṇḍa>/<sarga>.html. */
+ * critical edition, made by scripts/import-ramayana.mjs) and en-N.json (SanskritSahitya.org's
+ * English with our corrections, ours.json, put in by scripts/import-ramayana-en.mjs:
+ * {"sargas": {"<sarga>": [{"v": [first, last], "en"}]}}, a passage for each verse).
+ * scripts/reader.mjs makes its pages: ramayana/<kāṇḍa>/<sarga>.html. */
 import fs from "node:fs";
-import { inRuns, titleOf } from "./reader.mjs";
+import { inRuns, num, titleOf } from "./reader.mjs";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/ramayana/${f}`, import.meta.url), "utf8"));
 const KANDAS = [
@@ -17,14 +17,17 @@ const KANDAS = [
     ["Uttara Kāṇḍa", "उत्तरकाण्डम्", "Rāvaṇa’s history, Rāma’s reign, Sītā’s second exile, her sons Kuśa and Lava, and the end."],
 ];
 
+const OURS = "https://github.com/vimal7890/vimal/blob/main/vamsha/data/ramayana/ours.json";
+
 export const ramayana = () => ({
     at: "ramayana", key: "vamsha-ramayana-show", source: "ramayana",
     layers: ["sa", "iast", "en"],
     division: ["book", "Kāṇḍa"], chapter: ["chapter", "Sarga"],
-    credit: { sa: "the Baroda critical edition, from GRETIL", en: "Manmatha Nath Dutt, 1891–94" },
+    credit: { sa: "the Baroda critical edition, from GRETIL", en: "Gemini for SanskritSahitya.org, corrected by Claude, both AI models; not checked by a scholar" },
     from: {
         file: "sa_rAmAyaNa", edition: "the critical edition (Baroda, 1960–75)", input: "Muneo Tokunaga, revised by John Smith and proofread by ten others",
-        english: { by: "Manmatha Nath Dutt", from: "The Ramayana (Calcutta, 1891–94)", url: "https://www.gutenberg.org/ebooks/57265", terms: "in the public domain" },
+        mends: ["In 6.53.32 the file has half a line twice, and what should stand there is taken from the southern edition."],
+        translation: `one line for each verse, made for <a href="https://www.sanskritsahitya.org/ramayanam">SanskritSahitya.org</a> by Gemini 2.5 Pro, an AI model, and shared by that site for free use. <a href="#claude">Claude</a> read it through against the Sanskrit for this one, wrote <a href="${OURS}">${num(Object.keys(read("ours.json")).length)} of the 18,761 verses</a> anew, and made its names and spelling the same as elsewhere here. No scholar has checked it.`,
     },
     divisions: KANDAS.map(([title, sa, about], i) => {
         const k = i + 1, en = read(`en-${k}.json`).sargas, { sargas } = read(`text-${k}.json`);

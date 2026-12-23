@@ -9,12 +9,14 @@
  * John Smith, CC BY-NC-SA 4.0. Each verse is an <lg xml:id="R_k.sss.vvv"> of
  * one to four <l> lines; some lines wrap their pādas in <seg type="pāda">,
  * whose tags are stripped. The line ids are not kept (two lines in 5.15
- * repeat one id in the file). The text is clean: 7 kāṇḍas, with 76, 111, 71,
- * 66, 66, 116 and 100 sargas, 18,761 verses, numbered without a gap or repeat,
- * so no mends are needed. The import stops if any of that does not hold. */
+ * repeat one id in the file). The numbering is clean: 7 kāṇḍas, with 76, 111,
+ * 71, 66, 66, 116 and 100 sargas, 18,761 verses, without a gap or repeat. The
+ * words are not quite: data/slips.json puts right what was mistyped. The
+ * import stops if any of that does not hold. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { count, left, right } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-ramayana.mjs SOURCE_DIR"); process.exit(1); }
@@ -61,7 +63,7 @@ while ((m = lgRe.exec(body))) {
         l.push(line);
     }
     if (!l.length) throw new Error(`${k}.${s}.${v}: no lines`);
-    sarga.verses.push({ v: String(v), id: `v${v}`, l });
+    sarga.verses.push({ v: String(v), id: `v${v}`, l: right("ramayana", `${k}.${s}`, `v${v}`, l) });
     verses++;
 }
 for (const book of books) {
@@ -72,6 +74,7 @@ for (const book of books) {
     });
 }
 if (verses !== TOTAL) throw new Error(`${verses} verses, expected ${TOTAL}`);
+if (left("ramayana").length) throw new Error(`data/slips.json has verses that are not in the file: ${left("ramayana").join("; ")}`);
 
 for (const book of books) {
     const file = path.join(out, `text-${book.kanda}.json`);
@@ -81,4 +84,4 @@ for (const book of books) {
         sargas: book.sargas,
     }, null, 1) + "\n");
 }
-console.log(`${books.length} books, ${books.reduce((a, b) => a + b.sargas.length, 0)} sargas, ${verses} verses; no mends needed.`);
+console.log(`${books.length} books, ${books.reduce((a, b) => a + b.sargas.length, 0)} sargas, ${verses} verses; ${count("ramayana")} slips of typing put right.`);
