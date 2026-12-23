@@ -49,7 +49,7 @@ export const short = (s, n) => (s.length <= n ? s : `${s.slice(0, n + 1).replace
 /** Straight quotation marks and apostrophes made curly, and two hyphens a dash. */
 export const curly = (s) => s.replace(/\s*--+\s*/g, "—")
     .replace(/(^|[\s([{—–‘-])"(?=\S)/g, "$1“").replace(/"/g, "”")
-    .replace(/(^|[\s([{—–“-])'(?=(?:tis|twas|twere|twill|neath|gainst|tween|mid|mongst)\b)/gi, "$1’")
+    .replace(/(^|[\s([{—–“-])'(?=(?:tis|twas|twere|twill|twixt|neath|gainst|tween|mid|mongst)\b)/gi, "$1’")
     .replace(/(^|[\s([{—–“-])'(?=\S)/g, "$1‘").replace(/'/g, "’");
 
 /** The texts' own words for their parts. In English they are books, chapters and verses,

@@ -10,7 +10,8 @@
  * What is done to it:
  *   - `house`, below: British spelling, curly quotation marks, small letters for the kinds of beings
  *     and for king, queen and lord, one form for each name (the one the rest of the library uses).
- *     A verse that is all speech has no quotation marks of its own, as in the Bhāgavata;
+ *     A verse that is all speech has no quotation marks of its own, as in the Bhāgavata, and
+ *     elsewhere speech stands in double marks (`speech`);
  *   - `beings`: where the source says "demon", the Sanskrit's own word (rākṣasa, asura, dānava …);
  *   - data/ramayana/ours.json, {"kāṇḍa.sarga.verse": "…"}, is put in its place: the verses that
  *     were read against the Sanskrit and found wrong, incomplete or unclear, and those whose English
@@ -91,6 +92,17 @@ function bare(t) {
     return m[1].replace(/‘((?:[^‘’]|(?<=\p{L})’(?=\p{L})|(?<=s)’(?= \p{Ll}))*)’(?!\p{L})/gu, "“$1”");
 }
 
+/** Speech stands in double marks, and what is quoted in it in single ones. */
+export function speech(t) {
+    if (!/^[^“]*(?<![^\s([—–])‘/u.test(t)) return t;
+    const open = [];
+    return [...t].map((c, i, s) => {
+        if (c === "“" || c === "‘") return open.push(c) % 2 ? "“" : "‘";
+        if (c !== "”" && (c !== "’" || open.at(-1) !== "‘" || /[\p{L}\p{M}]/u.test(s[i + 1] ?? ""))) return c;
+        return open.length && open.pop() && open.length % 2 ? "’" : "”";
+    }).join("");
+}
+
 export function house(text) {
     let t = text.normalize("NFC").replace(/ṛ̥|r̥/g, "ṛ").replace(/R̥/g, "Ṛ").replace(/[̥৷]/g, "").replace(/ä/g, "ā").replace(/\s+/g, " ").trim();
     t = bare(curly(t));
@@ -142,7 +154,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
                 if (a.slice(0, 5) !== b.slice(0, 5) && a.slice(-5) !== b.slice(-5)) throw new Error(`${id}: their Sanskrit is not ours\n${a}\n${b}`);
                 if (ours[id]) used.add(id);
                 else if (Math.abs(a.length - b.length) > 6) short.push(id); // their Sanskrit, and so their English, is not the whole verse
-                return { v: [String(v.v), String(v.v)], en: beings(id, ours[id] ?? house(r.es), v.l.join(" ")) };
+                return { v: [String(v.v), String(v.v)], en: bare(speech(beings(id, ours[id] ?? house(r.es), v.l.join(" ")))) };
             });
         }
         fs.writeFileSync(path.join(DATA, `en-${k}.json`), `{"sargas":{\n${Object.entries(sargas).map(([n, list]) => `"${n}": [\n${list.map((x) => JSON.stringify(x)).join(",\n")}\n]`).join(",\n")}\n}}\n`);
