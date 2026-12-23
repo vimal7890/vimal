@@ -1,133 +1,615 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#4f3a1f">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gautama Dharmasūtra 10 · Indic Library</title>
+<title>Gautama Dharmasūtra 10: Occupations of the four castes, and taxes · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gautama Dharmasūtra, Adhyāya 10: 68 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvijātīnām adhyayanam ijyā dānam.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gautama Dharmasūtra, chapter 10: Occupations of the four castes, and taxes. 68 sūtras in Sanskrit and transliteration, with an English translation. “(The lawful occupations common) to (all) twice-born men are studying the (Veda), offering sacrifices (for…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gautama-dharmasutra/10">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gautama Dharmasūtra 10 · Indic Library">
-<meta property="og:description" content="Gautama Dharmasūtra, Adhyāya 10: 68 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvijātīnām adhyayanam ijyā dānam.">
+<meta property="og:title" content="Gautama Dharmasūtra 10: Occupations of the four castes, and taxes · Indic Library">
+<meta property="og:description" content="Gautama Dharmasūtra, chapter 10: Occupations of the four castes, and taxes. 68 sūtras in Sanskrit and transliteration, with an English translation. “(The lawful occupations common) to (all) twice-born men are studying the (Veda), offering sacrifices (for…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gautama-dharmasutra/10">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="9.html">
+<link rel="next" href="11.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gautama Dharmasūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gautama Dharmasūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gautama Dharmasūtra <span class="ref">10</span> <span class="ref-sa" lang="sa">१०</span></h1>
-<p class="ch-sub">Adhyāya 10: 68 sūtras.</p>
-<p class="ch-notes">GRETIL’s text has no verse numbered 48 here.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gautama Dharmasūtra" data-sa="गौतमधर्मसूत्रम्" data-ref="10">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः १०</p>
+<p class="over">Chapter 10</p>
+<h1>Occupations of the four castes, and taxes</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gautama-dharmasutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gautama-dharmasutra">Georg Bühler, 1879</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">10.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विजातीनामध्ययनमिज्या दानम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvijātīnām adhyayanam ijyā dānam ||</p></div><div class="bv-en" data-show="en"><p>(The lawful occupations common) to (all) twice-born men are studying the (Veda), offering sacrifices (for their own sake), and giving (alms).</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">10.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मनस्याधिकाः प्रवचनयाजनप्रतिग्रहाः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmanasyādhikāḥ pravacanayājanapratigrahāḥ ||</p></div><div class="bv-en" data-show="en"><p>Teaching, performing sacrifices for others, and receiving alms (are) the additional (occupations) of a Brāhmaṇa.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">10.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वेषु नियमस्तु ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrveṣu niyamas tu ||</p></div><div class="bv-en" data-show="en"><p>But the former (three) are obligatory (on him).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">10.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आचार्यज्ञातिप्रियगुरुधनविद्यानियमेषु ब्रह्मणःसंप्रदानमन्यत्र यथोक्तात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ācāryajñātipriyagurudhanavidyāniyameṣu brahmaṇaḥsaṃpradānam anyatra yathoktāt ||</p></div><div class="bv-en" data-show="en"><p>Instruction in the Veda (may be given) without the above-mentioned (vows and ceremonies) in case a teacher, blood relations, friends or Gurus (receive it), and in case (the Veda) is exchanged for money or learning.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">10.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृषिवाणिज्ये वास्वयंकृते ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛṣivāṇijye vāsvayaṃkṛte ||</p></div><div class="bv-en" data-show="en"><p>Agriculture and trade (are) also (lawful for a Brāhmaṇa) provided he does not do the work himself,</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">10.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुसीदं च ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kusīdaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Likewise lending money at interest.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">10.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राज्ञोऽधिकं रक्षणं सर्वभूतानाम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājño 'dhikaṃ rakṣaṇaṃ sarvabhūtānām ||</p></div><div class="bv-en" data-show="en"><p>To protect all created beings is the additional (occupation) of a king,</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">10.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न्याय्यदण्डत्वम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nyāyyadaṇḍatvam ||</p></div><div class="bv-en" data-show="en"><p>And to inflict lawful punishments.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">10.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बिभृयाद्ब्राह्मणाञ्श्रोत्रियान् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bibhṛyād brāhmaṇāñ śrotriyān ||</p></div><div class="bv-en" data-show="en"><p>He shall support (those) Śrotriyas, (who are) Brāhmaṇas,</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">10.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निरुत्साहांश्च ब्राह्मणान् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirutsāhāṃś ca brāhmaṇān ||</p></div><div class="bv-en" data-show="en"><p>And people unable to work, (even if they are) not Brāhmaṇas,</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">10.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकरांश्च ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akarāṃś ca ||</p></div><div class="bv-en" data-show="en"><p>And those who are free from taxes,</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">10.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपकुर्वाणांश्च ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upakurvāṇāṃś ca ||</p></div><div class="bv-en" data-show="en"><p>And (needy) temporary students.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">10.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">योगश्च विजये ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yogaś ca vijaye ||</p></div><div class="bv-en" data-show="en"><p>And (to take) measures for ensuring victory (is another duty of a king),</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">10.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भये विशेषेण ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhaye viśeṣeṇa ||</p></div><div class="bv-en" data-show="en"><p>Especially when danger (from foes threatens the kingdom);</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">10.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चर्या च रथधनुर्भ्याम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caryā ca rathadhanurbhyām ||</p></div><div class="bv-en" data-show="en"><p>And (to learn) the management of chariots and the use of the bow (is a further duty of the king),</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">10.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सङ्ग्रामे संस्थानमनिवृत्तिश्च ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṅgrāme saṃsthānam anivṛttiś ca ||</p></div><div class="bv-en" data-show="en"><p>As well as to stand firm in battle and not to turn back.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">10.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न दोषो हिंसायामाहवे ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na doṣo hiṃsāyām āhave ||</p></div><div class="bv-en" data-show="en"><p>No sin (is committed) by injuring or slaying (foes) in battle,</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">10.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यत्रव्यश्वसारथ्यायुधकृताञ्जलिप्रकीर्णकेशपराङ्मुखोपविष्टस्थलवृक्षाधिरूढदूतगोब्राह्मणवादिभ्यः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyatravyaśvasārathyāyudhakṛtāñjaliprakīrṇakeśaparāṅmukhopaviṣṭasthalavṛkṣādhirūḍhadūtagobrāhmaṇavādibhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>Excepting those who have lost their horses, charioteers, or arms, those who join their hands (in supplication), those who flee with flying hair, those who sit down with averted faces, those who have climbed (in flight) on eminences or trees, messengers, and those who declare themselves to be cows or Brāhmaṇas.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">10.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षत्रियश्चेदन्यस्तमुपजीवेत्तद्वृत्त्या ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣatriyaś ced anyas tam upajīvet tadvṛttyā ||</p></div><div class="bv-en" data-show="en"><p>If another Kṣatriya is supported by (the king), he shall follow the same occupations as his (master).</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">10.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जेता लभेत सांग्रामिकं वित्तम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jetā labheta sāṃgrāmikaṃ vittam ||</p></div><div class="bv-en" data-show="en"><p>The victor shall receive the booty gained in battle.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">10.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाहनं तु राज्ञः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vāhanaṃ tu rājñaḥ ||</p></div><div class="bv-en" data-show="en"><p>But chariots and animals used for riding (belong) to the king,</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">10.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उद्धारश्चापृथग्जये ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">uddhāraś cāpṛthagjaye ||</p></div><div class="bv-en" data-show="en"><p>And a preferential share, except when the booty has been gained in single combat.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">10.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यत्तु यथार्हं भाजयेद्राजा ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyat tu yathārhaṃ bhājayed rājā ||</p></div><div class="bv-en" data-show="en"><p>But the king shall equitably divide (all) other (spoils).</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">10.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राज्ञो बलिदानं कर्षकैर्दशममष्टमं षष्ठं वा ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājño balidānaṃ karṣakairdaśamam aṣṭamaṃ ṣaṣṭhaṃ vā ||</p></div><div class="bv-en" data-show="en"><p>Cultivators (must) pay to the king a tax (amounting to) one tenth, one eighth, or one sixth (of the produce).</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">10.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पशुहिरण्ययोरप्येके पञ्चाशद्भागः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paśuhiraṇyayor apy eke pañcāśadbhāgaḥ ||</p></div><div class="bv-en" data-show="en"><p>Some declare, that (the tax) on cattle and gold (amounts to) one fiftieth (of the stock).</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">10.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विंशतिभागः शुल्कः पण्ये ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṃśatibhāgaḥ śulkaḥ paṇye ||</p></div><div class="bv-en" data-show="en"><p>In the case of merchandise one twentieth (must be paid by the seller) as duty,</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">10.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मूलफलपुष्पौषधमधुमांसतृनेन्धनानांषष्ठः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mūlaphalapuṣpauṣadhamadhumāṃsatṛnendhanānāṃṣaṣṭhaḥ ||</p></div><div class="bv-en" data-show="en"><p>(And) of roots, fruits, flowers, medicinal herbs, honey, meat, grass, and firewood one sixtieth.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">10.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्रक्षणधर्मित्वात् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadrakṣaṇadharmitvāt ||</p></div><div class="bv-en" data-show="en"><p>For it is the duty (of the king) to protect the (tax-payers).</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">10.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषु तु नित्ययुक्तः स्यात् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣu tu nityayuktaḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>But to (the collection of) these (taxes) he shall always pay particular attention.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">10.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अधिकेन वृत्तिः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhikena vṛttiḥ ||</p></div><div class="bv-en" data-show="en"><p>He shall live on the surplus.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">10.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिल्पिनो मासि मास्येकैकं कर्म कुर्युः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śilpino māsi māsy ekaikaṃ karma kuryuḥ ||</p></div><div class="bv-en" data-show="en"><p>Each artizan shall monthly do one (day's) work (for the king).</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">10.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेनात्मनोपजीविनो व्याख्याताः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etenātmanopajīvino vyākhyātāḥ ||</p></div><div class="bv-en" data-show="en"><p>Hereby (the taxes payable by) those who support themselves by personal labour have been explained,</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">10.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नौचक्रीवन्तश्च ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">naucakrīvantaś ca ||</p></div><div class="bv-en" data-show="en"><p>And (those payable by) owners of ships and carts.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">10.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भक्तं तेभ्यो दद्यात् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhaktaṃ tebhyo dadyāt ||</p></div><div class="bv-en" data-show="en"><p>He must feed these (persons while they work for him).</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">10.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पण्यं वणिग्भिरर्थापचयेन देयम् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paṇyaṃ vaṇigbhir arthāpacayena deyam ||</p></div><div class="bv-en" data-show="en"><p>The merchants shall (each) give (every month one) article of merchandise for less than the market value.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">10.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रनष्टमस्वामिकमधिगम्य राज्ञे प्रब्रूयुः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pranaṣṭam asvāmikam adhigamya rājñe prabrūyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who find lost (property) the owner of which is not (known), shall announce it to the king.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">10.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विख्याप्य संवत्सरं राज्ञा रक्ष्यम् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikhyāpya saṃvatsaraṃ rājñā rakṣyam ||</p></div><div class="bv-en" data-show="en"><p>The king shall cause it to be proclaimed (by the public crier), and (if the owner does not appear) hold it in his custody for a year.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">10.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऊर्ध्वमधिगन्तुश्चतुर्थं राज्ञः शेषः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ūrdhvam adhigantuś caturthaṃ rājñaḥ śeṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Afterwards one fourth (of the value goes) to the finder (and) the remainder to the king.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">10.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वामी रिक्थक्रयसंविभागपरिग्रहाधिगमेषु ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svāmī rikthakrayasaṃvibhāgaparigrahādhigameṣu ||</p></div><div class="bv-en" data-show="en"><p>A (man becomes) owner by inheritance, purchase, partition, seizure, or finding.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">10.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्याधिकं लब्धम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyādhikaṃ labdham ||</p></div><div class="bv-en" data-show="en"><p>Acceptance is for a Brāhmaṇa an additional (mode of acquisition);</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">10.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षत्रियस्य विजितम् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣatriyasya vijitam ||</p></div><div class="bv-en" data-show="en"><p>Conquest for a Kṣatriya;</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">10.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निर्विष्टं वैश्यशूद्रयोः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirviṣṭaṃ vaiśyaśūdrayoḥ ||</p></div><div class="bv-en" data-show="en"><p>Gain (by labour) for a Vaiśya or Śūdra.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">10.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निध्यधिगमो राजधनम् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nidhyadhigamo rājadhanam ||</p></div><div class="bv-en" data-show="en"><p>Treasure-trove is the property of the king.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">10.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्याभिरूपस्य ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyābhirūpasya ||</p></div><div class="bv-en" data-show="en"><p>Excepting (such as is found) by a Brāhmaṇa who lives according to (the law).</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">10.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अब्राह्मणोऽप्याख्याता षष्ठं लभेतेत्येके ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abrāhmaṇo 'py ākhyātā ṣaṣṭhaṃ labhetety eke ||</p></div><div class="bv-en" data-show="en"><p>Some declare, that a finder of a non-Brahmanical caste even, who announces (his find to the king), shall obtain one sixth (of the value).</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">10.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चौरहृतमपजित्य यथास्थानम्गमयेत् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caurahṛtam apajitya yathāsthānam gamayet ||</p></div><div class="bv-en" data-show="en"><p>Having recovered property stolen by thieves, he shall return it to the owner;</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">10.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोशाद्वा दद्यात् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kośād vā dadyāt ||</p></div><div class="bv-en" data-show="en"><p>Or (if the stolen property is not recovered) he shall pay (its value) out of his treasury.</p></div></div></div>
-<div class="bv prose" id="v48a"><p class="bv-n"><a href="#v48a">10.48a</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रक्ष्यं बालधनमा व्यवहारप्रापणात् ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rakṣyaṃ bāladhanam ā vyavahāraprāpaṇāt ||</p></div><div class="bv-en" data-show="en"><p>The property of infants must be protected until they attain their majority</p></div></div></div>
-<div class="bv prose" id="v48b"><p class="bv-n"><a href="#v48b">10.48b</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समावृत्तेर्वा ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samāvṛtter vā ||</p></div><div class="bv-en" data-show="en"><p>or complete their studentship.</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">10.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैश्यस्याधिकं कृषिवणिक्पाशुपाल्यकुसीदम् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśyasyādhikaṃ kṛṣivaṇikpāśupālyakusīdam ||</p></div><div class="bv-en" data-show="en"><p>The additional (occupations) of a Vaiśya are agriculture, trade, tending cattle, and lending money at interest.</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">10.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूद्रश्चतुर्थो वर्ण एकजातिः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūdraś caturtho varṇa ekajātiḥ ||</p></div><div class="bv-en" data-show="en"><p>The Śūdra (belongs to) the fourth caste, which has one birth (only).</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">10.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्यापि सत्यमक्रोधः शौचम् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyāpi satyam akrodhaḥ śaucam ||</p></div><div class="bv-en" data-show="en"><p>For him also (are prescribed) truthfulness, meekness, and purity.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">10.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आचमनार्थे पाणिपादप्रक्षालनमेवैके ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ācamanārthe pāṇipādaprakṣālanam evaike ||</p></div><div class="bv-en" data-show="en"><p>Some (declare), that instead of sipping water, he shall wash his hands and feet.</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">10.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्राद्धकर्म ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrāddhakarma ||</p></div><div class="bv-en" data-show="en"><p>(He shall also offer) the funeral oblations,</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">10.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भृत्यभरणम् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhṛtyabharaṇam ||</p></div><div class="bv-en" data-show="en"><p>Maintain those depending upon him,</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">10.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वदारवृत्तिः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadāravṛttiḥ ||</p></div><div class="bv-en" data-show="en"><p>Live with his wife (only),</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">10.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिचर्या चोत्तरेषाम् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paricaryā cottareṣām ||</p></div><div class="bv-en" data-show="en"><p>And serve the higher (castes).</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">10.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेभ्यो वृत्तिं लिप्सेत ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tebhyo vṛttiṃ lipseta ||</p></div><div class="bv-en" data-show="en"><p>From them he shall seek to obtain his livelihood.</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">10.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जीर्णान्युपानच्छत्रवासःकूर्चादीनि ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jīrṇāny upānacchatravāsaḥkūrcādīni ||</p></div><div class="bv-en" data-show="en"><p>(He shall use their) cast-off shoes, umbrellas, garments, and mats (for sitting on),</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">10.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उच्छिष्टाशनम् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ucchiṣṭāśanam ||</p></div><div class="bv-en" data-show="en"><p>(And) eat the remnants of their food;</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">10.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिल्पवृत्तिश्च ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śilpavṛttiś ca ||</p></div><div class="bv-en" data-show="en"><p>And (he may) live by (practising) mechanical arts;</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">10.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यं चार्यमाश्रयेद्भर्तव्यस्तेन क्षीणोऽपि ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaṃ cāryam āśrayed bhartavyas tena kṣīṇo 'pi ||</p></div><div class="bv-en" data-show="en"><p>And the Ārya under whose protection he places himself, must support him even if he (becomes) unable to work.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">10.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेन चोत्तरः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tena cottaraḥ ||</p></div><div class="bv-en" data-show="en"><p>And a man of higher caste (who is his master and has fallen into distress must be maintained) by him.</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">10.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदर्थोऽस्य निचयः स्यात् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadartho 'sya nicayaḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>His hoard shall serve this purpose.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">10.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुज्ञातोऽस्य नमस्कारो मन्त्रः ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anujñāto 'sya namaskāro mantraḥ ||</p></div><div class="bv-en" data-show="en"><p>If permission has been given to him, he may use the exclamation namaḥ (adoration) as his Mantra.</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">10.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाकयज्ञैः स्वयं यजेतेत्येके ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pākayajñaiḥ svayaṃ yajetety eke ||</p></div><div class="bv-en" data-show="en"><p>Some (declare), that he himself may offer the Pākayajñas.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">10.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वे चोत्तरोत्तरं परिचरेयुः ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarve cottarottaraṃ paricareyuḥ ||</p></div><div class="bv-en" data-show="en"><p>And all men must serve those who belong to higher castes.</p></div></div></div>
-<div class="bv prose" id="v67"><p class="bv-n"><a href="#v67">10.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आर्यानार्ययोर्व्यतिक्षेपे कर्मणः साम्यं ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āryānāryayor vyatikṣepe karmaṇaḥ sāmyaṃ ||</p></div><div class="bv-en" data-show="en"><p>If Āryans and non-Aryans interchange their occupations and conduct (the one taking that of the other, there is) equality (between them).</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विजातीनामध्ययनमिज्या दानम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvijātīnām adhyayanam ijyā dānam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="9.html">← 9</a><a class="next" rel="next" href="11.html">11 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-dharmasUtra.xml">GRETIL</a>; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gautama-dharmasutra">About this text</a>.</p>
-<p class="lic">English by Georg Bühler, from <a href="https://archive.org/details/pt1sacredlawsof02bhuoft">The Sacred Laws of the Āryas, part 1 (Sacred Books of the East 2, Oxford, 1879)</a>; in the public domain. <a href="../../attributions.html#text-gautama-dharmasutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>(The lawful occupations common) to (all) twice-born men are studying the (Veda), offering sacrifices (for their own sake), and giving (alms).</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मनस्याधिकाः प्रवचनयाजनप्रतिग्रहाः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmanasyādhikāḥ pravacanayājanapratigrahāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Teaching, performing sacrifices for others, and receiving alms (are) the additional (occupations) of a Brāhmaṇa.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वेषु नियमस्तु ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrveṣu niyamas tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the former (three) are obligatory (on him).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आचार्यज्ञातिप्रियगुरुधनविद्यानियमेषु ब्रह्मणःसंप्रदानमन्यत्र यथोक्तात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ācāryajñātipriyagurudhanavidyāniyameṣu brahmaṇaḥsaṃpradānam anyatra yathoktāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Instruction in the Veda (may be given) without the above-mentioned (vows and ceremonies) in case a teacher, blood relations, friends or Gurus (receive it), and in case (the Veda) is exchanged for money or learning.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृषिवाणिज्ये वास्वयंकृते ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛṣivāṇijye vāsvayaṃkṛte ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Agriculture and trade (are) also (lawful for a Brāhmaṇa) provided he does not do the work himself,</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुसीदं च ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kusīdaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise lending money at interest.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राज्ञोऽधिकं रक्षणं सर्वभूतानाम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājño ’dhikaṃ rakṣaṇaṃ sarvabhūtānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To protect all created beings is the additional (occupation) of a king,</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न्याय्यदण्डत्वम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nyāyyadaṇḍatvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And to inflict lawful punishments.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बिभृयाद्ब्राह्मणाञ्श्रोत्रियान् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bibhṛyād brāhmaṇāñ śrotriyān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall support (those) Śrotriyas, (who are) Brāhmaṇas,</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निरुत्साहांश्च ब्राह्मणान् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirutsāhāṃś ca brāhmaṇān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And people unable to work, (even if they are) not Brāhmaṇas,</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकरांश्च ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akarāṃś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And those who are free from taxes,</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपकुर्वाणांश्च ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upakurvāṇāṃś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (needy) temporary students.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">योगश्च विजये ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yogaś ca vijaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (to take) measures for ensuring victory (is another duty of a king),</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भये विशेषेण ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhaye viśeṣeṇa ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Especially when danger (from foes threatens the kingdom);</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चर्या च रथधनुर्भ्याम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caryā ca rathadhanurbhyām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (to learn) the management of chariots and the use of the bow (is a further duty of the king),</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सङ्ग्रामे संस्थानमनिवृत्तिश्च ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṅgrāme saṃsthānam anivṛttiś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As well as to stand firm in battle and not to turn back.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न दोषो हिंसायामाहवे ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na doṣo hiṃsāyām āhave ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No sin (is committed) by injuring or slaying (foes) in battle,</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यत्रव्यश्वसारथ्यायुधकृताञ्जलिप्रकीर्णकेशपराङ्मुखोपविष्टस्थलवृक्षाधिरूढदूतगोब्राह्मणवादिभ्यः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyatravyaśvasārathyāyudhakṛtāñjaliprakīrṇakeśaparāṅmukhopaviṣṭasthalavṛkṣādhirūḍhadūtagobrāhmaṇavādibhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Excepting those who have lost their horses, charioteers, or arms, those who join their hands (in supplication), those who flee with flying hair, those who sit down with averted faces, those who have climbed (in flight) on eminences or trees, messengers, and those who declare themselves to be cows or Brāhmaṇas.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षत्रियश्चेदन्यस्तमुपजीवेत्तद्वृत्त्या ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣatriyaś ced anyas tam upajīvet tadvṛttyā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If another Kṣatriya is supported by (the king), he shall follow the same occupations as his (master).</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जेता लभेत सांग्रामिकं वित्तम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jetā labheta sāṃgrāmikaṃ vittam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The victor shall receive the booty gained in battle.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाहनं तु राज्ञः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vāhanaṃ tu rājñaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But chariots and animals used for riding (belong) to the king,</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उद्धारश्चापृथग्जये ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">uddhāraś cāpṛthagjaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And a preferential share, except when the booty has been gained in single combat.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यत्तु यथार्हं भाजयेद्राजा ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyat tu yathārhaṃ bhājayed rājā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the king shall equitably divide (all) other (spoils).</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राज्ञो बलिदानं कर्षकैर्दशममष्टमं षष्ठं वा ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājño balidānaṃ karṣakairdaśamam aṣṭamaṃ ṣaṣṭhaṃ vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Cultivators (must) pay to the king a tax (amounting to) one tenth, one eighth, or one sixth (of the produce).</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पशुहिरण्ययोरप्येके पञ्चाशद्भागः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paśuhiraṇyayor apy eke pañcāśadbhāgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some declare, that (the tax) on cattle and gold (amounts to) one fiftieth (of the stock).</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विंशतिभागः शुल्कः पण्ये ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṃśatibhāgaḥ śulkaḥ paṇye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the case of merchandise one twentieth (must be paid by the seller) as duty,</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मूलफलपुष्पौषधमधुमांसतृनेन्धनानांषष्ठः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mūlaphalapuṣpauṣadhamadhumāṃsatṛnendhanānāṃṣaṣṭhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(And) of roots, fruits, flowers, medicinal herbs, honey, meat, grass, and firewood one sixtieth.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्रक्षणधर्मित्वात् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadrakṣaṇadharmitvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For it is the duty (of the king) to protect the (tax-payers).</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषु तु नित्ययुक्तः स्यात् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣu tu nityayuktaḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But to (the collection of) these (taxes) he shall always pay particular attention.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अधिकेन वृत्तिः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhikena vṛttiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall live on the surplus.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिल्पिनो मासि मास्येकैकं कर्म कुर्युः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śilpino māsi māsy ekaikaṃ karma kuryuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Each artizan shall monthly do one (day’s) work (for the king).</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेनात्मनोपजीविनो व्याख्याताः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etenātmanopajīvino vyākhyātāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hereby (the taxes payable by) those who support themselves by personal labour have been explained,</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नौचक्रीवन्तश्च ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">naucakrīvantaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (those payable by) owners of ships and carts.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भक्तं तेभ्यो दद्यात् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhaktaṃ tebhyo dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must feed these (persons while they work for him).</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पण्यं वणिग्भिरर्थापचयेन देयम् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paṇyaṃ vaṇigbhir arthāpacayena deyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The merchants shall (each) give (every month one) article of merchandise for less than the market value.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रनष्टमस्वामिकमधिगम्य राज्ञे प्रब्रूयुः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pranaṣṭam asvāmikam adhigamya rājñe prabrūyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who find lost (property) the owner of which is not (known), shall announce it to the king.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विख्याप्य संवत्सरं राज्ञा रक्ष्यम् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikhyāpya saṃvatsaraṃ rājñā rakṣyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king shall cause it to be proclaimed (by the public crier), and (if the owner does not appear) hold it in his custody for a year.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऊर्ध्वमधिगन्तुश्चतुर्थं राज्ञः शेषः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ūrdhvam adhigantuś caturthaṃ rājñaḥ śeṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Afterwards one fourth (of the value goes) to the finder (and) the remainder to the king.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वामी रिक्थक्रयसंविभागपरिग्रहाधिगमेषु ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svāmī rikthakrayasaṃvibhāgaparigrahādhigameṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A (man becomes) owner by inheritance, purchase, partition, seizure, or finding.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्याधिकं लब्धम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyādhikaṃ labdham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Acceptance is for a Brāhmaṇa an additional (mode of acquisition);</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षत्रियस्य विजितम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣatriyasya vijitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Conquest for a Kṣatriya;</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निर्विष्टं वैश्यशूद्रयोः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirviṣṭaṃ vaiśyaśūdrayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gain (by labour) for a Vaiśya or Śūdra.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निध्यधिगमो राजधनम् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nidhyadhigamo rājadhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Treasure-trove is the property of the king.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्याभिरूपस्य ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyābhirūpasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Excepting (such as is found) by a Brāhmaṇa who lives according to (the law).</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अब्राह्मणोऽप्याख्याता षष्ठं लभेतेत्येके ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abrāhmaṇo ’py ākhyātā ṣaṣṭhaṃ labhetety eke ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some declare, that a finder of a non-Brahmanical caste even, who announces (his find to the king), shall obtain one sixth (of the value).</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चौरहृतमपजित्य यथास्थानम्गमयेत् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caurahṛtam apajitya yathāsthānam gamayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having recovered property stolen by thieves, he shall return it to the owner;</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोशाद्वा दद्यात् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kośād vā dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or (if the stolen property is not recovered) he shall pay (its value) out of his treasury.</p></div>
+</div>
+<div class="bv prose" id="v48a">
+<p class="bv-n"><a href="#v48a">48a</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रक्ष्यं बालधनमा व्यवहारप्रापणात् ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rakṣyaṃ bāladhanam ā vyavahāraprāpaṇāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The property of infants must be protected until they attain their majority</p></div>
+</div>
+<div class="bv prose" id="v48b">
+<p class="bv-n"><a href="#v48b">48b</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समावृत्तेर्वा ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samāvṛtter vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or complete their studentship.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैश्यस्याधिकं कृषिवणिक्पाशुपाल्यकुसीदम् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśyasyādhikaṃ kṛṣivaṇikpāśupālyakusīdam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The additional (occupations) of a Vaiśya are agriculture, trade, tending cattle, and lending money at interest.</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूद्रश्चतुर्थो वर्ण एकजातिः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūdraś caturtho varṇa ekajātiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Śūdra (belongs to) the fourth caste, which has one birth (only).</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यापि सत्यमक्रोधः शौचम् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyāpi satyam akrodhaḥ śaucam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For him also (are prescribed) truthfulness, meekness, and purity.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आचमनार्थे पाणिपादप्रक्षालनमेवैके ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ācamanārthe pāṇipādaprakṣālanam evaike ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some (declare), that instead of sipping water, he shall wash his hands and feet.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्राद्धकर्म ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrāddhakarma ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He shall also offer) the funeral oblations,</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भृत्यभरणम् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhṛtyabharaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Maintain those depending upon him,</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वदारवृत्तिः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadāravṛttiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Live with his wife (only),</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिचर्या चोत्तरेषाम् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paricaryā cottareṣām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And serve the higher (castes).</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेभ्यो वृत्तिं लिप्सेत ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tebhyo vṛttiṃ lipseta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From them he shall seek to obtain his livelihood.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जीर्णान्युपानच्छत्रवासःकूर्चादीनि ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jīrṇāny upānacchatravāsaḥkūrcādīni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He shall use their) cast-off shoes, umbrellas, garments, and mats (for sitting on),</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उच्छिष्टाशनम् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ucchiṣṭāśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(And) eat the remnants of their food;</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिल्पवृत्तिश्च ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śilpavṛttiś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (he may) live by (practising) mechanical arts;</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यं चार्यमाश्रयेद्भर्तव्यस्तेन क्षीणोऽपि ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaṃ cāryam āśrayed bhartavyas tena kṣīṇo ’pi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the Ārya under whose protection he places himself, must support him even if he (becomes) unable to work.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेन चोत्तरः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tena cottaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And a man of higher caste (who is his master and has fallen into distress must be maintained) by him.</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदर्थोऽस्य निचयः स्यात् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadartho ’sya nicayaḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>His hoard shall serve this purpose.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुज्ञातोऽस्य नमस्कारो मन्त्रः ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anujñāto ’sya namaskāro mantraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If permission has been given to him, he may use the exclamation namaḥ (adoration) as his Mantra.</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पाकयज्ञैः स्वयं यजेतेत्येके ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pākayajñaiḥ svayaṃ yajetety eke ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some (declare), that he himself may offer the Pākayajñas.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वे चोत्तरोत्तरं परिचरेयुः ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarve cottarottaraṃ paricareyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And all men must serve those who belong to higher castes.</p></div>
+</div>
+<div class="bv prose" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आर्यानार्ययोर्व्यतिक्षेपे कर्मणः साम्यं ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āryānāryayor vyatikṣepe karmaṇaḥ sāmyaṃ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If Āryans and non-Aryans interchange their occupations and conduct (the one taking that of the other, there is) equality (between them).</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text has no verse numbered 48 here.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="9.html"><span>Before</span> A householder’s everyday good conduct</a>
+<a rel="next" href="11.html"><span>After</span> How a king should rule and judge</a>
+</nav>
 </article>
 </main>
 </body>

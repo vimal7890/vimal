@@ -1,164 +1,863 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#7a3a1e">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gauḍapāda Kārikā 4 · Indic Library</title>
+<title>Gauḍapāda Kārikā 4: (4) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gauḍapāda Kārikā, Prakaraṇa 4: 100 verses in Sanskrit and transliteration, with an English translation. It begins: jñānenākāśakalpena dharmānyo gaganopamān.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gauḍapāda Kārikā, chapter 4: (4). 100 verses in Sanskrit and transliteration, with an English translation. “I bow to that best of men who knew the ākāśa-like attributes as inseparable from the knowable, by knowledge…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gaudapada-karika/4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gauḍapāda Kārikā 4 · Indic Library">
-<meta property="og:description" content="Gauḍapāda Kārikā, Prakaraṇa 4: 100 verses in Sanskrit and transliteration, with an English translation. It begins: jñānenākāśakalpena dharmānyo gaganopamān.">
+<meta property="og:title" content="Gauḍapāda Kārikā 4: (4) · Indic Library">
+<meta property="og:description" content="Gauḍapāda Kārikā, chapter 4: (4). 100 verses in Sanskrit and transliteration, with an English translation. “I bow to that best of men who knew the ākāśa-like attributes as inseparable from the knowable, by knowledge…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gaudapada-karika/4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gauḍapāda Kārikā</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gauḍapāda Kārikā</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gauḍapāda Kārikā <span class="ref">4</span> <span class="ref-sa" lang="sa">४</span></h1>
-<p class="ch-sub">Prakaraṇa 4: 100 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gauḍapāda Kārikā" data-sa="गौडपादकारिका" data-ref="4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">प्रकरणम् ४</p>
+<p class="over">Chapter 4</p>
+<h1>(4)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gaudapada-karika">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gaudapada-karika">Manilal Nabhubhai Dvivedi, 1894</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्ञानेनाकाशकल्पेन धर्मान्यो गगनोपमान् ।<br>ज्ञेयाभिन्नेन संबुद्धस्तं वन्दे द्विपदां वरम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jñānenākāśakalpena dharmānyo gaganopamān |<br>jñeyābhinnena saṃbuddhas taṃ vande dvipadāṃ varam ||</p></div><div class="bv-en" data-show="en"><p>I bow to that best of men who knew the ākāśa-like attributes as inseparable from the knowable, by knowledge resembling ākāśa.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्पर्शयोगो वै नाम सर्वसत्त्वसुखो हितः ।<br>अविवादोऽविरुद्धश्च देशितस्तं नमाम्यहम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asparśayogo vai nāma sarvasattvasukho hitaḥ |<br>avivādo 'viruddhaś ca deśitas taṃ namāmy aham ||</p></div><div class="bv-en" data-show="en"><p>I salute him who taught the yoga called asparśa (that which is not in touch with anything, i.e., absolute), which conduces to the well-being of all, which is beneficent, free from dispute, and non-antithetical.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भूतस्य जातिमिच्छन्ति वादिनः केचिदेव हि ।<br>अभूतस्यापरे धीरा विवदन्तः परस्परम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhūtasya jātim icchanti vādinaḥ kecid eva hi |<br>abhūtasyāpare dhīrā vivadantaḥ parasparam ||</p></div><div class="bv-en" data-show="en"><p>Some philosophers postulate evolution of being, others are proud in their conviction, of non-being, thus disputing each the conclusion of the other.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">4.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भूतं न जायते किञ्चिदभूतं नैव जायते ।<br>विवदन्तोऽद्वया ह्येवमजातिं ख्यापयन्ति ते ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhūtaṃ na jāyate kiñcid abhūtaṃ naiva jāyate |<br>vivadanto 'dvayā hy evam ajātiṃ khyāpayanti te ||</p></div><div class="bv-en" data-show="en"><p>That which is, cannot not be, as that which is not, cannot also be; thus disputing they drift to the advaita and (unconsciously) imply that ajāti (absolute non-evolution) is the truth.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">4.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ख्याप्यमानामजातिं तैरनुमोदामहे वयम् ।<br>विवदामो न तैः सार्धमविवादं निबोधत ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">khyāpyamānām ajātiṃ tair anumodāmahe vayam |<br>vivadāmo na taiḥ sārdham avivādaṃ nibodhata ||</p></div><div class="bv-en" data-show="en"><p>We gladly say yes to the absolute non-evolution that they thus tend to establish; and see no use in arguing with them. Know this then to be that which is free from all dispute.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजातस्यैव धर्मस्य जातिमिच्छन्ति वादिनः ।<br>अजातो ह्यमृतो धर्मो मर्त्यतां कथमेष्यति ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajātasyaiva dharmasya jātim icchanti vādinaḥ |<br>ajāto hy amṛto dharmo martyatāṃ katham eṣyati ||</p></div><div class="bv-en" data-show="en"><p>Of that being which is ever unborn, birth is predicated by some; but it is impossible that the unborn and the immortal could ever partake of the mortal.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न भवत्यमृतं मर्त्यं न मर्त्यममृतं तथा ।<br>प्रकृतेरन्यथाभावो न कथञ्चिद्भविष्यति ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na bhavaty amṛtaṃ martyaṃ na martyam amṛtaṃ tathā |<br>prakṛter anyathābhāvo na kathañcid bhaviṣyati ||</p></div><div class="bv-en" data-show="en"><p>The immortal does not become mortal, nor vice versâ; for in no way is it possible that a thing can be changed into something quite the opposite.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वभावेनामृतो यस्य धर्मो गच्छति मर्त्यताम् ।<br>कृतकेनामृतस्तस्य कथं स्थास्यति निश्चलः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svabhāvenāmṛto yasya dharmo gacchati martyatām |<br>kṛtakenāmṛtas tasya kathaṃ sthāsyati niścalaḥ ||</p></div><div class="bv-en" data-show="en"><p>How can he who believes that the naturally immortal becomes mortal, maintain that substance remains immortal though passing through birth, and stands ever changeless?</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सांसिद्धिकी स्वाभाविकी सहजा अकृता च या ।<br>प्रकृतिः सेति विज्ञेया स्वभावं न जहाति या ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāṃsiddhikī svābhāvikī sahajā akṛtā ca yā |<br>prakṛtiḥ seti vijñeyā svabhāvaṃ na jahāti yā ||</p></div><div class="bv-en" data-show="en"><p>By the nature of a thing is understood that which is complete in itself, that which is its very condition, that which is inborn, that which is not artificial, or that which does not cease to be itself.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जरामरणनिर्मुक्ताः सर्वे धर्माः स्वभावतः ।<br>जरामरणमिच्छन्तश्च्यवन्ते तन्मनीषया ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jarāmaraṇanirmuktāḥ sarve dharmāḥ svabhāvataḥ |<br>jarāmaraṇam icchantaś cyavante tanmanīṣayā ||</p></div><div class="bv-en" data-show="en"><p>All Jīvas are by nature free from decrepitude and decay, the very thought of these in any of the Jīvas believing themselves subject to them, is equal to an abandonment of their nature.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">4.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कारणं यस्य वै कार्यं कारणं तस्य जायते ।<br>जायमानं कथमजं भिन्नं नित्यं कथं च तत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāraṇaṃ yasya vai kāryaṃ kāraṇaṃ tasya jāyate |<br>jāyamānaṃ katham ajaṃ bhinnaṃ nityaṃ kathaṃ ca tat ||</p></div><div class="bv-en" data-show="en"><p>Those who regard the cause itself as the effect, admit the transformation of the cause into the effect. How could that which can be transformed into something be called unborn; or how can that which admits even of partial change be called permanent?</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">4.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कारणाद्यद्यनन्यत्वमतः कार्यमजं यदि ।<br>जायमानाद्धि वै कार्यात्कारणं ते कथं ध्रुवम् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāraṇād yady ananyatvam ataḥ kāryam ajaṃ yadi |<br>jāyamānād dhi vai kāryāt kāraṇaṃ te kathaṃ dhruvam ||</p></div><div class="bv-en" data-show="en"><p>If it be explained that the inseparableness of the effect from the cause is all that is meant, then indeed the effect also ought to be as unborn as the cause; or if it be urged that the inseparableness of the cause from the effect is the meaning, how about the permanence of the cause?</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">4.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजाद्वै जायते यस्य दृष्टान्तस्तस्य नास्ति वै ।<br>जाताच्च जायामानस्य न व्यवस्था प्रसज्यते ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajād vai jāyate yasya dṛṣṭāntas tasya nāsti vai |<br>jātāc ca jāyāmānasya na vyavasthā prasajyate ||</p></div><div class="bv-en" data-show="en"><p>There is no illustration to support the statement of those who say that effects are born of the unborn; and as to their being born of the born reconciliation is very difficult.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">4.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हेतोरादिः फलं येषामादिर्हेतुः फलस्य च ।<br>हेतोः फलस्य चानादिः कथं तैरुपवर्ण्यते ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hetor ādiḥ phalaṃ yeṣām ādir hetuḥ phalasya ca |<br>hetoḥ phalasya cānādiḥ kathaṃ tair upavarṇyate ||</p></div><div class="bv-en" data-show="en"><p>How can those who say that effect is the cause of the cause, and vice versâ, maintain that either the cause or the effect is without beginning?</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">4.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हेतोरादिः फलं येषामादिर्हेतुः कलस्य च ।<br>तथा जन्म भवेत्तेषां पुत्राज्जन्म पितुर्यथा ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hetor ādiḥ phalaṃ yeṣām ādir hetuḥ kalasya ca |<br>tathā janma bhavet teṣāṃ putrāj janma pitur yathā ||</p></div><div class="bv-en" data-show="en"><p>Those who maintain that the effect is the cause of the cause, and vice versâ, would assert evolution after the manner of the birth of the father from the son.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संभवे हेतुफलयोरेषितव्यः क्रमस्त्वया ।<br>युगपत्संभवे यस्मादसंबन्धो विषाणवत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃbhave hetuphalayor eṣitavyaḥ kramas tvayā |<br>yugapatsaṃbhave yasmād asaṃbandho viṣāṇavat ||</p></div><div class="bv-en" data-show="en"><p>You must determine the order in which cause and effect succeed each other, for if they be simultaneous they cannot be related to each other, like the two horns (of an animal).</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">फलादुत्पद्यमानः सन्न ते हेतुः प्रसिध्यति ।<br>अप्रसिद्धः कथं हेतुः फलमुत्पादयिष्यति ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">phalād utpadyamānaḥ san na te hetuḥ prasidhyati |<br>aprasiddhaḥ kathaṃ hetuḥ phalam utpādayiṣyati ||</p></div><div class="bv-en" data-show="en"><p>The cause being produced the effect will not be definite; and an indefinite cause cannot produce any effect.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">4.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदि हेतोः फलात्सिद्धिः फलसिद्धिश्च हेतुतः ।<br>कतरत्पूर्वनिष्पन्नं यस्य सिद्धिरपेक्षया ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadi hetoḥ phalāt siddhiḥ phalasiddhiś ca hetutaḥ |<br>katarat pūrvaniṣpannaṃ yasya siddhir apekṣayā ||</p></div><div class="bv-en" data-show="en"><p>If the cause is produced from the effect and the effect from the cause, which of the two, dependent each on the other, is prior to the other?</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">4.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अशक्तिरपरिज्ञानं क्रमकोपोऽथ वा पुनः ।<br>एवं हि सर्वथा बुद्धैरजातिः परिदीपिता ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśaktir aparijñānaṃ kramakopo 'tha vā punaḥ |<br>evaṃ hi sarvathā buddhair ajātiḥ paridīpitā ||</p></div><div class="bv-en" data-show="en"><p>The reply must lie in inability (to explain), or in ignorance (of the matter altogether), or in entire unjustifiability of the order of succession; in all which the learned only shed additional light on our theory of absolute non-evolution.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">4.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बीजाङ्कुराख्यो दृष्टान्तः सदा साध्यसमो हि स ।<br>न हि साध्यसमो हेतुः सिद्धौ साध्यस्य युज्यते ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bījāṅkurākhyo dṛṣṭāntaḥ sadā sādhyasamo hi sa |<br>na hi sādhyasamo hetuḥ siddhau sādhyasya yujyate ||</p></div><div class="bv-en" data-show="en"><p>The illustration of seed and tree is itself matter of proof; anything which belongs to the same class as the thing of which something is to be proved, cannot be used as middle term in establishing that something of the thing in question.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">4.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वापरापरिज्ञानमजातेः परिदीपकम् ।<br>जायमानाद्धि वै धर्मात्कथं पूर्वं न गृह्यते ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrvāparāparijñānam ajāteḥ paridīpakam |<br>jāyamānād dhi vai dharmāt kathaṃ pūrvaṃ na gṛhyate ||</p></div><div class="bv-en" data-show="en"><p>The absence of the knowledge of antecedence and consequence brings into relief the theory of absolute non-evolution; for if a thing is said to be consequent it is absurd to say that its antecedent is unknowable.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">4.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वतो वा परतो वापि न किञ्चिद्वस्तु जायते ।<br>सदसत्सदसद्वापि न किञ्चिद्वस्तु जायते ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svato vā parato vāpi na kiñcid vastu jāyate |<br>sad asat sadasad vāpi na kiñcid vastu jāyate ||</p></div><div class="bv-en" data-show="en"><p>Nothing is produced either of itself or of another, nor is anything in fact produced, whether it be being, non-being, or either.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">4.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हेतुर्न जायतेऽनादेः फलं चापि स्वभावतः ।<br>आदिर्न विद्यते यस्य तस्य ह्यादिर्न विद्यते ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hetur na jāyate 'nādeḥ phalaṃ cāpi svabhāvataḥ |<br>ādir na vidyate yasya tasya hy ādir na vidyate ||</p></div><div class="bv-en" data-show="en"><p>From that which is without beginning, the cause cannot derive its birth, nor the effect, of itself; that which is known as causeless is without beginning as well.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">4.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रज्ञप्तेः सनिमित्तत्वमन्यथा द्वयनाशतः ।<br>संक्लेशस्योपलब्धेश्च परतन्त्रास्तिता मता ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajñapteḥ sanimittatvam anyathā dvayanāśataḥ |<br>saṃkleśasyopalabdheś ca paratantrāstitā matā ||</p></div><div class="bv-en" data-show="en"><p>Subjective impressions must have an objective cause, otherwise both ought to be non-existent. For this reason, as also on account of the presence of evil, the reality of objective experience accepted by philosophers (at variance with the advaita) is forced on all.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">4.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रज्ञप्तेः सनिमित्तत्वमिष्यते युक्तिदर्शनात् ।<br>निमित्तस्यानिमित्तत्वमिष्यते भूतदर्शनात् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajñapteḥ sanimittatvam iṣyate yuktidarśanāt |<br>nimittasyānimittatvam iṣyate bhūtadarśanāt ||</p></div><div class="bv-en" data-show="en"><p>It is true that reason must assign a cause to subjective impressions; but arguments drawn from the nature of things point to the causelessness of the cause.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">4.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चित्तं न संस्पृशत्यर्थं नार्थाभासं तथैव च ।<br>अभूतो हि यतश्चार्थो नार्थाभासस्ततः पृथक् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cittaṃ na saṃspṛśaty arthaṃ nārthābhāsaṃ tathaiva ca |<br>abhūto hi yataś cārtho nārthābhāsas tataḥ pṛthak ||</p></div><div class="bv-en" data-show="en"><p>The mind does not relate itself to objects, nor does it allow them to reflect themselves in itself; for objects are unreal and their reflection is not apart from the mind.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">4.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निमित्तं न सदा चित्तं संस्पृशत्यध्वसु त्रिषु ।<br>अनिमित्तो विपर्यासः कथं तस्य भविष्यति ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nimittaṃ na sadā cittaṃ saṃspṛśaty adhvasu triṣu |<br>animitto viparyāsaḥ kathaṃ tasya bhaviṣyati ||</p></div><div class="bv-en" data-show="en"><p>The mind is never in relation to the cause, in any of the three periods of time; and it is not easy to see how it could conceive or receive false impressions without a cause.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">4.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मान्न जायते चित्तं चित्तदृश्यं न जायते ।<br>तस्य पश्यन्ति ये जातिं खे वै पश्यन्ति ते पदम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmān na jāyate cittaṃ cittadṛśyaṃ na jāyate |<br>tasya paśyanti ye jātiṃ khe vai paśyanti te padam ||</p></div><div class="bv-en" data-show="en"><p>Hence not only are objects cognized by the mind not produced, but also the mind that is supposed to cognize them. Those who regard it as produced, are gazing for a foot-mark in the sky.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">4.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजातं जायते यस्मादजातिः प्रकृतिस्ततः ।<br>प्रकृतेरन्यथाभावो न कथञ्चिद्भविष्यति ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajātaṃ jāyate yasmād ajātiḥ prakṛtis tataḥ |<br>prakṛter anyathābhāvo na kathañcid bhaviṣyati ||</p></div><div class="bv-en" data-show="en"><p>The unborn is said to be born, but its very nature is to be ever unborn; and the nature of a thing can never be otherwise.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">4.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनादेरन्तवत्त्वं च संसारस्य न सेत्स्यति ।<br>अनन्तता चादिमतो मोक्षस्य न भविष्यति ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anāder antavattvaṃ ca saṃsārasya na setsyati |<br>anantatā cādimato mokṣasya na bhaviṣyati ||</p></div><div class="bv-en" data-show="en"><p>The world cannot be said to be without beginning and at the same time non-eternal; nor can liberation which has a beginning be eternal.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">4.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदावन्ते च यन्नास्ति वर्तमानेऽपि तत्तथा ।<br>वितथैः सदृशाः सन्तोऽवितथा इव लक्षिताः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādāvante ca yan nāsti vartamāne 'pi tat tathā |<br>vitathaiḥ sadṛśāḥ santo 'vitathā iva lakṣitāḥ ||</p></div><div class="bv-en" data-show="en"><p>That which is naught at the beginning, and is so also at the end, necessarily does not exist in the present; objects are all like ordinary illusions though regarded as real.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">4.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सप्रयोजनता तेषां स्वप्ने विप्रतिपद्यते ।<br>तस्मादाद्यन्तवत्त्वेन मिथ्यैव खलु ते स्मृताः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saprayojanatā teṣāṃ svapne vipratipadyate |<br>tasmād ādyantavattvena mithyaiva khalu te smṛtāḥ ||</p></div><div class="bv-en" data-show="en"><p>The being used as means to some end of the objects of waking experience, comes to naught in dream. Hence on account of being with beginning and end they are certainly false and no more.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">4.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वे धर्मा मृषा स्वप्ने कायस्यान्तनिदर्शनात् ।<br>संवृत्तेऽस्मिन्प्रदेशे वै भूतानां दर्शनं कुतः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarve dharmā mṛṣā svapne kāyasyāntanidarśanāt |<br>saṃvṛtte 'smin pradeśe vai bhūtānāṃ darśanaṃ kutaḥ ||</p></div><div class="bv-en" data-show="en"><p>All things seen in dream are false, being seen within the body; for in so small a space, how could objects exist and be seen.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">4.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न युक्तं दर्शनं गत्वा कालस्यानियमाद्गतौ ।<br>प्रतिबुद्धश्च वै सर्वस्तस्मिन्देशे न विद्यते ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na yuktaṃ darśanaṃ gatvā kālasyāniyamād gatau |<br>pratibuddhaś ca vai sarvas tasmin deśe na vidyate ||</p></div><div class="bv-en" data-show="en"><p>The seeing of a thing at a distance by going up to it is not possible, for no perceptible time is taken in the act of going; and on being awake, the dreamer does not find himself in the place where he dreamed himself to be.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">4.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मित्राद्यैः सह संमन्त्र्य संबुद्धौ न प्रपद्यते ।<br>गृहीतं चापि यत्किञ्चित्प्रतिबुद्धो न पश्यति ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mitrādyaiḥ saha saṃmantrya saṃbuddhau na prapadyate |<br>gṛhītaṃ cāpi yat kiñcit pratibuddho na paśyati ||</p></div><div class="bv-en" data-show="en"><p>On being awake, the dreamer does not see anything of what had been the subject of conversation with friends (in the dream); nor does he possess any thing he had then acquired.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">4.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वप्ने चावस्तुकः कायः पृथगन्यस्य दर्शनात् ।<br>यथा कायस्तथा सर्वं चित्तदृश्यमवस्तुकम् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapne cāvastukaḥ kāyaḥ pṛthag anyasya darśanāt |<br>yathā kāyas tathā sarvaṃ cittadṛśyam avastukam ||</p></div><div class="bv-en" data-show="en"><p>The body active in dream is unreal, inasmuch as there is another (tangibly) apart from it; everything is unreal like this body, being only a creation of the mind.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">4.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्रहणाज्जागरितवत्तद्धेतुः स्वप्न इष्यते ।<br>तद्धेतुत्वात्तु तस्यैव सज्जागरितमिष्यते ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grahaṇāj jāgaritavat taddhetuḥ svapna iṣyate |<br>tad dhetutvāt tu tasyaiva sajjāgaritam iṣyate ||</p></div><div class="bv-en" data-show="en"><p>On account of the similarity of perception, waking experience must be the cause of dream; and, it being so, waking experience must be relatively real to the dreamer.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">4.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उत्पादस्याप्रसिद्धत्वादजं सर्वमुदाहृतम् ।<br>न च भूतादभूतस्य संभवोऽस्ति कथञ्चन ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">utpādasyāprasiddhatvād ajaṃ sarvam udāhṛtam |<br>na ca bhūtād abhūtasya saṃbhavo 'sti kathañcana ||</p></div><div class="bv-en" data-show="en"><p>All are entirely unborn, inasmuch as experience does not warrant the possibility of the birth of anything; and the production of the unreal from the real is quite impossible.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">4.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असज्जागरिते दृष्ट्वा स्वप्ने पश्यति तन्मयः ।<br>असत्स्वप्नेऽपि दृष्ट्वा च प्रतिबुद्धौ न पश्यति ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asaj jāgarite dṛṣṭvā svapne paśyati tanmayaḥ |<br>asatsvapne 'pi dṛṣṭvā ca pratibuddhau na paśyati ||</p></div><div class="bv-en" data-show="en"><p>Being full of the unreal seen in waking experience, the dreamer re-enacts the same in dream; and the unreality seen in dream is, moreover, not seen in the waking condition.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">4.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नास्त्यसद्धेतुकमसत्सदसद्धेतुकं तथा ।<br>सच्च सद्धेतुकं नास्ति सद्धेतुकमसत्कुतः ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsty asaddhetukam asat sadasaddhetukaṃ tathā |<br>sac ca saddhetukaṃ nāsti saddhetukam asat kutaḥ ||</p></div><div class="bv-en" data-show="en"><p>The unreal as well as the real cannot have the unreal as their cause; nor can the real have the real as its cause; and how could the real be a cause of the unreal.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">4.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विपर्यासाद्यथा जाग्रदचिन्त्यान्भूतवत्स्पृशेत् ।<br>तथा स्वप्ने विपर्यासाद्धर्मांस्तत्रैव पश्यति ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viparyāsād yathā jāgrad acintyān bhūtavat spṛśet |<br>tathā svapne viparyāsād dharmāṃs tatraiva paśyati ||</p></div><div class="bv-en" data-show="en"><p>As through false knowledge one handles as real, things beyond the range of all possible waking experience, so, in dream, through false knowledge, one sees things possible only in that condition.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">4.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपलम्भात्समाचारादस्ति वस्तुत्ववादिनाम् ।<br>जातिस्तु देशिता बुद्धैरजातेस्त्रसतां सदा ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upalambhāt samācārād asti vastutvavādinām |<br>jātis tu deśitā buddhair ajātes trasatāṃ sadā ||</p></div><div class="bv-en" data-show="en"><p>Causation is put forth by the wise only for those who being afraid of the absolute cessation of causality stick to the reality of things, from the warrant of their experience and from their fond attachment to forms.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">4.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजातेस्त्रसतां तेषामुपलम्भाद्वियन्ति ये ।<br>जातिदोषा न सेत्स्यन्ति दोषोऽप्यल्पो भविष्यति ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajātes trasatāṃ teṣām upalambhād viyanti ye |<br>jātidoṣā na setsyanti doṣo 'py alpo bhaviṣyati ||</p></div><div class="bv-en" data-show="en"><p>Those who, afraid of absolute non-evolution, rely on their account of experience, and go astray, are not much affected by the evil results of their belief, though it is difficult to say they escape with perfect impunity.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">4.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपलम्भात्समाचारान्मायाहस्ती यथोच्यते ।<br>उपलम्भात्समाचारादस्ति वस्तु तथोच्यते ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upalambhāt samācārān māyāhastī yathocyate |<br>upalambhāt samācārād asti vastu tathocyate ||</p></div><div class="bv-en" data-show="en"><p>As an elephant, called up by illusion, is said to exist on the warrant of experience, and on account of being the cause of action, so also are objects said to exist on the same grounds.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">4.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जात्याभासं चलाभासं वस्त्वाभासं तथैव च ।<br>अजाचलमवस्तुत्वं विज्ञानं शान्तमद्वयम् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jātyābhāsaṃ calābhāsaṃ vastvābhāsaṃ tathaiva ca |<br>ajācalam avastutvaṃ vijñānaṃ śāntam advayam ||</p></div><div class="bv-en" data-show="en"><p>Thought—all peace and one, the ever unborn, immoveable, and immaterial, appears as admitting of creative motion, and material existence.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">4.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं न जायते चित्तमेवं धर्मा अजाः स्मृताः ।<br>एवमेव विजानन्तो न पतन्ति विपर्यये ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ na jāyate cittam evaṃ dharmā ajāḥ smṛtāḥ |<br>evam eva vijānanto na patanti viparyaye ||</p></div><div class="bv-en" data-show="en"><p>Thus neither is the mind produced nor are the objects; those who know this are never deceived into false knowledge.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">4.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋजुवक्रादिकाभासमलातस्पन्दितं यथा ।<br>ग्रहणग्राहकाभासं विज्ञानस्पन्दितं तथा ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛjuvakrādikābhāsam alātaspanditaṃ yathā |<br>grahaṇagrāhakābhāsaṃ vijñānaspanditaṃ tathā ||</p></div><div class="bv-en" data-show="en"><p>As motion makes a fire-brand appear straight, crooked, etc., so motion makes thought appear as perceiver, perceived, and the like.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">4.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्पन्दमानमलातमनाभासमजं यथा ।<br>अस्पन्दमानं विज्ञानमनाभासमजं तथा ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aspandamānam alātam anābhāsam ajaṃ yathā |<br>aspandamānaṃ vijñānam anābhāsam ajaṃ tathā ||</p></div><div class="bv-en" data-show="en"><p>The fire-brand is untouched by the appearance and is ever unborn (as such), for its motion is not at all real; similarly is thought untouched by appearance, and is ever unborn, its apparent motion being mere illusion.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">4.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अलाते स्पन्दमाने वै नाभासा अन्यतो भुवः ।<br>न ततोऽन्यत्र निस्पन्दान्नालातं प्रविशन्ति ते ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">alāte spandamāne vai nābhāsā anyato bhuvaḥ |<br>na tato 'nyatra nispandān nālātaṃ praviśanti te ||</p></div><div class="bv-en" data-show="en"><p>The appearances of the fire-brand in motion do not come from without, nor do they result in anything other than the fire-brand at rest, though they do not appear to enter it.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">4.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न निर्गता अलातात्ते द्रव्यत्वाभावयोगतः ।<br>विज्ञानेऽपि तथैव स्युराभासस्याविशेषतः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na nirgatā alātāt te dravyatvābhāvayogataḥ |<br>vijñāne 'pi tathaiva syur ābhāsasyāviśeṣataḥ ||</p></div><div class="bv-en" data-show="en"><p>They do not go out of the fire-brand because they are not of the class of substance. The same applies to thought inasmuch as appearance is common to both.</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">4.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विज्ञाने स्पन्दमाने वै नाभासा अन्यतोभुवः ।<br>न ततोऽन्यत्र निस्पन्दान्न विज्ञानं विशन्ति ते ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vijñāne spandamāne vai nābhāsā anyatobhuvaḥ |<br>na tato 'nyatra nispandān na vijñānaṃ viśanti te ||</p></div><div class="bv-en" data-show="en"><p>Appearances do not come from without when thought is in motion; they do not go out anywhere beyond the motion; nor do they enter thought.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">4.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न निर्गतास्ते विज्ञानाद्द्रव्यत्वाभावयोगतः ।<br>कार्यकारणताभावाद्यतोऽचिन्त्याः सदैव ते ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na nirgatās te vijñānād dravyatvābhāvayogataḥ |<br>kāryakāraṇatābhāvād yato 'cintyāḥ sadaiva te ||</p></div><div class="bv-en" data-show="en"><p>They do not go out because they do not partake of substantiality; they are always indescribable on account of their not being subject to the relation of cause and effect.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">4.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्रव्यं द्रव्यस्य हेतुः स्यादन्यदन्यस्य चैव हि ।<br>द्रव्यत्वमन्यभावो वा धर्माणां नोपपद्यते ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dravyaṃ dravyasya hetuḥ syād anyad anyasya caiva hi |<br>dravyatvam anyabhāvo vā dharmāṇāṃ nopapadyate ||</p></div><div class="bv-en" data-show="en"><p>Substance is the cause of substance and things other than substance of things other than substance; but Jīvas cannot be shown to be substance or things other than substance.</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">4.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं न चित्तजा धर्माश्चित्तं वापि न धर्मजम् ।<br>एवं हेतुफलाजातिं प्रविशन्ति मनीषिणः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ na cittajā dharmāś cittaṃ vāpi na dharmajam |<br>evaṃ hetuphalājātiṃ praviśanti manīṣiṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus objects are not born of the mind, nor the mind of objects; the wise thus betake themselves to absolute non-evolution, the entire negation of causality.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">4.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यावद्धेतुफलावेशस्तावद्धेतुफलोद्भवः ।<br>क्षीणे हेतुफलावेशे नास्ति हेतुफलोद्भवः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāvad dhetuphalāveśas tāvad dhetuphalodbhavaḥ |<br>kṣīṇe hetuphalāveśe nāsti hetuphalodbhavaḥ ||</p></div><div class="bv-en" data-show="en"><p>As long as there is the least faith in causality, cause and effect will continue to operate; that faith being destroyed, cause and effect are nowhere.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">4.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यावद्धेतुफलावेशः संसारस्तावदायतः ।<br>क्षीणे हेतुफलावेशे संसारं न प्रपद्यते ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāvad dhetuphalāveśaḥ saṃsāras tāvadāyataḥ |<br>kṣīṇe hetuphalāveśe saṃsāraṃ na prapadyate ||</p></div><div class="bv-en" data-show="en"><p>As long as there is faith in causality, the world is eternally present; this faith being destroyed the world is nowhere.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">4.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संवृत्या जायते सर्वं शाश्वतं नास्ति तेन वै ।<br>सद्भावेन ह्यजं सर्वमुच्छेदस्तेन नास्ति वै ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃvṛtyā jāyate sarvaṃ śāśvataṃ nāsti tena vai |<br>sadbhāvena hy ajaṃ sarvam ucchedas tena nāsti vai ||</p></div><div class="bv-en" data-show="en"><p>Everything is produced by the power of avidyā and nothing therefore is eternal. Everything again is unborn, being inseparable from Sat, and there is nothing therefore like destruction.</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">4.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्मा य इति जायन्ते जायन्ते ते न तत्त्वतः ।<br>जन्म मायोपमं तेषां सा च माया न विद्यते ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmā ya iti jāyante jāyante te na tattvataḥ |<br>janma māyopamaṃ teṣāṃ sā ca māyā na vidyate ||</p></div><div class="bv-en" data-show="en"><p>Those entities that are said to be produced are not produced in truth, their production is similar to that of an illusion, and illusion certainly is no reality.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">4.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा मायामयाद्बीजाज्जायते तन्मयोङ्कुरः ।<br>नासौ नित्यो न चोच्छेदी तद्वद्धर्मेषु योजना ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā māyāmayād bījāj jāyate tanmayoṅkuraḥ |<br>nāsau nityo na cocchedī tadvad dharmeṣu yojanā ||</p></div><div class="bv-en" data-show="en"><p>From seeds, all illusion, nothing comes forth but sprouts of illusion, and these are neither permanent nor impermanent. The same applies to the existence of all beings.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">4.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाजेषु सर्वधर्मेषु शाश्वताशाश्वताभिधा ।<br>यत्र वर्णा न वर्तन्ते विवेकस्तत्र नोच्यते ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nājeṣu sarvadharmeṣu śāśvatāśāśvatābhidhā |<br>yatra varṇā na vartante vivekas tatra nocyate ||</p></div><div class="bv-en" data-show="en"><p>All entities being absolutely unborn, cannot be said to be permanent or not; where in fact words fail it is impossible to enter into analysis.</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">4.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा स्वप्ने द्वयाभासं चित्तं चलति मायया ।<br>तथा जाग्रद्द्वयाभासं चित्तं चलति मायया ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā svapne dvayābhāsaṃ cittaṃ calati māyayā |<br>tathā jāgrad dvayābhāsaṃ cittaṃ calati māyayā ||</p></div><div class="bv-en" data-show="en"><p>As in dream the mind acts as if dual in character through the power of māyā, so in the waking condition also it acts in the same manner through the same cause.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">4.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अद्वयं च द्वयाभासं चित्तं स्वप्ने न संशयः ।<br>अद्वयं च द्वयाभासं तथा जाग्रन्न संशयः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">advayaṃ ca dvayābhāsaṃ cittaṃ svapne na saṃśayaḥ |<br>advayaṃ ca dvayābhāsaṃ tathā jāgran na saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The mind though one appears as dual in dream, so also in the waking condition it, though single, appears dual through illusion.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">4.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वप्नदृक्प्रचरन्स्वप्ने दिक्षु वै दशसु स्थितान् ।<br>अण्डजान्स्वेदजान्वापि जीवान्पश्यति यान्सदा ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapnadṛk pracaran svapne dikṣu vai daśasu sthitān |<br>aṇḍajān svedajān vāpi jīvān paśyati yān sadā ||</p></div><div class="bv-en" data-show="en"><p>The dreamer going about in all ten directions sees the whole variety of Jīvas born of eggs, perspiration, etc.</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">4.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वप्नदृक्चित्तदृश्यास्ते न विद्यन्ते ततः पृथक् ।<br>तथा तद्दृश्यमेवेदं स्वप्नदृक्चित्तमिष्यते ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapnadṛkcittadṛśyās te na vidyante tataḥ pṛthak |<br>tathā tad dṛśyam evedaṃ svapnadṛkcittam iṣyate ||</p></div><div class="bv-en" data-show="en"><p>These, however, exist only in the mind of the dreamer, and are in no way apart from it; in the same manner this mind too is existent only to the dreamer.</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">4.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चरञ्जागरिते जाग्रद्दिक्षु वै दशसु स्थितान् ।<br>अण्डजान्स्वेदजान्वापि जीवान्पश्यति यान्सदा ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">carañ jāgarite jāgrad dikṣu vai daśasu sthitān |<br>aṇḍajān svedajān vāpi jīvān paśyati yān sadā ||</p></div><div class="bv-en" data-show="en"><p>One going about in the ten directions, in the waking condition, sees the whole of the variety of Jīvas born of eggs, perspiration, etc.;</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">4.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जाग्रच्चित्तेक्षणीयास्ते न विद्यन्ते ततः पृथक् ।<br>तथा तद्दृश्यमेवेदं जाग्रतश्चित्तमिष्यते ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jāgrac cittekṣaṇīyās te na vidyante tataḥ pṛthak |<br>tathā tad dṛśyam evedaṃ jāgrataś cittam iṣyate ||</p></div><div class="bv-en" data-show="en"><p>but these are existent only for the mind active in this condition, and are in no way apart from it;—the mind too should, in the same manner, be regarded as existent only for the seer of this condition.</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">4.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उभे ह्यन्योन्यदृश्ये ते किं तदस्तीति चोच्यते ।<br>लक्षणाशून्यमुभयं तन्मते नैव गृह्यते ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ubhe hy anyonyadṛśye te kiṃ tad astīti cocyate |<br>lakṣaṇāśūnyam ubhayaṃ tan mate naiva gṛhyate ||</p></div><div class="bv-en" data-show="en"><p>Both are object of perception to each other, which of them can really be said to be? Both in fact are beyond the range of every rational instrument of knowledge, for these are possible only in and through them.</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">4.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा स्वप्नमयो जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā svapnamayo jīvo jāyate mriyate 'pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p></div><div class="bv-en" data-show="en"><p>As the Jīva existent in dream is born or dead, so all Jīvas are and are not.</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">4.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा मायामयो जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā māyāmayo jīvo jāyate mriyate 'pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p></div><div class="bv-en" data-show="en"><p>As the Jīva, all māyā, is born or dead, so all Jīvas are and are not.</p></div></div></div>
-<div class="bv" id="v70"><p class="bv-n"><a href="#v70">4.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा निर्मितको जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā nirmitako jīvo jāyate mriyate 'pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p></div><div class="bv-en" data-show="en"><p>As the Jīva created (by an illusionist) is born or dead, so all Jīvas are and are not.</p></div></div></div>
-<div class="bv" id="v71"><p class="bv-n"><a href="#v71">4.71</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न कश्चिज्जायते जीवः संभवोऽस्य न विद्यते ।<br>एतत्तदुत्तमं सत्यं यत्र किञ्चिन्न जायते ॥ ७१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na kaścij jāyate jīvaḥ saṃbhavo 'sya na vidyate |<br>etat tad uttamaṃ satyaṃ yatra kiñcin na jāyate ||</p></div><div class="bv-en" data-show="en"><p>No Jīva is born nor is there any possibility of any such birth; that there is nothing is the highest truth.</p></div></div></div>
-<div class="bv" id="v72"><p class="bv-n"><a href="#v72">4.72</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चित्तस्पन्दिकमेवेदं ग्राह्यग्राहकवद्द्वयम् ।<br>चित्तं निर्विषयं नित्यमसङ्गं तेन कीर्तितम् ॥ ७२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cittaspandikam evedaṃ grāhyagrāhakavad dvayam |<br>cittaṃ nirviṣayaṃ nityam asaṅgaṃ tena kīrtitam ||</p></div><div class="bv-en" data-show="en"><p>The whole of experience consisting of perceiver and perceived is merely an imagination of the mind; hence the mind is described as not in relation with objects, eternal, and absolute.</p></div></div></div>
-<div class="bv" id="v73"><p class="bv-n"><a href="#v73">4.73</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">योऽस्ति कल्पितसंवृत्या परमार्थेन नास्त्यसौ ।<br>परतन्त्राभिसंवृत्या स्यान्नास्ति परमार्थतः ॥ ७३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yo 'sti kalpitasaṃvṛtyā paramārthena nāsty asau |<br>paratantrābhisaṃvṛtyā syān nāsti paramārthataḥ ||</p></div><div class="bv-en" data-show="en"><p>That which exists only in imagination does not exist absolutely; and though it may continue to exist in accordance with the imagination of any other school of thought in absolute reality it does not.</p></div></div></div>
-<div class="bv" id="v74"><p class="bv-n"><a href="#v74">4.74</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजः कल्पितसंवृत्या परमार्थेन नाप्यजः ।<br>परतन्त्रादिनिष्पत्त्या संवृत्या जायते तु सः ॥ ७४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajaḥ kalpitasaṃvṛtyā paramārthena nāpy ajaḥ |<br>paratantrādiniṣpattyā saṃvṛtyā jāyate tu saḥ ||</p></div><div class="bv-en" data-show="en"><p>It is unborn also in imagination, for, in reality, it is not even unborn; it is so imagined only relatively in reference to the positions of other schools.</p></div></div></div>
-<div class="bv" id="v75"><p class="bv-n"><a href="#v75">4.75</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभूताभिनिवेशोऽस्ति द्वयं तत्र न विद्यते ।<br>द्वयाभावं स बुद्ध्वैव निर्निमित्तो न जायते ॥ ७५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhūtābhiniveśo 'sti dvayaṃ tatra na vidyate |<br>dvayābhāvaṃ sa buddhvaiva nirnimitto na jāyate ||</p></div><div class="bv-en" data-show="en"><p>(Men) have persistent belief only in pure unreality, for duality does not really exist. He who thus understands the non-existence of duality is never born, being beyond the range of causality.</p></div></div></div>
-<div class="bv" id="v76"><p class="bv-n"><a href="#v76">4.76</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदा न लभते हेतूनुत्तमाधममध्यमान् ।<br>तदा न जायते चित्तं हेत्वभावे फलं कुतः ॥ ७६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadā na labhate hetūn uttamādhamamadhyamān |<br>tadā na jāyate cittaṃ hetvabhāve phalaṃ kutaḥ ||</p></div><div class="bv-en" data-show="en"><p>In the absence of cause, superior, inferior, or middle the mind is not born; for whence could an effect follow without a cause?</p></div></div></div>
-<div class="bv" id="v77"><p class="bv-n"><a href="#v77">4.77</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनिमित्तस्य चित्तस्य यानुत्पत्तिः समाद्वया ।<br>अजातस्यैव सर्वस्य चित्तदृश्यं हि तद्यतः ॥ ७७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">animittasya cittasya yānutpattiḥ samādvayā |<br>ajātasyaiva sarvasya cittadṛśyaṃ hi tadyataḥ ||</p></div><div class="bv-en" data-show="en"><p>The being unborn of the mind thus free from causality, is unconditioned and absolute; and the same is true of all, ever unborn, for it is all an objectivization of the mind.</p></div></div></div>
-<div class="bv" id="v78"><p class="bv-n"><a href="#v78">4.78</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बुद्ध्वा निमित्ततां सत्यां हेतुं पृथगनाप्नुवन् ।<br>वीतशोकं तथाकाममभयं पदमश्नुते ॥ ७८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">buddhvā nimittatāṃ satyāṃ hetuṃ pṛthag anāpnuvan |<br>vītaśokaṃ tathākāmam abhayaṃ padam aśnute ||</p></div><div class="bv-en" data-show="en"><p>Having known absolute non-existence of causality as the truth, and not finding any objective cause, one easily reaches that which is ever free from sorrow, desire, or fear.</p></div></div></div>
-<div class="bv" id="v79"><p class="bv-n"><a href="#v79">4.79</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभूताभिनिवेशाद्धि सदृशे तत्प्रवर्तते ।<br>वस्त्वभावं स बुध्वैव निःसङ्गं विनिवर्तते ॥ ७९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhūtābhiniveśād dhi sadṛśe tat pravartate |<br>vastvabhāvaṃ sa budhvaiva niḥsaṅgaṃ vinivartate ||</p></div><div class="bv-en" data-show="en"><p>As belief in the unreal attaches the mind to the unreal, knowledge of absolute non-evolution frees it from relativity and turns it away from the unreal.</p></div></div></div>
-<div class="bv" id="v80"><p class="bv-n"><a href="#v80">4.80</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निवृत्तस्याप्रवृत्तस्य निश्चला हि तथा स्थितिः ।<br>विषयः स हि बुद्धानां तत्साम्यमजमद्वयम् ॥ ८० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nivṛttasyāpravṛttasya niścalā hi tathā sthitiḥ |<br>viṣayaḥ sa hi buddhānāṃ tat sāmyam ajam advayam ||</p></div><div class="bv-en" data-show="en"><p>The immutable condition is reached when the mind frees itself from relativity and self-objectivization. This indeed is the field of the wise—It is the unconditioned, unborn, and one.</p></div></div></div>
-<div class="bv" id="v81"><p class="bv-n"><a href="#v81">4.81</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजमनिद्रमस्वप्नं प्रभातं भवति स्वयम् ।<br>सकृद्विभातो ह्येवैष धर्म धातुस्वभावतः ॥ ८१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajam anidram asvapnaṃ prabhātaṃ bhavati svayam |<br>sakṛdvibhāto hy evaiṣa dharma dhātusvabhāvataḥ ||</p></div><div class="bv-en" data-show="en"><p>The ever unborn, awake, and dreamless, illumines itself of itself; it is the ever-illumined by its very nature.</p></div></div></div>
-<div class="bv" id="v82"><p class="bv-n"><a href="#v82">4.82</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुखमाव्रियते नित्यं दुःखं विव्रियते सदा ।<br>यस्य कस्य च धर्मस्य ग्रहेण भगवानसौ ॥ ८२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukham āvriyate nityaṃ duḥkhaṃ vivriyate sadā |<br>yasya kasya ca dharmasya graheṇa bhagavān asau ||</p></div><div class="bv-en" data-show="en"><p>By perception being limited to any one object, bliss is thrown back and misery is brought into relief; hence the Lord (is not known).</p></div></div></div>
-<div class="bv" id="v83"><p class="bv-n"><a href="#v83">4.83</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्ति नास्त्यस्ति नास्तीति नास्ति नास्तीति वा पुनः ।<br>चलस्थिरोभयाभावैरावृणोत्ये व बालिशः ॥ ८३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asti nāsty asti nāstīti nāsti nāstīti vā punaḥ |<br>calasthirobhayābhāvair āvṛṇotye va bāliśaḥ ||</p></div><div class="bv-en" data-show="en"><p>The childish miss it by predicating of it such things as existence, non-existence, existence and non-existence, absolute non-existence; derived respectively from their notion of change, absence of change, combination of both, or absolute negation.</p></div></div></div>
-<div class="bv" id="v84"><p class="bv-n"><a href="#v84">4.84</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोठ्यश्चतस्र एतास्तु ग्रहैर्यासां सदा वृतः ।<br>भगवानाभिरस्पृष्टो येन दृष्टः स सर्वदृक् ॥ ८४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṭhyaś catasra etās tu grahair yāsāṃ sadā vṛtaḥ |<br>bhagavān ābhir aspṛṣṭo yena dṛṣṭaḥ sa sarvadṛk ||</p></div><div class="bv-en" data-show="en"><p>He has seen all who has seen the Lord as untouched by any of these predicates, which serve only to hide him from the seer.</p></div></div></div>
-<div class="bv" id="v85"><p class="bv-n"><a href="#v85">4.85</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राप्य सर्वज्ञतां कृत्स्नां ब्राह्मण्यं पदमद्वयम् ।<br>अनापन्नादिमध्यान्तं किमतः परमीहते ॥ ८५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāpya sarvajñatāṃ kṛtsnāṃ brāhmaṇyaṃ padam advayam |<br>anāpannādimadhyāntaṃ kim ataḥ param īhate ||</p></div><div class="bv-en" data-show="en"><p>Having obtained the whole of omniscience, and that condition of a Brāhmaṇa which is one and without beginning, middle or end,—what remains there to be desired?</p></div></div></div>
-<div class="bv" id="v86"><p class="bv-n"><a href="#v86">4.86</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विप्राणां विनयो ह्येष शमः प्राकृत उच्यते ।<br>दमः प्रकृतिदान्तत्वादेवं विद्वाञ्शमं व्रजेत् ॥ ८६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viprāṇāṃ vinayo hy eṣa śamaḥ prākṛta ucyate |<br>damaḥ prakṛtidāntatvād evaṃ vidvāñ śamaṃ vrajet ||</p></div><div class="bv-en" data-show="en"><p>This is the highest humility of the Vipra, this is the ultimate and natural pacification, this is the natural introvision of the senses,—who knows thus acquires peace.</p></div></div></div>
-<div class="bv" id="v87"><p class="bv-n"><a href="#v87">4.87</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सवस्तु सोपलम्भं च द्वयं लौकिकमिष्यते ।<br>अवस्तु सोपलम्भं च शुद्धं लौकिकमिष्यते ॥ ८७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">savastu sopalambhaṃ ca dvayaṃ laukikam iṣyate |<br>avastu sopalambhaṃ ca śuddhaṃ laukikam iṣyate ||</p></div><div class="bv-en" data-show="en"><p>Duality consisting of object and subject is a creation of the external senses; and the same without object but consisting of subject is also nothing else than another phase of the senses.</p></div></div></div>
-<div class="bv" id="v88"><p class="bv-n"><a href="#v88">4.88</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अवस्त्वनुपलम्भं च लोकोत्तरमिति स्मृतम् ।<br>ज्ञानं ज्ञेयं च विज्ञेयं सदा बुद्धैः प्रकीर्तितम् ॥ ८८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avastv anupalambhaṃ ca lokottaram iti smṛtam |<br>jñānaṃ jñeyaṃ ca vijñeyaṃ sadā buddhaiḥ prakīrtitam ||</p></div><div class="bv-en" data-show="en"><p>That which has neither subject nor object is that which is beyond experience,—the wise call these three—knowledge, knowable, and the absolute.</p></div></div></div>
-<div class="bv" id="v89"><p class="bv-n"><a href="#v89">4.89</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्ञाने च त्रिविधे ज्ञेये क्रमेण विदिते स्वयम् ।<br>सर्वज्ञता हि सर्वत्र भवतीह महाधियः ॥ ८९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jñāne ca trividhe jñeye krameṇa vidite svayam |<br>sarvajñatā hi sarvatra bhavatīha mahādhiyaḥ ||</p></div><div class="bv-en" data-show="en"><p>The threefold knowable and knowledge, being known one after the other, the man of high intellect at once realizes everywhere the condition which is all thought.</p></div></div></div>
-<div class="bv" id="v90"><p class="bv-n"><a href="#v90">4.90</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हेयज्ञेयाप्यपाक्यानि विज्ञेयान्यग्रयाणतः ।<br>तेषामन्यत्र विज्ञेयादुपलम्भस्त्रिषु स्मृतः ॥ ९० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">heyajñeyāpyapākyāni vijñeyāny agrayāṇataḥ |<br>teṣām anyatra vijñeyād upalambhas triṣu smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>The preliminary things to be known, such as the thing to be avoided, the thing to be grasped, the thing to be acquired, the thing to be matured, are all, except the thing to be known, mere forms of imagination.</p></div></div></div>
-<div class="bv" id="v91"><p class="bv-n"><a href="#v91">4.91</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रकृत्याकाशवज्ज्ञेयाः सर्वे धर्मा अनादयः ।<br>विद्यते न हि नानात्वं तेषां क्वचन किञ्चनः ॥ ९१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakṛtyākāśavaj jñeyāḥ sarve dharmā anādayaḥ |<br>vidyate na hi nānātvaṃ teṣāṃ kvacana kiñcanaḥ ||</p></div><div class="bv-en" data-show="en"><p>All attributes must, by nature, be regarded as without beginning like ākāśa; for there is no variety of any form at any place.</p></div></div></div>
-<div class="bv" id="v92"><p class="bv-n"><a href="#v92">4.92</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदिबुद्धाः प्रकृत्यैव सर्वे धर्माः सुनिश्चिताः ।<br>यस्यैवं भवति क्षान्तिः सोऽमृतत्वाय कल्पते ॥ ९२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādibuddhāḥ prakṛtyaiva sarve dharmāḥ suniścitāḥ |<br>yasyaivaṃ bhavati kṣāntiḥ so 'mṛtatvāya kalpate ||</p></div><div class="bv-en" data-show="en"><p>All attributes are by their very nature all thought, from the first, and are perfectly defined; he who thus reconciles himself attains immortality.</p></div></div></div>
-<div class="bv" id="v93"><p class="bv-n"><a href="#v93">4.93</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदिशान्ता ह्यनुत्पन्नाः प्रकृत्यैव सुनिर्वृताः ।<br>सर्वे धर्माः समाभिन्ना अजं साम्यं विशारदम् ॥ ९३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādiśāntā hy anutpannāḥ prakṛtyaiva sunirvṛtāḥ |<br>sarve dharmāḥ samābhinnā ajaṃ sāmyaṃ viśāradam ||</p></div><div class="bv-en" data-show="en"><p>They are all reconciliation from the first, ever unproduced, annihilated by their very nature, and therefore eternal and inseparable;—all is the unborn, enlightened Unit.</p></div></div></div>
-<div class="bv" id="v94"><p class="bv-n"><a href="#v94">4.94</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैशारद्यं तु वै नास्ति भेदे विचरतां सदा ।<br>भेदनिम्नाः पृथग्वादास्तस्मात्ते कृपणाः स्मृताः ॥ ९४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśāradyaṃ tu vai nāsti bhede vicaratāṃ sadā |<br>bhedanimnāḥ pṛthagvādās tasmāt te kṛpaṇāḥ smṛtāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who always rely on separateness never see the light; those who maintain the reality of separateness, are bound to separateness and are therefore called narrow-minded.</p></div></div></div>
-<div class="bv" id="v95"><p class="bv-n"><a href="#v95">4.95</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजे साम्ये तु ये केचिद्भविष्यन्ति सुनिश्चिताः ।<br>ते हि लोके महाज्ञानास्तच्च लोको न गाहते ॥ ९५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aje sāmye tu ye kecid bhaviṣyanti suniścitāḥ |<br>te hi loke mahājñānās tac ca loko na gāhate ||</p></div><div class="bv-en" data-show="en"><p>Those few alone are known in the world as of high intellect who are firm in their conviction of the unborn and the undivided. This the world cannot reach.</p></div></div></div>
-<div class="bv" id="v96"><p class="bv-n"><a href="#v96">4.96</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजेष्वजमसंक्रान्तं धर्मेषु ज्ञानमिष्यते ।<br>यतो न क्रमते ज्ञानमसङ्गं तेन कीर्तितम् ॥ ९६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajeṣv ajam asaṃkrāntaṃ dharmeṣu jñānam iṣyate |<br>yato na kramate jñānam asaṅgaṃ tena kīrtitam ||</p></div><div class="bv-en" data-show="en"><p>Thought is described as that which itself unborn does not relate itself to attributes themselves equally unborn; and it is said to be unconditioned inasmuch as it is thus beyond relativity.</p></div></div></div>
-<div class="bv" id="v97"><p class="bv-n"><a href="#v97">4.97</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अणुमात्रेऽपि वैधर्म्ये जायमानेऽविपश्चितः ।<br>असङ्गता सदा नास्ति किमुतावरणच्युतिः ॥ ९७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṇumātre 'pi vaidharmye jāyamāne 'vipaścitaḥ |<br>asaṅgatā sadā nāsti kimutāvaraṇacyutiḥ ||</p></div><div class="bv-en" data-show="en"><p>The least idea of variety in the mind of the ignorant bars all approach to the unconditioned; not to say anything of its preventing the destruction of that which keeps it hidden.</p></div></div></div>
-<div class="bv" id="v98"><p class="bv-n"><a href="#v98">4.98</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अलब्धावरणाः सर्वे धर्माः प्रकृतिनिर्मलाः ।<br>आदौ बुद्धास्तथा मुक्ता बुध्यन्त इति नायकाः ॥ ९८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">alabdhāvaraṇāḥ sarve dharmāḥ prakṛtinirmalāḥ |<br>ādau buddhās tathā muktā budhyanta iti nāyakāḥ ||</p></div><div class="bv-en" data-show="en"><p>Entities (attributes) have never been in any relation with the obstruction, being entirely pure by nature; they are all light and ever liberated from the beginning, and are described as knowable only because they are all thought.</p></div></div></div>
-<div class="bv" id="v99"><p class="bv-n"><a href="#v99">4.99</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रमते न हि बुद्धस्य ज्ञानं धर्मेषु तायिनः ।<br>सर्वे धर्मास्तथा ज्ञानं नैतद्बुद्धेन भाषितम् ॥ ९९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kramate na hi buddhasya jñānaṃ dharmeṣu tāyinaḥ |<br>sarve dharmās tathā jñānaṃ naitad buddhena bhāṣitam ||</p></div><div class="bv-en" data-show="en"><p>Thought in the enlightened whose effulgence is everywhere never relates itself to objects, nor do attributes or knowledge relate themselves to anything. This however is not the same as that which is held by the Bauddhas.</p></div></div></div>
-<div class="bv" id="v100"><p class="bv-n"><a href="#v100">4.100</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुर्दर्शमतिगम्भीरमजं साम्यं विशारदम् ।<br>बुद्ध्वा पदमनानात्वं नमस्कुर्मो यथाबलम् ॥ १०० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">durdarśam atigambhīram ajaṃ sāmyaṃ viśāradam |<br>buddhvā padam anānātvaṃ namaskurmo yathābalam ||</p></div><div class="bv-en" data-show="en"><p>We, having realized that condition which is difficult to be seen, sublime, uncreate, even, all light, free from variety, salute it as best we can.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्ञानेनाकाशकल्पेन धर्मान्यो गगनोपमान् ।<br>ज्ञेयाभिन्नेन संबुद्धस्तं वन्दे द्विपदां वरम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jñānenākāśakalpena dharmānyo gaganopamān |<br>jñeyābhinnena saṃbuddhas taṃ vande dvipadāṃ varam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3.html">← 3</a><span></span></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mANDUkyopaniSatkArikA.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gaudapada-karika">About this text</a>.</p>
-<p class="lic">English by Manilal Nabhubhai Dvivedi, from <a href="https://archive.org/details/mandukyopanisha00agoog">The Māṇḍūkyopaniṣad with Gauḍapāda’s Kārikās and the Bhāṣya of Śaṅkara (Bombay, 1894)</a>; in the public domain. <a href="../../attributions.html#text-gaudapada-karika">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>I bow to that best of men who knew the ākāśa-like attributes as inseparable from the knowable, by knowledge resembling ākāśa.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्पर्शयोगो वै नाम सर्वसत्त्वसुखो हितः ।<br>अविवादोऽविरुद्धश्च देशितस्तं नमाम्यहम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asparśayogo vai nāma sarvasattvasukho hitaḥ |<br>avivādo ’viruddhaś ca deśitas taṃ namāmy aham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I salute him who taught the yoga called asparśa (that which is not in touch with anything, i.e., absolute), which conduces to the well-being of all, which is beneficent, free from dispute, and non-antithetical.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भूतस्य जातिमिच्छन्ति वादिनः केचिदेव हि ।<br>अभूतस्यापरे धीरा विवदन्तः परस्परम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhūtasya jātim icchanti vādinaḥ kecid eva hi |<br>abhūtasyāpare dhīrā vivadantaḥ parasparam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some philosophers postulate evolution of being, others are proud in their conviction, of non-being, thus disputing each the conclusion of the other.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भूतं न जायते किञ्चिदभूतं नैव जायते ।<br>विवदन्तोऽद्वया ह्येवमजातिं ख्यापयन्ति ते ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhūtaṃ na jāyate kiñcid abhūtaṃ naiva jāyate |<br>vivadanto ’dvayā hy evam ajātiṃ khyāpayanti te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which is, cannot not be, as that which is not, cannot also be; thus disputing they drift to the advaita and (unconsciously) imply that ajāti (absolute non-evolution) is the truth.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ख्याप्यमानामजातिं तैरनुमोदामहे वयम् ।<br>विवदामो न तैः सार्धमविवादं निबोधत ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">khyāpyamānām ajātiṃ tair anumodāmahe vayam |<br>vivadāmo na taiḥ sārdham avivādaṃ nibodhata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We gladly say yes to the absolute non-evolution that they thus tend to establish; and see no use in arguing with them. Know this then to be that which is free from all dispute.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजातस्यैव धर्मस्य जातिमिच्छन्ति वादिनः ।<br>अजातो ह्यमृतो धर्मो मर्त्यतां कथमेष्यति ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajātasyaiva dharmasya jātim icchanti vādinaḥ |<br>ajāto hy amṛto dharmo martyatāṃ katham eṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of that being which is ever unborn, birth is predicated by some; but it is impossible that the unborn and the immortal could ever partake of the mortal.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न भवत्यमृतं मर्त्यं न मर्त्यममृतं तथा ।<br>प्रकृतेरन्यथाभावो न कथञ्चिद्भविष्यति ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na bhavaty amṛtaṃ martyaṃ na martyam amṛtaṃ tathā |<br>prakṛter anyathābhāvo na kathañcid bhaviṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The immortal does not become mortal, nor vice versâ; for in no way is it possible that a thing can be changed into something quite the opposite.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वभावेनामृतो यस्य धर्मो गच्छति मर्त्यताम् ।<br>कृतकेनामृतस्तस्य कथं स्थास्यति निश्चलः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svabhāvenāmṛto yasya dharmo gacchati martyatām |<br>kṛtakenāmṛtas tasya kathaṃ sthāsyati niścalaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>How can he who believes that the naturally immortal becomes mortal, maintain that substance remains immortal though passing through birth, and stands ever changeless?</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सांसिद्धिकी स्वाभाविकी सहजा अकृता च या ।<br>प्रकृतिः सेति विज्ञेया स्वभावं न जहाति या ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāṃsiddhikī svābhāvikī sahajā akṛtā ca yā |<br>prakṛtiḥ seti vijñeyā svabhāvaṃ na jahāti yā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the nature of a thing is understood that which is complete in itself, that which is its very condition, that which is inborn, that which is not artificial, or that which does not cease to be itself.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जरामरणनिर्मुक्ताः सर्वे धर्माः स्वभावतः ।<br>जरामरणमिच्छन्तश्च्यवन्ते तन्मनीषया ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jarāmaraṇanirmuktāḥ sarve dharmāḥ svabhāvataḥ |<br>jarāmaraṇam icchantaś cyavante tanmanīṣayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All Jīvas are by nature free from decrepitude and decay, the very thought of these in any of the Jīvas believing themselves subject to them, is equal to an abandonment of their nature.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कारणं यस्य वै कार्यं कारणं तस्य जायते ।<br>जायमानं कथमजं भिन्नं नित्यं कथं च तत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāraṇaṃ yasya vai kāryaṃ kāraṇaṃ tasya jāyate |<br>jāyamānaṃ katham ajaṃ bhinnaṃ nityaṃ kathaṃ ca tat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who regard the cause itself as the effect, admit the transformation of the cause into the effect. How could that which can be transformed into something be called unborn; or how can that which admits even of partial change be called permanent?</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कारणाद्यद्यनन्यत्वमतः कार्यमजं यदि ।<br>जायमानाद्धि वै कार्यात्कारणं ते कथं ध्रुवम् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāraṇād yady ananyatvam ataḥ kāryam ajaṃ yadi |<br>jāyamānād dhi vai kāryāt kāraṇaṃ te kathaṃ dhruvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it be explained that the inseparableness of the effect from the cause is all that is meant, then indeed the effect also ought to be as unborn as the cause; or if it be urged that the inseparableness of the cause from the effect is the meaning, how about the permanence of the cause?</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजाद्वै जायते यस्य दृष्टान्तस्तस्य नास्ति वै ।<br>जाताच्च जायामानस्य न व्यवस्था प्रसज्यते ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajād vai jāyate yasya dṛṣṭāntas tasya nāsti vai |<br>jātāc ca jāyāmānasya na vyavasthā prasajyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no illustration to support the statement of those who say that effects are born of the unborn; and as to their being born of the born reconciliation is very difficult.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हेतोरादिः फलं येषामादिर्हेतुः फलस्य च ।<br>हेतोः फलस्य चानादिः कथं तैरुपवर्ण्यते ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hetor ādiḥ phalaṃ yeṣām ādir hetuḥ phalasya ca |<br>hetoḥ phalasya cānādiḥ kathaṃ tair upavarṇyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>How can those who say that effect is the cause of the cause, and vice versâ, maintain that either the cause or the effect is without beginning?</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हेतोरादिः फलं येषामादिर्हेतुः कलस्य च ।<br>तथा जन्म भवेत्तेषां पुत्राज्जन्म पितुर्यथा ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hetor ādiḥ phalaṃ yeṣām ādir hetuḥ kalasya ca |<br>tathā janma bhavet teṣāṃ putrāj janma pitur yathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who maintain that the effect is the cause of the cause, and vice versâ, would assert evolution after the manner of the birth of the father from the son.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संभवे हेतुफलयोरेषितव्यः क्रमस्त्वया ।<br>युगपत्संभवे यस्मादसंबन्धो विषाणवत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃbhave hetuphalayor eṣitavyaḥ kramas tvayā |<br>yugapatsaṃbhave yasmād asaṃbandho viṣāṇavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>You must determine the order in which cause and effect succeed each other, for if they be simultaneous they cannot be related to each other, like the two horns (of an animal).</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">फलादुत्पद्यमानः सन्न ते हेतुः प्रसिध्यति ।<br>अप्रसिद्धः कथं हेतुः फलमुत्पादयिष्यति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">phalād utpadyamānaḥ san na te hetuḥ prasidhyati |<br>aprasiddhaḥ kathaṃ hetuḥ phalam utpādayiṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The cause being produced the effect will not be definite; and an indefinite cause cannot produce any effect.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदि हेतोः फलात्सिद्धिः फलसिद्धिश्च हेतुतः ।<br>कतरत्पूर्वनिष्पन्नं यस्य सिद्धिरपेक्षया ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadi hetoḥ phalāt siddhiḥ phalasiddhiś ca hetutaḥ |<br>katarat pūrvaniṣpannaṃ yasya siddhir apekṣayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the cause is produced from the effect and the effect from the cause, which of the two, dependent each on the other, is prior to the other?</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अशक्तिरपरिज्ञानं क्रमकोपोऽथ वा पुनः ।<br>एवं हि सर्वथा बुद्धैरजातिः परिदीपिता ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśaktir aparijñānaṃ kramakopo ’tha vā punaḥ |<br>evaṃ hi sarvathā buddhair ajātiḥ paridīpitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The reply must lie in inability (to explain), or in ignorance (of the matter altogether), or in entire unjustifiability of the order of succession; in all which the learned only shed additional light on our theory of absolute non-evolution.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बीजाङ्कुराख्यो दृष्टान्तः सदा साध्यसमो हि स ।<br>न हि साध्यसमो हेतुः सिद्धौ साध्यस्य युज्यते ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bījāṅkurākhyo dṛṣṭāntaḥ sadā sādhyasamo hi sa |<br>na hi sādhyasamo hetuḥ siddhau sādhyasya yujyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The illustration of seed and tree is itself matter of proof; anything which belongs to the same class as the thing of which something is to be proved, cannot be used as middle term in establishing that something of the thing in question.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वापरापरिज्ञानमजातेः परिदीपकम् ।<br>जायमानाद्धि वै धर्मात्कथं पूर्वं न गृह्यते ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrvāparāparijñānam ajāteḥ paridīpakam |<br>jāyamānād dhi vai dharmāt kathaṃ pūrvaṃ na gṛhyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The absence of the knowledge of antecedence and consequence brings into relief the theory of absolute non-evolution; for if a thing is said to be consequent it is absurd to say that its antecedent is unknowable.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वतो वा परतो वापि न किञ्चिद्वस्तु जायते ।<br>सदसत्सदसद्वापि न किञ्चिद्वस्तु जायते ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svato vā parato vāpi na kiñcid vastu jāyate |<br>sad asat sadasad vāpi na kiñcid vastu jāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nothing is produced either of itself or of another, nor is anything in fact produced, whether it be being, non-being, or either.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हेतुर्न जायतेऽनादेः फलं चापि स्वभावतः ।<br>आदिर्न विद्यते यस्य तस्य ह्यादिर्न विद्यते ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hetur na jāyate ’nādeḥ phalaṃ cāpi svabhāvataḥ |<br>ādir na vidyate yasya tasya hy ādir na vidyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From that which is without beginning, the cause cannot derive its birth, nor the effect, of itself; that which is known as causeless is without beginning as well.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रज्ञप्तेः सनिमित्तत्वमन्यथा द्वयनाशतः ।<br>संक्लेशस्योपलब्धेश्च परतन्त्रास्तिता मता ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajñapteḥ sanimittatvam anyathā dvayanāśataḥ |<br>saṃkleśasyopalabdheś ca paratantrāstitā matā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Subjective impressions must have an objective cause, otherwise both ought to be non-existent. For this reason, as also on account of the presence of evil, the reality of objective experience accepted by philosophers (at variance with the advaita) is forced on all.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रज्ञप्तेः सनिमित्तत्वमिष्यते युक्तिदर्शनात् ।<br>निमित्तस्यानिमित्तत्वमिष्यते भूतदर्शनात् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajñapteḥ sanimittatvam iṣyate yuktidarśanāt |<br>nimittasyānimittatvam iṣyate bhūtadarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is true that reason must assign a cause to subjective impressions; but arguments drawn from the nature of things point to the causelessness of the cause.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चित्तं न संस्पृशत्यर्थं नार्थाभासं तथैव च ।<br>अभूतो हि यतश्चार्थो नार्थाभासस्ततः पृथक् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cittaṃ na saṃspṛśaty arthaṃ nārthābhāsaṃ tathaiva ca |<br>abhūto hi yataś cārtho nārthābhāsas tataḥ pṛthak ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The mind does not relate itself to objects, nor does it allow them to reflect themselves in itself; for objects are unreal and their reflection is not apart from the mind.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निमित्तं न सदा चित्तं संस्पृशत्यध्वसु त्रिषु ।<br>अनिमित्तो विपर्यासः कथं तस्य भविष्यति ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nimittaṃ na sadā cittaṃ saṃspṛśaty adhvasu triṣu |<br>animitto viparyāsaḥ kathaṃ tasya bhaviṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The mind is never in relation to the cause, in any of the three periods of time; and it is not easy to see how it could conceive or receive false impressions without a cause.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मान्न जायते चित्तं चित्तदृश्यं न जायते ।<br>तस्य पश्यन्ति ये जातिं खे वै पश्यन्ति ते पदम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmān na jāyate cittaṃ cittadṛśyaṃ na jāyate |<br>tasya paśyanti ye jātiṃ khe vai paśyanti te padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence not only are objects cognized by the mind not produced, but also the mind that is supposed to cognize them. Those who regard it as produced, are gazing for a foot-mark in the sky.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजातं जायते यस्मादजातिः प्रकृतिस्ततः ।<br>प्रकृतेरन्यथाभावो न कथञ्चिद्भविष्यति ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajātaṃ jāyate yasmād ajātiḥ prakṛtis tataḥ |<br>prakṛter anyathābhāvo na kathañcid bhaviṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The unborn is said to be born, but its very nature is to be ever unborn; and the nature of a thing can never be otherwise.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनादेरन्तवत्त्वं च संसारस्य न सेत्स्यति ।<br>अनन्तता चादिमतो मोक्षस्य न भविष्यति ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anāder antavattvaṃ ca saṃsārasya na setsyati |<br>anantatā cādimato mokṣasya na bhaviṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The world cannot be said to be without beginning and at the same time non-eternal; nor can liberation which has a beginning be eternal.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदावन्ते च यन्नास्ति वर्तमानेऽपि तत्तथा ।<br>वितथैः सदृशाः सन्तोऽवितथा इव लक्षिताः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādāvante ca yan nāsti vartamāne ’pi tat tathā |<br>vitathaiḥ sadṛśāḥ santo ’vitathā iva lakṣitāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which is naught at the beginning, and is so also at the end, necessarily does not exist in the present; objects are all like ordinary illusions though regarded as real.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सप्रयोजनता तेषां स्वप्ने विप्रतिपद्यते ।<br>तस्मादाद्यन्तवत्त्वेन मिथ्यैव खलु ते स्मृताः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saprayojanatā teṣāṃ svapne vipratipadyate |<br>tasmād ādyantavattvena mithyaiva khalu te smṛtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The being used as means to some end of the objects of waking experience, comes to naught in dream. Hence on account of being with beginning and end they are certainly false and no more.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वे धर्मा मृषा स्वप्ने कायस्यान्तनिदर्शनात् ।<br>संवृत्तेऽस्मिन्प्रदेशे वै भूतानां दर्शनं कुतः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarve dharmā mṛṣā svapne kāyasyāntanidarśanāt |<br>saṃvṛtte ’smin pradeśe vai bhūtānāṃ darśanaṃ kutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All things seen in dream are false, being seen within the body; for in so small a space, how could objects exist and be seen.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न युक्तं दर्शनं गत्वा कालस्यानियमाद्गतौ ।<br>प्रतिबुद्धश्च वै सर्वस्तस्मिन्देशे न विद्यते ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na yuktaṃ darśanaṃ gatvā kālasyāniyamād gatau |<br>pratibuddhaś ca vai sarvas tasmin deśe na vidyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seeing of a thing at a distance by going up to it is not possible, for no perceptible time is taken in the act of going; and on being awake, the dreamer does not find himself in the place where he dreamed himself to be.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मित्राद्यैः सह संमन्त्र्य संबुद्धौ न प्रपद्यते ।<br>गृहीतं चापि यत्किञ्चित्प्रतिबुद्धो न पश्यति ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mitrādyaiḥ saha saṃmantrya saṃbuddhau na prapadyate |<br>gṛhītaṃ cāpi yat kiñcit pratibuddho na paśyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On being awake, the dreamer does not see anything of what had been the subject of conversation with friends (in the dream); nor does he possess any thing he had then acquired.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वप्ने चावस्तुकः कायः पृथगन्यस्य दर्शनात् ।<br>यथा कायस्तथा सर्वं चित्तदृश्यमवस्तुकम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapne cāvastukaḥ kāyaḥ pṛthag anyasya darśanāt |<br>yathā kāyas tathā sarvaṃ cittadṛśyam avastukam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The body active in dream is unreal, inasmuch as there is another (tangibly) apart from it; everything is unreal like this body, being only a creation of the mind.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्रहणाज्जागरितवत्तद्धेतुः स्वप्न इष्यते ।<br>तद्धेतुत्वात्तु तस्यैव सज्जागरितमिष्यते ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grahaṇāj jāgaritavat taddhetuḥ svapna iṣyate |<br>tad dhetutvāt tu tasyaiva sajjāgaritam iṣyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On account of the similarity of perception, waking experience must be the cause of dream; and, it being so, waking experience must be relatively real to the dreamer.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उत्पादस्याप्रसिद्धत्वादजं सर्वमुदाहृतम् ।<br>न च भूतादभूतस्य संभवोऽस्ति कथञ्चन ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">utpādasyāprasiddhatvād ajaṃ sarvam udāhṛtam |<br>na ca bhūtād abhūtasya saṃbhavo ’sti kathañcana ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All are entirely unborn, inasmuch as experience does not warrant the possibility of the birth of anything; and the production of the unreal from the real is quite impossible.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असज्जागरिते दृष्ट्वा स्वप्ने पश्यति तन्मयः ।<br>असत्स्वप्नेऽपि दृष्ट्वा च प्रतिबुद्धौ न पश्यति ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asaj jāgarite dṛṣṭvā svapne paśyati tanmayaḥ |<br>asatsvapne ’pi dṛṣṭvā ca pratibuddhau na paśyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Being full of the unreal seen in waking experience, the dreamer re-enacts the same in dream; and the unreality seen in dream is, moreover, not seen in the waking condition.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नास्त्यसद्धेतुकमसत्सदसद्धेतुकं तथा ।<br>सच्च सद्धेतुकं नास्ति सद्धेतुकमसत्कुतः ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsty asaddhetukam asat sadasaddhetukaṃ tathā |<br>sac ca saddhetukaṃ nāsti saddhetukam asat kutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The unreal as well as the real cannot have the unreal as their cause; nor can the real have the real as its cause; and how could the real be a cause of the unreal.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विपर्यासाद्यथा जाग्रदचिन्त्यान्भूतवत्स्पृशेत् ।<br>तथा स्वप्ने विपर्यासाद्धर्मांस्तत्रैव पश्यति ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viparyāsād yathā jāgrad acintyān bhūtavat spṛśet |<br>tathā svapne viparyāsād dharmāṃs tatraiva paśyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As through false knowledge one handles as real, things beyond the range of all possible waking experience, so, in dream, through false knowledge, one sees things possible only in that condition.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपलम्भात्समाचारादस्ति वस्तुत्ववादिनाम् ।<br>जातिस्तु देशिता बुद्धैरजातेस्त्रसतां सदा ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upalambhāt samācārād asti vastutvavādinām |<br>jātis tu deśitā buddhair ajātes trasatāṃ sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Causation is put forth by the wise only for those who being afraid of the absolute cessation of causality stick to the reality of things, from the warrant of their experience and from their fond attachment to forms.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजातेस्त्रसतां तेषामुपलम्भाद्वियन्ति ये ।<br>जातिदोषा न सेत्स्यन्ति दोषोऽप्यल्पो भविष्यति ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajātes trasatāṃ teṣām upalambhād viyanti ye |<br>jātidoṣā na setsyanti doṣo ’py alpo bhaviṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who, afraid of absolute non-evolution, rely on their account of experience, and go astray, are not much affected by the evil results of their belief, though it is difficult to say they escape with perfect impunity.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपलम्भात्समाचारान्मायाहस्ती यथोच्यते ।<br>उपलम्भात्समाचारादस्ति वस्तु तथोच्यते ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upalambhāt samācārān māyāhastī yathocyate |<br>upalambhāt samācārād asti vastu tathocyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As an elephant, called up by illusion, is said to exist on the warrant of experience, and on account of being the cause of action, so also are objects said to exist on the same grounds.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जात्याभासं चलाभासं वस्त्वाभासं तथैव च ।<br>अजाचलमवस्तुत्वं विज्ञानं शान्तमद्वयम् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jātyābhāsaṃ calābhāsaṃ vastvābhāsaṃ tathaiva ca |<br>ajācalam avastutvaṃ vijñānaṃ śāntam advayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thought—all peace and one, the ever unborn, immoveable, and immaterial, appears as admitting of creative motion, and material existence.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं न जायते चित्तमेवं धर्मा अजाः स्मृताः ।<br>एवमेव विजानन्तो न पतन्ति विपर्यये ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ na jāyate cittam evaṃ dharmā ajāḥ smṛtāḥ |<br>evam eva vijānanto na patanti viparyaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus neither is the mind produced nor are the objects; those who know this are never deceived into false knowledge.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋजुवक्रादिकाभासमलातस्पन्दितं यथा ।<br>ग्रहणग्राहकाभासं विज्ञानस्पन्दितं तथा ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛjuvakrādikābhāsam alātaspanditaṃ yathā |<br>grahaṇagrāhakābhāsaṃ vijñānaspanditaṃ tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As motion makes a fire-brand appear straight, crooked, etc., so motion makes thought appear as perceiver, perceived, and the like.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्पन्दमानमलातमनाभासमजं यथा ।<br>अस्पन्दमानं विज्ञानमनाभासमजं तथा ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aspandamānam alātam anābhāsam ajaṃ yathā |<br>aspandamānaṃ vijñānam anābhāsam ajaṃ tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The fire-brand is untouched by the appearance and is ever unborn (as such), for its motion is not at all real; similarly is thought untouched by appearance, and is ever unborn, its apparent motion being mere illusion.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अलाते स्पन्दमाने वै नाभासा अन्यतो भुवः ।<br>न ततोऽन्यत्र निस्पन्दान्नालातं प्रविशन्ति ते ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">alāte spandamāne vai nābhāsā anyato bhuvaḥ |<br>na tato ’nyatra nispandān nālātaṃ praviśanti te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The appearances of the fire-brand in motion do not come from without, nor do they result in anything other than the fire-brand at rest, though they do not appear to enter it.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न निर्गता अलातात्ते द्रव्यत्वाभावयोगतः ।<br>विज्ञानेऽपि तथैव स्युराभासस्याविशेषतः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na nirgatā alātāt te dravyatvābhāvayogataḥ |<br>vijñāne ’pi tathaiva syur ābhāsasyāviśeṣataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They do not go out of the fire-brand because they are not of the class of substance. The same applies to thought inasmuch as appearance is common to both.</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विज्ञाने स्पन्दमाने वै नाभासा अन्यतोभुवः ।<br>न ततोऽन्यत्र निस्पन्दान्न विज्ञानं विशन्ति ते ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vijñāne spandamāne vai nābhāsā anyatobhuvaḥ |<br>na tato ’nyatra nispandān na vijñānaṃ viśanti te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Appearances do not come from without when thought is in motion; they do not go out anywhere beyond the motion; nor do they enter thought.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न निर्गतास्ते विज्ञानाद्द्रव्यत्वाभावयोगतः ।<br>कार्यकारणताभावाद्यतोऽचिन्त्याः सदैव ते ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na nirgatās te vijñānād dravyatvābhāvayogataḥ |<br>kāryakāraṇatābhāvād yato ’cintyāḥ sadaiva te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They do not go out because they do not partake of substantiality; they are always indescribable on account of their not being subject to the relation of cause and effect.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्रव्यं द्रव्यस्य हेतुः स्यादन्यदन्यस्य चैव हि ।<br>द्रव्यत्वमन्यभावो वा धर्माणां नोपपद्यते ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dravyaṃ dravyasya hetuḥ syād anyad anyasya caiva hi |<br>dravyatvam anyabhāvo vā dharmāṇāṃ nopapadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Substance is the cause of substance and things other than substance of things other than substance; but Jīvas cannot be shown to be substance or things other than substance.</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं न चित्तजा धर्माश्चित्तं वापि न धर्मजम् ।<br>एवं हेतुफलाजातिं प्रविशन्ति मनीषिणः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ na cittajā dharmāś cittaṃ vāpi na dharmajam |<br>evaṃ hetuphalājātiṃ praviśanti manīṣiṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus objects are not born of the mind, nor the mind of objects; the wise thus betake themselves to absolute non-evolution, the entire negation of causality.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यावद्धेतुफलावेशस्तावद्धेतुफलोद्भवः ।<br>क्षीणे हेतुफलावेशे नास्ति हेतुफलोद्भवः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāvad dhetuphalāveśas tāvad dhetuphalodbhavaḥ |<br>kṣīṇe hetuphalāveśe nāsti hetuphalodbhavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As long as there is the least faith in causality, cause and effect will continue to operate; that faith being destroyed, cause and effect are nowhere.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यावद्धेतुफलावेशः संसारस्तावदायतः ।<br>क्षीणे हेतुफलावेशे संसारं न प्रपद्यते ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāvad dhetuphalāveśaḥ saṃsāras tāvadāyataḥ |<br>kṣīṇe hetuphalāveśe saṃsāraṃ na prapadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As long as there is faith in causality, the world is eternally present; this faith being destroyed the world is nowhere.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संवृत्या जायते सर्वं शाश्वतं नास्ति तेन वै ।<br>सद्भावेन ह्यजं सर्वमुच्छेदस्तेन नास्ति वै ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃvṛtyā jāyate sarvaṃ śāśvataṃ nāsti tena vai |<br>sadbhāvena hy ajaṃ sarvam ucchedas tena nāsti vai ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Everything is produced by the power of avidyā and nothing therefore is eternal. Everything again is unborn, being inseparable from Sat, and there is nothing therefore like destruction.</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्मा य इति जायन्ते जायन्ते ते न तत्त्वतः ।<br>जन्म मायोपमं तेषां सा च माया न विद्यते ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmā ya iti jāyante jāyante te na tattvataḥ |<br>janma māyopamaṃ teṣāṃ sā ca māyā na vidyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those entities that are said to be produced are not produced in truth, their production is similar to that of an illusion, and illusion certainly is no reality.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा मायामयाद्बीजाज्जायते तन्मयोङ्कुरः ।<br>नासौ नित्यो न चोच्छेदी तद्वद्धर्मेषु योजना ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā māyāmayād bījāj jāyate tanmayoṅkuraḥ |<br>nāsau nityo na cocchedī tadvad dharmeṣu yojanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From seeds, all illusion, nothing comes forth but sprouts of illusion, and these are neither permanent nor impermanent. The same applies to the existence of all beings.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाजेषु सर्वधर्मेषु शाश्वताशाश्वताभिधा ।<br>यत्र वर्णा न वर्तन्ते विवेकस्तत्र नोच्यते ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nājeṣu sarvadharmeṣu śāśvatāśāśvatābhidhā |<br>yatra varṇā na vartante vivekas tatra nocyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All entities being absolutely unborn, cannot be said to be permanent or not; where in fact words fail it is impossible to enter into analysis.</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा स्वप्ने द्वयाभासं चित्तं चलति मायया ।<br>तथा जाग्रद्द्वयाभासं चित्तं चलति मायया ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā svapne dvayābhāsaṃ cittaṃ calati māyayā |<br>tathā jāgrad dvayābhāsaṃ cittaṃ calati māyayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As in dream the mind acts as if dual in character through the power of māyā, so in the waking condition also it acts in the same manner through the same cause.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अद्वयं च द्वयाभासं चित्तं स्वप्ने न संशयः ।<br>अद्वयं च द्वयाभासं तथा जाग्रन्न संशयः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">advayaṃ ca dvayābhāsaṃ cittaṃ svapne na saṃśayaḥ |<br>advayaṃ ca dvayābhāsaṃ tathā jāgran na saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The mind though one appears as dual in dream, so also in the waking condition it, though single, appears dual through illusion.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वप्नदृक्प्रचरन्स्वप्ने दिक्षु वै दशसु स्थितान् ।<br>अण्डजान्स्वेदजान्वापि जीवान्पश्यति यान्सदा ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapnadṛk pracaran svapne dikṣu vai daśasu sthitān |<br>aṇḍajān svedajān vāpi jīvān paśyati yān sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The dreamer going about in all ten directions sees the whole variety of Jīvas born of eggs, perspiration, etc.</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वप्नदृक्चित्तदृश्यास्ते न विद्यन्ते ततः पृथक् ।<br>तथा तद्दृश्यमेवेदं स्वप्नदृक्चित्तमिष्यते ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapnadṛkcittadṛśyās te na vidyante tataḥ pṛthak |<br>tathā tad dṛśyam evedaṃ svapnadṛkcittam iṣyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These, however, exist only in the mind of the dreamer, and are in no way apart from it; in the same manner this mind too is existent only to the dreamer.</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चरञ्जागरिते जाग्रद्दिक्षु वै दशसु स्थितान् ।<br>अण्डजान्स्वेदजान्वापि जीवान्पश्यति यान्सदा ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">carañ jāgarite jāgrad dikṣu vai daśasu sthitān |<br>aṇḍajān svedajān vāpi jīvān paśyati yān sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One going about in the ten directions, in the waking condition, sees the whole of the variety of Jīvas born of eggs, perspiration, etc.;</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जाग्रच्चित्तेक्षणीयास्ते न विद्यन्ते ततः पृथक् ।<br>तथा तद्दृश्यमेवेदं जाग्रतश्चित्तमिष्यते ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jāgrac cittekṣaṇīyās te na vidyante tataḥ pṛthak |<br>tathā tad dṛśyam evedaṃ jāgrataś cittam iṣyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>but these are existent only for the mind active in this condition, and are in no way apart from it;—the mind too should, in the same manner, be regarded as existent only for the seer of this condition.</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उभे ह्यन्योन्यदृश्ये ते किं तदस्तीति चोच्यते ।<br>लक्षणाशून्यमुभयं तन्मते नैव गृह्यते ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ubhe hy anyonyadṛśye te kiṃ tad astīti cocyate |<br>lakṣaṇāśūnyam ubhayaṃ tan mate naiva gṛhyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Both are object of perception to each other, which of them can really be said to be? Both in fact are beyond the range of every rational instrument of knowledge, for these are possible only in and through them.</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा स्वप्नमयो जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā svapnamayo jīvo jāyate mriyate ’pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the Jīva existent in dream is born or dead, so all Jīvas are and are not.</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा मायामयो जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā māyāmayo jīvo jāyate mriyate ’pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the Jīva, all māyā, is born or dead, so all Jīvas are and are not.</p></div>
+</div>
+<div class="bv" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा निर्मितको जीवो जायते म्रियतेऽपि च ।<br>तथा जीवा अमी सर्वे भवन्ति न भवन्ति च ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā nirmitako jīvo jāyate mriyate ’pi ca |<br>tathā jīvā amī sarve bhavanti na bhavanti ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the Jīva created (by an illusionist) is born or dead, so all Jīvas are and are not.</p></div>
+</div>
+<div class="bv" id="v71">
+<p class="bv-n"><a href="#v71">71</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न कश्चिज्जायते जीवः संभवोऽस्य न विद्यते ।<br>एतत्तदुत्तमं सत्यं यत्र किञ्चिन्न जायते ॥⁠ ७१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na kaścij jāyate jīvaḥ saṃbhavo ’sya na vidyate |<br>etat tad uttamaṃ satyaṃ yatra kiñcin na jāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No Jīva is born nor is there any possibility of any such birth; that there is nothing is the highest truth.</p></div>
+</div>
+<div class="bv" id="v72">
+<p class="bv-n"><a href="#v72">72</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चित्तस्पन्दिकमेवेदं ग्राह्यग्राहकवद्द्वयम् ।<br>चित्तं निर्विषयं नित्यमसङ्गं तेन कीर्तितम् ॥⁠ ७२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cittaspandikam evedaṃ grāhyagrāhakavad dvayam |<br>cittaṃ nirviṣayaṃ nityam asaṅgaṃ tena kīrtitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The whole of experience consisting of perceiver and perceived is merely an imagination of the mind; hence the mind is described as not in relation with objects, eternal, and absolute.</p></div>
+</div>
+<div class="bv" id="v73">
+<p class="bv-n"><a href="#v73">73</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">योऽस्ति कल्पितसंवृत्या परमार्थेन नास्त्यसौ ।<br>परतन्त्राभिसंवृत्या स्यान्नास्ति परमार्थतः ॥⁠ ७३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yo ’sti kalpitasaṃvṛtyā paramārthena nāsty asau |<br>paratantrābhisaṃvṛtyā syān nāsti paramārthataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which exists only in imagination does not exist absolutely; and though it may continue to exist in accordance with the imagination of any other school of thought in absolute reality it does not.</p></div>
+</div>
+<div class="bv" id="v74">
+<p class="bv-n"><a href="#v74">74</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजः कल्पितसंवृत्या परमार्थेन नाप्यजः ।<br>परतन्त्रादिनिष्पत्त्या संवृत्या जायते तु सः ॥⁠ ७४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajaḥ kalpitasaṃvṛtyā paramārthena nāpy ajaḥ |<br>paratantrādiniṣpattyā saṃvṛtyā jāyate tu saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is unborn also in imagination, for, in reality, it is not even unborn; it is so imagined only relatively in reference to the positions of other schools.</p></div>
+</div>
+<div class="bv" id="v75">
+<p class="bv-n"><a href="#v75">75</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभूताभिनिवेशोऽस्ति द्वयं तत्र न विद्यते ।<br>द्वयाभावं स बुद्ध्वैव निर्निमित्तो न जायते ॥⁠ ७५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhūtābhiniveśo ’sti dvayaṃ tatra na vidyate |<br>dvayābhāvaṃ sa buddhvaiva nirnimitto na jāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Men) have persistent belief only in pure unreality, for duality does not really exist. He who thus understands the non-existence of duality is never born, being beyond the range of causality.</p></div>
+</div>
+<div class="bv" id="v76">
+<p class="bv-n"><a href="#v76">76</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदा न लभते हेतूनुत्तमाधममध्यमान् ।<br>तदा न जायते चित्तं हेत्वभावे फलं कुतः ॥⁠ ७६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadā na labhate hetūn uttamādhamamadhyamān |<br>tadā na jāyate cittaṃ hetvabhāve phalaṃ kutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the absence of cause, superior, inferior, or middle the mind is not born; for whence could an effect follow without a cause?</p></div>
+</div>
+<div class="bv" id="v77">
+<p class="bv-n"><a href="#v77">77</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनिमित्तस्य चित्तस्य यानुत्पत्तिः समाद्वया ।<br>अजातस्यैव सर्वस्य चित्तदृश्यं हि तद्यतः ॥⁠ ७७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">animittasya cittasya yānutpattiḥ samādvayā |<br>ajātasyaiva sarvasya cittadṛśyaṃ hi tadyataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The being unborn of the mind thus free from causality, is unconditioned and absolute; and the same is true of all, ever unborn, for it is all an objectivization of the mind.</p></div>
+</div>
+<div class="bv" id="v78">
+<p class="bv-n"><a href="#v78">78</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बुद्ध्वा निमित्ततां सत्यां हेतुं पृथगनाप्नुवन् ।<br>वीतशोकं तथाकाममभयं पदमश्नुते ॥⁠ ७८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">buddhvā nimittatāṃ satyāṃ hetuṃ pṛthag anāpnuvan |<br>vītaśokaṃ tathākāmam abhayaṃ padam aśnute ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having known absolute non-existence of causality as the truth, and not finding any objective cause, one easily reaches that which is ever free from sorrow, desire, or fear.</p></div>
+</div>
+<div class="bv" id="v79">
+<p class="bv-n"><a href="#v79">79</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभूताभिनिवेशाद्धि सदृशे तत्प्रवर्तते ।<br>वस्त्वभावं स बुध्वैव निःसङ्गं विनिवर्तते ॥⁠ ७९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhūtābhiniveśād dhi sadṛśe tat pravartate |<br>vastvabhāvaṃ sa budhvaiva niḥsaṅgaṃ vinivartate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As belief in the unreal attaches the mind to the unreal, knowledge of absolute non-evolution frees it from relativity and turns it away from the unreal.</p></div>
+</div>
+<div class="bv" id="v80">
+<p class="bv-n"><a href="#v80">80</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निवृत्तस्याप्रवृत्तस्य निश्चला हि तथा स्थितिः ।<br>विषयः स हि बुद्धानां तत्साम्यमजमद्वयम् ॥⁠ ८० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nivṛttasyāpravṛttasya niścalā hi tathā sthitiḥ |<br>viṣayaḥ sa hi buddhānāṃ tat sāmyam ajam advayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The immutable condition is reached when the mind frees itself from relativity and self-objectivization. This indeed is the field of the wise—It is the unconditioned, unborn, and one.</p></div>
+</div>
+<div class="bv" id="v81">
+<p class="bv-n"><a href="#v81">81</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजमनिद्रमस्वप्नं प्रभातं भवति स्वयम् ।<br>सकृद्विभातो ह्येवैष धर्म धातुस्वभावतः ॥⁠ ८१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajam anidram asvapnaṃ prabhātaṃ bhavati svayam |<br>sakṛdvibhāto hy evaiṣa dharma dhātusvabhāvataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The ever unborn, awake, and dreamless, illumines itself of itself; it is the ever-illumined by its very nature.</p></div>
+</div>
+<div class="bv" id="v82">
+<p class="bv-n"><a href="#v82">82</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुखमाव्रियते नित्यं दुःखं विव्रियते सदा ।<br>यस्य कस्य च धर्मस्य ग्रहेण भगवानसौ ॥⁠ ८२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukham āvriyate nityaṃ duḥkhaṃ vivriyate sadā |<br>yasya kasya ca dharmasya graheṇa bhagavān asau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By perception being limited to any one object, bliss is thrown back and misery is brought into relief; hence the Lord (is not known).</p></div>
+</div>
+<div class="bv" id="v83">
+<p class="bv-n"><a href="#v83">83</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्ति नास्त्यस्ति नास्तीति नास्ति नास्तीति वा पुनः ।<br>चलस्थिरोभयाभावैरावृणोत्ये व बालिशः ॥⁠ ८३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asti nāsty asti nāstīti nāsti nāstīti vā punaḥ |<br>calasthirobhayābhāvair āvṛṇotye va bāliśaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The childish miss it by predicating of it such things as existence, non-existence, existence and non-existence, absolute non-existence; derived respectively from their notion of change, absence of change, combination of both, or absolute negation.</p></div>
+</div>
+<div class="bv" id="v84">
+<p class="bv-n"><a href="#v84">84</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोठ्यश्चतस्र एतास्तु ग्रहैर्यासां सदा वृतः ।<br>भगवानाभिरस्पृष्टो येन दृष्टः स सर्वदृक् ॥⁠ ८४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṭhyaś catasra etās tu grahair yāsāṃ sadā vṛtaḥ |<br>bhagavān ābhir aspṛṣṭo yena dṛṣṭaḥ sa sarvadṛk ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He has seen all who has seen the Lord as untouched by any of these predicates, which serve only to hide him from the seer.</p></div>
+</div>
+<div class="bv" id="v85">
+<p class="bv-n"><a href="#v85">85</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राप्य सर्वज्ञतां कृत्स्नां ब्राह्मण्यं पदमद्वयम् ।<br>अनापन्नादिमध्यान्तं किमतः परमीहते ॥⁠ ८५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāpya sarvajñatāṃ kṛtsnāṃ brāhmaṇyaṃ padam advayam |<br>anāpannādimadhyāntaṃ kim ataḥ param īhate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having obtained the whole of omniscience, and that condition of a Brāhmaṇa which is one and without beginning, middle or end,—what remains there to be desired?</p></div>
+</div>
+<div class="bv" id="v86">
+<p class="bv-n"><a href="#v86">86</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विप्राणां विनयो ह्येष शमः प्राकृत उच्यते ।<br>दमः प्रकृतिदान्तत्वादेवं विद्वाञ्शमं व्रजेत् ॥⁠ ८६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viprāṇāṃ vinayo hy eṣa śamaḥ prākṛta ucyate |<br>damaḥ prakṛtidāntatvād evaṃ vidvāñ śamaṃ vrajet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is the highest humility of the Vipra, this is the ultimate and natural pacification, this is the natural introvision of the senses,—who knows thus acquires peace.</p></div>
+</div>
+<div class="bv" id="v87">
+<p class="bv-n"><a href="#v87">87</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सवस्तु सोपलम्भं च द्वयं लौकिकमिष्यते ।<br>अवस्तु सोपलम्भं च शुद्धं लौकिकमिष्यते ॥⁠ ८७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">savastu sopalambhaṃ ca dvayaṃ laukikam iṣyate |<br>avastu sopalambhaṃ ca śuddhaṃ laukikam iṣyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Duality consisting of object and subject is a creation of the external senses; and the same without object but consisting of subject is also nothing else than another phase of the senses.</p></div>
+</div>
+<div class="bv" id="v88">
+<p class="bv-n"><a href="#v88">88</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अवस्त्वनुपलम्भं च लोकोत्तरमिति स्मृतम् ।<br>ज्ञानं ज्ञेयं च विज्ञेयं सदा बुद्धैः प्रकीर्तितम् ॥⁠ ८८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avastv anupalambhaṃ ca lokottaram iti smṛtam |<br>jñānaṃ jñeyaṃ ca vijñeyaṃ sadā buddhaiḥ prakīrtitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which has neither subject nor object is that which is beyond experience,—the wise call these three—knowledge, knowable, and the absolute.</p></div>
+</div>
+<div class="bv" id="v89">
+<p class="bv-n"><a href="#v89">89</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्ञाने च त्रिविधे ज्ञेये क्रमेण विदिते स्वयम् ।<br>सर्वज्ञता हि सर्वत्र भवतीह महाधियः ॥⁠ ८९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jñāne ca trividhe jñeye krameṇa vidite svayam |<br>sarvajñatā hi sarvatra bhavatīha mahādhiyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The threefold knowable and knowledge, being known one after the other, the man of high intellect at once realizes everywhere the condition which is all thought.</p></div>
+</div>
+<div class="bv" id="v90">
+<p class="bv-n"><a href="#v90">90</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हेयज्ञेयाप्यपाक्यानि विज्ञेयान्यग्रयाणतः ।<br>तेषामन्यत्र विज्ञेयादुपलम्भस्त्रिषु स्मृतः ॥⁠ ९० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">heyajñeyāpyapākyāni vijñeyāny agrayāṇataḥ |<br>teṣām anyatra vijñeyād upalambhas triṣu smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The preliminary things to be known, such as the thing to be avoided, the thing to be grasped, the thing to be acquired, the thing to be matured, are all, except the thing to be known, mere forms of imagination.</p></div>
+</div>
+<div class="bv" id="v91">
+<p class="bv-n"><a href="#v91">91</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकृत्याकाशवज्ज्ञेयाः सर्वे धर्मा अनादयः ।<br>विद्यते न हि नानात्वं तेषां क्वचन किञ्चनः ॥⁠ ९१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakṛtyākāśavaj jñeyāḥ sarve dharmā anādayaḥ |<br>vidyate na hi nānātvaṃ teṣāṃ kvacana kiñcanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All attributes must, by nature, be regarded as without beginning like ākāśa; for there is no variety of any form at any place.</p></div>
+</div>
+<div class="bv" id="v92">
+<p class="bv-n"><a href="#v92">92</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदिबुद्धाः प्रकृत्यैव सर्वे धर्माः सुनिश्चिताः ।<br>यस्यैवं भवति क्षान्तिः सोऽमृतत्वाय कल्पते ॥⁠ ९२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādibuddhāḥ prakṛtyaiva sarve dharmāḥ suniścitāḥ |<br>yasyaivaṃ bhavati kṣāntiḥ so ’mṛtatvāya kalpate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All attributes are by their very nature all thought, from the first, and are perfectly defined; he who thus reconciles himself attains immortality.</p></div>
+</div>
+<div class="bv" id="v93">
+<p class="bv-n"><a href="#v93">93</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदिशान्ता ह्यनुत्पन्नाः प्रकृत्यैव सुनिर्वृताः ।<br>सर्वे धर्माः समाभिन्ना अजं साम्यं विशारदम् ॥⁠ ९३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādiśāntā hy anutpannāḥ prakṛtyaiva sunirvṛtāḥ |<br>sarve dharmāḥ samābhinnā ajaṃ sāmyaṃ viśāradam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They are all reconciliation from the first, ever unproduced, annihilated by their very nature, and therefore eternal and inseparable;—all is the unborn, enlightened Unit.</p></div>
+</div>
+<div class="bv" id="v94">
+<p class="bv-n"><a href="#v94">94</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैशारद्यं तु वै नास्ति भेदे विचरतां सदा ।<br>भेदनिम्नाः पृथग्वादास्तस्मात्ते कृपणाः स्मृताः ॥⁠ ९४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśāradyaṃ tu vai nāsti bhede vicaratāṃ sadā |<br>bhedanimnāḥ pṛthagvādās tasmāt te kṛpaṇāḥ smṛtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who always rely on separateness never see the light; those who maintain the reality of separateness, are bound to separateness and are therefore called narrow-minded.</p></div>
+</div>
+<div class="bv" id="v95">
+<p class="bv-n"><a href="#v95">95</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजे साम्ये तु ये केचिद्भविष्यन्ति सुनिश्चिताः ।<br>ते हि लोके महाज्ञानास्तच्च लोको न गाहते ॥⁠ ९५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aje sāmye tu ye kecid bhaviṣyanti suniścitāḥ |<br>te hi loke mahājñānās tac ca loko na gāhate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those few alone are known in the world as of high intellect who are firm in their conviction of the unborn and the undivided. This the world cannot reach.</p></div>
+</div>
+<div class="bv" id="v96">
+<p class="bv-n"><a href="#v96">96</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजेष्वजमसंक्रान्तं धर्मेषु ज्ञानमिष्यते ।<br>यतो न क्रमते ज्ञानमसङ्गं तेन कीर्तितम् ॥⁠ ९६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajeṣv ajam asaṃkrāntaṃ dharmeṣu jñānam iṣyate |<br>yato na kramate jñānam asaṅgaṃ tena kīrtitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thought is described as that which itself unborn does not relate itself to attributes themselves equally unborn; and it is said to be unconditioned inasmuch as it is thus beyond relativity.</p></div>
+</div>
+<div class="bv" id="v97">
+<p class="bv-n"><a href="#v97">97</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अणुमात्रेऽपि वैधर्म्ये जायमानेऽविपश्चितः ।<br>असङ्गता सदा नास्ति किमुतावरणच्युतिः ॥⁠ ९७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṇumātre ’pi vaidharmye jāyamāne ’vipaścitaḥ |<br>asaṅgatā sadā nāsti kimutāvaraṇacyutiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The least idea of variety in the mind of the ignorant bars all approach to the unconditioned; not to say anything of its preventing the destruction of that which keeps it hidden.</p></div>
+</div>
+<div class="bv" id="v98">
+<p class="bv-n"><a href="#v98">98</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अलब्धावरणाः सर्वे धर्माः प्रकृतिनिर्मलाः ।<br>आदौ बुद्धास्तथा मुक्ता बुध्यन्त इति नायकाः ॥⁠ ९८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">alabdhāvaraṇāḥ sarve dharmāḥ prakṛtinirmalāḥ |<br>ādau buddhās tathā muktā budhyanta iti nāyakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Entities (attributes) have never been in any relation with the obstruction, being entirely pure by nature; they are all light and ever liberated from the beginning, and are described as knowable only because they are all thought.</p></div>
+</div>
+<div class="bv" id="v99">
+<p class="bv-n"><a href="#v99">99</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रमते न हि बुद्धस्य ज्ञानं धर्मेषु तायिनः ।<br>सर्वे धर्मास्तथा ज्ञानं नैतद्बुद्धेन भाषितम् ॥⁠ ९९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kramate na hi buddhasya jñānaṃ dharmeṣu tāyinaḥ |<br>sarve dharmās tathā jñānaṃ naitad buddhena bhāṣitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thought in the enlightened whose effulgence is everywhere never relates itself to objects, nor do attributes or knowledge relate themselves to anything. This however is not the same as that which is held by the Bauddhas.</p></div>
+</div>
+<div class="bv" id="v100">
+<p class="bv-n"><a href="#v100">100</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुर्दर्शमतिगम्भीरमजं साम्यं विशारदम् ।<br>बुद्ध्वा पदमनानात्वं नमस्कुर्मो यथाबलम् ॥⁠ १०० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">durdarśam atigambhīram ajaṃ sāmyaṃ viśāradam |<br>buddhvā padam anānātvaṃ namaskurmo yathābalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We, having realized that condition which is difficult to be seen, sublime, uncreate, even, all light, free from variety, salute it as best we can.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3.html"><span>Before</span> (3)</a>
+</nav>
 </article>
 </main>
 </body>

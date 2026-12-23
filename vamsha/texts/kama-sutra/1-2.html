@@ -1,107 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#7d2440">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kāma Sūtra 1.2 · Indic Library</title>
+<title>Kāma Sūtra 1.2: (1.2) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Kāma Sūtra, Adhikaraṇa 1, adhyāya 2: 42 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: śatāyur vai puruṣo vibhajya kālam anyonyānubaddhaṃ parasparasyānupaghātakaṃ….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Kāma Sūtra, book 1, chapter 2: (1.2). 42 sūtras in Sanskrit and transliteration, with an English translation. “Man, the period of whose life is one hundred years, should practise Dharma, Artha, and Kama at different times…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/kama-sutra/1-2">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kāma Sūtra 1.2 · Indic Library">
-<meta property="og:description" content="Kāma Sūtra, Adhikaraṇa 1, adhyāya 2: 42 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: śatāyur vai puruṣo vibhajya kālam anyonyānubaddhaṃ parasparasyānupaghātakaṃ….">
+<meta property="og:title" content="Kāma Sūtra 1.2: (1.2) · Indic Library">
+<meta property="og:description" content="Kāma Sūtra, book 1, chapter 2: (1.2). 42 sūtras in Sanskrit and transliteration, with an English translation. “Man, the period of whose life is one hundred years, should practise Dharma, Artha, and Kama at different times…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/kama-sutra/1-2">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-1.html">
+<link rel="next" href="1-3.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Kāma Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Kāma Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-anvaya" checked> Anvaya (word by word)</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-anvaya" checked> Anvaya, word by word</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Kāma Sūtra <span class="ref">1.2</span> <span class="ref-sa" lang="sa">१.२</span></h1>
-<p class="ch-sub">Adhikaraṇa 1, adhyāya 2: 42 sūtras.</p>
-<p class="ch-notes">GRETIL’s text gives the numbers 39–40 more than once.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Kāma Sūtra" data-sa="कामसूत्रम्" data-ref="1.2">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १, अध्यायः २</p>
+<p class="over">Book 1, chapter 2</p>
+<h1>(1.2)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-kama-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-kama-sutra">Richard Burton and others, 1883</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">1.2.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शतायुर्वै पुरुषो विभज्य कालमन्योन्यानुबद्धं परस्परस्यानुपघातकं त्रिवर्गं सेवेत ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śatāyur vai puruṣo vibhajya kālam anyonyānubaddhaṃ parasparasyānupaghātakaṃ trivargaṃ seveta ||</p></div><div class="bv-en" data-show="en"><p>Man, the period of whose life is one hundred years, should practise Dharma, Artha, and Kama at different times and in such a manner that they may harmonize together and not clash in any way.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śata-āyuḥ</i>… whose life is a hundred years</span>; <span class="aw"><i lang="sa-Latn">vai</i>… indeed</span>; <span class="aw"><i lang="sa-Latn">puruṣaḥ</i>… a man</span>; <span class="aw"><i lang="sa-Latn">kālam</i>… (his) time</span>; <span class="aw"><i lang="sa-Latn">vibhajya</i>… having divided</span>; <span class="aw"><i lang="sa-Latn">anyonya-anubaddham</i>… connected one with another</span>; <span class="aw"><i lang="sa-Latn">parasparasya</i>… to each other</span>; <span class="aw"><i lang="sa-Latn">anupaghātakam</i>… doing no harm</span>; <span class="aw"><i lang="sa-Latn">trivargam</i>… the three aims</span>; <span class="aw"><i lang="sa-Latn">seveta</i>… should pursue</span>.</p></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">1.2.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बाल्ये विद्याग्रहणादीनर्थान् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bālye vidyā-grahaṇādīn arthān ||</p></div><div class="bv-en" data-show="en"><p>He should acquire learning in his childhood,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bālye</i>… in childhood</span>; <span class="aw"><i lang="sa-Latn">vidyā-grahaṇa-ādīn</i>… the getting of learning and the like</span>; <span class="aw"><i lang="sa-Latn">arthān</i>… useful aims</span>.</p></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">1.2.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कामं च यौवने ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāmaṃ ca yauvane ||</p></div><div class="bv-en" data-show="en"><p>in his youth and middle age he should attend to Artha and Kama,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kāmam ca</i>… and kāma</span>; <span class="aw"><i lang="sa-Latn">yauvane</i>… in youth</span>.</p></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">1.2.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्थाविरे धर्मं मोक्षं च ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sthāvire dharmaṃ mokṣaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>and in his old age he should perform Dharma, and thus seek to gain Moksha, i.e., release from further transmigration.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">sthāvire</i>… in old age</span>; <span class="aw"><i lang="sa-Latn">dharmam</i>… dharma</span>; <span class="aw"><i lang="sa-Latn">mokṣam ca</i>… and release</span>.</p></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">1.2.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनित्यत्वादायुषो यथोपपादं वा सेवेत ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anityatvād āyuṣo yathopapādaṃ vā seveta ||</p></div><div class="bv-en" data-show="en"><p>Or, on account of the uncertainty of life, he may practise them at times when they are enjoined to be practised.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">anityatvāt</i>… because of the uncertainty</span>; <span class="aw"><i lang="sa-Latn">āyuṣaḥ</i>… of life</span>; <span class="aw"><i lang="sa-Latn">yathā-upapādam</i>… as they offer themselves</span>; <span class="aw"><i lang="sa-Latn">vā</i>… or</span>; <span class="aw"><i lang="sa-Latn">seveta</i>… he should pursue (them)</span>.</p></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">1.2.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मचर्यमेव त्वा विद्याग्रहणात् ।<br>अवबोधः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmacaryam eva tv ā vidyā-grahaṇāt |<br>avabodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>But one thing is to be noted, he should lead the life of a religious student until he finishes his education.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ā vidyā-grahaṇāt</i>… until learning is acquired</span>; <span class="aw"><i lang="sa-Latn">brahmacaryam eva tu</i>… but only the chaste life of a student (is to be kept)</span>; <span class="aw"><i lang="sa-Latn">avabodhaḥ</i>… (now) the understanding (of the three aims)</span>.</p></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">1.2.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अलौकिकत्वाददृष्टार्थत्वादप्रवृत्तानां अज्ञादीनां शास्त्रात्प्रवर्तनम्लौकिकत्वाद्दृष्टार्थत्वाच्च प्रवृत्तेभ्यश्च मांसभक्षणादिभ्यः शास्त्रादेव निवारणं धर्मः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">alaukikatvād adṛṣṭārthatvād apravṛttānāṃ ajñādīnāṃ śāstrāt pravartanam laukikatvād dṛṣṭārthatvāc ca pravṛttebhyaś ca māṃsa-bhakṣaṇādibhyaḥ śāstrād eva nivāraṇaṃ dharmaḥ ||</p></div><div class="bv-en" data-show="en"><p>Dharma is obedience to the command of the Shastra or Holy Writ of the Hindoos to do certain things, such as the performance of sacrifices, which are not generally done because they do not belong to this world, and produce no visible effect; and not to do other things, such as eating meat, which is often done because it belongs to this world, and has visible effects.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">alaukikatvāt</i>… because they are not of this world</span>; <span class="aw"><i lang="sa-Latn">adṛṣṭa-arthatvāt</i>… because their purpose is not seen</span>; <span class="aw"><i lang="sa-Latn">apravṛttānām</i>… not (of themselves) engaged in</span>; <span class="aw"><i lang="sa-Latn">yajña-ādīnām</i>… of sacrifices and the like</span>; <span class="aw"><i lang="sa-Latn">śāstrāt</i>… on the authority of scripture</span>; <span class="aw"><i lang="sa-Latn">pravartanam</i>… the setting going</span>; <span class="aw"><i lang="sa-Latn">laukikatvāt</i>… because they are of this world</span>; <span class="aw"><i lang="sa-Latn">dṛṣṭa-arthatvāt ca</i>… and because their purpose is seen</span>; <span class="aw"><i lang="sa-Latn">pravṛttebhyaḥ ca</i>… and from (acts) that are engaged in</span>; <span class="aw"><i lang="sa-Latn">māṃsa-bhakṣaṇa-ādibhyaḥ</i>… such as the eating of meat</span>; <span class="aw"><i lang="sa-Latn">śāstrāt eva</i>… on the authority of scripture alone</span>; <span class="aw"><i lang="sa-Latn">nivāraṇam</i>… the holding back</span>; <span class="aw"><i lang="sa-Latn">dharmaḥ</i>… (is) dharma</span>.</p></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">1.2.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तं श्रुतेर्धर्मज्ञसमवायाच्च प्रतिपद्येत ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taṃ śruter dharmajña-samavāyāc ca pratipadyeta ||</p></div><div class="bv-en" data-show="en"><p>Dharma should be learnt from the Shruti (Holy Writ), and from those conversant with it.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tam</i>… that</span>; <span class="aw"><i lang="sa-Latn">śruteḥ</i>… from the revealed text</span>; <span class="aw"><i lang="sa-Latn">dharmajña-samavāyāt ca</i>… and from the company of those who know dharma</span>; <span class="aw"><i lang="sa-Latn">pratipadyeta</i>… one should learn</span>.</p></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">1.2.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विद्याभूमिहिरण्यपशुधान्यभाण्डोपस्करमित्रादीनामर्जनमर्जितस्य विवर्धनमर्थः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidyā-bhūmi-hiraṇya-paśu-dhānya-bhāṇḍopaskara-mitrādīnām arjanam arjitasya vivardhanam arthaḥ ||</p></div><div class="bv-en" data-show="en"><p>Artha is the acquisition of arts, land, gold, cattle, wealth, equipages and friends. It is, further, the protection of what is acquired, and the increase of what is protected.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">vidyā-bhūmi-hiraṇya-paśu-dhānya-bhāṇḍa-upaskara-mitra-ādīnām</i>… of learning, land, gold, cattle, grain, household goods, friends and the like</span>; <span class="aw"><i lang="sa-Latn">arjanam</i>… the acquiring</span>; <span class="aw"><i lang="sa-Latn">arjitasya</i>… of what is acquired</span>; <span class="aw"><i lang="sa-Latn">vivardhanam</i>… the increasing</span>; <span class="aw"><i lang="sa-Latn">arthaḥ</i>… (is) artha</span>.</p></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">1.2.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तमध्यक्षप्रचाराद्वार्तासमयविद्भ्यो वणिग्भ्यश्चेति ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tam adhyakṣa-pracārād vārtā-samaya-vidbhyo vaṇigbhyaś ceti ||</p></div><div class="bv-en" data-show="en"><p>Artha should be learnt from the king’s officers, and from merchants who may be versed in the ways of commerce.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tam</i>… that</span>; <span class="aw"><i lang="sa-Latn">adhyakṣa-pracārāt</i>… from (the book on) the activity of the overseers</span>; <span class="aw"><i lang="sa-Latn">vārtā-samaya-vidbhyaḥ</i>… who know the conventions of trade</span>; <span class="aw"><i lang="sa-Latn">vaṇigbhyaḥ ca</i>… and from merchants</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>.</p></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">1.2.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रोत्रत्वक्चक्सुर्जिह्वाघ्राणानामात्मसंयुक्तेन मनसाधिष्ठितानां स्वेषु स्वेषु विषयेष्वानुकूल्यतः प्रवृत्तिः कामः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrotra-tvak-caksur-jihvā-ghrāṇānām ātma-saṃyuktena manasādhiṣṭhitānāṃ sveṣu sveṣu viṣayeṣv ānukūlyataḥ pravṛttiḥ kāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>Kama is the enjoyment of appropriate objects by the five senses of hearing, feeling, seeing, tasting, and smelling, assisted by the mind together with the soul.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ātma-saṃyuktena</i>… joined with the self</span>; <span class="aw"><i lang="sa-Latn">manasā</i>… by the mind</span>; <span class="aw"><i lang="sa-Latn">adhiṣṭhitānām</i>… governed</span>; <span class="aw"><i lang="sa-Latn">śrotra-tvak-cakṣur-jihvā-ghrāṇānām</i>… of ear, skin, eye, tongue and nose</span>; <span class="aw"><i lang="sa-Latn">sveṣu sveṣu</i>… each in its own</span>; <span class="aw"><i lang="sa-Latn">viṣayeṣu</i>… objects</span>; <span class="aw"><i lang="sa-Latn">ānukūlyataḥ</i>… agreeably</span>; <span class="aw"><i lang="sa-Latn">pravṛttiḥ</i>… the activity</span>; <span class="aw"><i lang="sa-Latn">kāmaḥ</i>… (is) kāma</span>.</p></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">1.2.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्पर्शविशेषविषयात्त्वस्याभिमानिकसुखानुविद्धा फलवत्यर्थप्रतीतिः प्राधान्यात्कामः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sparśa-viśeṣa-viṣayāt tv asyābhimānika-sukhānuviddhā phalavaty artha-pratītiḥ prādhānyāt kāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>The ingredient in this is a peculiar contact between the organ of sense and its object, and the consciousness of pleasure which arises from that contact is called Kama.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">sparśa-viśeṣa-viṣayāt tu</i>… but from the object of a particular touch</span>; <span class="aw"><i lang="sa-Latn">asya</i>… of it</span>; <span class="aw"><i lang="sa-Latn">ābhimānika-sukha-anuviddhā</i>… pervaded by the pleasure that lies in the feeling of it</span>; <span class="aw"><i lang="sa-Latn">phalavatī</i>… having its fruit</span>; <span class="aw"><i lang="sa-Latn">artha-pratītiḥ</i>… the perception of the object</span>; <span class="aw"><i lang="sa-Latn">prādhānyāt</i>… in the chief sense</span>; <span class="aw"><i lang="sa-Latn">kāmaḥ</i>… (is) kāma</span>.</p></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">1.2.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तं कामसूत्रान्नागरिकजनसमवायाच्च प्रतिपद्येत ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taṃ kāma-sūtrān nāgarika-jana-samavāyāc ca pratipadyeta ||</p></div><div class="bv-en" data-show="en"><p>Kama is to be learnt from the Kama Sutra (aphorisms on love) and from the practice of citizens.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tam</i>… that</span>; <span class="aw"><i lang="sa-Latn">kāma-sūtrāt</i>… from the Kāma Sūtra</span>; <span class="aw"><i lang="sa-Latn">nāgarika-jana-samavāyāt ca</i>… and from the company of townspeople</span>; <span class="aw"><i lang="sa-Latn">pratipadyeta</i>… one should learn</span>.</p></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">1.2.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एषां समवाये पूर्वः पूर्वो गरीयान् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eṣāṃ samavāye pūrvaḥ pūrvo garīyān ||</p></div><div class="bv-en" data-show="en"><p>When all the three, viz., Dharma, Artha, and Kama come together, the former is better than the one which follows it, i.e., Dharma is better than Artha, and Artha is better than Kama.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">eṣām</i>… of these</span>; <span class="aw"><i lang="sa-Latn">samavāye</i>… when there is a coming together</span>; <span class="aw"><i lang="sa-Latn">pūrvaḥ pūrvaḥ</i>… each earlier one</span>; <span class="aw"><i lang="sa-Latn">garīyān</i>… (is) weightier</span>.</p></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">1.2.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थश्च राज्ञः ।<br>तन्मूलत्वाल्लोकयात्रायाः ।<br>वेश्यायाश्च इति त्रिवर्गप्रतिपत्तिः ।<br>संप्रतिपत्तिः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthaś ca rājñaḥ |<br>tan-mūlatvāl loka-yātrāyāḥ |<br>veśyāyāś ca iti trivarga-pratipattiḥ |<br>saṃpratipattiḥ ||</p></div><div class="bv-en" data-show="en"><p>But Artha should be always first practised by the king, for the livelihood of men is to be obtained from it only. Again, Kama being the occupation of public women, they should prefer it to the other two, and these are exceptions to the general rule.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">arthaḥ ca</i>… but artha (comes first)</span>; <span class="aw"><i lang="sa-Latn">rājñaḥ</i>… for a king</span>; <span class="aw"><i lang="sa-Latn">tat-mūlatvāt</i>… because that is the root</span>; <span class="aw"><i lang="sa-Latn">loka-yātrāyāḥ</i>… of the people’s livelihood</span>; <span class="aw"><i lang="sa-Latn">veśyāyāḥ ca</i>… and for a courtesan</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus (ends)</span>; <span class="aw"><i lang="sa-Latn">trivarga-pratipattiḥ</i>… the attaining of the three aims</span>; <span class="aw"><i lang="sa-Latn">saṃpratipattiḥ</i>… (now) the reaching of agreement (on it)</span>.</p></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">1.2.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्मस्यालौकिकत्वात्तदभिदायकं शास्त्रं युक्तम् ।<br>उपायपूर्वकत्वादर्थसिद्धेः ।<br>उपायप्रतिपत्तिः शास्त्रात् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmasyālaukikatvāt tad-abhidāyakaṃ śāstraṃ yuktam |<br>upāya-pūrvakatvād artha-siddheḥ |<br>upāya-pratipattiḥ śāstrāt ||</p></div><div class="bv-en" data-show="en"><p>Some learned men say that as Dharma is connected with things not belonging to this world, it is appropriately treated of in a book; and so also is Artha, because it is practised only by the application of proper means, and a knowledge of those means can only be obtained by study and from books.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">dharmasya</i>… of dharma</span>; <span class="aw"><i lang="sa-Latn">alaukikatvāt</i>… because of the unworldly nature</span>; <span class="aw"><i lang="sa-Latn">tat-abhidhāyakam</i>… that sets it forth</span>; <span class="aw"><i lang="sa-Latn">śāstram</i>… a treatise</span>; <span class="aw"><i lang="sa-Latn">yuktam</i>… (is) fitting</span>; <span class="aw"><i lang="sa-Latn">upāya-pūrvakatvāt</i>… because it depends on means</span>; <span class="aw"><i lang="sa-Latn">artha-siddheḥ</i>… of the achieving of artha</span>; <span class="aw"><i lang="sa-Latn">upāya-pratipattiḥ</i>… the knowledge of the means</span>; <span class="aw"><i lang="sa-Latn">śāstrāt</i>… (comes) from a treatise</span>.</p></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">1.2.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तिर्यग्योनिष्वपि तु स्वयं प्रवृत्तत्वात्कामस्य नित्यत्वाच्च न शास्त्रेण कृत्यमस्तीत्याचार्याः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tiryag-yoniṣv api tu svayaṃ pravṛttatvāt kāmasya nityatvāc ca na śāstreṇa kṛtyam astīty ācāryāḥ ||</p></div><div class="bv-en" data-show="en"><p>But Kama being a thing which is practised even by the brute creation, and which is to be found everywhere, does not want any work on the subject.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tiryag-yoniṣu api tu</i>… but even among animals</span>; <span class="aw"><i lang="sa-Latn">svayam</i>… of itself</span>; <span class="aw"><i lang="sa-Latn">pravṛttatvāt</i>… because of the going on</span>; <span class="aw"><i lang="sa-Latn">kāmasya</i>… of kāma</span>; <span class="aw"><i lang="sa-Latn">nityatvāt ca</i>… and because of (its) constancy</span>; <span class="aw"><i lang="sa-Latn">śāstreṇa</i>… with a treatise</span>; <span class="aw"><i lang="sa-Latn">kṛtyam</i>… need</span>; <span class="aw"><i lang="sa-Latn">na asti</i>… there is not</span>; <span class="aw"><i lang="sa-Latn">iti ācāryāḥ</i>… so (say) the teachers</span>.</p></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">1.2.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संप्रयोगपराधीनत्वात्स्त्रीपुंसयोरुपायमपेक्षते ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃprayoga-parādhīnatvāt strī-puṃsayor upāyam apekṣate ||</p></div><div class="bv-en" data-show="en"><p>This is not so. Sexual intercourse being a thing dependent on man and woman requires the application of proper means by them,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">saṃprayoga-para-adhīnatvāt</i>… because it depends on union</span>; <span class="aw"><i lang="sa-Latn">strī-puṃsayoḥ</i>… of woman and man</span>; <span class="aw"><i lang="sa-Latn">upāyam</i>… means</span>; <span class="aw"><i lang="sa-Latn">apekṣate</i>… it requires</span>.</p></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">1.2.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सा चोपायप्रतिपत्तिः कामसूत्रादिति वात्स्यायनः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sā copāya-pratipattiḥ kāma-sūtrād iti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>and those means are to be learnt from the Kama Shastra.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">sā ca</i>… and that</span>; <span class="aw"><i lang="sa-Latn">upāya-pratipattiḥ</i>… knowledge of the means</span>; <span class="aw"><i lang="sa-Latn">kāma-sūtrāt</i>… (comes) from the Kāma Sūtra</span>; <span class="aw"><i lang="sa-Latn">iti vātsyāyanaḥ</i>… so (says) Vātsyāyana</span>.</p></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">1.2.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तिर्यग्योनिषु पुनरनावृतत्वात्श्त्रीजातेश्च ऋतौ यावदर्थं प्रवृत्तेरबुद्धिपूर्वकत्वाच्च प्रवृत्तीनामनुपायः प्रत्ययः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tiryag-yoniṣu punar anāvṛtatvāt śtrī-jāteś ca ṛtau yāvad arthaṃ pravṛtter abuddhi-pūrvakatvāc ca pravṛttīnām anupāyaḥ pratyayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The non-application of proper means, which we see in the brute creation, is caused by their being unrestrained, and by the females among them only being fit for sexual intercourse at certain seasons and no more, and by their intercourse not being preceded by thought of any kind.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tiryag-yoniṣu</i>… among animals</span>; <span class="aw"><i lang="sa-Latn">punaḥ</i>… on the other hand</span>; <span class="aw"><i lang="sa-Latn">anāvṛtatvāt</i>… because of being unfenced</span>; <span class="aw"><i lang="sa-Latn">strī-jāteḥ</i>… of the female kind</span>; <span class="aw"><i lang="sa-Latn">ca</i>… and</span>; <span class="aw"><i lang="sa-Latn">ṛtau</i>… in season</span>; <span class="aw"><i lang="sa-Latn">yāvat artham</i>… as far as the purpose needs</span>; <span class="aw"><i lang="sa-Latn">pravṛtteḥ</i>… because of the activity</span>; <span class="aw"><i lang="sa-Latn">abuddhi-pūrvakatvāt ca</i>… and because of being without forethought</span>; <span class="aw"><i lang="sa-Latn">pravṛttīnām</i>… of (their) acts</span>; <span class="aw"><i lang="sa-Latn">anupāyaḥ</i>… without means</span>; <span class="aw"><i lang="sa-Latn">pratyayaḥ</i>… (is) the impulse</span>.</p></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">1.2.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न धर्मांश्चरेत् ।<br>एष्यत्फलत्वात् ।<br>संशयिकत्वाच्च ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na dharmāṃś caret |<br>eṣyat-phalatvāt |<br>saṃśayikatvāc ca ||</p></div><div class="bv-en" data-show="en"><p>The Lokayatikas say:—Religious ordinances should not be observed, for they bear a future fruit, and at the same time it is also doubtful whether they will bear any fruit at all.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">dharmān</i>… the religious duties</span>; <span class="aw"><i lang="sa-Latn">na caret</i>… one should not practise</span>; <span class="aw"><i lang="sa-Latn">eṣyat-phalatvāt</i>… because their fruit is yet to come</span>; <span class="aw"><i lang="sa-Latn">sāṃśayikatvāt ca</i>… and because it is doubtful</span>.</p></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">1.2.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">को ह्यबालिशो हस्तगतं परगतं कुर्यात् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ko hy abāliśo hasta-gataṃ para-gataṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>What foolish person will give away that which is in his own hands into the hands of another?</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kaḥ hi</i>… for who</span>; <span class="aw"><i lang="sa-Latn">abāliśaḥ</i>… not a fool</span>; <span class="aw"><i lang="sa-Latn">hasta-gatam</i>… what is in (his) hand</span>; <span class="aw"><i lang="sa-Latn">para-gatam</i>… passed into another’s</span>; <span class="aw"><i lang="sa-Latn">kuryāt</i>… would make</span>.</p></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">1.2.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वरमद्य कपोतः श्वो मयूरात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varam adya kapotaḥ śvo mayūrāt ||</p></div><div class="bv-en" data-show="en"><p>Moreover, it is better to have a pigeon to-day than a peacock to-morrow;</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">varam</i>… better (is)</span>; <span class="aw"><i lang="sa-Latn">adya</i>… today</span>; <span class="aw"><i lang="sa-Latn">kapotaḥ</i>… a pigeon</span>; <span class="aw"><i lang="sa-Latn">śvaḥ</i>… tomorrow</span>; <span class="aw"><i lang="sa-Latn">mayūrāt</i>… than a peacock</span>.</p></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">1.2.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वरं सांशयिकान्निष्कादसांशयिकः कार्षापणः ।<br>इति लौकायतिकाः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varaṃ sāṃśayikān niṣkād asāṃśayikaḥ kārṣāpaṇaḥ |<br>iti laukāyatikāḥ ||</p></div><div class="bv-en" data-show="en"><p>and a copper coin which we have the certainty of obtaining, is better than a gold coin, the possession of which is doubtful.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">varam</i>… better (is)</span>; <span class="aw"><i lang="sa-Latn">sāṃśayikāt</i>… than a doubtful</span>; <span class="aw"><i lang="sa-Latn">niṣkāt</i>… gold piece</span>; <span class="aw"><i lang="sa-Latn">asāṃśayikaḥ</i>… an undoubted</span>; <span class="aw"><i lang="sa-Latn">kārṣāpaṇaḥ</i>… copper coin</span>; <span class="aw"><i lang="sa-Latn">iti laukāyatikāḥ</i>… so (say) the Lokāyatikas (materialists)</span>.</p></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">1.2.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शास्त्रस्यानभिशङ्कत्वादभिचारानुव्याहारयोश्च क्व चित्फलदर्शनान्नक्षत्रचन्द्र- सूर्यताराग्रहचक्रस्य लोकार्थं बुद्धिपूर्वकमिव प्रवृत्तेर्दर्शनाद्वर्णाश्रमाचारस्थितिलक्षणत्वाच्च लोकयात्राया हस्तगतस्य च बीजस्य भविष्यतः सस्यार्थे त्यागदर्शनाच्चरेद्धर्मानिति वात्स्यायनः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāstrasyānabhiśaṅkatvād abhicārānuvyāhārayoś ca kva cit phala-darśanān nakṣatra-candra- sūrya-tārā-graha-cakrasya lokārthaṃ buddhi-pūrvakam iva pravṛtter darśanād varṇāśramācāra-sthiti-lakṣaṇatvāc ca lokayātrāyā hasta-gatasya ca bījasya bhaviṣyataḥ sasyārthe tyāga-darśanāc cared dharmān iti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>It is not so. 1st. Holy Writ, which ordains the practice of Dharma, does not admit of a doubt. 2nd. Sacrifices such as those made for the destruction of enemies, or for the fall of rain, are seen to bear fruit. 3rd. The sun, moon, stars, planets and other heavenly bodies appear to work intentionally for the good of the world. 4th. The existence of this world is effected by the observance of the rules respecting the four classes of men and their four stages of life. 5th. We see that seed is thrown into the ground with the hope of future crops. Vatsyayana is therefore of opinion that the ordinances of religion must be obeyed.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śāstrasya</i>… of scripture</span>; <span class="aw"><i lang="sa-Latn">anabhiśaṅkatvāt</i>… because of the freedom from doubt</span>; <span class="aw"><i lang="sa-Latn">abhicāra-anuvyāhārayoḥ ca</i>… and of sorcery and curses</span>; <span class="aw"><i lang="sa-Latn">kvacit</i>… in some cases</span>; <span class="aw"><i lang="sa-Latn">phala-darśanāt</i>… because the fruit is seen</span>; <span class="aw"><i lang="sa-Latn">nakṣatra-candra-sūrya-tārā-graha-cakrasya</i>… of the circle of lunar mansions, moon, sun, stars and planets</span>; <span class="aw"><i lang="sa-Latn">loka-artham</i>… for the good of the world</span>; <span class="aw"><i lang="sa-Latn">buddhi-pūrvakam iva</i>… as if with forethought</span>; <span class="aw"><i lang="sa-Latn">pravṛtteḥ</i>… of the working</span>; <span class="aw"><i lang="sa-Latn">darśanāt</i>… because of the seeing</span>; <span class="aw"><i lang="sa-Latn">varṇa-āśrama-ācāra-sthiti-lakṣaṇatvāt ca</i>… and because it is marked by the keeping of the conduct of the classes and stages of life</span>; <span class="aw"><i lang="sa-Latn">loka-yātrāyāḥ</i>… of the course of the world</span>; <span class="aw"><i lang="sa-Latn">hasta-gatasya ca</i>… and that is in the hand</span>; <span class="aw"><i lang="sa-Latn">bījasya</i>… of seed</span>; <span class="aw"><i lang="sa-Latn">bhaviṣyataḥ</i>… of the future</span>; <span class="aw"><i lang="sa-Latn">sasya-arthe</i>… for the sake of the crop</span>; <span class="aw"><i lang="sa-Latn">tyāga-darśanāt</i>… because the giving up is seen</span>; <span class="aw"><i lang="sa-Latn">dharmān</i>… the religious duties</span>; <span class="aw"><i lang="sa-Latn">caret</i>… one should practise</span>; <span class="aw"><i lang="sa-Latn">iti vātsyāyanaḥ</i>… so (says) Vātsyāyana</span>.</p></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">1.2.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नार्थांश्चरेत् ।<br>प्रयत्नतोऽपि ह्येतेऽनुष्ठीयमाना नैव कदा चित्स्युः अननुष्ठीयमाना अपि यदृच्छया भवेयुः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nārthāṃś caret |<br>prayatnato 'pi hy ete 'nuṣṭhīyamānā naiva kadā cit syuḥ ananuṣṭhīyamānā api yadṛcchayā bhaveyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who believe that destiny is the prime mover of all things say:—We should not exert ourselves to acquire wealth, for sometimes it is not acquired although we strive to get it, while at other times it comes to us of itself without any exertion on our part.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">arthān</i>… gains</span>; <span class="aw"><i lang="sa-Latn">na caret</i>… one should not pursue</span>; <span class="aw"><i lang="sa-Latn">prayatnataḥ api</i>… even with effort</span>; <span class="aw"><i lang="sa-Latn">hi</i>… for</span>; <span class="aw"><i lang="sa-Latn">ete</i>… these</span>; <span class="aw"><i lang="sa-Latn">anuṣṭhīyamānāḥ</i>… being worked for</span>; <span class="aw"><i lang="sa-Latn">kadācit</i>… sometimes</span>; <span class="aw"><i lang="sa-Latn">na eva</i>… not at all</span>; <span class="aw"><i lang="sa-Latn">syuḥ</i>… may come about</span>; <span class="aw"><i lang="sa-Latn">ananuṣṭhīyamānāḥ api</i>… even not being worked for</span>; <span class="aw"><i lang="sa-Latn">yadṛcchayā</i>… by chance</span>; <span class="aw"><i lang="sa-Latn">bhaveyuḥ</i>… they may come</span>.</p></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v27">1.2.27–28</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v27" data-n="1.2.27"><p class="sloka" lang="sa" data-show="sa">तत्सर्वं कालकारितमिति ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tat sarvaṃ kāla-kāritam iti ||</p></div><div class="bv-part" id="v28" data-n="1.2.28"><p class="sloka" lang="sa" data-show="sa">काल एव हि पुरुषानर्थानर्थयोर्जयपराजययोः सुखदुःखयोश्च स्थापयति ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāla eva hi puruṣān arthānarthayor jaya-parājayayoḥ sukha-duḥkhayoś ca sthāpayati ||</p></div></div><div class="bv-en" data-show="en"><p>Everything is therefore in the power of destiny, who is the lord of gain and loss, of success and defeat, of pleasure and pain.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tat</i>… that</span>; <span class="aw"><i lang="sa-Latn">sarvam</i>… all</span>; <span class="aw"><i lang="sa-Latn">kāla-kāritam</i>… (is) brought about by Time</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>.</p></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kālaḥ eva hi</i>… for Time alone</span>; <span class="aw"><i lang="sa-Latn">puruṣān</i>… men</span>; <span class="aw"><i lang="sa-Latn">artha-anarthayoḥ</i>… in gain and loss</span>; <span class="aw"><i lang="sa-Latn">jaya-parājayayoḥ</i>… in victory and defeat</span>; <span class="aw"><i lang="sa-Latn">sukha-duḥkhayoḥ ca</i>… and in pleasure and pain</span>; <span class="aw"><i lang="sa-Latn">sthāpayati</i>… places</span>.</p></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">1.2.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कालेन बलिरिन्द्रः कृतः ।<br>कालेन व्यपरोपितः ।<br>काल एव पुनरप्येनं कर्तेति कालकारणिकाः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kālena balir indraḥ kṛtaḥ |<br>kālena vyaparopitaḥ |<br>kāla eva punar apy enaṃ karteti kālakāraṇikāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus we see the Bali was raised to the throne of Indra by destiny, and was also put down by the same power, and it is destiny only that can re-instate him.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kālena</i>… by Time</span>; <span class="aw"><i lang="sa-Latn">baliḥ</i>… Bali</span>; <span class="aw"><i lang="sa-Latn">indraḥ</i>… Indra</span>; <span class="aw"><i lang="sa-Latn">kṛtaḥ</i>… was made</span>; <span class="aw"><i lang="sa-Latn">kālena</i>… by Time</span>; <span class="aw"><i lang="sa-Latn">vyaparopitaḥ</i>… was cast down</span>; <span class="aw"><i lang="sa-Latn">kālaḥ eva</i>… Time itself</span>; <span class="aw"><i lang="sa-Latn">punaḥ api</i>… once again</span>; <span class="aw"><i lang="sa-Latn">enam</i>… him</span>; <span class="aw"><i lang="sa-Latn">kartā</i>… will make (so)</span>; <span class="aw"><i lang="sa-Latn">iti kāla-kāraṇikāḥ</i>… so (say) those who hold Time the cause</span>.</p></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">1.2.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुरुषकारपूर्वकत्वात्सर्वप्रवृत्तीनामुपायः प्रत्ययः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">puruṣa-kāra-pūrvakatvāt sarva-pravṛttīnām upāyaḥ pratyayaḥ ||</p></div><div class="bv-en" data-show="en"><p>It is not right to say so. As the acquisition of every object pre-supposes at all events some exertion on the part of man, the application of proper means may be said to be the cause of gaining all our ends,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">puruṣa-kāra-pūrvakatvāt</i>… because they depend on human effort</span>; <span class="aw"><i lang="sa-Latn">sarva-pravṛttīnām</i>… of all undertakings</span>; <span class="aw"><i lang="sa-Latn">upāyaḥ</i>… the use of means</span>; <span class="aw"><i lang="sa-Latn">pratyayaḥ</i>… (is) the cause</span>.</p></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">1.2.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अवश्यंभाविनोऽप्यर्थस्योपायपूर्वकत्वादेव ।<br>न निष्कर्मणो भद्रमस्तीति वात्स्यायनः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avaśyaṃ-bhāvino 'py arthasyopāya-pūrvakatvād eva |<br>na niṣkarmaṇo bhadram astīti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>and this application of proper means being thus necessary (even where a thing is destined to happen), it follows that a person who does nothing will enjoy no happiness.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">avaśyaṃ-bhāvinaḥ api</i>… even of one that is bound to come</span>; <span class="aw"><i lang="sa-Latn">arthasya</i>… object</span>; <span class="aw"><i lang="sa-Latn">upāya-pūrvakatvāt eva</i>… just because it depends on means</span>; <span class="aw"><i lang="sa-Latn">niṣkarmaṇaḥ</i>… for the man who does nothing</span>; <span class="aw"><i lang="sa-Latn">bhadram</i>… good fortune</span>; <span class="aw"><i lang="sa-Latn">na asti</i>… there is not</span>; <span class="aw"><i lang="sa-Latn">iti vātsyāyanaḥ</i>… so (says) Vātsyāyana</span>.</p></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v32">1.2.32–33</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v32" data-n="1.2.32"><p class="sloka" lang="sa" data-show="sa">न कामांश्चरेत् ।<br>धर्मार्थयोः प्रधानयोरेवमन्येषां च सतां प्रत्यनीकत्वात् ।<br>अनर्थजनसंसर्गमसद्व्यवसायमशौचमनायतिं चैते पुरुषस्य जनयन्ति ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na kāmāṃś caret |<br>dharmārthayoḥ pradhānayor evam anyeṣāṃ ca satāṃ pratyanīkatvāt |<br>anarthajana-saṃsargam asad-vyavasāyam aśaucam anāyatiṃ caite puruṣasya janayanti ||</p></div><div class="bv-part" id="v33" data-n="1.2.33"><p class="sloka" lang="sa" data-show="sa">तथा प्रमादं लाघवमप्रत्ययमग्राह्यतां च ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā pramādaṃ lāghavam apratyayam agrāhyatāṃ ca ||</p></div></div><div class="bv-en" data-show="en"><p>Those who are inclined to think that Artha is the chief object to be obtained argue thus. Pleasures should not be sought for, because they are obstacles to the practice of Dharma and Artha, which are both superior to them, and are also disliked by meritorious persons. Pleasures also bring a man into distress, and into contact with low persons; they cause him to commit unrighteous deeds, and produce impurity in him; they make him regardless of the future, and encourage carelessness and levity. And lastly, they cause him to be disbelieved by all, received by none, and despised by everybody, including himself.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kāmān</i>… pleasures</span>; <span class="aw"><i lang="sa-Latn">na caret</i>… one should not pursue</span>; <span class="aw"><i lang="sa-Latn">dharma-arthayoḥ</i>… to dharma and artha</span>; <span class="aw"><i lang="sa-Latn">pradhānayoḥ</i>… the chief (aims)</span>; <span class="aw"><i lang="sa-Latn">evam</i>… likewise</span>; <span class="aw"><i lang="sa-Latn">anyeṣām ca</i>… and to other</span>; <span class="aw"><i lang="sa-Latn">satām</i>… good people</span>; <span class="aw"><i lang="sa-Latn">pratyanīkatvāt</i>… because of being hostile</span>; <span class="aw"><i lang="sa-Latn">ete ca</i>… and these</span>; <span class="aw"><i lang="sa-Latn">puruṣasya</i>… for a man</span>; <span class="aw"><i lang="sa-Latn">anartha-jana-saṃsargam</i>… contact with worthless people</span>; <span class="aw"><i lang="sa-Latn">asat-vyavasāyam</i>… bad undertakings</span>; <span class="aw"><i lang="sa-Latn">aśaucam</i>… impurity</span>; <span class="aw"><i lang="sa-Latn">anāyatim</i>… want of a future</span>; <span class="aw"><i lang="sa-Latn">janayanti</i>… produce</span>.</p></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tathā</i>… likewise</span>; <span class="aw"><i lang="sa-Latn">pramādam</i>… carelessness</span>; <span class="aw"><i lang="sa-Latn">lāghavam</i>… levity</span>; <span class="aw"><i lang="sa-Latn">apratyayam</i>… distrust</span>; <span class="aw"><i lang="sa-Latn">agrāhyatām ca</i>… and unacceptability</span>.</p></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">1.2.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहवश्च कामवशगाः सगणा एव विनष्टाः श्रूयन्ते ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahavaś ca kāma-vaśa-gāḥ sagaṇā eva vinaṣṭāḥ śrūyante ||</p></div><div class="bv-en" data-show="en"><p>It is notorious, moreover, that many men who have given themselves up to pleasure alone, have been ruined along with their families and relations.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bahavaḥ ca</i>… and many</span>; <span class="aw"><i lang="sa-Latn">kāma-vaśa-gāḥ</i>… who fell under the power of love</span>; <span class="aw"><i lang="sa-Latn">sa-gaṇāḥ eva</i>… along with their followers</span>; <span class="aw"><i lang="sa-Latn">vinaṣṭāḥ</i>… ruined</span>; <span class="aw"><i lang="sa-Latn">śrūyante</i>… are heard of</span>.</p></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">1.2.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा दाण्डक्यो नाम भोजः कामाद्ब्राह्मणकन्यामभिमन्यमानः सबन्धुराष्ट्रो विननाश ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā dāṇḍakyo nāma bhojaḥ kāmād brāhmaṇa-kanyām abhimanyamānaḥ sabandhu-rāṣṭro vinanāśa ||</p></div><div class="bv-en" data-show="en"><p>Thus, King Dandakya, of the Bhoja dynasty, carried off a Brahman’s daughter with evil intent, and was eventually ruined and lost his kingdom.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yathā</i>… as</span>; <span class="aw"><i lang="sa-Latn">dāṇḍakyaḥ nāma</i>… the one named Dāṇḍakya</span>; <span class="aw"><i lang="sa-Latn">bhojaḥ</i>… a Bhoja king</span>; <span class="aw"><i lang="sa-Latn">kāmāt</i>… out of love</span>; <span class="aw"><i lang="sa-Latn">brāhmaṇa-kanyām</i>… a Brahman’s daughter</span>; <span class="aw"><i lang="sa-Latn">abhimanyamānaḥ</i>… desiring</span>; <span class="aw"><i lang="sa-Latn">sa-bandhu-rāṣṭraḥ</i>… with his kinsmen and kingdom</span>; <span class="aw"><i lang="sa-Latn">vinanāśa</i>… perished</span>.</p></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">1.2.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवराजश्चअहल्यामतिबलश्च कीचको द्रौपदीं रावणश्च सीतामपरे चान्ये च बहवो दृश्यन्ते कामवशगा विनष्टा इत्यर्थचिन्तकाः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devarājaś caahalyām ati-balaś ca kīcako draupadīṃ rāvaṇaś ca sītām apare cānye ca bahavo dṛśyante kāma-vaśa-gā vinaṣṭā ity arthacintakāḥ ||</p></div><div class="bv-en" data-show="en"><p>Indra, too, having violated the chastity of Ahalya, was made to suffer for it. In a like manner the mighty Kichaka, who tried to seduce Draupadi, and Ravana, who attempted to gain over Sita, were punished for their crimes. These and many others fell by reason of their pleasures.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">deva-rājaḥ ca</i>… and the king of the gods (Indra)</span>; <span class="aw"><i lang="sa-Latn">ahalyām</i>… Ahalyā</span>; <span class="aw"><i lang="sa-Latn">ati-balaḥ ca</i>… and the very strong</span>; <span class="aw"><i lang="sa-Latn">kīcakaḥ</i>… Kīcaka</span>; <span class="aw"><i lang="sa-Latn">draupadīm</i>… Draupadī</span>; <span class="aw"><i lang="sa-Latn">rāvaṇaḥ ca</i>… and Rāvaṇa</span>; <span class="aw"><i lang="sa-Latn">sītām</i>… Sītā</span>; <span class="aw"><i lang="sa-Latn">apare ca</i>… and others</span>; <span class="aw"><i lang="sa-Latn">anye ca</i>… and still others</span>; <span class="aw"><i lang="sa-Latn">bahavaḥ</i>… many</span>; <span class="aw"><i lang="sa-Latn">kāma-vaśa-gāḥ</i>… who fell under the power of love</span>; <span class="aw"><i lang="sa-Latn">vinaṣṭāḥ</i>… ruined</span>; <span class="aw"><i lang="sa-Latn">dṛśyante</i>… are seen</span>; <span class="aw"><i lang="sa-Latn">iti artha-cintakāḥ</i>… so (say) those who think of artha</span>.</p></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">1.2.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शरीरस्थितिहेतुत्वादाहारसधर्माणो हि कामाः ।<br>फलभूताश्च धर्मार्थयोः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śarīra-sthiti-hetutvād āhāra-sadharmāṇo hi kāmāḥ |<br>phala-bhūtāś ca dharmārthayoḥ ||</p></div><div class="bv-en" data-show="en"><p>This objection cannot be sustained, for pleasures, being as necessary for the existence and well being of the body as food, are consequently equally required. They are, moreover, the results of Dharma and Artha.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śarīra-sthiti-hetutvāt</i>… because they are a cause of the body’s upkeep</span>; <span class="aw"><i lang="sa-Latn">āhāra-sadharmāṇaḥ</i>… of the same nature as food</span>; <span class="aw"><i lang="sa-Latn">hi</i>… for</span>; <span class="aw"><i lang="sa-Latn">kāmāḥ</i>… pleasures (are)</span>; <span class="aw"><i lang="sa-Latn">phala-bhūtāḥ ca</i>… and being the fruit</span>; <span class="aw"><i lang="sa-Latn">dharma-arthayoḥ</i>… of dharma and artha</span>.</p></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">1.2.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बोद्धव्यं तु दोषेष्विव ।<br>न हि भिक्षुकाः सन्तीति स्थाल्यो नाधिश्रीयन्ते ।<br>न हि मृगाः सन्तीति यवा नोप्यन्त इति वात्स्यायनः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">boddhavyaṃ tu doṣeṣv iva |<br>na hi bhikṣukāḥ santīti sthālyo nādhiśrīyante |<br>na hi mṛgāḥ santīti yavā nopyanta iti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>Pleasures are, therefore, to be followed with moderation and caution. No one refrains from cooking food because there are beggars to ask for it, or from sowing seed because there are deer to destroy the corn when it is grown up.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">boddhavyam tu</i>… but one must be aware</span>; <span class="aw"><i lang="sa-Latn">doṣeṣu iva</i>… as over faults</span>; <span class="aw"><i lang="sa-Latn">na hi</i>… for it is not so (that)</span>; <span class="aw"><i lang="sa-Latn">bhikṣukāḥ</i>… beggars</span>; <span class="aw"><i lang="sa-Latn">santi iti</i>… because there are</span>; <span class="aw"><i lang="sa-Latn">sthālyaḥ</i>… cooking pots</span>; <span class="aw"><i lang="sa-Latn">na adhiśrīyante</i>… are not put on the fire</span>; <span class="aw"><i lang="sa-Latn">na hi</i>… nor is it so (that)</span>; <span class="aw"><i lang="sa-Latn">mṛgāḥ</i>… deer</span>; <span class="aw"><i lang="sa-Latn">santi iti</i>… because there are</span>; <span class="aw"><i lang="sa-Latn">yavāḥ</i>… barley grains</span>; <span class="aw"><i lang="sa-Latn">na upyante</i>… are not sown</span>; <span class="aw"><i lang="sa-Latn">iti vātsyāyanaḥ</i>… so (says) Vātsyāyana</span>.</p></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">1.2.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भवन्ति चात्र श्लोकाः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhavanti cātra ślokāḥ ||</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bhavanti ca</i>… and there are</span>; <span class="aw"><i lang="sa-Latn">atra</i>… on this</span>; <span class="aw"><i lang="sa-Latn">ślokāḥ</i>… verses</span>.</p></div></div>
-<div class="bv prose" id="v39-2"><p class="bv-n"><a href="#v39-2">1.2.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमर्थं च कामं च धर्मं चोपाचरन्नरः ।<br>इहामुत्र च निःशल्यमत्यन्तं सुखमश्नुते ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam arthaṃ ca kāmaṃ ca dharmaṃ copācaran naraḥ |<br>ihāmutra ca niḥśalyam atyantaṃ sukham aśnute ||</p></div><div class="bv-en" data-show="en"><p>Thus a man practising Dharma, Artha and Kama enjoys happiness both in this world and in the world to come.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">evam</i>… in this way</span>; <span class="aw"><i lang="sa-Latn">artham ca</i>… artha</span>; <span class="aw"><i lang="sa-Latn">kāmam ca</i>… and kāma</span>; <span class="aw"><i lang="sa-Latn">dharmam ca</i>… and dharma</span>; <span class="aw"><i lang="sa-Latn">upācaran</i>… practising</span>; <span class="aw"><i lang="sa-Latn">naraḥ</i>… a man</span>; <span class="aw"><i lang="sa-Latn">iha</i>… here</span>; <span class="aw"><i lang="sa-Latn">amutra ca</i>… and in the next world</span>; <span class="aw"><i lang="sa-Latn">niḥśalyam</i>… free of thorns</span>; <span class="aw"><i lang="sa-Latn">atyantam</i>… without end</span>; <span class="aw"><i lang="sa-Latn">sukham</i>… happiness</span>; <span class="aw"><i lang="sa-Latn">aśnute</i>… attains</span>.</p></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">1.2.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">किं स्यात्परत्रेत्याशङ्का कार्ये यस्मिन्न जायते ।<br>न चार्थघ्नं सुखं चेति शिष्टास्तत्र व्यवस्थिताः ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kiṃ syāt paratrety āśaṅkā kārye yasmin na jāyate |<br>na cārtha-ghnaṃ sukhaṃ ceti śiṣṭās tatra vyavasthitāḥ ||</p></div><div class="bv-en" data-show="en"><p>The good perform those actions in which there is no fear as to what is to result from them in the next world, and in which there is no danger to their welfare.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yasmin</i>… in which</span>; <span class="aw"><i lang="sa-Latn">kārye</i>… act</span>; <span class="aw"><i lang="sa-Latn">kim</i>… what</span>; <span class="aw"><i lang="sa-Latn">syāt</i>… may there be</span>; <span class="aw"><i lang="sa-Latn">paratra</i>… in the other world</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>; <span class="aw"><i lang="sa-Latn">āśaṅkā</i>… fear</span>; <span class="aw"><i lang="sa-Latn">na jāyate</i>… does not arise</span>; <span class="aw"><i lang="sa-Latn">na ca</i>… and not</span>; <span class="aw"><i lang="sa-Latn">artha-ghnam</i>… destructive of artha</span>; <span class="aw"><i lang="sa-Latn">sukham ca</i>… and (which is) a pleasure</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>; <span class="aw"><i lang="sa-Latn">tatra</i>… in that</span>; <span class="aw"><i lang="sa-Latn">śiṣṭāḥ</i>… the well-taught</span>; <span class="aw"><i lang="sa-Latn">vyavasthitāḥ</i>… (are) settled</span>.</p></div></div>
-<div class="bv prose" id="v40-2"><p class="bv-n"><a href="#v40-2">1.2.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिवर्गसाधकं यत्स्याद्द्वयोरेकस्य वा पुनः ।<br>कार्यं तदपि कुर्वीत न त्वेकार्थं द्विबाधकम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">trivarga-sādhakaṃ yat syād dvayor ekasya vā punaḥ |<br>kāryaṃ tad api kurvīta na tv ekārthaṃ dvi-bādhakam ||</p></div><div class="bv-en" data-show="en"><p>Any action which conduces to the practice of Dharma, Artha and Kama together, or of any two, or even one of them, should be performed, but an action which conduces to the practice of one of them at the expense of the remaining two should not be performed.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yat</i>… what</span>; <span class="aw"><i lang="sa-Latn">trivarga-sādhakam</i>… effecting the three aims</span>; <span class="aw"><i lang="sa-Latn">syāt</i>… may be</span>; <span class="aw"><i lang="sa-Latn">dvayoḥ</i>… of two</span>; <span class="aw"><i lang="sa-Latn">ekasya vā punaḥ</i>… or again of one</span>; <span class="aw"><i lang="sa-Latn">tat</i>… that</span>; <span class="aw"><i lang="sa-Latn">kāryam</i>… act</span>; <span class="aw"><i lang="sa-Latn">api</i>… too</span>; <span class="aw"><i lang="sa-Latn">kurvīta</i>… one should do</span>; <span class="aw"><i lang="sa-Latn">na tu</i>… but not</span>; <span class="aw"><i lang="sa-Latn">eka-artham</i>… one for a single aim</span>; <span class="aw"><i lang="sa-Latn">dvi-bādhakam</i>… that hinders two</span>.</p></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शतायुर्वै पुरुषो विभज्य कालमन्योन्यानुबद्धं परस्परस्यानुपघातकं त्रिवर्गं सेवेत ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śatāyur vai puruṣo vibhajya kālam anyonyānubaddhaṃ parasparasyānupaghātakaṃ trivargaṃ seveta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śata-āyuḥ</i> whose life is a hundred years; <i lang="sa-Latn">vai</i> indeed; <i lang="sa-Latn">puruṣaḥ</i> a man; <i lang="sa-Latn">kālam</i> (his) time; <i lang="sa-Latn">vibhajya</i> having divided; <i lang="sa-Latn">anyonya-anubaddham</i> connected one with another; <i lang="sa-Latn">parasparasya</i> to each other; <i lang="sa-Latn">anupaghātakam</i> doing no harm; <i lang="sa-Latn">trivargam</i> the three aims; <i lang="sa-Latn">seveta</i> should pursue.</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-1.html">← 1.1</a><a class="next" rel="next" href="1-3.html">1.3 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_vAtsyAyana-kAmasUtra.xml">GRETIL</a>, data entry by Jean Fezas; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-kama-sutra">About this text</a>.</p>
-<p class="lic">English by Richard Burton, F. F. Arbuthnot, Bhagvanlal Indraji and Shivaram Parashuram Bhide, from <a href="https://www.gutenberg.org/ebooks/27827">The Kama Sutra of Vatsyayana (Kama Shastra Society, 1883)</a>; in the public domain. <a href="../../attributions.html#text-kama-sutra">About the translation</a>.</p>
-<p class="lic">Anvaya (the words in prose order, each with its meaning) made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="../../attributions.html#anvaya">About the anvaya</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Man, the period of whose life is one hundred years, should practise Dharma, Artha, and Kama at different times and in such a manner that they may harmonize together and not clash in any way.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बाल्ये विद्याग्रहणादीनर्थान् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bālye vidyā-grahaṇādīn arthān ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bālye</i> in childhood; <i lang="sa-Latn">vidyā-grahaṇa-ādīn</i> the getting of learning and the like; <i lang="sa-Latn">arthān</i> useful aims.</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should acquire learning in his childhood,</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कामं च यौवने ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāmaṃ ca yauvane ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kāmam ca</i> and kāma; <i lang="sa-Latn">yauvane</i> in youth.</p>
+</div>
+<div class="bv-en" data-show="en"><p>in his youth and middle age he should attend to Artha and Kama,</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्थाविरे धर्मं मोक्षं च ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sthāvire dharmaṃ mokṣaṃ ca ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">sthāvire</i> in old age; <i lang="sa-Latn">dharmam</i> dharma; <i lang="sa-Latn">mokṣam ca</i> and release.</p>
+</div>
+<div class="bv-en" data-show="en"><p>and in his old age he should perform Dharma, and thus seek to gain Moksha, i.e., release from further transmigration.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनित्यत्वादायुषो यथोपपादं वा सेवेत ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anityatvād āyuṣo yathopapādaṃ vā seveta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">anityatvāt</i> because of the uncertainty; <i lang="sa-Latn">āyuṣaḥ</i> of life; <i lang="sa-Latn">yathā-upapādam</i> as they offer themselves; <i lang="sa-Latn">vā</i> or; <i lang="sa-Latn">seveta</i> he should pursue (them).</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, on account of the uncertainty of life, he may practise them at times when they are enjoined to be practised.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मचर्यमेव त्वा विद्याग्रहणात् ।<br>अवबोधः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmacaryam eva tv ā vidyā-grahaṇāt |<br>avabodhaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ā vidyā-grahaṇāt</i> until learning is acquired; <i lang="sa-Latn">brahmacaryam eva tu</i> but only the chaste life of a student (is to be kept); <i lang="sa-Latn">avabodhaḥ</i> (now) the understanding (of the three aims).</p>
+</div>
+<div class="bv-en" data-show="en"><p>But one thing is to be noted, he should lead the life of a religious student until he finishes his education.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अलौकिकत्वाददृष्टार्थत्वादप्रवृत्तानां अज्ञादीनां शास्त्रात्प्रवर्तनम्लौकिकत्वाद्दृष्टार्थत्वाच्च प्रवृत्तेभ्यश्च मांसभक्षणादिभ्यः शास्त्रादेव निवारणं धर्मः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">alaukikatvād adṛṣṭārthatvād apravṛttānāṃ ajñādīnāṃ śāstrāt pravartanam laukikatvād dṛṣṭārthatvāc ca pravṛttebhyaś ca māṃsa-bhakṣaṇādibhyaḥ śāstrād eva nivāraṇaṃ dharmaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">alaukikatvāt</i> because they are not of this world; <i lang="sa-Latn">adṛṣṭa-arthatvāt</i> because their purpose is not seen; <i lang="sa-Latn">apravṛttānām</i> not (of themselves) engaged in; <i lang="sa-Latn">yajña-ādīnām</i> of sacrifices and the like; <i lang="sa-Latn">śāstrāt</i> on the authority of scripture; <i lang="sa-Latn">pravartanam</i> the setting going; <i lang="sa-Latn">laukikatvāt</i> because they are of this world; <i lang="sa-Latn">dṛṣṭa-arthatvāt ca</i> and because their purpose is seen; <i lang="sa-Latn">pravṛttebhyaḥ ca</i> and from (acts) that are engaged in; <i lang="sa-Latn">māṃsa-bhakṣaṇa-ādibhyaḥ</i> such as the eating of meat; <i lang="sa-Latn">śāstrāt eva</i> on the authority of scripture alone; <i lang="sa-Latn">nivāraṇam</i> the holding back; <i lang="sa-Latn">dharmaḥ</i> (is) dharma.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Dharma is obedience to the command of the Shastra or Holy Writ of the Hindoos to do certain things, such as the performance of sacrifices, which are not generally done because they do not belong to this world, and produce no visible effect; and not to do other things, such as eating meat, which is often done because it belongs to this world, and has visible effects.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तं श्रुतेर्धर्मज्ञसमवायाच्च प्रतिपद्येत ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taṃ śruter dharmajña-samavāyāc ca pratipadyeta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tam</i> that; <i lang="sa-Latn">śruteḥ</i> from the revealed text; <i lang="sa-Latn">dharmajña-samavāyāt ca</i> and from the company of those who know dharma; <i lang="sa-Latn">pratipadyeta</i> one should learn.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Dharma should be learnt from the Shruti (Holy Writ), and from those conversant with it.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विद्याभूमिहिरण्यपशुधान्यभाण्डोपस्करमित्रादीनामर्जनमर्जितस्य विवर्धनमर्थः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidyā-bhūmi-hiraṇya-paśu-dhānya-bhāṇḍopaskara-mitrādīnām arjanam arjitasya vivardhanam arthaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">vidyā-bhūmi-hiraṇya-paśu-dhānya-bhāṇḍa-upaskara-mitra-ādīnām</i> of learning, land, gold, cattle, grain, household goods, friends and the like; <i lang="sa-Latn">arjanam</i> the acquiring; <i lang="sa-Latn">arjitasya</i> of what is acquired; <i lang="sa-Latn">vivardhanam</i> the increasing; <i lang="sa-Latn">arthaḥ</i> (is) artha.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Artha is the acquisition of arts, land, gold, cattle, wealth, equipages and friends. It is, further, the protection of what is acquired, and the increase of what is protected.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तमध्यक्षप्रचाराद्वार्तासमयविद्भ्यो वणिग्भ्यश्चेति ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tam adhyakṣa-pracārād vārtā-samaya-vidbhyo vaṇigbhyaś ceti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tam</i> that; <i lang="sa-Latn">adhyakṣa-pracārāt</i> from (the book on) the activity of the overseers; <i lang="sa-Latn">vārtā-samaya-vidbhyaḥ</i> who know the conventions of trade; <i lang="sa-Latn">vaṇigbhyaḥ ca</i> and from merchants; <i lang="sa-Latn">iti</i> thus.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Artha should be learnt from the king’s officers, and from merchants who may be versed in the ways of commerce.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रोत्रत्वक्चक्सुर्जिह्वाघ्राणानामात्मसंयुक्तेन मनसाधिष्ठितानां स्वेषु स्वेषु विषयेष्वानुकूल्यतः प्रवृत्तिः कामः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrotra-tvak-caksur-jihvā-ghrāṇānām ātma-saṃyuktena manasādhiṣṭhitānāṃ sveṣu sveṣu viṣayeṣv ānukūlyataḥ pravṛttiḥ kāmaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ātma-saṃyuktena</i> joined with the self; <i lang="sa-Latn">manasā</i> by the mind; <i lang="sa-Latn">adhiṣṭhitānām</i> governed; <i lang="sa-Latn">śrotra-tvak-cakṣur-jihvā-ghrāṇānām</i> of ear, skin, eye, tongue and nose; <i lang="sa-Latn">sveṣu sveṣu</i> each in its own; <i lang="sa-Latn">viṣayeṣu</i> objects; <i lang="sa-Latn">ānukūlyataḥ</i> agreeably; <i lang="sa-Latn">pravṛttiḥ</i> the activity; <i lang="sa-Latn">kāmaḥ</i> (is) kāma.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Kama is the enjoyment of appropriate objects by the five senses of hearing, feeling, seeing, tasting, and smelling, assisted by the mind together with the soul.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्पर्शविशेषविषयात्त्वस्याभिमानिकसुखानुविद्धा फलवत्यर्थप्रतीतिः प्राधान्यात्कामः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sparśa-viśeṣa-viṣayāt tv asyābhimānika-sukhānuviddhā phalavaty artha-pratītiḥ prādhānyāt kāmaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">sparśa-viśeṣa-viṣayāt tu</i> but from the object of a particular touch; <i lang="sa-Latn">asya</i> of it; <i lang="sa-Latn">ābhimānika-sukha-anuviddhā</i> pervaded by the pleasure that lies in the feeling of it; <i lang="sa-Latn">phalavatī</i> having its fruit; <i lang="sa-Latn">artha-pratītiḥ</i> the perception of the object; <i lang="sa-Latn">prādhānyāt</i> in the chief sense; <i lang="sa-Latn">kāmaḥ</i> (is) kāma.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The ingredient in this is a peculiar contact between the organ of sense and its object, and the consciousness of pleasure which arises from that contact is called Kama.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तं कामसूत्रान्नागरिकजनसमवायाच्च प्रतिपद्येत ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taṃ kāma-sūtrān nāgarika-jana-samavāyāc ca pratipadyeta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tam</i> that; <i lang="sa-Latn">kāma-sūtrāt</i> from the Kāma Sūtra; <i lang="sa-Latn">nāgarika-jana-samavāyāt ca</i> and from the company of townspeople; <i lang="sa-Latn">pratipadyeta</i> one should learn.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Kama is to be learnt from the Kama Sutra (aphorisms on love) and from the practice of citizens.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एषां समवाये पूर्वः पूर्वो गरीयान् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eṣāṃ samavāye pūrvaḥ pūrvo garīyān ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">eṣām</i> of these; <i lang="sa-Latn">samavāye</i> when there is a coming together; <i lang="sa-Latn">pūrvaḥ pūrvaḥ</i> each earlier one; <i lang="sa-Latn">garīyān</i> (is) weightier.</p>
+</div>
+<div class="bv-en" data-show="en"><p>When all the three, viz., Dharma, Artha, and Kama come together, the former is better than the one which follows it, i.e., Dharma is better than Artha, and Artha is better than Kama.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थश्च राज्ञः ।<br>तन्मूलत्वाल्लोकयात्रायाः ।<br>वेश्यायाश्च इति त्रिवर्गप्रतिपत्तिः ।<br>संप्रतिपत्तिः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthaś ca rājñaḥ |<br>tan-mūlatvāl loka-yātrāyāḥ |<br>veśyāyāś ca iti trivarga-pratipattiḥ |<br>saṃpratipattiḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">arthaḥ ca</i> but artha (comes first); <i lang="sa-Latn">rājñaḥ</i> for a king; <i lang="sa-Latn">tat-mūlatvāt</i> because that is the root; <i lang="sa-Latn">loka-yātrāyāḥ</i> of the people’s livelihood; <i lang="sa-Latn">veśyāyāḥ ca</i> and for a courtesan; <i lang="sa-Latn">iti</i> thus (ends); <i lang="sa-Latn">trivarga-pratipattiḥ</i> the attaining of the three aims; <i lang="sa-Latn">saṃpratipattiḥ</i> (now) the reaching of agreement (on it).</p>
+</div>
+<div class="bv-en" data-show="en"><p>But Artha should be always first practised by the king, for the livelihood of men is to be obtained from it only. Again, Kama being the occupation of public women, they should prefer it to the other two, and these are exceptions to the general rule.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्मस्यालौकिकत्वात्तदभिदायकं शास्त्रं युक्तम् ।<br>उपायपूर्वकत्वादर्थसिद्धेः ।<br>उपायप्रतिपत्तिः शास्त्रात् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmasyālaukikatvāt tad-abhidāyakaṃ śāstraṃ yuktam |<br>upāya-pūrvakatvād artha-siddheḥ |<br>upāya-pratipattiḥ śāstrāt ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">dharmasya</i> of dharma; <i lang="sa-Latn">alaukikatvāt</i> because of the unworldly nature; <i lang="sa-Latn">tat-abhidhāyakam</i> that sets it forth; <i lang="sa-Latn">śāstram</i> a treatise; <i lang="sa-Latn">yuktam</i> (is) fitting; <i lang="sa-Latn">upāya-pūrvakatvāt</i> because it depends on means; <i lang="sa-Latn">artha-siddheḥ</i> of the achieving of artha; <i lang="sa-Latn">upāya-pratipattiḥ</i> the knowledge of the means; <i lang="sa-Latn">śāstrāt</i> (comes) from a treatise.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some learned men say that as Dharma is connected with things not belonging to this world, it is appropriately treated of in a book; and so also is Artha, because it is practised only by the application of proper means, and a knowledge of those means can only be obtained by study and from books.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तिर्यग्योनिष्वपि तु स्वयं प्रवृत्तत्वात्कामस्य नित्यत्वाच्च न शास्त्रेण कृत्यमस्तीत्याचार्याः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tiryag-yoniṣv api tu svayaṃ pravṛttatvāt kāmasya nityatvāc ca na śāstreṇa kṛtyam astīty ācāryāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tiryag-yoniṣu api tu</i> but even among animals; <i lang="sa-Latn">svayam</i> of itself; <i lang="sa-Latn">pravṛttatvāt</i> because of the going on; <i lang="sa-Latn">kāmasya</i> of kāma; <i lang="sa-Latn">nityatvāt ca</i> and because of (its) constancy; <i lang="sa-Latn">śāstreṇa</i> with a treatise; <i lang="sa-Latn">kṛtyam</i> need; <i lang="sa-Latn">na asti</i> there is not; <i lang="sa-Latn">iti ācāryāḥ</i> so (say) the teachers.</p>
+</div>
+<div class="bv-en" data-show="en"><p>But Kama being a thing which is practised even by the brute creation, and which is to be found everywhere, does not want any work on the subject.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संप्रयोगपराधीनत्वात्स्त्रीपुंसयोरुपायमपेक्षते ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃprayoga-parādhīnatvāt strī-puṃsayor upāyam apekṣate ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">saṃprayoga-para-adhīnatvāt</i> because it depends on union; <i lang="sa-Latn">strī-puṃsayoḥ</i> of woman and man; <i lang="sa-Latn">upāyam</i> means; <i lang="sa-Latn">apekṣate</i> it requires.</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is not so. Sexual intercourse being a thing dependent on man and woman requires the application of proper means by them,</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सा चोपायप्रतिपत्तिः कामसूत्रादिति वात्स्यायनः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sā copāya-pratipattiḥ kāma-sūtrād iti vātsyāyanaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">sā ca</i> and that; <i lang="sa-Latn">upāya-pratipattiḥ</i> knowledge of the means; <i lang="sa-Latn">kāma-sūtrāt</i> (comes) from the Kāma Sūtra; <i lang="sa-Latn">iti vātsyāyanaḥ</i> so (says) Vātsyāyana.</p>
+</div>
+<div class="bv-en" data-show="en"><p>and those means are to be learnt from the Kama Shastra.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तिर्यग्योनिषु पुनरनावृतत्वात्श्त्रीजातेश्च ऋतौ यावदर्थं प्रवृत्तेरबुद्धिपूर्वकत्वाच्च प्रवृत्तीनामनुपायः प्रत्ययः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tiryag-yoniṣu punar anāvṛtatvāt śtrī-jāteś ca ṛtau yāvad arthaṃ pravṛtter abuddhi-pūrvakatvāc ca pravṛttīnām anupāyaḥ pratyayaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tiryag-yoniṣu</i> among animals; <i lang="sa-Latn">punaḥ</i> on the other hand; <i lang="sa-Latn">anāvṛtatvāt</i> because of being unfenced; <i lang="sa-Latn">strī-jāteḥ</i> of the female kind; <i lang="sa-Latn">ca</i> and; <i lang="sa-Latn">ṛtau</i> in season; <i lang="sa-Latn">yāvat artham</i> as far as the purpose needs; <i lang="sa-Latn">pravṛtteḥ</i> because of the activity; <i lang="sa-Latn">abuddhi-pūrvakatvāt ca</i> and because of being without forethought; <i lang="sa-Latn">pravṛttīnām</i> of (their) acts; <i lang="sa-Latn">anupāyaḥ</i> without means; <i lang="sa-Latn">pratyayaḥ</i> (is) the impulse.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The non-application of proper means, which we see in the brute creation, is caused by their being unrestrained, and by the females among them only being fit for sexual intercourse at certain seasons and no more, and by their intercourse not being preceded by thought of any kind.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न धर्मांश्चरेत् ।<br>एष्यत्फलत्वात् ।<br>संशयिकत्वाच्च ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na dharmāṃś caret |<br>eṣyat-phalatvāt |<br>saṃśayikatvāc ca ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">dharmān</i> the religious duties; <i lang="sa-Latn">na caret</i> one should not practise; <i lang="sa-Latn">eṣyat-phalatvāt</i> because their fruit is yet to come; <i lang="sa-Latn">sāṃśayikatvāt ca</i> and because it is doubtful.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Lokayatikas say:—Religious ordinances should not be observed, for they bear a future fruit, and at the same time it is also doubtful whether they will bear any fruit at all.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">को ह्यबालिशो हस्तगतं परगतं कुर्यात् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ko hy abāliśo hasta-gataṃ para-gataṃ kuryāt ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kaḥ hi</i> for who; <i lang="sa-Latn">abāliśaḥ</i> not a fool; <i lang="sa-Latn">hasta-gatam</i> what is in (his) hand; <i lang="sa-Latn">para-gatam</i> passed into another’s; <i lang="sa-Latn">kuryāt</i> would make.</p>
+</div>
+<div class="bv-en" data-show="en"><p>What foolish person will give away that which is in his own hands into the hands of another?</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वरमद्य कपोतः श्वो मयूरात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varam adya kapotaḥ śvo mayūrāt ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">varam</i> better (is); <i lang="sa-Latn">adya</i> today; <i lang="sa-Latn">kapotaḥ</i> a pigeon; <i lang="sa-Latn">śvaḥ</i> tomorrow; <i lang="sa-Latn">mayūrāt</i> than a peacock.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, it is better to have a pigeon to-day than a peacock to-morrow;</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वरं सांशयिकान्निष्कादसांशयिकः कार्षापणः ।<br>इति लौकायतिकाः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varaṃ sāṃśayikān niṣkād asāṃśayikaḥ kārṣāpaṇaḥ |<br>iti laukāyatikāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">varam</i> better (is); <i lang="sa-Latn">sāṃśayikāt</i> than a doubtful; <i lang="sa-Latn">niṣkāt</i> gold piece; <i lang="sa-Latn">asāṃśayikaḥ</i> an undoubted; <i lang="sa-Latn">kārṣāpaṇaḥ</i> copper coin; <i lang="sa-Latn">iti laukāyatikāḥ</i> so (say) the Lokāyatikas (materialists).</p>
+</div>
+<div class="bv-en" data-show="en"><p>and a copper coin which we have the certainty of obtaining, is better than a gold coin, the possession of which is doubtful.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शास्त्रस्यानभिशङ्कत्वादभिचारानुव्याहारयोश्च क्व चित्फलदर्शनान्नक्षत्रचन्द्र- सूर्यताराग्रहचक्रस्य लोकार्थं बुद्धिपूर्वकमिव प्रवृत्तेर्दर्शनाद्वर्णाश्रमाचारस्थितिलक्षणत्वाच्च लोकयात्राया हस्तगतस्य च बीजस्य भविष्यतः सस्यार्थे त्यागदर्शनाच्चरेद्धर्मानिति वात्स्यायनः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāstrasyānabhiśaṅkatvād abhicārānuvyāhārayoś ca kva cit phala-darśanān nakṣatra-candra- sūrya-tārā-graha-cakrasya lokārthaṃ buddhi-pūrvakam iva pravṛtter darśanād varṇāśramācāra-sthiti-lakṣaṇatvāc ca lokayātrāyā hasta-gatasya ca bījasya bhaviṣyataḥ sasyārthe tyāga-darśanāc cared dharmān iti vātsyāyanaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śāstrasya</i> of scripture; <i lang="sa-Latn">anabhiśaṅkatvāt</i> because of the freedom from doubt; <i lang="sa-Latn">abhicāra-anuvyāhārayoḥ ca</i> and of sorcery and curses; <i lang="sa-Latn">kvacit</i> in some cases; <i lang="sa-Latn">phala-darśanāt</i> because the fruit is seen; <i lang="sa-Latn">nakṣatra-candra-sūrya-tārā-graha-cakrasya</i> of the circle of lunar mansions, moon, sun, stars and planets; <i lang="sa-Latn">loka-artham</i> for the good of the world; <i lang="sa-Latn">buddhi-pūrvakam iva</i> as if with forethought; <i lang="sa-Latn">pravṛtteḥ</i> of the working; <i lang="sa-Latn">darśanāt</i> because of the seeing; <i lang="sa-Latn">varṇa-āśrama-ācāra-sthiti-lakṣaṇatvāt ca</i> and because it is marked by the keeping of the conduct of the classes and stages of life; <i lang="sa-Latn">loka-yātrāyāḥ</i> of the course of the world; <i lang="sa-Latn">hasta-gatasya ca</i> and that is in the hand; <i lang="sa-Latn">bījasya</i> of seed; <i lang="sa-Latn">bhaviṣyataḥ</i> of the future; <i lang="sa-Latn">sasya-arthe</i> for the sake of the crop; <i lang="sa-Latn">tyāga-darśanāt</i> because the giving up is seen; <i lang="sa-Latn">dharmān</i> the religious duties; <i lang="sa-Latn">caret</i> one should practise; <i lang="sa-Latn">iti vātsyāyanaḥ</i> so (says) Vātsyāyana.</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not so. 1st. Holy Writ, which ordains the practice of Dharma, does not admit of a doubt. 2nd. Sacrifices such as those made for the destruction of enemies, or for the fall of rain, are seen to bear fruit. 3rd. The sun, moon, stars, planets and other heavenly bodies appear to work intentionally for the good of the world. 4th. The existence of this world is effected by the observance of the rules respecting the four classes of men and their four stages of life. 5th. We see that seed is thrown into the ground with the hope of future crops. Vatsyayana is therefore of opinion that the ordinances of religion must be obeyed.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नार्थांश्चरेत् ।<br>प्रयत्नतोऽपि ह्येतेऽनुष्ठीयमाना नैव कदा चित्स्युः अननुष्ठीयमाना अपि यदृच्छया भवेयुः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nārthāṃś caret |<br>prayatnato ’pi hy ete ’nuṣṭhīyamānā naiva kadā cit syuḥ ananuṣṭhīyamānā api yadṛcchayā bhaveyuḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">arthān</i> gains; <i lang="sa-Latn">na caret</i> one should not pursue; <i lang="sa-Latn">prayatnataḥ api</i> even with effort; <i lang="sa-Latn">hi</i> for; <i lang="sa-Latn">ete</i> these; <i lang="sa-Latn">anuṣṭhīyamānāḥ</i> being worked for; <i lang="sa-Latn">kadācit</i> sometimes; <i lang="sa-Latn">na eva</i> not at all; <i lang="sa-Latn">syuḥ</i> may come about; <i lang="sa-Latn">ananuṣṭhīyamānāḥ api</i> even not being worked for; <i lang="sa-Latn">yadṛcchayā</i> by chance; <i lang="sa-Latn">bhaveyuḥ</i> they may come.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who believe that destiny is the prime mover of all things say:—We should not exert ourselves to acquire wealth, for sometimes it is not acquired although we strive to get it, while at other times it comes to us of itself without any exertion on our part.</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v27">27–28</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v27" data-n="27">
+<p class="sloka" lang="sa" data-show="sa">तत्सर्वं कालकारितमिति ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tat sarvaṃ kāla-kāritam iti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tat</i> that; <i lang="sa-Latn">sarvam</i> all; <i lang="sa-Latn">kāla-kāritam</i> (is) brought about by Time; <i lang="sa-Latn">iti</i> thus.</p>
+</div>
+<div class="bv-part" id="v28" data-n="28">
+<p class="sloka" lang="sa" data-show="sa">काल एव हि पुरुषानर्थानर्थयोर्जयपराजययोः सुखदुःखयोश्च स्थापयति ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāla eva hi puruṣān arthānarthayor jaya-parājayayoḥ sukha-duḥkhayoś ca sthāpayati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kālaḥ eva hi</i> for Time alone; <i lang="sa-Latn">puruṣān</i> men; <i lang="sa-Latn">artha-anarthayoḥ</i> in gain and loss; <i lang="sa-Latn">jaya-parājayayoḥ</i> in victory and defeat; <i lang="sa-Latn">sukha-duḥkhayoḥ ca</i> and in pleasure and pain; <i lang="sa-Latn">sthāpayati</i> places.</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>Everything is therefore in the power of destiny, who is the lord of gain and loss, of success and defeat, of pleasure and pain.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कालेन बलिरिन्द्रः कृतः ।<br>कालेन व्यपरोपितः ।<br>काल एव पुनरप्येनं कर्तेति कालकारणिकाः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kālena balir indraḥ kṛtaḥ |<br>kālena vyaparopitaḥ |<br>kāla eva punar apy enaṃ karteti kālakāraṇikāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kālena</i> by Time; <i lang="sa-Latn">baliḥ</i> Bali; <i lang="sa-Latn">indraḥ</i> Indra; <i lang="sa-Latn">kṛtaḥ</i> was made; <i lang="sa-Latn">kālena</i> by Time; <i lang="sa-Latn">vyaparopitaḥ</i> was cast down; <i lang="sa-Latn">kālaḥ eva</i> Time itself; <i lang="sa-Latn">punaḥ api</i> once again; <i lang="sa-Latn">enam</i> him; <i lang="sa-Latn">kartā</i> will make (so); <i lang="sa-Latn">iti kāla-kāraṇikāḥ</i> so (say) those who hold Time the cause.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus we see the Bali was raised to the throne of Indra by destiny, and was also put down by the same power, and it is destiny only that can re-instate him.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुरुषकारपूर्वकत्वात्सर्वप्रवृत्तीनामुपायः प्रत्ययः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">puruṣa-kāra-pūrvakatvāt sarva-pravṛttīnām upāyaḥ pratyayaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">puruṣa-kāra-pūrvakatvāt</i> because they depend on human effort; <i lang="sa-Latn">sarva-pravṛttīnām</i> of all undertakings; <i lang="sa-Latn">upāyaḥ</i> the use of means; <i lang="sa-Latn">pratyayaḥ</i> (is) the cause.</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not right to say so. As the acquisition of every object pre-supposes at all events some exertion on the part of man, the application of proper means may be said to be the cause of gaining all our ends,</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अवश्यंभाविनोऽप्यर्थस्योपायपूर्वकत्वादेव ।<br>न निष्कर्मणो भद्रमस्तीति वात्स्यायनः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avaśyaṃ-bhāvino ’py arthasyopāya-pūrvakatvād eva |<br>na niṣkarmaṇo bhadram astīti vātsyāyanaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">avaśyaṃ-bhāvinaḥ api</i> even of one that is bound to come; <i lang="sa-Latn">arthasya</i> object; <i lang="sa-Latn">upāya-pūrvakatvāt eva</i> just because it depends on means; <i lang="sa-Latn">niṣkarmaṇaḥ</i> for the man who does nothing; <i lang="sa-Latn">bhadram</i> good fortune; <i lang="sa-Latn">na asti</i> there is not; <i lang="sa-Latn">iti vātsyāyanaḥ</i> so (says) Vātsyāyana.</p>
+</div>
+<div class="bv-en" data-show="en"><p>and this application of proper means being thus necessary (even where a thing is destined to happen), it follows that a person who does nothing will enjoy no happiness.</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v32">32–33</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v32" data-n="32">
+<p class="sloka" lang="sa" data-show="sa">न कामांश्चरेत् ।<br>धर्मार्थयोः प्रधानयोरेवमन्येषां च सतां प्रत्यनीकत्वात् ।<br>अनर्थजनसंसर्गमसद्व्यवसायमशौचमनायतिं चैते पुरुषस्य जनयन्ति ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na kāmāṃś caret |<br>dharmārthayoḥ pradhānayor evam anyeṣāṃ ca satāṃ pratyanīkatvāt |<br>anarthajana-saṃsargam asad-vyavasāyam aśaucam anāyatiṃ caite puruṣasya janayanti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kāmān</i> pleasures; <i lang="sa-Latn">na caret</i> one should not pursue; <i lang="sa-Latn">dharma-arthayoḥ</i> to dharma and artha; <i lang="sa-Latn">pradhānayoḥ</i> the chief (aims); <i lang="sa-Latn">evam</i> likewise; <i lang="sa-Latn">anyeṣām ca</i> and to other; <i lang="sa-Latn">satām</i> good people; <i lang="sa-Latn">pratyanīkatvāt</i> because of being hostile; <i lang="sa-Latn">ete ca</i> and these; <i lang="sa-Latn">puruṣasya</i> for a man; <i lang="sa-Latn">anartha-jana-saṃsargam</i> contact with worthless people; <i lang="sa-Latn">asat-vyavasāyam</i> bad undertakings; <i lang="sa-Latn">aśaucam</i> impurity; <i lang="sa-Latn">anāyatim</i> want of a future; <i lang="sa-Latn">janayanti</i> produce.</p>
+</div>
+<div class="bv-part" id="v33" data-n="33">
+<p class="sloka" lang="sa" data-show="sa">तथा प्रमादं लाघवमप्रत्ययमग्राह्यतां च ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā pramādaṃ lāghavam apratyayam agrāhyatāṃ ca ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tathā</i> likewise; <i lang="sa-Latn">pramādam</i> carelessness; <i lang="sa-Latn">lāghavam</i> levity; <i lang="sa-Latn">apratyayam</i> distrust; <i lang="sa-Latn">agrāhyatām ca</i> and unacceptability.</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>Those who are inclined to think that Artha is the chief object to be obtained argue thus. Pleasures should not be sought for, because they are obstacles to the practice of Dharma and Artha, which are both superior to them, and are also disliked by meritorious persons. Pleasures also bring a man into distress, and into contact with low persons; they cause him to commit unrighteous deeds, and produce impurity in him; they make him regardless of the future, and encourage carelessness and levity. And lastly, they cause him to be disbelieved by all, received by none, and despised by everybody, including himself.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहवश्च कामवशगाः सगणा एव विनष्टाः श्रूयन्ते ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahavaś ca kāma-vaśa-gāḥ sagaṇā eva vinaṣṭāḥ śrūyante ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bahavaḥ ca</i> and many; <i lang="sa-Latn">kāma-vaśa-gāḥ</i> who fell under the power of love; <i lang="sa-Latn">sa-gaṇāḥ eva</i> along with their followers; <i lang="sa-Latn">vinaṣṭāḥ</i> ruined; <i lang="sa-Latn">śrūyante</i> are heard of.</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is notorious, moreover, that many men who have given themselves up to pleasure alone, have been ruined along with their families and relations.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा दाण्डक्यो नाम भोजः कामाद्ब्राह्मणकन्यामभिमन्यमानः सबन्धुराष्ट्रो विननाश ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā dāṇḍakyo nāma bhojaḥ kāmād brāhmaṇa-kanyām abhimanyamānaḥ sabandhu-rāṣṭro vinanāśa ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yathā</i> as; <i lang="sa-Latn">dāṇḍakyaḥ nāma</i> the one named Dāṇḍakya; <i lang="sa-Latn">bhojaḥ</i> a Bhoja king; <i lang="sa-Latn">kāmāt</i> out of love; <i lang="sa-Latn">brāhmaṇa-kanyām</i> a Brahman’s daughter; <i lang="sa-Latn">abhimanyamānaḥ</i> desiring; <i lang="sa-Latn">sa-bandhu-rāṣṭraḥ</i> with his kinsmen and kingdom; <i lang="sa-Latn">vinanāśa</i> perished.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus, King Dandakya, of the Bhoja dynasty, carried off a Brahman’s daughter with evil intent, and was eventually ruined and lost his kingdom.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवराजश्चअहल्यामतिबलश्च कीचको द्रौपदीं रावणश्च सीतामपरे चान्ये च बहवो दृश्यन्ते कामवशगा विनष्टा इत्यर्थचिन्तकाः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devarājaś caahalyām ati-balaś ca kīcako draupadīṃ rāvaṇaś ca sītām apare cānye ca bahavo dṛśyante kāma-vaśa-gā vinaṣṭā ity arthacintakāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">deva-rājaḥ ca</i> and the king of the gods (Indra); <i lang="sa-Latn">ahalyām</i> Ahalyā; <i lang="sa-Latn">ati-balaḥ ca</i> and the very strong; <i lang="sa-Latn">kīcakaḥ</i> Kīcaka; <i lang="sa-Latn">draupadīm</i> Draupadī; <i lang="sa-Latn">rāvaṇaḥ ca</i> and Rāvaṇa; <i lang="sa-Latn">sītām</i> Sītā; <i lang="sa-Latn">apare ca</i> and others; <i lang="sa-Latn">anye ca</i> and still others; <i lang="sa-Latn">bahavaḥ</i> many; <i lang="sa-Latn">kāma-vaśa-gāḥ</i> who fell under the power of love; <i lang="sa-Latn">vinaṣṭāḥ</i> ruined; <i lang="sa-Latn">dṛśyante</i> are seen; <i lang="sa-Latn">iti artha-cintakāḥ</i> so (say) those who think of artha.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Indra, too, having violated the chastity of Ahalya, was made to suffer for it. In a like manner the mighty Kichaka, who tried to seduce Draupadi, and Ravana, who attempted to gain over Sita, were punished for their crimes. These and many others fell by reason of their pleasures.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शरीरस्थितिहेतुत्वादाहारसधर्माणो हि कामाः ।<br>फलभूताश्च धर्मार्थयोः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śarīra-sthiti-hetutvād āhāra-sadharmāṇo hi kāmāḥ |<br>phala-bhūtāś ca dharmārthayoḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śarīra-sthiti-hetutvāt</i> because they are a cause of the body’s upkeep; <i lang="sa-Latn">āhāra-sadharmāṇaḥ</i> of the same nature as food; <i lang="sa-Latn">hi</i> for; <i lang="sa-Latn">kāmāḥ</i> pleasures (are); <i lang="sa-Latn">phala-bhūtāḥ ca</i> and being the fruit; <i lang="sa-Latn">dharma-arthayoḥ</i> of dharma and artha.</p>
+</div>
+<div class="bv-en" data-show="en"><p>This objection cannot be sustained, for pleasures, being as necessary for the existence and well being of the body as food, are consequently equally required. They are, moreover, the results of Dharma and Artha.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बोद्धव्यं तु दोषेष्विव ।<br>न हि भिक्षुकाः सन्तीति स्थाल्यो नाधिश्रीयन्ते ।<br>न हि मृगाः सन्तीति यवा नोप्यन्त इति वात्स्यायनः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">boddhavyaṃ tu doṣeṣv iva |<br>na hi bhikṣukāḥ santīti sthālyo nādhiśrīyante |<br>na hi mṛgāḥ santīti yavā nopyanta iti vātsyāyanaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">boddhavyam tu</i> but one must be aware; <i lang="sa-Latn">doṣeṣu iva</i> as over faults; <i lang="sa-Latn">na hi</i> for it is not so (that); <i lang="sa-Latn">bhikṣukāḥ</i> beggars; <i lang="sa-Latn">santi iti</i> because there are; <i lang="sa-Latn">sthālyaḥ</i> cooking pots; <i lang="sa-Latn">na adhiśrīyante</i> are not put on the fire; <i lang="sa-Latn">na hi</i> nor is it so (that); <i lang="sa-Latn">mṛgāḥ</i> deer; <i lang="sa-Latn">santi iti</i> because there are; <i lang="sa-Latn">yavāḥ</i> barley grains; <i lang="sa-Latn">na upyante</i> are not sown; <i lang="sa-Latn">iti vātsyāyanaḥ</i> so (says) Vātsyāyana.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Pleasures are, therefore, to be followed with moderation and caution. No one refrains from cooking food because there are beggars to ask for it, or from sowing seed because there are deer to destroy the corn when it is grown up.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भवन्ति चात्र श्लोकाः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhavanti cātra ślokāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bhavanti ca</i> and there are; <i lang="sa-Latn">atra</i> on this; <i lang="sa-Latn">ślokāḥ</i> verses.</p>
+</div>
+</div>
+<div class="bv prose" id="v39-2">
+<p class="bv-n"><a href="#v39-2">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमर्थं च कामं च धर्मं चोपाचरन्नरः ।<br>इहामुत्र च निःशल्यमत्यन्तं सुखमश्नुते ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam arthaṃ ca kāmaṃ ca dharmaṃ copācaran naraḥ |<br>ihāmutra ca niḥśalyam atyantaṃ sukham aśnute ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">evam</i> in this way; <i lang="sa-Latn">artham ca</i> artha; <i lang="sa-Latn">kāmam ca</i> and kāma; <i lang="sa-Latn">dharmam ca</i> and dharma; <i lang="sa-Latn">upācaran</i> practising; <i lang="sa-Latn">naraḥ</i> a man; <i lang="sa-Latn">iha</i> here; <i lang="sa-Latn">amutra ca</i> and in the next world; <i lang="sa-Latn">niḥśalyam</i> free of thorns; <i lang="sa-Latn">atyantam</i> without end; <i lang="sa-Latn">sukham</i> happiness; <i lang="sa-Latn">aśnute</i> attains.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus a man practising Dharma, Artha and Kama enjoys happiness both in this world and in the world to come.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">किं स्यात्परत्रेत्याशङ्का कार्ये यस्मिन्न जायते ।<br>न चार्थघ्नं सुखं चेति शिष्टास्तत्र व्यवस्थिताः ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kiṃ syāt paratrety āśaṅkā kārye yasmin na jāyate |<br>na cārtha-ghnaṃ sukhaṃ ceti śiṣṭās tatra vyavasthitāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yasmin</i> in which; <i lang="sa-Latn">kārye</i> act; <i lang="sa-Latn">kim</i> what; <i lang="sa-Latn">syāt</i> may there be; <i lang="sa-Latn">paratra</i> in the other world; <i lang="sa-Latn">iti</i> thus; <i lang="sa-Latn">āśaṅkā</i> fear; <i lang="sa-Latn">na jāyate</i> does not arise; <i lang="sa-Latn">na ca</i> and not; <i lang="sa-Latn">artha-ghnam</i> destructive of artha; <i lang="sa-Latn">sukham ca</i> and (which is) a pleasure; <i lang="sa-Latn">iti</i> thus; <i lang="sa-Latn">tatra</i> in that; <i lang="sa-Latn">śiṣṭāḥ</i> the well-taught; <i lang="sa-Latn">vyavasthitāḥ</i> (are) settled.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The good perform those actions in which there is no fear as to what is to result from them in the next world, and in which there is no danger to their welfare.</p></div>
+</div>
+<div class="bv prose" id="v40-2">
+<p class="bv-n"><a href="#v40-2">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिवर्गसाधकं यत्स्याद्द्वयोरेकस्य वा पुनः ।<br>कार्यं तदपि कुर्वीत न त्वेकार्थं द्विबाधकम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">trivarga-sādhakaṃ yat syād dvayor ekasya vā punaḥ |<br>kāryaṃ tad api kurvīta na tv ekārthaṃ dvi-bādhakam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yat</i> what; <i lang="sa-Latn">trivarga-sādhakam</i> effecting the three aims; <i lang="sa-Latn">syāt</i> may be; <i lang="sa-Latn">dvayoḥ</i> of two; <i lang="sa-Latn">ekasya vā punaḥ</i> or again of one; <i lang="sa-Latn">tat</i> that; <i lang="sa-Latn">kāryam</i> act; <i lang="sa-Latn">api</i> too; <i lang="sa-Latn">kurvīta</i> one should do; <i lang="sa-Latn">na tu</i> but not; <i lang="sa-Latn">eka-artham</i> one for a single aim; <i lang="sa-Latn">dvi-bādhakam</i> that hinders two.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Any action which conduces to the practice of Dharma, Artha and Kama together, or of any two, or even one of them, should be performed, but an action which conduces to the practice of one of them at the expense of the remaining two should not be performed.</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text gives the numbers 39–40 more than once.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-1.html"><span>Before</span> (1.1)</a>
+<a rel="next" href="1-3.html"><span>After</span> (1.3)</a>
+</nav>
 </article>
 </main>
 </body>

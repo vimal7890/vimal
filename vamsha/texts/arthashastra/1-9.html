@@ -1,75 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 1.9 · Indic Library</title>
+<title>Arthaśāstra 1.9: (1.9) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 1, chapter 9: 11 sūtras in Sanskrit and transliteration, with an English translation. It begins: jānapado abhijātaḥ svavagrahaḥ kṛtaśilpaś cakṣuṣmān prājño dhārayiṣṇur dakṣo….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 1, chapter 9: (1.9). 11 sūtras in Sanskrit and transliteration, with an English translation. “Native, born of high family, influential, well trained in arts, possessed of foresight, wise, of strong…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/1-9">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 1.9 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 1, chapter 9: 11 sūtras in Sanskrit and transliteration, with an English translation. It begins: jānapado abhijātaḥ svavagrahaḥ kṛtaśilpaś cakṣuṣmān prājño dhārayiṣṇur dakṣo….">
+<meta property="og:title" content="Arthaśāstra 1.9: (1.9) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 1, chapter 9: (1.9). 11 sūtras in Sanskrit and transliteration, with an English translation. “Native, born of high family, influential, well trained in arts, possessed of foresight, wise, of strong…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/1-9">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-8.html">
+<link rel="next" href="1-10.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">1.9</span> <span class="ref-sa" lang="sa">१.९</span></h1>
-<p class="ch-sub">Book 1, chapter 9: 11 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="1.9">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १, अध्यायः ९</p>
+<p class="over">Book 1, chapter 9</p>
+<h1>(1.9)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">1.9.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जानपदो अभिजातः स्ववग्रहः कृतशिल्पश्चक्षुष्मान्प्राज्ञो धारयिष्णुर्दक्षो वाग्मी प्रगल्भः प्रतिपत्तिमानुत्साहप्रभावयुक्तः क्लेशसहः शुचिर्मैत्रो दृढभक्तिः शीलबलारोग्यसत्त्वयुक्तः स्तम्भचापलहीनः सम्प्रियो वैराणामकर्तेत्यमात्यसम्पत् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jānapado abhijātaḥ svavagrahaḥ kṛtaśilpaś cakṣuṣmān prājño dhārayiṣṇur dakṣo vāgmī pragalbhaḥ pratipattimān utsāhaprabhāvayuktaḥ kleśasahaḥ śucir maitro dṛḍhabhaktiḥ śīlabalārogyasattvayuktaḥ stambhacāpalahīnaḥ sampriyo vairāṇām akartety amātyasampat ||</p></div><div class="bv-en" data-show="en"><p>Native, born of high family, influential, well trained in arts, possessed of foresight, wise, of strong memory, bold, eloquent, skillful, intelligent, possessed of enthusiasm, dignity, and endurance, pure in character, affable, firm in loyal devotion, endowed with excellent conduct, strength, health and bravery, free from procrastination and ficklemindedness, affectionate, and free from such qualities as excite hatred and enmity—these are the qualifications of a ministerial officer (amātyasampat).</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">1.9.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतः पादार्घगुणहीनौ मध्यमावरौ ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ataḥ pādārghaguṇahīnau madhyamāvarau ||</p></div><div class="bv-en" data-show="en"><p>Such as are possessed of one-half or one-quarter of the above qualifications come under middle and low ranks.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">1.9.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषां जनपदभिजनमवग्रहं चाप्ततः परीक्षेत, समानविद्येभ्यः शिल्पं शास्त्रचक्षुष्मत्तां च, कर्मारम्भेषु प्रज्ञां धारयिष्णुतां दाक्ष्यं च, कथायोगेषु वाग्मित्वं प्रागल्भ्यं प्रतिभानवत्त्वं च, संवासिभ्यः शीलबलारोग्यसत्त्वयोगमस्तम्भमचापलं च, प्रत्यक्षतः सम्प्रियत्वमवैरत्वं च ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ janapadabhijanam avagrahaṃ cāptataḥ parīkṣeta, samānavidyebhyaḥ śilpaṃ śāstracakṣuṣmattāṃ ca, karmārambheṣu prajñāṃ dhārayiṣṇutāṃ dākṣyaṃ ca, kathāyogeṣu vāgmitvaṃ prāgalbhyaṃ pratibhānavattvaṃ ca, saṃvāsibhyaḥ śīlabalārogyasattvayogam astambham acāpalaṃ ca, pratyakṣataḥ sampriyatvam avairatvaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Of these qualifications, native birth and influential position shall be ascertained from reliable persons; educational qualifications (śilpa) from professors of equal learning; theoretical and practical knowledge, foresight, retentive memory, and affability shall be tested from successful, application in works; eloquence, skillfulness and flashing intelligence from power shown in narrating stories (kathāyogeṣu, i.e., in conversation); endurance, enthusiasm, and bravery in troubles; purity of life, friendly disposition, and loyal devotion by frequent association; conduct, strength, health, dignity, and freedom from indolence and ficklemindedness shall be ascertained from their intimate friends; and affectionate and philanthropic nature by personal experience.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">1.9.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षपरोक्षानुमेया हि राजवृत्तिः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣaparokṣānumeyā hi rājavṛttiḥ ||</p></div><div class="bv-en" data-show="en"><p>The works of a king may be visible, invisible (parokṣa) and inferential.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">1.9.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वयं द्र्ष्टं प्रत्यक्षम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svayaṃ drṣṭaṃ pratyakṣam ||</p></div><div class="bv-en" data-show="en"><p>That which he sees is visible;</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">1.9.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परोपदिष्टं परोक्षम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paropadiṣṭaṃ parokṣam ||</p></div><div class="bv-en" data-show="en"><p>and that which he is taught by another is invisible;</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">1.9.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्मसु कृतेनाकृतावेक्षणमनुमेयम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karmasu kṛtenākṛtāvekṣaṇam anumeyam ||</p></div><div class="bv-en" data-show="en"><p>and inference of the nature of what is not accomplished from what is accomplished is inferential.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">1.9.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यौगपद्यात्तु कर्मणामनेकत्वादनेकस्थत्वाच्च देशकालात्ययो मा भूदिति परोक्षममात्यैः कारयेत् ।<br>इत्यमात्यकर्म ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaugapadyāt tu karmaṇām anekatvād anekasthatvāc ca deśakālātyayo mā bhūd iti parokṣam amātyaiḥ kārayet |<br>ity amātyakarma ||</p></div><div class="bv-en" data-show="en"><p>As works do not happen to be simultaneous, are various in form, and pertain to distant and different localities, the king shall, in view of being abreast of time and place, depute his ministers to carry them out. Such is the work of ministers.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">1.9.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुरोहितमुदितोदितकुलशीलं सअङ्गे वेदे दैवे निमित्ते दण्डनीत्यां चाभिविनीतमापदां दैवमानुषीणामथर्वभिरुपायैश्च प्रतिकर्तारं कुर्वीत ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">purohitam uditoditakulaśīlaṃ sa-aṅge vede daive nimitte daṇḍanītyāṃ cābhivinītam āpadāṃ daivamānuṣīṇām atharvabhir upāyaiś ca pratikartāraṃ kurvīta ||</p></div><div class="bv-en" data-show="en"><p>Him whose family and character are highly spoken of, who is well educated in the Vedas and the six Aṅgas, is skillful in reading portents providential or accidental, is well versed in the science of government, and who is obedient and who can prevent calamities providential or human by performing such expiatory rites as are prescribed in the Atharvaveda, the king shall employ as high priest.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">1.9.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तमाचार्यं शिष्यः पितरं पुत्रो भृत्यः स्वामिनमिव चानुवर्तेत ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tam ācāryaṃ śiṣyaḥ pitaraṃ putro bhṛtyaḥ svāminam iva cānuvarteta ||</p></div><div class="bv-en" data-show="en"><p>As a student his teacher, a son his father, and a servant his master, the king shall follow him.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">1.9.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणेनैधितं क्षत्रं मन्त्रिमन्त्राभिमन्त्रितम् ।<br>जयत्यजितमत्यन्तं शास्त्रानुगमशस्त्रितम् ।<br>ए ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇenaidhitaṃ kṣatraṃ mantrimantrābhimantritam |<br>jayaty ajitam atyantaṃ śāstrānugamaśastritam |<br>e ||</p></div><div class="bv-en" data-show="en"><p>That Kṣatriya breed which is brought up by Brahmans, is charmed with the counsels of good councillors, and which faithfully follows the precepts of the Śāstras becomes invincible and attains success though unaided with weapons.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जानपदो अभिजातः स्ववग्रहः कृतशिल्पश्चक्षुष्मान्प्राज्ञो धारयिष्णुर्दक्षो वाग्मी प्रगल्भः प्रतिपत्तिमानुत्साहप्रभावयुक्तः क्लेशसहः शुचिर्मैत्रो दृढभक्तिः शीलबलारोग्यसत्त्वयुक्तः स्तम्भचापलहीनः सम्प्रियो वैराणामकर्तेत्यमात्यसम्पत् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jānapado abhijātaḥ svavagrahaḥ kṛtaśilpaś cakṣuṣmān prājño dhārayiṣṇur dakṣo vāgmī pragalbhaḥ pratipattimān utsāhaprabhāvayuktaḥ kleśasahaḥ śucir maitro dṛḍhabhaktiḥ śīlabalārogyasattvayuktaḥ stambhacāpalahīnaḥ sampriyo vairāṇām akartety amātyasampat ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-8.html">← 1.8</a><a class="next" rel="next" href="1-10.html">1.10 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Native, born of high family, influential, well trained in arts, possessed of foresight, wise, of strong memory, bold, eloquent, skillful, intelligent, possessed of enthusiasm, dignity, and endurance, pure in character, affable, firm in loyal devotion, endowed with excellent conduct, strength, health and bravery, free from procrastination and ficklemindedness, affectionate, and free from such qualities as excite hatred and enmity—these are the qualifications of a ministerial officer (amātyasampat).</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतः पादार्घगुणहीनौ मध्यमावरौ ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ataḥ pādārghaguṇahīnau madhyamāvarau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Such as are possessed of one-half or one-quarter of the above qualifications come under middle and low ranks.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषां जनपदभिजनमवग्रहं चाप्ततः परीक्षेत, समानविद्येभ्यः शिल्पं शास्त्रचक्षुष्मत्तां च, कर्मारम्भेषु प्रज्ञां धारयिष्णुतां दाक्ष्यं च, कथायोगेषु वाग्मित्वं प्रागल्भ्यं प्रतिभानवत्त्वं च, संवासिभ्यः शीलबलारोग्यसत्त्वयोगमस्तम्भमचापलं च, प्रत्यक्षतः सम्प्रियत्वमवैरत्वं च ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ janapadabhijanam avagrahaṃ cāptataḥ parīkṣeta, samānavidyebhyaḥ śilpaṃ śāstracakṣuṣmattāṃ ca, karmārambheṣu prajñāṃ dhārayiṣṇutāṃ dākṣyaṃ ca, kathāyogeṣu vāgmitvaṃ prāgalbhyaṃ pratibhānavattvaṃ ca, saṃvāsibhyaḥ śīlabalārogyasattvayogam astambham acāpalaṃ ca, pratyakṣataḥ sampriyatvam avairatvaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of these qualifications, native birth and influential position shall be ascertained from reliable persons; educational qualifications (śilpa) from professors of equal learning; theoretical and practical knowledge, foresight, retentive memory, and affability shall be tested from successful, application in works; eloquence, skillfulness and flashing intelligence from power shown in narrating stories (kathāyogeṣu, i.e., in conversation); endurance, enthusiasm, and bravery in troubles; purity of life, friendly disposition, and loyal devotion by frequent association; conduct, strength, health, dignity, and freedom from indolence and ficklemindedness shall be ascertained from their intimate friends; and affectionate and philanthropic nature by personal experience.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षपरोक्षानुमेया हि राजवृत्तिः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣaparokṣānumeyā hi rājavṛttiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The works of a king may be visible, invisible (parokṣa) and inferential.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वयं द्र्ष्टं प्रत्यक्षम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svayaṃ drṣṭaṃ pratyakṣam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which he sees is visible;</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परोपदिष्टं परोक्षम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paropadiṣṭaṃ parokṣam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and that which he is taught by another is invisible;</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्मसु कृतेनाकृतावेक्षणमनुमेयम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karmasu kṛtenākṛtāvekṣaṇam anumeyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and inference of the nature of what is not accomplished from what is accomplished is inferential.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यौगपद्यात्तु कर्मणामनेकत्वादनेकस्थत्वाच्च देशकालात्ययो मा भूदिति परोक्षममात्यैः कारयेत् ।<br>इत्यमात्यकर्म ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaugapadyāt tu karmaṇām anekatvād anekasthatvāc ca deśakālātyayo mā bhūd iti parokṣam amātyaiḥ kārayet |<br>ity amātyakarma ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As works do not happen to be simultaneous, are various in form, and pertain to distant and different localities, the king shall, in view of being abreast of time and place, depute his ministers to carry them out. Such is the work of ministers.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुरोहितमुदितोदितकुलशीलं सअङ्गे वेदे दैवे निमित्ते दण्डनीत्यां चाभिविनीतमापदां दैवमानुषीणामथर्वभिरुपायैश्च प्रतिकर्तारं कुर्वीत ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">purohitam uditoditakulaśīlaṃ sa-aṅge vede daive nimitte daṇḍanītyāṃ cābhivinītam āpadāṃ daivamānuṣīṇām atharvabhir upāyaiś ca pratikartāraṃ kurvīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Him whose family and character are highly spoken of, who is well educated in the Vedas and the six Aṅgas, is skillful in reading portents providential or accidental, is well versed in the science of government, and who is obedient and who can prevent calamities providential or human by performing such expiatory rites as are prescribed in the Atharvaveda, the king shall employ as high priest.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तमाचार्यं शिष्यः पितरं पुत्रो भृत्यः स्वामिनमिव चानुवर्तेत ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tam ācāryaṃ śiṣyaḥ pitaraṃ putro bhṛtyaḥ svāminam iva cānuvarteta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As a student his teacher, a son his father, and a servant his master, the king shall follow him.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणेनैधितं क्षत्रं मन्त्रिमन्त्राभिमन्त्रितम् ।<br>जयत्यजितमत्यन्तं शास्त्रानुगमशस्त्रितम् ।<br>ए ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇenaidhitaṃ kṣatraṃ mantrimantrābhimantritam |<br>jayaty ajitam atyantaṃ śāstrānugamaśastritam |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That Kṣatriya breed which is brought up by Brahmans, is charmed with the counsels of good councillors, and which faithfully follows the precepts of the Śāstras becomes invincible and attains success though unaided with weapons.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-8.html"><span>Before</span> (1.8)</a>
+<a rel="next" href="1-10.html"><span>After</span> (1.10)</a>
+</nav>
 </article>
 </main>
 </body>

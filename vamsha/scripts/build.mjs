@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bhagavata } from "./bhagavata.mjs";
-import { asBooks, BOOKS, DOORS, LIBRARY, SHELF, shelves } from "./book.mjs";
+import { asBooks, BOOKS, LIBRARY, SHELF, shelves } from "./book.mjs";
 import { booksCredits, picturesCredits } from "./credits.mjs";
 import { gita, gitaRows, gitaVerses } from "./gita.mjs";
 import { harivamsha } from "./harivamsha.mjs";
@@ -32,7 +32,7 @@ import { peopleCount, peopleErrors, peopleRows, personPages, treesHTML, whoJSON 
 import { ramayana } from "./ramayana.mjs";
 import { esc, inEnglish, num, workPages, workRows } from "./reader.mjs";
 import { rigveda } from "./rigveda.mjs";
-import { allTexts, texts } from "./texts.mjs";
+import { allTexts, booksList, texts } from "./texts.mjs";
 import { upanisads } from "./upanisad.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -173,7 +173,7 @@ ${pagesFor.map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`).join("\n")}
 /* ---- The pages written by hand ----------------------------------------------------- */
 
 const generated = {
-    "index.html": { shelf: LIBRARY ? SHELF : [], library: LIBRARY ? shelves(esc) : DOORS(esc) },
+    "index.html": { shelf: LIBRARY ? SHELF : [], library: LIBRARY ? shelves(esc) : booksList("index.html").split("\n") },
     "family-trees.html": { trees: treesHTML() },
     "attributions.html": { books: booksCredits(works), pictures: picturesCredits() },
 };

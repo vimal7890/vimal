@@ -1,114 +1,465 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 3.11 · Indic Library</title>
+<title>Arthaśāstra 3.11: (3.11) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 3, chapter 11: 50 sūtras in Sanskrit and transliteration, with an English translation. It begins: sapādapaṇā dharmyā māsavṛddhiḥ paṇaśatasya, pañcapaṇā vyāvahārikī, daśapaṇā….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 3, chapter 11: (3.11). 50 sūtras in Sanskrit and transliteration, with an English translation. “An interest of a paṇa and a quarter per month per cent is just. Five paṇas per month per cent is commercial…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/3-11">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 3.11 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 3, chapter 11: 50 sūtras in Sanskrit and transliteration, with an English translation. It begins: sapādapaṇā dharmyā māsavṛddhiḥ paṇaśatasya, pañcapaṇā vyāvahārikī, daśapaṇā….">
+<meta property="og:title" content="Arthaśāstra 3.11: (3.11) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 3, chapter 11: (3.11). 50 sūtras in Sanskrit and transliteration, with an English translation. “An interest of a paṇa and a quarter per month per cent is just. Five paṇas per month per cent is commercial…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/3-11">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3-10.html">
+<link rel="next" href="3-12.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">3.11</span> <span class="ref-sa" lang="sa">३.११</span></h1>
-<p class="ch-sub">Book 3, chapter 11: 50 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="3.11">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ३, अध्यायः ११</p>
+<p class="over">Book 3, chapter 11</p>
+<h1>(3.11)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">3.11.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सपादपणा धर्म्या मासवृद्धिः पणशतस्य, पञ्चपणा व्यावहारिकी, दशपणा कान्तारगाणाम्, विंशतिपणा सामुद्राणाम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sapādapaṇā dharmyā māsavṛddhiḥ paṇaśatasya, pañcapaṇā vyāvahārikī, daśapaṇā kāntāragāṇām, viṃśatipaṇā sāmudrāṇām ||</p></div><div class="bv-en" data-show="en"><p>An interest of a paṇa and a quarter per month per cent is just. Five paṇas per month per cent is commercial interest (vyāvahārikī). Ten paṇas per month per cent prevails among forests. Twenty paṇas per month per cent prevails among sea-traders (sāmudrāṇām).</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">3.11.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः परं कर्तुः कारयितुश्च पूर्वः साहसदण्डः, श्रोतृऋणामेकैकं प्रत्यर्धदण्डः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ kartuḥ kārayituś ca pūrvaḥ sāhasadaṇḍaḥ, śrotṛṛṇām ekaikaṃ pratyardhadaṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>Persons exceeding, or causing to exceed the above rate of interest shall be punished with the first amercement; and hearers of such transactions shall each pay half of the above fine.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">3.11.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजन्ययोगक्षेमावहे तु धनिकधारणिकयोश्चरित्रमवेक्षेत ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājany ayogakṣemāvahe tu dhanikadhāraṇikayoś caritram avekṣeta ||</p></div><div class="bv-en" data-show="en"><p>The nature of the transactions between creditors and debtors, on which the welfare of the kingdom depends, shall always be scrutinised.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">3.11.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धान्यवृद्धिः सस्यनिष्पत्तावुपार्धा, परं मूल्यकृता वर्धेत ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhānyavṛddhiḥ sasyaniṣpattāv upārdhā, paraṃ mūlyakṛtā vardheta ||</p></div><div class="bv-en" data-show="en"><p>Interest in grains in seasons of good harvest shall not exceed more than half when valued in money.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">3.11.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रक्षेपवृद्धिरुदयादर्धं सम्निधानसन्ना वार्षिकी देया ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakṣepavṛddhir udayād ardhaṃ samnidhānasannā vārṣikī deyā ||</p></div><div class="bv-en" data-show="en"><p>Interest on stocks (prakṣepa) shall be one-half of the profit and be regularly paid as each year expires.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">3.11.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चिरप्रवासः स्तम्भप्रविष्टो वा मूल्यद्विगुणं दद्यात् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cirapravāsaḥ stambhapraviṣṭo vā mūlyadviguṇaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If it is allowed to accumulate owing either to the intention or to the absence abroad (of the receiver or payer), the amount payable shall be equal to twice the share or principal (mūlyadviguṇaḥ).</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">3.11.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकृत्वा वृद्धिं साधयतो वर्धयतो वा, मूल्यं वा वृद्धिमारोप्य श्रावयतो बन्धचतुर्गुणो दण्डः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akṛtvā vṛddhiṃ sādhayato vardhayato vā, mūlyaṃ vā vṛddhim āropya śrāvayato bandhacaturguṇo daṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>A person claiming interest when it is not due, or representing as principal the total amount of his original principal and the interest thereon shall pay a fine of four times the amount under dispute (bandhacaturguṇaḥ).</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">3.11.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुच्छश्रावणायामभूतचतुर्गुणः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tucchaśrāvaṇāyām abhūtacaturguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>A creditor who sues for four times the amount lent by him shall pay a fine of four times the unjust amount.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">3.11.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्य त्रिभागमादाता दद्यात्, शेषं प्रदाता ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasya tribhāgam ādātā dadyāt, śeṣaṃ pradātā ||</p></div><div class="bv-en" data-show="en"><p>Of this fine, the creditor shall pay 3/4ths and the debtor 1/4th.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">3.11.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दीर्घसत्त्रव्याधिगुरुकुलोपरुद्धं बालमसारं वा नर्णमनुवर्धेत ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dīrghasattravyādhigurukuloparuddhaṃ bālam asāraṃ vā narṇam anuvardheta ||</p></div><div class="bv-en" data-show="en"><p>Interest on debts due from persons who are engaged in sacrifices taking a long time (dīrghasatra), or who are suffering from disease, or who are detained in the houses of their teachers (for learning), or who are either minors or too poor, shall not accumulate.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">3.11.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुच्यमानमृणमप्रतिगृह्णतो द्वादशपणो दण्डः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mucyamānam ṛṇam apratigṛhṇato dvādaśapaṇo daṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>A creditor refusing to receive the payment of his debt shall pay a fine of 12 paṇas.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">3.11.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कारणापदेशेन निवृत्तवृद्धिकमन्यत्र तिष्ठेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāraṇāpadeśena nivṛttavṛddhikam anyatra tiṣṭhet ||</p></div><div class="bv-en" data-show="en"><p>If the refusal is due to some (reasonable) cause, then the amount free from interest (for subsequent time) shall be kept in the safe custody of others.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">3.11.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दशवर्षोपेक्षितमृणमप्रतिग्राह्यम्, अन्यत्र बालवृद्धव्याधितव्यसनिप्रोषितदेशत्यागराज्यविभ्रमेभ्यः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daśavarṣopekṣitam ṛṇam apratigrāhyam, anyatra bālavṛddhavyādhitavyasaniproṣitadeśatyāgarājyavibhramebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>Debts neglected for ten years, except in the case of minors, aged persons, diseased persons, persons involved in calamities, or persons who are sojourning abroad or have fled the country and except in the case of disturbances in the kingdom (rājyavibhrama), shall not be received back.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">3.11.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रेतस्य पुत्राः कुसीदं दद्युः, दायादा वा रिक्थहराः, सहग्राहिणः, प्रतिभुवो वा ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pretasya putrāḥ kusīdaṃ dadyuḥ, dāyādā vā rikthaharāḥ, sahagrāhiṇaḥ, pratibhuvo vā ||</p></div><div class="bv-en" data-show="en"><p>Sons of a deceased debtor shall pay the principal with interest (kusī dam). (In the absence of sons), kinsmen claiming the share of the dead man or sureties, such as joint partners of the debt, (sahagrāhiṇaḥ pratibhuvo vā) shall pay the same.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">3.11.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न प्रातिभाव्यमन्यत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na prātibhāvyam anyat ||</p></div><div class="bv-en" data-show="en"><p>No other kind of surety is valid (na prātibhāvyam anyat);</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">3.11.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असारं बालप्रातिभाव्यम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asāraṃ bālaprātibhāvyam ||</p></div><div class="bv-en" data-show="en"><p>a minor, as surety, is inefficient (bālaprātibhāvyam asāraṃ = surety of a minor is not strong).</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">3.11.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असंख्यातदेशकालं तु पुत्राः पौत्रा दायादा वा रिक्थं हरमाणा दद्युः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asaṃkhyātadeśakālaṃ tu putrāḥ pautrā dāyādā vā rikthaṃ haramāṇā dadyuḥ ||</p></div><div class="bv-en" data-show="en"><p>A debt, the payment of which is not limited by time or place or both (asaṃkhyātadeśakālaṃ), shall be paid by the sons, grandsons or any other heirs of the dead debtor.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">3.11.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जीवितविवाहभूमिप्रातिभाव्यमसंख्यातदेशकालं तु पुत्राः पौत्रा वा वहेयुः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jīvitavivāhabhūmiprātibhāvyam asaṃkhyātadeśakālaṃ tu putrāḥ pautrā vā vaheyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Any debt, the payment of which is not limited by time or place or both and for which life, marriage, or land is pledged, shall be borne by sons or grandsons.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">3.11.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नानर्णसमवाये तु नैकं द्वौ युगपदभिवदेयाताम्, अन्यत्र प्रतिष्ठमानात् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nānarṇasamavāye tu naikaṃ dvau yugapad abhivadeyātām, anyatra pratiṣṭhamānāt ||</p></div><div class="bv-en" data-show="en"><p>Excepting the case of a debtor going abroad, no debtor shall simultaneously be sued for more than one debt by one or two creditors.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">3.11.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्रापि गृहीतानुपूर्व्या राजश्रोत्रियद्रव्यं वा पूर्वं प्रतिपादयेत् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatrāpi gṛhītānupūrvyā rājaśrotriyadravyaṃ vā pūrvaṃ pratipādayet ||</p></div><div class="bv-en" data-show="en"><p>Even in the case of a debtor going abroad, he shall pay his debts in the order in which he borrowed them or shall first pay his debts due to the king or a learned Brahman.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">3.11.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दम्पत्योः पितापुत्रयोः भ्रातृऋणां चाविभक्तानां परस्परकृतमृणमसाध्यम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dampatyoḥ pitāputrayoḥ bhrātṛṛṇāṃ cāvibhaktānāṃ parasparakṛtam ṛṇam asādhyam ||</p></div><div class="bv-en" data-show="en"><p>Debts contracted from each other by either a husband or wife, either a son or a father, or by any one among brothers of undivided interests shall be irrecoverable.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">3.11.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्राह्याः कर्मकालेषु कर्षका राजपुरुषाश्च ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agrāhyāḥ karmakāleṣu karṣakā rājapuruṣāś ca ||</p></div><div class="bv-en" data-show="en"><p>Cultivators or government servants shall not be caught hold of for debts while they are engaged in their duties (or at work).</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">3.11.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्री चाप्रतिश्राविणी पतिकृतमृणम्, अन्यत्र गोपालकार्धसीतिकेभ्यः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strī cāpratiśrāviṇī patikṛtam ṛṇam, anyatra gopālakārdhasītikebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>A wife, though she has (not) heard of the debt (pratiśrāvaṇī), shall not be caught hold of for the debt contracted by her husband, excepting in the case of herdsmen and joint cultivators (gopālakārdhasītikebhyaḥ).</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">3.11.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पतिस्तु ग्राह्यः स्त्रीकृतमृणम्, अप्रतिविधाय प्रोषित इति ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">patis tu grāhyaḥ strīkṛtam ṛṇam, apratividhāya proṣita iti ||</p></div><div class="bv-en" data-show="en"><p>But a husband may be caught for the debt contracted by his wife.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">3.11.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्प्रतिपत्तावुत्तमः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sampratipattāv uttamaḥ ||</p></div><div class="bv-en" data-show="en"><p>If it is admitted that a man fled the country without providing for the debt contracted by his wife, the highest amercement shall be meted out;</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">3.11.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्मप्रतिपत्तौ तु साक्षिणः प्रमाणं प्रात्ययिकाः शुचयो अनुमता वा त्रयो अवरार्ध्याः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asmapratipattau tu sākṣiṇaḥ pramāṇaṃ prātyayikāḥ śucayo anumatā vā trayo avarārdhyāḥ ||</p></div><div class="bv-en" data-show="en"><p>if not admitted, witnesses shall be depended upon. It is obligatory to produce three witnesses who are reliable, honest and respected. At least two witnesses acceptable to the parties are necessary;</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">3.11.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पक्षानुमतौ वा द्वौ, ऋणं प्रति न त्वेवैकः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pakṣānumatau vā dvau, ṛṇaṃ prati na tv evaikaḥ ||</p></div><div class="bv-en" data-show="en"><p>never one witness in the case of debts.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">3.11.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धाः स्यालसहायान्वर्थिधनिकधारणिकवैरिन्यङ्गधृतदण्डाः, पूर्वे चाव्यवहार्याः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhāḥ syālasahāyānvarthidhanikadhāraṇikavairinyaṅgadhṛtadaṇḍāḥ, pūrve cāvyavahāryāḥ ||</p></div><div class="bv-en" data-show="en"><p>Wife’s brothers, copartners, prisoners (ābaddha), creditors, debtors, enemies, maintained persons, or persons once punished by the Government shall not be taken as witnesses. Likewise persons legally unfit to carry on transactions,</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">3.11.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजश्रोत्रियग्रामभृतककुष्ठिव्रणिनः पतितचण्डालकुत्सितकर्माणो अन्धबधिरमूकाहंवादिनः स्त्रीराजपुरुषाश्च, अन्यत्र स्ववर्गेभ्यः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājaśrotriyagrāmabhṛtakakuṣṭhivraṇinaḥ patitacaṇḍālakutsitakarmāṇo andhabadhiramūkāhaṃvādinaḥ strīrājapuruṣāś ca, anyatra svavargebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>the king, persons learned in the Vedas, persons depending for their maintenance on villages (grāmabhṛtaka), lepers, persons suffering from bodily eruptions, outcast persons, persons of mean avocation, the blind, the deaf, the dumb, egotistic persons, females, or government servants shall not be taken as witnesses excepting in the case of transactions in one’s own community.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">3.11.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पारुष्यस्तेयसंग्रहणेषु तु वैरिस्यालसहायवर्जाः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāruṣyasteyasaṃgrahaṇeṣu tu vairisyālasahāyavarjāḥ ||</p></div><div class="bv-en" data-show="en"><p>In dispute concerning assault, theft, or abduction, persons other than wife’s brothers, enemies, and co-partners, can be witnesses.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">3.11.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रहस्यव्यवहारेष्वेका स्त्री पुरुष उपश्रोता उपद्रष्टा वा साक्षी स्याद्राजतापसवर्जम् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rahasyavyavahāreṣv ekā strī puruṣa upaśrotā upadraṣṭā vā sākṣī syād rājatāpasavarjam ||</p></div><div class="bv-en" data-show="en"><p>In secret dealings, a single woman or a single man who has stealthily heard or seen them can be a witness, with the exception of the king or an ascetic.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">3.11.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वामिनो भृत्यानामृत्विगाचार्याः शिष्याणां मातापितरौ पुत्राणां चानिग्रहेण साक्ष्यं कुर्युः, तेसामितरे वा ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svāmino bhṛtyānām ṛtvigācāryāḥ śiṣyāṇāṃ mātāpitarau putrāṇāṃ cānigraheṇa sākṣyaṃ kuryuḥ, tesām itare vā ||</p></div><div class="bv-en" data-show="en"><p>On the side of prosecution masters against servants, priests or teachers against their disciples, and parents against their sons can be witnesses (nigrahaṇasākṣyam kuryuḥ); Persons other than these may also be witnesses in criminal cases.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">3.11.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परस्पराभियोगे चैषामुत्तमाः परोक्ता दशबन्धं दद्युः, अवराः पञ्चबन्धम् ।<br>इति साक्ष्यधिकारः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parasparābhiyoge caiṣām uttamāḥ paroktā daśabandhaṃ dadyuḥ, avarāḥ pañcabandham |<br>iti sākṣyadhikāraḥ ||</p></div><div class="bv-en" data-show="en"><p>If the above persons (masters and servants, etc.) sue each other (parasparābhiyoge), they shall be punished with the highest amercement. Creditors guilty of parokta shall pay a fine of 10 times the amount (daśabandha) but if incapable to pay so much, they shall at least pay five times the amount sued for (pañcabandham);</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">3.11.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणोदकुम्भाग्निसकाशे साक्षिणः परिगृह्णीयात् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇodakumbhāgnisakāśe sākṣiṇaḥ parigṛhṇīyāt ||</p></div><div class="bv-en" data-show="en"><p>thus the section on witnesses is dealt with. Witness shall be taken before Brahmans, vessels of water and fire.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">3.11.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र ब्राह्मणं ब्रूयात् &quot;सत्यं ब्रूहि&quot; इति ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra brāhmaṇaṃ brūyāt &quot;satyaṃ brūhi&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>A Brahman witness shall be told ‘Tell the truth’;</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">3.11.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजन्यं वैश्यं वा &quot;मा तवेष्टापूर्तफलम्, कपालहस्तः शत्रुकुलं भिक्षार्थी गच्छेः&quot; इति ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājanyaṃ vaiśyaṃ vā &quot;mā taveṣṭāpūrtaphalam, kapālahastaḥ śatrukulaṃ bhikṣārthī gaccheḥ&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>a Kṣatriya or a Vaiśya witness shall be told thus:—‘If thou utterest falsehood, thou, do not attain the fruit of thy sacrificial and charitable deeds; but having broken the array of thy enemies in war, thou, do go a beggar with a skull in thy hand.’</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">3.11.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूद्रं &quot;जन्ममरणान्तरे यद्वः पुण्यफलं तद्राजानं गच्छेद्, राज्ञश्च किल्बिषं युष्मानन्यथावादे, दण्डश्चानुबद्धः, पश्चादपि ज्ञायेत यथादृष्टश्रुतम्, एकमन्त्राः सत्यमुपहरत&quot; इति ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūdraṃ &quot;janmamaraṇāntare yad vaḥ puṇyaphalaṃ tad rājānaṃ gacched, rājñaś ca kilbiṣaṃ yuṣmān anyathāvāde, daṇḍaś cānubaddhaḥ, paścād api jñāyeta yathādṛṣṭaśrutam, ekamantrāḥ satyam upaharata&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>A Śūdra witness thus:—‘Whatever thy merits are, in thy former birth or after thy death, shall they go to the king and whatever sins the king may have committed, shall they go to thee, if thou utterest falsehood; fines also shall be levied on thee, for facts as they have been heard or seen will certainly be subsequently revealed.’</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">3.11.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुपहरतां सप्तरात्रादूर्ध्वं द्वादशपणो दण्डः, त्रिपक्षादूर्ध्वमभियोगं दद्युः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anupaharatāṃ saptarātrād ūrdhvaṃ dvādaśapaṇo daṇḍaḥ, tripakṣād ūrdhvam abhiyogaṃ dadyuḥ ||</p></div><div class="bv-en" data-show="en"><p>If in the course of seven nights, witnesses are found to have unanimously made a false concert among themselves, a fine of 12 paṇas shall be levied. If they are thus found in the course of three fortnights, they shall pay the amount sued for (abhiyogaṃ dadyuḥ).</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">3.11.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साक्षिभेदे यतो बहवः शुचयो अनुमता वा ततो नियच्छेयुः, मध्यं वा गृह्णीयुः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sākṣibhede yato bahavaḥ śucayo anumatā vā tato niyaccheyuḥ, madhyaṃ vā gṛhṇīyuḥ ||</p></div><div class="bv-en" data-show="en"><p>If witnesses differ, judgment may be given in accordance with the statements of a majority of pure and respectable witnesses; or the mean of their statements may be followed;</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">3.11.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्वा द्रव्यं राजा हरेत् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad vā dravyaṃ rājā haret ||</p></div><div class="bv-en" data-show="en"><p>or the amount under dispute may be taken by the king.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">3.11.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साक्षिणश्चेदभियोगादूनं ब्रूयुरतिरिक्तस्याभियोक्ता बन्धं दद्यात् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sākṣiṇaś ced abhiyogād ūnaṃ brūyur atiriktasyābhiyoktā bandhaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If witnesses give testimony for a less amount, the plaintiff shall pay a fine proportional to the increased amount;</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">3.11.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतिरिक्तं वा ब्रूयुस्तदतिरिक्तं राजा हरेत् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atiriktaṃ vā brūyus tadatiriktaṃ rājā haret ||</p></div><div class="bv-en" data-show="en"><p>if they attest to a greater amount, the excess shall go to the king.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">3.11.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बालिश्यादभियोक्तुर्वा दुह्श्रुतं दुर्लिखितं प्रेताभिनिवेशं वा समीक्ष्य साक्षिप्रत्ययमेव स्यात् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bāliśyād abhiyoktur vā duhśrutaṃ durlikhitaṃ pretābhiniveśaṃ vā samīkṣya sākṣipratyayam eva syāt ||</p></div><div class="bv-en" data-show="en"><p>In cases where the plaintiff proves himself stupid, or where bad hearing (on the part of witnesses at the time of the transaction) or bad writing is the cause of difficulty, or where the debtor is dead, the evidence of witnesses alone shall be depended on (sākṣipratyayam eva syāt).</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">3.11.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;साक्षिबालिष्येष्वेव पृथगनुयोगे देशकालकार्याणां पूर्वमध्यमोत्तमा दण्डाः&quot; इत्यौशनसाः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;sākṣibāliṣyeṣv eva pṛthaganuyoge deśakālakāryāṇāṃ pūrvamadhyamottamā daṇḍāḥ&quot; ity auśanasāḥ ||</p></div><div class="bv-en" data-show="en"><p>“Only,” say the followers of Uśanas, “in those cases where witnesses prove themselves to have been stupid or senseless and where the investigation of the place, time or nature of the transaction is of no avail, the three amercements shall be levied.”</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">3.11.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;कूटसाक्षिणो यमर्थमभूतं कुर्युर्भूतं वा नाशयेयुस्तद्दशगुणं दण्डं दद्युः&quot; इति मानवाः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;kūṭasākṣiṇo yam artham abhūtaṃ kuryur bhūtaṃ vā nāśayeyus tad daśaguṇaṃ daṇḍaṃ dadyuḥ&quot; iti mānavāḥ ||</p></div><div class="bv-en" data-show="en"><p>“False witnesses,” say the followers of Manu, “shall be fined ten times the amount which, no matter whether it is true or false, they cause to be lost.”</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">3.11.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;बालिश्याद्वा विसंवादयतां चित्रो घातः&quot; इति बार्हस्पत्याः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;bāliśyād vā visaṃvādayatāṃ citro ghātaḥ&quot; iti bārhaspatyāḥ ||</p></div><div class="bv-en" data-show="en"><p>“If,” say the followers of Bṛhaspati, “owing to their having been stupid, they render a case suspicious, they shall be tortured to death.”</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">3.11.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>“No” says Kauṭilya:</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">3.11.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ध्रुवं हि साक्षिभिः श्रोतव्यम् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhruvaṃ hi sākṣibhiḥ śrotavyam ||</p></div><div class="bv-en" data-show="en"><p>It is the truth that witnesses have to hear (when they are called to attest to any transaction);</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">3.11.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अशृण्वतां चतुर्विंशतिपणो दण्डः, ततो अर्धमब्रुवाणानाम् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśṛṇvatāṃ caturviṃśatipaṇo daṇḍaḥ, tato ardham abruvāṇānām ||</p></div><div class="bv-en" data-show="en"><p>if they have not minded it, they shall be fined 24 paṇas; if they have attested to a false case (without scrutinising), they shall be fined half of the above fine.</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">3.11.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशकालाविदूरस्थान्साक्षिणः प्रतिपादयेत् ।<br>दूरस्थानप्रसारान्वा स्वामिवाक्येन साधयेत् ।<br>ए ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśakālāvidūrasthān sākṣiṇaḥ pratipādayet |<br>dūrasthān aprasārān vā svāmivākyena sādhayet |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Parties shall themselves produce witnesses who are not far removed either by time or place; witnesses who are very far removed either by time or place; witnesses who are very far, or who will not, stir out, shall be made to present themselves by the order of the judges.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सपादपणा धर्म्या मासवृद्धिः पणशतस्य, पञ्चपणा व्यावहारिकी, दशपणा कान्तारगाणाम्, विंशतिपणा सामुद्राणाम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sapādapaṇā dharmyā māsavṛddhiḥ paṇaśatasya, pañcapaṇā vyāvahārikī, daśapaṇā kāntāragāṇām, viṃśatipaṇā sāmudrāṇām ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3-10.html">← 3.10</a><a class="next" rel="next" href="3-12.html">3.12 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>An interest of a paṇa and a quarter per month per cent is just. Five paṇas per month per cent is commercial interest (vyāvahārikī). Ten paṇas per month per cent prevails among forests. Twenty paṇas per month per cent prevails among sea-traders (sāmudrāṇām).</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः परं कर्तुः कारयितुश्च पूर्वः साहसदण्डः, श्रोतृऋणामेकैकं प्रत्यर्धदण्डः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ kartuḥ kārayituś ca pūrvaḥ sāhasadaṇḍaḥ, śrotṛṛṇām ekaikaṃ pratyardhadaṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Persons exceeding, or causing to exceed the above rate of interest shall be punished with the first amercement; and hearers of such transactions shall each pay half of the above fine.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजन्ययोगक्षेमावहे तु धनिकधारणिकयोश्चरित्रमवेक्षेत ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājany ayogakṣemāvahe tu dhanikadhāraṇikayoś caritram avekṣeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The nature of the transactions between creditors and debtors, on which the welfare of the kingdom depends, shall always be scrutinised.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धान्यवृद्धिः सस्यनिष्पत्तावुपार्धा, परं मूल्यकृता वर्धेत ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhānyavṛddhiḥ sasyaniṣpattāv upārdhā, paraṃ mūlyakṛtā vardheta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Interest in grains in seasons of good harvest shall not exceed more than half when valued in money.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रक्षेपवृद्धिरुदयादर्धं सम्निधानसन्ना वार्षिकी देया ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakṣepavṛddhir udayād ardhaṃ samnidhānasannā vārṣikī deyā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Interest on stocks (prakṣepa) shall be one-half of the profit and be regularly paid as each year expires.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चिरप्रवासः स्तम्भप्रविष्टो वा मूल्यद्विगुणं दद्यात् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cirapravāsaḥ stambhapraviṣṭo vā mūlyadviguṇaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it is allowed to accumulate owing either to the intention or to the absence abroad (of the receiver or payer), the amount payable shall be equal to twice the share or principal (mūlyadviguṇaḥ).</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकृत्वा वृद्धिं साधयतो वर्धयतो वा, मूल्यं वा वृद्धिमारोप्य श्रावयतो बन्धचतुर्गुणो दण्डः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akṛtvā vṛddhiṃ sādhayato vardhayato vā, mūlyaṃ vā vṛddhim āropya śrāvayato bandhacaturguṇo daṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A person claiming interest when it is not due, or representing as principal the total amount of his original principal and the interest thereon shall pay a fine of four times the amount under dispute (bandhacaturguṇaḥ).</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुच्छश्रावणायामभूतचतुर्गुणः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tucchaśrāvaṇāyām abhūtacaturguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A creditor who sues for four times the amount lent by him shall pay a fine of four times the unjust amount.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्य त्रिभागमादाता दद्यात्, शेषं प्रदाता ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasya tribhāgam ādātā dadyāt, śeṣaṃ pradātā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of this fine, the creditor shall pay 3/4ths and the debtor 1/4th.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दीर्घसत्त्रव्याधिगुरुकुलोपरुद्धं बालमसारं वा नर्णमनुवर्धेत ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dīrghasattravyādhigurukuloparuddhaṃ bālam asāraṃ vā narṇam anuvardheta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Interest on debts due from persons who are engaged in sacrifices taking a long time (dīrghasatra), or who are suffering from disease, or who are detained in the houses of their teachers (for learning), or who are either minors or too poor, shall not accumulate.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुच्यमानमृणमप्रतिगृह्णतो द्वादशपणो दण्डः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mucyamānam ṛṇam apratigṛhṇato dvādaśapaṇo daṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A creditor refusing to receive the payment of his debt shall pay a fine of 12 paṇas.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कारणापदेशेन निवृत्तवृद्धिकमन्यत्र तिष्ठेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāraṇāpadeśena nivṛttavṛddhikam anyatra tiṣṭhet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the refusal is due to some (reasonable) cause, then the amount free from interest (for subsequent time) shall be kept in the safe custody of others.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दशवर्षोपेक्षितमृणमप्रतिग्राह्यम्, अन्यत्र बालवृद्धव्याधितव्यसनिप्रोषितदेशत्यागराज्यविभ्रमेभ्यः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daśavarṣopekṣitam ṛṇam apratigrāhyam, anyatra bālavṛddhavyādhitavyasaniproṣitadeśatyāgarājyavibhramebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Debts neglected for ten years, except in the case of minors, aged persons, diseased persons, persons involved in calamities, or persons who are sojourning abroad or have fled the country and except in the case of disturbances in the kingdom (rājyavibhrama), shall not be received back.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रेतस्य पुत्राः कुसीदं दद्युः, दायादा वा रिक्थहराः, सहग्राहिणः, प्रतिभुवो वा ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pretasya putrāḥ kusīdaṃ dadyuḥ, dāyādā vā rikthaharāḥ, sahagrāhiṇaḥ, pratibhuvo vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sons of a deceased debtor shall pay the principal with interest (kusī dam). (In the absence of sons), kinsmen claiming the share of the dead man or sureties, such as joint partners of the debt, (sahagrāhiṇaḥ pratibhuvo vā) shall pay the same.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न प्रातिभाव्यमन्यत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na prātibhāvyam anyat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No other kind of surety is valid (na prātibhāvyam anyat);</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असारं बालप्रातिभाव्यम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asāraṃ bālaprātibhāvyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a minor, as surety, is inefficient (bālaprātibhāvyam asāraṃ = surety of a minor is not strong).</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असंख्यातदेशकालं तु पुत्राः पौत्रा दायादा वा रिक्थं हरमाणा दद्युः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asaṃkhyātadeśakālaṃ tu putrāḥ pautrā dāyādā vā rikthaṃ haramāṇā dadyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A debt, the payment of which is not limited by time or place or both (asaṃkhyātadeśakālaṃ), shall be paid by the sons, grandsons or any other heirs of the dead debtor.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जीवितविवाहभूमिप्रातिभाव्यमसंख्यातदेशकालं तु पुत्राः पौत्रा वा वहेयुः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jīvitavivāhabhūmiprātibhāvyam asaṃkhyātadeśakālaṃ tu putrāḥ pautrā vā vaheyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Any debt, the payment of which is not limited by time or place or both and for which life, marriage, or land is pledged, shall be borne by sons or grandsons.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नानर्णसमवाये तु नैकं द्वौ युगपदभिवदेयाताम्, अन्यत्र प्रतिष्ठमानात् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nānarṇasamavāye tu naikaṃ dvau yugapad abhivadeyātām, anyatra pratiṣṭhamānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Excepting the case of a debtor going abroad, no debtor shall simultaneously be sued for more than one debt by one or two creditors.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्रापि गृहीतानुपूर्व्या राजश्रोत्रियद्रव्यं वा पूर्वं प्रतिपादयेत् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatrāpi gṛhītānupūrvyā rājaśrotriyadravyaṃ vā pūrvaṃ pratipādayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even in the case of a debtor going abroad, he shall pay his debts in the order in which he borrowed them or shall first pay his debts due to the king or a learned Brahman.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दम्पत्योः पितापुत्रयोः भ्रातृऋणां चाविभक्तानां परस्परकृतमृणमसाध्यम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dampatyoḥ pitāputrayoḥ bhrātṛṛṇāṃ cāvibhaktānāṃ parasparakṛtam ṛṇam asādhyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Debts contracted from each other by either a husband or wife, either a son or a father, or by any one among brothers of undivided interests shall be irrecoverable.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्राह्याः कर्मकालेषु कर्षका राजपुरुषाश्च ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agrāhyāḥ karmakāleṣu karṣakā rājapuruṣāś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Cultivators or government servants shall not be caught hold of for debts while they are engaged in their duties (or at work).</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्री चाप्रतिश्राविणी पतिकृतमृणम्, अन्यत्र गोपालकार्धसीतिकेभ्यः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strī cāpratiśrāviṇī patikṛtam ṛṇam, anyatra gopālakārdhasītikebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A wife, though she has (not) heard of the debt (pratiśrāvaṇī), shall not be caught hold of for the debt contracted by her husband, excepting in the case of herdsmen and joint cultivators (gopālakārdhasītikebhyaḥ).</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पतिस्तु ग्राह्यः स्त्रीकृतमृणम्, अप्रतिविधाय प्रोषित इति ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">patis tu grāhyaḥ strīkṛtam ṛṇam, apratividhāya proṣita iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But a husband may be caught for the debt contracted by his wife.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्प्रतिपत्तावुत्तमः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sampratipattāv uttamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it is admitted that a man fled the country without providing for the debt contracted by his wife, the highest amercement shall be meted out;</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्मप्रतिपत्तौ तु साक्षिणः प्रमाणं प्रात्ययिकाः शुचयो अनुमता वा त्रयो अवरार्ध्याः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asmapratipattau tu sākṣiṇaḥ pramāṇaṃ prātyayikāḥ śucayo anumatā vā trayo avarārdhyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>if not admitted, witnesses shall be depended upon. It is obligatory to produce three witnesses who are reliable, honest and respected. At least two witnesses acceptable to the parties are necessary;</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पक्षानुमतौ वा द्वौ, ऋणं प्रति न त्वेवैकः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pakṣānumatau vā dvau, ṛṇaṃ prati na tv evaikaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>never one witness in the case of debts.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धाः स्यालसहायान्वर्थिधनिकधारणिकवैरिन्यङ्गधृतदण्डाः, पूर्वे चाव्यवहार्याः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhāḥ syālasahāyānvarthidhanikadhāraṇikavairinyaṅgadhṛtadaṇḍāḥ, pūrve cāvyavahāryāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Wife’s brothers, copartners, prisoners (ābaddha), creditors, debtors, enemies, maintained persons, or persons once punished by the Government shall not be taken as witnesses. Likewise persons legally unfit to carry on transactions,</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजश्रोत्रियग्रामभृतककुष्ठिव्रणिनः पतितचण्डालकुत्सितकर्माणो अन्धबधिरमूकाहंवादिनः स्त्रीराजपुरुषाश्च, अन्यत्र स्ववर्गेभ्यः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājaśrotriyagrāmabhṛtakakuṣṭhivraṇinaḥ patitacaṇḍālakutsitakarmāṇo andhabadhiramūkāhaṃvādinaḥ strīrājapuruṣāś ca, anyatra svavargebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the king, persons learned in the Vedas, persons depending for their maintenance on villages (grāmabhṛtaka), lepers, persons suffering from bodily eruptions, outcast persons, persons of mean avocation, the blind, the deaf, the dumb, egotistic persons, females, or government servants shall not be taken as witnesses excepting in the case of transactions in one’s own community.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पारुष्यस्तेयसंग्रहणेषु तु वैरिस्यालसहायवर्जाः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāruṣyasteyasaṃgrahaṇeṣu tu vairisyālasahāyavarjāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In dispute concerning assault, theft, or abduction, persons other than wife’s brothers, enemies, and co-partners, can be witnesses.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रहस्यव्यवहारेष्वेका स्त्री पुरुष उपश्रोता उपद्रष्टा वा साक्षी स्याद्राजतापसवर्जम् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rahasyavyavahāreṣv ekā strī puruṣa upaśrotā upadraṣṭā vā sākṣī syād rājatāpasavarjam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In secret dealings, a single woman or a single man who has stealthily heard or seen them can be a witness, with the exception of the king or an ascetic.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वामिनो भृत्यानामृत्विगाचार्याः शिष्याणां मातापितरौ पुत्राणां चानिग्रहेण साक्ष्यं कुर्युः, तेसामितरे वा ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svāmino bhṛtyānām ṛtvigācāryāḥ śiṣyāṇāṃ mātāpitarau putrāṇāṃ cānigraheṇa sākṣyaṃ kuryuḥ, tesām itare vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On the side of prosecution masters against servants, priests or teachers against their disciples, and parents against their sons can be witnesses (nigrahaṇasākṣyam kuryuḥ); Persons other than these may also be witnesses in criminal cases.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परस्पराभियोगे चैषामुत्तमाः परोक्ता दशबन्धं दद्युः, अवराः पञ्चबन्धम् ।<br>इति साक्ष्यधिकारः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parasparābhiyoge caiṣām uttamāḥ paroktā daśabandhaṃ dadyuḥ, avarāḥ pañcabandham |<br>iti sākṣyadhikāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the above persons (masters and servants, etc.) sue each other (parasparābhiyoge), they shall be punished with the highest amercement. Creditors guilty of parokta shall pay a fine of 10 times the amount (daśabandha) but if incapable to pay so much, they shall at least pay five times the amount sued for (pañcabandham);</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणोदकुम्भाग्निसकाशे साक्षिणः परिगृह्णीयात् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇodakumbhāgnisakāśe sākṣiṇaḥ parigṛhṇīyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>thus the section on witnesses is dealt with. Witness shall be taken before Brahmans, vessels of water and fire.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र ब्राह्मणं ब्रूयात् &quot;सत्यं ब्रूहि&quot; इति ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra brāhmaṇaṃ brūyāt &quot;satyaṃ brūhi&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Brahman witness shall be told ‘Tell the truth’;</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजन्यं वैश्यं वा &quot;मा तवेष्टापूर्तफलम्, कपालहस्तः शत्रुकुलं भिक्षार्थी गच्छेः&quot; इति ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājanyaṃ vaiśyaṃ vā &quot;mā taveṣṭāpūrtaphalam, kapālahastaḥ śatrukulaṃ bhikṣārthī gaccheḥ&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a Kṣatriya or a Vaiśya witness shall be told thus:—‘If thou utterest falsehood, thou, do not attain the fruit of thy sacrificial and charitable deeds; but having broken the array of thy enemies in war, thou, do go a beggar with a skull in thy hand.’</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूद्रं &quot;जन्ममरणान्तरे यद्वः पुण्यफलं तद्राजानं गच्छेद्, राज्ञश्च किल्बिषं युष्मानन्यथावादे, दण्डश्चानुबद्धः, पश्चादपि ज्ञायेत यथादृष्टश्रुतम्, एकमन्त्राः सत्यमुपहरत&quot; इति ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūdraṃ &quot;janmamaraṇāntare yad vaḥ puṇyaphalaṃ tad rājānaṃ gacched, rājñaś ca kilbiṣaṃ yuṣmān anyathāvāde, daṇḍaś cānubaddhaḥ, paścād api jñāyeta yathādṛṣṭaśrutam, ekamantrāḥ satyam upaharata&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Śūdra witness thus:—‘Whatever thy merits are, in thy former birth or after thy death, shall they go to the king and whatever sins the king may have committed, shall they go to thee, if thou utterest falsehood; fines also shall be levied on thee, for facts as they have been heard or seen will certainly be subsequently revealed.’</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुपहरतां सप्तरात्रादूर्ध्वं द्वादशपणो दण्डः, त्रिपक्षादूर्ध्वमभियोगं दद्युः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anupaharatāṃ saptarātrād ūrdhvaṃ dvādaśapaṇo daṇḍaḥ, tripakṣād ūrdhvam abhiyogaṃ dadyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If in the course of seven nights, witnesses are found to have unanimously made a false concert among themselves, a fine of 12 paṇas shall be levied. If they are thus found in the course of three fortnights, they shall pay the amount sued for (abhiyogaṃ dadyuḥ).</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साक्षिभेदे यतो बहवः शुचयो अनुमता वा ततो नियच्छेयुः, मध्यं वा गृह्णीयुः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sākṣibhede yato bahavaḥ śucayo anumatā vā tato niyaccheyuḥ, madhyaṃ vā gṛhṇīyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If witnesses differ, judgment may be given in accordance with the statements of a majority of pure and respectable witnesses; or the mean of their statements may be followed;</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्वा द्रव्यं राजा हरेत् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad vā dravyaṃ rājā haret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or the amount under dispute may be taken by the king.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साक्षिणश्चेदभियोगादूनं ब्रूयुरतिरिक्तस्याभियोक्ता बन्धं दद्यात् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sākṣiṇaś ced abhiyogād ūnaṃ brūyur atiriktasyābhiyoktā bandhaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If witnesses give testimony for a less amount, the plaintiff shall pay a fine proportional to the increased amount;</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतिरिक्तं वा ब्रूयुस्तदतिरिक्तं राजा हरेत् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atiriktaṃ vā brūyus tadatiriktaṃ rājā haret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>if they attest to a greater amount, the excess shall go to the king.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बालिश्यादभियोक्तुर्वा दुह्श्रुतं दुर्लिखितं प्रेताभिनिवेशं वा समीक्ष्य साक्षिप्रत्ययमेव स्यात् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bāliśyād abhiyoktur vā duhśrutaṃ durlikhitaṃ pretābhiniveśaṃ vā samīkṣya sākṣipratyayam eva syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In cases where the plaintiff proves himself stupid, or where bad hearing (on the part of witnesses at the time of the transaction) or bad writing is the cause of difficulty, or where the debtor is dead, the evidence of witnesses alone shall be depended on (sākṣipratyayam eva syāt).</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">&quot;साक्षिबालिष्येष्वेव पृथगनुयोगे देशकालकार्याणां पूर्वमध्यमोत्तमा दण्डाः&quot; इत्यौशनसाः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">&quot;sākṣibāliṣyeṣv eva pṛthaganuyoge deśakālakāryāṇāṃ pūrvamadhyamottamā daṇḍāḥ&quot; ity auśanasāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Only,” say the followers of Uśanas, “in those cases where witnesses prove themselves to have been stupid or senseless and where the investigation of the place, time or nature of the transaction is of no avail, the three amercements shall be levied.”</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">&quot;कूटसाक्षिणो यमर्थमभूतं कुर्युर्भूतं वा नाशयेयुस्तद्दशगुणं दण्डं दद्युः&quot; इति मानवाः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">&quot;kūṭasākṣiṇo yam artham abhūtaṃ kuryur bhūtaṃ vā nāśayeyus tad daśaguṇaṃ daṇḍaṃ dadyuḥ&quot; iti mānavāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“False witnesses,” say the followers of Manu, “shall be fined ten times the amount which, no matter whether it is true or false, they cause to be lost.”</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">&quot;बालिश्याद्वा विसंवादयतां चित्रो घातः&quot; इति बार्हस्पत्याः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">&quot;bāliśyād vā visaṃvādayatāṃ citro ghātaḥ&quot; iti bārhaspatyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“If,” say the followers of Bṛhaspati, “owing to their having been stupid, they render a case suspicious, they shall be tortured to death.”</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“No” says Kauṭilya:</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ध्रुवं हि साक्षिभिः श्रोतव्यम् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhruvaṃ hi sākṣibhiḥ śrotavyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is the truth that witnesses have to hear (when they are called to attest to any transaction);</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अशृण्वतां चतुर्विंशतिपणो दण्डः, ततो अर्धमब्रुवाणानाम् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśṛṇvatāṃ caturviṃśatipaṇo daṇḍaḥ, tato ardham abruvāṇānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>if they have not minded it, they shall be fined 24 paṇas; if they have attested to a false case (without scrutinising), they shall be fined half of the above fine.</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशकालाविदूरस्थान्साक्षिणः प्रतिपादयेत् ।<br>दूरस्थानप्रसारान्वा स्वामिवाक्येन साधयेत् ।<br>ए ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśakālāvidūrasthān sākṣiṇaḥ pratipādayet |<br>dūrasthān aprasārān vā svāmivākyena sādhayet |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Parties shall themselves produce witnesses who are not far removed either by time or place; witnesses who are very far removed either by time or place; witnesses who are very far, or who will not, stir out, shall be made to present themselves by the order of the judges.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3-10.html"><span>Before</span> (3.10)</a>
+<a rel="next" href="3-12.html"><span>After</span> (3.12)</a>
+</nav>
 </article>
 </main>
 </body>

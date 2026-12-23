@@ -1,100 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#6a2f22">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brahma Sūtra 2.1 · Indic Library</title>
+<title>Brahma Sūtra 2.1: (2.1) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Brahma Sūtra, Adhyāya 2, pāda 1: 36 sūtras in Sanskrit and transliteration, with an English translation. It begins: smṛtyanavakāśadoṣaprasaṅga iti cen nānyasmṛtyanavakāśadoṣaprasaṅgāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Brahma Sūtra, book 2, chapter 1: (2.1). 36 sūtras in Sanskrit and transliteration, with an English translation. “If it be said that there would result the fault of there being no room for (certain) Smritis: (we reply) ‘no,’…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/brahma-sutra/2-1">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Brahma Sūtra 2.1 · Indic Library">
-<meta property="og:description" content="Brahma Sūtra, Adhyāya 2, pāda 1: 36 sūtras in Sanskrit and transliteration, with an English translation. It begins: smṛtyanavakāśadoṣaprasaṅga iti cen nānyasmṛtyanavakāśadoṣaprasaṅgāt.">
+<meta property="og:title" content="Brahma Sūtra 2.1: (2.1) · Indic Library">
+<meta property="og:description" content="Brahma Sūtra, book 2, chapter 1: (2.1). 36 sūtras in Sanskrit and transliteration, with an English translation. “If it be said that there would result the fault of there being no room for (certain) Smritis: (we reply) ‘no,’…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/brahma-sutra/2-1">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-4.html">
+<link rel="next" href="2-2.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Brahma Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Brahma Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Brahma Sūtra <span class="ref">2.1</span> <span class="ref-sa" lang="sa">२.१</span></h1>
-<p class="ch-sub">Adhyāya 2, pāda 1: 36 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Brahma Sūtra" data-sa="ब्रह्मसूत्रम्" data-ref="2.1">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २, पादः १</p>
+<p class="over">Book 2, chapter 1</p>
+<h1>(2.1)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-brahma-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-brahma-sutra">George Thibaut, 1904</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.1.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्मृत्यनवकाशदोषप्रसङ्ग इति चेन्नान्यस्मृत्यनवकाशदोषप्रसङ्गात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">smṛtyanavakāśadoṣaprasaṅga iti cen nānyasmṛtyanavakāśadoṣaprasaṅgāt ||</p></div><div class="bv-en" data-show="en"><p>If it be said that there would result the fault of there being no room for (certain) Smritis: (we reply) 'no,' because there would result the fault of want of room for other Smritis.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.1.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इतरेषां चानुपलब्धेः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">itareṣāṃ cānupalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>And on account of the non-perception (of truth on the part) of others.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.1.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेन योगः प्रत्युक्तः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etena yogaḥ pratyuktaḥ ||</p></div><div class="bv-en" data-show="en"><p>Hereby the Yoga is refuted.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.1.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न विलक्षणत्वादस्य तथात्वं च शब्दात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na vilakṣaṇatvād asya tathātvaṃ ca śabdāt ||</p></div><div class="bv-en" data-show="en"><p>Not, on account of the difference of character of that; and its being such (appears) from Scripture.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.1.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभिमानिव्यपदेशस्तु विशेषानुगतिभ्याम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhimānivyapadeśas tu viśeṣānugatibhyām ||</p></div><div class="bv-en" data-show="en"><p>But (there is) denotation of the superintending (deities), on account of distinction and entering.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.1.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृश्यते तु ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛśyate tu ||</p></div><div class="bv-en" data-show="en"><p>But it is seen.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.1.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असदिति चेन्न प्रतिषेधमात्रत्वात् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asad iti cen na pratiṣedhamātratvāt ||</p></div><div class="bv-en" data-show="en"><p>If it be said that (the effect is) non-existing; we say no, there being a mere denial.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.1.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपीतौ तद्वत्प्रसङ्गादसमञ्जसम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apītau tadvatprasaṅgād asamañjasam ||</p></div><div class="bv-en" data-show="en"><p>On account of such consequences in reabsorption (the Vedānta-texts would be) inappropriate.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.1.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न तु दृष्टान्तभावात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tu dṛṣṭāntabhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Not so; as there are parallel instances.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.1.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वपक्षदोषाच्च ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapakṣadoṣāc ca ||</p></div><div class="bv-en" data-show="en"><p>And on account of the objections to his view.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.1.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तर्काप्रतिष्ठानादपि ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tarkāpratiṣṭhānād api ||</p></div><div class="bv-en" data-show="en"><p>Also in consequence of the ill-foundedness of reasoning.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.1.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यथानुमेयमिति चेदेवमप्यनिर्मोक्षप्रसङ्गः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyathānumeyam iti ced evam apy anirmokṣaprasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>Should it be said that inference is to be carried on in a different way; (we reply that) thus also it follows that (the objection raised) is not got rid of.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.1.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेन शिष्टापरिग्रहा अपि व्याख्याताः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etena śiṣṭāparigrahā api vyākhyātāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thereby also the remaining (theories) which are not comprised (within the Veda) are explained.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.1.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोक्त्रापत्तेरविभागश्चेत्स्याल्लोकवत् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhoktrāpatter avibhāgaś cet syāl lokavat ||</p></div><div class="bv-en" data-show="en"><p>If it be said that from (Brahman) becoming an enjoyer, there follows non-distinction (of Brahman and the individual soul); we reply--it may be as in ordinary life.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.1.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदनन्यत्वमारम्भणशब्दादिभ्यः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadananyatvam ārambhaṇaśabdādibhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>The non-difference (of the world) from that (viz. Brahman) follows from what begins with the word ārambhana.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.1.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भावे चोपलब्धेः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāve copalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>And because (the cause) is perceived in the existence of the effect.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.1.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सत्वाच्चापरस्य ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">satvāc cāparasya ||</p></div><div class="bv-en" data-show="en"><p>And on account of the existence of that which is posterior.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.1.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असद्व्यपदेशान्नेति चेन्न धर्मान्तरेण वाक्यशेषाद्युक्तेः शब्दान्तराच्च ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asadvyapadeśān neti cen na dharmāntareṇa vākyaśeṣādyukteḥ śabdāntarāc ca ||</p></div><div class="bv-en" data-show="en"><p>If it be said 'not, on account of the designation of the (effect as the) non-existent; we reply, not so, on account (of such designation being due to) another attribute, (as appears) from the complementary passage, from Reasoning, and from another Vedic text.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.1.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पटवच्च ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paṭavac ca ||</p></div><div class="bv-en" data-show="en"><p>And like a piece of cloth.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.1.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा च प्राणादिः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā ca prāṇādiḥ ||</p></div><div class="bv-en" data-show="en"><p>And as the different vital airs.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.1.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इतरव्यपदेशाद्धिताकरणादिदोषप्रसक्तिः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">itaravyapadeśād dhitākaraṇādidoṣaprasaktiḥ ||</p></div><div class="bv-en" data-show="en"><p>From the designation of the 'other' (as non-different from Brahman) there result (Brahman's) not creating what is beneficial, and other imperfections.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.1.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अधिकं तु भेदनिर्देशात् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhikaṃ tu bhedanirdeśāt ||</p></div><div class="bv-en" data-show="en"><p>But (Brahman is) additional, on account of the declaration of difference.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.1.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्मादिवच्च तदनुपपत्तिः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśmādivac ca tadanupapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>And as in the analogous case of stones and the like, there is impossibility of that.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.1.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपसंहारदर्शनान्नेति चेन्न क्षीरवद्धि ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upasaṃhāradarśanān neti cen na kṣīravad dhi ||</p></div><div class="bv-en" data-show="en"><p>Should it be said that (it is) not, on account of the observation of employment; we say, not so; for as in the case of milk.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.1.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवादिवदपि लोके ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devādivad api loke ||</p></div><div class="bv-en" data-show="en"><p>And as in the case of the gods and so on, in (their) world.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.1.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृत्स्नप्रसक्तिर्निरवयवत्वशब्दकोपो वा ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛtsnaprasaktir niravayavatvaśabdakopo vā ||</p></div><div class="bv-en" data-show="en"><p>Or the consequence of the entire (Brahman entering into the effect), and stultification of (Brahman's) being devoid of parts.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.1.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रुतेस्तु शब्दमूलत्वात् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrutes tu śabdamūlatvāt ||</p></div><div class="bv-en" data-show="en"><p>But on account of Scripture; (Brahman's possession of various powers) being founded upon the word.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.1.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मनि चैवं विचित्राश्च हि ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātmani caivaṃ vicitrāś ca hi ||</p></div><div class="bv-en" data-show="en"><p>And thus in the Self; for (there are) manifold (powers).</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.1.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वपक्षदोषाच्च ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapakṣadoṣāc ca ||</p></div><div class="bv-en" data-show="en"><p>And on account of the defects of his view also.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.1.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वोपेता च तद्दर्शनात् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvopetā ca taddarśanāt ||</p></div><div class="bv-en" data-show="en"><p>And (the divinity is) endowed with all powers, because that is seen.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.1.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकरणत्वान्नेति चेत्तदुक्तम् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikaraṇatvān neti cet tad uktam ||</p></div><div class="bv-en" data-show="en"><p>Not, on account of the absence of organs; this has been explained (before).</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.1.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न प्रयोजनवत्त्वात् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na prayojanavattvāt ||</p></div><div class="bv-en" data-show="en"><p>(Brahman is) not (the cause); on account of (the world) having the nature of what depends on a motive.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.1.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोकवत्तु लीलाकैवल्यम् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lokavat tu līlākaivalyam ||</p></div><div class="bv-en" data-show="en"><p>But (it is) mere sport, as in ordinary life.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.1.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैषम्यनैर्घृण्ये न सापेक्षत्वात्तथा हि दर्शयति ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiṣamyanairghṛṇye na sāpekṣatvāt tathā hi darśayati ||</p></div><div class="bv-en" data-show="en"><p>Not inequality and cruelty, on account of there being regard; for so (Scripture) declares.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.1.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न कर्माविभागादिति चेन्नानादित्वादुपपद्यते चाप्युपलभ्यते च ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na karmāvibhāgād iti cen nānāditvād upapadyate cāpy upalabhyate ca ||</p></div><div class="bv-en" data-show="en"><p>If it be said 'not so, on account of non-distinction of deeds'; we say, 'not so, on account of beginninglessness'; this is reasonable, and it is also observed.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">2.1.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वधर्मोपपत्तेश्च ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvadharmopapatteś ca ||</p></div><div class="bv-en" data-show="en"><p>And because all the attributes are proved (to be present in Brahman).</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्मृत्यनवकाशदोषप्रसङ्ग इति चेन्नान्यस्मृत्यनवकाशदोषप्रसङ्गात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">smṛtyanavakāśadoṣaprasaṅga iti cen nānyasmṛtyanavakāśadoṣaprasaṅgāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-4.html">← 1.4</a><a class="next" rel="next" href="2-2.html">2.2 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bAdarAyaNa-brahmasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-brahma-sutra">About this text</a>.</p>
-<p class="lic">English by George Thibaut, from <a href="https://www.gutenberg.org/ebooks/7297">The Vedânta-Sûtras with the Commentary by Râmânuja (Sacred Books of the East 48, 1904), Project Gutenberg’s edition</a>; in the public domain. <a href="../../attributions.html#text-brahma-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>If it be said that there would result the fault of there being no room for (certain) Smritis: (we reply) ‘no,’ because there would result the fault of want of room for other Smritis.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इतरेषां चानुपलब्धेः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">itareṣāṃ cānupalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And on account of the non-perception (of truth on the part) of others.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेन योगः प्रत्युक्तः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etena yogaḥ pratyuktaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hereby the Yoga is refuted.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न विलक्षणत्वादस्य तथात्वं च शब्दात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na vilakṣaṇatvād asya tathātvaṃ ca śabdāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not, on account of the difference of character of that; and its being such (appears) from Scripture.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभिमानिव्यपदेशस्तु विशेषानुगतिभ्याम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhimānivyapadeśas tu viśeṣānugatibhyām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But (there is) denotation of the superintending (deities), on account of distinction and entering.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृश्यते तु ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛśyate tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But it is seen.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असदिति चेन्न प्रतिषेधमात्रत्वात् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asad iti cen na pratiṣedhamātratvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it be said that (the effect is) non-existing; we say no, there being a mere denial.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपीतौ तद्वत्प्रसङ्गादसमञ्जसम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apītau tadvatprasaṅgād asamañjasam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On account of such consequences in reabsorption (the Vedānta-texts would be) inappropriate.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न तु दृष्टान्तभावात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tu dṛṣṭāntabhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not so; as there are parallel instances.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वपक्षदोषाच्च ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapakṣadoṣāc ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And on account of the objections to his view.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तर्काप्रतिष्ठानादपि ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tarkāpratiṣṭhānād api ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Also in consequence of the ill-foundedness of reasoning.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यथानुमेयमिति चेदेवमप्यनिर्मोक्षप्रसङ्गः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyathānumeyam iti ced evam apy anirmokṣaprasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Should it be said that inference is to be carried on in a different way; (we reply that) thus also it follows that (the objection raised) is not got rid of.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेन शिष्टापरिग्रहा अपि व्याख्याताः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etena śiṣṭāparigrahā api vyākhyātāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thereby also the remaining (theories) which are not comprised (within the Veda) are explained.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोक्त्रापत्तेरविभागश्चेत्स्याल्लोकवत् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhoktrāpatter avibhāgaś cet syāl lokavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it be said that from (Brahman) becoming an enjoyer, there follows non-distinction (of Brahman and the individual soul); we reply—it may be as in ordinary life.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदनन्यत्वमारम्भणशब्दादिभ्यः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadananyatvam ārambhaṇaśabdādibhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The non-difference (of the world) from that (viz. Brahman) follows from what begins with the word ārambhana.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भावे चोपलब्धेः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāve copalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And because (the cause) is perceived in the existence of the effect.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सत्वाच्चापरस्य ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">satvāc cāparasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And on account of the existence of that which is posterior.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असद्व्यपदेशान्नेति चेन्न धर्मान्तरेण वाक्यशेषाद्युक्तेः शब्दान्तराच्च ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asadvyapadeśān neti cen na dharmāntareṇa vākyaśeṣādyukteḥ śabdāntarāc ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it be said ‘not, on account of the designation of the (effect as the) non-existent; we reply, not so, on account (of such designation being due to) another attribute, (as appears) from the complementary passage, from Reasoning, and from another Vedic text.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पटवच्च ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paṭavac ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And like a piece of cloth.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा च प्राणादिः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā ca prāṇādiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And as the different vital airs.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इतरव्यपदेशाद्धिताकरणादिदोषप्रसक्तिः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">itaravyapadeśād dhitākaraṇādidoṣaprasaktiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the designation of the ‘other’ (as non-different from Brahman) there result (Brahman’s) not creating what is beneficial, and other imperfections.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अधिकं तु भेदनिर्देशात् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhikaṃ tu bhedanirdeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But (Brahman is) additional, on account of the declaration of difference.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्मादिवच्च तदनुपपत्तिः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśmādivac ca tadanupapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And as in the analogous case of stones and the like, there is impossibility of that.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपसंहारदर्शनान्नेति चेन्न क्षीरवद्धि ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upasaṃhāradarśanān neti cen na kṣīravad dhi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Should it be said that (it is) not, on account of the observation of employment; we say, not so; for as in the case of milk.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवादिवदपि लोके ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devādivad api loke ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And as in the case of the gods and so on, in (their) world.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृत्स्नप्रसक्तिर्निरवयवत्वशब्दकोपो वा ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛtsnaprasaktir niravayavatvaśabdakopo vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or the consequence of the entire (Brahman entering into the effect), and stultification of (Brahman’s) being devoid of parts.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रुतेस्तु शब्दमूलत्वात् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrutes tu śabdamūlatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But on account of Scripture; (Brahman’s possession of various powers) being founded upon the word.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मनि चैवं विचित्राश्च हि ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātmani caivaṃ vicitrāś ca hi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And thus in the Self; for (there are) manifold (powers).</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वपक्षदोषाच्च ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapakṣadoṣāc ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And on account of the defects of his view also.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वोपेता च तद्दर्शनात् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvopetā ca taddarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (the divinity is) endowed with all powers, because that is seen.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकरणत्वान्नेति चेत्तदुक्तम् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikaraṇatvān neti cet tad uktam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not, on account of the absence of organs; this has been explained (before).</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न प्रयोजनवत्त्वात् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na prayojanavattvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Brahman is) not (the cause); on account of (the world) having the nature of what depends on a motive.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोकवत्तु लीलाकैवल्यम् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lokavat tu līlākaivalyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But (it is) mere sport, as in ordinary life.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैषम्यनैर्घृण्ये न सापेक्षत्वात्तथा हि दर्शयति ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiṣamyanairghṛṇye na sāpekṣatvāt tathā hi darśayati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not inequality and cruelty, on account of there being regard; for so (Scripture) declares.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न कर्माविभागादिति चेन्नानादित्वादुपपद्यते चाप्युपलभ्यते च ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na karmāvibhāgād iti cen nānāditvād upapadyate cāpy upalabhyate ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If it be said ‘not so, on account of non-distinction of deeds’; we say, ‘not so, on account of beginninglessness’; this is reasonable, and it is also observed.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वधर्मोपपत्तेश्च ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvadharmopapatteś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And because all the attributes are proved (to be present in Brahman).</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-4.html"><span>Before</span> (1.4)</a>
+<a rel="next" href="2-2.html"><span>After</span> (2.2)</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,133 +1,616 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#2b4753">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nyāya Sūtra 2.1 · Indic Library</title>
+<title>Nyāya Sūtra 2.1: (2.1) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nyāya Sūtra, Adhyāya 2, āhnika 1: 69 sūtras in Sanskrit and transliteration, with an English translation. It begins: samānānekadharmādhyavasāyāt anyataradharmādhyavasāyāt vā na saṃśayaḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nyāya Sūtra, book 2, chapter 1: (2.1). 69 sūtras in Sanskrit and transliteration, with an English translation. “Some say that doubt cannot arise from the recognition of common and uncommon properties whether conjointly or…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/nyaya-sutra/2-1">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nyāya Sūtra 2.1 · Indic Library">
-<meta property="og:description" content="Nyāya Sūtra, Adhyāya 2, āhnika 1: 69 sūtras in Sanskrit and transliteration, with an English translation. It begins: samānānekadharmādhyavasāyāt anyataradharmādhyavasāyāt vā na saṃśayaḥ.">
+<meta property="og:title" content="Nyāya Sūtra 2.1: (2.1) · Indic Library">
+<meta property="og:description" content="Nyāya Sūtra, book 2, chapter 1: (2.1). 69 sūtras in Sanskrit and transliteration, with an English translation. “Some say that doubt cannot arise from the recognition of common and uncommon properties whether conjointly or…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/nyaya-sutra/2-1">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-2.html">
+<link rel="next" href="2-2.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nyāya Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nyāya Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nyāya Sūtra <span class="ref">2.1</span> <span class="ref-sa" lang="sa">२.१</span></h1>
-<p class="ch-sub">Adhyāya 2, āhnika 1: 69 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nyāya Sūtra" data-sa="न्यायसूत्रम्" data-ref="2.1">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २, आह्निकम् १</p>
+<p class="over">Book 2, chapter 1</p>
+<h1>(2.1)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-nyaya-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-nyaya-sutra">Satīśa Chandra Vidyābhūṣaṇa, 1913</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.1.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समानानेकधर्माध्यवसायातन्यतरधर्माध्यवसायात्वा न संशयः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samānānekadharmādhyavasāyāt anyataradharmādhyavasāyāt vā na saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that doubt cannot arise from the recognition of common and uncommon properties whether conjointly or separately.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.1.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विप्रत्तिपत्त्यव्यवस्थाध्यवसायात्च ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viprattipattyavyavasthādhyavasāyāt ca ||</p></div><div class="bv-en" data-show="en"><p>It is further said that doubt cannot arise either from conflicting testimony or from the irregularity of perception and non-perception.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.1.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विप्रत्तिपत्तौ च संप्रत्तिपत्तेः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viprattipattau ca saṃprattipatteḥ ||</p></div><div class="bv-en" data-show="en"><p>In the case of conflicting testimony there is, according to them, a strong conviction (on each side).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.1.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अव्यवस्था आत्मनि व्यवस्थितत्वात्च अव्यवस्थायाः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avyavasthā ātmani vyavasthitatvāt ca avyavasthāyāḥ ||</p></div><div class="bv-en" data-show="en"><p>Doubt, they say, does not arise from the irregularity of perception and non-perception, because in the irregularity itself there is regularity.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.1.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथा अत्यन्तसंशयः तद्धर्मसातत्योपपत्तेः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā atyantasaṃśayaḥ taddharmasātatyopapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>Likewise there is, they say, the chance of an endless doubt owing to the continuity of its cause.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.1.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथोक्ताध्यवसायातेव तद्विशेषापेक्षात्संशये न असंशयः न अत्यन्तसंशयः वा ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathoktādhyavasāyāt eva tadviśeṣāpekṣāt saṃśaye na asaṃśayaḥ na atyantasaṃśayaḥ vā ||</p></div><div class="bv-en" data-show="en"><p>In reply, it is stated that the recognition of properties common to many objects, etc., are certainly causes of doubt if there is no reference to the precise characters of the objects: there is no chance of no-doubt or of endless doubt.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.1.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्र संशयः तत्र एवमुत्तरोत्तरप्रसङ्गः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yatra saṃśayaḥ tatra evam uttarottaraprasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>Examination should be made of each case where there is room for doubt.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.1.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षादीनामप्रामाण्यं त्रैकाल्यासिद्धेः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣādīnām aprāmāṇyaṃ traikālyāsiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>Perception and other means of knowledge, says an objector, are invalid as they are impossible at all the three times.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.1.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वं हि प्रमाणसिद्धौ न इन्द्रियार्थसन्निकर्षात्प्रत्यक्षोत्पत्तिः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrvaṃ hi pramāṇasiddhau na indriyārthasannikarṣāt pratyakṣotpattiḥ ||</p></div><div class="bv-en" data-show="en"><p>If perception occurred anteriorly it could not, he says, have arisen from the contact of a sense with its object.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.1.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पश्चात्सिद्धौ न प्रमाणेभ्यः प्रमेयसिद्धिः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paścātsiddhau na pramāṇebhyaḥ prameyasiddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>If perception is supposed to occur posteriorly you cannot, he continues, maintain the conclusion that objects of sense are established by perception.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.1.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युगपत्सिद्धौ प्रत्यर्थनियतत्वात्क्रमवृत्तित्वाभावः बुद्धीनाम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yugapatsiddhau pratyarthaniyatatvāt kramavṛttitvābhāvaḥ buddhīnām ||</p></div><div class="bv-en" data-show="en"><p>If perception were simultaneous with its object there would not, says the objector, be any order of succession in our cognitions as there is no such order in their corresponding objects.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.1.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रैकाल्यासिद्धेः प्रतिषेधानुपपत्तिः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">traikālyāsiddheḥ pratiṣedhānupapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>In reply, it is stated that if perception and other means of right knowledge are impossible, the denial of them is also impossible.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.1.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वप्रमाणप्रतिषेधात्च प्रतिषेधानुपपत्तिः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvapramāṇapratiṣedhāt ca pratiṣedhānupapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>Moreover, the denial itself cannot be established, if you deny all means of right knowledge.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.1.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्प्रामाण्ये वा न सर्वप्रमाणविप्रतिषेधः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatprāmāṇye vā na sarvapramāṇavipratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>If you say that your denial is based on a certain means of right knowledge, you do thereby acknowledge the validity of the means.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.1.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रैकाल्याप्रतिषेधः च शब्दातातोद्यसिद्धिवत्तत्सिद्धेः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">traikālyāpratiṣedhaḥ ca śabdāt ātodyasiddhivat tatsiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>The means of right knowledge cannot, therefore, be denied. They are established in the manner that a drum is proved by its sound.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.1.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रमेया च तुलाप्रामाण्यवत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prameyā ca tulāprāmāṇyavat ||</p></div><div class="bv-en" data-show="en"><p>The character of an object of right knowledge resembles that of a balance by which a thing is weighed.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.1.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रमाणतः सिद्धेः प्रमाणानाम्प्रमाणान्तरसिद्धिप्रसङ्गः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pramāṇataḥ siddheḥ pramāṇānām pramāṇāntarasiddhiprasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>If an object of right knowledge, continues the objector, is to be established by a means of right knowledge, this latter needs also to be established by another means of right knowledge.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.1.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्विनिवृत्तेः वा प्रमाणसिद्धिवत्प्रमेयसिद्धिः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadvinivṛtteḥ vā pramāṇasiddhivat prameyasiddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>Or, he continues, if a means of right knowledge does not require another means of right knowledge for its establishment, let an object of right knowledge be also established without any means of right knowledge.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.1.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, प्रदीपप्रकाशसिद्धिवत्तत्सिद्धेः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, pradīpaprakāśasiddhivat tatsiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>It is not so: the means of right knowledge are established like the illumination of a lamp.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.1.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्वचित्निवृत्तिदर्शनातनिवृत्तिदर्शनात्च क्वचितनेकान्तः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kvacit nivṛttidarśanāt anivṛttidarśanāt ca kvacit anekāntaḥ ||</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.1.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षलक्षणानुपपत्तिः असमग्रवचनात् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣalakṣaṇānupapattiḥ asamagravacanāt ||</p></div><div class="bv-en" data-show="en"><p>An objector may say that the definition of perception as given before is untenable because incomplete.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.1.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न आत्ममनसोः सन्निकर्षाभावे प्रत्यक्षोत्पत्तिः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na ātmamanasoḥ sannikarṣābhāve pratyakṣotpattiḥ ||</p></div><div class="bv-en" data-show="en"><p>Perception, it is said, cannot arise unless there is conjunction of soul with mind.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.1.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिग्देशकालाकाशेषु अपि एवं प्रसङ्गः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">digdeśakālākāśeṣu api evaṃ prasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>Were it so, we reply, then direction, space, time and ether, should also be enumerated among the causes of perception.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.1.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्ञानलिङ्गत्वातात्मनः न अनवरोधः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jñānaliṅgatvāt ātmanaḥ na anavarodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>The soul, we point out, has not been excluded from our definition inasmuch as knowledge is a mark of the soul.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.1.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदयौगपद्यलिङ्गत्वात्च न मनसः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadayaugapadyaliṅgatvāt ca na manasaḥ ||</p></div><div class="bv-en" data-show="en"><p>The mind too has not been omitted from our definition inasmuch as we have spoken of the non-simultaneity of acts of knowledge.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.1.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षनिमित्तत्वात्च इन्द्रियार्थयोः सन्निकर्षस्य स्वशब्देन वचनम् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣanimittatvāt ca indriyārthayoḥ sannikarṣasya svaśabdena vacanam ||</p></div><div class="bv-en" data-show="en"><p>The contact of a sense with its object is mentioned as the special cause of perception.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.1.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुप्तव्यासक्तमनसां च इन्द्रियार्थयोः सन्निकर्षनिमित्तत्वात् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suptavyāsaktamanasāṃ ca indriyārthayoḥ sannikarṣanimittatvāt ||</p></div><div class="bv-en" data-show="en"><p>The contact of a sense with its object is certainly the main cause as perception is produced even when one is asleep or inattentive.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.1.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तैः च अपदेशः ज्ञानविशेषाणाम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taiḥ ca apadeśaḥ jñānaviśeṣāṇām ||</p></div><div class="bv-en" data-show="en"><p>By the senses and their objects are also distinguished the special kinds of knowledge.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.1.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्याहतत्वातहेतुः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyāhatatvāt ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>It may be objected that the contact of a sense with its object is not the cause of perception, as it is inefficient in some instances.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.1.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अर्थविशेषप्राबल्यात् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na arthaviśeṣaprābalyāt ||</p></div><div class="bv-en" data-show="en"><p>It is not so because there is pre-eminence of some particular object.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.1.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षमनुमानमेकदेशग्रहणातुपलब्धेः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣam anumānam ekadeśagrahaṇāt upalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>Perception, it may be urged, is inference because it illumines only a part as a mark of the whole.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.1.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, प्रत्यक्षेण यावत्तावतपि उपलम्भात् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, pratyakṣeṇa yāvat tāvat api upalambhāt ||</p></div><div class="bv-en" data-show="en"><p>But this is not so, for perception is admitted of at least that portion which it actually illumines.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.1.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चैकदेशोपलब्धिरवयविसद्भावात् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na caikadeśopalabdhiravayavisadbhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Moreover, the perception is not merely of a part, for there is a whole behind the part.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.1.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साध्यत्वातवयविनि सन्देहः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sādhyatvāt avayavini sandehaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, some say, doubt about the whole, because the whole has yet to be established.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.1.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वाग्रहणमवयव्यसिद्धेः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvāgrahaṇam avayavyasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>If there were no whole there would, it is replied, be non-perception of all.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">2.1.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धारणाकर्षणोपपत्तेः च ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhāraṇākarṣaṇopapatteḥ ca ||</p></div><div class="bv-en" data-show="en"><p>There is a whole because we can hold, pull, etc.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">2.1.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सेनावनवत्ग्रहणमिति चेत्न अतीन्द्रियत्वातणूनाम् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">senāvanavat grahaṇam iti cet na atīndriyatvāt aṇūnām ||</p></div><div class="bv-en" data-show="en"><p>The illustration from an army or a forest does not hold good, for atoms cannot be detected by the senses.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">2.1.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रोधोपघातसादृश्येभ्यः व्यभिचारातनुमानमप्रमाणम् ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rodhopaghātasādṛśyebhyaḥ vyabhicārāt anumānam apramāṇam ||</p></div><div class="bv-en" data-show="en"><p>Inference, some say, is not a means of right knowledge as it errs in certain cases, e.g., when a river is banked, when something is damaged and when similarity misleads, &amp;c.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">2.1.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, एकदेशत्राससादृश्येभ्यः अर्थान्तरभावात् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, ekadeśatrāsasādṛśyebhyaḥ arthāntarabhāvāt ||</p></div><div class="bv-en" data-show="en"><p>It is not so, because our inference is based on something else than the part, fear and likeness.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">2.1.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्तमानाभावः, पततः पतितपतितव्यकालोपपत्तेः ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vartamānābhāvaḥ, patataḥ patitapatitavyakālopapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, some say, no present time—because when a thing falls we can know only the time through which it has fallen and the time through which it will yet fall.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">2.1.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोः अपि अभावः वर्तमानाभावे, तदपेक्षत्वात् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayoḥ api abhāvaḥ vartamānābhāve, tadapekṣatvāt ||</p></div><div class="bv-en" data-show="en"><p>If there is no present time there will, it is replied, be no past and future times because they are related to it.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">2.1.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अतीतानागतयोः इतरेतरापेक्षा सिद्धिः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na atītānāgatayoḥ itaretarāpekṣā siddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>The past and future cannot be established by a mere mutual reference.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">2.1.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्तमानाभावे सर्वाग्रहणं प्रत्यक्षानुपपत्तेः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vartamānābhāve sarvāgrahaṇaṃ pratyakṣānupapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>If there were no present time, sense perception would be impossible, knowledge would be impossible.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">2.1.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृतताकर्त्तव्यतोपपत्तेः तु उभयथा ग्रहणम् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛtatākarttavyatopapatteḥ tu ubhayathā grahaṇam ||</p></div><div class="bv-en" data-show="en"><p>We can know both the past and the future for we can conceive of a thing as made and as about to be made.</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">2.1.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत्यन्तप्रायैकदेशसाधर्म्यातुपमानासिद्धिः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atyantaprāyaikadeśasādharmyāt upamānāsiddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>Comparison, some say, is not a means of right knowledge as it cannot be established either through complete or considerable or partial similarity.</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">2.1.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रसिद्धसाधर्म्यातुपमानसिद्धेः यथोक्तदोषानुपपत्तिः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prasiddhasādharmyāt upamānasiddheḥ yathoktadoṣānupapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>This objection does not hold good, for comparison is established through similarity in a high degree.</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">2.1.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यक्षेण अप्रत्यक्षसिद्धेः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyakṣeṇa apratyakṣasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>Comparison, some say, is not different from inference, for both seek to establish the unperceived by means of the perceived.</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">2.1.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अप्रत्यक्षे गवये प्रमाणार्थमुपमानस्य पश्यामः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na apratyakṣe gavaye pramāṇārtham upamānasya paśyāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>It is not in a bos gavaeus unperceived that we find the real matter of comparison.</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">2.1.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथा इति उपसंहारातुपमानसिद्धेः न अविशेषः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā iti upasaṃhārāt upamānasiddheḥ na aviśeṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no non-difference inasmuch as comparison is established through the compendious expression “so.”</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">2.1.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शब्दः अनुमानमर्थस्य अनुपलब्धेः अनुमेयत्वात् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śabdaḥ anumānam arthasya anupalabdheḥ anumeyatvāt ||</p></div><div class="bv-en" data-show="en"><p>Verbal testimony, say some, is inference because the object revealed by it is not perceived but inferred.</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">2.1.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपलब्धेः अद्विप्रवृत्तित्वात् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upalabdheḥ advipravṛttitvāt ||</p></div><div class="bv-en" data-show="en"><p>In respect of perceptibility the two cases are not, continues the objector, different.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">2.1.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्बन्धात्च ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sambandhāt ca ||</p></div><div class="bv-en" data-show="en"><p>There is moreover, adds the objector, the same connection.</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">2.1.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आप्तोपदेशसामर्थ्यात्शब्दातर्थसम्प्रत्ययः ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āptopadeśasāmarthyāt śabdāt arthasampratyayaḥ ||</p></div><div class="bv-en" data-show="en"><p>In reply we say that there is reliance on the matter signified by a word because the word has been used by a reliable person.</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">2.1.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूरणप्रदाहपाटनानुपलब्धेः च सम्बन्धाभावः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūraṇapradāhapāṭanānupalabdheḥ ca sambandhābhāvaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no natural connection between a word and the object signified by it, as we do not find that the words food, fire and hatchet, are accompanied by the actions filling, burning and splitting.</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">2.1.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शब्दार्थव्यवस्थानातप्रतिषेधः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śabdārthavyavasthānāt apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>It cannot, says an objector, be denied that there is a fixed connection between words and their meanings.</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">2.1.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, सामयिकत्वात्शब्दार्थसम्प्रत्ययस्य ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, sāmayikatvāt śabdārthasampratyayasya ||</p></div><div class="bv-en" data-show="en"><p>We reply it is through convention that the meaning of a word is understood.</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">2.1.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जातिविशेषे च अनियमात् ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jātiviśeṣe ca aniyamāt ||</p></div><div class="bv-en" data-show="en"><p>There is no universal uniformity of connection between a word and its meaning.</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">2.1.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदप्रामाण्यमनृतव्याघातपुनरुक्तदोषेभ्यः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadaprāmāṇyam anṛtavyāghātapunaruktadoṣebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>The Veda, some say, is unreliable as it involves the faults of untruth, contradiction and tautology.</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">2.1.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, कर्मकर्तृसाधनवैगुण्यात् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, karmakartṛsādhanavaiguṇyāt ||</p></div><div class="bv-en" data-show="en"><p>The so-called untruth in the Veda comes from some defect in the act, operator or materials of sacrifice.</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">2.1.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्युपेत्य कालभेदे दोषवचनात् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyupetya kālabhede doṣavacanāt ||</p></div><div class="bv-en" data-show="en"><p>Contradiction would occur if there were alteration of the time agreed upon.</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">2.1.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुवादोपपत्तेः च ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anuvādopapatteḥ ca ||</p></div><div class="bv-en" data-show="en"><p>There is no tautology, because re-inculcation is of advantage.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">2.1.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाक्यविभागस्य च अर्थग्रहणात् ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vākyavibhāgasya ca arthagrahaṇāt ||</p></div><div class="bv-en" data-show="en"><p>And because there is necessity for the classification of Vedic speech.</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">2.1.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विध्यर्थवादानुवादवचनविनियोगात् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidhyarthavādānuvādavacanaviniyogāt ||</p></div><div class="bv-en" data-show="en"><p>The Vedic speech being divided on the principle of injunction, persuasion and re-inculcation.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">2.1.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विधिः विधायकः ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidhiḥ vidhāyakaḥ ||</p></div><div class="bv-en" data-show="en"><p>An injunction is that which exhorts us to adopt a certain course of action [as the means of attaining good].</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">2.1.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्तुतिः निन्दा परकृतिः पुराकल्पः इति अर्थवादः ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">stutiḥ nindā parakṛtiḥ purākalpaḥ iti arthavādaḥ ||</p></div><div class="bv-en" data-show="en"><p>Persuasion is effected through praise, blame, warning, and prescription.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">2.1.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विधिविहितस्य अनुवचनमनुवादः ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidhivihitasya anuvacanam anuvādaḥ ||</p></div><div class="bv-en" data-show="en"><p>Re-inculcation is the repetition of that which has been enjoined by an injunction.</p></div></div></div>
-<div class="bv prose" id="v67"><p class="bv-n"><a href="#v67">2.1.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अनुवादपुनरुक्तयोः विशेषः, शब्दाभ्यासोपपत्तेः ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na anuvādapunaruktayoḥ viśeṣaḥ, śabdābhyāsopapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, some say, no difference between re-inculcation and tautology, as there is in either case a repetition of some expression already used.</p></div></div></div>
-<div class="bv prose" id="v68"><p class="bv-n"><a href="#v68">2.1.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शीघ्रतरगमनोपदेशवतभ्यासात्न अविशेषः ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śīghrataragamanopadeśavat abhyāsāt na aviśeṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is a difference, because re-inculcation serves some useful purpose, e.g., a command to go faster.</p></div></div></div>
-<div class="bv prose" id="v69"><p class="bv-n"><a href="#v69">2.1.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मन्त्रायुर्वेदप्रामाण्यवत्च तत्प्रामाण्यम्, आप्तप्रामाण्यात् ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mantrāyurvedaprāmāṇyavat ca tatprāmāṇyam, āptaprāmāṇyāt ||</p></div><div class="bv-en" data-show="en"><p>The Veda is reliable like the spell and medical science, because of the reliability of their authors.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समानानेकधर्माध्यवसायातन्यतरधर्माध्यवसायात्वा न संशयः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samānānekadharmādhyavasāyāt anyataradharmādhyavasāyāt vā na saṃśayaḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-2.html">← 1.2</a><a class="next" rel="next" href="2-2.html">2.2 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-nyAyasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-nyaya-sutra">About this text</a>.</p>
-<p class="lic">English by Satīśa Chandra Vidyābhūṣaṇa, from <a href="https://archive.org/details/TheNyayaSutrasOfGotama">The Nyāya Sūtras of Gotama (Sacred Books of the Hindus 8, Allahabad, 1913)</a>; in the public domain. <a href="../../attributions.html#text-nyaya-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Some say that doubt cannot arise from the recognition of common and uncommon properties whether conjointly or separately.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विप्रत्तिपत्त्यव्यवस्थाध्यवसायात्च ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viprattipattyavyavasthādhyavasāyāt ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is further said that doubt cannot arise either from conflicting testimony or from the irregularity of perception and non-perception.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विप्रत्तिपत्तौ च संप्रत्तिपत्तेः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viprattipattau ca saṃprattipatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the case of conflicting testimony there is, according to them, a strong conviction (on each side).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अव्यवस्था आत्मनि व्यवस्थितत्वात्च अव्यवस्थायाः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avyavasthā ātmani vyavasthitatvāt ca avyavasthāyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Doubt, they say, does not arise from the irregularity of perception and non-perception, because in the irregularity itself there is regularity.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथा अत्यन्तसंशयः तद्धर्मसातत्योपपत्तेः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā atyantasaṃśayaḥ taddharmasātatyopapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise there is, they say, the chance of an endless doubt owing to the continuity of its cause.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथोक्ताध्यवसायातेव तद्विशेषापेक्षात्संशये न असंशयः न अत्यन्तसंशयः वा ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathoktādhyavasāyāt eva tadviśeṣāpekṣāt saṃśaye na asaṃśayaḥ na atyantasaṃśayaḥ vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply, it is stated that the recognition of properties common to many objects, etc., are certainly causes of doubt if there is no reference to the precise characters of the objects: there is no chance of no-doubt or of endless doubt.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्र संशयः तत्र एवमुत्तरोत्तरप्रसङ्गः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yatra saṃśayaḥ tatra evam uttarottaraprasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Examination should be made of each case where there is room for doubt.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षादीनामप्रामाण्यं त्रैकाल्यासिद्धेः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣādīnām aprāmāṇyaṃ traikālyāsiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Perception and other means of knowledge, says an objector, are invalid as they are impossible at all the three times.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वं हि प्रमाणसिद्धौ न इन्द्रियार्थसन्निकर्षात्प्रत्यक्षोत्पत्तिः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrvaṃ hi pramāṇasiddhau na indriyārthasannikarṣāt pratyakṣotpattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If perception occurred anteriorly it could not, he says, have arisen from the contact of a sense with its object.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पश्चात्सिद्धौ न प्रमाणेभ्यः प्रमेयसिद्धिः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paścātsiddhau na pramāṇebhyaḥ prameyasiddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If perception is supposed to occur posteriorly you cannot, he continues, maintain the conclusion that objects of sense are established by perception.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युगपत्सिद्धौ प्रत्यर्थनियतत्वात्क्रमवृत्तित्वाभावः बुद्धीनाम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yugapatsiddhau pratyarthaniyatatvāt kramavṛttitvābhāvaḥ buddhīnām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If perception were simultaneous with its object there would not, says the objector, be any order of succession in our cognitions as there is no such order in their corresponding objects.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रैकाल्यासिद्धेः प्रतिषेधानुपपत्तिः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">traikālyāsiddheḥ pratiṣedhānupapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply, it is stated that if perception and other means of right knowledge are impossible, the denial of them is also impossible.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वप्रमाणप्रतिषेधात्च प्रतिषेधानुपपत्तिः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvapramāṇapratiṣedhāt ca pratiṣedhānupapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, the denial itself cannot be established, if you deny all means of right knowledge.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्प्रामाण्ये वा न सर्वप्रमाणविप्रतिषेधः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatprāmāṇye vā na sarvapramāṇavipratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you say that your denial is based on a certain means of right knowledge, you do thereby acknowledge the validity of the means.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रैकाल्याप्रतिषेधः च शब्दातातोद्यसिद्धिवत्तत्सिद्धेः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">traikālyāpratiṣedhaḥ ca śabdāt ātodyasiddhivat tatsiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The means of right knowledge cannot, therefore, be denied. They are established in the manner that a drum is proved by its sound.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रमेया च तुलाप्रामाण्यवत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prameyā ca tulāprāmāṇyavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The character of an object of right knowledge resembles that of a balance by which a thing is weighed.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रमाणतः सिद्धेः प्रमाणानाम्प्रमाणान्तरसिद्धिप्रसङ्गः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pramāṇataḥ siddheḥ pramāṇānām pramāṇāntarasiddhiprasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If an object of right knowledge, continues the objector, is to be established by a means of right knowledge, this latter needs also to be established by another means of right knowledge.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्विनिवृत्तेः वा प्रमाणसिद्धिवत्प्रमेयसिद्धिः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadvinivṛtteḥ vā pramāṇasiddhivat prameyasiddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, he continues, if a means of right knowledge does not require another means of right knowledge for its establishment, let an object of right knowledge be also established without any means of right knowledge.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, प्रदीपप्रकाशसिद्धिवत्तत्सिद्धेः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, pradīpaprakāśasiddhivat tatsiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not so: the means of right knowledge are established like the illumination of a lamp.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्वचित्निवृत्तिदर्शनातनिवृत्तिदर्शनात्च क्वचितनेकान्तः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kvacit nivṛttidarśanāt anivṛttidarśanāt ca kvacit anekāntaḥ ||</p>
+</div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षलक्षणानुपपत्तिः असमग्रवचनात् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣalakṣaṇānupapattiḥ asamagravacanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An objector may say that the definition of perception as given before is untenable because incomplete.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न आत्ममनसोः सन्निकर्षाभावे प्रत्यक्षोत्पत्तिः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na ātmamanasoḥ sannikarṣābhāve pratyakṣotpattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Perception, it is said, cannot arise unless there is conjunction of soul with mind.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिग्देशकालाकाशेषु अपि एवं प्रसङ्गः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">digdeśakālākāśeṣu api evaṃ prasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Were it so, we reply, then direction, space, time and ether, should also be enumerated among the causes of perception.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्ञानलिङ्गत्वातात्मनः न अनवरोधः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jñānaliṅgatvāt ātmanaḥ na anavarodhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The soul, we point out, has not been excluded from our definition inasmuch as knowledge is a mark of the soul.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदयौगपद्यलिङ्गत्वात्च न मनसः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadayaugapadyaliṅgatvāt ca na manasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The mind too has not been omitted from our definition inasmuch as we have spoken of the non-simultaneity of acts of knowledge.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षनिमित्तत्वात्च इन्द्रियार्थयोः सन्निकर्षस्य स्वशब्देन वचनम् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣanimittatvāt ca indriyārthayoḥ sannikarṣasya svaśabdena vacanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The contact of a sense with its object is mentioned as the special cause of perception.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुप्तव्यासक्तमनसां च इन्द्रियार्थयोः सन्निकर्षनिमित्तत्वात् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suptavyāsaktamanasāṃ ca indriyārthayoḥ sannikarṣanimittatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The contact of a sense with its object is certainly the main cause as perception is produced even when one is asleep or inattentive.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तैः च अपदेशः ज्ञानविशेषाणाम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taiḥ ca apadeśaḥ jñānaviśeṣāṇām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the senses and their objects are also distinguished the special kinds of knowledge.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्याहतत्वातहेतुः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyāhatatvāt ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It may be objected that the contact of a sense with its object is not the cause of perception, as it is inefficient in some instances.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अर्थविशेषप्राबल्यात् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na arthaviśeṣaprābalyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not so because there is pre-eminence of some particular object.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षमनुमानमेकदेशग्रहणातुपलब्धेः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣam anumānam ekadeśagrahaṇāt upalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Perception, it may be urged, is inference because it illumines only a part as a mark of the whole.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, प्रत्यक्षेण यावत्तावतपि उपलम्भात् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, pratyakṣeṇa yāvat tāvat api upalambhāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But this is not so, for perception is admitted of at least that portion which it actually illumines.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चैकदेशोपलब्धिरवयविसद्भावात् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na caikadeśopalabdhiravayavisadbhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, the perception is not merely of a part, for there is a whole behind the part.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साध्यत्वातवयविनि सन्देहः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sādhyatvāt avayavini sandehaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, some say, doubt about the whole, because the whole has yet to be established.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वाग्रहणमवयव्यसिद्धेः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvāgrahaṇam avayavyasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there were no whole there would, it is replied, be non-perception of all.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धारणाकर्षणोपपत्तेः च ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhāraṇākarṣaṇopapatteḥ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is a whole because we can hold, pull, etc.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सेनावनवत्ग्रहणमिति चेत्न अतीन्द्रियत्वातणूनाम् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">senāvanavat grahaṇam iti cet na atīndriyatvāt aṇūnām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The illustration from an army or a forest does not hold good, for atoms cannot be detected by the senses.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रोधोपघातसादृश्येभ्यः व्यभिचारातनुमानमप्रमाणम् ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rodhopaghātasādṛśyebhyaḥ vyabhicārāt anumānam apramāṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Inference, some say, is not a means of right knowledge as it errs in certain cases, e.g., when a river is banked, when something is damaged and when similarity misleads, &amp;c.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, एकदेशत्राससादृश्येभ्यः अर्थान्तरभावात् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, ekadeśatrāsasādṛśyebhyaḥ arthāntarabhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not so, because our inference is based on something else than the part, fear and likeness.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्तमानाभावः, पततः पतितपतितव्यकालोपपत्तेः ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vartamānābhāvaḥ, patataḥ patitapatitavyakālopapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, some say, no present time—because when a thing falls we can know only the time through which it has fallen and the time through which it will yet fall.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोः अपि अभावः वर्तमानाभावे, तदपेक्षत्वात् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayoḥ api abhāvaḥ vartamānābhāve, tadapekṣatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there is no present time there will, it is replied, be no past and future times because they are related to it.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अतीतानागतयोः इतरेतरापेक्षा सिद्धिः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na atītānāgatayoḥ itaretarāpekṣā siddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The past and future cannot be established by a mere mutual reference.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्तमानाभावे सर्वाग्रहणं प्रत्यक्षानुपपत्तेः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vartamānābhāve sarvāgrahaṇaṃ pratyakṣānupapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there were no present time, sense perception would be impossible, knowledge would be impossible.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृतताकर्त्तव्यतोपपत्तेः तु उभयथा ग्रहणम् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛtatākarttavyatopapatteḥ tu ubhayathā grahaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We can know both the past and the future for we can conceive of a thing as made and as about to be made.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत्यन्तप्रायैकदेशसाधर्म्यातुपमानासिद्धिः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atyantaprāyaikadeśasādharmyāt upamānāsiddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Comparison, some say, is not a means of right knowledge as it cannot be established either through complete or considerable or partial similarity.</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रसिद्धसाधर्म्यातुपमानसिद्धेः यथोक्तदोषानुपपत्तिः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prasiddhasādharmyāt upamānasiddheḥ yathoktadoṣānupapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This objection does not hold good, for comparison is established through similarity in a high degree.</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यक्षेण अप्रत्यक्षसिद्धेः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyakṣeṇa apratyakṣasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Comparison, some say, is not different from inference, for both seek to establish the unperceived by means of the perceived.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अप्रत्यक्षे गवये प्रमाणार्थमुपमानस्य पश्यामः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na apratyakṣe gavaye pramāṇārtham upamānasya paśyāmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not in a bos gavaeus unperceived that we find the real matter of comparison.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथा इति उपसंहारातुपमानसिद्धेः न अविशेषः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā iti upasaṃhārāt upamānasiddheḥ na aviśeṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no non-difference inasmuch as comparison is established through the compendious expression “so.”</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शब्दः अनुमानमर्थस्य अनुपलब्धेः अनुमेयत्वात् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śabdaḥ anumānam arthasya anupalabdheḥ anumeyatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Verbal testimony, say some, is inference because the object revealed by it is not perceived but inferred.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपलब्धेः अद्विप्रवृत्तित्वात् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upalabdheḥ advipravṛttitvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In respect of perceptibility the two cases are not, continues the objector, different.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्बन्धात्च ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sambandhāt ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is moreover, adds the objector, the same connection.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आप्तोपदेशसामर्थ्यात्शब्दातर्थसम्प्रत्ययः ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āptopadeśasāmarthyāt śabdāt arthasampratyayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply we say that there is reliance on the matter signified by a word because the word has been used by a reliable person.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूरणप्रदाहपाटनानुपलब्धेः च सम्बन्धाभावः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūraṇapradāhapāṭanānupalabdheḥ ca sambandhābhāvaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no natural connection between a word and the object signified by it, as we do not find that the words food, fire and hatchet, are accompanied by the actions filling, burning and splitting.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शब्दार्थव्यवस्थानातप्रतिषेधः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śabdārthavyavasthānāt apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It cannot, says an objector, be denied that there is a fixed connection between words and their meanings.</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, सामयिकत्वात्शब्दार्थसम्प्रत्ययस्य ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, sāmayikatvāt śabdārthasampratyayasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We reply it is through convention that the meaning of a word is understood.</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जातिविशेषे च अनियमात् ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jātiviśeṣe ca aniyamāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no universal uniformity of connection between a word and its meaning.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदप्रामाण्यमनृतव्याघातपुनरुक्तदोषेभ्यः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadaprāmāṇyam anṛtavyāghātapunaruktadoṣebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Veda, some say, is unreliable as it involves the faults of untruth, contradiction and tautology.</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, कर्मकर्तृसाधनवैगुण्यात् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, karmakartṛsādhanavaiguṇyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The so-called untruth in the Veda comes from some defect in the act, operator or materials of sacrifice.</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्युपेत्य कालभेदे दोषवचनात् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyupetya kālabhede doṣavacanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contradiction would occur if there were alteration of the time agreed upon.</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुवादोपपत्तेः च ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anuvādopapatteḥ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no tautology, because re-inculcation is of advantage.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाक्यविभागस्य च अर्थग्रहणात् ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vākyavibhāgasya ca arthagrahaṇāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And because there is necessity for the classification of Vedic speech.</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विध्यर्थवादानुवादवचनविनियोगात् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidhyarthavādānuvādavacanaviniyogāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Vedic speech being divided on the principle of injunction, persuasion and re-inculcation.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विधिः विधायकः ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidhiḥ vidhāyakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An injunction is that which exhorts us to adopt a certain course of action [as the means of attaining good].</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्तुतिः निन्दा परकृतिः पुराकल्पः इति अर्थवादः ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">stutiḥ nindā parakṛtiḥ purākalpaḥ iti arthavādaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Persuasion is effected through praise, blame, warning, and prescription.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विधिविहितस्य अनुवचनमनुवादः ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidhivihitasya anuvacanam anuvādaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Re-inculcation is the repetition of that which has been enjoined by an injunction.</p></div>
+</div>
+<div class="bv prose" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अनुवादपुनरुक्तयोः विशेषः, शब्दाभ्यासोपपत्तेः ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na anuvādapunaruktayoḥ viśeṣaḥ, śabdābhyāsopapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, some say, no difference between re-inculcation and tautology, as there is in either case a repetition of some expression already used.</p></div>
+</div>
+<div class="bv prose" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शीघ्रतरगमनोपदेशवतभ्यासात्न अविशेषः ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śīghrataragamanopadeśavat abhyāsāt na aviśeṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is a difference, because re-inculcation serves some useful purpose, e.g., a command to go faster.</p></div>
+</div>
+<div class="bv prose" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मन्त्रायुर्वेदप्रामाण्यवत्च तत्प्रामाण्यम्, आप्तप्रामाण्यात् ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mantrāyurvedaprāmāṇyavat ca tatprāmāṇyam, āptaprāmāṇyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Veda is reliable like the spell and medical science, because of the reliability of their authors.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-2.html"><span>Before</span> (1.2)</a>
+<a rel="next" href="2-2.html"><span>After</span> (2.2)</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,10 +1,9 @@
-/* The visual library: the home page's bookcase, and the fourteen texts on it laid out as
- * books. It is a layer over pages that are whole without it: the readers' scripts write
- * plain HTML, and this adds book.css, book.js, leaf.js and a class to it. book.js then sets
- * the page's text on facing pages, and leaf.js turns them.
+/* The visual library: the home page's bookcase, and the texts on it laid out as books. It is a
+ * layer over pages that are whole without it: reader.mjs writes plain HTML, and this adds
+ * book.css, book.js, leaf.js and a class to it. book.js then sets the page's text on facing
+ * pages, and leaf.js turns them.
  *
- * To go back to the plain site, set LIBRARY to false and run the build. The site as it was
- * before the library is commit a366d4700 (22 December 2026). */
+ * To go back to the plain site, set LIBRARY to false and run the build. */
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
 
@@ -18,8 +17,6 @@ const pc = (n) => +(n * 100).toFixed(2);
 /** A box as custom properties: --desk: top right bottom left, as an inset. */
 const inset = ([x0, y0, x1, y1]) => `${pc(y0)}% ${pc(1 - x1)}% ${pc(1 - y1)}% ${pc(x0)}%`;
 const places = (box) => CASES.map(([c]) => `--${c}:${inset(box(SCENE[c]))}`).join(";");
-// (a phone's screen is finer than the eye, so it is sent three fifths of what it could show)
-const srcset = (c) => SCENE[c].widths.map((w) => `library/${c}-${w}.webp ${w}w`).join(", ");
 
 /** The books, in the groups they stand in and in their order there. `at` is the folder a
  *  book's pages are in; `w` and `h` how thick (by the length of the text) and how tall it is;
@@ -43,7 +40,7 @@ export const GROUPS = [
         { at: "texts/kaushitaki-brahmana", en: "Kauṣītaki Brāhmaṇa", sa: "कौषीतकिब्राह्मणम्", w: 60, h: 90, cloth: "#58241a", about: "The fire offerings and the Soma sacrifice, explained." },
     ] },
     { key: "epics", en: "Epics and Purāṇas", books: [
-        { at: "ramayana", en: "Rāmāyaṇa", sa: "रामायणम्", w: 104, h: 99, cloth: "#1f4634", about: "Vālmīki’s story of Rāma, in seven kāṇḍas." },
+        { at: "ramayana", en: "Rāmāyaṇa", sa: "रामायणम्", w: 104, h: 99, cloth: "#1f4634", about: "Vālmīki’s story of Rāma, in seven books." },
         { at: "gita", en: "Bhagavad Gītā", sa: "श्रीमद्भगवद्गीता", w: 62, h: 88, cloth: "#1f2f56", about: "Kṛṣṇa and Arjuna on the field, with six commentaries." },
         { at: "harivamsha", en: "Harivaṃśa", sa: "हरिवंशः", w: 74, h: 92, cloth: "#4a2347", about: "The supplement to the Mahābhārata: Kṛṣṇa’s family and life." },
         { at: "bhagavata", en: "Bhāgavata Purāṇa", sa: "श्रीमद्भागवतपुराणम्", w: 98, h: 95, cloth: "#7a1f2b", spine: ["श्रीमद्भागवत<br>पुराणम्", "Bhāgavata<br>Purāṇa"], about: "From the creation to the Kali Yuga, in twelve books." },
@@ -102,9 +99,9 @@ function frontispiece(book, up) {
  *  part before them. It is what the lists of contents say. */
 function order(pages, index) {
     if (/class="[^"]*\breader-main\b/.test(pages[index])) return [index]; // a chapter, or a book that is all on one page
-    const list = pages[index].match(/<ol class="(?:chapter|verse)-list[^>]*>([\s\S]*?)<\/ol>/);
-    if (!list) throw new Error(`${index}: a page of contents with no list`);
-    return [index, ...[...list[1].matchAll(/<li><a href="([^"#]+)"/g)].flatMap(([, href]) => order(pages, posix.join(posix.dirname(index), href)))];
+    const lists = [...pages[index].matchAll(/<ol class="toc">([\s\S]*?)<\/ol>/g)].map((m) => m[1]).join("");
+    if (!lists) throw new Error(`${index}: a page of contents with no list`);
+    return [index, ...[...lists.matchAll(/<li><a href="([^"#]+)"/g)].flatMap(([, href]) => order(pages, posix.join(posix.dirname(index), href)))];
 }
 
 const bookOf = (file) => BOOKS.find((b) => file.startsWith(`${b.at}/`));
@@ -121,17 +118,14 @@ const HEAD = `<script>(function(h){h.classList.add('book');try{h.dataset.turn=se
 /** A reader's page as a page of its book; `prev` and `next` are the pages it is turned to. */
 function asBook(file, html, book, prev, next) {
     const up = "../".repeat(file.split("/").length - 1), index = `${book.at}/index.html`;
-    const to = (rel, page) => page ? `<link rel="${rel}" href="${posix.relative(posix.dirname(file), page)}">` : "";
+    const to = (rel, page) => page ? `<link rel="${rel}" href="${posix.relative(posix.dirname(file), page)}">\n` : "";
     html = html
         .replace(`<html lang="en">`, `<html lang="en" style="--cloth:${book.cloth}">`)
-        // the book is set in the reader's own serif, which has every letter of the transliteration
-        .replace(/ *<link rel="preload"[^>]*Bagnard[^>]*>\n/, "")
-        .replace(/( *)(<link rel="stylesheet" href="[^"]*site\.css">\n)/, (m, sp, link) => `${m}${sp}<link rel="stylesheet" href="${up}book.css">\n${sp}${HEAD}\n`)
-        // last of the scripts; the page is painted once it is set, not before
-        .replace("</head>", `${[to("prev", prev), to("next", next)].filter(Boolean).map((l) => `    ${l}\n`).join("")}    <script src="${up}leaf.js" defer blocking="render"></script>\n    <script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
-    if (file === index) return html
-        .replace("<h1", () => `${frontispiece(book, up)}<h1`)
-        .replace(/<ol class="(?:chapter|verse)-list/, (m) => `<h2 class="contents-h" id="contents">Contents</h2>\n${m}`);
+        .replace(/(<link rel="stylesheet" href="[^"]*site\.css">\n)/, (m) => `${m}<link rel="stylesheet" href="${up}book.css">\n${HEAD}\n`)
+        // book.js is last of the scripts; the page is painted once it is set, not before
+        .replace(/(reader\.js" defer)/, `$1 blocking="render"`)
+        .replace("</head>", `${to("prev", prev)}${to("next", next)}<script src="${up}leaf.js" defer blocking="render"></script>\n<script src="${up}book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>\n</head>`);
+    if (file === index) return html.replace(`<header class="title">`, () => `${frontispiece(book, up)}<header class="title">`);
     // the way back from a chapter is to the contents, not to the picture
     return html.replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, (nav) => nav.replace(/href="([^"#]+)"/g, (m, href) => posix.join(posix.dirname(file), href) === index ? `href="${href}#contents"` : m));
 }
@@ -157,49 +151,27 @@ export function asBooks(pages) {
 /** What the bookcase needs in the home page's head. */
 export const SHELF = [`<link rel="stylesheet" href="book.css">`, `<script>${QUIET}</script>`, `<script src="shelf.js" defer></script>`];
 
-/** The bookcase, for the home page. */
-export const shelves = (esc) => [
-    `<div class="case">`,
-    `<picture>`,
-    ...CASES.filter(([, media]) => media).map(([c, media]) => `<source media="${media}" srcset="${srcset(c)}" sizes="${c === "phone" ? "60vw" : "100vw"}" width="${SCENE[c].w}" height="${SCENE[c].h}">`),
-    `<img class="scene" src="library/desk-${SCENE.desk.widths[0]}.webp" srcset="${srcset("desk")}" sizes="100vw" width="${SCENE.desk.w}" height="${SCENE.desk.h}" alt="" fetchpriority="high">`,
-    `</picture>`,
-    `<span class="flame" style="${places((s) => [...s.flame, ...s.flame])}" aria-hidden="true"></span>`,
-    `<ul class="shelf" aria-label="The books">`,
-    ...BOOKS.map((b) => {
-        const id = b.at.replace("/", "-");
-        if (!CASES.every(([c]) => SCENE[c].books[id])) throw new Error(`${b.en} is not in the pictures of the bookcase: see tools/library/README.md`);
-        return `<li style="${places((s) => s.books[id])}"><a class="spine" href="${b.at}/index.html" style="--cloth:${b.cloth};--ar:${(59.4 / b.h).toFixed(3)}" data-id="${id}" data-out="${inset(SCENE.desk.out[id])}" data-about="${esc(b.about)}"><span class="sa" lang="sa">${b.sa}</span> <span class="en">${esc(b.en)}</span></a></li>`;
-    }),
-    `</ul>`,
-    `<p class="label" style="${places((s) => s.plate)}" aria-hidden="true">Choose a book to open it.</p>`,
-    `</div>`,
-];
-
-/** The home page without the library: a card for each of the six readers. */
-export const DOORS = `<div class="doors">
-    <a class="door" href="rigveda/index.html">
-        <h2>Ṛgveda <span lang="sa">ऋग्वेदः</span></h2>
-        <p>The hymns of the oldest Veda: 10,552 verses with their Vedic accents. In Sanskrit and English.</p>
-    </a>
-    <a class="door" href="upanisad/index.html">
-        <h2>Upaniṣads <span lang="sa">उपनिषदः</span></h2>
-        <p>Nine of the principal Upaniṣads, seven of them with Śaṅkara's commentary. In Sanskrit and English.</p>
-    </a>
-    <a class="door" href="gita/index.html">
-        <h2>Bhagavad Gītā <span lang="sa">श्रीमद्भगवद्गीता</span></h2>
-        <p>Kṛṣṇa and Arjuna on the field of Kurukṣetra, verse by verse, with six commentaries. In Sanskrit and English.</p>
-    </a>
-    <a class="door" href="ramayana/index.html">
-        <h2>Rāmāyaṇa <span lang="sa">रामायणम्</span></h2>
-        <p>Vālmīki's story of Rāma in seven kāṇḍas. In Sanskrit and English.</p>
-    </a>
-    <a class="door" href="harivamsha/index.html">
-        <h2>Harivaṃśa <span lang="sa">हरिवंशः</span></h2>
-        <p>The supplement to the Mahābhārata: Kṛṣṇa's family and his life. In Sanskrit and English.</p>
-    </a>
-    <a class="door" href="bhagavata/index.html">
-        <h2>Bhāgavata Purāṇa <span lang="sa">श्रीमद्भागवतपुराणम्</span></h2>
-        <p>From the creation to the coming of the Kali Yuga, in twelve books. In Sanskrit and English.</p>
-    </a>
-</div>`.split("\n");
+/** The bookcase, for the home page. Each of its pictures is sent in strips, from the top. */
+export const shelves = (esc) => {
+    const srcset = (c, i) => SCENE[c].widths.map((w) => `library/${c}-${i + 1}-${w}.webp ${w}w`).join(", ");
+    const { desk } = SCENE, box = ([top, height]) => [0, top, 1, top + height];
+    return [
+        `<div class="case" style="${CASES.map(([c]) => `--${c}:${SCENE[c].w}/${SCENE[c].h}`).join(";")}">`,
+        ...desk.strips.map((s, i) => `<picture class="strip" style="${places((c) => box(c.strips[i]))}">${CASES.filter(([, media]) => media).map(([c, media]) =>
+            // (a phone's screen is finer than the eye, so it is sent three fifths of what it could show)
+            `<source media="${media}" srcset="${srcset(c, i)}" sizes="${c === "phone" ? "60vw" : "100vw"}">`).join("")}<img src="library/desk-${i + 1}-${desk.widths[0]}.webp" srcset="${srcset("desk", i)}" sizes="100vw" width="${desk.w}" height="${Math.round(s[1] * desk.h)}" alt=""${["fetchpriority=\"high\"", "", "loading=\"lazy\""].map((a) => a && ` ${a}`)[i]}></picture>`),
+        `<span class="flame" style="${places((s) => [...s.flame, ...s.flame])}" aria-hidden="true"></span>`,
+        ...GROUPS.flatMap((g) => [
+            `<h2 class="visually-hidden">${esc(g.en)}</h2>`,
+            `<ul class="shelf">`,
+            ...BOOKS.filter((b) => b.group === g.key).map((b) => {
+                if (!CASES.every(([c]) => SCENE[c].books[b.id])) throw new Error(`${b.en} is not in the pictures of the bookcase: see tools/library/README.md`);
+                return `<li style="${places((s) => s.books[b.id])}"><a class="spine" href="${b.at}/index.html" style="--cloth:${b.cloth};--ar:${(59.4 / b.h).toFixed(3)}" data-id="${b.id}" data-group="${g.key}" data-out="${inset(desk.out[b.id])}" data-about="${esc(b.about)}"><span lang="sa">${b.sa}</span> <span class="en">${esc(b.en)}</span></a></li>`;
+            }),
+            `</ul>`,
+        ]),
+        // the brass plate under each group, with its name (shelf.js: and what the book is that you point at)
+        ...CASES.flatMap(([c]) => SCENE[c].plates.map(([g, ...at]) => `<p class="plate on-${c}" data-group="${g}" style="inset:${inset(at)}" aria-hidden="true">${esc(GROUPS.find((x) => x.key === g).en)}</p>`)),
+        `</div>`,
+    ];
+};

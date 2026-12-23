@@ -1,132 +1,608 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#2b4753">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nyāya Sūtra 4.1 · Indic Library</title>
+<title>Nyāya Sūtra 4.1: (4.1) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nyāya Sūtra, Adhyāya 4, āhnika 1: 68 sūtras in Sanskrit and transliteration, with an English translation. It begins: pravṛttiryathoktā.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nyāya Sūtra, book 4, chapter 1: (4.1). 68 sūtras in Sanskrit and transliteration, with an English translation. “Activity, as it is, has been explained.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/nyaya-sutra/4-1">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nyāya Sūtra 4.1 · Indic Library">
-<meta property="og:description" content="Nyāya Sūtra, Adhyāya 4, āhnika 1: 68 sūtras in Sanskrit and transliteration, with an English translation. It begins: pravṛttiryathoktā.">
+<meta property="og:title" content="Nyāya Sūtra 4.1: (4.1) · Indic Library">
+<meta property="og:description" content="Nyāya Sūtra, book 4, chapter 1: (4.1). 68 sūtras in Sanskrit and transliteration, with an English translation. “Activity, as it is, has been explained.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/nyaya-sutra/4-1">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3-2.html">
+<link rel="next" href="4-2.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nyāya Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nyāya Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nyāya Sūtra <span class="ref">4.1</span> <span class="ref-sa" lang="sa">४.१</span></h1>
-<p class="ch-sub">Adhyāya 4, āhnika 1: 68 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nyāya Sūtra" data-sa="न्यायसूत्रम्" data-ref="4.1">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ४, आह्निकम् १</p>
+<p class="over">Book 4, chapter 1</p>
+<h1>(4.1)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-nyaya-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-nyaya-sutra">Satīśa Chandra Vidyābhūṣaṇa, 1913</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">4.1.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रवृत्तिर्यथोक्ता ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pravṛttiryathoktā ||</p></div><div class="bv-en" data-show="en"><p>Activity, as it is, has been explained.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">4.1.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथा दोषाः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā doṣāḥ ||</p></div><div class="bv-en" data-show="en"><p>So the faults.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">4.1.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रैराश्यं रागद्वेषमोहार्थान्तर्भावात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">trairāśyaṃ rāgadveṣamohārthāntarbhāvāt ||</p></div><div class="bv-en" data-show="en"><p>The faults are divisible in three groups, as all of them are included in affection, aversion and stupidity.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">4.1.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, एकप्रत्यनीकभावात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, ekapratyanīkabhāvāt ||</p></div><div class="bv-en" data-show="en"><p>It is, some say, not so, because they are the opposites of one single thing.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">4.1.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यभिचारादहेतुः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyabhicārādahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>This reason, we reply, is not good, because it is erratic.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">4.1.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषां मोहः पापीयान्, नामूढस्येतरोत्पत्तेः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ mohaḥ pāpīyān, nāmūḍhasyetarotpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>Of the three, stupidity is the worst, because in the case of a person who is not stupid, the other two do not come into existence.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">4.1.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निमित्तनैमित्तिकभावादर्थान्तरभावो दोषेभ्यः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nimittanaimittikabhāvādarthāntarabhāvo doṣebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is then, says an opponent, a difference between stupidity and other faults owing to their interrelation of cause and effect.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">4.1.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न दोषलक्षणावरोधान्मोहस्य ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na doṣalakṣaṇāvarodhānmohasya ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so, because faults as already defined include stupidity.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">4.1.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निमित्तनैमित्तिकोपपत्तेश्च तुल्यजातीयानामप्रतिषेधः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nimittanaimittikopapatteśca tulyajātīyānāmapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>And there is, we reply, no prohibition for homogeneous things to stand in the relation of cause and effect.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">4.1.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मनित्यत्वे प्रेत्यभावसिद्धिः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātmanityatve pretyabhāvasiddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>Transmigration is possible if the soul is eternal.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">4.1.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्ताद्व्यक्तानाम्, प्रत्यक्षप्रामाण्यात् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktād vyaktānām, pratyakṣaprāmāṇyāt ||</p></div><div class="bv-en" data-show="en"><p>There is evidence of perception as to the production of the distinct from the distinct.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">4.1.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, घटाद्घटनिष्पत्तेः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, ghaṭād ghaṭaniṣpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>It is, some say, not so, because a jar is not produced from another jar.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">4.1.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्ताद्घटनिष्पत्तेरप्रतिषेधः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktād ghaṭaniṣpatterapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, we reply, no prohibition for a jar being produced from a distinct thing.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">4.1.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभावाद्भावोत्पत्तिः, नानुपमृद्य प्रादुर्भावात् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhāvād bhāvotpattiḥ, nānupamṛdya prādurbhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that entity arises from non-entity, as there is no manifestation unless there has been destruction.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">4.1.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्याघातादप्रयोगः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyāghātādaprayogaḥ ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so, because such an expression, inconsistent as it is, cannot be employed.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">4.1.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, अतीतानागतयोः कारकशब्दप्रयोगात् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, atītānāgatayoḥ kārakaśabdaprayogāt ||</p></div><div class="bv-en" data-show="en"><p>There is, says the objector, no inconsistency, because terms expressive of action are figuratively applied to the past and future.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">4.1.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, विनष्टेभ्योऽनिष्पत्तेः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, vinaṣṭebhyo 'niṣpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so, because nothing is produced from things destroyed.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">4.1.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रमनिर्देशादप्रतिषेधः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kramanirdeśādapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no objection if destruction is pointed out only as a step in the processes of manifestation.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">4.1.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ईश्वरः कारणम्, पुरुषकर्माफल्यदर्शनात् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">īśvaraḥ kāraṇam, puruṣakarmāphalyadarśanāt ||</p></div><div class="bv-en" data-show="en"><p>God, says some one, is the sole cause of fruits, because man’s acts are found occasionally to be unattended by them.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">4.1.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, पुरुषकर्माभावे फ्लानिष्पत्तेः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, puruṣakarmābhāve phlāniṣpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>This is, some are afraid, not so, because in the absence of man’s acts there is no production of fruits.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">4.1.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्कारितत्वादहेतुः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatkāritatvād ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>Since fruits are awarded by God, man’s acts, we conclude, are not the sole cause thereof.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">4.1.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनिमित्ततो भावोत्पत्तिः, कण्टकतैक्ष्ण्यादिदर्शनात् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">animittato bhāvotpattiḥ, kaṇṭakataikṣṇyādidarśanāt ||</p></div><div class="bv-en" data-show="en"><p>From an observation of the sharpness of thorn, etc., some say that entities are produced from no cause.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">4.1.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनिमित्तनिमित्तत्वान्ननिमित्ततः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">animittanimittatvānnanimittataḥ ||</p></div><div class="bv-en" data-show="en"><p>Entities cannot be said to be produced from no-cause, because the no-cause is, according to some, the cause of the production.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">4.1.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निमित्तनिमित्तयोरर्थान्तरभावादप्रतिषेधः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nimittanimittayorarthāntarabhāvādapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>The aforesaid reason presents no opposition, because cause and no-cause are two entirely different things.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">4.1.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वमनित्यम्, उत्पत्तिविनाशधर्मकत्वात् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvam anityam, utpattivināśadharmakatvāt ||</p></div><div class="bv-en" data-show="en"><p>All, says some one, are non-eternal, because they possess the character of being produced and destroyed.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">4.1.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, अनित्यतानित्यत्वात् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, anityatānityatvāt ||</p></div><div class="bv-en" data-show="en"><p>These are, we reply, not so, because of the non-eternalness being eternal.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">4.1.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदनित्यत्वमग्नेर्दाह्यं विनाश्यानुविनाशवत् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadanityatvamagnerdāhyaṃ vināśyānuvināśavat ||</p></div><div class="bv-en" data-show="en"><p>Some hold non-eternalness to be not eternal on the analogy of a fire which dies out after the combustibles have perished.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">4.1.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यस्याप्रत्याख्यानम्, यथोपलब्धि व्यवस्थानात् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityasyāpratyākhyānam, yathopalabdhi vyavasthānāt ||</p></div><div class="bv-en" data-show="en"><p>There is no denial of the eternal, as there is a regulation as to the character of our perception.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">4.1.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वं नित्यम्, पञ्चभूतनित्यत्वात् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvaṃ nityam, pañcabhūtanityatvāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that all are eternal, because the five elements are so.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">4.1.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, उत्पत्तिविनाशकारणोपलब्धेः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, utpattivināśakāraṇopalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>These are, we reply, not so, because we perceive the causes of production and destruction.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">4.1.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तल्लक्षणावरोधादप्रतिषेधः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tallakṣaṇāvarodhādapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>This is, some say, no refutation, because the character of the elements is possessed by the things which are produced or destroyed.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">4.1.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, उत्पत्तितत्कारणोपलब्धेः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, utpattitatkāraṇopalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>This is, we reply, no opposition, because we perceive production and the cause thereof.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">4.1.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, व्यवस्थानुपपत्तेः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, vyavasthānupapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>If all things were eternal there would be no regulation of time.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">4.1.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वं पृथग्, भावलक्षणपृथक्त्वात् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvaṃ pṛthag, bhāvalakṣaṇapṛthaktvāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that all are aggregates because each consists of several marks.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">4.1.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, अनेकलक्षणैरेकभावनिष्पत्तेः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, anekalakṣaṇairekabhāvaniṣpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>These are, we reply, not so because by several marks one single entity is constituted.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">4.1.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लक्षणव्यवस्थानादेवाप्रतिषेधः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lakṣaṇavyavasthānādevāpratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, moreover, no opposition on account of the very distribution of the marks.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">4.1.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वमभावो भावेष्वितरेतराभावसिद्धेः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvam abhāvo bhāveṣvitaretarābhāvasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>All are non-entities because the entities are non-existent in relation to one another.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">4.1.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, स्वभावसिद्धेर्भावानाम् ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, svabhāvasiddherbhāvānām ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so because the entities are existent in reference to themselves.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">4.1.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न स्वभावसिद्धिः, आपेक्षिकत्वात् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na svabhāvasiddhiḥ, āpekṣikatvāt ||</p></div><div class="bv-en" data-show="en"><p>Some say, that entities are not self-existent inasmuch as they exist in relation to one another.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">4.1.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्याहतत्वादयुक्तम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyāhatatvādayuktam ||</p></div><div class="bv-en" data-show="en"><p>The doctrine, we reply, is unreasonable because it hurts itself.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">4.1.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संख्यैकान्तासिद्धिः, कारणानुपपत्त्युपपत्तिभ्याम् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃkhyaikāntāsiddhiḥ, kāraṇānupapattyupapattibhyām ||</p></div><div class="bv-en" data-show="en"><p>Neither through the reason being given nor through the reason being omitted there is the establishment of the fixity of number.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">4.1.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, कारणवयवाभावात् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, kāraṇavayavābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>This is, some say, not so, because the reason is a part of the number.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">4.1.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निरवयवत्वादहेतुः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">niravayavatvādahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>The reason, we reply, is not valid because there is no part available for the purpose.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">4.1.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सद्यः कालान्तरे च फलनिष्पत्तेः संशयः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sadyaḥ kālāntare ca phalaniṣpatteḥ saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>There arises doubt as to the fruit which is produced either instantly or after a long interval.</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">4.1.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न सद्यः, कालान्तरोपभोग्यत्वात् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na sadyaḥ, kālāntaropabhogyatvāt ||</p></div><div class="bv-en" data-show="en"><p>The fruit, we reply, is not immediate because it is enjoyable after a lapse of time.</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">4.1.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कालान्तरेणानिष्पत्तिहेतुर्विनाशात् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kālāntareṇāniṣpattiheturvināśāt ||</p></div><div class="bv-en" data-show="en"><p>It cannot, says some one, be produced after a lapse of time because the cause has disappeared.</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">4.1.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राङ्निष्पत्तेर्वृक्षफलवत्तत्स्यात् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāṅniṣpattervṛkṣaphalavat tatsyāt ||</p></div><div class="bv-en" data-show="en"><p>This fruit, before it is produced, bears analogy to the fruit of a tree.</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">4.1.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नासन्न सन्न सदसत्, सदसतोर्वैधर्मयात् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsanna sanna sadasat, sadasatorvaidharmayāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that the fruit, anterior to its production, is neither existent nor non-existent nor both, because existence and non-existence are incongruous.</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">4.1.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उत्पादव्ययदर्शनात् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">utpādavyayadarśanāt ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, a fact that the fruit before it was produced was non-existent because we witness the production and destruction.</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">4.1.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बुद्धिसिद्धं तु तदसत् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">buddhisiddhaṃ tu tadasat ||</p></div><div class="bv-en" data-show="en"><p>That it was non-existent, is established by our understanding.</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">4.1.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आश्रयव्यतिरेकाद्वृक्षफलोत्पत्तिवदित्यहेतुः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āśrayavyatirekād vṛkṣaphalotpattivad ityahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that the analogy to the fruit of a tree is ill-founded because a receptacle is awanting.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">4.1.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रीतेरात्माश्रयत्वादप्रतिषेधः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prīterātmāśrayatvādapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>The foregoing objection, we reply, is unreasonable because the soul is the receptacle of happiness.</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">4.1.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न पुत्रपशुस्त्रीपरिच्छेदहिरण्यान्नादिफलनिर्द्देशात् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na putrapaśustrīparicchedahiraṇyānnādiphalanirddeśāt ||</p></div><div class="bv-en" data-show="en"><p>The soul, some say, cannot be the receptacle for the fruits which are mentioned, viz., a son, a wife, cattle, attendants, gold, food, etc.</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">4.1.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्सम्बन्धात्फलनिष्पत्तेस्तेषु फलवदुपचारः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatsambandhāt phalaniṣpattesteṣu phalavadupacāraḥ ||</p></div><div class="bv-en" data-show="en"><p>The fruit, we reply, is attributed to them because it is produced through their conjunction.</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">4.1.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विविधवाधनायोगाद्दुःखमेव जन्मोत्पत्तिः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vividhavādhanāyogād duḥkhameva janmotpattiḥ ||</p></div><div class="bv-en" data-show="en"><p>Birth is a pain because it is connected with various distresses.</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">4.1.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, सुखस्याप्यन्तरालनिष्पत्तेः ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, sukhasyāpyantarālaniṣpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>Pleasure is not denied because it is produced at intervals.</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">4.1.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भाधनानिवृत्तेर्वेदयतः प्र्येषणदोषादप्रतिषेधः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhādhanānivṛttervedayataḥ pryeṣaṇadoṣādapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>This is, we reply, no opposition because distresses do not disappear from a person who enjoys one pleasure and seeks another.</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">4.1.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुःखविकल्पे सुखाभिमानाच्च ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">duḥkhavikalpe sukhābhimānācca ||</p></div><div class="bv-en" data-show="en"><p>And because there is conceit of pleasure in what is only another name for pain.</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">4.1.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋणक्लेशप्रवृत्त्यनुब्न्धादपवर्गाभावः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛṇakleśapravṛttyanubndhādapavargābhāvaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, some say, no opportunity for us to attain release because of the continual association of our debts, troubles and activities.</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">4.1.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रधानशब्दानुपपत्तेर्गुणशब्देनानुवादो निन्दाप्रशंसोपपत्तेः ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pradhānaśabdānupapatterguṇaśabdenānuvādo nindāpraśaṃsopapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>If an expression is inadmissible in its literal sense we are to accept it in its secondary meaning to suit blame or praise.</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">4.1.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समारोपणादात्मन्यप्रतिषेधः ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samāropaṇādātmanyapratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no lack of opportunity for our release because the sacrifices (to be performed for clearing off our debts) are trusted to the soul.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">4.1.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पात्रचयान्तानुपपत्तेश्च फलाभावः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pātracayāntānupapatteśca phalābhāvaḥ ||</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">4.1.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुषुप्तस्य स्वप्नादर्शने क्लेशाभावादपवर्गः ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suṣuptasya svapnādarśane kleśābhāvādapavargaḥ ||</p></div><div class="bv-en" data-show="en"><p>As there is no distress in a person who is sound asleep and sees no dream, so there is no association of troubles in one who attains release.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">4.1.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न प्रवृत्तिः प्रतिसन्धानाय हीनक्लेशस्य ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na pravṛttiḥ pratisandhānāya hīnakleśasya ||</p></div><div class="bv-en" data-show="en"><p>The activity of one who has got rid of the troubles does not tend to obstruction.</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">4.1.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, क्लेशसन्ततेः स्वाभाविकत्वात् ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, kleśasantateḥ svābhāvikatvāt ||</p></div><div class="bv-en" data-show="en"><p>There is, some say, no end of troubles because these are natural.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">4.1.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रागुत्पत्तेरभावानित्यत्ववत्स्वाभाविकेऽप्यनित्यत्वम् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāgutpatterabhāvānityatvavat svābhāvike 'pyanityatvam ||</p></div><div class="bv-en" data-show="en"><p>Even the natural, says some one, are non-eternal like the non-existence that was antecedent to production.</p></div></div></div>
-<div class="bv prose" id="v67"><p class="bv-n"><a href="#v67">4.1.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अणुश्यामतानित्यत्ववद्वा ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṇuśyāmatānityatvavad vā ||</p></div><div class="bv-en" data-show="en"><p>Or non-eternal like the blackness of an atom.</p></div></div></div>
-<div class="bv prose" id="v68"><p class="bv-n"><a href="#v68">4.1.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, सङ्कल्पनिमित्तत्वाच्च रागादीनाम् ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, saṅkalpanimittatvācca rāgādīnām ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so because affection etc. are caused by misapprehension.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रवृत्तिर्यथोक्ता ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pravṛttiryathoktā ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3-2.html">← 3.2</a><a class="next" rel="next" href="4-2.html">4.2 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-nyAyasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-nyaya-sutra">About this text</a>.</p>
-<p class="lic">English by Satīśa Chandra Vidyābhūṣaṇa, from <a href="https://archive.org/details/TheNyayaSutrasOfGotama">The Nyāya Sūtras of Gotama (Sacred Books of the Hindus 8, Allahabad, 1913)</a>; in the public domain. <a href="../../attributions.html#text-nyaya-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Activity, as it is, has been explained.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथा दोषाः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā doṣāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So the faults.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रैराश्यं रागद्वेषमोहार्थान्तर्भावात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">trairāśyaṃ rāgadveṣamohārthāntarbhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The faults are divisible in three groups, as all of them are included in affection, aversion and stupidity.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, एकप्रत्यनीकभावात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, ekapratyanīkabhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, some say, not so, because they are the opposites of one single thing.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यभिचारादहेतुः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyabhicārādahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This reason, we reply, is not good, because it is erratic.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषां मोहः पापीयान्, नामूढस्येतरोत्पत्तेः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ mohaḥ pāpīyān, nāmūḍhasyetarotpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the three, stupidity is the worst, because in the case of a person who is not stupid, the other two do not come into existence.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निमित्तनैमित्तिकभावादर्थान्तरभावो दोषेभ्यः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nimittanaimittikabhāvādarthāntarabhāvo doṣebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is then, says an opponent, a difference between stupidity and other faults owing to their interrelation of cause and effect.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न दोषलक्षणावरोधान्मोहस्य ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na doṣalakṣaṇāvarodhānmohasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so, because faults as already defined include stupidity.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निमित्तनैमित्तिकोपपत्तेश्च तुल्यजातीयानामप्रतिषेधः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nimittanaimittikopapatteśca tulyajātīyānāmapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And there is, we reply, no prohibition for homogeneous things to stand in the relation of cause and effect.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मनित्यत्वे प्रेत्यभावसिद्धिः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātmanityatve pretyabhāvasiddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Transmigration is possible if the soul is eternal.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्ताद्व्यक्तानाम्, प्रत्यक्षप्रामाण्यात् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktād vyaktānām, pratyakṣaprāmāṇyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is evidence of perception as to the production of the distinct from the distinct.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, घटाद्घटनिष्पत्तेः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, ghaṭād ghaṭaniṣpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, some say, not so, because a jar is not produced from another jar.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्ताद्घटनिष्पत्तेरप्रतिषेधः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktād ghaṭaniṣpatterapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, we reply, no prohibition for a jar being produced from a distinct thing.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभावाद्भावोत्पत्तिः, नानुपमृद्य प्रादुर्भावात् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhāvād bhāvotpattiḥ, nānupamṛdya prādurbhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that entity arises from non-entity, as there is no manifestation unless there has been destruction.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्याघातादप्रयोगः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyāghātādaprayogaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so, because such an expression, inconsistent as it is, cannot be employed.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, अतीतानागतयोः कारकशब्दप्रयोगात् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, atītānāgatayoḥ kārakaśabdaprayogāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, says the objector, no inconsistency, because terms expressive of action are figuratively applied to the past and future.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, विनष्टेभ्योऽनिष्पत्तेः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, vinaṣṭebhyo ’niṣpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so, because nothing is produced from things destroyed.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रमनिर्देशादप्रतिषेधः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kramanirdeśādapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no objection if destruction is pointed out only as a step in the processes of manifestation.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ईश्वरः कारणम्, पुरुषकर्माफल्यदर्शनात् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">īśvaraḥ kāraṇam, puruṣakarmāphalyadarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>God, says some one, is the sole cause of fruits, because man’s acts are found occasionally to be unattended by them.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, पुरुषकर्माभावे फ्लानिष्पत्तेः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, puruṣakarmābhāve phlāniṣpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, some are afraid, not so, because in the absence of man’s acts there is no production of fruits.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्कारितत्वादहेतुः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatkāritatvād ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Since fruits are awarded by God, man’s acts, we conclude, are not the sole cause thereof.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनिमित्ततो भावोत्पत्तिः, कण्टकतैक्ष्ण्यादिदर्शनात् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">animittato bhāvotpattiḥ, kaṇṭakataikṣṇyādidarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From an observation of the sharpness of thorn, etc., some say that entities are produced from no cause.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनिमित्तनिमित्तत्वान्ननिमित्ततः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">animittanimittatvānnanimittataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Entities cannot be said to be produced from no-cause, because the no-cause is, according to some, the cause of the production.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निमित्तनिमित्तयोरर्थान्तरभावादप्रतिषेधः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nimittanimittayorarthāntarabhāvādapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The aforesaid reason presents no opposition, because cause and no-cause are two entirely different things.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वमनित्यम्, उत्पत्तिविनाशधर्मकत्वात् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvam anityam, utpattivināśadharmakatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All, says some one, are non-eternal, because they possess the character of being produced and destroyed.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, अनित्यतानित्यत्वात् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, anityatānityatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These are, we reply, not so, because of the non-eternalness being eternal.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदनित्यत्वमग्नेर्दाह्यं विनाश्यानुविनाशवत् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadanityatvamagnerdāhyaṃ vināśyānuvināśavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some hold non-eternalness to be not eternal on the analogy of a fire which dies out after the combustibles have perished.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यस्याप्रत्याख्यानम्, यथोपलब्धि व्यवस्थानात् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityasyāpratyākhyānam, yathopalabdhi vyavasthānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no denial of the eternal, as there is a regulation as to the character of our perception.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वं नित्यम्, पञ्चभूतनित्यत्वात् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvaṃ nityam, pañcabhūtanityatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that all are eternal, because the five elements are so.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, उत्पत्तिविनाशकारणोपलब्धेः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, utpattivināśakāraṇopalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These are, we reply, not so, because we perceive the causes of production and destruction.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तल्लक्षणावरोधादप्रतिषेधः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tallakṣaṇāvarodhādapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, some say, no refutation, because the character of the elements is possessed by the things which are produced or destroyed.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, उत्पत्तितत्कारणोपलब्धेः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, utpattitatkāraṇopalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, we reply, no opposition, because we perceive production and the cause thereof.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, व्यवस्थानुपपत्तेः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, vyavasthānupapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If all things were eternal there would be no regulation of time.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वं पृथग्, भावलक्षणपृथक्त्वात् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvaṃ pṛthag, bhāvalakṣaṇapṛthaktvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that all are aggregates because each consists of several marks.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, अनेकलक्षणैरेकभावनिष्पत्तेः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, anekalakṣaṇairekabhāvaniṣpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These are, we reply, not so because by several marks one single entity is constituted.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लक्षणव्यवस्थानादेवाप्रतिषेधः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lakṣaṇavyavasthānādevāpratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, moreover, no opposition on account of the very distribution of the marks.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वमभावो भावेष्वितरेतराभावसिद्धेः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvam abhāvo bhāveṣvitaretarābhāvasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All are non-entities because the entities are non-existent in relation to one another.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, स्वभावसिद्धेर्भावानाम् ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, svabhāvasiddherbhāvānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so because the entities are existent in reference to themselves.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न स्वभावसिद्धिः, आपेक्षिकत्वात् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na svabhāvasiddhiḥ, āpekṣikatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say, that entities are not self-existent inasmuch as they exist in relation to one another.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्याहतत्वादयुक्तम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyāhatatvādayuktam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The doctrine, we reply, is unreasonable because it hurts itself.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संख्यैकान्तासिद्धिः, कारणानुपपत्त्युपपत्तिभ्याम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃkhyaikāntāsiddhiḥ, kāraṇānupapattyupapattibhyām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Neither through the reason being given nor through the reason being omitted there is the establishment of the fixity of number.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, कारणवयवाभावात् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, kāraṇavayavābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, some say, not so, because the reason is a part of the number.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निरवयवत्वादहेतुः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">niravayavatvādahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The reason, we reply, is not valid because there is no part available for the purpose.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सद्यः कालान्तरे च फलनिष्पत्तेः संशयः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sadyaḥ kālāntare ca phalaniṣpatteḥ saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There arises doubt as to the fruit which is produced either instantly or after a long interval.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न सद्यः, कालान्तरोपभोग्यत्वात् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na sadyaḥ, kālāntaropabhogyatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The fruit, we reply, is not immediate because it is enjoyable after a lapse of time.</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कालान्तरेणानिष्पत्तिहेतुर्विनाशात् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kālāntareṇāniṣpattiheturvināśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It cannot, says some one, be produced after a lapse of time because the cause has disappeared.</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राङ्निष्पत्तेर्वृक्षफलवत्तत्स्यात् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāṅniṣpattervṛkṣaphalavat tatsyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This fruit, before it is produced, bears analogy to the fruit of a tree.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नासन्न सन्न सदसत्, सदसतोर्वैधर्मयात् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsanna sanna sadasat, sadasatorvaidharmayāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that the fruit, anterior to its production, is neither existent nor non-existent nor both, because existence and non-existence are incongruous.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उत्पादव्ययदर्शनात् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">utpādavyayadarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, a fact that the fruit before it was produced was non-existent because we witness the production and destruction.</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बुद्धिसिद्धं तु तदसत् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">buddhisiddhaṃ tu tadasat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That it was non-existent, is established by our understanding.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आश्रयव्यतिरेकाद्वृक्षफलोत्पत्तिवदित्यहेतुः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āśrayavyatirekād vṛkṣaphalotpattivad ityahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that the analogy to the fruit of a tree is ill-founded because a receptacle is awanting.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रीतेरात्माश्रयत्वादप्रतिषेधः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prīterātmāśrayatvādapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The foregoing objection, we reply, is unreasonable because the soul is the receptacle of happiness.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न पुत्रपशुस्त्रीपरिच्छेदहिरण्यान्नादिफलनिर्द्देशात् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na putrapaśustrīparicchedahiraṇyānnādiphalanirddeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The soul, some say, cannot be the receptacle for the fruits which are mentioned, viz., a son, a wife, cattle, attendants, gold, food, etc.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्सम्बन्धात्फलनिष्पत्तेस्तेषु फलवदुपचारः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatsambandhāt phalaniṣpattesteṣu phalavadupacāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The fruit, we reply, is attributed to them because it is produced through their conjunction.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विविधवाधनायोगाद्दुःखमेव जन्मोत्पत्तिः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vividhavādhanāyogād duḥkhameva janmotpattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Birth is a pain because it is connected with various distresses.</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, सुखस्याप्यन्तरालनिष्पत्तेः ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, sukhasyāpyantarālaniṣpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Pleasure is not denied because it is produced at intervals.</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भाधनानिवृत्तेर्वेदयतः प्र्येषणदोषादप्रतिषेधः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhādhanānivṛttervedayataḥ pryeṣaṇadoṣādapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, we reply, no opposition because distresses do not disappear from a person who enjoys one pleasure and seeks another.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुःखविकल्पे सुखाभिमानाच्च ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">duḥkhavikalpe sukhābhimānācca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And because there is conceit of pleasure in what is only another name for pain.</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋणक्लेशप्रवृत्त्यनुब्न्धादपवर्गाभावः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛṇakleśapravṛttyanubndhādapavargābhāvaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, some say, no opportunity for us to attain release because of the continual association of our debts, troubles and activities.</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रधानशब्दानुपपत्तेर्गुणशब्देनानुवादो निन्दाप्रशंसोपपत्तेः ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pradhānaśabdānupapatterguṇaśabdenānuvādo nindāpraśaṃsopapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If an expression is inadmissible in its literal sense we are to accept it in its secondary meaning to suit blame or praise.</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समारोपणादात्मन्यप्रतिषेधः ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samāropaṇādātmanyapratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no lack of opportunity for our release because the sacrifices (to be performed for clearing off our debts) are trusted to the soul.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पात्रचयान्तानुपपत्तेश्च फलाभावः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pātracayāntānupapatteśca phalābhāvaḥ ||</p>
+</div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुषुप्तस्य स्वप्नादर्शने क्लेशाभावादपवर्गः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suṣuptasya svapnādarśane kleśābhāvādapavargaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As there is no distress in a person who is sound asleep and sees no dream, so there is no association of troubles in one who attains release.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न प्रवृत्तिः प्रतिसन्धानाय हीनक्लेशस्य ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na pravṛttiḥ pratisandhānāya hīnakleśasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The activity of one who has got rid of the troubles does not tend to obstruction.</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, क्लेशसन्ततेः स्वाभाविकत्वात् ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, kleśasantateḥ svābhāvikatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, some say, no end of troubles because these are natural.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रागुत्पत्तेरभावानित्यत्ववत्स्वाभाविकेऽप्यनित्यत्वम् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāgutpatterabhāvānityatvavat svābhāvike ’pyanityatvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even the natural, says some one, are non-eternal like the non-existence that was antecedent to production.</p></div>
+</div>
+<div class="bv prose" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अणुश्यामतानित्यत्ववद्वा ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṇuśyāmatānityatvavad vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or non-eternal like the blackness of an atom.</p></div>
+</div>
+<div class="bv prose" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, सङ्कल्पनिमित्तत्वाच्च रागादीनाम् ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, saṅkalpanimittatvācca rāgādīnām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so because affection etc. are caused by misapprehension.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3-2.html"><span>Before</span> (3.2)</a>
+<a rel="next" href="4-2.html"><span>After</span> (4.2)</a>
+</nav>
 </article>
 </main>
 </body>

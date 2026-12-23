@@ -142,12 +142,12 @@ ${body}
         pages[file] = page(site, file, {
             title: `${NAME} ${name}`,
             description: `${NAME} ${name} in Sanskrit, word by word and in English, with six commentaries. “${short(plainBesant(b), 150)}”`,
-            body: `<main class="page reader">
-${readerBar({
-                up: [["../index.html", NAME], ["index.html", `Chapter ${c}`]], key: KEY,
+            bar: readerBar({
+                up: [["../index.html", NAME], [`index.html#v${v.n}`, `Chapter ${c}`]], key: KEY,
                 groups: GROUPS.map(([legend, items]) => [legend, items.map((s) => ({ ...s, na: !avail.has(s.key) }))]),
                 jump: `data-count="${ch.verses.length}" data-verse="${v.n}"`,
-            })}
+            }),
+            body: `<main class="page reader">
 <article class="reader-main verse-page" data-book="${NAME}" data-sa="${SA}" data-ref="${name}">
 ${chapterHead({ sa: `अध्यायः ${devNum(c)}, श्लोकः ${devNum(v.n)}`, over: `Chapter ${c}: ${ch.title}`, title: `Verse ${v.n}`, by: "" })}
 <div class="texts">

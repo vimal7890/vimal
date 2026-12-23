@@ -1,96 +1,320 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3d3a26">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baudhāyana Dharmasūtra 1.7 · Indic Library</title>
+<title>Baudhāyana Dharmasūtra 1.7: Where priests sit and move at a sacrifice · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Baudhāyana Dharmasūtra, Praśna 1, adhyāya 7: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: uttarata upacāro vihāraḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Baudhāyana Dharmasūtra, book 1, chapter 7: Where priests sit and move at a sacrifice. 32 sūtras in Sanskrit and transliteration, with an English translation. “The sacred fires (shall be) approached from the north,”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/baudhayana-dharmasutra/1-7">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Baudhāyana Dharmasūtra 1.7 · Indic Library">
-<meta property="og:description" content="Baudhāyana Dharmasūtra, Praśna 1, adhyāya 7: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: uttarata upacāro vihāraḥ.">
+<meta property="og:title" content="Baudhāyana Dharmasūtra 1.7: Where priests sit and move at a sacrifice · Indic Library">
+<meta property="og:description" content="Baudhāyana Dharmasūtra, book 1, chapter 7: Where priests sit and move at a sacrifice. 32 sūtras in Sanskrit and transliteration, with an English translation. “The sacred fires (shall be) approached from the north,”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/baudhayana-dharmasutra/1-7">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-6.html">
+<link rel="next" href="1-8.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Baudhāyana Dharmasūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Baudhāyana Dharmasūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Baudhāyana Dharmasūtra <span class="ref">1.7</span> <span class="ref-sa" lang="sa">१.७</span></h1>
-<p class="ch-sub">Praśna 1, adhyāya 7: 32 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Baudhāyana Dharmasūtra" data-sa="बौधायनधर्मसूत्रम्" data-ref="1.7">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">प्रश्नः १, अध्यायः ७</p>
+<p class="over">Book 1, chapter 7</p>
+<h1>Where priests sit and move at a sacrifice</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-baudhayana-dharmasutra">E. Hultzsch’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-baudhayana-dharmasutra">Georg Bühler, 1882</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v15-1"><p class="bv-n"><a href="#v15-1">1.7.15.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उत्तरत उपचारो विहारः ॥ १५.१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">uttarata upacāro vihāraḥ ||</p></div><div class="bv-en" data-show="en"><p>The sacred fires (shall be) approached from the north,</p></div></div></div>
-<div class="bv prose" id="v15-2"><p class="bv-n"><a href="#v15-2">1.7.15.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथापवर्गः ॥ १५.२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathāpavargaḥ ||</p></div><div class="bv-en" data-show="en"><p>(And be) left in the same manner.</p></div></div></div>
-<div class="bv prose" id="v15-3"><p class="bv-n"><a href="#v15-3">1.7.15.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विपरीतं पित्र्येषु ॥ १५.३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viparītaṃ pitryeṣu ||</p></div><div class="bv-en" data-show="en"><p>The contrary (proceeding should be adopted at sacrifices offered) to the manes.</p></div></div></div>
-<div class="bv prose" id="v15-4"><p class="bv-n"><a href="#v15-4">1.7.15.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पादोपहतं प्रक्षालयेत् ॥ १५.४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pādopahataṃ prakṣālayet ||</p></div><div class="bv-en" data-show="en"><p>Let him wash that which has been touched with (his) foot.</p></div></div></div>
-<div class="bv prose" id="v15-5"><p class="bv-n"><a href="#v15-5">1.7.15.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अङ्गमुपस्पृश्य सिचं वाप उपस्पृशेत् ॥ १५.५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṅgam upaspṛśya sicaṃ vāpa upaspṛśet ||</p></div><div class="bv-en" data-show="en"><p>Let him touch water, in case he touches his body or the hem (of his garment).</p></div></div></div>
-<div class="bv prose" id="v15-6"><p class="bv-n"><a href="#v15-6">1.7.15.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवंछेदनभेदनखनननिरसनपित्र्यराक्षसनैरृतरौद्राभिचरणीयेषु ॥ १५.६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃchedanabhedanakhanananirasanapitryarākṣasanairṛtaraudrābhicaraṇīyeṣu ||</p></div><div class="bv-en" data-show="en"><p>Likewise (let him touch water) after cutting, splitting, digging or removing (anything, or offering oblations) to the manes, to the Rākṣasas, to Nirṛti, to Rudra, (and after performing sacrifices) intended as spells (against enemies).</p></div></div></div>
-<div class="bv prose" id="v15-7"><p class="bv-n"><a href="#v15-7">1.7.15.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मन्त्रवता यज्ञाङ्गेनात्मानमभिपरिहरेत् ॥ १५.७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na mantravatā yajñāṅgenātmānam abhipariharet ||</p></div><div class="bv-en" data-show="en"><p>Let him not turn round himself a sacrificial implement (the use of) which is accompanied by the recitation of mantras.</p></div></div></div>
-<div class="bv prose" id="v15-8"><p class="bv-n"><a href="#v15-8">1.7.15.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्यन्तराणि यज्ञाङ्गानि ॥ १५.८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyantarāṇi yajñāṅgāni ||</p></div><div class="bv-en" data-show="en"><p>(For) the sacrificial implements (are) more nearly (connected with the sacrifice),</p></div></div></div>
-<div class="bv prose" id="v15-9"><p class="bv-n"><a href="#v15-9">1.7.15.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बाह्या ऋत्विजः ॥ १५.९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bāhyā ṛtvijaḥ ||</p></div><div class="bv-en" data-show="en"><p>The priests, more remotely.</p></div></div></div>
-<div class="bv prose" id="v15-10"><p class="bv-n"><a href="#v15-10">1.7.15.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पत्नीयजमानावृत्विग्भ्यो अन्तरतमौ ॥ १५.१० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">patnīyajamānāv ṛtvigbhyo antaratamau ||</p></div><div class="bv-en" data-show="en"><p>The sacrificer and his wife are even nearer than the priests.</p></div></div></div>
-<div class="bv prose" id="v15-11"><p class="bv-n"><a href="#v15-11">1.7.15.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञान्गेभ्य आज्यमाज्याद्हवींषि हविर्भ्यः पशुः पशोःसोमः सोमादग्नयः ॥ १५.११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñāngebhya ājyam ājyād havīṃṣi havirbhyaḥ paśuḥ paśoḥsomaḥ somād agnayaḥ ||</p></div><div class="bv-en" data-show="en"><p>After the sacrificial implements (follows) the clarified butter, after the clarified butter the sacrificial viands, after the sacrificial viands the animal to be slain, after the animal the Soma, after the Soma the sacred fires.</p></div></div></div>
-<div class="bv prose" id="v15-12"><p class="bv-n"><a href="#v15-12">1.7.15.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथाकर्मर्त्विजो न विहारादभिपर्यावर्तेरन् ॥ १५.१२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathākarmartvijo na vihārād abhiparyāvarteran ||</p></div><div class="bv-en" data-show="en"><p>If there is work for them, the priests shall not turn away from the sacred fires.</p></div></div></div>
-<div class="bv prose" id="v15-13"><p class="bv-n"><a href="#v15-13">1.7.15.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राङ्मुखश्चेद्दक्षिणमंसमभिपर्यावर्तेत ॥ १५.१३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāṅmukhaś ced dakṣiṇam aṃsam abhiparyāvarteta ||</p></div><div class="bv-en" data-show="en"><p>If he faces the east, let him turn towards his right shoulder,</p></div></div></div>
-<div class="bv prose" id="v15-14"><p class="bv-n"><a href="#v15-14">1.7.15.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यङ्मुखः सव्यम् ॥ १५.१४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyaṅmukhaḥ savyam ||</p></div><div class="bv-en" data-show="en"><p>If he faces the west, towards the left.</p></div></div></div>
-<div class="bv prose" id="v15-15"><p class="bv-n"><a href="#v15-15">1.7.15.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्तरेण चात्वालोत्करौ यज्ञस्य तीर्थम् ॥ १५.१५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antareṇa cātvālotkarau yajñasya tīrtham ||</p></div><div class="bv-en" data-show="en"><p>The entrance to the sacrificial (enclosure lies) between the Cātvāla and the Utkara,</p></div></div></div>
-<div class="bv prose" id="v15-16"><p class="bv-n"><a href="#v15-16">1.7.15.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अचात्वाल आहवनीयोत्करौ ॥ १५.१६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">acātvāla āhavanīyotkarau ||</p></div><div class="bv-en" data-show="en"><p>(When one comes) from the Cātvāla, (it lies between) the Āhavanīya fire and the Utkara.</p></div></div></div>
-<div class="bv prose" id="v15-17"><p class="bv-n"><a href="#v15-17">1.7.15.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः कर्तारो यजमानः पत्नी च प्रपद्येरन् ॥ १५.१७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ kartāro yajamānaḥ patnī ca prapadyeran ||</p></div><div class="bv-en" data-show="en"><p>The officiating (priests), the sacrificer, and his wife shall enter by that (road),</p></div></div></div>
-<div class="bv prose" id="v15-18"><p class="bv-n"><a href="#v15-18">1.7.15.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विसंस्थिते ॥ १५.१८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">visaṃsthite ||</p></div><div class="bv-en" data-show="en"><p>As long as the sacrificial rite is not completed.</p></div></div></div>
-<div class="bv prose" id="v15-19"><p class="bv-n"><a href="#v15-19">1.7.15.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संस्थिते च संचरो अनुत्करदेशात् ॥ १५.१९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃsthite ca saṃcaro anutkaradeśāt ||</p></div><div class="bv-en" data-show="en"><p>When it has been finished (they shall) pass to and fro on the side where there is no Utkara (i.e. on the western side of the enclosure).</p></div></div></div>
-<div class="bv prose" id="v15-20"><p class="bv-n"><a href="#v15-20">1.7.15.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाप्रोक्षितमप्रपन्नं क्लिन्नं काष्ठं समिधंवाभ्यादध्यात् ॥ १५.२० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāprokṣitam aprapannaṃ klinnaṃ kāṣṭhaṃ samidhaṃvābhyādadhyāt ||</p></div><div class="bv-en" data-show="en"><p>Let him not put on the fire logs or Samidhs which have not been sprinkled (with water),</p></div></div></div>
-<div class="bv prose" id="v15-21"><p class="bv-n"><a href="#v15-21">1.7.15.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्रेणाहवनीयं ब्रह्मयजमानौ प्रपद्येते ॥ १५.२१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agreṇāhavanīyaṃ brahmayajamānau prapadyete ||</p></div><div class="bv-en" data-show="en"><p>The Brahman (priest) and the sacrificer shall enter in front of the Āhavanīya fire.</p></div></div></div>
-<div class="bv prose" id="v15-22"><p class="bv-n"><a href="#v15-22">1.7.15.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जघनेनाहवनीयमित्येके ॥ १५.२२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jaghanenāhavanīyam ity eke ||</p></div><div class="bv-en" data-show="en"><p>Some (declare that they shall enter) behind the Āhavanīya fire.</p></div></div></div>
-<div class="bv prose" id="v15-23"><p class="bv-n"><a href="#v15-23">1.7.15.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दक्षिणेनाहवनीयं ब्रह्मायतनं तदपरेण यजमानस्य ॥ १५.२३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇenāhavanīyaṃ brahmāyatanaṃ tadapareṇa yajamānasya ||</p></div><div class="bv-en" data-show="en"><p>The seat of the Brahman (priest is situated) to the south of the Āhavanīya fire, (that) of the sacrificer to the west of him.</p></div></div></div>
-<div class="bv prose" id="v15-24"><p class="bv-n"><a href="#v15-24">1.7.15.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उत्तरां श्रोणिमुत्तरेण होतुः ॥ १५.२४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">uttarāṃ śroṇim uttareṇa hotuḥ ||</p></div><div class="bv-en" data-show="en"><p>(The seat) of the Hotṛ (priest is situated) to the north of the northern Śroṇi (of the Vedi),</p></div></div></div>
-<div class="bv prose" id="v15-25"><p class="bv-n"><a href="#v15-25">1.7.15.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उत्कर आग्नीध्रस्य ॥ १५.२५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">utkara āgnīdhrasya ||</p></div><div class="bv-en" data-show="en"><p>(That) of the Āgnīdhra priest near the Utkara,</p></div></div></div>
-<div class="bv prose" id="v15-26"><p class="bv-n"><a href="#v15-26">1.7.15.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जघनेन गार्हपत्यं पत्न्याः ॥ १५.२६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jaghanena gārhapatyaṃ patnyāḥ ||</p></div><div class="bv-en" data-show="en"><p>(That) of the (sacrificer's) wife behind the Gārhapatya fire.</p></div></div></div>
-<div class="bv prose" id="v15-27"><p class="bv-n"><a href="#v15-27">1.7.15.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषु कालेकाल एव दर्भान्संस्तृणाति ॥ १५.२७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣu kālekāla eva darbhān saṃstṛṇāti ||</p></div><div class="bv-en" data-show="en"><p>He scatters Darbha grass on these (seats) as often as (they are used).</p></div></div></div>
-<div class="bv prose" id="v15-28"><p class="bv-n"><a href="#v15-28">1.7.15.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकैकस्य चोदकमण्डलुरुपात्तः स्यादाचमनार्थः ॥ १५.२८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekaikasya codakamaṇḍalur upāttaḥ syād ācamanārthaḥ ||</p></div><div class="bv-en" data-show="en"><p>A vessel filled with water, for the purpose of sipping, shall be appropriated to (the use of) each (person).</p></div></div></div>
-<div class="bv prose" id="v15-29"><p class="bv-n"><a href="#v15-29">1.7.15.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्रतोपेतो दीक्षितः स्यात् ॥ १५.२९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vratopeto dīkṣitaḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>He who has been initiated (to the performance of a sacrifice shall) keep the (following) vows:</p></div></div></div>
-<div class="bv prose" id="v15-30"><p class="bv-n"><a href="#v15-30">1.7.15.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न परपापं वदेन्न क्रुध्येन्न रोदेन्मूत्रपुरीषेनावेक्षेत ॥ १५.३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na parapāpaṃ vaden na krudhyen na roden mūtrapurīṣenāvekṣeta ||</p></div><div class="bv-en" data-show="en"><p>Let him not proclaim the guilt of other men; let him not become angry; let him not weep; let him not look at urine and ordure.</p></div></div></div>
-<div class="bv prose" id="v15-31"><p class="bv-n"><a href="#v15-31">1.7.15.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमेध्यं दृष्ट्वा जपति ।<br>अबद्धं मनो दरिद्रं चक्षुःसूर्यो ज्योतिषां श्रेष्ठो दीक्षे मा मा हासीरिति ॥ १५.३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amedhyaṃ dṛṣṭvā japati |<br>abaddhaṃ mano daridraṃ cakṣuḥsūryo jyotiṣāṃ śreṣṭho dīkṣe mā mā hāsīr iti ||</p></div><div class="bv-en" data-show="en"><p>If he has looked at any unclean (substance), he mutters (the verse), 'Unrestrained is the internal organ, wretched (my) eye-sight; the sun is the chief of the (heavenly) lights; O Dīkṣā, do not forsake me!'</p></div></div></div>
-<div class="bv prose" id="v15-32"><p class="bv-n"><a href="#v15-32">1.7.15.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथ यद्येनमभिवर्षति ।<br>उन्दतीर्बलं धत्तौजो धत्तबलं धत्त मा मे दीक्षां मा तपो निर्वधिष्टेति ॥ १५.३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atha yady enam abhivarṣati |<br>undatīr balaṃ dhattaujo dhattabalaṃ dhatta mā me dīkṣāṃ mā tapo nirvadhiṣṭeti ||</p></div></div></div>
+<div class="bv prose" id="v15-1">
+<p class="bv-n"><a href="#v15-1">15.1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उत्तरत उपचारो विहारः ॥⁠ १५.१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">uttarata upacāro vihāraḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-6.html">← 1.6</a><a class="next" rel="next" href="1-8.html">1.8 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_baudhAyanadharmasUtra.xml">GRETIL</a>, data entry by Masato Fujii and Mieko Kajihara, from E. Hultzsch’s edition (Leipzig, 1922); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-baudhayana-dharmasutra">About this text</a>.</p>
-<p class="lic">English by Georg Bühler, from <a href="https://archive.org/details/pt2sacredlawsof14bhuoft">The Sacred Laws of the Āryas, part 2 (Sacred Books of the East 14, Oxford, 1882)</a>; in the public domain. <a href="../../attributions.html#text-baudhayana-dharmasutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The sacred fires (shall be) approached from the north,</p></div>
+</div>
+<div class="bv prose" id="v15-2">
+<p class="bv-n"><a href="#v15-2">15.2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथापवर्गः ॥⁠ १५.२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathāpavargaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(And be) left in the same manner.</p></div>
+</div>
+<div class="bv prose" id="v15-3">
+<p class="bv-n"><a href="#v15-3">15.3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विपरीतं पित्र्येषु ॥⁠ १५.३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viparītaṃ pitryeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The contrary (proceeding should be adopted at sacrifices offered) to the manes.</p></div>
+</div>
+<div class="bv prose" id="v15-4">
+<p class="bv-n"><a href="#v15-4">15.4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पादोपहतं प्रक्षालयेत् ॥⁠ १५.४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pādopahataṃ prakṣālayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him wash that which has been touched with (his) foot.</p></div>
+</div>
+<div class="bv prose" id="v15-5">
+<p class="bv-n"><a href="#v15-5">15.5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अङ्गमुपस्पृश्य सिचं वाप उपस्पृशेत् ॥⁠ १५.५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṅgam upaspṛśya sicaṃ vāpa upaspṛśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him touch water, in case he touches his body or the hem (of his garment).</p></div>
+</div>
+<div class="bv prose" id="v15-6">
+<p class="bv-n"><a href="#v15-6">15.6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवंछेदनभेदनखनननिरसनपित्र्यराक्षसनैरृतरौद्राभिचरणीयेषु ॥⁠ १५.६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃchedanabhedanakhanananirasanapitryarākṣasanairṛtaraudrābhicaraṇīyeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise (let him touch water) after cutting, splitting, digging or removing (anything, or offering oblations) to the manes, to the Rākṣasas, to Nirṛti, to Rudra, (and after performing sacrifices) intended as spells (against enemies).</p></div>
+</div>
+<div class="bv prose" id="v15-7">
+<p class="bv-n"><a href="#v15-7">15.7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मन्त्रवता यज्ञाङ्गेनात्मानमभिपरिहरेत् ॥⁠ १५.७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na mantravatā yajñāṅgenātmānam abhipariharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not turn round himself a sacrificial implement (the use of) which is accompanied by the recitation of mantras.</p></div>
+</div>
+<div class="bv prose" id="v15-8">
+<p class="bv-n"><a href="#v15-8">15.8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्यन्तराणि यज्ञाङ्गानि ॥⁠ १५.८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyantarāṇi yajñāṅgāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(For) the sacrificial implements (are) more nearly (connected with the sacrifice),</p></div>
+</div>
+<div class="bv prose" id="v15-9">
+<p class="bv-n"><a href="#v15-9">15.9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बाह्या ऋत्विजः ॥⁠ १५.९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bāhyā ṛtvijaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The priests, more remotely.</p></div>
+</div>
+<div class="bv prose" id="v15-10">
+<p class="bv-n"><a href="#v15-10">15.10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पत्नीयजमानावृत्विग्भ्यो अन्तरतमौ ॥⁠ १५.१० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">patnīyajamānāv ṛtvigbhyo antaratamau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sacrificer and his wife are even nearer than the priests.</p></div>
+</div>
+<div class="bv prose" id="v15-11">
+<p class="bv-n"><a href="#v15-11">15.11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञान्गेभ्य आज्यमाज्याद्हवींषि हविर्भ्यः पशुः पशोःसोमः सोमादग्नयः ॥⁠ १५.११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñāngebhya ājyam ājyād havīṃṣi havirbhyaḥ paśuḥ paśoḥsomaḥ somād agnayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After the sacrificial implements (follows) the clarified butter, after the clarified butter the sacrificial viands, after the sacrificial viands the animal to be slain, after the animal the Soma, after the Soma the sacred fires.</p></div>
+</div>
+<div class="bv prose" id="v15-12">
+<p class="bv-n"><a href="#v15-12">15.12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथाकर्मर्त्विजो न विहारादभिपर्यावर्तेरन् ॥⁠ १५.१२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathākarmartvijo na vihārād abhiparyāvarteran ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there is work for them, the priests shall not turn away from the sacred fires.</p></div>
+</div>
+<div class="bv prose" id="v15-13">
+<p class="bv-n"><a href="#v15-13">15.13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राङ्मुखश्चेद्दक्षिणमंसमभिपर्यावर्तेत ॥⁠ १५.१३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāṅmukhaś ced dakṣiṇam aṃsam abhiparyāvarteta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he faces the east, let him turn towards his right shoulder,</p></div>
+</div>
+<div class="bv prose" id="v15-14">
+<p class="bv-n"><a href="#v15-14">15.14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यङ्मुखः सव्यम् ॥⁠ १५.१४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyaṅmukhaḥ savyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he faces the west, towards the left.</p></div>
+</div>
+<div class="bv prose" id="v15-15">
+<p class="bv-n"><a href="#v15-15">15.15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्तरेण चात्वालोत्करौ यज्ञस्य तीर्थम् ॥⁠ १५.१५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antareṇa cātvālotkarau yajñasya tīrtham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The entrance to the sacrificial (enclosure lies) between the Cātvāla and the Utkara,</p></div>
+</div>
+<div class="bv prose" id="v15-16">
+<p class="bv-n"><a href="#v15-16">15.16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अचात्वाल आहवनीयोत्करौ ॥⁠ १५.१६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">acātvāla āhavanīyotkarau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(When one comes) from the Cātvāla, (it lies between) the Āhavanīya fire and the Utkara.</p></div>
+</div>
+<div class="bv prose" id="v15-17">
+<p class="bv-n"><a href="#v15-17">15.17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः कर्तारो यजमानः पत्नी च प्रपद्येरन् ॥⁠ १५.१७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ kartāro yajamānaḥ patnī ca prapadyeran ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The officiating (priests), the sacrificer, and his wife shall enter by that (road),</p></div>
+</div>
+<div class="bv prose" id="v15-18">
+<p class="bv-n"><a href="#v15-18">15.18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विसंस्थिते ॥⁠ १५.१८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">visaṃsthite ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As long as the sacrificial rite is not completed.</p></div>
+</div>
+<div class="bv prose" id="v15-19">
+<p class="bv-n"><a href="#v15-19">15.19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संस्थिते च संचरो अनुत्करदेशात् ॥⁠ १५.१९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃsthite ca saṃcaro anutkaradeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When it has been finished (they shall) pass to and fro on the side where there is no Utkara (i.e. on the western side of the enclosure).</p></div>
+</div>
+<div class="bv prose" id="v15-20">
+<p class="bv-n"><a href="#v15-20">15.20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाप्रोक्षितमप्रपन्नं क्लिन्नं काष्ठं समिधंवाभ्यादध्यात् ॥⁠ १५.२० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāprokṣitam aprapannaṃ klinnaṃ kāṣṭhaṃ samidhaṃvābhyādadhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not put on the fire logs or Samidhs which have not been sprinkled (with water),</p></div>
+</div>
+<div class="bv prose" id="v15-21">
+<p class="bv-n"><a href="#v15-21">15.21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्रेणाहवनीयं ब्रह्मयजमानौ प्रपद्येते ॥⁠ १५.२१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agreṇāhavanīyaṃ brahmayajamānau prapadyete ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Brahman (priest) and the sacrificer shall enter in front of the Āhavanīya fire.</p></div>
+</div>
+<div class="bv prose" id="v15-22">
+<p class="bv-n"><a href="#v15-22">15.22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जघनेनाहवनीयमित्येके ॥⁠ १५.२२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jaghanenāhavanīyam ity eke ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some (declare that they shall enter) behind the Āhavanīya fire.</p></div>
+</div>
+<div class="bv prose" id="v15-23">
+<p class="bv-n"><a href="#v15-23">15.23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दक्षिणेनाहवनीयं ब्रह्मायतनं तदपरेण यजमानस्य ॥⁠ १५.२३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇenāhavanīyaṃ brahmāyatanaṃ tadapareṇa yajamānasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seat of the Brahman (priest is situated) to the south of the Āhavanīya fire, (that) of the sacrificer to the west of him.</p></div>
+</div>
+<div class="bv prose" id="v15-24">
+<p class="bv-n"><a href="#v15-24">15.24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उत्तरां श्रोणिमुत्तरेण होतुः ॥⁠ १५.२४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">uttarāṃ śroṇim uttareṇa hotuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The seat) of the Hotṛ (priest is situated) to the north of the northern Śroṇi (of the Vedi),</p></div>
+</div>
+<div class="bv prose" id="v15-25">
+<p class="bv-n"><a href="#v15-25">15.25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उत्कर आग्नीध्रस्य ॥⁠ १५.२५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">utkara āgnīdhrasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(That) of the Āgnīdhra priest near the Utkara,</p></div>
+</div>
+<div class="bv prose" id="v15-26">
+<p class="bv-n"><a href="#v15-26">15.26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जघनेन गार्हपत्यं पत्न्याः ॥⁠ १५.२६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jaghanena gārhapatyaṃ patnyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(That) of the (sacrificer’s) wife behind the Gārhapatya fire.</p></div>
+</div>
+<div class="bv prose" id="v15-27">
+<p class="bv-n"><a href="#v15-27">15.27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषु कालेकाल एव दर्भान्संस्तृणाति ॥⁠ १५.२७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣu kālekāla eva darbhān saṃstṛṇāti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He scatters Darbha grass on these (seats) as often as (they are used).</p></div>
+</div>
+<div class="bv prose" id="v15-28">
+<p class="bv-n"><a href="#v15-28">15.28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकैकस्य चोदकमण्डलुरुपात्तः स्यादाचमनार्थः ॥⁠ १५.२८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekaikasya codakamaṇḍalur upāttaḥ syād ācamanārthaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A vessel filled with water, for the purpose of sipping, shall be appropriated to (the use of) each (person).</p></div>
+</div>
+<div class="bv prose" id="v15-29">
+<p class="bv-n"><a href="#v15-29">15.29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्रतोपेतो दीक्षितः स्यात् ॥⁠ १५.२९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vratopeto dīkṣitaḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who has been initiated (to the performance of a sacrifice shall) keep the (following) vows:</p></div>
+</div>
+<div class="bv prose" id="v15-30">
+<p class="bv-n"><a href="#v15-30">15.30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न परपापं वदेन्न क्रुध्येन्न रोदेन्मूत्रपुरीषेनावेक्षेत ॥⁠ १५.३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na parapāpaṃ vaden na krudhyen na roden mūtrapurīṣenāvekṣeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not proclaim the guilt of other men; let him not become angry; let him not weep; let him not look at urine and ordure.</p></div>
+</div>
+<div class="bv prose" id="v15-31">
+<p class="bv-n"><a href="#v15-31">15.31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमेध्यं दृष्ट्वा जपति ।<br>अबद्धं मनो दरिद्रं चक्षुःसूर्यो ज्योतिषां श्रेष्ठो दीक्षे मा मा हासीरिति ॥⁠ १५.३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amedhyaṃ dṛṣṭvā japati |<br>abaddhaṃ mano daridraṃ cakṣuḥsūryo jyotiṣāṃ śreṣṭho dīkṣe mā mā hāsīr iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he has looked at any unclean (substance), he mutters (the verse), ‘Unrestrained is the internal organ, wretched (my) eye-sight; the sun is the chief of the (heavenly) lights; O Dīkṣā, do not forsake me!’</p></div>
+</div>
+<div class="bv prose" id="v15-32">
+<p class="bv-n"><a href="#v15-32">15.32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथ यद्येनमभिवर्षति ।<br>उन्दतीर्बलं धत्तौजो धत्तबलं धत्त मा मे दीक्षां मा तपो निर्वधिष्टेति ॥⁠ १५.३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atha yady enam abhivarṣati |<br>undatīr balaṃ dhattaujo dhattabalaṃ dhatta mā me dīkṣāṃ mā tapo nirvadhiṣṭeti ||</p>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-6.html"><span>Before</span> Clean clothes, ground and vessels for sacrifice</a>
+<a rel="next" href="1-8.html"><span>After</span> Wives each caste may marry, and their sons</a>
+</nav>
 </article>
 </main>
 </body>

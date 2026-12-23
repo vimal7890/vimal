@@ -1,97 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 12.2 · Indic Library</title>
+<title>Arthaśāstra 12.2: (12.2) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 12, chapter 2: 33 sūtras in Sanskrit and transliteration, with an English translation. It begins: sa cet saṃdhau nāvatiṣṭheta, brūyād enaṃ - &quot;ime śatruṣaḍvargavaśagā rājāno….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 12, chapter 2: (12.2). 33 sūtras in Sanskrit and transliteration, with an English translation. “If the enemy does not keep peace, he should be told:—“These kings perished by surrendering themselves to the…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/12-2">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 12.2 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 12, chapter 2: 33 sūtras in Sanskrit and transliteration, with an English translation. It begins: sa cet saṃdhau nāvatiṣṭheta, brūyād enaṃ - &quot;ime śatruṣaḍvargavaśagā rājāno….">
+<meta property="og:title" content="Arthaśāstra 12.2: (12.2) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 12, chapter 2: (12.2). 33 sūtras in Sanskrit and transliteration, with an English translation. “If the enemy does not keep peace, he should be told:—“These kings perished by surrendering themselves to the…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/12-2">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="12-1.html">
+<link rel="next" href="12-3.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">12.2</span> <span class="ref-sa" lang="sa">१२.२</span></h1>
-<p class="ch-sub">Book 12, chapter 2: 33 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="12.2">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १२, अध्यायः २</p>
+<p class="over">Book 12, chapter 2</p>
+<h1>(12.2)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">12.2.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स चेत्संधौ नावतिष्ठेत, ब्रूयादेनं - &quot;इमे शत्रुषड्वर्गवशगा राजानो विनष्टाः, तेषामनात्मवतां नार्हसि मार्गमनुगन्तुम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa cet saṃdhau nāvatiṣṭheta, brūyād enaṃ - &quot;ime śatruṣaḍvargavaśagā rājāno vinaṣṭāḥ, teṣām anātmavatāṃ nārhasi mārgam anugantum ||</p></div><div class="bv-en" data-show="en"><p>If the enemy does not keep peace, he should be told:—“These kings perished by surrendering themselves to the aggregate of the six enemies; it is not worthy of you to follow the lead of these unwise kings;</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">12.2.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्ममर्थं चावेक्षस्व ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmam arthaṃ cāvekṣasva ||</p></div><div class="bv-en" data-show="en"><p>be mindful of virtue and wealth;</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">12.2.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मित्रमुखा ह्यमित्रास्ते ये त्वा साहसमधर्ममर्थातिक्रमं च ग्राहयन्ति ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mitramukhā hy amitrās te ye tvā sāhasam adharmam arthātikramaṃ ca grāhayanti ||</p></div><div class="bv-en" data-show="en"><p>those who advise you to brave danger, sin and violation of wealth, are enemies under the guise of friends;</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">12.2.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूरैस्त्यक्तात्मभिः सह योद्धुं साहसम्, जनक्षयमुभयतः कर्तुमधर्मः, दृष्टमर्थं मित्रमदुष्टं च त्यक्तुमर्थातिक्रमः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūrais tyaktātmabhiḥ saha yoddhuṃ sāhasam, janakṣayam ubhayataḥ kartum adharmaḥ, dṛṣṭam arthaṃ mitram aduṣṭaṃ ca tyaktum arthātikramaḥ ||</p></div><div class="bv-en" data-show="en"><p>it is danger to fight with men who are reckless of their own lives; it is sin to cause the loss of life on both sides; it is violation of wealth to abandon the wealth at hand and the friend of no mean character (meaning the addresser himself);</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">12.2.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मित्रवांश्च स राजा, भूयश्चैतेनार्थेन मित्राण्युद्योजयिष्यति यानि त्वा सर्वतो अभियास्यन्ति ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mitravāṃś ca sa rājā, bhūyaś caitenārthena mitrāṇy udyojayiṣyati yāni tvā sarvato abhiyāsyanti ||</p></div><div class="bv-en" data-show="en"><p>that king has many friends whom he will set against you with the same wealth (that is acquired with your help at my expense), and who will fall upon you from all sides;</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">12.2.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न च मध्यमोदासीनयोर्मण्डलस्य वा परित्यक्तः, भवांस्तु परित्यक्तः यत्त्वा समुद्युक्तमुपप्रेक्षन्ते &quot;भूयः क्षयव्ययाभ्यां युज्यताम्, मित्राच्च भिद्यताम्, अथैनं परित्यक्तमूलं सुखेनोच्छेत्स्यामः&quot; इति ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na ca madhyamodāsīnayor maṇḍalasya vā parityaktaḥ, bhavāṃs tu parityaktaḥ yattvā samudyuktam upaprekṣante &quot;bhūyaḥ kṣayavyayābhyāṃ yujyatām, mitrāc ca bhidyatām, athainaṃ parityaktamūlaṃ sukhenocchetsyāmaḥ&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>that king has not lost his influence over the Circle of the madhyama and neutral States; but you have lost that power over them who are, therefore, waiting for an opportunity to fall upon you; patiently bear the loss of men and money again; break peace with that friend; then we shall be able to remove him from that stronghold over which he has lost his influence.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">12.2.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स भवान्नार्हति मित्रमुखानाममित्राणां श्रोतुम्, मित्राण्युद्वेजयितुममित्रांश्च श्रेयसा योक्तुम्, प्राणसंशयमनर्थं चोपगन्तुम्&quot; इति यच्छेत् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa bhavān nārhati mitramukhānām amitrāṇāṃ śrotum, mitrāṇy udvejayitum amitrāṃś ca śreyasā yoktum, prāṇasaṃśayam anarthaṃ copagantum&quot; iti yacchet ||</p></div><div class="bv-en" data-show="en"><p>Hence, it is not worthy of you to lend your ear to those enemies with the face of friends, to expose your real friends to trouble, to help your enemies to attain success, and to involve yourself in dangers costing life and wealth.”</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">12.2.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथापि प्रतिष्ठमानस्य प्रकृतिकोपमस्य कारयेद्यथा संघवृत्ते व्याख्यातं योगवामने च ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathāpi pratiṣṭhamānasya prakṛtikopam asya kārayed yathā saṃghavṛtte vyākhyātaṃ yogavāmane ca ||</p></div><div class="bv-en" data-show="en"><p>If without caring for the advice, the enemy proceeds on his own way, the weak king should create disaffection among the enemy’s people by adopting such measures as are explained in the chapters, “The Conduct of Corporations,” and “Enticement of the enemy by secret contrivances.”</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">12.2.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तीक्ष्णरसदप्रयोगं च ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tīkṣṇarasadaprayogaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>He should also make use of fiery spies and poison.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">12.2.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदुक्तमात्मरक्षितके रक्ष्यं तत्र तीक्ष्णान्रसदांश्च प्रयुञ्जीत ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yad uktam ātmarakṣitake rakṣyaṃ tatra tīkṣṇān rasadāṃś ca prayuñjīta ||</p></div><div class="bv-en" data-show="en"><p>Against what is described as deserving protection in the chapter, “Safety of his own person,” fiery spies and poisoners should be employed (in the enemy’s court).</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">12.2.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बन्धकीपोषकाः परमरूपयौवनाभिः स्त्रीभिः सेनामुख्यानुन्मादयेयुः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bandhakīpoṣakāḥ paramarūpayauvanābhiḥ strībhiḥ senāmukhyān unmādayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Keepers of harlots should excite love in the minds of the leaders of the enemy’s army by exhibiting women endowed with youth and beauty.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">12.2.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहूनामेकस्यां द्वयोर्वा मुख्ययोः कामे जाते तीक्ष्णाः कलहानुत्पादयेयुः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahūnām ekasyāṃ dvayor vā mukhyayoḥ kāme jāte tīkṣṇāḥ kalahān utpādayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Fiery spies should bring about quarrels among them when one or two of them have fallen in love.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">12.2.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कलहे पराजितपक्षं परत्रापगमने यात्रासाहाय्यदाने वा भर्तुर्योजयेयुः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kalahe parājitapakṣaṃ paratrāpagamane yātrāsāhāyyadāne vā bhartur yojayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>In the affray that ensues they should prevail upon the defeated party to migrate elsewhere or to proceed to help the master (of the spies) in the invasion undertaken by the latter.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">12.2.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कामवशान्वा सिद्धव्यञ्जनाः सांवदनिकीभिरोषधीभिरतिसंधानाय मुख्येषु रसं दापयेयुः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāmavaśān vā siddhavyañjanāḥ sāṃvadanikībhir oṣadhībhir atisaṃdhānāya mukhyeṣu rasaṃ dāpayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Or to those who have fallen in love, spies, under the guise of ascetics, may administer poison under the plea that the medical drugs given to them are capable of securing the object of love.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">12.2.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैदेहकव्यञ्जने वा राजमहिष्याः सुभगायाः प्रेष्यामासन्नां कामनिमित्तमर्थेनाभिवृष्य परित्यजेत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaidehakavyañjane vā rājamahiṣyāḥ subhagāyāḥ preṣyām āsannāṃ kāmanimittam arthenābhivṛṣya parityajet ||</p></div><div class="bv-en" data-show="en"><p>A spy, under the guise of a merchant, may, under the plea of winning the love of an immediate maid-servant of the beautiful queen (of the enemy), shower wealth upon her and then give her up.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">12.2.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्यैव परिचारकव्यञ्जनोपदिष्टः सिद्धव्यञ्जनः सांवदनिकीमोषधीं दद्यात् &quot;वैदेहकशरीरे अवघातव्या&quot; इति ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyaiva paricārakavyañjanopadiṣṭaḥ siddhavyañjanaḥ sāṃvadanikīm oṣadhīṃ dadyāt &quot;vaidehakaśarīre avaghātavyā&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>A spy in the service of the merchant may give to another spy, employed as a servant of the maid-servant, some medical drug, telling the latter that (in order to regain the love of the merchant), the drug may be applied to the person of the merchant (by the maid-servant).</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">12.2.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सिद्धे सुभगाया अप्येनं योगमुपदिशेत् &quot;राजशरीरे अवधातव्या&quot; इति ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">siddhe subhagāyā apy enaṃ yogam upadiśet &quot;rājaśarīre avadhātavyā&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>On her attaining success (the maid-servant) may inform the queen that the same drug may be applied to the person of the king (to secure his love),</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">12.2.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततो रसेनातिसंदध्यात् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tato rasenātisaṃdadhyāt ||</p></div><div class="bv-en" data-show="en"><p>and then change the drug for poison.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">12.2.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्तान्तिकव्यञ्जनो वा महामात्रं &quot;राजलक्षणसम्पन्नम्&quot; क्रमाभिनीतं ब्रूयात् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kārtāntikavyañjano vā mahāmātraṃ &quot;rājalakṣaṇasampannam&quot; kramābhinītaṃ brūyāt ||</p></div><div class="bv-en" data-show="en"><p>A spy, under the guise of an astrologer, may gradually delude the enemy’s prime minister with the belief that he is possessed of all the physiognomical characteristics of a king;</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">12.2.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भार्यामस्य भिक्षुकी &quot;राजपत्नी राजप्रसविनी वा भविष्यसि&quot; इति ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāryām asya bhikṣukī &quot;rājapatnī rājaprasavinī vā bhaviṣyasi&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>a mendicant woman may tell the minister’s wife that she has the characteristics of a queen and that she will bring forth a prince;</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">12.2.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भार्याव्यञ्जना वा महामात्रं ब्रूयात् &quot;राजा किल मामवरोधयिष्यति, तवान्तिकाय पत्त्रलेख्यमाभरणं चेदं परिव्राजिकयाहृतम्&quot; इति ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāryāvyañjanā vā mahāmātraṃ brūyāt &quot;rājā kila mām avarodhayiṣyati, tavāntikāya pattralekhyam ābharaṇaṃ cedaṃ parivrājikayāhṛtam&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>or a woman, disguised as the minister’s wife, may tell him that, “The king is troubling me; and an ascetic woman has brought to me this letter and jewellery.”</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">12.2.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सूदारालिकव्यञ्जनो वा रसप्रयोगार्थं राजवचनमर्थं चास्य लोभनीयमभिनयेत् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sūdārālikavyañjano vā rasaprayogārthaṃ rājavacanam arthaṃ cāsya lobhanīyam abhinayet ||</p></div><div class="bv-en" data-show="en"><p>Spies, under the guise of cooks, may, under the pretence of the king’s (the enemy’s) order, take some covetable wealth (to the minister) meant for use in an immediate expedition.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">12.2.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदस्य वैदेहकव्यञ्जनः प्रतिसंदध्यात्, कार्यसिद्धिं च ब्रूयात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad asya vaidehakavyañjanaḥ pratisaṃdadhyāt, kāryasiddhiṃ ca brūyāt ||</p></div><div class="bv-en" data-show="en"><p>A spy under the guise of a merchant may, by some contrivance or other, take possession of that wealth and inform the minister of the readiness of all the preparations (for the expedition).</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">12.2.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमेकेन द्वाभ्यां त्रिभिरित्युपायैरेकैकमस्य महामात्रं विक्रमायापगमनाय वा योजयेत् - इति ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam ekena dvābhyāṃ tribhir ity upāyair ekaikam asya mahāmātraṃ vikramāyāpagamanāya vā yojayet - iti ||</p></div><div class="bv-en" data-show="en"><p>Thus by the employment of one, two, or three of the strategic means, the ministers of each of the combined enemies may be induced to set out on the expedition and thus to be away from the inimical kings.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">12.2.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुर्गेषु चास्य शून्यपालासन्नाः सत्त्रिणः पौरजानपदेषु मैत्रीनिमित्तमावेदयेयुः - &quot;शून्यपालेनोक्ता योधाश्चाधिकरणस्थाश्च &quot;कृच्छ्रगतो राजा जीवन्नागमिष्यति, न वा, प्रसह्य वित्तमार्जयध्वम्, अमित्रांश्च हत&quot; इति ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">durgeṣu cāsya śūnyapālāsannāḥ sattriṇaḥ paurajānapadeṣu maitrīnimittam āvedayeyuḥ - &quot;śūnyapālenoktā yodhāś cādhikaraṇasthāś ca &quot;kṛcchragato rājā jīvann āgamiṣyati, na vā, prasahya vittam ārjayadhvam, amitrāṃś ca hata&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>Spies, under the service of the officer in charge of the enemy’s waste lands, may inform the citizens and country people residing in the enemy’s fortified towns of the condition of the officer’s friendship with the people, and say: “The officer in charge of the waste lands tells the warriors and departmental officers thus:—‘The king has hardly escaped from danger and scarcely returns with life. Do not hoard up your wealth and thereby create enemies; if so, you will all be put to death.’”</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">12.2.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहुलीभूते तीक्ष्णाः पौरान्निशास्वाहारयेयुः, मुख्यांश्चाभिहन्युः &quot;एवं क्रियन्ते ये शून्यपालस्य न शुश्रूषन्ते&quot; इति ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahulībhūte tīkṣṇāḥ paurān niśāsv āhārayeyuḥ, mukhyāṃś cābhihanyuḥ &quot;evaṃ kriyante ye śūnyapālasya na śuśrūṣante&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>When all the people are collected together, fiery spies may take the citizens out of the town and kill their leaders, saying: “Thus will be treated those who do not hear the officer in charge of the waste lands.”</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">12.2.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शून्यपालस्थानेषु च सशोणितानि शस्त्रवित्तबन्धनान्युत्सृजेयुः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūnyapālasthāneṣu ca saśoṇitāni śastravittabandhanāny utsṛjeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>On the waste lands under the charge of the officer, the spies may throw down weapons, money and ropes bespattered with blood.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">12.2.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः सत्त्रिणः &quot;शून्यपालो घातयति विलोपयति च&quot; इत्यावेदयेयुः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ sattriṇaḥ &quot;śūnyapālo ghātayati vilopayati ca&quot; ity āvedayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Then other spies may spread the news that the officer in charge of the waste lands destroys the people and plunders them.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">12.2.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं जानपदान्समाहर्तुर्भेदयेयुः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ jānapadān samāhartur bhedayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Similarly, spies may cause disagreement between the enemy’s collector-general and the people.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">12.2.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समाहर्तृपुरुषांस्तु ग्राममध्येषु रात्रौ तीक्ष्णा हत्वा ब्रूयुः &quot;एवं क्रियन्ते ये जनपदमधर्मेण बाधन्ते&quot; इति ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samāhartṛpuruṣāṃs tu grāmamadhyeṣu rātrau tīkṣṇā hatvā brūyuḥ &quot;evaṃ kriyante ye janapadam adharmeṇa bādhante&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>Addressing the servants of the collector-general in the centre of the village at night, fiery spies may say: “Thus will be treated those who subject the people to unjust oppression.”</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">12.2.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समुत्पन्ने दोषे शून्यपालं समाहर्तारं वा प्रकृतिकोपेन घातयेयुः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samutpanne doṣe śūnyapālaṃ samāhartāraṃ vā prakṛtikopena ghātayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>When the fault of the collector-general or of the officer in charge of the waste lands is widely known, the spies may cause the people to slay either of them,</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">12.2.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्कुलीनमपरुद्धं वा प्रतिपादयेयुः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatkulīnam aparuddhaṃ vā pratipādayeyuḥ ||</p></div><div class="bv-en" data-show="en"><p>and employ in his place one of his family or one who is imprisoned.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">12.2.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्तःपुरपुरद्वारं द्रव्यधान्यपरिग्रहान् ।<br>दहेयुस्तांश्च हन्युर्वा ब्रूयुरस्यार्तवादिनः ।<br>ए ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antaḥpurapuradvāraṃ dravyadhānyaparigrahān |<br>daheyus tāṃś ca hanyur vā brūyur asyārtavādinaḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Spreading the false news of the danger of the enemy, they (spies) may set fire to the harem, the gates of the town and the store-house of grains and other things, and slay the sentinels who are kept to guard them.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स चेत्संधौ नावतिष्ठेत, ब्रूयादेनं - &quot;इमे शत्रुषड्वर्गवशगा राजानो विनष्टाः, तेषामनात्मवतां नार्हसि मार्गमनुगन्तुम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa cet saṃdhau nāvatiṣṭheta, brūyād enaṃ - &quot;ime śatruṣaḍvargavaśagā rājāno vinaṣṭāḥ, teṣām anātmavatāṃ nārhasi mārgam anugantum ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="12-1.html">← 12.1</a><a class="next" rel="next" href="12-3.html">12.3 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>If the enemy does not keep peace, he should be told:—“These kings perished by surrendering themselves to the aggregate of the six enemies; it is not worthy of you to follow the lead of these unwise kings;</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्ममर्थं चावेक्षस्व ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmam arthaṃ cāvekṣasva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>be mindful of virtue and wealth;</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मित्रमुखा ह्यमित्रास्ते ये त्वा साहसमधर्ममर्थातिक्रमं च ग्राहयन्ति ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mitramukhā hy amitrās te ye tvā sāhasam adharmam arthātikramaṃ ca grāhayanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>those who advise you to brave danger, sin and violation of wealth, are enemies under the guise of friends;</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूरैस्त्यक्तात्मभिः सह योद्धुं साहसम्, जनक्षयमुभयतः कर्तुमधर्मः, दृष्टमर्थं मित्रमदुष्टं च त्यक्तुमर्थातिक्रमः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūrais tyaktātmabhiḥ saha yoddhuṃ sāhasam, janakṣayam ubhayataḥ kartum adharmaḥ, dṛṣṭam arthaṃ mitram aduṣṭaṃ ca tyaktum arthātikramaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>it is danger to fight with men who are reckless of their own lives; it is sin to cause the loss of life on both sides; it is violation of wealth to abandon the wealth at hand and the friend of no mean character (meaning the addresser himself);</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मित्रवांश्च स राजा, भूयश्चैतेनार्थेन मित्राण्युद्योजयिष्यति यानि त्वा सर्वतो अभियास्यन्ति ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mitravāṃś ca sa rājā, bhūyaś caitenārthena mitrāṇy udyojayiṣyati yāni tvā sarvato abhiyāsyanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>that king has many friends whom he will set against you with the same wealth (that is acquired with your help at my expense), and who will fall upon you from all sides;</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न च मध्यमोदासीनयोर्मण्डलस्य वा परित्यक्तः, भवांस्तु परित्यक्तः यत्त्वा समुद्युक्तमुपप्रेक्षन्ते &quot;भूयः क्षयव्ययाभ्यां युज्यताम्, मित्राच्च भिद्यताम्, अथैनं परित्यक्तमूलं सुखेनोच्छेत्स्यामः&quot; इति ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na ca madhyamodāsīnayor maṇḍalasya vā parityaktaḥ, bhavāṃs tu parityaktaḥ yattvā samudyuktam upaprekṣante &quot;bhūyaḥ kṣayavyayābhyāṃ yujyatām, mitrāc ca bhidyatām, athainaṃ parityaktamūlaṃ sukhenocchetsyāmaḥ&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>that king has not lost his influence over the Circle of the madhyama and neutral States; but you have lost that power over them who are, therefore, waiting for an opportunity to fall upon you; patiently bear the loss of men and money again; break peace with that friend; then we shall be able to remove him from that stronghold over which he has lost his influence.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स भवान्नार्हति मित्रमुखानाममित्राणां श्रोतुम्, मित्राण्युद्वेजयितुममित्रांश्च श्रेयसा योक्तुम्, प्राणसंशयमनर्थं चोपगन्तुम्&quot; इति यच्छेत् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa bhavān nārhati mitramukhānām amitrāṇāṃ śrotum, mitrāṇy udvejayitum amitrāṃś ca śreyasā yoktum, prāṇasaṃśayam anarthaṃ copagantum&quot; iti yacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence, it is not worthy of you to lend your ear to those enemies with the face of friends, to expose your real friends to trouble, to help your enemies to attain success, and to involve yourself in dangers costing life and wealth.”</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथापि प्रतिष्ठमानस्य प्रकृतिकोपमस्य कारयेद्यथा संघवृत्ते व्याख्यातं योगवामने च ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathāpi pratiṣṭhamānasya prakṛtikopam asya kārayed yathā saṃghavṛtte vyākhyātaṃ yogavāmane ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If without caring for the advice, the enemy proceeds on his own way, the weak king should create disaffection among the enemy’s people by adopting such measures as are explained in the chapters, “The Conduct of Corporations,” and “Enticement of the enemy by secret contrivances.”</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तीक्ष्णरसदप्रयोगं च ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tīkṣṇarasadaprayogaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should also make use of fiery spies and poison.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदुक्तमात्मरक्षितके रक्ष्यं तत्र तीक्ष्णान्रसदांश्च प्रयुञ्जीत ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yad uktam ātmarakṣitake rakṣyaṃ tatra tīkṣṇān rasadāṃś ca prayuñjīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Against what is described as deserving protection in the chapter, “Safety of his own person,” fiery spies and poisoners should be employed (in the enemy’s court).</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बन्धकीपोषकाः परमरूपयौवनाभिः स्त्रीभिः सेनामुख्यानुन्मादयेयुः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bandhakīpoṣakāḥ paramarūpayauvanābhiḥ strībhiḥ senāmukhyān unmādayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Keepers of harlots should excite love in the minds of the leaders of the enemy’s army by exhibiting women endowed with youth and beauty.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहूनामेकस्यां द्वयोर्वा मुख्ययोः कामे जाते तीक्ष्णाः कलहानुत्पादयेयुः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahūnām ekasyāṃ dvayor vā mukhyayoḥ kāme jāte tīkṣṇāḥ kalahān utpādayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fiery spies should bring about quarrels among them when one or two of them have fallen in love.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कलहे पराजितपक्षं परत्रापगमने यात्रासाहाय्यदाने वा भर्तुर्योजयेयुः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kalahe parājitapakṣaṃ paratrāpagamane yātrāsāhāyyadāne vā bhartur yojayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the affray that ensues they should prevail upon the defeated party to migrate elsewhere or to proceed to help the master (of the spies) in the invasion undertaken by the latter.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कामवशान्वा सिद्धव्यञ्जनाः सांवदनिकीभिरोषधीभिरतिसंधानाय मुख्येषु रसं दापयेयुः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāmavaśān vā siddhavyañjanāḥ sāṃvadanikībhir oṣadhībhir atisaṃdhānāya mukhyeṣu rasaṃ dāpayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or to those who have fallen in love, spies, under the guise of ascetics, may administer poison under the plea that the medical drugs given to them are capable of securing the object of love.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैदेहकव्यञ्जने वा राजमहिष्याः सुभगायाः प्रेष्यामासन्नां कामनिमित्तमर्थेनाभिवृष्य परित्यजेत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaidehakavyañjane vā rājamahiṣyāḥ subhagāyāḥ preṣyām āsannāṃ kāmanimittam arthenābhivṛṣya parityajet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A spy, under the guise of a merchant, may, under the plea of winning the love of an immediate maid-servant of the beautiful queen (of the enemy), shower wealth upon her and then give her up.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यैव परिचारकव्यञ्जनोपदिष्टः सिद्धव्यञ्जनः सांवदनिकीमोषधीं दद्यात् &quot;वैदेहकशरीरे अवघातव्या&quot; इति ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyaiva paricārakavyañjanopadiṣṭaḥ siddhavyañjanaḥ sāṃvadanikīm oṣadhīṃ dadyāt &quot;vaidehakaśarīre avaghātavyā&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A spy in the service of the merchant may give to another spy, employed as a servant of the maid-servant, some medical drug, telling the latter that (in order to regain the love of the merchant), the drug may be applied to the person of the merchant (by the maid-servant).</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सिद्धे सुभगाया अप्येनं योगमुपदिशेत् &quot;राजशरीरे अवधातव्या&quot; इति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">siddhe subhagāyā apy enaṃ yogam upadiśet &quot;rājaśarīre avadhātavyā&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On her attaining success (the maid-servant) may inform the queen that the same drug may be applied to the person of the king (to secure his love),</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततो रसेनातिसंदध्यात् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tato rasenātisaṃdadhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and then change the drug for poison.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्तान्तिकव्यञ्जनो वा महामात्रं &quot;राजलक्षणसम्पन्नम्&quot; क्रमाभिनीतं ब्रूयात् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kārtāntikavyañjano vā mahāmātraṃ &quot;rājalakṣaṇasampannam&quot; kramābhinītaṃ brūyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A spy, under the guise of an astrologer, may gradually delude the enemy’s prime minister with the belief that he is possessed of all the physiognomical characteristics of a king;</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भार्यामस्य भिक्षुकी &quot;राजपत्नी राजप्रसविनी वा भविष्यसि&quot; इति ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāryām asya bhikṣukī &quot;rājapatnī rājaprasavinī vā bhaviṣyasi&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a mendicant woman may tell the minister’s wife that she has the characteristics of a queen and that she will bring forth a prince;</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भार्याव्यञ्जना वा महामात्रं ब्रूयात् &quot;राजा किल मामवरोधयिष्यति, तवान्तिकाय पत्त्रलेख्यमाभरणं चेदं परिव्राजिकयाहृतम्&quot; इति ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāryāvyañjanā vā mahāmātraṃ brūyāt &quot;rājā kila mām avarodhayiṣyati, tavāntikāya pattralekhyam ābharaṇaṃ cedaṃ parivrājikayāhṛtam&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or a woman, disguised as the minister’s wife, may tell him that, “The king is troubling me; and an ascetic woman has brought to me this letter and jewellery.”</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सूदारालिकव्यञ्जनो वा रसप्रयोगार्थं राजवचनमर्थं चास्य लोभनीयमभिनयेत् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sūdārālikavyañjano vā rasaprayogārthaṃ rājavacanam arthaṃ cāsya lobhanīyam abhinayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Spies, under the guise of cooks, may, under the pretence of the king’s (the enemy’s) order, take some covetable wealth (to the minister) meant for use in an immediate expedition.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदस्य वैदेहकव्यञ्जनः प्रतिसंदध्यात्, कार्यसिद्धिं च ब्रूयात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad asya vaidehakavyañjanaḥ pratisaṃdadhyāt, kāryasiddhiṃ ca brūyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A spy under the guise of a merchant may, by some contrivance or other, take possession of that wealth and inform the minister of the readiness of all the preparations (for the expedition).</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमेकेन द्वाभ्यां त्रिभिरित्युपायैरेकैकमस्य महामात्रं विक्रमायापगमनाय वा योजयेत् - इति ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam ekena dvābhyāṃ tribhir ity upāyair ekaikam asya mahāmātraṃ vikramāyāpagamanāya vā yojayet - iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus by the employment of one, two, or three of the strategic means, the ministers of each of the combined enemies may be induced to set out on the expedition and thus to be away from the inimical kings.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुर्गेषु चास्य शून्यपालासन्नाः सत्त्रिणः पौरजानपदेषु मैत्रीनिमित्तमावेदयेयुः - &quot;शून्यपालेनोक्ता योधाश्चाधिकरणस्थाश्च &quot;कृच्छ्रगतो राजा जीवन्नागमिष्यति, न वा, प्रसह्य वित्तमार्जयध्वम्, अमित्रांश्च हत&quot; इति ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">durgeṣu cāsya śūnyapālāsannāḥ sattriṇaḥ paurajānapadeṣu maitrīnimittam āvedayeyuḥ - &quot;śūnyapālenoktā yodhāś cādhikaraṇasthāś ca &quot;kṛcchragato rājā jīvann āgamiṣyati, na vā, prasahya vittam ārjayadhvam, amitrāṃś ca hata&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Spies, under the service of the officer in charge of the enemy’s waste lands, may inform the citizens and country people residing in the enemy’s fortified towns of the condition of the officer’s friendship with the people, and say: “The officer in charge of the waste lands tells the warriors and departmental officers thus:—‘The king has hardly escaped from danger and scarcely returns with life. Do not hoard up your wealth and thereby create enemies; if so, you will all be put to death.’”</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहुलीभूते तीक्ष्णाः पौरान्निशास्वाहारयेयुः, मुख्यांश्चाभिहन्युः &quot;एवं क्रियन्ते ये शून्यपालस्य न शुश्रूषन्ते&quot; इति ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahulībhūte tīkṣṇāḥ paurān niśāsv āhārayeyuḥ, mukhyāṃś cābhihanyuḥ &quot;evaṃ kriyante ye śūnyapālasya na śuśrūṣante&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When all the people are collected together, fiery spies may take the citizens out of the town and kill their leaders, saying: “Thus will be treated those who do not hear the officer in charge of the waste lands.”</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शून्यपालस्थानेषु च सशोणितानि शस्त्रवित्तबन्धनान्युत्सृजेयुः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūnyapālasthāneṣu ca saśoṇitāni śastravittabandhanāny utsṛjeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On the waste lands under the charge of the officer, the spies may throw down weapons, money and ropes bespattered with blood.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः सत्त्रिणः &quot;शून्यपालो घातयति विलोपयति च&quot; इत्यावेदयेयुः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ sattriṇaḥ &quot;śūnyapālo ghātayati vilopayati ca&quot; ity āvedayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then other spies may spread the news that the officer in charge of the waste lands destroys the people and plunders them.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं जानपदान्समाहर्तुर्भेदयेयुः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ jānapadān samāhartur bhedayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Similarly, spies may cause disagreement between the enemy’s collector-general and the people.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समाहर्तृपुरुषांस्तु ग्राममध्येषु रात्रौ तीक्ष्णा हत्वा ब्रूयुः &quot;एवं क्रियन्ते ये जनपदमधर्मेण बाधन्ते&quot; इति ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samāhartṛpuruṣāṃs tu grāmamadhyeṣu rātrau tīkṣṇā hatvā brūyuḥ &quot;evaṃ kriyante ye janapadam adharmeṇa bādhante&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Addressing the servants of the collector-general in the centre of the village at night, fiery spies may say: “Thus will be treated those who subject the people to unjust oppression.”</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समुत्पन्ने दोषे शून्यपालं समाहर्तारं वा प्रकृतिकोपेन घातयेयुः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samutpanne doṣe śūnyapālaṃ samāhartāraṃ vā prakṛtikopena ghātayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the fault of the collector-general or of the officer in charge of the waste lands is widely known, the spies may cause the people to slay either of them,</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्कुलीनमपरुद्धं वा प्रतिपादयेयुः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatkulīnam aparuddhaṃ vā pratipādayeyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and employ in his place one of his family or one who is imprisoned.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्तःपुरपुरद्वारं द्रव्यधान्यपरिग्रहान् ।<br>दहेयुस्तांश्च हन्युर्वा ब्रूयुरस्यार्तवादिनः ।<br>ए ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antaḥpurapuradvāraṃ dravyadhānyaparigrahān |<br>daheyus tāṃś ca hanyur vā brūyur asyārtavādinaḥ |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Spreading the false news of the danger of the enemy, they (spies) may set fire to the harem, the gates of the town and the store-house of grains and other things, and slay the sentinels who are kept to guard them.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="12-1.html"><span>Before</span> (12.1)</a>
+<a rel="next" href="12-3.html"><span>After</span> (12.3)</a>
+</nav>
 </article>
 </main>
 </body>

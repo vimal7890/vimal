@@ -1,83 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#6a2f22">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brahma Sūtra 2.4 · Indic Library</title>
+<title>Brahma Sūtra 2.4: (2.4) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Brahma Sūtra, Adhyāya 2, pāda 4: 19 sūtras in Sanskrit and transliteration, with an English translation. It begins: tathā prāṇāḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Brahma Sūtra, book 2, chapter 4: (2.4). 19 sūtras in Sanskrit and transliteration, with an English translation. “Thus the prānas.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/brahma-sutra/2-4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Brahma Sūtra 2.4 · Indic Library">
-<meta property="og:description" content="Brahma Sūtra, Adhyāya 2, pāda 4: 19 sūtras in Sanskrit and transliteration, with an English translation. It begins: tathā prāṇāḥ.">
+<meta property="og:title" content="Brahma Sūtra 2.4: (2.4) · Indic Library">
+<meta property="og:description" content="Brahma Sūtra, book 2, chapter 4: (2.4). 19 sūtras in Sanskrit and transliteration, with an English translation. “Thus the prānas.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/brahma-sutra/2-4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-3.html">
+<link rel="next" href="3-1.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Brahma Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Brahma Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Brahma Sūtra <span class="ref">2.4</span> <span class="ref-sa" lang="sa">२.४</span></h1>
-<p class="ch-sub">Adhyāya 2, pāda 4: 19 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Brahma Sūtra" data-sa="ब्रह्मसूत्रम्" data-ref="2.4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २, पादः ४</p>
+<p class="over">Book 2, chapter 4</p>
+<h1>(2.4)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-brahma-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-brahma-sutra">George Thibaut, 1904</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथा प्राणाः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā prāṇāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus the prānas.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गौण्यसंभवात्तत्प्राक्श्रुतेश्च ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gauṇyasaṃbhavāt tatprāk śruteś ca ||</p></div><div class="bv-en" data-show="en"><p>(The scriptural statement of the plural) is secondary, on account of impossibility; and since (the highest Self) is declared before that.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्पूर्वकत्वाद्वाचः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatpūrvakatvād vācaḥ ||</p></div><div class="bv-en" data-show="en"><p>On account of speech having for its antecedent that.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.4.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सप्त गतेर्विशेषितत्वाच्च ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sapta gater viśeṣitatvāc ca ||</p></div><div class="bv-en" data-show="en"><p>(They are seven) on account of the going of the seven and of specification.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.4.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हस्तादयस्तु स्थितेऽतो नैवम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hastādayas tu sthite 'to naivam ||</p></div><div class="bv-en" data-show="en"><p>But the hands and so on also; (since they assist the soul) abiding (in the body). Hence (it is) not so.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अणवश्च ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṇavaś ca ||</p></div><div class="bv-en" data-show="en"><p>And (they are) minute.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रेष्ठश्च ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śreṣṭhaś ca ||</p></div><div class="bv-en" data-show="en"><p>And the best.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न वायुक्रिये पृथगुपदेशात् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na vāyukriye pṛthagupadeśāt ||</p></div><div class="bv-en" data-show="en"><p>Neither air nor function, on account of its being stated separately.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चक्षुरादिवत्तु तत्सहशिष्ट्यादिभ्यः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cakṣurādivat tu tatsahaśiṣṭyādibhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>But like the eye and the rest, on account of being taught with them, and for other reasons.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकरणत्वाच्च न दोषस्तथा हि दर्शयति ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akaraṇatvāc ca na doṣas tathā hi darśayati ||</p></div><div class="bv-en" data-show="en"><p>And there is no objection on account of its not having an activity (karana); for (Scripture) thus declares.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.4.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चवृत्तिर्मनोवत्व्यपदिश्यते ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcavṛttir manovat vyapadiśyate ||</p></div><div class="bv-en" data-show="en"><p>It is designated as having five functions like mind.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.4.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अणुश्च ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṇuś ca ||</p></div><div class="bv-en" data-show="en"><p>And (it is) minute.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.4.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्योतिराद्यधिष्ठानं तु तदामननात्प्राणवता शब्दात् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jyotir ādyadhiṣṭhānaṃ tu tadāmananātprāṇavatā śabdāt ||</p></div><div class="bv-en" data-show="en"><p>But the rule (over the prānas) on the part of Fire and the rest, together with him to whom the prāna belong (i.e. the soul), is owing to the thinking of that (viz. the highest Self); on account of scriptural statement.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.4.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्य च नित्यत्वात् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasya ca nityatvāt ||</p></div><div class="bv-en" data-show="en"><p>And on account of the eternity of this.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.4.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त इन्द्रियाणि तद्व्यपदेशादन्यत्र श्रेष्ठात् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ta indriyāṇi tadvyapadeśād anyatra śreṣṭhāt ||</p></div><div class="bv-en" data-show="en"><p>They, with the exception of the best, are organs, on account of being so designated.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भेदश्रुतेर्वैलक्षण्याच्च ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhedaśruter vailakṣaṇyāc ca ||</p></div><div class="bv-en" data-show="en"><p>On account of scriptural statement of difference, and on account of difference of characteristics.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संज्ञामूर्तिकॢप्तिस्तु त्रिवृत्कुर्वत उपदेशात् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃjñāmūrtikḷptis tu trivṛtkurvata upadeśāt ||</p></div><div class="bv-en" data-show="en"><p>But the making of names and forms (belongs) to him who renders tripartite, on account of scriptural teaching.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.4.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मांसादि भौमं यथाशब्दमितरयोश्च ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māṃsādi bhaumaṃ yathāśabdamitarayoś ca ||</p></div><div class="bv-en" data-show="en"><p>Flesh is of earthy nature; in the case of the two others also according to the text.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.4.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैशेष्यात्तु तद्वादस्तद्वादः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśeṣyāt tu tadvādas tadvādaḥ ||</p></div><div class="bv-en" data-show="en"><p>But on account of their distinctive nature there is that designation, that designation.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथा प्राणाः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā prāṇāḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-3.html">← 2.3</a><a class="next" rel="next" href="3-1.html">3.1 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bAdarAyaNa-brahmasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-brahma-sutra">About this text</a>.</p>
-<p class="lic">English by George Thibaut, from <a href="https://www.gutenberg.org/ebooks/7297">The Vedânta-Sûtras with the Commentary by Râmânuja (Sacred Books of the East 48, 1904), Project Gutenberg’s edition</a>; in the public domain. <a href="../../attributions.html#text-brahma-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Thus the prānas.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गौण्यसंभवात्तत्प्राक्श्रुतेश्च ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gauṇyasaṃbhavāt tatprāk śruteś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The scriptural statement of the plural) is secondary, on account of impossibility; and since (the highest Self) is declared before that.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्पूर्वकत्वाद्वाचः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatpūrvakatvād vācaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On account of speech having for its antecedent that.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सप्त गतेर्विशेषितत्वाच्च ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sapta gater viśeṣitatvāc ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(They are seven) on account of the going of the seven and of specification.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हस्तादयस्तु स्थितेऽतो नैवम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hastādayas tu sthite ’to naivam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the hands and so on also; (since they assist the soul) abiding (in the body). Hence (it is) not so.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अणवश्च ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṇavaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (they are) minute.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रेष्ठश्च ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śreṣṭhaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the best.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न वायुक्रिये पृथगुपदेशात् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na vāyukriye pṛthagupadeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Neither air nor function, on account of its being stated separately.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चक्षुरादिवत्तु तत्सहशिष्ट्यादिभ्यः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cakṣurādivat tu tatsahaśiṣṭyādibhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But like the eye and the rest, on account of being taught with them, and for other reasons.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकरणत्वाच्च न दोषस्तथा हि दर्शयति ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akaraṇatvāc ca na doṣas tathā hi darśayati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And there is no objection on account of its not having an activity (karana); for (Scripture) thus declares.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चवृत्तिर्मनोवत्व्यपदिश्यते ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcavṛttir manovat vyapadiśyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is designated as having five functions like mind.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अणुश्च ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṇuś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (it is) minute.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्योतिराद्यधिष्ठानं तु तदामननात्प्राणवता शब्दात् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jyotir ādyadhiṣṭhānaṃ tu tadāmananātprāṇavatā śabdāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the rule (over the prānas) on the part of Fire and the rest, together with him to whom the prāna belong (i.e. the soul), is owing to the thinking of that (viz. the highest Self); on account of scriptural statement.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्य च नित्यत्वात् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasya ca nityatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And on account of the eternity of this.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त इन्द्रियाणि तद्व्यपदेशादन्यत्र श्रेष्ठात् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ta indriyāṇi tadvyapadeśād anyatra śreṣṭhāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They, with the exception of the best, are organs, on account of being so designated.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भेदश्रुतेर्वैलक्षण्याच्च ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhedaśruter vailakṣaṇyāc ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On account of scriptural statement of difference, and on account of difference of characteristics.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संज्ञामूर्तिकॢप्तिस्तु त्रिवृत्कुर्वत उपदेशात् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃjñāmūrtikḷptis tu trivṛtkurvata upadeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the making of names and forms (belongs) to him who renders tripartite, on account of scriptural teaching.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मांसादि भौमं यथाशब्दमितरयोश्च ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māṃsādi bhaumaṃ yathāśabdamitarayoś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Flesh is of earthy nature; in the case of the two others also according to the text.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैशेष्यात्तु तद्वादस्तद्वादः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśeṣyāt tu tadvādas tadvādaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But on account of their distinctive nature there is that designation, that designation.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-3.html"><span>Before</span> (2.3)</a>
+<a rel="next" href="3-1.html"><span>After</span> (3.1)</a>
+</nav>
 </article>
 </main>
 </body>

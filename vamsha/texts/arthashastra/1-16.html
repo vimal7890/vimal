@@ -1,99 +1,344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 1.16 · Indic Library</title>
+<title>Arthaśāstra 1.16: (1.16) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 1, chapter 16: 35 sūtras in Sanskrit and transliteration, with an English translation. It begins: udvṛttamantro dūtapraṇidhiḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 1, chapter 16: (1.16). 35 sūtras in Sanskrit and transliteration, with an English translation. “Whoever has succeeded as a councillor is an envoy.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/1-16">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 1.16 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 1, chapter 16: 35 sūtras in Sanskrit and transliteration, with an English translation. It begins: udvṛttamantro dūtapraṇidhiḥ.">
+<meta property="og:title" content="Arthaśāstra 1.16: (1.16) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 1, chapter 16: (1.16). 35 sūtras in Sanskrit and transliteration, with an English translation. “Whoever has succeeded as a councillor is an envoy.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/1-16">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-15.html">
+<link rel="next" href="1-17.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">1.16</span> <span class="ref-sa" lang="sa">१.१६</span></h1>
-<p class="ch-sub">Book 1, chapter 16: 35 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="1.16">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १, अध्यायः १६</p>
+<p class="over">Book 1, chapter 16</p>
+<h1>(1.16)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">1.16.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उद्वृत्तमन्त्रो दूतप्रणिधिः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">udvṛttamantro dūtapraṇidhiḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever has succeeded as a councillor is an envoy.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">1.16.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमात्यसम्पदोपेतो निसृष्टार्थः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amātyasampadopeto nisṛṣṭārthaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever possesses ministerial qualifications is a chargé-d’affaires (nisṛṣṭārthaḥ).</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">1.16.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पादगुणहीनः परिमितार्थः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pādaguṇahīnaḥ parimitārthaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever possesses the same qualifications less by one-quarter is an agent entrusted with a definite mission (parimitārthaḥ).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">1.16.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्धगुणहीनः शासनहरः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ardhaguṇahīnaḥ śāsanaharaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever possesses the same qualifications less by one-half is a conveyer of royal writs (śāsanaharaḥ).</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">1.16.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुप्रतिविहितयानवाहनपुरुषपरिवापः प्रतिष्ठेत ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suprativihitayānavāhanapuruṣaparivāpaḥ pratiṣṭheta ||</p></div><div class="bv-en" data-show="en"><p>Having made excellent arrangements for carriage, conveyance, servants and subsistence, he (an envoy) shall start on his mission,</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">1.16.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शासनमेवं वाच्यः परः, स वक्ष्यत्येवम्, तस्येदं प्रतिवाक्यम्, एवमतिसंधातव्यम्, इत्यधीयानो गच्छेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāsanam evaṃ vācyaḥ paraḥ, sa vakṣyaty evam, tasyedaṃ prativākyam, evam atisaṃdhātavyam, ity adhīyāno gacchet ||</p></div><div class="bv-en" data-show="en"><p>thinking that “the enemy shall be told thus: the enemy (para) will say, thus; this shall be the reply to him; and thus he shall be imposed upon.”</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">1.16.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अटव्यन्तपालपुरराष्ट्रमुख्यैश्च प्रतिसंसर्गं गच्छेत् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṭavyantapālapurarāṣṭramukhyaiś ca pratisaṃsargaṃ gacchet ||</p></div><div class="bv-en" data-show="en"><p>The envoy shall make friendship with the enemy’s officers such as those in charge of wild tracts, of boundaries, of cities, and of country parts.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">1.16.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनीकस्थानयुद्धप्रतिग्रहापसारभूमीरात्मनः परस्य चावेक्षेत ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anīkasthānayuddhapratigrahāpasārabhūmīr ātmanaḥ parasya cāvekṣeta ||</p></div><div class="bv-en" data-show="en"><p>He shall also contrast the military stations, sinews of war, and strong-holds of the enemy with those of his own master.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">1.16.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुर्गराष्ट्रप्रमाणं सारवृत्तिगुप्तिच्छिद्राणि चोपलभेत ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">durgarāṣṭrapramāṇaṃ sāravṛttigupticchidrāṇi copalabheta ||</p></div><div class="bv-en" data-show="en"><p>He shall ascertain the size and area of forts and of the state, as well as strongholds of precious things and assailable and unassailable points.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">1.16.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पराधिष्ठानमनुज्ञातः प्रविशेत् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parādhiṣṭhānam anujñātaḥ praviśet ||</p></div><div class="bv-en" data-show="en"><p>Having obtained permission, he shall enter into the capital of the enemy</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">1.16.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शासनं च यथोक्तं ब्रूयात्, प्राणाबाधे अपि दृष्टे ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāsanaṃ ca yathoktaṃ brūyāt, prāṇābādhe api dṛṣṭe ||</p></div><div class="bv-en" data-show="en"><p>and state the object of the mission as exactly as entrusted to him even at the cost of his own life.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">1.16.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परस्य वाचि वक्त्रे दृष्ट्यां च प्रसादं वाक्यपूजनमिष्टपरिप्रश्नं गुणकथासङ्गमासन्नमासनं सत्कारमिष्टेषु स्मरणं विश्वासगमनं च लक्षयेत्तुष्टस्य, विपरीतमतुष्टस्य ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parasya vāci vaktre dṛṣṭyāṃ ca prasādaṃ vākyapūjanam iṣṭaparipraśnaṃ guṇakathāsaṅgam āsannam āsanaṃ satkāram iṣṭeṣu smaraṇaṃ viśvāsagamanaṃ ca lakṣayet tuṣṭasya, viparītam atuṣṭasya ||</p></div><div class="bv-en" data-show="en"><p>Brightness in the tone, face, and eyes of the enemy; respectful reception of the mission; enquiry about the health of friends; taking part in the narration of virtues; giving a seat close to the throne; respectful treatment of the envoy; remembrance of friends; closing the mission with satisfaction;—all these shall be noted as indicating the good graces of the enemy and the reverse his displeasure. A displeased enemy may be told:</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">1.16.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तं ब्रूयात् - &quot;दूतमुखा हि राजानः, त्वं चान्ये च ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taṃ brūyāt - &quot;dūtamukhā hi rājānaḥ, tvaṃ cānye ca ||</p></div><div class="bv-en" data-show="en"><p>“Messengers are the mouth-pieces of kings, not only of thyself, but of all;</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">1.16.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मादुद्यतेष्वपि शस्त्रेषु यथोक्तं वक्तारो दूताः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmād udyateṣv api śastreṣu yathoktaṃ vaktāro dūtāḥ ||</p></div><div class="bv-en" data-show="en"><p>hence messengers who, in the face of weapons raised against them, have to express their mission as exactly as they are entrusted with do not, though outcasts, deserve death;</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">1.16.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषामन्तावसायिनो अप्यवध्याः, किमङ्ग पुनर्ब्राह्मणाः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣām antāvasāyino apy avadhyāḥ, kim aṅga punar brāhmaṇāḥ ||</p></div><div class="bv-en" data-show="en"><p>where is then reason to put messengers of Brahman caste to death?</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">1.16.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परस्यैतद्वाक्यम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parasyaitad vākyam ||</p></div><div class="bv-en" data-show="en"><p>This is another’s speech.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">1.16.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एष दूतधर्मः&quot; इति ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eṣa dūtadharmaḥ&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>This (i.e., delivery of that speech verbatim) is the duty of messengers.”</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">1.16.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वसेदविसृष्टः पूजया नोत्सिक्तः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vased avisṛṣṭaḥ pūjayā notsiktaḥ ||</p></div><div class="bv-en" data-show="en"><p>Not puffed up with the respects shown to him, he shall stay there till he is allowed to depart.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">1.16.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परेषु बलित्वं न मन्येत ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pareṣu balitvaṃ na manyeta ||</p></div><div class="bv-en" data-show="en"><p>He shall not care for the mightiness of the enemy;</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">1.16.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाक्यमनिष्टं सहेत ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vākyam aniṣṭaṃ saheta ||</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">1.16.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रियः पानं च वर्जयेत् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">striyaḥ pānaṃ ca varjayet ||</p></div><div class="bv-en" data-show="en"><p>shall strictly avoid women and liquor;</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">1.16.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकः शयीत ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekaḥ śayīta ||</p></div><div class="bv-en" data-show="en"><p>shall take bed single;</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">1.16.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुप्तमत्तयोर्हि भावज्ञानं दृष्टम् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suptamattayor hi bhāvajñānaṃ dṛṣṭam ||</p></div><div class="bv-en" data-show="en"><p>for it is well-known that the intentions of envoys are ascertained while they are asleep or under the influence of liquor.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">1.16.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृत्यपक्षोपजापमकृत्यपक्षे गूढप्रणिधानं रागापरागौ भर्तरि रन्ध्रं च प्रकृतीनां तापसवैदेहकव्यञ्जनाभ्यामुपलभेत, तयोरन्तेवासिभिश्चिकित्सकपाषण्डव्यञ्जनोभयवेतनैर्वा ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛtyapakṣopajāpam akṛtyapakṣe gūḍhapraṇidhānaṃ rāgāparāgau bhartari randhraṃ ca prakṛtīnāṃ tāpasavaidehakavyañjanābhyām upalabheta, tayor antevāsibhiś cikitsakapāṣaṇḍavyañjanobhayavetanair vā ||</p></div><div class="bv-en" data-show="en"><p>He shall, through the agency of ascetic and merchant spies or through their disciples or through spies under the disguise of physicians, and heretics, or through recipients of salaries from two states (ubhayavetanā), ascertain the nature of the intrigue prevalent among parties favourably disposed to his own master, as well as the conspiracy of hostile factions, and understand the loyalty or disloyalty of the people to the enemy besides any assailable points.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">1.16.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषामसम्भाषायां याचकमत्तोन्मत्तसुप्तप्रलापैः पुण्यस्थानदेवगृहचित्रलेख्यसंज्ञाभिर्वा चारमुपलभेत ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣām asambhāṣāyāṃ yācakamattonmattasuptapralāpaiḥ puṇyasthānadevagṛhacitralekhyasaṃjñābhir vā cāram upalabheta ||</p></div><div class="bv-en" data-show="en"><p>If there is no possibility of carrying on any such conversation (conversation with the people regarding their loyalty), he may try to gather such information by observing the talk of beggars, intoxicated and insane persons or of persons babbling in sleep, or by observing the signs made in places of pilgrimage and temples or by deciphering paintings and secret writings (citra-gūḍha-lekhya-saṃjñābhiḥ).</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">1.16.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपलब्धस्योपजापमुपेयात् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upalabdhasyopajāpam upeyāt ||</p></div><div class="bv-en" data-show="en"><p>Whatever information he thus gathers he shall try to test by intrigues.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">1.16.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परेण चोक्तः स्वासां प्रकृतीनां प्रमाणं नाचक्षीत ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pareṇa coktaḥ svāsāṃ prakṛtīnāṃ pramāṇaṃ nācakṣīta ||</p></div><div class="bv-en" data-show="en"><p>He shall not check the estimate which the enemy makes of the elements of sovereignty of his own master;</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">1.16.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;सर्वं वेद भवान्&quot; इति ब्रूयात्, कार्यसिद्धिकरं वा ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;sarvaṃ veda bhavān&quot; iti brūyāt, kāryasiddhikaraṃ vā ||</p></div><div class="bv-en" data-show="en"><p>but he shall only say in reply, ‘All is known to thee.’ Nor shall he disclose the means employed (by his master) to achieve an end in view.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">1.16.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्यस्यासिद्धावुपरुध्यमानस्तर्कयेत् - &quot;किं भर्तुर्मे व्यसनमासन्नं पश्यन्, स्वं वा व्यसनं प्रतिकर्तुकामः, पार्ष्णिग्राहमासारमन्तःकोपमाटविकं वा समुत्थापयितुकामः, मित्रमाक्रन्दं वा व्याघातयितुकामः, स्वं वा परतो विग्रहमन्तःकोपमाटविकं वा प्रतिकर्तुकामः, संसिद्धं वा मे भर्तुर्यात्राकालमभिहन्तुकामः, ।<br>सस्यपण्यकुप्यसंग्रहं दुर्गकर्म बलसमुद्दानं वा कर्तुकामः, स्वसैन्यानां वा व्यायामस्य देशकालावाकाङ्क्षमाणः, परिभवप्रमादाभ्यां वा, संसर्गानुबन्धार्थी वा, मामुपरुणद्धि&quot; इति ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāryasyāsiddhāv uparudhyamānas tarkayet - &quot;kiṃ bhartur me vyasanam āsannaṃ paśyan, svaṃ vā vyasanaṃ pratikartukāmaḥ, pārṣṇigrāham āsāram antaḥkopam āṭavikaṃ vā samutthāpayitukāmaḥ, mitram ākrandaṃ vā vyāghātayitukāmaḥ, svaṃ vā parato vigraham antaḥkopam āṭavikaṃ vā pratikartukāmaḥ, saṃsiddhaṃ vā me bhartur yātrākālam abhihantukāmaḥ, |<br>sasyapaṇyakupyasaṃgrahaṃ durgakarma balasamuddānaṃ vā kartukāmaḥ, svasainyānāṃ vā vyāyāmasya deśakālāv ākāṅkṣamāṇaḥ, paribhavapramādābhyāṃ vā, saṃsargānubandhārthī vā, mām uparuṇaddhi&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>If he has not succeeded in his mission, but is still detained, he shall proceed to infer thus:—Whether seeing the imminent danger into which my master is likely to fall and desirous of averting his own danger; whether in view of inciting against my master an enemy threatening in the rear or a king whose dominion in the rear is separated by other intervening states; whether in view of causing internal rebellion in my master’s state, or of inciting a wild chief (āṭavika) against my master; whether in view of destroying my master by employing a friend or a king whose dominion stretches out in the rear of my master’s state (ākranda); whether with the intention of averting the internal trouble in his own state or of preventing a foreign invasion or the inroads of a wild chief; whether in view of causing the approaching time of my master’s expedition to lapse; whether with the desire of collecting raw materials and merchandise, or of repairing his fortifications, or of recruiting a strong army capable to fight; whether waiting for the time and opportunity necessary for the complete training of his own army; or whether in view of making a desirable alliance in order to avert the present contempt brought about by his own carelessness, this king detains me thus?</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">1.16.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्ञात्वा वसेदपसरेद्वा ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jñātvā vased apasared vā ||</p></div><div class="bv-en" data-show="en"><p>Then he may stay or get out as he deems it desirable;</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">1.16.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रयोजनमिष्टमवेक्षेत वा ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prayojanam iṣṭam avekṣeta vā ||</p></div><div class="bv-en" data-show="en"><p>or he may demand a speedy settlement of his mission.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">1.16.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शासनमनिष्टमुक्त्वा बन्धवधभयादविसृष्टो अप्यपगच्छेत्, अन्यथा नियम्येत ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāsanam aniṣṭam uktvā bandhavadhabhayād avisṛṣṭo apy apagacchet, anyathā niyamyeta ||</p></div><div class="bv-en" data-show="en"><p>Or having intimated an unfavourable order (śāsana) to the enemy, and pretending apprehension of imprisonment or death, he may return even without permission; otherwise he may be punished.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">1.16.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रेषणं संधिपालत्वं प्रतापो मित्रसंग्रहः ।<br>उपजापः सुहृद्भेदो गूढदण्डातिसारणम् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">preṣaṇaṃ saṃdhipālatvaṃ pratāpo mitrasaṃgrahaḥ |<br>upajāpaḥ suhṛdbhedo gūḍhadaṇḍātisāraṇam ||</p></div><div class="bv-en" data-show="en"><p>Transmission of missions, maintenance of treaties, issue of ultimatum (pratāpa), gaining of friends, intrigue, sowing dissension among friends, fetching secret force;</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">1.16.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बन्धुरत्नापहरणं चारज्ञानं पराक्रमः ।<br>समाधिमोक्षो दूतस्य कर्म योगस्य चाश्रयः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bandhuratnāpaharaṇaṃ cārajñānaṃ parākramaḥ |<br>samādhimokṣo dūtasya karma yogasya cāśrayaḥ ||</p></div><div class="bv-en" data-show="en"><p>carrying away by stealth relatives and gems, gathering information about the movements of spies, bravery, breaking of treaties of peace, winning over the favour of the envoy and government officers of the enemy,—these are the duties of an envoy (dūta).</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">1.16.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वदूतैः कारयेदेतत्परदूतांश्च रक्षयेत् ।<br>प्रतिदूतापसर्पाभ्यां दृश्यादृश्यैश्च रक्षिभिः ।<br>ए ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadūtaiḥ kārayed etat paradūtāṃś ca rakṣayet |<br>pratidūtāpasarpābhyāṃ dṛśyādṛśyaiś ca rakṣibhiḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>The king shall employ his own envoys to carry on works of the above description, and guard himself against (the mischief of) foreign envoys by employing counter envoys, spies, and visible and invisible watchmen.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उद्वृत्तमन्त्रो दूतप्रणिधिः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">udvṛttamantro dūtapraṇidhiḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-15.html">← 1.15</a><a class="next" rel="next" href="1-17.html">1.17 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Whoever has succeeded as a councillor is an envoy.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमात्यसम्पदोपेतो निसृष्टार्थः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amātyasampadopeto nisṛṣṭārthaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever possesses ministerial qualifications is a chargé-d’affaires (nisṛṣṭārthaḥ).</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पादगुणहीनः परिमितार्थः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pādaguṇahīnaḥ parimitārthaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever possesses the same qualifications less by one-quarter is an agent entrusted with a definite mission (parimitārthaḥ).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्धगुणहीनः शासनहरः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ardhaguṇahīnaḥ śāsanaharaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever possesses the same qualifications less by one-half is a conveyer of royal writs (śāsanaharaḥ).</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुप्रतिविहितयानवाहनपुरुषपरिवापः प्रतिष्ठेत ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suprativihitayānavāhanapuruṣaparivāpaḥ pratiṣṭheta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having made excellent arrangements for carriage, conveyance, servants and subsistence, he (an envoy) shall start on his mission,</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासनमेवं वाच्यः परः, स वक्ष्यत्येवम्, तस्येदं प्रतिवाक्यम्, एवमतिसंधातव्यम्, इत्यधीयानो गच्छेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsanam evaṃ vācyaḥ paraḥ, sa vakṣyaty evam, tasyedaṃ prativākyam, evam atisaṃdhātavyam, ity adhīyāno gacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>thinking that “the enemy shall be told thus: the enemy (para) will say, thus; this shall be the reply to him; and thus he shall be imposed upon.”</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अटव्यन्तपालपुरराष्ट्रमुख्यैश्च प्रतिसंसर्गं गच्छेत् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṭavyantapālapurarāṣṭramukhyaiś ca pratisaṃsargaṃ gacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The envoy shall make friendship with the enemy’s officers such as those in charge of wild tracts, of boundaries, of cities, and of country parts.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनीकस्थानयुद्धप्रतिग्रहापसारभूमीरात्मनः परस्य चावेक्षेत ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anīkasthānayuddhapratigrahāpasārabhūmīr ātmanaḥ parasya cāvekṣeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall also contrast the military stations, sinews of war, and strong-holds of the enemy with those of his own master.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुर्गराष्ट्रप्रमाणं सारवृत्तिगुप्तिच्छिद्राणि चोपलभेत ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">durgarāṣṭrapramāṇaṃ sāravṛttigupticchidrāṇi copalabheta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall ascertain the size and area of forts and of the state, as well as strongholds of precious things and assailable and unassailable points.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पराधिष्ठानमनुज्ञातः प्रविशेत् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parādhiṣṭhānam anujñātaḥ praviśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having obtained permission, he shall enter into the capital of the enemy</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासनं च यथोक्तं ब्रूयात्, प्राणाबाधे अपि दृष्टे ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsanaṃ ca yathoktaṃ brūyāt, prāṇābādhe api dṛṣṭe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and state the object of the mission as exactly as entrusted to him even at the cost of his own life.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परस्य वाचि वक्त्रे दृष्ट्यां च प्रसादं वाक्यपूजनमिष्टपरिप्रश्नं गुणकथासङ्गमासन्नमासनं सत्कारमिष्टेषु स्मरणं विश्वासगमनं च लक्षयेत्तुष्टस्य, विपरीतमतुष्टस्य ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parasya vāci vaktre dṛṣṭyāṃ ca prasādaṃ vākyapūjanam iṣṭaparipraśnaṃ guṇakathāsaṅgam āsannam āsanaṃ satkāram iṣṭeṣu smaraṇaṃ viśvāsagamanaṃ ca lakṣayet tuṣṭasya, viparītam atuṣṭasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Brightness in the tone, face, and eyes of the enemy; respectful reception of the mission; enquiry about the health of friends; taking part in the narration of virtues; giving a seat close to the throne; respectful treatment of the envoy; remembrance of friends; closing the mission with satisfaction;—all these shall be noted as indicating the good graces of the enemy and the reverse his displeasure. A displeased enemy may be told:</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तं ब्रूयात् - &quot;दूतमुखा हि राजानः, त्वं चान्ये च ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taṃ brūyāt - &quot;dūtamukhā hi rājānaḥ, tvaṃ cānye ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Messengers are the mouth-pieces of kings, not only of thyself, but of all;</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मादुद्यतेष्वपि शस्त्रेषु यथोक्तं वक्तारो दूताः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmād udyateṣv api śastreṣu yathoktaṃ vaktāro dūtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>hence messengers who, in the face of weapons raised against them, have to express their mission as exactly as they are entrusted with do not, though outcasts, deserve death;</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषामन्तावसायिनो अप्यवध्याः, किमङ्ग पुनर्ब्राह्मणाः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣām antāvasāyino apy avadhyāḥ, kim aṅga punar brāhmaṇāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>where is then reason to put messengers of Brahman caste to death?</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परस्यैतद्वाक्यम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parasyaitad vākyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is another’s speech.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एष दूतधर्मः&quot; इति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eṣa dūtadharmaḥ&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This (i.e., delivery of that speech verbatim) is the duty of messengers.”</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वसेदविसृष्टः पूजया नोत्सिक्तः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vased avisṛṣṭaḥ pūjayā notsiktaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not puffed up with the respects shown to him, he shall stay there till he is allowed to depart.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परेषु बलित्वं न मन्येत ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pareṣu balitvaṃ na manyeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall not care for the mightiness of the enemy;</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाक्यमनिष्टं सहेत ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vākyam aniṣṭaṃ saheta ||</p>
+</div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रियः पानं च वर्जयेत् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">striyaḥ pānaṃ ca varjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>shall strictly avoid women and liquor;</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकः शयीत ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekaḥ śayīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>shall take bed single;</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुप्तमत्तयोर्हि भावज्ञानं दृष्टम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suptamattayor hi bhāvajñānaṃ dṛṣṭam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for it is well-known that the intentions of envoys are ascertained while they are asleep or under the influence of liquor.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृत्यपक्षोपजापमकृत्यपक्षे गूढप्रणिधानं रागापरागौ भर्तरि रन्ध्रं च प्रकृतीनां तापसवैदेहकव्यञ्जनाभ्यामुपलभेत, तयोरन्तेवासिभिश्चिकित्सकपाषण्डव्यञ्जनोभयवेतनैर्वा ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛtyapakṣopajāpam akṛtyapakṣe gūḍhapraṇidhānaṃ rāgāparāgau bhartari randhraṃ ca prakṛtīnāṃ tāpasavaidehakavyañjanābhyām upalabheta, tayor antevāsibhiś cikitsakapāṣaṇḍavyañjanobhayavetanair vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall, through the agency of ascetic and merchant spies or through their disciples or through spies under the disguise of physicians, and heretics, or through recipients of salaries from two states (ubhayavetanā), ascertain the nature of the intrigue prevalent among parties favourably disposed to his own master, as well as the conspiracy of hostile factions, and understand the loyalty or disloyalty of the people to the enemy besides any assailable points.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषामसम्भाषायां याचकमत्तोन्मत्तसुप्तप्रलापैः पुण्यस्थानदेवगृहचित्रलेख्यसंज्ञाभिर्वा चारमुपलभेत ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣām asambhāṣāyāṃ yācakamattonmattasuptapralāpaiḥ puṇyasthānadevagṛhacitralekhyasaṃjñābhir vā cāram upalabheta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there is no possibility of carrying on any such conversation (conversation with the people regarding their loyalty), he may try to gather such information by observing the talk of beggars, intoxicated and insane persons or of persons babbling in sleep, or by observing the signs made in places of pilgrimage and temples or by deciphering paintings and secret writings (citra-gūḍha-lekhya-saṃjñābhiḥ).</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपलब्धस्योपजापमुपेयात् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upalabdhasyopajāpam upeyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whatever information he thus gathers he shall try to test by intrigues.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परेण चोक्तः स्वासां प्रकृतीनां प्रमाणं नाचक्षीत ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pareṇa coktaḥ svāsāṃ prakṛtīnāṃ pramāṇaṃ nācakṣīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall not check the estimate which the enemy makes of the elements of sovereignty of his own master;</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">&quot;सर्वं वेद भवान्&quot; इति ब्रूयात्, कार्यसिद्धिकरं वा ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">&quot;sarvaṃ veda bhavān&quot; iti brūyāt, kāryasiddhikaraṃ vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>but he shall only say in reply, ‘All is known to thee.’ Nor shall he disclose the means employed (by his master) to achieve an end in view.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्यस्यासिद्धावुपरुध्यमानस्तर्कयेत् - &quot;किं भर्तुर्मे व्यसनमासन्नं पश्यन्, स्वं वा व्यसनं प्रतिकर्तुकामः, पार्ष्णिग्राहमासारमन्तःकोपमाटविकं वा समुत्थापयितुकामः, मित्रमाक्रन्दं वा व्याघातयितुकामः, स्वं वा परतो विग्रहमन्तःकोपमाटविकं वा प्रतिकर्तुकामः, संसिद्धं वा मे भर्तुर्यात्राकालमभिहन्तुकामः, ।<br>सस्यपण्यकुप्यसंग्रहं दुर्गकर्म बलसमुद्दानं वा कर्तुकामः, स्वसैन्यानां वा व्यायामस्य देशकालावाकाङ्क्षमाणः, परिभवप्रमादाभ्यां वा, संसर्गानुबन्धार्थी वा, मामुपरुणद्धि&quot; इति ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāryasyāsiddhāv uparudhyamānas tarkayet - &quot;kiṃ bhartur me vyasanam āsannaṃ paśyan, svaṃ vā vyasanaṃ pratikartukāmaḥ, pārṣṇigrāham āsāram antaḥkopam āṭavikaṃ vā samutthāpayitukāmaḥ, mitram ākrandaṃ vā vyāghātayitukāmaḥ, svaṃ vā parato vigraham antaḥkopam āṭavikaṃ vā pratikartukāmaḥ, saṃsiddhaṃ vā me bhartur yātrākālam abhihantukāmaḥ, |<br>sasyapaṇyakupyasaṃgrahaṃ durgakarma balasamuddānaṃ vā kartukāmaḥ, svasainyānāṃ vā vyāyāmasya deśakālāv ākāṅkṣamāṇaḥ, paribhavapramādābhyāṃ vā, saṃsargānubandhārthī vā, mām uparuṇaddhi&quot; iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he has not succeeded in his mission, but is still detained, he shall proceed to infer thus:—Whether seeing the imminent danger into which my master is likely to fall and desirous of averting his own danger; whether in view of inciting against my master an enemy threatening in the rear or a king whose dominion in the rear is separated by other intervening states; whether in view of causing internal rebellion in my master’s state, or of inciting a wild chief (āṭavika) against my master; whether in view of destroying my master by employing a friend or a king whose dominion stretches out in the rear of my master’s state (ākranda); whether with the intention of averting the internal trouble in his own state or of preventing a foreign invasion or the inroads of a wild chief; whether in view of causing the approaching time of my master’s expedition to lapse; whether with the desire of collecting raw materials and merchandise, or of repairing his fortifications, or of recruiting a strong army capable to fight; whether waiting for the time and opportunity necessary for the complete training of his own army; or whether in view of making a desirable alliance in order to avert the present contempt brought about by his own carelessness, this king detains me thus?</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्ञात्वा वसेदपसरेद्वा ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jñātvā vased apasared vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then he may stay or get out as he deems it desirable;</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रयोजनमिष्टमवेक्षेत वा ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prayojanam iṣṭam avekṣeta vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or he may demand a speedy settlement of his mission.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासनमनिष्टमुक्त्वा बन्धवधभयादविसृष्टो अप्यपगच्छेत्, अन्यथा नियम्येत ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsanam aniṣṭam uktvā bandhavadhabhayād avisṛṣṭo apy apagacchet, anyathā niyamyeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or having intimated an unfavourable order (śāsana) to the enemy, and pretending apprehension of imprisonment or death, he may return even without permission; otherwise he may be punished.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रेषणं संधिपालत्वं प्रतापो मित्रसंग्रहः ।<br>उपजापः सुहृद्भेदो गूढदण्डातिसारणम् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">preṣaṇaṃ saṃdhipālatvaṃ pratāpo mitrasaṃgrahaḥ |<br>upajāpaḥ suhṛdbhedo gūḍhadaṇḍātisāraṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Transmission of missions, maintenance of treaties, issue of ultimatum (pratāpa), gaining of friends, intrigue, sowing dissension among friends, fetching secret force;</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बन्धुरत्नापहरणं चारज्ञानं पराक्रमः ।<br>समाधिमोक्षो दूतस्य कर्म योगस्य चाश्रयः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bandhuratnāpaharaṇaṃ cārajñānaṃ parākramaḥ |<br>samādhimokṣo dūtasya karma yogasya cāśrayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>carrying away by stealth relatives and gems, gathering information about the movements of spies, bravery, breaking of treaties of peace, winning over the favour of the envoy and government officers of the enemy,—these are the duties of an envoy (dūta).</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वदूतैः कारयेदेतत्परदूतांश्च रक्षयेत् ।<br>प्रतिदूतापसर्पाभ्यां दृश्यादृश्यैश्च रक्षिभिः ।<br>ए ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadūtaiḥ kārayed etat paradūtāṃś ca rakṣayet |<br>pratidūtāpasarpābhyāṃ dṛśyādṛśyaiś ca rakṣibhiḥ |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king shall employ his own envoys to carry on works of the above description, and guard himself against (the mischief of) foreign envoys by employing counter envoys, spies, and visible and invisible watchmen.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-15.html"><span>Before</span> (1.15)</a>
+<a rel="next" href="1-17.html"><span>After</span> (1.17)</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,134 +1,625 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#2f4a2a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raghuvaṃśa 3 · Indic Library</title>
+<title>Raghuvaṃśa 3: (3) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Raghuvaṃśa, Sarga 3: 70 verses in Sanskrit and transliteration, with an English translation. It begins: athepsitaṃ bhartur upasthitodayaṃ sakhījanodvīkṣaṇakaumudīmukham.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Raghuvaṃśa, canto 3: (3). 70 verses in Sanskrit and transliteration, with an English translation. “After that (conception) Sudakshinā bore the evidence (signs) of pregnancy, which was (as it were,) the very…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/raghuvamsha/3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Raghuvaṃśa 3 · Indic Library">
-<meta property="og:description" content="Raghuvaṃśa, Sarga 3: 70 verses in Sanskrit and transliteration, with an English translation. It begins: athepsitaṃ bhartur upasthitodayaṃ sakhījanodvīkṣaṇakaumudīmukham.">
+<meta property="og:title" content="Raghuvaṃśa 3: (3) · Indic Library">
+<meta property="og:description" content="Raghuvaṃśa, canto 3: (3). 70 verses in Sanskrit and transliteration, with an English translation. “After that (conception) Sudakshinā bore the evidence (signs) of pregnancy, which was (as it were,) the very…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/raghuvamsha/3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2.html">
+<link rel="next" href="4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Raghuvaṃśa</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Raghuvaṃśa</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Raghuvaṃśa <span class="ref">3</span> <span class="ref-sa" lang="sa">३</span></h1>
-<p class="ch-sub">Sarga 3: 70 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Raghuvaṃśa" data-sa="रघुवंशम्" data-ref="3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">सर्गः ३</p>
+<p class="over">Canto 3</p>
+<h1>(3)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-raghuvamsha">A. Scharpé’s Kālidāsa Lexicon, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-raghuvamsha">M. R. Kale, 1922–30</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथेप्सितं भर्तुरुपस्थितोदयं सखीजनोद्वीक्षणकौमुदीमुखम् ।<br>निदानमिक्ष्वाकुकुलस्य संततेः सुदक्षिणा दौर्हृदलक्षणं दधौ ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athepsitaṃ bhartur upasthitodayaṃ sakhījanodvīkṣaṇakaumudīmukham |<br>nidānam ikṣvākukulasya saṃtateḥ sudakṣiṇā daurhṛdalakṣaṇaṃ dadhau ||</p></div><div class="bv-en" data-show="en"><p>After that (conception) Sudakshinā bore the evidence (signs) of pregnancy, which was (as it were,) the very desire of her husband, with its fulfilment approached, which was (as gladdening) to the eyes of her female friends as the appearance of the moon-light, and which was again the cause of the perpetuation of Ikshvāku’s race.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शरीरसादादसमग्रभूषणा मुखेन सालक्ष्यत लोध्रपाण्डुना ।<br>तनुप्रकाशेन विचेयतारका प्रभातकल्पा शशिनेव शर्वरी ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śarīrasādād asamagrabhūṣaṇā mukhena sālakṣyata lodhrapāṇḍunā |<br>tanuprakāśena viceyatārakā prabhātakalpā śaśineva śarvarī ||</p></div><div class="bv-en" data-show="en"><p>Not wearing all her ornaments on account of the attenuation of her body and with her face pale like the lodhra flower, she looked like the night bordering on dawn, with but a few stars displayed (therein) and marked by the moon shining dimly.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदाननं मृत्सुरभि क्षितीश्वरो रहस्युपाघ्राय न तृप्तिमाययौ ।<br>करीव सिक्तं पृषतैः पयोमुचां शुचिव्यपाये वनराजिपल्वलम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadānanaṃ mṛtsurabhi kṣitīśvaro rahasy upāghrāya na tṛptim āyayau |<br>karīva siktaṃ pṛṣataiḥ payomucāṃ śucivyapāye vanarājipalvalam ||</p></div><div class="bv-en" data-show="en"><p>The king smelling, in private, her mouth fragrant with clay (that she would eat), never felt satisfaction, like an elephant smelling a small pond in a forest tract, sprinkled over with drops from the clouds, at the close of summer.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिवं मरुत्वानिव भोक्ष्यते भुवं दिगन्तविश्रान्तरथो हि तत्सुतः ।<br>अतोऽभिलाषे प्रथमं तथाविधे मनो बबन्धान्यरसान्विलङ्घ्य सा ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">divaṃ marutvān iva bhokṣyate bhuvaṃ digantaviśrāntaratho hi tat sutaḥ |<br>ato 'bhilāṣe prathamaṃ tathāvidhe mano babandhānyarasān vilaṅghya sā ||</p></div><div class="bv-en" data-show="en"><p>Her (future) son was to enjoy (the sovereignty of) the earth with his (conquering) chariot stopping only at the extremities of the quarters, as the lord of the gods enjoys that of heaven; hence it was that she (the queen) set her heart upon an object of that kind (clay) in preference to all other objects of taste.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मे ह्रिया शंसति किंचिदीप्सितं स्पृहावती वस्तुषु केषु मागधी ।<br>इति स्म पृच्छत्यनुवेलमादृतः प्रियासखीरुत्तरकोसलेश्वरः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na me hriyā śaṃsati kiṃcid īpsitaṃ spṛhāvatī vastuṣu keṣu māgadhī |<br>iti sma pṛcchaty anuvelam ādṛtaḥ priyāsakhīr uttarakosaleśvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>“Through bashfulness the princess of Magadha does not tell me her wish; what are the things that she has a craving for?”—thus did the lord of the North-Kosalas constantly ask his wife’s companions in loving concern.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपेत्य सा दोहददुःखशीलतां यदेव वव्रे तदपश्यदाहृतम् ।<br>न हीष्टमस्य त्रिदिवेऽपि भूपतेरभूदनासाद्यमधिज्यधन्वनः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upetya sā dohadaduḥkhaśīlatāṃ yad eva vavre tad apaśyad āhṛtam |<br>na hīṣṭam asya tridive 'pi bhūpater abhūd anāsādyam adhijyadhanvanaḥ ||</p></div><div class="bv-en" data-show="en"><p>Having reached the state painful on account of hankerings of pregnancy, whatever she asked for, she saw brought to her; for there was nothing, which being desired by him, was unattainable to him, who had his bow strung, even if it were in heaven.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रमेण निस्तीर्य च दोहदव्यथां प्रचीयमानावयवा रराज सा ।<br>पुराणपत्त्रापगमादनन्तरं लतेव संनद्धमनोज्ञपल्लवा ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krameṇa nistīrya ca dohadavyathāṃ pracīyamānāvayavā rarāja sā |<br>purāṇapattrāpagamād anantaraṃ lateva saṃnaddhamanojñapallavā ||</p></div><div class="bv-en" data-show="en"><p>Gradually getting over the painful state of pregnancy-cravings, she appeared beautiful, as her limbs grew plump, like a creeper, which after the fall of the old leaves, is dressed in lovely foliage.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिनेषु गच्छत्सु नितान्तपीवरं तदीयमानीलमुखं स्तनद्वयम् ।<br>तिरश्चकार भ्रमराभिलीनयोः सुजातयोः पङ्कजकोशयोः श्रियम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dineṣu gacchatsu nitāntapīvaraṃ tadīyam ānīlamukhaṃ stanadvayam |<br>tiraścakāra bhramarābhilīnayoḥ sujātayoḥ paṅkajakośayoḥ śriyam ||</p></div><div class="bv-en" data-show="en"><p>As days rolled on, her two breasts, growing exceedingly plump, and with nipples black all round, far surpassed the loveliness of a couple of well-formed lotus-buds with black bees perched upon them.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निधानगर्भामिव सागराम्बरां शमीमिवाभ्यन्तरलीनपावकाम् ।<br>नदीमिवान्तःसलिलां सरस्वतीं नृपः ससत्त्वां महिषीममन्यत ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nidhānagarbhām iva sāgarāmbarāṃ śamīm ivābhyantaralīnapāvakām |<br>nadīm ivāntaḥsalilāṃ sarasvatīṃ nṛpaḥ sasattvāṃ mahiṣīm amanyata ||</p></div><div class="bv-en" data-show="en"><p>The monarch regarded the queen with child, as if she were the sea-girt earth holding within a hidden treasure, or the Śamī tree with fire lying concealed inside, or the river Sarasvatī with its (stream of) water underground.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रियानुरागस्य मनःसमुन्नतेर्भुजार्जितानां च दिगन्तसंपदाम् ।<br>यथाक्रमं पुंसवनादिकाः क्रिया धृतेश्च धीरः सदृशीर्व्यधत्त सः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">priyānurāgasya manaḥsamunnater bhujārjitānāṃ ca digantasaṃpadām |<br>yathākramaṃ puṃsavanādikāḥ kriyā dhṛteś ca dhīraḥ sadṛśīr vyadhatta saḥ ||</p></div><div class="bv-en" data-show="en"><p>He performed, in due order, the ceremonies (attendant on pregnancy) beginning with Pumsavana, in a style worthy of the love he bore to his beloved queen, of the loftiness of his mind, of the vast wealth he had acquired by the might of his arms from all quarters, and also of his great joy.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुरेन्द्रमात्राश्रितगर्भगौरवात्प्रयत्नमुक्तासनया गृहागतः ।<br>तयोपचाराञ्जलिखिन्नहस्तया ननन्द पारिप्लवनेत्रया नृपः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">surendramātrāśritagarbhagauravāt prayatnamuktāsanayā gṛhāgataḥ |<br>tayopacārāñjalikhinnahastayā nananda pāriplavanetrayā nṛpaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whenever the king visited her apartment he was delighted to see how she, with tremulous glances, rose from her seat with difficulty on account of the heaviness of the fœtus with the portions of the mighty gods (infused therein), and also experienced languor even as she joined together her hands to make the customary bow.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुमारभृत्याकुशलैरनुष्ठिते भिषग्भिराप्तैरथ गर्भभर्मणि ।<br>पतिः प्रतीतः प्रसवोन्मुखीम्प्रियां ददर्श काले दिवमभ्रितामिव ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kumārabhṛtyākuśalair anuṣṭhite bhiṣagbhir āptair atha garbhabharmaṇi |<br>patiḥ pratītaḥ prasavonmukhīm priyāṃ dadarśa kāle divam abhritām iva ||</p></div><div class="bv-en" data-show="en"><p>Now, in due season, the development of the fœtus having been effected by trusty physicians, well versed in the treatment of infants, the husband saw, with a delighted mind, his beloved queen, about to be delivered, like the sky, over-hung with clouds, about to discharge a shower of rain at the close of summer.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्रहैस्ततः पञ्चभिरुच्चसंश्रयैरसूर्यगैः सूचितभाग्यसंपदम् ।<br>असूत पुत्रं समये शचीसमा त्रिसाधना शक्तिरिवार्थमक्षयम् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grahais tataḥ pañcabhir uccasaṃśrayair asūryagaiḥ sūcitabhāgyasaṃpadam |<br>asūta putraṃ samaye śacīsamā trisādhanā śaktir ivārtham akṣayam ||</p></div><div class="bv-en" data-show="en"><p>Then she, comparable to Śachī, gave birth to a son, whose most exalted fortune was betokened by five planets in their (respective) ascendant high position, and not approaching the sun, just as regal power, arising from three agencies, produces inexhaustible wealth.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिशः प्रसेदुर्मरुतो ववुः सुखाः प्रदक्षिणार्चिर्हविरग्निराददे ।<br>बभूव सर्वं शुभशंसि तत्क्षणं भवो हि लोकाभ्युदयाय तादृशाम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">diśaḥ prasedur maruto vavuḥ sukhāḥ pradakṣiṇārcir havir agnir ādade |<br>babhūva sarvaṃ śubhaśaṃsi tatkṣaṇaṃ bhavo hi lokābhyudayāya tādṛśām ||</p></div><div class="bv-en" data-show="en"><p>The very moment the quarters brightened; and the holy fire received the oblations with its flame turning to the right: (thus) everything indicated auspiciousness: for the birth of persons like him is for the good of the world.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अरिष्टशय्यां परितो विसारिणा सुजन्मनस्तस्य निजेन तेजसा ।<br>निशीथदीपाः सहसा हतत्विषो बभूवुरालेख्यसमर्पिता इव ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ariṣṭaśayyāṃ parito visāriṇā sujanmanas tasya nijena tejasā |<br>niśīthadīpāḥ sahasā hatatviṣo babhūvur ālekhyasamarpitā iva ||</p></div><div class="bv-en" data-show="en"><p>Deprived of their lustre all of a sudden by the natural refulgence of the well-born babe, spreading around the bed in the lying-in-chamber, the midnight lamps became as if they were painted in a picture.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जनाय शुद्धान्तचराय शंसते कुमारजन्मामृतसंमिताक्षरम् ।<br>अदेयमासीत्त्रयमेव भूपतेः शशिप्रभं छत्त्रमुभे च चामरे ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">janāya śuddhāntacarāya śaṃsate kumārajanmāmṛtasaṃmitākṣaram |<br>adeyam āsīt trayam eva bhūpateḥ śaśiprabhaṃ chattram ubhe ca cāmare ||</p></div><div class="bv-en" data-show="en"><p>To the attendants of the inner apartments announcing the birth of a son, in words which rivalled nectar in sweetness, there were only three things which the king could not give, viz. his (imperial) umbrella bright as the moon, and the two chauries (being the insignia of royalty).</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निवातपद्मस्तिमितेन चक्षुषा नृपस्य कान्तं पिबतः सुताननम् ।<br>महोदधेः पूर इवेन्दुदर्शनाद्गुरुः प्रहर्षः प्रबभूव नात्मनि ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nivātapadmastimitena cakṣuṣā nṛpasya kāntaṃ pibataḥ sutānanam |<br>mahodadheḥ pūra ivendudarśanād guruḥ praharṣaḥ prababhūva nātmani ||</p></div><div class="bv-en" data-show="en"><p>As the king was looking intently at (lit. drinking in) the lovely face of his son, with an eye as steady as a lotus in a breeze-less spot, his intense joy could not be contained in himself, like the flood of the great ocean at the appearance of the moon.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स जातकर्मण्यखिले तपस्विना तपोवनादेत्य पुरोधसा कृते ।<br>दिलीपसूनुर्मणिराकरोद्भवः प्रयुक्तसंस्कार इवाधिकं बभौ ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa jātakarmaṇy akhile tapasvinā tapovanād etya purodhasā kṛte |<br>dilīpasūnur maṇir ākarodbhavaḥ prayuktasaṃskāra ivādhikaṃ babhau ||</p></div><div class="bv-en" data-show="en"><p>When the entire natal ceremony was performed by the ascetic-priest coming from the penance-forest, the son of Dilīpa shone forth with additional brilliance (all the more), like a gem produced in a mine, after it has undergone the process of polishing.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुखश्रवा मङ्गलतूर्यनिस्वनाः प्रमोदनृत्यैः सह वारयोषिताम् ।<br>न केवलं सद्मनि मागधीपतेः पथि व्यजृम्भन्त दिवौकसामपि ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukhaśravā maṅgalatūryanisvanāḥ pramodanṛtyaiḥ saha vārayoṣitām |<br>na kevalaṃ sadmani māgadhīpateḥ pathi vyajṛmbhanta divaukasām api ||</p></div><div class="bv-en" data-show="en"><p>The sounds of the auspicious musical instruments, pleasant to hear, accompanied by the delightful dances of the courtesans, went on, not only in the palace of him, the husband of the Magadha princess, but also in the regions of the denizens of heaven.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न संयतस्तस्य बभूव रक्षितुर्विसर्जयेद्यं सुतजन्महर्षितः ।<br>ऋणाभिधानात्स्वयमेव केवलं तदा पितॄणां मुमुचे स बन्धनात् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na saṃyatas tasya babhūva rakṣitur visarjayed yaṃ sutajanmaharṣitaḥ |<br>ṛṇābhidhānāt svayam eva kevalaṃ tadā pitṝṇāṃ mumuce sa bandhanāt ||</p></div><div class="bv-en" data-show="en"><p>There was no prisoner—such a protector he was—whom, delighted at the birth of a son, he could release; only his own self was, on that occasion, liberated from the bond, called ‘the ancestors’ debt’.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रुतस्य यायादयमन्तमर्भकस्तथा परेषां युधि चेति पार्थिवः ।<br>अवेक्ष्य धातोर्गमनार्थमर्थविच्चकार नाम्ना रघुमात्मसंभवम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrutasya yāyād ayam antam arbhakas tathā pareṣāṃ yudhi ceti pārthivaḥ |<br>avekṣya dhātor gamanārtham arthavic cakāra nāmnā raghum ātmasaṃbhavam ||</p></div><div class="bv-en" data-show="en"><p>Foreseeing that the boy would go to the end of all learning and also of his foes in battle (i.e. would extirpate them), the king, conversant with the meaning of words, named his son Raghu, taking into consideration the meaning ‘to go’ of the root.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितुः प्रयत्नात्स समग्रसंपदः शुभैः शरीरावयवैर्दिने दिने ।<br>पुपोष वृद्धिं हरिदश्वदीधितेरनुप्रवेशादिव बालचन्द्रमाः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pituḥ prayatnāt sa samagrasaṃpadaḥ śubhaiḥ śarīrāvayavair dine dine |<br>pupoṣa vṛddhiṃ haridaśvadīdhiter anupraveśād iva bālacandramāḥ ||</p></div><div class="bv-en" data-show="en"><p>Under the care of the father, who was endowed with fortune of every kind, the boy developed, day by day, the graceful limbs of his body, just as the young moon waxes in size by the infusion of the rays of the sun (lit. he who drives green horses).</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उमावृषाङ्कौ शरजन्मना यथा यथा जयन्तेन शचीपुरंदरौ ।<br>तथा नृपः सा चु सुतेन मागधी ननन्दतुस्तत्सदृशेन तत्समौ ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">umāvṛṣāṅkau śarajanmanā yathā yathā jayantena śacīpuraṃdarau |<br>tathā nṛpaḥ sā cu sutena māgadhī nanandatus tatsadṛśena tatsamau ||</p></div><div class="bv-en" data-show="en"><p>As Umā and Śiva (lit. the bull-badged god) were delighted with Kārttikeya (lit. one born in reeds), as Śachī and Indra (lit. the cleaver of the demons’ cities) were delighted with Jayanta, so were the king and the Magadha princess, equal to them, pleased with their son, who was also like them (the two divine boys).</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रथाङ्गनाम्नोरिव भावबन्धनं बभूव यत्प्रेम परस्पराश्रयम् ।<br>विभक्तमप्येकसुतेन तत्तयोः परस्परस्योपरि पर्यचीयत ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rathāṅganāmnor iva bhāvabandhanaṃ babhūva yat prema parasparāśrayam |<br>vibhaktam apy ekasutena tat tayoḥ parasparasyopari paryacīyata ||</p></div><div class="bv-en" data-show="en"><p>The love which existed mutually between the king and the queen and which had united together their hearts, like that of a pair of Chakravāka birds, increased (deepened) on the part of each towards the other, though now shared by their only son.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उवाच धात्र्या प्रथमोदितं वचो ययौ तदीयामवलम्ब्य चाङ्गुलिम् ।<br>अभूच्च नम्रः प्रणिपातशिक्षया पितुर्मुदं तेन ततान सोऽर्भकः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">uvāca dhātryā prathamoditaṃ vaco yayau tadīyām avalambya cāṅgulim |<br>abhūc ca namraḥ praṇipātaśikṣayā pitur mudaṃ tena tatāna so 'rbhakaḥ ||</p></div><div class="bv-en" data-show="en"><p>The boy lisped the words first uttered by the nurse, walked holding her finger, and bent low (bowed) by being taught to make obeisance; by these acts he added to the joy of his father.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तमङ्कमारोप्य शरीरयोगजैः सुखैर्निषिञ्चन्तमिवामृतं त्वचि ।<br>उपान्तसंमीलितलोचनो नृपश्चिरात्सुतस्पर्शरसज्ञतां ययौ ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tam aṅkam āropya śarīrayogajaiḥ sukhair niṣiñcantam ivāmṛtaṃ tvaci |<br>upāntasaṃmīlitalocano nṛpaś cirāt sutasparśarasajñatāṃ yayau ||</p></div><div class="bv-en" data-show="en"><p>Having placed on his lap the boy who seemed to be shedding ambrosia on his skin by means of the pleasurable sensation generated by the contact of his body, the king, with his eyes closed at the corners, experienced the deliciousness of the touch of a son, after a long time (i.e. a long period of disappointment), or for a long time (or, came to the state of knowing—became conscious of—the pleasure of the touch of his son after a long time—so much benumbed with joy he was).</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमंस्त चानेन परार्ध्यजन्मना स्थितेरभेत्ता स्थितिमन्तमन्वयम् ।<br>स्वमूर्तिभेदेन गुणाग्र्यवर्तिना पतिः प्रजानामिव सर्गमात्मनः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amaṃsta cānena parārdhyajanmanā sthiter abhettā sthitimantam anvayam |<br>svamūrtibhedena guṇāgryavartinā patiḥ prajānām iva sargam ātmanaḥ ||</p></div><div class="bv-en" data-show="en"><p>And he, no transgressor of the prescribed bounds, considered his line as well perpetuated by him (his son) of exalted birth, a different form of his own person and the possessor of the foremost of merits, just as Brahmā (lit. the lord of creation) considers his own creation well preserved by that other form of his own self (Vishnu) working in combination with Satva, the best of the three qualities (that govern the world).</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स वृत्तचौलश्चलकाकपक्षकैरमात्यपुत्रैः सवयोभिरन्वितः ।<br>लिपेर्यथावद्ग्रहणेन वाङ्मयं नदीमुखेनेव समुद्रमाविशत् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa vṛttacaulaś calakākapakṣakair amātyaputraiḥ savayobhir anvitaḥ |<br>liper yathāvadgrahaṇena vāṅmayaṃ nadīmukheneva samudram āviśat ||</p></div><div class="bv-en" data-show="en"><p>When his tonsure ceremony was performed, he, accompanied by the ministers’ sons of the same age and with waving locks of hair, mastered properly the alphabet, and thereby entered the vast field of learning, as one enters the sea through the mouth of a river.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथोपनीतं विधिवद्विपश्चितो विनिन्युरेनं गुरवो गुरुप्रियम् ।<br>अवन्ध्ययत्नाश्च बभूवुरर्भके क्रिया हि वस्तूपहिता प्रसीदति ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athopanītaṃ vidhivad vipaścito vininyur enaṃ guravo gurupriyam |<br>avandhyayatnāś ca babhūvur arbhake kriyā hi vastūpahitā prasīdati ||</p></div><div class="bv-en" data-show="en"><p>And, when he had been duly invested with the sacred thread, learned preceptors educated him, a favourite with preceptors (or, who loved his preceptors), and found their labours not wasted upon him; for labour bestowed on a proper object (or, instruction imparted to a worthy recipient) is productive of fruit.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धियः समग्रैः स गुणैरुदारधीः क्रमाच्चतस्रश्चतुरर्णवोपमाः ।<br>ततार विद्याः पवनातिपातिभिर्दिशो हरिद्भिर्हरितामिवेश्वरः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhiyaḥ samagraiḥ sa guṇair udāradhīḥ kramāc catasraś caturarṇavopamāḥ |<br>tatāra vidyāḥ pavanātipātibhir diśo haridbhir haritām iveśvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Gifted with a noble understanding, he, by the force of all the excellences of intellect, got across (mastered), in succession, the four lores, comparable in vastness to the four oceans, as the lord of the directions (the sun) traverses the four quarters by means of his bay steeds, surpassing the wind in velocity.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्वचं स मेध्यां परिधाय रौरवीमशिक्षतास्त्रं पितुरेव मन्त्रवत् ।<br>न केवलं तद्गुरुरेकपार्थिवः क्षितावभूदेकधनुर्धरोऽपि सः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tvacaṃ sa medhyāṃ paridhāya rauravīm aśikṣatāstraṃ pitur eva mantravat |<br>na kevalaṃ tadgurur ekapārthivaḥ kṣitāv abhūd ekadhanurdharo 'pi saḥ ||</p></div><div class="bv-en" data-show="en"><p>Having put on the holy skin of the ruru (a kind of deer) he learnt the art of using missiles, together with their incantations, from his father himself; for not only was his sire the sole sovereign on earth, but the sole archer also.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महोक्षतां वत्सतरः स्पृशन्निव द्विपेन्द्रभावं कलभः श्रयन्निव ।<br>रघुः क्रमाद्यौवनभिन्नशैशवः पुपोष गाम्भीर्यमनोहरं वपुः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahokṣatāṃ vatsataraḥ spṛśann iva dvipendrabhāvaṃ kalabhaḥ śrayann iva |<br>raghuḥ kramād yauvanabhinnaśaiśavaḥ pupoṣa gāmbhīryamanoharaṃ vapuḥ ||</p></div><div class="bv-en" data-show="en"><p>Like a young calf reaching the state of a full-grown bull, and the young elephant attaining the condition of a huge elephant, Raghu, whose childhood was gradually supplanted by youth, developed a frame charming by its gravity (dignity).</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथास्य गोदानविधेरनन्तरं विवाहदीक्षां निरवर्तयद्गुरुः ।<br>नरेन्द्रकन्यास्तमवाप्य सत्पतिं तमोनुदं दक्षसुता इवाबभुः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athāsya godānavidher anantaraṃ vivāhadīkṣāṃ niravartayad guruḥ |<br>narendrakanyās tam avāpya satpatiṃ tamonudaṃ dakṣasutā ivābabhuḥ ||</p></div><div class="bv-en" data-show="en"><p>Then after the ceremony of the cutting of the hair had been performed, his father performed the marriage rite, and the daughters of kings having found an excellent husband in him, shone like the daughters of Daksha married to the moon (lit. the god who chases away darkness).</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युवा युगव्यायतबाहुरंसलः कपाटवक्षाः परिणद्धकंधरः ।<br>वपुःप्रकर्षादजयद्गुरुं रघुस्तथापि नीचैर्विनयाददृश्यत ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yuvā yugavyāyatabāhur aṃsalaḥ kapāṭavakṣāḥ pariṇaddhakaṃdharaḥ |<br>vapuḥprakarṣād ajayad guruṃ raghus tathāpi nīcair vinayād adṛśyata ||</p></div><div class="bv-en" data-show="en"><p>Young, with arms long as the yoke of a car, a chest broad like a folding-door and a neck well-turned, Raghu surpassed his father by his physical excellence and yet looked lowly before him through humility.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः प्रजानां चिरमात्मना धृतां नितान्तगुर्वीं लघयिष्यता धुरम् ।<br>निसर्गसंस्कारविनीत इत्यसौ नृपेण चक्रे युवराजशब्दभाक् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ prajānāṃ ciram ātmanā dhṛtāṃ nitāntagurvīṃ laghayiṣyatā dhuram |<br>nisargasaṃskāravinīta ity asau nṛpeṇa cakre yuvarājaśabdabhāk ||</p></div><div class="bv-en" data-show="en"><p>Then the king wishing to lighten the exceedingly heavy burden of governing his subjects long sustained by himself, invested Raghu with the title of ‘young king’, seeing that he was disciplined (fitted for it) both by nature and by education.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">3.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नरेन्द्रमूलायतनादनन्तरं तदास्पदं श्रीर्युवराजसंज्ञितम् ।<br>अगच्छदंशेन गुणाभिलाषिणी नवावतारं कमलादिवोत्पलम् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">narendramūlāyatanād anantaraṃ tadāspadaṃ śrīr yuvarājasaṃjñitam |<br>agacchad aṃśena guṇābhilāṣiṇī navāvatāraṃ kamalād ivotpalam ||</p></div><div class="bv-en" data-show="en"><p>Śrī (the goddess of royal fortune) who always loves merits, went over partially from her original seat, the old king, to the new resting place called ‘the young king’, just as the goddess of beauty passes from a lotus to a fresh blown one.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">3.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विभावसुः सारथिनेव वायुना घनव्यपायेन गभस्तिमानिव ।<br>बभूव तेनातितरां सुदुःसहः कटप्रभेदेन करीव पार्थिवः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vibhāvasuḥ sārathineva vāyunā ghanavyapāyena gabhastimān iva |<br>babhūva tenātitarāṃ suduḥsahaḥ kaṭaprabhedena karīva pārthivaḥ ||</p></div><div class="bv-en" data-show="en"><p>Like the fire by its associate the wind, like the sun by its ally the autumnal season (lit. in which there is the disappearance of clouds), and like the elephant by its auxiliary, the bursting of his temples, the king (Dilīpa) became most irresistible by his help.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">3.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नियुज्य तं होमतुरंगरक्षणे धनुर्धरं राजसुतैरनुद्रुतम् ।<br>अपूर्णमेकेन शतक्रतूपमः शतं क्रतूनामपविघ्नमाप सः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">niyujya taṃ homaturaṃgarakṣaṇe dhanurdharaṃ rājasutair anudrutam |<br>apūrṇam ekena śatakratūpamaḥ śataṃ kratūnām apavighnam āpa saḥ ||</p></div><div class="bv-en" data-show="en"><p>Having appointed him, a pre-eminent archer, followed by (other) princes, to guard the sacrificial horse, he, comparable to Indra (lit. the performer of a hundred sacrifices) performed a hundred sacrifices short by one, without obstruction.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">3.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः परं तेन मखाय यज्वना तुरंगमुत्सृष्टमनर्गलं पुनः ।<br>धनुर्भृतामग्रत एव रक्षिणां जहार शक्रः किल गूढविग्रहः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ tena makhāya yajvanā turaṃgam utsṛṣṭam anargalaṃ punaḥ |<br>dhanurbhṛtām agrata eva rakṣiṇāṃ jahāra śakraḥ kila gūḍhavigrahaḥ ||</p></div><div class="bv-en" data-show="en"><p>The horse let loose (to wander) unrestrained, after that, for another sacrifice, by that sacrificer, Indra in an invisible form, it is said, took off, even before the eyes of the guards armed with bows.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">3.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषादलुप्तप्रतिपत्ति विस्मितं कुमारसैन्यं सपदि स्थितं च तत् ।<br>वसिष्ठधेनुश्च यदृच्छयागता श्रुतप्रभावा ददृशेऽथ नन्दिनी ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣādaluptapratipatti vismitaṃ kumārasainyaṃ sapadi sthitaṃ ca tat |<br>vasiṣṭhadhenuś ca yadṛcchayāgatā śrutaprabhāvā dadṛśe 'tha nandinī ||</p></div><div class="bv-en" data-show="en"><p>Then, just as the prince’s army stood amazed, not knowing what to do in their bewilderment, there was seen Nandinī, Vasishtha’s cow, of well-known power, coming accidentally.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">3.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदङ्गनिस्यन्दजलेन लोचने प्रमृज्य पुण्येन पुरस्कृतः सताम् ।<br>अतीन्द्रियेष्वप्युपपन्नदर्शनो बभूव भावेषु दिलीपनन्दनः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadaṅganisyandajalena locane pramṛjya puṇyena puraskṛtaḥ satām |<br>atīndriyeṣv apy upapannadarśano babhūva bhāveṣu dilīpanandanaḥ ||</p></div><div class="bv-en" data-show="en"><p>The son of Dilīpa, honoured by the good, having cleansed his eyes with the holy water that flowed from her body (her urine), was endued with the power of seeing objects even beyond the ken of senses.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">3.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स पूर्वतः पर्वतपक्षशातनं ददर्श देवं नरदेवसंभवः ।<br>पुनः पुनः सूतनिषिद्धचापलं हरन्तमश्वं रथरश्मिसंयतम् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa pūrvataḥ parvatapakṣaśātanaṃ dadarśa devaṃ naradevasaṃbhavaḥ |<br>punaḥ punaḥ sūtaniṣiddhacāpalaṃ harantam aśvaṃ ratharaśmisaṃyatam ||</p></div><div class="bv-en" data-show="en"><p>The prince (lit. the son of the king) descried, in the east, the cleaver of the wings of mountains (Indra), carrying away the horse, tethered by the traces of his car, with his restiveness repeatedly checked by the charioteer.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">3.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शतैस्तमक्ष्णामनिमेषवृत्तिभिर्हरिं विदित्वा हरिभिश्च वाजिभिः ।<br>अवोचदेनं गगनस्पृशा रघुः स्वरेण धीरेण निवर्तयन्निव ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śatais tam akṣṇām animeṣavṛttibhir hariṃ viditvā haribhiś ca vājibhiḥ |<br>avocad enaṃ gaganaspṛśā raghuḥ svareṇa dhīreṇa nivartayann iva ||</p></div><div class="bv-en" data-show="en"><p>Recognizing him to be Indra, by his hundreds of winkless eyes, and also by his green steeds, Raghu addressed him in a deep voice that reached the vaults of heaven, forcing him to turn back, as it were, thereby.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">3.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मखांशभाजां प्रथमो मनीषिभिस्त्वमेव देवेन्द्र सदा निगद्यसे ।<br>अजस्रदीक्षाप्रयतस्य मद्गुरोः क्रियाविघाताय कथं प्रवर्तसे ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">makhāṃśabhājāṃ prathamo manīṣibhis tvam eva devendra sadā nigadyase |<br>ajasradīkṣāprayatasya madguroḥ kriyāvighātāya kathaṃ pravartase ||</p></div><div class="bv-en" data-show="en"><p>“O lord of gods! you alone are described by sages as the first of those who enjoy shares at sacrifices; how do you then proceed to obstruct the sacrificial rites of my sire, purified for (engaged in) the constant performance of sacrificial vow?</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">3.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिलोकनाथेन सदा मखद्विषस्त्वया नियम्या ननु दिव्यचक्षुषा ।<br>स चेत्स्वयं कर्मसु धर्मचारिणां त्वमन्तरायो भवसि च्युतो विधिः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">trilokanāthena sadā makhadviṣas tvayā niyamyā nanu divyacakṣuṣā |<br>sa cet svayaṃ karmasu dharmacāriṇāṃ tvam antarāyo bhavasi cyuto vidhiḥ ||</p></div><div class="bv-en" data-show="en"><p>The enemies of sacrifices ought, indeed, to be always checked (suppressed) by you, the lord of the three worlds, possessed of divine power of vision; but if you yourself stand in the way of the rites undertaken by the righteous, all pious work must be at an end!</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">3.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदङ्गमग्र्यं मघवन्महाक्रतोरमुं तुरंगं प्रतिमोक्तुमर्हसि ।<br>पथः श्रुतेर्दर्शयितार ईश्वरा मलीमसामाददते न पद्धतिम् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad aṅgam agryaṃ maghavan mahākrator amuṃ turaṃgaṃ pratimoktum arhasi |<br>pathaḥ śruter darśayitāra īśvarā malīmasām ādadate na paddhatim ||</p></div><div class="bv-en" data-show="en"><p>Therefore, O Indra, it behoves you to set free the horse, the most essential part of the great sacrifice; great lords, who lead the paths pointed out by the Vedas, never adopt a sinful course.”</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">3.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इति प्रगल्भं रघुणा समीरितं वचो निशम्याधिपतिर्दिवौकसाम् ।<br>निवर्तयामास रथं सविस्मयः प्रचक्रमे च प्रतिवक्तुमुत्तरम् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iti pragalbhaṃ raghuṇā samīritaṃ vaco niśamyādhipatir divaukasām |<br>nivartayām āsa rathaṃ savismayaḥ pracakrame ca prativaktum uttaram ||</p></div><div class="bv-en" data-show="en"><p>On hearing these bold words spoken by Raghu, the lord of the denizens of heaven, astonished, turned back the chariot and began to return a reply.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">3.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदात्थ राजन्यकुमार तत्तथा यशस्तु रक्ष्यं परतो यशोधनैः ।<br>जगत्प्रकाशं तदशेषमिज्यया भवद्गुरुर्लङ्घयितुं ममोद्यतः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yad āttha rājanyakumāra tat tathā yaśas tu rakṣyaṃ parato yaśodhanaiḥ |<br>jagatprakāśaṃ tad aśeṣam ijyayā bhavadgurur laṅghayituṃ mamodyataḥ ||</p></div><div class="bv-en" data-show="en"><p>“O son of a kshatriya, what you say is all true; but those who regard their fame as their wealth must protect it from their enemies; and your father, by his sacrifices, is bent upon eclipsing the same in its entirety of me, so well known in all the worlds.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">3.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हरिर्यथैकः पुरुषोत्तमः स्मृतो महेश्वरस्त्र्यम्बक एव नापरः ।<br>तथा विदुर्मां मुनयः शतक्रतुं द्वितीयगामी न हि शब्द एष नः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">harir yathaikaḥ puruṣottamaḥ smṛto maheśvaras tryambaka eva nāparaḥ |<br>tathā vidur māṃ munayaḥ śatakratuṃ dvitīyagāmī na hi śabda eṣa naḥ ||</p></div><div class="bv-en" data-show="en"><p>As Hari alone is known by the name of Purushottama, as Tryambaka (the three-eyed god), and none else, is styled Maheśvara, so do the sages know me as Śatakratu. This designation (respectively attached to us three) does not refer (belong) to a second.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">3.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतोऽयमश्वः कपिलानुकारिणा पितुस्त्वदीयस्य मयापहारितः ।<br>अलं प्रयत्नेन तवात्र मा निधाः पदं पदव्यां सगरस्य संततेः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ato 'yam aśvaḥ kapilānukāriṇā pitus tvadīyasya mayāpahāritaḥ |<br>alaṃ prayatnena tavātra mā nidhāḥ padaṃ padavyāṃ sagarasya saṃtateḥ ||</p></div><div class="bv-en" data-show="en"><p>Therefore has this horse of your father been carried away by me, imitating the sage Kapila; away with (nothing will be gained from) an effort in this matter; set not your foot upon the path pursued by Sagara’s progeny (sons).”</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">3.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः प्रहस्यापभयः पुरंदरं पुनर्बभाषे तुरगस्य रक्षिता ।<br>गृहाण शस्त्रं यदि सर्ग एष ते न खल्वनिर्जित्य रघुं कृती भवान् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ prahasyāpabhayaḥ puraṃdaraṃ punar babhāṣe turagasya rakṣitā |<br>gṛhāṇa śastraṃ yadi sarga eṣa te na khalv anirjitya raghuṃ kṛtī bhavān ||</p></div><div class="bv-en" data-show="en"><p>Then the dauntless protector of the sacrificial horse laughed and again addressed Purandara:—“Take up your weapon, if this be your determination; you will never gain your object without conquering Raghu.”</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">3.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स एवमुक्त्वा मघवन्तमुन्मुखः करिष्यमाणः सशरम्शरासनम् ।<br>अतिष्ठदालीढविशेषशोभिना वपुःप्रकर्षेण विडम्बितेश्वरः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa evam uktvā maghavantam unmukhaḥ kariṣyamāṇaḥ saśaram śarāsanam |<br>atiṣṭhad ālīḍhaviśeṣaśobhinā vapuḥprakarṣeṇa viḍambiteśvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Having thus addressed Indra, he, with his face turned upwards, and wishing to fix an arrow on his bow, stood with his majestic form appearing to advantage in the attitude of Ālīdha (the right leg advanced and the left one drawn in), thus imitating the god Śiva.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">3.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रघोरवष्टम्भमयेन पत्त्रिणा हृदि क्षतो गोत्रभिदप्यमर्षणः ।<br>नवाम्बुदानीकमुहूर्तलाञ्छने धनुष्यमोघं समधत्त सायकम् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">raghor avaṣṭambhamayena pattriṇā hṛdi kṣato gotrabhid apy amarṣaṇaḥ |<br>navāmbudānīkamuhūrtalāñchane dhanuṣy amoghaṃ samadhatta sāyakam ||</p></div><div class="bv-en" data-show="en"><p>The resentful splitter of mountains (Indra) too, struck at heart by Raghu’s shaft consisting of his defiant posture, (or, spirit) placed an arrow, that never failed to hit its mark, on his bow, which shows itself as the momentary signal of the fresh clouds (i.e. the rainbow).</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">3.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिलीपसूनोः स बृहद्भुजान्तरं प्रविश्य भीमासुरशोणितोचितः ।<br>पपावनास्वादितपूर्वमाशुगः कुतूहलेनेव मनुष्यशोणितम् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dilīpasūnoḥ sa bṛhad bhujāntaraṃ praviśya bhīmāsuraśoṇitocitaḥ |<br>papāv anāsvāditapūrvam āśugaḥ kutūhaleneva manuṣyaśoṇitam ||</p></div><div class="bv-en" data-show="en"><p>The arrow of Indra, accustomed to drink the blood of terrific demons, entered (penetrated) the broad chest of the son of Dilīpa, and drank, out of curiosity as it were, the blood of a human being, never tasted before.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">3.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हरेः कुमारोऽपि कुमारविक्रमः सुरद्विपास्फालनकर्कशाङ्गुलौ ।<br>भुजे शचीपत्त्रविशेषकाङ्किते स्वनामचिह्नं निचखान सायकम् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hareḥ kumāro 'pi kumāravikramaḥ suradvipāsphālanakarkaśāṅgulau |<br>bhuje śacīpattraviśeṣakāṅkite svanāmacihnaṃ nicakhāna sāyakam ||</p></div><div class="bv-en" data-show="en"><p>The prince also, with the prowess of Kumāra (Kārttikeya), planted an arrow, marked with his own name, into Indra’s arm, whose fingers were roughened by patting Airāvata (the celestial elephant), and which bore the prints of Śachī’s ornamental paintings.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">3.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जहार चान्येन मयूरपत्त्रिणा शरेण शक्रस्य महाशनिध्वजम् ।<br>चुकोप तस्मै स भृशं सुरश्रियः प्रसह्य केशव्यपरोपणादिव ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jahāra cānyena mayūrapattriṇā śareṇa śakrasya mahāśanidhvajam |<br>cukopa tasmai sa bhṛśaṃ suraśriyaḥ prasahya keśavyaparopaṇād iva ||</p></div><div class="bv-en" data-show="en"><p>And with another arrow, having peacock’s feathers attached to it, he struck down Indra’s great thunderbolt-banner; whereupon the god got mightily wroth with him, as if he had forcibly cropped off the hair of the deity presiding over the fortune of the celestials.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">3.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोरुपान्तस्थितसिद्धसैनिकं गरुत्मदाशीविषभीमदर्शनैः ।<br>बभूव युद्धं तुमुलं जयैषिणोरधोमुखैरूर्ध्वमुखैश्च पत्त्रिभिः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayor upāntasthitasiddhasainikaṃ garutmadāśīviṣabhīmadarśanaiḥ |<br>babhūva yuddhaṃ tumulaṃ jayaiṣiṇor adhomukhair ūrdhvamukhaiś ca pattribhiḥ ||</p></div><div class="bv-en" data-show="en"><p>A fierce fight then ensued between the two, each intent on overcoming the other, by means of feathered shafts, as frightful as winged snakes, flying upwards and downwards, while the Siddhas on the one side and the soldiers on the other stood by (as silent spectators).</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">3.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतिप्रबन्धप्रहितास्त्रवृष्टिभिस्तमाश्रयं दुष्प्रसहस्य तेजसः ।<br>शशाक निर्वापयितुं न वासवः स्वतश्च्युतं वह्निमिवाद्भिरम्बुदः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atiprabandhaprahitāstravṛṣṭibhis tam āśrayaṃ duṣprasahasya tejasaḥ |<br>śaśāka nirvāpayituṃ na vāsavaḥ svataś cyutaṃ vahnim ivādbhir ambudaḥ ||</p></div><div class="bv-en" data-show="en"><p>Even with showers of missiles poured in ceaseless succession Indra was not able to extinguish him, the receptacle of exceedingly unbearable (irresistible) energy (power), as the cloud cannot extinguish by its waters the fire (of lightning) emitted from itself.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">3.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः प्रकोष्ठे हरिचन्दनाङ्किते प्रमथ्यमानार्णवधीरनादिनीम् ।<br>रघुः शशाङ्कार्धमुखेन पत्त्रिणा शरासनज्यामलुनाद्विडौजसः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ prakoṣṭhe haricandanāṅkite pramathyamānārṇavadhīranādinīm |<br>raghuḥ śaśāṅkārdhamukhena pattriṇā śarāsanajyām alunād viḍaujasaḥ ||</p></div><div class="bv-en" data-show="en"><p>Then Raghu, by means of an arrow with a head shaped like the crescent of the moon, cut off the string of Indra’s bow, roaring deep, like an ocean that is being churned, on his fore-arm, besmeared with the sandal of heaven.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">3.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स चापमुत्सृज्य विवृद्धमत्सरः प्रणाशनाय प्रबलस्य विद्विषः ।<br>महीध्रपक्षव्यपरोपणोचितं स्फुरत्प्रभामण्डलमस्त्रमाददे ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa cāpam utsṛjya vivṛddhamatsaraḥ praṇāśanāya prabalasya vidviṣaḥ |<br>mahīdhrapakṣavyaparopaṇocitaṃ sphuratprabhāmaṇḍalam astram ādade ||</p></div><div class="bv-en" data-show="en"><p>He, with his jealous anger intensified, threw aside the bow, and with a desire to slay his very powerful adversary, took up the thunderbolt, blazing with a circle of radiance and accustomed to clip off the wings of mountains.</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">3.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रघुर्भृशं वक्षसि तेन ताडितः पपात भूमौ सह सैनिकाश्रुभिः ।<br>निमेषमात्रादवधूय तद्व्यथां सहोत्थितः सैनिकहर्षनिस्वनैः ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">raghur bhṛśaṃ vakṣasi tena tāḍitaḥ papāta bhūmau saha sainikāśrubhiḥ |<br>nimeṣamātrād avadhūya tad vyathāṃ sahotthitaḥ sainikaharṣanisvanaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Severely struck on the breast by that weapon, Raghu fell on the ground, along with the tears of his soldiers; shaking off in an instant the pain caused thereby, he rose up, together with their acclamations of joy.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">3.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथापि शस्त्रव्यवहारनिष्ठुरे विपक्षभावे चिरमस्य तस्थुषः ।<br>तुतोष वीर्यातिशयेन वृत्रहा पदं हि सर्वत्र गुणैर्निधीयते ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathāpi śastravyavahāraniṣṭhure vipakṣabhāve ciram asya tasthuṣaḥ |<br>tutoṣa vīryātiśayena vṛtrahā padaṃ hi sarvatra guṇair nidhīyate ||</p></div><div class="bv-en" data-show="en"><p>Even then, the slayer of Vritra (Indra) was pleased by the supreme valour of him who had long maintained a hostile position, cruel by the use of arms; for a foot is set (an impression is made) everywhere by merits.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">3.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असङ्गमद्रिष्वपि सारवत्तया न मे त्वदन्येन विसोढमायुधम् ।<br>अवेहि मां प्रीतमृते तुरंगमात्किमिच्छसीति स्फुटमाह वासवः ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asaṅgam adriṣv api sāravattayā na me tvadanyena visoḍham āyudham |<br>avehi māṃ prītam ṛte turaṃgamāt kim icchasīti sphuṭam āha vāsavaḥ ||</p></div><div class="bv-en" data-show="en"><p>“By none but you, was ever withstood (borne the stroke of) my weapon, unobstructed in its operation, by reason of its inherent strength, even on mountains; know me to be pleased; excepting the horse what else would you have (from me)?”—so said Vāsava to him in clear (unmistakable) terms.</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">3.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततो निषङ्गादसमग्रमुद्धृतं सुवर्णपुङ्खद्युतिरञ्जिताङ्गुलिम् ।<br>नरेन्द्रसूनुः प्रतिसंहरन्निषुं प्रियंवदः प्रत्यवदत्सुरेश्वरम् ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tato niṣaṅgād asamagram uddhṛtaṃ suvarṇapuṅkhadyutirañjitāṅgulim |<br>narendrasūnuḥ pratisaṃharann iṣuṃ priyaṃvadaḥ pratyavadat sureśvaram ||</p></div><div class="bv-en" data-show="en"><p>Then the son of the lord of kings, putting back an arrow which was not entirely drawn out from the quiver, and which tinged his fingers with the lustre of the gold on its feathered haft, replied (now) speaking sweetly to the lord of gods.</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">3.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमोच्यमश्वं यदि मन्यसे प्रभो ततः समाप्ते विधिनैव कर्मणि ।<br>अजस्रदीक्षाप्रयतः स मद्गुरुः क्रतोरशेषेण फलेन युज्यताम् ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amocyam aśvaṃ yadi manyase prabho tataḥ samāpte vidhinaiva karmaṇi |<br>ajasradīkṣāprayataḥ sa madguruḥ krator aśeṣeṇa phalena yujyatām ||</p></div><div class="bv-en" data-show="en"><p>“If you think, O lord, that the horse is not to be released, then let my sire, purified by the constant performance of sacrifices be endowed with the entire fruit of the sacrifice, as if it had been completed in due form.</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">3.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा च वृत्तान्तमिमं सदोगतस्त्रिलोचनैकांशतया दुरासदः ।<br>तवैव संदेशहराद्विशांपतिः शृणोति लोकेश तथा विधीयताम् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā ca vṛttāntam imaṃ sadogatas trilocanaikāṃśatayā durāsadaḥ |<br>tavaiva saṃdeśaharād viśāṃpatiḥ śṛṇoti lokeśa tathā vidhīyatām ||</p></div><div class="bv-en" data-show="en"><p>Moreover, O lord of the worlds, be it so arranged that the lord of the people, seated in the (sacred) chamber and inaccessible, being a part of the three-eyed god, may hear of this incident from your own messenger.”</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">3.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथेति कामं प्रतिशुश्रुवान्रघोर्यथागतं मातलिसारथिर्ययौ ।<br>नृपस्य नातिप्रमनाः सदोगृहं सुदक्षिणासूनुरपि न्यवर्तत ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatheti kāmaṃ pratiśuśruvān raghor yathāgataṃ mātalisārathir yayau |<br>nṛpasya nātipramanāḥ sadogṛhaṃ sudakṣiṇāsūnur api nyavartata ||</p></div><div class="bv-en" data-show="en"><p>Having promised to grant the wish of Raghu, with the words ‘so it shall be’, Indra (lit. the god having Mātali for his charioteer) went his way; and the son of Sudakshinā, too, not much pleased at heart, returned to the council-hall of the king.</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">3.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तमभ्यनन्दत्प्रथमं प्रबोधितः प्रजेश्वरः शासनहारिणा हरेः ।<br>परामृशन्हर्षजडेन पाणिना तदीयमङ्गं कुलिशव्रणाङ्कितम् ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tam abhyanandat prathamaṃ prabodhitaḥ prajeśvaraḥ śāsanahāriṇā hareḥ |<br>parāmṛśan harṣajaḍena pāṇinā tadīyam aṅgaṃ kuliśavraṇāṅkitam ||</p></div><div class="bv-en" data-show="en"><p>The lord of men, already informed by the messenger of Indra, warmly received him touching his body marked with the wound of the thunderbolt, with a hand benumbed with joy.</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">3.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इति क्षितीशो नवतिं नवाधिकां महाक्रतूनां महनीयशासनः ।<br>समारुरुक्षुर्दिवमायुषः क्षये ततान सोपानपरंपरामिव ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iti kṣitīśo navatiṃ navādhikāṃ mahākratūnāṃ mahanīyaśāsanaḥ |<br>samārurukṣur divam āyuṣaḥ kṣaye tatāna sopānaparaṃparām iva ||</p></div><div class="bv-en" data-show="en"><p>Thus did the lord of the earth, of laudable rule, wishing to ascend heaven, at the close of his life, accomplish nine-and-ninety great sacrifices, as if he constructed a flight of steps.</p></div></div></div>
-<div class="bv" id="v70"><p class="bv-n"><a href="#v70">3.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथ स विषयव्यावृत्तात्मा यथाविधि सूनवे नृपतिककुदं दत्त्वा यूने सितातपवारणम् ।<br>मुनिवनतरुच्छायां देव्या तया सह शिश्रिये गलितवयसामिक्ष्वाकूणामिदं हि कुलव्रतम् ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atha sa viṣayavyāvṛttātmā yathāvidhi sūnave nṛpatikakudaṃ dattvā yūne sitātapavāraṇam |<br>munivanatarucchāyāṃ devyā tayā saha śiśriye galitavayasām ikṣvākūṇām idaṃ hi kulavratam ||</p></div><div class="bv-en" data-show="en"><p>And now he, with his mind turned away from the objects of sense, made over in due form to his young son the white umbrella, the emblem of royalty, and betook himself in company with his celebrated queen to the shade of a tree in a forest inhabited by hermits: for this, indeed, was the family vow (practice) of the princes of Ikshvāku’s race, when in the decline of their life.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथेप्सितं भर्तुरुपस्थितोदयं सखीजनोद्वीक्षणकौमुदीमुखम् ।<br>निदानमिक्ष्वाकुकुलस्य संततेः सुदक्षिणा दौर्हृदलक्षणं दधौ ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athepsitaṃ bhartur upasthitodayaṃ sakhījanodvīkṣaṇakaumudīmukham |<br>nidānam ikṣvākukulasya saṃtateḥ sudakṣiṇā daurhṛdalakṣaṇaṃ dadhau ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2.html">← 2</a><a class="next" rel="next" href="4.html">4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-raghuvaMza.xml">GRETIL</a>, from A. Scharpé’s Kālidāsa Lexicon (Bruges, 1964); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Mistakes of typing in 508 verses were <a href="../raghuvamsha/corrections.html">corrected for this site</a> from M. R. Kale’s edition (Bombay, 1922–30). Shown in Devanagari and transliterated. <a href="../../attributions.html#text-raghuvamsha">About this text</a>.</p>
-<p class="lic">English by M. R. Kale, from <a href="https://archive.org/details/raghuvamsaofkali00kliduoft">The Raghuvaṁśa of Kālidāsa (Bombay, 1922–30)</a>; in the public domain. <a href="../../attributions.html#text-raghuvamsha">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>After that (conception) Sudakshinā bore the evidence (signs) of pregnancy, which was (as it were,) the very desire of her husband, with its fulfilment approached, which was (as gladdening) to the eyes of her female friends as the appearance of the moon-light, and which was again the cause of the perpetuation of Ikshvāku’s race.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शरीरसादादसमग्रभूषणा मुखेन सालक्ष्यत लोध्रपाण्डुना ।<br>तनुप्रकाशेन विचेयतारका प्रभातकल्पा शशिनेव शर्वरी ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śarīrasādād asamagrabhūṣaṇā mukhena sālakṣyata lodhrapāṇḍunā |<br>tanuprakāśena viceyatārakā prabhātakalpā śaśineva śarvarī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not wearing all her ornaments on account of the attenuation of her body and with her face pale like the lodhra flower, she looked like the night bordering on dawn, with but a few stars displayed (therein) and marked by the moon shining dimly.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदाननं मृत्सुरभि क्षितीश्वरो रहस्युपाघ्राय न तृप्तिमाययौ ।<br>करीव सिक्तं पृषतैः पयोमुचां शुचिव्यपाये वनराजिपल्वलम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadānanaṃ mṛtsurabhi kṣitīśvaro rahasy upāghrāya na tṛptim āyayau |<br>karīva siktaṃ pṛṣataiḥ payomucāṃ śucivyapāye vanarājipalvalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king smelling, in private, her mouth fragrant with clay (that she would eat), never felt satisfaction, like an elephant smelling a small pond in a forest tract, sprinkled over with drops from the clouds, at the close of summer.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिवं मरुत्वानिव भोक्ष्यते भुवं दिगन्तविश्रान्तरथो हि तत्सुतः ।<br>अतोऽभिलाषे प्रथमं तथाविधे मनो बबन्धान्यरसान्विलङ्घ्य सा ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">divaṃ marutvān iva bhokṣyate bhuvaṃ digantaviśrāntaratho hi tat sutaḥ |<br>ato ’bhilāṣe prathamaṃ tathāvidhe mano babandhānyarasān vilaṅghya sā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Her (future) son was to enjoy (the sovereignty of) the earth with his (conquering) chariot stopping only at the extremities of the quarters, as the lord of the gods enjoys that of heaven; hence it was that she (the queen) set her heart upon an object of that kind (clay) in preference to all other objects of taste.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मे ह्रिया शंसति किंचिदीप्सितं स्पृहावती वस्तुषु केषु मागधी ।<br>इति स्म पृच्छत्यनुवेलमादृतः प्रियासखीरुत्तरकोसलेश्वरः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na me hriyā śaṃsati kiṃcid īpsitaṃ spṛhāvatī vastuṣu keṣu māgadhī |<br>iti sma pṛcchaty anuvelam ādṛtaḥ priyāsakhīr uttarakosaleśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Through bashfulness the princess of Magadha does not tell me her wish; what are the things that she has a craving for?”—thus did the lord of the North-Kosalas constantly ask his wife’s companions in loving concern.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपेत्य सा दोहददुःखशीलतां यदेव वव्रे तदपश्यदाहृतम् ।<br>न हीष्टमस्य त्रिदिवेऽपि भूपतेरभूदनासाद्यमधिज्यधन्वनः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upetya sā dohadaduḥkhaśīlatāṃ yad eva vavre tad apaśyad āhṛtam |<br>na hīṣṭam asya tridive ’pi bhūpater abhūd anāsādyam adhijyadhanvanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having reached the state painful on account of hankerings of pregnancy, whatever she asked for, she saw brought to her; for there was nothing, which being desired by him, was unattainable to him, who had his bow strung, even if it were in heaven.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रमेण निस्तीर्य च दोहदव्यथां प्रचीयमानावयवा रराज सा ।<br>पुराणपत्त्रापगमादनन्तरं लतेव संनद्धमनोज्ञपल्लवा ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krameṇa nistīrya ca dohadavyathāṃ pracīyamānāvayavā rarāja sā |<br>purāṇapattrāpagamād anantaraṃ lateva saṃnaddhamanojñapallavā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gradually getting over the painful state of pregnancy-cravings, she appeared beautiful, as her limbs grew plump, like a creeper, which after the fall of the old leaves, is dressed in lovely foliage.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिनेषु गच्छत्सु नितान्तपीवरं तदीयमानीलमुखं स्तनद्वयम् ।<br>तिरश्चकार भ्रमराभिलीनयोः सुजातयोः पङ्कजकोशयोः श्रियम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dineṣu gacchatsu nitāntapīvaraṃ tadīyam ānīlamukhaṃ stanadvayam |<br>tiraścakāra bhramarābhilīnayoḥ sujātayoḥ paṅkajakośayoḥ śriyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As days rolled on, her two breasts, growing exceedingly plump, and with nipples black all round, far surpassed the loveliness of a couple of well-formed lotus-buds with black bees perched upon them.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निधानगर्भामिव सागराम्बरां शमीमिवाभ्यन्तरलीनपावकाम् ।<br>नदीमिवान्तःसलिलां सरस्वतीं नृपः ससत्त्वां महिषीममन्यत ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nidhānagarbhām iva sāgarāmbarāṃ śamīm ivābhyantaralīnapāvakām |<br>nadīm ivāntaḥsalilāṃ sarasvatīṃ nṛpaḥ sasattvāṃ mahiṣīm amanyata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The monarch regarded the queen with child, as if she were the sea-girt earth holding within a hidden treasure, or the Śamī tree with fire lying concealed inside, or the river Sarasvatī with its (stream of) water underground.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रियानुरागस्य मनःसमुन्नतेर्भुजार्जितानां च दिगन्तसंपदाम् ।<br>यथाक्रमं पुंसवनादिकाः क्रिया धृतेश्च धीरः सदृशीर्व्यधत्त सः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">priyānurāgasya manaḥsamunnater bhujārjitānāṃ ca digantasaṃpadām |<br>yathākramaṃ puṃsavanādikāḥ kriyā dhṛteś ca dhīraḥ sadṛśīr vyadhatta saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He performed, in due order, the ceremonies (attendant on pregnancy) beginning with Pumsavana, in a style worthy of the love he bore to his beloved queen, of the loftiness of his mind, of the vast wealth he had acquired by the might of his arms from all quarters, and also of his great joy.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुरेन्द्रमात्राश्रितगर्भगौरवात्प्रयत्नमुक्तासनया गृहागतः ।<br>तयोपचाराञ्जलिखिन्नहस्तया ननन्द पारिप्लवनेत्रया नृपः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">surendramātrāśritagarbhagauravāt prayatnamuktāsanayā gṛhāgataḥ |<br>tayopacārāñjalikhinnahastayā nananda pāriplavanetrayā nṛpaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whenever the king visited her apartment he was delighted to see how she, with tremulous glances, rose from her seat with difficulty on account of the heaviness of the fœtus with the portions of the mighty gods (infused therein), and also experienced languor even as she joined together her hands to make the customary bow.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुमारभृत्याकुशलैरनुष्ठिते भिषग्भिराप्तैरथ गर्भभर्मणि ।<br>पतिः प्रतीतः प्रसवोन्मुखीम्प्रियां ददर्श काले दिवमभ्रितामिव ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kumārabhṛtyākuśalair anuṣṭhite bhiṣagbhir āptair atha garbhabharmaṇi |<br>patiḥ pratītaḥ prasavonmukhīm priyāṃ dadarśa kāle divam abhritām iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now, in due season, the development of the fœtus having been effected by trusty physicians, well versed in the treatment of infants, the husband saw, with a delighted mind, his beloved queen, about to be delivered, like the sky, over-hung with clouds, about to discharge a shower of rain at the close of summer.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्रहैस्ततः पञ्चभिरुच्चसंश्रयैरसूर्यगैः सूचितभाग्यसंपदम् ।<br>असूत पुत्रं समये शचीसमा त्रिसाधना शक्तिरिवार्थमक्षयम् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grahais tataḥ pañcabhir uccasaṃśrayair asūryagaiḥ sūcitabhāgyasaṃpadam |<br>asūta putraṃ samaye śacīsamā trisādhanā śaktir ivārtham akṣayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then she, comparable to Śachī, gave birth to a son, whose most exalted fortune was betokened by five planets in their (respective) ascendant high position, and not approaching the sun, just as regal power, arising from three agencies, produces inexhaustible wealth.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिशः प्रसेदुर्मरुतो ववुः सुखाः प्रदक्षिणार्चिर्हविरग्निराददे ।<br>बभूव सर्वं शुभशंसि तत्क्षणं भवो हि लोकाभ्युदयाय तादृशाम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">diśaḥ prasedur maruto vavuḥ sukhāḥ pradakṣiṇārcir havir agnir ādade |<br>babhūva sarvaṃ śubhaśaṃsi tatkṣaṇaṃ bhavo hi lokābhyudayāya tādṛśām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The very moment the quarters brightened; and the holy fire received the oblations with its flame turning to the right: (thus) everything indicated auspiciousness: for the birth of persons like him is for the good of the world.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अरिष्टशय्यां परितो विसारिणा सुजन्मनस्तस्य निजेन तेजसा ।<br>निशीथदीपाः सहसा हतत्विषो बभूवुरालेख्यसमर्पिता इव ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ariṣṭaśayyāṃ parito visāriṇā sujanmanas tasya nijena tejasā |<br>niśīthadīpāḥ sahasā hatatviṣo babhūvur ālekhyasamarpitā iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Deprived of their lustre all of a sudden by the natural refulgence of the well-born babe, spreading around the bed in the lying-in-chamber, the midnight lamps became as if they were painted in a picture.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जनाय शुद्धान्तचराय शंसते कुमारजन्मामृतसंमिताक्षरम् ।<br>अदेयमासीत्त्रयमेव भूपतेः शशिप्रभं छत्त्रमुभे च चामरे ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">janāya śuddhāntacarāya śaṃsate kumārajanmāmṛtasaṃmitākṣaram |<br>adeyam āsīt trayam eva bhūpateḥ śaśiprabhaṃ chattram ubhe ca cāmare ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the attendants of the inner apartments announcing the birth of a son, in words which rivalled nectar in sweetness, there were only three things which the king could not give, viz. his (imperial) umbrella bright as the moon, and the two chauries (being the insignia of royalty).</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निवातपद्मस्तिमितेन चक्षुषा नृपस्य कान्तं पिबतः सुताननम् ।<br>महोदधेः पूर इवेन्दुदर्शनाद्गुरुः प्रहर्षः प्रबभूव नात्मनि ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nivātapadmastimitena cakṣuṣā nṛpasya kāntaṃ pibataḥ sutānanam |<br>mahodadheḥ pūra ivendudarśanād guruḥ praharṣaḥ prababhūva nātmani ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the king was looking intently at (lit. drinking in) the lovely face of his son, with an eye as steady as a lotus in a breeze-less spot, his intense joy could not be contained in himself, like the flood of the great ocean at the appearance of the moon.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स जातकर्मण्यखिले तपस्विना तपोवनादेत्य पुरोधसा कृते ।<br>दिलीपसूनुर्मणिराकरोद्भवः प्रयुक्तसंस्कार इवाधिकं बभौ ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa jātakarmaṇy akhile tapasvinā tapovanād etya purodhasā kṛte |<br>dilīpasūnur maṇir ākarodbhavaḥ prayuktasaṃskāra ivādhikaṃ babhau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the entire natal ceremony was performed by the ascetic-priest coming from the penance-forest, the son of Dilīpa shone forth with additional brilliance (all the more), like a gem produced in a mine, after it has undergone the process of polishing.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुखश्रवा मङ्गलतूर्यनिस्वनाः प्रमोदनृत्यैः सह वारयोषिताम् ।<br>न केवलं सद्मनि मागधीपतेः पथि व्यजृम्भन्त दिवौकसामपि ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukhaśravā maṅgalatūryanisvanāḥ pramodanṛtyaiḥ saha vārayoṣitām |<br>na kevalaṃ sadmani māgadhīpateḥ pathi vyajṛmbhanta divaukasām api ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sounds of the auspicious musical instruments, pleasant to hear, accompanied by the delightful dances of the courtesans, went on, not only in the palace of him, the husband of the Magadha princess, but also in the regions of the denizens of heaven.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न संयतस्तस्य बभूव रक्षितुर्विसर्जयेद्यं सुतजन्महर्षितः ।<br>ऋणाभिधानात्स्वयमेव केवलं तदा पितॄणां मुमुचे स बन्धनात् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na saṃyatas tasya babhūva rakṣitur visarjayed yaṃ sutajanmaharṣitaḥ |<br>ṛṇābhidhānāt svayam eva kevalaṃ tadā pitṝṇāṃ mumuce sa bandhanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There was no prisoner—such a protector he was—whom, delighted at the birth of a son, he could release; only his own self was, on that occasion, liberated from the bond, called ‘the ancestors’ debt’.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रुतस्य यायादयमन्तमर्भकस्तथा परेषां युधि चेति पार्थिवः ।<br>अवेक्ष्य धातोर्गमनार्थमर्थविच्चकार नाम्ना रघुमात्मसंभवम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrutasya yāyād ayam antam arbhakas tathā pareṣāṃ yudhi ceti pārthivaḥ |<br>avekṣya dhātor gamanārtham arthavic cakāra nāmnā raghum ātmasaṃbhavam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Foreseeing that the boy would go to the end of all learning and also of his foes in battle (i.e. would extirpate them), the king, conversant with the meaning of words, named his son Raghu, taking into consideration the meaning ‘to go’ of the root.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितुः प्रयत्नात्स समग्रसंपदः शुभैः शरीरावयवैर्दिने दिने ।<br>पुपोष वृद्धिं हरिदश्वदीधितेरनुप्रवेशादिव बालचन्द्रमाः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pituḥ prayatnāt sa samagrasaṃpadaḥ śubhaiḥ śarīrāvayavair dine dine |<br>pupoṣa vṛddhiṃ haridaśvadīdhiter anupraveśād iva bālacandramāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Under the care of the father, who was endowed with fortune of every kind, the boy developed, day by day, the graceful limbs of his body, just as the young moon waxes in size by the infusion of the rays of the sun (lit. he who drives green horses).</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उमावृषाङ्कौ शरजन्मना यथा यथा जयन्तेन शचीपुरंदरौ ।<br>तथा नृपः सा चु सुतेन मागधी ननन्दतुस्तत्सदृशेन तत्समौ ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">umāvṛṣāṅkau śarajanmanā yathā yathā jayantena śacīpuraṃdarau |<br>tathā nṛpaḥ sā cu sutena māgadhī nanandatus tatsadṛśena tatsamau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As Umā and Śiva (lit. the bull-badged god) were delighted with Kārttikeya (lit. one born in reeds), as Śachī and Indra (lit. the cleaver of the demons’ cities) were delighted with Jayanta, so were the king and the Magadha princess, equal to them, pleased with their son, who was also like them (the two divine boys).</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रथाङ्गनाम्नोरिव भावबन्धनं बभूव यत्प्रेम परस्पराश्रयम् ।<br>विभक्तमप्येकसुतेन तत्तयोः परस्परस्योपरि पर्यचीयत ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rathāṅganāmnor iva bhāvabandhanaṃ babhūva yat prema parasparāśrayam |<br>vibhaktam apy ekasutena tat tayoḥ parasparasyopari paryacīyata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The love which existed mutually between the king and the queen and which had united together their hearts, like that of a pair of Chakravāka birds, increased (deepened) on the part of each towards the other, though now shared by their only son.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उवाच धात्र्या प्रथमोदितं वचो ययौ तदीयामवलम्ब्य चाङ्गुलिम् ।<br>अभूच्च नम्रः प्रणिपातशिक्षया पितुर्मुदं तेन ततान सोऽर्भकः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">uvāca dhātryā prathamoditaṃ vaco yayau tadīyām avalambya cāṅgulim |<br>abhūc ca namraḥ praṇipātaśikṣayā pitur mudaṃ tena tatāna so ’rbhakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The boy lisped the words first uttered by the nurse, walked holding her finger, and bent low (bowed) by being taught to make obeisance; by these acts he added to the joy of his father.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तमङ्कमारोप्य शरीरयोगजैः सुखैर्निषिञ्चन्तमिवामृतं त्वचि ।<br>उपान्तसंमीलितलोचनो नृपश्चिरात्सुतस्पर्शरसज्ञतां ययौ ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tam aṅkam āropya śarīrayogajaiḥ sukhair niṣiñcantam ivāmṛtaṃ tvaci |<br>upāntasaṃmīlitalocano nṛpaś cirāt sutasparśarasajñatāṃ yayau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having placed on his lap the boy who seemed to be shedding ambrosia on his skin by means of the pleasurable sensation generated by the contact of his body, the king, with his eyes closed at the corners, experienced the deliciousness of the touch of a son, after a long time (i.e. a long period of disappointment), or for a long time (or, came to the state of knowing—became conscious of—the pleasure of the touch of his son after a long time—so much benumbed with joy he was).</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमंस्त चानेन परार्ध्यजन्मना स्थितेरभेत्ता स्थितिमन्तमन्वयम् ।<br>स्वमूर्तिभेदेन गुणाग्र्यवर्तिना पतिः प्रजानामिव सर्गमात्मनः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amaṃsta cānena parārdhyajanmanā sthiter abhettā sthitimantam anvayam |<br>svamūrtibhedena guṇāgryavartinā patiḥ prajānām iva sargam ātmanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And he, no transgressor of the prescribed bounds, considered his line as well perpetuated by him (his son) of exalted birth, a different form of his own person and the possessor of the foremost of merits, just as Brahmā (lit. the lord of creation) considers his own creation well preserved by that other form of his own self (Vishnu) working in combination with Satva, the best of the three qualities (that govern the world).</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स वृत्तचौलश्चलकाकपक्षकैरमात्यपुत्रैः सवयोभिरन्वितः ।<br>लिपेर्यथावद्ग्रहणेन वाङ्मयं नदीमुखेनेव समुद्रमाविशत् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa vṛttacaulaś calakākapakṣakair amātyaputraiḥ savayobhir anvitaḥ |<br>liper yathāvadgrahaṇena vāṅmayaṃ nadīmukheneva samudram āviśat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When his tonsure ceremony was performed, he, accompanied by the ministers’ sons of the same age and with waving locks of hair, mastered properly the alphabet, and thereby entered the vast field of learning, as one enters the sea through the mouth of a river.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथोपनीतं विधिवद्विपश्चितो विनिन्युरेनं गुरवो गुरुप्रियम् ।<br>अवन्ध्ययत्नाश्च बभूवुरर्भके क्रिया हि वस्तूपहिता प्रसीदति ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athopanītaṃ vidhivad vipaścito vininyur enaṃ guravo gurupriyam |<br>avandhyayatnāś ca babhūvur arbhake kriyā hi vastūpahitā prasīdati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And, when he had been duly invested with the sacred thread, learned preceptors educated him, a favourite with preceptors (or, who loved his preceptors), and found their labours not wasted upon him; for labour bestowed on a proper object (or, instruction imparted to a worthy recipient) is productive of fruit.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धियः समग्रैः स गुणैरुदारधीः क्रमाच्चतस्रश्चतुरर्णवोपमाः ।<br>ततार विद्याः पवनातिपातिभिर्दिशो हरिद्भिर्हरितामिवेश्वरः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhiyaḥ samagraiḥ sa guṇair udāradhīḥ kramāc catasraś caturarṇavopamāḥ |<br>tatāra vidyāḥ pavanātipātibhir diśo haridbhir haritām iveśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gifted with a noble understanding, he, by the force of all the excellences of intellect, got across (mastered), in succession, the four lores, comparable in vastness to the four oceans, as the lord of the directions (the sun) traverses the four quarters by means of his bay steeds, surpassing the wind in velocity.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्वचं स मेध्यां परिधाय रौरवीमशिक्षतास्त्रं पितुरेव मन्त्रवत् ।<br>न केवलं तद्गुरुरेकपार्थिवः क्षितावभूदेकधनुर्धरोऽपि सः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tvacaṃ sa medhyāṃ paridhāya rauravīm aśikṣatāstraṃ pitur eva mantravat |<br>na kevalaṃ tadgurur ekapārthivaḥ kṣitāv abhūd ekadhanurdharo ’pi saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having put on the holy skin of the ruru (a kind of deer) he learnt the art of using missiles, together with their incantations, from his father himself; for not only was his sire the sole sovereign on earth, but the sole archer also.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महोक्षतां वत्सतरः स्पृशन्निव द्विपेन्द्रभावं कलभः श्रयन्निव ।<br>रघुः क्रमाद्यौवनभिन्नशैशवः पुपोष गाम्भीर्यमनोहरं वपुः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahokṣatāṃ vatsataraḥ spṛśann iva dvipendrabhāvaṃ kalabhaḥ śrayann iva |<br>raghuḥ kramād yauvanabhinnaśaiśavaḥ pupoṣa gāmbhīryamanoharaṃ vapuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Like a young calf reaching the state of a full-grown bull, and the young elephant attaining the condition of a huge elephant, Raghu, whose childhood was gradually supplanted by youth, developed a frame charming by its gravity (dignity).</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथास्य गोदानविधेरनन्तरं विवाहदीक्षां निरवर्तयद्गुरुः ।<br>नरेन्द्रकन्यास्तमवाप्य सत्पतिं तमोनुदं दक्षसुता इवाबभुः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athāsya godānavidher anantaraṃ vivāhadīkṣāṃ niravartayad guruḥ |<br>narendrakanyās tam avāpya satpatiṃ tamonudaṃ dakṣasutā ivābabhuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then after the ceremony of the cutting of the hair had been performed, his father performed the marriage rite, and the daughters of kings having found an excellent husband in him, shone like the daughters of Daksha married to the moon (lit. the god who chases away darkness).</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युवा युगव्यायतबाहुरंसलः कपाटवक्षाः परिणद्धकंधरः ।<br>वपुःप्रकर्षादजयद्गुरुं रघुस्तथापि नीचैर्विनयाददृश्यत ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yuvā yugavyāyatabāhur aṃsalaḥ kapāṭavakṣāḥ pariṇaddhakaṃdharaḥ |<br>vapuḥprakarṣād ajayad guruṃ raghus tathāpi nīcair vinayād adṛśyata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Young, with arms long as the yoke of a car, a chest broad like a folding-door and a neck well-turned, Raghu surpassed his father by his physical excellence and yet looked lowly before him through humility.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः प्रजानां चिरमात्मना धृतां नितान्तगुर्वीं लघयिष्यता धुरम् ।<br>निसर्गसंस्कारविनीत इत्यसौ नृपेण चक्रे युवराजशब्दभाक् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ prajānāṃ ciram ātmanā dhṛtāṃ nitāntagurvīṃ laghayiṣyatā dhuram |<br>nisargasaṃskāravinīta ity asau nṛpeṇa cakre yuvarājaśabdabhāk ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then the king wishing to lighten the exceedingly heavy burden of governing his subjects long sustained by himself, invested Raghu with the title of ‘young king’, seeing that he was disciplined (fitted for it) both by nature and by education.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नरेन्द्रमूलायतनादनन्तरं तदास्पदं श्रीर्युवराजसंज्ञितम् ।<br>अगच्छदंशेन गुणाभिलाषिणी नवावतारं कमलादिवोत्पलम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">narendramūlāyatanād anantaraṃ tadāspadaṃ śrīr yuvarājasaṃjñitam |<br>agacchad aṃśena guṇābhilāṣiṇī navāvatāraṃ kamalād ivotpalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Śrī (the goddess of royal fortune) who always loves merits, went over partially from her original seat, the old king, to the new resting place called ‘the young king’, just as the goddess of beauty passes from a lotus to a fresh blown one.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विभावसुः सारथिनेव वायुना घनव्यपायेन गभस्तिमानिव ।<br>बभूव तेनातितरां सुदुःसहः कटप्रभेदेन करीव पार्थिवः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vibhāvasuḥ sārathineva vāyunā ghanavyapāyena gabhastimān iva |<br>babhūva tenātitarāṃ suduḥsahaḥ kaṭaprabhedena karīva pārthivaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Like the fire by its associate the wind, like the sun by its ally the autumnal season (lit. in which there is the disappearance of clouds), and like the elephant by its auxiliary, the bursting of his temples, the king (Dilīpa) became most irresistible by his help.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नियुज्य तं होमतुरंगरक्षणे धनुर्धरं राजसुतैरनुद्रुतम् ।<br>अपूर्णमेकेन शतक्रतूपमः शतं क्रतूनामपविघ्नमाप सः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">niyujya taṃ homaturaṃgarakṣaṇe dhanurdharaṃ rājasutair anudrutam |<br>apūrṇam ekena śatakratūpamaḥ śataṃ kratūnām apavighnam āpa saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having appointed him, a pre-eminent archer, followed by (other) princes, to guard the sacrificial horse, he, comparable to Indra (lit. the performer of a hundred sacrifices) performed a hundred sacrifices short by one, without obstruction.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः परं तेन मखाय यज्वना तुरंगमुत्सृष्टमनर्गलं पुनः ।<br>धनुर्भृतामग्रत एव रक्षिणां जहार शक्रः किल गूढविग्रहः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ tena makhāya yajvanā turaṃgam utsṛṣṭam anargalaṃ punaḥ |<br>dhanurbhṛtām agrata eva rakṣiṇāṃ jahāra śakraḥ kila gūḍhavigrahaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The horse let loose (to wander) unrestrained, after that, for another sacrifice, by that sacrificer, Indra in an invisible form, it is said, took off, even before the eyes of the guards armed with bows.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषादलुप्तप्रतिपत्ति विस्मितं कुमारसैन्यं सपदि स्थितं च तत् ।<br>वसिष्ठधेनुश्च यदृच्छयागता श्रुतप्रभावा ददृशेऽथ नन्दिनी ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣādaluptapratipatti vismitaṃ kumārasainyaṃ sapadi sthitaṃ ca tat |<br>vasiṣṭhadhenuś ca yadṛcchayāgatā śrutaprabhāvā dadṛśe ’tha nandinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then, just as the prince’s army stood amazed, not knowing what to do in their bewilderment, there was seen Nandinī, Vasishtha’s cow, of well-known power, coming accidentally.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदङ्गनिस्यन्दजलेन लोचने प्रमृज्य पुण्येन पुरस्कृतः सताम् ।<br>अतीन्द्रियेष्वप्युपपन्नदर्शनो बभूव भावेषु दिलीपनन्दनः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadaṅganisyandajalena locane pramṛjya puṇyena puraskṛtaḥ satām |<br>atīndriyeṣv apy upapannadarśano babhūva bhāveṣu dilīpanandanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The son of Dilīpa, honoured by the good, having cleansed his eyes with the holy water that flowed from her body (her urine), was endued with the power of seeing objects even beyond the ken of senses.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स पूर्वतः पर्वतपक्षशातनं ददर्श देवं नरदेवसंभवः ।<br>पुनः पुनः सूतनिषिद्धचापलं हरन्तमश्वं रथरश्मिसंयतम् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa pūrvataḥ parvatapakṣaśātanaṃ dadarśa devaṃ naradevasaṃbhavaḥ |<br>punaḥ punaḥ sūtaniṣiddhacāpalaṃ harantam aśvaṃ ratharaśmisaṃyatam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The prince (lit. the son of the king) descried, in the east, the cleaver of the wings of mountains (Indra), carrying away the horse, tethered by the traces of his car, with his restiveness repeatedly checked by the charioteer.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शतैस्तमक्ष्णामनिमेषवृत्तिभिर्हरिं विदित्वा हरिभिश्च वाजिभिः ।<br>अवोचदेनं गगनस्पृशा रघुः स्वरेण धीरेण निवर्तयन्निव ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śatais tam akṣṇām animeṣavṛttibhir hariṃ viditvā haribhiś ca vājibhiḥ |<br>avocad enaṃ gaganaspṛśā raghuḥ svareṇa dhīreṇa nivartayann iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Recognizing him to be Indra, by his hundreds of winkless eyes, and also by his green steeds, Raghu addressed him in a deep voice that reached the vaults of heaven, forcing him to turn back, as it were, thereby.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मखांशभाजां प्रथमो मनीषिभिस्त्वमेव देवेन्द्र सदा निगद्यसे ।<br>अजस्रदीक्षाप्रयतस्य मद्गुरोः क्रियाविघाताय कथं प्रवर्तसे ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">makhāṃśabhājāṃ prathamo manīṣibhis tvam eva devendra sadā nigadyase |<br>ajasradīkṣāprayatasya madguroḥ kriyāvighātāya kathaṃ pravartase ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“O lord of gods! you alone are described by sages as the first of those who enjoy shares at sacrifices; how do you then proceed to obstruct the sacrificial rites of my sire, purified for (engaged in) the constant performance of sacrificial vow?</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिलोकनाथेन सदा मखद्विषस्त्वया नियम्या ननु दिव्यचक्षुषा ।<br>स चेत्स्वयं कर्मसु धर्मचारिणां त्वमन्तरायो भवसि च्युतो विधिः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">trilokanāthena sadā makhadviṣas tvayā niyamyā nanu divyacakṣuṣā |<br>sa cet svayaṃ karmasu dharmacāriṇāṃ tvam antarāyo bhavasi cyuto vidhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The enemies of sacrifices ought, indeed, to be always checked (suppressed) by you, the lord of the three worlds, possessed of divine power of vision; but if you yourself stand in the way of the rites undertaken by the righteous, all pious work must be at an end!</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदङ्गमग्र्यं मघवन्महाक्रतोरमुं तुरंगं प्रतिमोक्तुमर्हसि ।<br>पथः श्रुतेर्दर्शयितार ईश्वरा मलीमसामाददते न पद्धतिम् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad aṅgam agryaṃ maghavan mahākrator amuṃ turaṃgaṃ pratimoktum arhasi |<br>pathaḥ śruter darśayitāra īśvarā malīmasām ādadate na paddhatim ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Therefore, O Indra, it behoves you to set free the horse, the most essential part of the great sacrifice; great lords, who lead the paths pointed out by the Vedas, never adopt a sinful course.”</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इति प्रगल्भं रघुणा समीरितं वचो निशम्याधिपतिर्दिवौकसाम् ।<br>निवर्तयामास रथं सविस्मयः प्रचक्रमे च प्रतिवक्तुमुत्तरम् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iti pragalbhaṃ raghuṇā samīritaṃ vaco niśamyādhipatir divaukasām |<br>nivartayām āsa rathaṃ savismayaḥ pracakrame ca prativaktum uttaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On hearing these bold words spoken by Raghu, the lord of the denizens of heaven, astonished, turned back the chariot and began to return a reply.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदात्थ राजन्यकुमार तत्तथा यशस्तु रक्ष्यं परतो यशोधनैः ।<br>जगत्प्रकाशं तदशेषमिज्यया भवद्गुरुर्लङ्घयितुं ममोद्यतः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yad āttha rājanyakumāra tat tathā yaśas tu rakṣyaṃ parato yaśodhanaiḥ |<br>jagatprakāśaṃ tad aśeṣam ijyayā bhavadgurur laṅghayituṃ mamodyataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“O son of a kshatriya, what you say is all true; but those who regard their fame as their wealth must protect it from their enemies; and your father, by his sacrifices, is bent upon eclipsing the same in its entirety of me, so well known in all the worlds.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हरिर्यथैकः पुरुषोत्तमः स्मृतो महेश्वरस्त्र्यम्बक एव नापरः ।<br>तथा विदुर्मां मुनयः शतक्रतुं द्वितीयगामी न हि शब्द एष नः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">harir yathaikaḥ puruṣottamaḥ smṛto maheśvaras tryambaka eva nāparaḥ |<br>tathā vidur māṃ munayaḥ śatakratuṃ dvitīyagāmī na hi śabda eṣa naḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As Hari alone is known by the name of Purushottama, as Tryambaka (the three-eyed god), and none else, is styled Maheśvara, so do the sages know me as Śatakratu. This designation (respectively attached to us three) does not refer (belong) to a second.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतोऽयमश्वः कपिलानुकारिणा पितुस्त्वदीयस्य मयापहारितः ।<br>अलं प्रयत्नेन तवात्र मा निधाः पदं पदव्यां सगरस्य संततेः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ato ’yam aśvaḥ kapilānukāriṇā pitus tvadīyasya mayāpahāritaḥ |<br>alaṃ prayatnena tavātra mā nidhāḥ padaṃ padavyāṃ sagarasya saṃtateḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Therefore has this horse of your father been carried away by me, imitating the sage Kapila; away with (nothing will be gained from) an effort in this matter; set not your foot upon the path pursued by Sagara’s progeny (sons).”</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः प्रहस्यापभयः पुरंदरं पुनर्बभाषे तुरगस्य रक्षिता ।<br>गृहाण शस्त्रं यदि सर्ग एष ते न खल्वनिर्जित्य रघुं कृती भवान् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ prahasyāpabhayaḥ puraṃdaraṃ punar babhāṣe turagasya rakṣitā |<br>gṛhāṇa śastraṃ yadi sarga eṣa te na khalv anirjitya raghuṃ kṛtī bhavān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then the dauntless protector of the sacrificial horse laughed and again addressed Purandara:—“Take up your weapon, if this be your determination; you will never gain your object without conquering Raghu.”</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स एवमुक्त्वा मघवन्तमुन्मुखः करिष्यमाणः सशरम्शरासनम् ।<br>अतिष्ठदालीढविशेषशोभिना वपुःप्रकर्षेण विडम्बितेश्वरः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa evam uktvā maghavantam unmukhaḥ kariṣyamāṇaḥ saśaram śarāsanam |<br>atiṣṭhad ālīḍhaviśeṣaśobhinā vapuḥprakarṣeṇa viḍambiteśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having thus addressed Indra, he, with his face turned upwards, and wishing to fix an arrow on his bow, stood with his majestic form appearing to advantage in the attitude of Ālīdha (the right leg advanced and the left one drawn in), thus imitating the god Śiva.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रघोरवष्टम्भमयेन पत्त्रिणा हृदि क्षतो गोत्रभिदप्यमर्षणः ।<br>नवाम्बुदानीकमुहूर्तलाञ्छने धनुष्यमोघं समधत्त सायकम् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">raghor avaṣṭambhamayena pattriṇā hṛdi kṣato gotrabhid apy amarṣaṇaḥ |<br>navāmbudānīkamuhūrtalāñchane dhanuṣy amoghaṃ samadhatta sāyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The resentful splitter of mountains (Indra) too, struck at heart by Raghu’s shaft consisting of his defiant posture, (or, spirit) placed an arrow, that never failed to hit its mark, on his bow, which shows itself as the momentary signal of the fresh clouds (i.e. the rainbow).</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिलीपसूनोः स बृहद्भुजान्तरं प्रविश्य भीमासुरशोणितोचितः ।<br>पपावनास्वादितपूर्वमाशुगः कुतूहलेनेव मनुष्यशोणितम् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dilīpasūnoḥ sa bṛhad bhujāntaraṃ praviśya bhīmāsuraśoṇitocitaḥ |<br>papāv anāsvāditapūrvam āśugaḥ kutūhaleneva manuṣyaśoṇitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The arrow of Indra, accustomed to drink the blood of terrific demons, entered (penetrated) the broad chest of the son of Dilīpa, and drank, out of curiosity as it were, the blood of a human being, never tasted before.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हरेः कुमारोऽपि कुमारविक्रमः सुरद्विपास्फालनकर्कशाङ्गुलौ ।<br>भुजे शचीपत्त्रविशेषकाङ्किते स्वनामचिह्नं निचखान सायकम् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hareḥ kumāro ’pi kumāravikramaḥ suradvipāsphālanakarkaśāṅgulau |<br>bhuje śacīpattraviśeṣakāṅkite svanāmacihnaṃ nicakhāna sāyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The prince also, with the prowess of Kumāra (Kārttikeya), planted an arrow, marked with his own name, into Indra’s arm, whose fingers were roughened by patting Airāvata (the celestial elephant), and which bore the prints of Śachī’s ornamental paintings.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जहार चान्येन मयूरपत्त्रिणा शरेण शक्रस्य महाशनिध्वजम् ।<br>चुकोप तस्मै स भृशं सुरश्रियः प्रसह्य केशव्यपरोपणादिव ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jahāra cānyena mayūrapattriṇā śareṇa śakrasya mahāśanidhvajam |<br>cukopa tasmai sa bhṛśaṃ suraśriyaḥ prasahya keśavyaparopaṇād iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And with another arrow, having peacock’s feathers attached to it, he struck down Indra’s great thunderbolt-banner; whereupon the god got mightily wroth with him, as if he had forcibly cropped off the hair of the deity presiding over the fortune of the celestials.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोरुपान्तस्थितसिद्धसैनिकं गरुत्मदाशीविषभीमदर्शनैः ।<br>बभूव युद्धं तुमुलं जयैषिणोरधोमुखैरूर्ध्वमुखैश्च पत्त्रिभिः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayor upāntasthitasiddhasainikaṃ garutmadāśīviṣabhīmadarśanaiḥ |<br>babhūva yuddhaṃ tumulaṃ jayaiṣiṇor adhomukhair ūrdhvamukhaiś ca pattribhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A fierce fight then ensued between the two, each intent on overcoming the other, by means of feathered shafts, as frightful as winged snakes, flying upwards and downwards, while the Siddhas on the one side and the soldiers on the other stood by (as silent spectators).</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतिप्रबन्धप्रहितास्त्रवृष्टिभिस्तमाश्रयं दुष्प्रसहस्य तेजसः ।<br>शशाक निर्वापयितुं न वासवः स्वतश्च्युतं वह्निमिवाद्भिरम्बुदः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atiprabandhaprahitāstravṛṣṭibhis tam āśrayaṃ duṣprasahasya tejasaḥ |<br>śaśāka nirvāpayituṃ na vāsavaḥ svataś cyutaṃ vahnim ivādbhir ambudaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even with showers of missiles poured in ceaseless succession Indra was not able to extinguish him, the receptacle of exceedingly unbearable (irresistible) energy (power), as the cloud cannot extinguish by its waters the fire (of lightning) emitted from itself.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः प्रकोष्ठे हरिचन्दनाङ्किते प्रमथ्यमानार्णवधीरनादिनीम् ।<br>रघुः शशाङ्कार्धमुखेन पत्त्रिणा शरासनज्यामलुनाद्विडौजसः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ prakoṣṭhe haricandanāṅkite pramathyamānārṇavadhīranādinīm |<br>raghuḥ śaśāṅkārdhamukhena pattriṇā śarāsanajyām alunād viḍaujasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then Raghu, by means of an arrow with a head shaped like the crescent of the moon, cut off the string of Indra’s bow, roaring deep, like an ocean that is being churned, on his fore-arm, besmeared with the sandal of heaven.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स चापमुत्सृज्य विवृद्धमत्सरः प्रणाशनाय प्रबलस्य विद्विषः ।<br>महीध्रपक्षव्यपरोपणोचितं स्फुरत्प्रभामण्डलमस्त्रमाददे ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa cāpam utsṛjya vivṛddhamatsaraḥ praṇāśanāya prabalasya vidviṣaḥ |<br>mahīdhrapakṣavyaparopaṇocitaṃ sphuratprabhāmaṇḍalam astram ādade ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He, with his jealous anger intensified, threw aside the bow, and with a desire to slay his very powerful adversary, took up the thunderbolt, blazing with a circle of radiance and accustomed to clip off the wings of mountains.</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रघुर्भृशं वक्षसि तेन ताडितः पपात भूमौ सह सैनिकाश्रुभिः ।<br>निमेषमात्रादवधूय तद्व्यथां सहोत्थितः सैनिकहर्षनिस्वनैः ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">raghur bhṛśaṃ vakṣasi tena tāḍitaḥ papāta bhūmau saha sainikāśrubhiḥ |<br>nimeṣamātrād avadhūya tad vyathāṃ sahotthitaḥ sainikaharṣanisvanaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Severely struck on the breast by that weapon, Raghu fell on the ground, along with the tears of his soldiers; shaking off in an instant the pain caused thereby, he rose up, together with their acclamations of joy.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथापि शस्त्रव्यवहारनिष्ठुरे विपक्षभावे चिरमस्य तस्थुषः ।<br>तुतोष वीर्यातिशयेन वृत्रहा पदं हि सर्वत्र गुणैर्निधीयते ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathāpi śastravyavahāraniṣṭhure vipakṣabhāve ciram asya tasthuṣaḥ |<br>tutoṣa vīryātiśayena vṛtrahā padaṃ hi sarvatra guṇair nidhīyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even then, the slayer of Vritra (Indra) was pleased by the supreme valour of him who had long maintained a hostile position, cruel by the use of arms; for a foot is set (an impression is made) everywhere by merits.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असङ्गमद्रिष्वपि सारवत्तया न मे त्वदन्येन विसोढमायुधम् ।<br>अवेहि मां प्रीतमृते तुरंगमात्किमिच्छसीति स्फुटमाह वासवः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asaṅgam adriṣv api sāravattayā na me tvadanyena visoḍham āyudham |<br>avehi māṃ prītam ṛte turaṃgamāt kim icchasīti sphuṭam āha vāsavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“By none but you, was ever withstood (borne the stroke of) my weapon, unobstructed in its operation, by reason of its inherent strength, even on mountains; know me to be pleased; excepting the horse what else would you have (from me)?”—so said Vāsava to him in clear (unmistakable) terms.</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततो निषङ्गादसमग्रमुद्धृतं सुवर्णपुङ्खद्युतिरञ्जिताङ्गुलिम् ।<br>नरेन्द्रसूनुः प्रतिसंहरन्निषुं प्रियंवदः प्रत्यवदत्सुरेश्वरम् ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tato niṣaṅgād asamagram uddhṛtaṃ suvarṇapuṅkhadyutirañjitāṅgulim |<br>narendrasūnuḥ pratisaṃharann iṣuṃ priyaṃvadaḥ pratyavadat sureśvaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then the son of the lord of kings, putting back an arrow which was not entirely drawn out from the quiver, and which tinged his fingers with the lustre of the gold on its feathered haft, replied (now) speaking sweetly to the lord of gods.</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमोच्यमश्वं यदि मन्यसे प्रभो ततः समाप्ते विधिनैव कर्मणि ।<br>अजस्रदीक्षाप्रयतः स मद्गुरुः क्रतोरशेषेण फलेन युज्यताम् ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amocyam aśvaṃ yadi manyase prabho tataḥ samāpte vidhinaiva karmaṇi |<br>ajasradīkṣāprayataḥ sa madguruḥ krator aśeṣeṇa phalena yujyatām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“If you think, O lord, that the horse is not to be released, then let my sire, purified by the constant performance of sacrifices be endowed with the entire fruit of the sacrifice, as if it had been completed in due form.</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा च वृत्तान्तमिमं सदोगतस्त्रिलोचनैकांशतया दुरासदः ।<br>तवैव संदेशहराद्विशांपतिः शृणोति लोकेश तथा विधीयताम् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā ca vṛttāntam imaṃ sadogatas trilocanaikāṃśatayā durāsadaḥ |<br>tavaiva saṃdeśaharād viśāṃpatiḥ śṛṇoti lokeśa tathā vidhīyatām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, O lord of the worlds, be it so arranged that the lord of the people, seated in the (sacred) chamber and inaccessible, being a part of the three-eyed god, may hear of this incident from your own messenger.”</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथेति कामं प्रतिशुश्रुवान्रघोर्यथागतं मातलिसारथिर्ययौ ।<br>नृपस्य नातिप्रमनाः सदोगृहं सुदक्षिणासूनुरपि न्यवर्तत ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatheti kāmaṃ pratiśuśruvān raghor yathāgataṃ mātalisārathir yayau |<br>nṛpasya nātipramanāḥ sadogṛhaṃ sudakṣiṇāsūnur api nyavartata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having promised to grant the wish of Raghu, with the words ‘so it shall be’, Indra (lit. the god having Mātali for his charioteer) went his way; and the son of Sudakshinā, too, not much pleased at heart, returned to the council-hall of the king.</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तमभ्यनन्दत्प्रथमं प्रबोधितः प्रजेश्वरः शासनहारिणा हरेः ।<br>परामृशन्हर्षजडेन पाणिना तदीयमङ्गं कुलिशव्रणाङ्कितम् ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tam abhyanandat prathamaṃ prabodhitaḥ prajeśvaraḥ śāsanahāriṇā hareḥ |<br>parāmṛśan harṣajaḍena pāṇinā tadīyam aṅgaṃ kuliśavraṇāṅkitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The lord of men, already informed by the messenger of Indra, warmly received him touching his body marked with the wound of the thunderbolt, with a hand benumbed with joy.</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इति क्षितीशो नवतिं नवाधिकां महाक्रतूनां महनीयशासनः ।<br>समारुरुक्षुर्दिवमायुषः क्षये ततान सोपानपरंपरामिव ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iti kṣitīśo navatiṃ navādhikāṃ mahākratūnāṃ mahanīyaśāsanaḥ |<br>samārurukṣur divam āyuṣaḥ kṣaye tatāna sopānaparaṃparām iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus did the lord of the earth, of laudable rule, wishing to ascend heaven, at the close of his life, accomplish nine-and-ninety great sacrifices, as if he constructed a flight of steps.</p></div>
+</div>
+<div class="bv" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथ स विषयव्यावृत्तात्मा यथाविधि सूनवे नृपतिककुदं दत्त्वा यूने सितातपवारणम् ।<br>मुनिवनतरुच्छायां देव्या तया सह शिश्रिये गलितवयसामिक्ष्वाकूणामिदं हि कुलव्रतम् ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atha sa viṣayavyāvṛttātmā yathāvidhi sūnave nṛpatikakudaṃ dattvā yūne sitātapavāraṇam |<br>munivanatarucchāyāṃ devyā tayā saha śiśriye galitavayasām ikṣvākūṇām idaṃ hi kulavratam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And now he, with his mind turned away from the objects of sense, made over in due form to his young son the white umbrella, the emblem of royalty, and betook himself in company with his celebrated queen to the shade of a tree in a forest inhabited by hermits: for this, indeed, was the family vow (practice) of the princes of Ikshvāku’s race, when in the decline of their life.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2.html"><span>Before</span> (2)</a>
+<a rel="next" href="4.html"><span>After</span> (4)</a>
+</nav>
 </article>
 </main>
 </body>

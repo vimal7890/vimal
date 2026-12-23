@@ -1,125 +1,552 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#46502b">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gheraṇḍa Saṃhitā 1 · Indic Library</title>
+<title>Gheraṇḍa Saṃhitā 1: (1) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gheraṇḍa Saṃhitā, Upadeśa 1: 61 verses in Sanskrit and transliteration, with an English translation. It begins: ādīśvarāya praṇanāmi tasmai.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gheraṇḍa Saṃhitā, chapter 1: (1). 61 verses in Sanskrit and transliteration, with an English translation. “I bow to that Lord Primeval who taught in the beginning the science of the Training in Hardiness (Haṭha…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gheranda-samhita/1">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gheraṇḍa Saṃhitā 1 · Indic Library">
-<meta property="og:description" content="Gheraṇḍa Saṃhitā, Upadeśa 1: 61 verses in Sanskrit and transliteration, with an English translation. It begins: ādīśvarāya praṇanāmi tasmai.">
+<meta property="og:title" content="Gheraṇḍa Saṃhitā 1: (1) · Indic Library">
+<meta property="og:description" content="Gheraṇḍa Saṃhitā, chapter 1: (1). 61 verses in Sanskrit and transliteration, with an English translation. “I bow to that Lord Primeval who taught in the beginning the science of the Training in Hardiness (Haṭha…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gheranda-samhita/1">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="index.html">
+<link rel="next" href="2.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gheraṇḍa Saṃhitā</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gheraṇḍa Saṃhitā</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gheraṇḍa Saṃhitā <span class="ref">1</span> <span class="ref-sa" lang="sa">१</span></h1>
-<p class="ch-sub">Upadeśa 1: 61 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gheraṇḍa Saṃhitā" data-sa="घेरण्डसंहिता" data-ref="1">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">उपदेशः १</p>
+<p class="over">Chapter 1</p>
+<h1>(1)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gheranda-samhita">Peter Thomi’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gheranda-samhita">Śrīś Chandra Vasu, 1914–15</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v0"><p class="bv-n"><a href="#v0">opening</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदीश्वराय प्रणनामि तस्मै ।<br>येनोपदिष्टा हठयोगविद्या ।<br>विराजते प्रोन्नतराजयोगम् ।<br>आरोढुमिच्छोरधिरोहिणीव ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādīśvarāya praṇanāmi tasmai |<br>yenopadiṣṭā haṭhayogavidyā |<br>virājate pronnatarājayogam |<br>āroḍhum icchor adhirohiṇīva ||</p></div><div class="bv-en" data-show="en"><p>I bow to that Lord Primeval who taught in the beginning the science of the Training in Hardiness (Haṭha Yoga)—a science that stands out as the first rung on the ladder that leads to the supreme heights of Royal Training (Rāja Yoga).</p></div></div></div>
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">1.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकदा चण्डकापालिर्गत्वा घेरण्डकुट्टिरम् ।<br>प्रणम्य विनयाद्भक्त्या घेरण्डं परिपृच्छ्हति ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekadā caṇḍakāpālir gatvā gheraṇḍakuṭṭiram |<br>praṇamya vinayād bhaktyā gheraṇḍaṃ paripṛcchhati ||</p></div><div class="bv-en" data-show="en"><p>Once Chaṇḍa Kāpāli going to the cottage of Gheraṇḍa saluted him with reverence and devotion.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">1.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">घटस्थयोगं योगेश तत्त्वज्ञानस्य कारणम् ।<br>इदानीं श्रोतुमिच्छामि योगेश्वर वद प्रभो ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ghaṭasthayogaṃ yogeśa tattvajñānasya kāraṇam |<br>idānīṃ śrotum icchāmi yogeśvara vada prabho ||</p></div><div class="bv-en" data-show="en"><p>O Master of Yoga! O best of the Yogins! O Lord! I wish now to learn the Physical Discipline (Yoga), which leads to the knowledge of truth (or Tattva-jñāna).</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">1.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साधु साधु महाबाहो यन्मां त्वं परिपृच्छसि ।<br>कथयामि हि ते तत्त्वं सावधानोऽवधारय ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sādhu sādhu mahābāho yan māṃ tvaṃ paripṛcchasi |<br>kathayāmi hi te tattvaṃ sāvadhāno 'vadhāraya ||</p></div><div class="bv-en" data-show="en"><p>Well asked, indeed, O mighty armed, I shall tell thee, O child, what thou askest me. Attend to it with diligence.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">1.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नास्ति मायासमः पाशो नास्ति योगात्परं बलम् ।<br>न हि ज्ञानात्परो बन्धुर्नाहंकारात्परो रिपुः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsti māyāsamaḥ pāśo nāsti yogāt paraṃ balam |<br>na hi jñānāt paro bandhur nāhaṃkārāt paro ripuḥ ||</p></div><div class="bv-en" data-show="en"><p>There are no fetters like those of Illusion (Māyā), no strength like that which comes from discipline (Yoga), there is no friend higher than knowledge (Jñāna), and no greater enemy than Egoism (Ahaṃkāra).</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">1.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्यासात्कादिवर्णादेर्यथा शास्त्राणि बोधयेत् ।<br>तथा योगं समासाद्य तत्त्वज्ञानं च लभ्यते ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyāsāt kādivarṇāder yathā śāstrāṇi bodhayet |<br>tathā yogaṃ samāsādya tattvajñānaṃ ca labhyate ||</p></div><div class="bv-en" data-show="en"><p>As by learning the alphabets one can, through practice, master all the sciences, so by thoroughly practising first the (physical) training, one acquires the Knowledge of the True.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">1.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुकृतैर्दुष्कृतैः कार्यैर्जायते प्राणिनां घटः ।<br>घटादुत्पद्यते कर्म घटयन्त्रं यथा भ्रमेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukṛtair duṣkṛtaiḥ kāryair jāyate prāṇināṃ ghaṭaḥ |<br>ghaṭād utpadyate karma ghaṭayantraṃ yathā bhramet ||</p></div><div class="bv-en" data-show="en"><p>On account of good and bad deeds, the bodies of all animated beings are produced, and the bodies give rise to works (Karma which leads to rebirth) and thus the circle is continued like that of a Persian Wheel.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">1.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऊर्ध्वाधो भ्रमते यद्वद्घटयन्त्रं गवां वशात् ।<br>तद्वत्कर्मवशाज्जीवो भ्रमते जन्ममृत्युना ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ūrdhvādho bhramate yadvad ghaṭayantraṃ gavāṃ vaśāt |<br>tadvat karmavaśāj jīvo bhramate janmamṛtyunā ||</p></div><div class="bv-en" data-show="en"><p>As the Persian Wheel in drawing water from a well goes up and down, moved by the bullocks (filling and exhausting the buckets again and again), so the soul passes through life and death moved by its Deeds.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">1.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आमकुम्भ इवाम्भःस्थो जीर्यमाणः सदा घटः ।<br>योगानलेन संदह्य घटशुद्धिं समाचरेत् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āmakumbha ivāmbhaḥstho jīryamāṇaḥ sadā ghaṭaḥ |<br>yogānalena saṃdahya ghaṭaśuddhiṃ samācaret ||</p></div><div class="bv-en" data-show="en"><p>Like unto an unbaked earthen pot thrown in water, the body is soon decayed (in this world). Bake it hard in the fire of Training in order to strengthen and purify the body.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">1.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शोधनं दृढता चैव स्थैर्यं धैर्यं च लाघवम् ।<br>प्रत्यक्षं च निर्लिप्तं च घतस्थं सप्तसाधनम् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śodhanaṃ dṛḍhatā caiva sthairyaṃ dhairyaṃ ca lāghavam |<br>pratyakṣaṃ ca nirliptaṃ ca ghatasthaṃ saptasādhanam ||</p></div><div class="bv-en" data-show="en"><p>The seven exercises which appertain to this Training of the body are the following: Purificatory, strengthening, steadying, calming, and those leading to lightness, perception, and isolation.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">1.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षट्कर्मणा शोधनं च आसनेन भवेद्दृढम् ।<br>मुद्रया स्थिरता चैव प्रत्याहारेण धैर्यता ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṭkarmaṇā śodhanaṃ ca āsanena bhaved dṛḍham |<br>mudrayā sthiratā caiva pratyāhāreṇa dhairyatā ||</p></div><div class="bv-en" data-show="en"><p>1st—The purification is acquired by the regular performance of six practices (to be mentioned shortly); 2nd—Āsana or posture gives Dṛḍhatā or strength; 3rd—Mudrā gives Sthiratā or steadiness; 4th—Pratyāhāra gives Dhairyatā or calmness;</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">1.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राणायामाल्लाघवं च ध्यानात्प्रत्यक्षमात्मनि ।<br>समाधिना निर्लिप्तं च मुक्तिरेव न संशयः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāṇāyāmāl lāghavaṃ ca dhyānāt pratyakṣam ātmani |<br>samādhinā nirliptaṃ ca muktir eva na saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>5th—Prāṇāyāma gives lightness or Laghimā; 6th—Dhyāna gives perception (Pratyakṣatva) of Self; and 7th—Samādhi gives isolation (Nirliptatā), which is verily the Freedom.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">1.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धौतिर्वस्तिस्तथा नेतिर्लौलिकी त्राटकं तथा ।<br>कपालभातिश्चैतानि षट्कर्माणि समाचरेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhautir vastis tathā netir laulikī trāṭakaṃ tathā |<br>kapālabhātiś caitāni ṣaṭkarmāṇi samācaret ||</p></div><div class="bv-en" data-show="en"><p>(1) Dhauti; (2) Basti; (3) Neti; (4) Laukikī; (5) Trāṭaka; (6) Kapālabhāti are the Ṣaṭkarmas or six practices, known as Sādhana.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">1.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्तर्धौतिर्दन्तधौतिर्हृद्धौतिर्मूलशोधनम् ।<br>धौत्यश्चतुर्विधा प्रोक्ता घटं कुर्वन्ति निर्मलम् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antardhautir dantadhautir hṛddhautir mūlaśodhanam |<br>dhautyaś caturvidhā proktā ghaṭaṃ kurvanti nirmalam ||</p></div><div class="bv-en" data-show="en"><p>The Dhautis are of four kinds, and they clear away the impurities of the body. They are:—(a) Antardhauti (internal washing); (b) Dantadhauti (cleaning the teeth); (c) Hṛddhauti (cleaning the heart); (d) Mūlaśodhana (cleaning the rectum).</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">1.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वातसारं वारिसारं वह्निसारं बहिष्कृतम् ।<br>घटस्य निर्मलार्थाय ह्यन्तर्धौतिश्चतुर्विधा ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vātasāraṃ vārisāraṃ vahnisāraṃ bahiṣkṛtam |<br>ghaṭasya nirmalārthāya hy antardhautiś caturvidhā ||</p></div><div class="bv-en" data-show="en"><p>Antardhauti is again sub-divided into four parts:—Vātasāra (wind purification), Vārisāra (water purification), Vahnisāra (fire purification), and Bahiṣkṛta.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">1.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकचञ्चूवदास्येन पिबेद्वायुं शनैः शनैः ।<br>चालयेदुदरं पश्चाद्वर्त्मना रेचयेच्छनैः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākacañcūvad āsyena pibed vāyuṃ śanaiḥ śanaiḥ |<br>cālayed udaraṃ paścād vartmanā recayec chanaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Contract the mouth like the beak of a crow and drink air slowly, and filling the stomach slowly with it, move it therein, and then slowly force it out through the lower passage.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">1.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वातसारं परं गोप्यं देहनिर्मलकारकम् ।<br>सर्वरोगक्षयकरं देहानलविवर्धकम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vātasāraṃ paraṃ gopyaṃ dehanirmalakārakam |<br>sarvarogakṣayakaraṃ dehānalavivardhakam ||</p></div><div class="bv-en" data-show="en"><p>The Vātasāra is a very secret process, it causes the purification of the body, it destroys all diseases and increases the gastric fire.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">1.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकण्ठं पूरयेद्वारि वक्त्रेण च पिबेच्छनैः ।<br>चालयेदुदरेणैव चोदराद्रेचयेदधः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākaṇṭhaṃ pūrayed vāri vaktreṇa ca pibec chanaiḥ |<br>cālayed udareṇaiva codarād recayed adhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Fill the mouth with water down to the throat, and then drink it slowly; and then move it through the stomach, forcing it downwards expelling it through the rectum.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">1.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वारिसारं परं गोप्यं देहनिर्मलकारकम् ।<br>साधयेद्यः प्रयत्नेन देवदेहं प्रपद्यते ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vārisāraṃ paraṃ gopyaṃ dehanirmalakārakam |<br>sādhayed yaḥ prayatnena devadehaṃ prapadyate ||</p></div><div class="bv-en" data-show="en"><p>This process should be kept very secret. It purifies the body. And by practising it with care, one gets a luminous or shining body.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">1.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वारिसारं परां धौतिं साधयेद्यः प्रयत्नतः ।<br>मलदेहं शोधयित्वा देवदेहं प्रपद्यते ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vārisāraṃ parāṃ dhautiṃ sādhayed yaḥ prayatnataḥ |<br>maladehaṃ śodhayitvā devadehaṃ prapadyate ||</p></div><div class="bv-en" data-show="en"><p>The Vārisāra is the highest Dhauti. He who practises it with ease, purifies his filthy body and turns it into a shining one.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">1.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभिग्रन्थिं मेरुपृष्ठे शतवारं च कारयेत् ।<br>उदरामयजं त्यक्त्वा जाठराग्निं विवर्धयेत् ।<br>वह्निसारमियं धौतिर्योगिनां योगसिद्धिदा ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhigranthiṃ merupṛṣṭhe śatavāraṃ ca kārayet |<br>udarāmayajaṃ tyaktvā jāṭharāgniṃ vivardhayet |<br>vahnisāram iyaṃ dhautir yogināṃ yogasiddhidā ||</p></div><div class="bv-en" data-show="en"><p>Press in the navel knot or intestines towards the spine for one hundred times. This is Agnisāra or fire process. This gives success in the practice of Yoga, it cures all the diseases of the stomach (gastric juice) and increases the internal fire.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">1.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एषा धौतिः परा गोप्या न प्रकाश्या कदाचन ।<br>केवलं धौतिमात्रेण देवदेहो भवेद्ध्रुवम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eṣā dhautiḥ parā gopyā na prakāśyā kadācana |<br>kevalaṃ dhautimātreṇa devadeho bhaved dhruvam ||</p></div><div class="bv-en" data-show="en"><p>This form of Dhauti should be kept very secret, and it is hardly to be attained even by the gods. By this Dhauti alone one certainly gets a luminous body.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">1.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकीमुद्रां साधयित्वा पूरयेदुदरं महत् ।<br>धारयेदर्धयामं तु चालयेदधवर्त्मना ।<br>एषा धौतिः परा गोप्या न प्रकाश्या कदाचन ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākīmudrāṃ sādhayitvā pūrayed udaraṃ mahat |<br>dhārayed ardhayāmaṃ tu cālayed adhavartmanā |<br>eṣā dhautiḥ parā gopyā na prakāśyā kadācana ||</p></div><div class="bv-en" data-show="en"><p>By Kākachañcu or crow-bill Mudrā fill the stomach with air, hold it there for one hour and a half, and then force it down towards the intestines. This Dhauti must be kept a great secret, and must not be revealed to anybody.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">1.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभिमग्नजले स्थित्वा शक्तिनाडीं विमर्जयेत् ।<br>काराभ्यां क्षालयेन्नाडीं यावन्मलविसर्जनम् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhimagnajale sthitvā śaktināḍīṃ vimarjayet |<br>kārābhyāṃ kṣālayen nāḍīṃ yāvan malavisarjanam ||</p></div><div class="bv-en" data-show="en"><p>Then standing in navel-deep water, draw out the Śaktināḍī (long intestines), wash the Nāḍī with hand, and so long as its filth is not all washed away, wash it with care, and then draw it in again into the abdomen.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">1.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावत्प्रक्षाल्य नाडीं च उदरे वेशयेत्पुनः ।<br>इदं प्रक्षालनं गोप्यं देवानामपि दुर्लभम् ।<br>केवलं धौतिमात्रेण देवदेहो भवेद्ध्रुवम् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvat prakṣālya nāḍīṃ ca udare veśayet punaḥ |<br>idaṃ prakṣālanaṃ gopyaṃ devānām api durlabham |<br>kevalaṃ dhautimātreṇa devadeho bhaved dhruvam ||</p></div><div class="bv-en" data-show="en"><p>This process should be kept secret. It is not easily to be attained even by the gods. Simply by this Dhauti one gets Deva-deha (Godlike body).</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">1.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यामार्धधारणाशक्तिं यावन्न साधयेन्नरः ।<br>बहिष्कृतं महाधौती तावन्नैव तु जायते ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yām ārdhadhāraṇāśaktiṃ yāvan na sādhayen naraḥ |<br>bahiṣkṛtaṃ mahādhautī tāvan naiva tu jāyate ||</p></div><div class="bv-en" data-show="en"><p>As long as a person has not the power of retaining the breath for an hour and a half (or retaining wind in the stomach for that period), so long he cannot achieve this grand Dhauti or purification, known as Bahiṣkṛta-dhauti.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">1.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दन्तमूलं जिह्वामूलं रन्ध्रं च कर्णयुग्मयोः ।<br>कपालरन्ध्रं पञ्चेति दन्तधौतिर्विधीयते ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dantamūlaṃ jihvāmūlaṃ randhraṃ ca karṇayugmayoḥ |<br>kapālarandhraṃ pañceti dantadhautirvidhīyate ||</p></div><div class="bv-en" data-show="en"><p>Danta-Dhauti is of five kinds: purification of the teeth, of the root of the tongue, of the two holes of the ear, and of the frontal-sinuses.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">1.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">खदिरेण रसेनाथ मृत्तिकया च शुद्धया ।<br>मार्जयेद्दन्तमूलं च यावत्किल्बिषमाहरेत् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">khadireṇa rasenātha mṛttikayā ca śuddhayā |<br>mārjayed dantamūlaṃ ca yāvat kilbiṣam āharet ||</p></div><div class="bv-en" data-show="en"><p>Rub the teeth with catechu-powder or with pure earth, so long as dental impurities are not removed.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">1.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दन्तमूलं परा धौतिर्योगिनां योगसाधने ।<br>नित्यं कुर्यात्प्रभाते च दन्तरक्षाय योगवित् ।<br>दन्तमूलं धारणादिकार्येषु योगिनां यतः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dantamūlaṃ parā dhautir yogināṃ yogasādhane |<br>nityaṃ kuryāt prabhāte ca dantarakṣāya yogavit |<br>dantamūlaṃ dhāraṇādikāryeṣu yogināṃ yataḥ ||</p></div><div class="bv-en" data-show="en"><p>This teeth-washing is a great Dhauti and an important process in the practice of Yoga for the Yogis. It should be done daily in the morning by the Yogis, in order to preserve the teeth. In purification this is approved of by the Yogis.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">1.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथातः संप्रवक्ष्यामि जिह्वाशोधनकारणम् ।<br>जरामरणरोगादीन्नाशयेद्दीर्घलम्बिका ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athātaḥ saṃpravakṣyāmi jihvāśodhanakāraṇam |<br>jarāmaraṇarogādīn nāśayed dīrghalambikā ||</p></div><div class="bv-en" data-show="en"><p>I shall now tell you the method of cleansing the tongue. The elongation of the tongue destroys old age, death and disease.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">1.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तर्जनीमध्यमानामा अङ्गुलित्रययोगतः ।<br>वेशयेद्गलमध्ये तु मार्जयेल्लम्बिकामलम् ।<br>शनैः शनैर्मार्जयित्वा कफदोषं निवारयेत् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tarjanīmadhyamānāmā aṅgulitrayayogataḥ |<br>veśayed galamadhye tu mārjayel lambikāmalam |<br>śanaiḥ śanair mārjayitvā kaphadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>Join together the three fingers known as the index, the middle and the ring finger, put them into the throat, and rub well and clean the root of the tongue, and by washing it again throw out the phlegm.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">1.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मार्जयेन्नवनीतेन दोहयेच्च पुनः पुनः ।<br>तदग्रं लौहयन्त्रेण कर्षयित्वा पुनः पुनः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mārjayen navanītena dohayec ca punaḥ punaḥ |<br>tadagraṃ lauhayantreṇa karṣayitvā punaḥ punaḥ ||</p></div><div class="bv-en" data-show="en"><p>Having thus washed it, rub it with butter, and milk it again and again; then by holding the tip of the tongue with an iron instrument pull it out slowly and slowly.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">1.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यं कुर्यात्प्रयत्नेन रवेरुदयकेऽस्तके ।<br>एवं कृते तु नित्ये च लम्बिका दीर्घतां गता ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaṃ kuryāt prayatnena raver udayake 'stake |<br>evaṃ kṛte tu nitye ca lambikā dīrghatāṃ gatā ||</p></div><div class="bv-en" data-show="en"><p>Do this daily with diligence before the rising and setting sun. By so doing the tongue becomes elongated.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">1.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तर्जन्यङ्गुल्यग्रयोगान्मार्जयेत्कर्णरन्ध्रयोः ।<br>नित्यमभ्यासयोगेन नादान्तरं प्रकाशनम् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tarjanyaṅgulyagrayogān mārjayet karṇarandhrayoḥ |<br>nityam abhyāsayogena nādāntaraṃ prakāśanam ||</p></div><div class="bv-en" data-show="en"><p>Clean the two holes of the ears by the index and the ring fingers. By practising it daily, the mystical sounds are heard.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">1.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वृद्धाङ्गुष्ठेन दक्षेण मर्दयेद्भालरन्ध्रकम् ।<br>एवमभ्यासयोगेन कफदोषं निवारयेत् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vṛddhāṅguṣṭhena dakṣeṇa mardayed bhālarandhrakam |<br>evam abhyāsayogena kaphadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>Rub with the thumb of the right hand the depression in the forehead near the bridge of the nose. By the practice of this Yoga, diseases arising from derangements of phlegmatic humours are cured.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">1.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाडी निर्मलतां याति दिव्यदृष्टिः प्रजायते ।<br>निद्रान्ते भोजनान्ते च दिवान्ते च दिने दिने ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāḍī nirmalatāṃ yāti divyadṛṣṭiḥ prajāyate |<br>nidrānte bhojanānte ca divānte ca dine dine ||</p></div><div class="bv-en" data-show="en"><p>The vessels become purified and clairvoyance is induced. This should be practised daily after awakening from sleep, after meals, and in the evening.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">1.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हृद्धौतिं त्रिविधां कुर्याद्दण्डवमनवाससा ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hṛddhautiṃ trividhāṃ kuryād daṇḍavamanavāsasā ||</p></div><div class="bv-en" data-show="en"><p>Hṛd-Dhauti, or purification of heart (or rather throat) is of three kinds, viz., by Daṇḍa (a stick), Vamana (vomiting), and by Vastra (cloth).</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">1.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रम्भादण्डं हरिद्दण्डं वेत्रदण्डं तथैव च ।<br>हृन्मध्ये चालयित्वा तु पुनः प्रत्याहरेच्छनैः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rambhādaṇḍaṃ hariddaṇḍaṃ vetradaṇḍaṃ tathaiva ca |<br>hṛnmadhye cālayitvā tu punaḥ pratyāharec chanaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Take either a plantain stalk or a stalk of turmeric (Haridrā) or a stalk of cane, and thrust it slowly into the œsophagus and then draw it out slowly.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">1.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कफपित्तं तथा क्लेदं रेचयेदूर्ध्ववर्त्मना ।<br>दण्डधौतिविधानेन हृद्रोगं नाशयेद्ध्रुवम् ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kaphapittaṃ tathā kledaṃ recayed ūrdhvavartmanā |<br>daṇḍadhautividhānena hṛdrogaṃ nāśayed dhruvam ||</p></div><div class="bv-en" data-show="en"><p>By this process all the phlegm, bile and other impurities are expelled out of the mouth. By this Daṇḍa-Dhauti every kind of heart-disease is surely cured.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">1.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोजनान्ते पिबेद्वारि आकर्णपूरितं सुधीः ।<br>ऊर्ध्वदृष्टिं क्षणं कृत्वा तज्जलं वमयेत्पुनः ।<br>नित्यमभ्यासयोगेन कफपित्तं निवारयेत् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhojanānte pibed vāri ākarṇapūritaṃ sudhīḥ |<br>ūrdhvadṛṣṭiṃ kṣaṇaṃ kṛtvā taj jalaṃ vamayet punaḥ |<br>nityam abhyāsayogena kaphapittaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>After meal, let the wise practitioner drink water full up to the throat, then looking for a short while upwards, let him vomit it out again. By daily practising this Yoga, disorders of phlegm and bile are cured.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">1.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकोनविंशतिः हस्तः पञ्चविंशति वै तथा ।<br>चतुरङ्गुलविस्तारं सूक्ष्मवस्त्रं शनैर्ग्रसेत् ।<br>पुनः प्रत्याहरेदेतत्प्रोच्यते धौतिकर्मकम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekonaviṃśatiḥ hastaḥ pañcaviṃśati vai tathā |<br>caturaṅgulavistāraṃ sūkṣmavastraṃ śanair graset |<br>punaḥ pratyāhared etat procyate dhautikarmakam ||</p></div><div class="bv-en" data-show="en"><p>Let him swallow slowly a thin cloth, four fingers wide, then let him draw it out again. This is called Vastra-Dhauti.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">1.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुल्मज्वरप्लीहाकुष्ठकफपित्तं विनश्यति ।<br>आरोग्यं बलपुष्टिश्च भवेत्तस्य दिने दिने ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gulmajvaraplīhākuṣṭhakaphapittaṃ vinaśyati |<br>ārogyaṃ balapuṣṭiś ca bhavet tasya dine dine ||</p></div><div class="bv-en" data-show="en"><p>This cures Gulma or abdominal diseases, fever, enlarged spleen, leprosy, and other skin diseases and disorders of phlegm and bile, and day by day the practitioner gets health, strength, and cheerfulness.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">1.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपानक्रूरता तावद्यावन्मूलं न शोधयेत् ।<br>तस्मात्सर्वप्रयत्नेन मूलशोधनमाचरेत् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apānakrūratā tāvad yāvanmūlaṃ na śodhayet |<br>tasmāt sarvaprayatnena mūlaśodhanam ācaret ||</p></div><div class="bv-en" data-show="en"><p>The Apāna-vāyu does not flow freely so long as the rectum is not purified. Therefore with the greatest care let him practise this purification of the large intestines.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">1.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पीतमूलस्य दण्डेन मध्यमाङ्गुलिनापि वा ।<br>यत्नेन क्षालयेद्गुह्यं वारिणा च पुनः पुनः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pītamūlasya daṇḍena madhyamāṅgulināpi vā |<br>yatnena kṣālayed guhyaṃ vāriṇā ca punaḥ punaḥ ||</p></div><div class="bv-en" data-show="en"><p>By the stalk of the root of Haridrā (turmeric) or the middle finger, the rectum should be carefully cleansed with water over and over again.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">1.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वारयेत्कोष्ठकाठिन्यमामाजीर्णं निवारयेत् ।<br>कारणं कान्तिपुष्ट्योश्च दीपनं वह्निमण्डलम् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vārayet koṣṭhakāṭhinyam āmājīrṇaṃ nivārayet |<br>kāraṇaṃ kāntipuṣṭyoś ca dīpanaṃ vahnimaṇḍalam ||</p></div><div class="bv-en" data-show="en"><p>This destroys constipation, indigestion, and dyspepsia, and increases the beauty and vigour of the body and enkindles the sphere of the fire (i.e., the gastric juice).</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">1.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जलवस्तिः शुष्कवस्तिर्वस्ती च द्विविधौ स्मृतौ ।<br>जलवस्तिं जले कुर्याच्छुष्कवस्तिं क्षितौ सदा ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jalavastiḥ śuṣkavastir vastī ca dvividhau smṛtau |<br>jalavastiṃ jale kuryāc chuṣkavastiṃ kṣitau sadā ||</p></div><div class="bv-en" data-show="en"><p>The Bastis are described of two kinds, viz.: Jala Basti (or water Basti) and Sūkṣma Basti (or dry Basti). Water Basti is done in water and dry Basti always on land.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">1.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभिमग्नजले पायुन्यस्तनालोत्कटासनः ।<br>आकुञ्चनं प्रकाशं च जलवस्तिं समाचरेत् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhimagnajale pāyunyastanālotkaṭāsanaḥ |<br>ākuñcanaṃ prakāśaṃ ca jalavastiṃ samācaret ||</p></div><div class="bv-en" data-show="en"><p>Entering water up to the navel and assuming the posture called Utkaṭāsana, let him contract and dilate the sphincter-muscle of the anus. This is called Jala-Basti.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">1.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रमेहं च गुदावर्तं क्रूरवायुं निवारयेत् ।<br>भवेत्स्वच्छन्ददेहश्च कामदेवसमो भवेत् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pramehaṃ ca gudāvartaṃ krūravāyuṃ nivārayet |<br>bhavet svacchandadehaś ca kāmadevasamo bhavet ||</p></div><div class="bv-en" data-show="en"><p>This cures Prameha (urinary disorders), udāvarta (disorders of digestion) and Krūravāyu (disorders of the wind). The body becomes free from all diseases and becomes as beautiful as that of the god Cupid.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">1.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वस्तिं पश्चिमतानेन चालयित्वा शनैः शनैः ।<br>अश्विनीमुद्रया पायुमाकुञ्चयेत्प्रकाशयेत् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vastiṃ paścimatānena cālayitvā śanaiḥ śanaiḥ |<br>aśvinīmudrayā pāyum ākuñcayet prakāśayet ||</p></div><div class="bv-en" data-show="en"><p>Assuming the posture called Paścimottāna, let him move the intestines slowly downwards, then contract and dilate the sphincter-muscle of the anus with Aśvinī-Mudrā.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">1.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमभ्यासयोगेन कोष्ठदोषो न विद्यते ।<br>विवर्धयेज्जाठराग्निमामवातं विनाशयेत् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam abhyāsayogena koṣṭhadoṣo na vidyate |<br>vivardhayej jāṭharāgnim āmavātaṃ vināśayet ||</p></div><div class="bv-en" data-show="en"><p>By this practice of Yoga, constipation never occurs, and it increases gastric fire and cures flatulence.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">1.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वितस्तिमानं सूक्ष्मसूत्रं नासानाले प्रवेशयेत् ।<br>मुखान्निर्गमयेत्पश्चात्प्रोच्यते नेतिकर्मकम् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vitastimānaṃ sūkṣmasūtraṃ nāsānāle praveśayet |<br>mukhān nirgamayet paścāt procyate netikarmakam ||</p></div><div class="bv-en" data-show="en"><p>Take a thin thread, measuring half a cubit, and insert it into the nostrils, and passing it through, pull it out by the mouth. This is called Neti-Kriyā.</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">1.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साधनान्नेतिकर्मापि खेचरीसिद्धिमाप्नुयात् ।<br>कफदोषा विनश्यन्ति दिव्यदृष्टिः प्रजायते ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sādhanān netikarmāpi khecarīsiddhim āpnuyāt |<br>kaphadoṣā vinaśyanti divyadṛṣṭiḥ prajāyate ||</p></div><div class="bv-en" data-show="en"><p>By practising the Neti-Kriyā, one obtains Khecarī Siddhi. It destroys the disorders of phlegm and produces clairvoyance or clear sight.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">1.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमन्दवेगं तुन्दं च भ्रामयेदुभपार्श्वयोः ।<br>सर्वरोगान्निहन्तीह देहानलविवर्धनम् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amandavegaṃ tundaṃ ca bhrāmayed ubhapārśvayoḥ |<br>sarvarogān nihantīha dehānalavivardhanam ||</p></div><div class="bv-en" data-show="en"><p>With great force move the stomach and intestines from one side to the other. This is called Laukikī-Yoga. This destroys all diseases and increases the bodily fire.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">1.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निमेषोन्मेषकं त्यक्त्वा सूक्ष्मलक्ष्यं निरीक्षयेत् ।<br>यावदश्रू निपतते त्राटकं प्रोच्यते बुधैः ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nimeṣonmeṣakaṃ tyaktvā sūkṣmalakṣyaṃ nirīkṣayet |<br>yāvad aśrū nipatate trāṭakaṃ procyate budhaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Gaze steadily without winking at any small object, until tears begin to flow. This is called Trāṭaka by the wise.</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">1.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमभ्यासयोगेन शांभवी जायते ध्रुवम् ।<br>न जायते नेत्ररोगः दिव्यदृष्टिप्रदायकम् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam abhyāsayogena śāṃbhavī jāyate dhruvam |<br>na jāyate netrarogaḥ divyadṛṣṭipradāyakam ||</p></div><div class="bv-en" data-show="en"><p>By practising this Yoga, Śāmbhavī Siddhis are obtained; and certainly all diseases of the eye are destroyed and clairvoyance is induced.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">1.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वामक्रमेण व्युत्क्रमेण शीत्क्रमेण विशेषतः ।<br>भालभातिं त्रिधा कुर्यात्कफदोषं निवारयेत् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vāmakrameṇa vyutkrameṇa śītkrameṇa viśeṣataḥ |<br>bhālabhātiṃ tridhā kuryāt kaphadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>The Kapālabhāti is of three kinds: Vāma-krama, Vyut-krama, and Śīt-krama. They destroy disorders of phlegm.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">1.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इडया पूरयेद्वायुं रेचयेत्पिङ्गला पुनः ।<br>पिङ्गलया पूरयित्वा पुनश्चन्द्रेण रेचयेत् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iḍayā pūrayed vāyuṃ recayet piṅgalā punaḥ |<br>piṅgalayā pūrayitvā punaś candreṇa recayet ||</p></div><div class="bv-en" data-show="en"><p>Draw the wind through the left nostril and expel it through the right, and draw it again through the right and expel it through the left.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">1.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूरकं रेचकं कृत्वा वेगेन न तु चालयेत् ।<br>एवमभ्यासयोगेन कफदोषं निवारयेत् ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrakaṃ recakaṃ kṛtvā vegena na tu cālayet |<br>evam abhyāsayogena kaphadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>This inspiration and expiration must be done without any force. This practice destroys disorders of phlegm.</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">1.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नासाभ्यां जलमाकृष्य पुनर्वक्त्रेण रेचयेत् ।<br>पायं पायं प्रकुर्वंश्चेच्छ्लेष्मदोषं निवारयेत् ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsābhyāṃ jalam ākṛṣya punar vaktreṇa recayet |<br>pāyaṃ pāyaṃ prakurvaṃś cec chleṣmadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>Draw the water through the two nostrils and expel it through the mouth slowly and slowly. This is called Vyut-krama which destroys disorders of phlegm.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">1.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शीत्कृत्य पीत्वा वक्त्रेण नासानलैर्विरेचयेत् ।<br>एवमभ्यासयोगेन कामदेवसमो भवेत् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śītkṛtya pītvā vaktreṇa nāsānalair virecayet |<br>evam abhyāsayogena kāmadevasamo bhavet ||</p></div><div class="bv-en" data-show="en"><p>Suck water through the mouth and expel it through the nostrils. By this practice of Yoga one becomes like the god Cupid.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">1.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न जायते वार्द्धकं च ज्वरो नैव प्रजायते ।<br>भवेत्स्वच्छन्ददेहश्च कफदोषं निवारयेत् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na jāyate vārddhakaṃ ca jvaro naiva prajāyate |<br>bhavet svacchandadehaś ca kaphadoṣaṃ nivārayet ||</p></div><div class="bv-en" data-show="en"><p>Old age never comes to him and decrepitude never disfigures him. The body becomes healthy, elastic, and disorders of phlegm are destroyed.</p></div></div></div>
+<div class="bv" id="v0">
+<p class="bv-n"><a href="#v0">Opening</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदीश्वराय प्रणनामि तस्मै ।<br>येनोपदिष्टा हठयोगविद्या ।<br>विराजते प्रोन्नतराजयोगम् ।<br>आरोढुमिच्छोरधिरोहिणीव ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādīśvarāya praṇanāmi tasmai |<br>yenopadiṣṭā haṭhayogavidyā |<br>virājate pronnatarājayogam |<br>āroḍhum icchor adhirohiṇīva ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><span></span><a class="next" rel="next" href="2.html">2 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gheraNDasaMhitA.xml">GRETIL</a>, data entry by Peter Thomi, from Peter Thomi’s edition (Wichtrach, 1993); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gheranda-samhita">About this text</a>.</p>
-<p class="lic">English by Śrīś Chandra Vasu, from <a href="https://archive.org/details/india.history.resource.88861">The Gheranda Samhita (Sacred Books of the Hindus 15, Allahabad, 1914–15)</a>; in the public domain. <a href="../../attributions.html#text-gheranda-samhita">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>I bow to that Lord Primeval who taught in the beginning the science of the Training in Hardiness (Haṭha Yoga)—a science that stands out as the first rung on the ladder that leads to the supreme heights of Royal Training (Rāja Yoga).</p></div>
+</div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकदा चण्डकापालिर्गत्वा घेरण्डकुट्टिरम् ।<br>प्रणम्य विनयाद्भक्त्या घेरण्डं परिपृच्छ्हति ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekadā caṇḍakāpālir gatvā gheraṇḍakuṭṭiram |<br>praṇamya vinayād bhaktyā gheraṇḍaṃ paripṛcchhati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Once Chaṇḍa Kāpāli going to the cottage of Gheraṇḍa saluted him with reverence and devotion.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">घटस्थयोगं योगेश तत्त्वज्ञानस्य कारणम् ।<br>इदानीं श्रोतुमिच्छामि योगेश्वर वद प्रभो ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ghaṭasthayogaṃ yogeśa tattvajñānasya kāraṇam |<br>idānīṃ śrotum icchāmi yogeśvara vada prabho ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O Master of Yoga! O best of the Yogins! O Lord! I wish now to learn the Physical Discipline (Yoga), which leads to the knowledge of truth (or Tattva-jñāna).</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साधु साधु महाबाहो यन्मां त्वं परिपृच्छसि ।<br>कथयामि हि ते तत्त्वं सावधानोऽवधारय ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sādhu sādhu mahābāho yan māṃ tvaṃ paripṛcchasi |<br>kathayāmi hi te tattvaṃ sāvadhāno ’vadhāraya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Well asked, indeed, O mighty armed, I shall tell thee, O child, what thou askest me. Attend to it with diligence.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नास्ति मायासमः पाशो नास्ति योगात्परं बलम् ।<br>न हि ज्ञानात्परो बन्धुर्नाहंकारात्परो रिपुः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsti māyāsamaḥ pāśo nāsti yogāt paraṃ balam |<br>na hi jñānāt paro bandhur nāhaṃkārāt paro ripuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There are no fetters like those of Illusion (Māyā), no strength like that which comes from discipline (Yoga), there is no friend higher than knowledge (Jñāna), and no greater enemy than Egoism (Ahaṃkāra).</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्यासात्कादिवर्णादेर्यथा शास्त्राणि बोधयेत् ।<br>तथा योगं समासाद्य तत्त्वज्ञानं च लभ्यते ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyāsāt kādivarṇāder yathā śāstrāṇi bodhayet |<br>tathā yogaṃ samāsādya tattvajñānaṃ ca labhyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As by learning the alphabets one can, through practice, master all the sciences, so by thoroughly practising first the (physical) training, one acquires the Knowledge of the True.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुकृतैर्दुष्कृतैः कार्यैर्जायते प्राणिनां घटः ।<br>घटादुत्पद्यते कर्म घटयन्त्रं यथा भ्रमेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukṛtair duṣkṛtaiḥ kāryair jāyate prāṇināṃ ghaṭaḥ |<br>ghaṭād utpadyate karma ghaṭayantraṃ yathā bhramet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On account of good and bad deeds, the bodies of all animated beings are produced, and the bodies give rise to works (Karma which leads to rebirth) and thus the circle is continued like that of a Persian Wheel.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऊर्ध्वाधो भ्रमते यद्वद्घटयन्त्रं गवां वशात् ।<br>तद्वत्कर्मवशाज्जीवो भ्रमते जन्ममृत्युना ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ūrdhvādho bhramate yadvad ghaṭayantraṃ gavāṃ vaśāt |<br>tadvat karmavaśāj jīvo bhramate janmamṛtyunā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the Persian Wheel in drawing water from a well goes up and down, moved by the bullocks (filling and exhausting the buckets again and again), so the soul passes through life and death moved by its Deeds.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आमकुम्भ इवाम्भःस्थो जीर्यमाणः सदा घटः ।<br>योगानलेन संदह्य घटशुद्धिं समाचरेत् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āmakumbha ivāmbhaḥstho jīryamāṇaḥ sadā ghaṭaḥ |<br>yogānalena saṃdahya ghaṭaśuddhiṃ samācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Like unto an unbaked earthen pot thrown in water, the body is soon decayed (in this world). Bake it hard in the fire of Training in order to strengthen and purify the body.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शोधनं दृढता चैव स्थैर्यं धैर्यं च लाघवम् ।<br>प्रत्यक्षं च निर्लिप्तं च घतस्थं सप्तसाधनम् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śodhanaṃ dṛḍhatā caiva sthairyaṃ dhairyaṃ ca lāghavam |<br>pratyakṣaṃ ca nirliptaṃ ca ghatasthaṃ saptasādhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seven exercises which appertain to this Training of the body are the following: Purificatory, strengthening, steadying, calming, and those leading to lightness, perception, and isolation.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षट्कर्मणा शोधनं च आसनेन भवेद्दृढम् ।<br>मुद्रया स्थिरता चैव प्रत्याहारेण धैर्यता ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṭkarmaṇā śodhanaṃ ca āsanena bhaved dṛḍham |<br>mudrayā sthiratā caiva pratyāhāreṇa dhairyatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>1st—The purification is acquired by the regular performance of six practices (to be mentioned shortly); 2nd—Āsana or posture gives Dṛḍhatā or strength; 3rd—Mudrā gives Sthiratā or steadiness; 4th—Pratyāhāra gives Dhairyatā or calmness;</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राणायामाल्लाघवं च ध्यानात्प्रत्यक्षमात्मनि ।<br>समाधिना निर्लिप्तं च मुक्तिरेव न संशयः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāṇāyāmāl lāghavaṃ ca dhyānāt pratyakṣam ātmani |<br>samādhinā nirliptaṃ ca muktir eva na saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>5th—Prāṇāyāma gives lightness or Laghimā; 6th—Dhyāna gives perception (Pratyakṣatva) of Self; and 7th—Samādhi gives isolation (Nirliptatā), which is verily the Freedom.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धौतिर्वस्तिस्तथा नेतिर्लौलिकी त्राटकं तथा ।<br>कपालभातिश्चैतानि षट्कर्माणि समाचरेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhautir vastis tathā netir laulikī trāṭakaṃ tathā |<br>kapālabhātiś caitāni ṣaṭkarmāṇi samācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(1) Dhauti; (2) Basti; (3) Neti; (4) Laukikī; (5) Trāṭaka; (6) Kapālabhāti are the Ṣaṭkarmas or six practices, known as Sādhana.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्तर्धौतिर्दन्तधौतिर्हृद्धौतिर्मूलशोधनम् ।<br>धौत्यश्चतुर्विधा प्रोक्ता घटं कुर्वन्ति निर्मलम् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antardhautir dantadhautir hṛddhautir mūlaśodhanam |<br>dhautyaś caturvidhā proktā ghaṭaṃ kurvanti nirmalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Dhautis are of four kinds, and they clear away the impurities of the body. They are:—(a) Antardhauti (internal washing); (b) Dantadhauti (cleaning the teeth); (c) Hṛddhauti (cleaning the heart); (d) Mūlaśodhana (cleaning the rectum).</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वातसारं वारिसारं वह्निसारं बहिष्कृतम् ।<br>घटस्य निर्मलार्थाय ह्यन्तर्धौतिश्चतुर्विधा ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vātasāraṃ vārisāraṃ vahnisāraṃ bahiṣkṛtam |<br>ghaṭasya nirmalārthāya hy antardhautiś caturvidhā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Antardhauti is again sub-divided into four parts:—Vātasāra (wind purification), Vārisāra (water purification), Vahnisāra (fire purification), and Bahiṣkṛta.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकचञ्चूवदास्येन पिबेद्वायुं शनैः शनैः ।<br>चालयेदुदरं पश्चाद्वर्त्मना रेचयेच्छनैः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākacañcūvad āsyena pibed vāyuṃ śanaiḥ śanaiḥ |<br>cālayed udaraṃ paścād vartmanā recayec chanaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contract the mouth like the beak of a crow and drink air slowly, and filling the stomach slowly with it, move it therein, and then slowly force it out through the lower passage.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वातसारं परं गोप्यं देहनिर्मलकारकम् ।<br>सर्वरोगक्षयकरं देहानलविवर्धकम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vātasāraṃ paraṃ gopyaṃ dehanirmalakārakam |<br>sarvarogakṣayakaraṃ dehānalavivardhakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Vātasāra is a very secret process, it causes the purification of the body, it destroys all diseases and increases the gastric fire.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकण्ठं पूरयेद्वारि वक्त्रेण च पिबेच्छनैः ।<br>चालयेदुदरेणैव चोदराद्रेचयेदधः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākaṇṭhaṃ pūrayed vāri vaktreṇa ca pibec chanaiḥ |<br>cālayed udareṇaiva codarād recayed adhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fill the mouth with water down to the throat, and then drink it slowly; and then move it through the stomach, forcing it downwards expelling it through the rectum.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वारिसारं परं गोप्यं देहनिर्मलकारकम् ।<br>साधयेद्यः प्रयत्नेन देवदेहं प्रपद्यते ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vārisāraṃ paraṃ gopyaṃ dehanirmalakārakam |<br>sādhayed yaḥ prayatnena devadehaṃ prapadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This process should be kept very secret. It purifies the body. And by practising it with care, one gets a luminous or shining body.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वारिसारं परां धौतिं साधयेद्यः प्रयत्नतः ।<br>मलदेहं शोधयित्वा देवदेहं प्रपद्यते ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vārisāraṃ parāṃ dhautiṃ sādhayed yaḥ prayatnataḥ |<br>maladehaṃ śodhayitvā devadehaṃ prapadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Vārisāra is the highest Dhauti. He who practises it with ease, purifies his filthy body and turns it into a shining one.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभिग्रन्थिं मेरुपृष्ठे शतवारं च कारयेत् ।<br>उदरामयजं त्यक्त्वा जाठराग्निं विवर्धयेत् ।<br>वह्निसारमियं धौतिर्योगिनां योगसिद्धिदा ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhigranthiṃ merupṛṣṭhe śatavāraṃ ca kārayet |<br>udarāmayajaṃ tyaktvā jāṭharāgniṃ vivardhayet |<br>vahnisāram iyaṃ dhautir yogināṃ yogasiddhidā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Press in the navel knot or intestines towards the spine for one hundred times. This is Agnisāra or fire process. This gives success in the practice of Yoga, it cures all the diseases of the stomach (gastric juice) and increases the internal fire.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एषा धौतिः परा गोप्या न प्रकाश्या कदाचन ।<br>केवलं धौतिमात्रेण देवदेहो भवेद्ध्रुवम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eṣā dhautiḥ parā gopyā na prakāśyā kadācana |<br>kevalaṃ dhautimātreṇa devadeho bhaved dhruvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This form of Dhauti should be kept very secret, and it is hardly to be attained even by the gods. By this Dhauti alone one certainly gets a luminous body.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकीमुद्रां साधयित्वा पूरयेदुदरं महत् ।<br>धारयेदर्धयामं तु चालयेदधवर्त्मना ।<br>एषा धौतिः परा गोप्या न प्रकाश्या कदाचन ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākīmudrāṃ sādhayitvā pūrayed udaraṃ mahat |<br>dhārayed ardhayāmaṃ tu cālayed adhavartmanā |<br>eṣā dhautiḥ parā gopyā na prakāśyā kadācana ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By Kākachañcu or crow-bill Mudrā fill the stomach with air, hold it there for one hour and a half, and then force it down towards the intestines. This Dhauti must be kept a great secret, and must not be revealed to anybody.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभिमग्नजले स्थित्वा शक्तिनाडीं विमर्जयेत् ।<br>काराभ्यां क्षालयेन्नाडीं यावन्मलविसर्जनम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhimagnajale sthitvā śaktināḍīṃ vimarjayet |<br>kārābhyāṃ kṣālayen nāḍīṃ yāvan malavisarjanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then standing in navel-deep water, draw out the Śaktināḍī (long intestines), wash the Nāḍī with hand, and so long as its filth is not all washed away, wash it with care, and then draw it in again into the abdomen.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावत्प्रक्षाल्य नाडीं च उदरे वेशयेत्पुनः ।<br>इदं प्रक्षालनं गोप्यं देवानामपि दुर्लभम् ।<br>केवलं धौतिमात्रेण देवदेहो भवेद्ध्रुवम् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvat prakṣālya nāḍīṃ ca udare veśayet punaḥ |<br>idaṃ prakṣālanaṃ gopyaṃ devānām api durlabham |<br>kevalaṃ dhautimātreṇa devadeho bhaved dhruvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This process should be kept secret. It is not easily to be attained even by the gods. Simply by this Dhauti one gets Deva-deha (Godlike body).</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यामार्धधारणाशक्तिं यावन्न साधयेन्नरः ।<br>बहिष्कृतं महाधौती तावन्नैव तु जायते ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yām ārdhadhāraṇāśaktiṃ yāvan na sādhayen naraḥ |<br>bahiṣkṛtaṃ mahādhautī tāvan naiva tu jāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As long as a person has not the power of retaining the breath for an hour and a half (or retaining wind in the stomach for that period), so long he cannot achieve this grand Dhauti or purification, known as Bahiṣkṛta-dhauti.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दन्तमूलं जिह्वामूलं रन्ध्रं च कर्णयुग्मयोः ।<br>कपालरन्ध्रं पञ्चेति दन्तधौतिर्विधीयते ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dantamūlaṃ jihvāmūlaṃ randhraṃ ca karṇayugmayoḥ |<br>kapālarandhraṃ pañceti dantadhautirvidhīyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Danta-Dhauti is of five kinds: purification of the teeth, of the root of the tongue, of the two holes of the ear, and of the frontal-sinuses.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">खदिरेण रसेनाथ मृत्तिकया च शुद्धया ।<br>मार्जयेद्दन्तमूलं च यावत्किल्बिषमाहरेत् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">khadireṇa rasenātha mṛttikayā ca śuddhayā |<br>mārjayed dantamūlaṃ ca yāvat kilbiṣam āharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Rub the teeth with catechu-powder or with pure earth, so long as dental impurities are not removed.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दन्तमूलं परा धौतिर्योगिनां योगसाधने ।<br>नित्यं कुर्यात्प्रभाते च दन्तरक्षाय योगवित् ।<br>दन्तमूलं धारणादिकार्येषु योगिनां यतः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dantamūlaṃ parā dhautir yogināṃ yogasādhane |<br>nityaṃ kuryāt prabhāte ca dantarakṣāya yogavit |<br>dantamūlaṃ dhāraṇādikāryeṣu yogināṃ yataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This teeth-washing is a great Dhauti and an important process in the practice of Yoga for the Yogis. It should be done daily in the morning by the Yogis, in order to preserve the teeth. In purification this is approved of by the Yogis.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथातः संप्रवक्ष्यामि जिह्वाशोधनकारणम् ।<br>जरामरणरोगादीन्नाशयेद्दीर्घलम्बिका ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athātaḥ saṃpravakṣyāmi jihvāśodhanakāraṇam |<br>jarāmaraṇarogādīn nāśayed dīrghalambikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I shall now tell you the method of cleansing the tongue. The elongation of the tongue destroys old age, death and disease.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तर्जनीमध्यमानामा अङ्गुलित्रययोगतः ।<br>वेशयेद्गलमध्ये तु मार्जयेल्लम्बिकामलम् ।<br>शनैः शनैर्मार्जयित्वा कफदोषं निवारयेत् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tarjanīmadhyamānāmā aṅgulitrayayogataḥ |<br>veśayed galamadhye tu mārjayel lambikāmalam |<br>śanaiḥ śanair mārjayitvā kaphadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Join together the three fingers known as the index, the middle and the ring finger, put them into the throat, and rub well and clean the root of the tongue, and by washing it again throw out the phlegm.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मार्जयेन्नवनीतेन दोहयेच्च पुनः पुनः ।<br>तदग्रं लौहयन्त्रेण कर्षयित्वा पुनः पुनः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mārjayen navanītena dohayec ca punaḥ punaḥ |<br>tadagraṃ lauhayantreṇa karṣayitvā punaḥ punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having thus washed it, rub it with butter, and milk it again and again; then by holding the tip of the tongue with an iron instrument pull it out slowly and slowly.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यं कुर्यात्प्रयत्नेन रवेरुदयकेऽस्तके ।<br>एवं कृते तु नित्ये च लम्बिका दीर्घतां गता ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaṃ kuryāt prayatnena raver udayake ’stake |<br>evaṃ kṛte tu nitye ca lambikā dīrghatāṃ gatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Do this daily with diligence before the rising and setting sun. By so doing the tongue becomes elongated.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तर्जन्यङ्गुल्यग्रयोगान्मार्जयेत्कर्णरन्ध्रयोः ।<br>नित्यमभ्यासयोगेन नादान्तरं प्रकाशनम् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tarjanyaṅgulyagrayogān mārjayet karṇarandhrayoḥ |<br>nityam abhyāsayogena nādāntaraṃ prakāśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Clean the two holes of the ears by the index and the ring fingers. By practising it daily, the mystical sounds are heard.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वृद्धाङ्गुष्ठेन दक्षेण मर्दयेद्भालरन्ध्रकम् ।<br>एवमभ्यासयोगेन कफदोषं निवारयेत् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vṛddhāṅguṣṭhena dakṣeṇa mardayed bhālarandhrakam |<br>evam abhyāsayogena kaphadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Rub with the thumb of the right hand the depression in the forehead near the bridge of the nose. By the practice of this Yoga, diseases arising from derangements of phlegmatic humours are cured.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाडी निर्मलतां याति दिव्यदृष्टिः प्रजायते ।<br>निद्रान्ते भोजनान्ते च दिवान्ते च दिने दिने ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāḍī nirmalatāṃ yāti divyadṛṣṭiḥ prajāyate |<br>nidrānte bhojanānte ca divānte ca dine dine ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The vessels become purified and clairvoyance is induced. This should be practised daily after awakening from sleep, after meals, and in the evening.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हृद्धौतिं त्रिविधां कुर्याद्दण्डवमनवाससा ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hṛddhautiṃ trividhāṃ kuryād daṇḍavamanavāsasā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hṛd-Dhauti, or purification of heart (or rather throat) is of three kinds, viz., by Daṇḍa (a stick), Vamana (vomiting), and by Vastra (cloth).</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रम्भादण्डं हरिद्दण्डं वेत्रदण्डं तथैव च ।<br>हृन्मध्ये चालयित्वा तु पुनः प्रत्याहरेच्छनैः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rambhādaṇḍaṃ hariddaṇḍaṃ vetradaṇḍaṃ tathaiva ca |<br>hṛnmadhye cālayitvā tu punaḥ pratyāharec chanaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take either a plantain stalk or a stalk of turmeric (Haridrā) or a stalk of cane, and thrust it slowly into the œsophagus and then draw it out slowly.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कफपित्तं तथा क्लेदं रेचयेदूर्ध्ववर्त्मना ।<br>दण्डधौतिविधानेन हृद्रोगं नाशयेद्ध्रुवम् ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kaphapittaṃ tathā kledaṃ recayed ūrdhvavartmanā |<br>daṇḍadhautividhānena hṛdrogaṃ nāśayed dhruvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By this process all the phlegm, bile and other impurities are expelled out of the mouth. By this Daṇḍa-Dhauti every kind of heart-disease is surely cured.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोजनान्ते पिबेद्वारि आकर्णपूरितं सुधीः ।<br>ऊर्ध्वदृष्टिं क्षणं कृत्वा तज्जलं वमयेत्पुनः ।<br>नित्यमभ्यासयोगेन कफपित्तं निवारयेत् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhojanānte pibed vāri ākarṇapūritaṃ sudhīḥ |<br>ūrdhvadṛṣṭiṃ kṣaṇaṃ kṛtvā taj jalaṃ vamayet punaḥ |<br>nityam abhyāsayogena kaphapittaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After meal, let the wise practitioner drink water full up to the throat, then looking for a short while upwards, let him vomit it out again. By daily practising this Yoga, disorders of phlegm and bile are cured.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकोनविंशतिः हस्तः पञ्चविंशति वै तथा ।<br>चतुरङ्गुलविस्तारं सूक्ष्मवस्त्रं शनैर्ग्रसेत् ।<br>पुनः प्रत्याहरेदेतत्प्रोच्यते धौतिकर्मकम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekonaviṃśatiḥ hastaḥ pañcaviṃśati vai tathā |<br>caturaṅgulavistāraṃ sūkṣmavastraṃ śanair graset |<br>punaḥ pratyāhared etat procyate dhautikarmakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him swallow slowly a thin cloth, four fingers wide, then let him draw it out again. This is called Vastra-Dhauti.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुल्मज्वरप्लीहाकुष्ठकफपित्तं विनश्यति ।<br>आरोग्यं बलपुष्टिश्च भवेत्तस्य दिने दिने ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gulmajvaraplīhākuṣṭhakaphapittaṃ vinaśyati |<br>ārogyaṃ balapuṣṭiś ca bhavet tasya dine dine ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This cures Gulma or abdominal diseases, fever, enlarged spleen, leprosy, and other skin diseases and disorders of phlegm and bile, and day by day the practitioner gets health, strength, and cheerfulness.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपानक्रूरता तावद्यावन्मूलं न शोधयेत् ।<br>तस्मात्सर्वप्रयत्नेन मूलशोधनमाचरेत् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apānakrūratā tāvad yāvanmūlaṃ na śodhayet |<br>tasmāt sarvaprayatnena mūlaśodhanam ācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Apāna-vāyu does not flow freely so long as the rectum is not purified. Therefore with the greatest care let him practise this purification of the large intestines.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पीतमूलस्य दण्डेन मध्यमाङ्गुलिनापि वा ।<br>यत्नेन क्षालयेद्गुह्यं वारिणा च पुनः पुनः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pītamūlasya daṇḍena madhyamāṅgulināpi vā |<br>yatnena kṣālayed guhyaṃ vāriṇā ca punaḥ punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the stalk of the root of Haridrā (turmeric) or the middle finger, the rectum should be carefully cleansed with water over and over again.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वारयेत्कोष्ठकाठिन्यमामाजीर्णं निवारयेत् ।<br>कारणं कान्तिपुष्ट्योश्च दीपनं वह्निमण्डलम् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vārayet koṣṭhakāṭhinyam āmājīrṇaṃ nivārayet |<br>kāraṇaṃ kāntipuṣṭyoś ca dīpanaṃ vahnimaṇḍalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This destroys constipation, indigestion, and dyspepsia, and increases the beauty and vigour of the body and enkindles the sphere of the fire (i.e., the gastric juice).</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जलवस्तिः शुष्कवस्तिर्वस्ती च द्विविधौ स्मृतौ ।<br>जलवस्तिं जले कुर्याच्छुष्कवस्तिं क्षितौ सदा ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jalavastiḥ śuṣkavastir vastī ca dvividhau smṛtau |<br>jalavastiṃ jale kuryāc chuṣkavastiṃ kṣitau sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Bastis are described of two kinds, viz.: Jala Basti (or water Basti) and Sūkṣma Basti (or dry Basti). Water Basti is done in water and dry Basti always on land.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभिमग्नजले पायुन्यस्तनालोत्कटासनः ।<br>आकुञ्चनं प्रकाशं च जलवस्तिं समाचरेत् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhimagnajale pāyunyastanālotkaṭāsanaḥ |<br>ākuñcanaṃ prakāśaṃ ca jalavastiṃ samācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Entering water up to the navel and assuming the posture called Utkaṭāsana, let him contract and dilate the sphincter-muscle of the anus. This is called Jala-Basti.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रमेहं च गुदावर्तं क्रूरवायुं निवारयेत् ।<br>भवेत्स्वच्छन्ददेहश्च कामदेवसमो भवेत् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pramehaṃ ca gudāvartaṃ krūravāyuṃ nivārayet |<br>bhavet svacchandadehaś ca kāmadevasamo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This cures Prameha (urinary disorders), udāvarta (disorders of digestion) and Krūravāyu (disorders of the wind). The body becomes free from all diseases and becomes as beautiful as that of the god Cupid.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वस्तिं पश्चिमतानेन चालयित्वा शनैः शनैः ।<br>अश्विनीमुद्रया पायुमाकुञ्चयेत्प्रकाशयेत् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vastiṃ paścimatānena cālayitvā śanaiḥ śanaiḥ |<br>aśvinīmudrayā pāyum ākuñcayet prakāśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Assuming the posture called Paścimottāna, let him move the intestines slowly downwards, then contract and dilate the sphincter-muscle of the anus with Aśvinī-Mudrā.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमभ्यासयोगेन कोष्ठदोषो न विद्यते ।<br>विवर्धयेज्जाठराग्निमामवातं विनाशयेत् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam abhyāsayogena koṣṭhadoṣo na vidyate |<br>vivardhayej jāṭharāgnim āmavātaṃ vināśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By this practice of Yoga, constipation never occurs, and it increases gastric fire and cures flatulence.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वितस्तिमानं सूक्ष्मसूत्रं नासानाले प्रवेशयेत् ।<br>मुखान्निर्गमयेत्पश्चात्प्रोच्यते नेतिकर्मकम् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vitastimānaṃ sūkṣmasūtraṃ nāsānāle praveśayet |<br>mukhān nirgamayet paścāt procyate netikarmakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take a thin thread, measuring half a cubit, and insert it into the nostrils, and passing it through, pull it out by the mouth. This is called Neti-Kriyā.</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साधनान्नेतिकर्मापि खेचरीसिद्धिमाप्नुयात् ।<br>कफदोषा विनश्यन्ति दिव्यदृष्टिः प्रजायते ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sādhanān netikarmāpi khecarīsiddhim āpnuyāt |<br>kaphadoṣā vinaśyanti divyadṛṣṭiḥ prajāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By practising the Neti-Kriyā, one obtains Khecarī Siddhi. It destroys the disorders of phlegm and produces clairvoyance or clear sight.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमन्दवेगं तुन्दं च भ्रामयेदुभपार्श्वयोः ।<br>सर्वरोगान्निहन्तीह देहानलविवर्धनम् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amandavegaṃ tundaṃ ca bhrāmayed ubhapārśvayoḥ |<br>sarvarogān nihantīha dehānalavivardhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With great force move the stomach and intestines from one side to the other. This is called Laukikī-Yoga. This destroys all diseases and increases the bodily fire.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निमेषोन्मेषकं त्यक्त्वा सूक्ष्मलक्ष्यं निरीक्षयेत् ।<br>यावदश्रू निपतते त्राटकं प्रोच्यते बुधैः ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nimeṣonmeṣakaṃ tyaktvā sūkṣmalakṣyaṃ nirīkṣayet |<br>yāvad aśrū nipatate trāṭakaṃ procyate budhaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gaze steadily without winking at any small object, until tears begin to flow. This is called Trāṭaka by the wise.</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमभ्यासयोगेन शांभवी जायते ध्रुवम् ।<br>न जायते नेत्ररोगः दिव्यदृष्टिप्रदायकम् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam abhyāsayogena śāṃbhavī jāyate dhruvam |<br>na jāyate netrarogaḥ divyadṛṣṭipradāyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By practising this Yoga, Śāmbhavī Siddhis are obtained; and certainly all diseases of the eye are destroyed and clairvoyance is induced.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वामक्रमेण व्युत्क्रमेण शीत्क्रमेण विशेषतः ।<br>भालभातिं त्रिधा कुर्यात्कफदोषं निवारयेत् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vāmakrameṇa vyutkrameṇa śītkrameṇa viśeṣataḥ |<br>bhālabhātiṃ tridhā kuryāt kaphadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Kapālabhāti is of three kinds: Vāma-krama, Vyut-krama, and Śīt-krama. They destroy disorders of phlegm.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इडया पूरयेद्वायुं रेचयेत्पिङ्गला पुनः ।<br>पिङ्गलया पूरयित्वा पुनश्चन्द्रेण रेचयेत् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iḍayā pūrayed vāyuṃ recayet piṅgalā punaḥ |<br>piṅgalayā pūrayitvā punaś candreṇa recayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Draw the wind through the left nostril and expel it through the right, and draw it again through the right and expel it through the left.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूरकं रेचकं कृत्वा वेगेन न तु चालयेत् ।<br>एवमभ्यासयोगेन कफदोषं निवारयेत् ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrakaṃ recakaṃ kṛtvā vegena na tu cālayet |<br>evam abhyāsayogena kaphadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This inspiration and expiration must be done without any force. This practice destroys disorders of phlegm.</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नासाभ्यां जलमाकृष्य पुनर्वक्त्रेण रेचयेत् ।<br>पायं पायं प्रकुर्वंश्चेच्छ्लेष्मदोषं निवारयेत् ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsābhyāṃ jalam ākṛṣya punar vaktreṇa recayet |<br>pāyaṃ pāyaṃ prakurvaṃś cec chleṣmadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Draw the water through the two nostrils and expel it through the mouth slowly and slowly. This is called Vyut-krama which destroys disorders of phlegm.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शीत्कृत्य पीत्वा वक्त्रेण नासानलैर्विरेचयेत् ।<br>एवमभ्यासयोगेन कामदेवसमो भवेत् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śītkṛtya pītvā vaktreṇa nāsānalair virecayet |<br>evam abhyāsayogena kāmadevasamo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Suck water through the mouth and expel it through the nostrils. By this practice of Yoga one becomes like the god Cupid.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न जायते वार्द्धकं च ज्वरो नैव प्रजायते ।<br>भवेत्स्वच्छन्ददेहश्च कफदोषं निवारयेत् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na jāyate vārddhakaṃ ca jvaro naiva prajāyate |<br>bhavet svacchandadehaś ca kaphadoṣaṃ nivārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Old age never comes to him and decrepitude never disfigures him. The body becomes healthy, elastic, and disorders of phlegm are destroyed.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="next" href="2.html"><span>After</span> (2)</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,96 +1,321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 3.3 · Indic Library</title>
+<title>Arthaśāstra 3.3: (3.3) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 3, chapter 3: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvādaśavarṣā strī prāptavyavahārā bhavati, ṣoḍaśavarṣaḥ pumān.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 3, chapter 3: (3.3). 32 sūtras in Sanskrit and transliteration, with an English translation. “Women, when twelve years old, attain their majority (prāptavyavahāra) and men when sixteen years old.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/3-3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 3.3 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 3, chapter 3: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvādaśavarṣā strī prāptavyavahārā bhavati, ṣoḍaśavarṣaḥ pumān.">
+<meta property="og:title" content="Arthaśāstra 3.3: (3.3) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 3, chapter 3: (3.3). 32 sūtras in Sanskrit and transliteration, with an English translation. “Women, when twelve years old, attain their majority (prāptavyavahāra) and men when sixteen years old.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/3-3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3-2.html">
+<link rel="next" href="3-4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">3.3</span> <span class="ref-sa" lang="sa">३.३</span></h1>
-<p class="ch-sub">Book 3, chapter 3: 32 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="3.3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ३, अध्यायः ३</p>
+<p class="over">Book 3, chapter 3</p>
+<h1>(3.3)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">3.3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वादशवर्षा स्त्री प्राप्तव्यवहारा भवति, षोडशवर्षः पुमान् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvādaśavarṣā strī prāptavyavahārā bhavati, ṣoḍaśavarṣaḥ pumān ||</p></div><div class="bv-en" data-show="en"><p>Women, when twelve years old, attain their majority (prāptavyavahāra) and men when sixteen years old.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">3.3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वमशुश्रूषायां द्वादशपणः स्त्रिया दण्डः, पुंसो द्विगुणः ।<br>इति शुश्रूषा ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvam aśuśrūṣāyāṃ dvādaśapaṇaḥ striyā daṇḍaḥ, puṃso dviguṇaḥ |<br>iti śuśrūṣā ||</p></div><div class="bv-en" data-show="en"><p>If after attaining their majority, they prove disobedient to lawful authority (aśuśrūṣāyām), women shall be fined 15 paṇas and men, twice the amount.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">3.3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भर्मण्यायामनिर्दिष्टकालायां ग्रासाच्छादनं वाधिकं यथापुरुषपरिवापं सविशेषं दद्यात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bharmaṇyāyām anirdiṣṭakālāyāṃ grāsācchādanaṃ vādhikaṃ yathāpuruṣaparivāpaṃ saviśeṣaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>A woman who has a right to claim maintenance for an unlimited period of time shall be given as much food and clothing (grāsācchādana) as is necessary for her or more than is necessary in proportion to the income of the maintainer (yathā-puruṣaparivāpaṃ vā).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">3.3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निर्दिष्टकालायां तदेव संख्याय बन्धं च दद्यात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirdiṣṭakālāyāṃ tad eva saṃkhyāya bandhaṃ ca dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If the period (for which such things are to be given to her) is limited, then a certain amount of money fixed in proportion to the income of the maintainer shall be given to her;</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">3.3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुल्कस्त्रीधनाधिवेदनिकानामनादाने च ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śulkastrīdhanādhivedanikānām anādāne ca ||</p></div><div class="bv-en" data-show="en"><p>so also if she has not been given her śulka, property, and compensation (due to her for allowing her husband to remarry).</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">3.3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्वशुरकुलप्रविष्टायां विभक्तायां वा नाभियोज्यः पतिः ।<br>इति भर्म ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śvaśurakulapraviṣṭāyāṃ vibhaktāyāṃ vā nābhiyojyaḥ patiḥ |<br>iti bharma ||</p></div><div class="bv-en" data-show="en"><p>If after parting with her husband, she places herself under the protection of any one belonging to her father-in-law’s family (śvaśrakula), or if she begins to live independently, then her husband shall not be sued for (for her maintenance). Thus the determination of maintenance is dealt with.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">3.3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;नष्टे&quot; &quot;विनष्टे&quot; &quot;न्यङ्गे&quot; &quot;अपितृके&quot; &quot;अमातृके&quot; इत्यनिर्देशेन विनयग्राहणम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;naṣṭe&quot; &quot;vinaṣṭe&quot; &quot;nyaṅge&quot; &quot;apitṛke&quot; &quot;amātṛke&quot; ity anirdeśena vinayagrāhaṇam ||</p></div><div class="bv-en" data-show="en"><p>Women of refractive nature shall be taught manners by using such general expressions as ‘Thou, half naked; thou, fully naked; thou, cripple; thou, fatherless; thou, motherless, (nāgne vinagne nyaṅge ‘pitṛke ‘mātṛke vinagne ityanirdeśena vinayagrāhaṇam).</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">3.3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेणुदलरज्जुहस्तानामन्यतमेन वा पृष्ठे त्रिराघातः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">veṇudalarajjuhastānām anyatamena vā pṛṣṭhe trir āghātaḥ ||</p></div><div class="bv-en" data-show="en"><p>Or three beats either with a bamboo-bark or with a rope or with the palm of the hand may be given on her hips.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">3.3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्यातिक्रमे वाग्दण्डपारुष्यदण्डाभ्यामर्धदण्डाः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyātikrame vāgdaṇḍapāruṣyadaṇḍābhyām ardhadaṇḍāḥ ||</p></div><div class="bv-en" data-show="en"><p>Violation of the above rules shall be liable to half the punishment levied for defamation and criminal hurt.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">3.3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेव स्त्रिया भर्तरि प्रसिद्धदोषायाः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad eva striyā bhartari prasiddhadoṣāyāḥ ||</p></div><div class="bv-en" data-show="en"><p>The same kind of punishment shall be meted out to a woman who, moved with jealousy or hatred, shows cruelty to her husband.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">3.3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ईर्ष्यया बाह्यविहारेषु द्वारेष्वत्ययो यथानिर्दिष्टः ।<br>इति पारुष्यम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">īrṣyayā bāhyavihāreṣu dvāreṣv atyayo yathānirdiṣṭaḥ |<br>iti pāruṣyam ||</p></div><div class="bv-en" data-show="en"><p>Punishments for engaging in sports at the door of, or outside her husband’s house shall be as dealt with elsewhere. Thus cruelty to women is dealt with.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">3.3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भर्तारं द्विषती स्त्री सप्तार्तवान्यमण्डयमाना तदानीमेव स्थाप्याभरणं निधाय भर्तारमन्यया सह शयानमनुशयीत ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhartāraṃ dviṣatī strī saptārtavāny amaṇḍayamānā tadānīm eva sthāpyābharaṇaṃ nidhāya bhartāram anyayā saha śayānam anuśayīta ||</p></div><div class="bv-en" data-show="en"><p>A woman, who hates her husband, who has passed the period of seven turns of her menses, and who loves another shall immediately return to her husband both the endowment and jewellery she has received from him, and allow him to lie down with another woman.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">3.3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भिक्षुक्यन्वाधिज्ञातिकुलानामन्यतमे वा भर्ता द्विषन्स्त्रियमेकामनुशयीत ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhikṣukyanvādhijñātikulānām anyatame vā bhartā dviṣan striyam ekām anuśayīta ||</p></div><div class="bv-en" data-show="en"><p>A man, hating his wife, shall allow her to take shelter in the house of a mendicant woman, or of her lawful guardians or of her kinsmen.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">3.3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृष्टलिङ्गे मैथुनापहारे सवर्णापसर्पोपगमे वा मिथ्यावादी द्वादशपणं दद्यात् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭaliṅge maithunāpahāre savarṇāpasarpopagame vā mithyāvādī dvādaśapaṇaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If a man falsely accuses his wife of adultery with one of her or his kinsmen or with a spy—an accusation which can only be proved by eyewitnesses (dṛṣṭiliṅge)—or falsely accuses her of her intention to deprive him of her company, he shall pay a fine of 12 paṇas.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">3.3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमोक्ष्या भर्तुरकामस्य द्विषती भार्या, भार्यायाश्च भर्ता ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amokṣyā bhartur akāmasya dviṣatī bhāryā, bhāryāyāś ca bhartā ||</p></div><div class="bv-en" data-show="en"><p>A woman, hating her husband, can not dissolve her marriage with him against his will. Nor can a man dissolve his marriage with his wife against her will.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">3.3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परस्परंद्वेषान्मोक्षः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parasparaṃdveṣān mokṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>But from mutual enmity, divorce may be obtained (parasparaṃ dveṣān mokṣaḥ).</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">3.3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीविप्रकाराद्वा पुरुषश्चेन्मोक्षमिच्छेद्यथागृहीतमस्यै दद्यात् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīviprakārād vā puruṣaś cen mokṣam icched yathāgṛhītam asyai dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If a man, apprehending danger from his wife desires divorce (mokṣam icchet), he shall return to her whatever she was given (on the occasion of her marriage).</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">3.3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुरुषविप्रकाराद्वा स्त्री चेन्मोक्षमिच्छेन्नास्यै यथागृहीतं दद्यात् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">puruṣaviprakārād vā strī cen mokṣam icchen nāsyai yathāgṛhītaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If a woman, under the apprehension of danger from her husband, desires divorce, she shall forfeit her claim to her property;</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">3.3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अमोक्षो धर्मविवाहानाम् ।<br>इति द्वेषः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">amokṣo dharmavivāhānām |<br>iti dveṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>marriages contracted in accordance with the customs of the first four kinds of marriages cannot be dissolved.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">3.3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धा स्त्री दर्पमद्यक्रीडायां त्रिपणं दण्डं दद्यात् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhā strī darpamadyakrīḍāyāṃ tripaṇaṃ daṇḍaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If a woman engages herself in amorous sports, or drinking in the face of an order to the contrary, she shall be fined 3 paṇas.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">3.3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिवा स्त्रीप्रेक्षाविहारगमने षट्पणो दण्डः, पुरुषप्रेक्षाविहारगमने द्वादशपणः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">divā strīprekṣāvihāragamane ṣaṭpaṇo daṇḍaḥ, puruṣaprekṣāvihāragamane dvādaśapaṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>She shall pay a fine of 6 paṇas for going out at day time to sports or to see a woman or spectacles. She shall pay a fine of 12 paṇas if she goes out to see another man or for sports.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">3.3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रात्रौ द्विगुणः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rātrau dviguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>For the same offences committed at night, the fines shall be doubled.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">3.3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुप्तमत्तप्रव्रजने भर्तुरदाने च द्वारस्य द्वादशपणः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suptamattapravrajane bhartur adāne ca dvārasya dvādaśapaṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>If a woman abducts another woman while the latter is asleep or under intoxication (suptamatta-pravrajane), or if she drags her husband as far as the door of the house, she shall be fined 12 paṇas.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">3.3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रात्रौ निष्कसने द्विगुणः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rātrau niṣkasane dviguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>If a woman leaves her house at night, she shall pay double the above fine.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">3.3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीपुंसयोर्मैथुनार्थेनाङ्गविचेष्टायां रहो अश्लीलसम्भाषायां वा चतुर्विंशतिपणः स्त्रिया दण्डः, पुंसो द्विगुणः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīpuṃsayor maithunārthenāṅgaviceṣṭāyāṃ raho aślīlasambhāṣāyāṃ vā caturviṃśatipaṇaḥ striyā daṇḍaḥ, puṃso dviguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>If a man and a woman make signs to each other with a view to sensual enjoyment, or carry on secret conversation (for the same purpose), the woman shall pay a fine of 24 paṇas, and the man, double the amount.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">3.3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">केशनीविदन्तनखालम्बनेषु पूर्वः साहसदण्डः, पुंसो द्विगुणः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">keśanīvidantanakhālambaneṣu pūrvaḥ sāhasadaṇḍaḥ, puṃso dviguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>A woman, holding out her hair, the tie of her dress round her loins, her teeth or her nails, shall pay the first amercement, and a man, doing the same, twice the first amercement.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">3.3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शङ्कितस्थाने सम्भाषायां च पणस्थाने शिफादण्डः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṅkitasthāne sambhāṣāyāṃ ca paṇasthāne śiphādaṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>For holding conversation in suspicious places, whips may be substituted for fines.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">3.3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीणां ग्राममध्ये चण्डालः पक्षान्तरे पञ्चशिफा दद्यात् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīṇāṃ grāmamadhye caṇḍālaḥ pakṣāntare pañcaśiphā dadyāt ||</p></div><div class="bv-en" data-show="en"><p>In the centre of the village, an outcaste person (caṇḍāla) may whip such women five times on each of the sides of their body.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">3.3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पणिकं वा प्रहारं मोक्षयेत् ।<br>इत्यतीचारः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paṇikaṃ vā prahāraṃ mokṣayet |<br>ity atīcāraḥ ||</p></div><div class="bv-en" data-show="en"><p>She may get rid of being whipped by paying a paṇa for each whip (paṇikaṃ vā prahāraṃ mokṣayet).</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">3.3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धयोः स्त्रीपुंसयोरन्योन्योपकारे क्षुद्रकद्रव्याणां द्वादशपणो दण्डः, स्थूलकद्रव्याणां चतुर्विंशतिपणः, हिरण्यसुवर्णयोश्चतुष्पञ्चाशत्पणः स्त्रिया दण्डः, पुंसोर्द्विगुणः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhayoḥ strīpuṃsayor anyonyopakāre kṣudrakadravyāṇāṃ dvādaśapaṇo daṇḍaḥ, sthūlakadravyāṇāṃ caturviṃśatipaṇaḥ, hiraṇyasuvarṇayoś catuṣpañcāśatpaṇaḥ striyā daṇḍaḥ, puṃsor dviguṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus transgression is dealt with. With regard to a man and a woman who, though forbidden to carry on any mutual transaction, help each other, the woman shall be fined 12, 24 and 54 paṇas respectively according as the help consists of (i) small things, of (ii) heavy things and (iii) of gold or gold-coin (hiraṇyasuvarṇayoḥ); and the man, at double the above rates.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">3.3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त एवागम्ययोरर्धदण्डाः, तथा प्रतिषिद्धपुरुषव्यवहारेषु च ।<br>इति प्रतिषेधः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ta evāgamyayor ardhadaṇḍāḥ, tathā pratiṣiddhapuruṣavyavahāreṣu ca |<br>iti pratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>With regard to similar transaction between a man and a woman who cannot mix with each other (agamvayoḥ), half of the above punishment shall be levied. Similar punishment shall be meted out for any forbidden transaction with any men. Thus forbidden transactions are dealt with.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">3.3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजद्विष्टातिचाराभ्यामात्मापक्रमणेन च ।<br>स्त्रीधनानीतशुल्कानामस्वाम्यं जायते स्त्रियाः ।<br>ए ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājadviṣṭāticārābhyām ātmāpakramaṇena ca |<br>strīdhanānītaśulkānām asvāmyaṃ jāyate striyāḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Treason, transgression and wandering at will shall deprive a woman of her claim not only to (i) strīdhana, some form of subsistence of above 2,000 paṇas and jewellery, (ii) and āhita, compensation she may have obtained for allowing her husband to marry another woman, but also (iii) to śulka, money which her parents may have received from her husband.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वादशवर्षा स्त्री प्राप्तव्यवहारा भवति, षोडशवर्षः पुमान् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvādaśavarṣā strī prāptavyavahārā bhavati, ṣoḍaśavarṣaḥ pumān ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3-2.html">← 3.2</a><a class="next" rel="next" href="3-4.html">3.4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Women, when twelve years old, attain their majority (prāptavyavahāra) and men when sixteen years old.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वमशुश्रूषायां द्वादशपणः स्त्रिया दण्डः, पुंसो द्विगुणः ।<br>इति शुश्रूषा ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvam aśuśrūṣāyāṃ dvādaśapaṇaḥ striyā daṇḍaḥ, puṃso dviguṇaḥ |<br>iti śuśrūṣā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If after attaining their majority, they prove disobedient to lawful authority (aśuśrūṣāyām), women shall be fined 15 paṇas and men, twice the amount.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भर्मण्यायामनिर्दिष्टकालायां ग्रासाच्छादनं वाधिकं यथापुरुषपरिवापं सविशेषं दद्यात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bharmaṇyāyām anirdiṣṭakālāyāṃ grāsācchādanaṃ vādhikaṃ yathāpuruṣaparivāpaṃ saviśeṣaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A woman who has a right to claim maintenance for an unlimited period of time shall be given as much food and clothing (grāsācchādana) as is necessary for her or more than is necessary in proportion to the income of the maintainer (yathā-puruṣaparivāpaṃ vā).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निर्दिष्टकालायां तदेव संख्याय बन्धं च दद्यात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirdiṣṭakālāyāṃ tad eva saṃkhyāya bandhaṃ ca dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the period (for which such things are to be given to her) is limited, then a certain amount of money fixed in proportion to the income of the maintainer shall be given to her;</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुल्कस्त्रीधनाधिवेदनिकानामनादाने च ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śulkastrīdhanādhivedanikānām anādāne ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>so also if she has not been given her śulka, property, and compensation (due to her for allowing her husband to remarry).</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्वशुरकुलप्रविष्टायां विभक्तायां वा नाभियोज्यः पतिः ।<br>इति भर्म ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śvaśurakulapraviṣṭāyāṃ vibhaktāyāṃ vā nābhiyojyaḥ patiḥ |<br>iti bharma ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If after parting with her husband, she places herself under the protection of any one belonging to her father-in-law’s family (śvaśrakula), or if she begins to live independently, then her husband shall not be sued for (for her maintenance). Thus the determination of maintenance is dealt with.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">&quot;नष्टे&quot; &quot;विनष्टे&quot; &quot;न्यङ्गे&quot; &quot;अपितृके&quot; &quot;अमातृके&quot; इत्यनिर्देशेन विनयग्राहणम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">&quot;naṣṭe&quot; &quot;vinaṣṭe&quot; &quot;nyaṅge&quot; &quot;apitṛke&quot; &quot;amātṛke&quot; ity anirdeśena vinayagrāhaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Women of refractive nature shall be taught manners by using such general expressions as ‘Thou, half naked; thou, fully naked; thou, cripple; thou, fatherless; thou, motherless, (nāgne vinagne nyaṅge ‘pitṛke ‘mātṛke vinagne ityanirdeśena vinayagrāhaṇam).</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेणुदलरज्जुहस्तानामन्यतमेन वा पृष्ठे त्रिराघातः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">veṇudalarajjuhastānām anyatamena vā pṛṣṭhe trir āghātaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or three beats either with a bamboo-bark or with a rope or with the palm of the hand may be given on her hips.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यातिक्रमे वाग्दण्डपारुष्यदण्डाभ्यामर्धदण्डाः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyātikrame vāgdaṇḍapāruṣyadaṇḍābhyām ardhadaṇḍāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Violation of the above rules shall be liable to half the punishment levied for defamation and criminal hurt.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेव स्त्रिया भर्तरि प्रसिद्धदोषायाः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad eva striyā bhartari prasiddhadoṣāyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same kind of punishment shall be meted out to a woman who, moved with jealousy or hatred, shows cruelty to her husband.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ईर्ष्यया बाह्यविहारेषु द्वारेष्वत्ययो यथानिर्दिष्टः ।<br>इति पारुष्यम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">īrṣyayā bāhyavihāreṣu dvāreṣv atyayo yathānirdiṣṭaḥ |<br>iti pāruṣyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Punishments for engaging in sports at the door of, or outside her husband’s house shall be as dealt with elsewhere. Thus cruelty to women is dealt with.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भर्तारं द्विषती स्त्री सप्तार्तवान्यमण्डयमाना तदानीमेव स्थाप्याभरणं निधाय भर्तारमन्यया सह शयानमनुशयीत ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhartāraṃ dviṣatī strī saptārtavāny amaṇḍayamānā tadānīm eva sthāpyābharaṇaṃ nidhāya bhartāram anyayā saha śayānam anuśayīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A woman, who hates her husband, who has passed the period of seven turns of her menses, and who loves another shall immediately return to her husband both the endowment and jewellery she has received from him, and allow him to lie down with another woman.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भिक्षुक्यन्वाधिज्ञातिकुलानामन्यतमे वा भर्ता द्विषन्स्त्रियमेकामनुशयीत ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhikṣukyanvādhijñātikulānām anyatame vā bhartā dviṣan striyam ekām anuśayīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A man, hating his wife, shall allow her to take shelter in the house of a mendicant woman, or of her lawful guardians or of her kinsmen.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृष्टलिङ्गे मैथुनापहारे सवर्णापसर्पोपगमे वा मिथ्यावादी द्वादशपणं दद्यात् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭaliṅge maithunāpahāre savarṇāpasarpopagame vā mithyāvādī dvādaśapaṇaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a man falsely accuses his wife of adultery with one of her or his kinsmen or with a spy—an accusation which can only be proved by eyewitnesses (dṛṣṭiliṅge)—or falsely accuses her of her intention to deprive him of her company, he shall pay a fine of 12 paṇas.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमोक्ष्या भर्तुरकामस्य द्विषती भार्या, भार्यायाश्च भर्ता ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amokṣyā bhartur akāmasya dviṣatī bhāryā, bhāryāyāś ca bhartā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A woman, hating her husband, can not dissolve her marriage with him against his will. Nor can a man dissolve his marriage with his wife against her will.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परस्परंद्वेषान्मोक्षः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parasparaṃdveṣān mokṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But from mutual enmity, divorce may be obtained (parasparaṃ dveṣān mokṣaḥ).</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीविप्रकाराद्वा पुरुषश्चेन्मोक्षमिच्छेद्यथागृहीतमस्यै दद्यात् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīviprakārād vā puruṣaś cen mokṣam icched yathāgṛhītam asyai dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a man, apprehending danger from his wife desires divorce (mokṣam icchet), he shall return to her whatever she was given (on the occasion of her marriage).</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुरुषविप्रकाराद्वा स्त्री चेन्मोक्षमिच्छेन्नास्यै यथागृहीतं दद्यात् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">puruṣaviprakārād vā strī cen mokṣam icchen nāsyai yathāgṛhītaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a woman, under the apprehension of danger from her husband, desires divorce, she shall forfeit her claim to her property;</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अमोक्षो धर्मविवाहानाम् ।<br>इति द्वेषः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">amokṣo dharmavivāhānām |<br>iti dveṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>marriages contracted in accordance with the customs of the first four kinds of marriages cannot be dissolved.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धा स्त्री दर्पमद्यक्रीडायां त्रिपणं दण्डं दद्यात् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhā strī darpamadyakrīḍāyāṃ tripaṇaṃ daṇḍaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a woman engages herself in amorous sports, or drinking in the face of an order to the contrary, she shall be fined 3 paṇas.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिवा स्त्रीप्रेक्षाविहारगमने षट्पणो दण्डः, पुरुषप्रेक्षाविहारगमने द्वादशपणः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">divā strīprekṣāvihāragamane ṣaṭpaṇo daṇḍaḥ, puruṣaprekṣāvihāragamane dvādaśapaṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>She shall pay a fine of 6 paṇas for going out at day time to sports or to see a woman or spectacles. She shall pay a fine of 12 paṇas if she goes out to see another man or for sports.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रात्रौ द्विगुणः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rātrau dviguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For the same offences committed at night, the fines shall be doubled.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुप्तमत्तप्रव्रजने भर्तुरदाने च द्वारस्य द्वादशपणः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suptamattapravrajane bhartur adāne ca dvārasya dvādaśapaṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a woman abducts another woman while the latter is asleep or under intoxication (suptamatta-pravrajane), or if she drags her husband as far as the door of the house, she shall be fined 12 paṇas.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रात्रौ निष्कसने द्विगुणः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rātrau niṣkasane dviguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a woman leaves her house at night, she shall pay double the above fine.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीपुंसयोर्मैथुनार्थेनाङ्गविचेष्टायां रहो अश्लीलसम्भाषायां वा चतुर्विंशतिपणः स्त्रिया दण्डः, पुंसो द्विगुणः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīpuṃsayor maithunārthenāṅgaviceṣṭāyāṃ raho aślīlasambhāṣāyāṃ vā caturviṃśatipaṇaḥ striyā daṇḍaḥ, puṃso dviguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a man and a woman make signs to each other with a view to sensual enjoyment, or carry on secret conversation (for the same purpose), the woman shall pay a fine of 24 paṇas, and the man, double the amount.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">केशनीविदन्तनखालम्बनेषु पूर्वः साहसदण्डः, पुंसो द्विगुणः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">keśanīvidantanakhālambaneṣu pūrvaḥ sāhasadaṇḍaḥ, puṃso dviguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A woman, holding out her hair, the tie of her dress round her loins, her teeth or her nails, shall pay the first amercement, and a man, doing the same, twice the first amercement.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शङ्कितस्थाने सम्भाषायां च पणस्थाने शिफादण्डः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṅkitasthāne sambhāṣāyāṃ ca paṇasthāne śiphādaṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For holding conversation in suspicious places, whips may be substituted for fines.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीणां ग्राममध्ये चण्डालः पक्षान्तरे पञ्चशिफा दद्यात् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīṇāṃ grāmamadhye caṇḍālaḥ pakṣāntare pañcaśiphā dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the centre of the village, an outcaste person (caṇḍāla) may whip such women five times on each of the sides of their body.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पणिकं वा प्रहारं मोक्षयेत् ।<br>इत्यतीचारः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paṇikaṃ vā prahāraṃ mokṣayet |<br>ity atīcāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>She may get rid of being whipped by paying a paṇa for each whip (paṇikaṃ vā prahāraṃ mokṣayet).</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिषिद्धयोः स्त्रीपुंसयोरन्योन्योपकारे क्षुद्रकद्रव्याणां द्वादशपणो दण्डः, स्थूलकद्रव्याणां चतुर्विंशतिपणः, हिरण्यसुवर्णयोश्चतुष्पञ्चाशत्पणः स्त्रिया दण्डः, पुंसोर्द्विगुणः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiṣiddhayoḥ strīpuṃsayor anyonyopakāre kṣudrakadravyāṇāṃ dvādaśapaṇo daṇḍaḥ, sthūlakadravyāṇāṃ caturviṃśatipaṇaḥ, hiraṇyasuvarṇayoś catuṣpañcāśatpaṇaḥ striyā daṇḍaḥ, puṃsor dviguṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus transgression is dealt with. With regard to a man and a woman who, though forbidden to carry on any mutual transaction, help each other, the woman shall be fined 12, 24 and 54 paṇas respectively according as the help consists of (i) small things, of (ii) heavy things and (iii) of gold or gold-coin (hiraṇyasuvarṇayoḥ); and the man, at double the above rates.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त एवागम्ययोरर्धदण्डाः, तथा प्रतिषिद्धपुरुषव्यवहारेषु च ।<br>इति प्रतिषेधः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ta evāgamyayor ardhadaṇḍāḥ, tathā pratiṣiddhapuruṣavyavahāreṣu ca |<br>iti pratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With regard to similar transaction between a man and a woman who cannot mix with each other (agamvayoḥ), half of the above punishment shall be levied. Similar punishment shall be meted out for any forbidden transaction with any men. Thus forbidden transactions are dealt with.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजद्विष्टातिचाराभ्यामात्मापक्रमणेन च ।<br>स्त्रीधनानीतशुल्कानामस्वाम्यं जायते स्त्रियाः ।<br>ए ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājadviṣṭāticārābhyām ātmāpakramaṇena ca |<br>strīdhanānītaśulkānām asvāmyaṃ jāyate striyāḥ |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Treason, transgression and wandering at will shall deprive a woman of her claim not only to (i) strīdhana, some form of subsistence of above 2,000 paṇas and jewellery, (ii) and āhita, compensation she may have obtained for allowing her husband to marry another woman, but also (iii) to śulka, money which her parents may have received from her husband.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3-2.html"><span>Before</span> (3.2)</a>
+<a rel="next" href="3-4.html"><span>After</span> (3.4)</a>
+</nav>
 </article>
 </main>
 </body>

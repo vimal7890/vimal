@@ -1,111 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#4f3a1f">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gautama Dharmasūtra 5 · Indic Library</title>
+<title>Gautama Dharmasūtra 5: A householder’s daily offerings and his guests · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gautama Dharmasūtra, Adhyāya 5: 46 sūtras in Sanskrit and transliteration, with an English translation. It begins: ṛtāv(ṛtu) upeyāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gautama Dharmasūtra, chapter 5: A householder’s daily offerings and his guests. 46 sūtras in Sanskrit and transliteration, with an English translation. “(A householder) shall approach (his wife) in the proper season,”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gautama-dharmasutra/5">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gautama Dharmasūtra 5 · Indic Library">
-<meta property="og:description" content="Gautama Dharmasūtra, Adhyāya 5: 46 sūtras in Sanskrit and transliteration, with an English translation. It begins: ṛtāv(ṛtu) upeyāt.">
+<meta property="og:title" content="Gautama Dharmasūtra 5: A householder’s daily offerings and his guests · Indic Library">
+<meta property="og:description" content="Gautama Dharmasūtra, chapter 5: A householder’s daily offerings and his guests. 46 sūtras in Sanskrit and transliteration, with an English translation. “(A householder) shall approach (his wife) in the proper season,”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gautama-dharmasutra/5">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="4.html">
+<link rel="next" href="6.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gautama Dharmasūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gautama Dharmasūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gautama Dharmasūtra <span class="ref">5</span> <span class="ref-sa" lang="sa">५</span></h1>
-<p class="ch-sub">Adhyāya 5: 46 sūtras.</p>
-<p class="ch-notes">GRETIL’s text gives the number 43 more than once.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gautama Dharmasūtra" data-sa="गौतमधर्मसूत्रम्" data-ref="5">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ५</p>
+<p class="over">Chapter 5</p>
+<h1>A householder’s daily offerings and his guests</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gautama-dharmasutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gautama-dharmasutra">Georg Bühler, 1879</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">5.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋताव्(ऋतु) उपेयात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛtāv(ṛtu) upeyāt ||</p></div><div class="bv-en" data-show="en"><p>(A householder) shall approach (his wife) in the proper season,</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">5.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वत्र वा प्रतिषिद्धवर्जम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvatra vā pratiṣiddhavarjam ||</p></div><div class="bv-en" data-show="en"><p>Or (he may do so) at any time except on the forbidden (days).</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">5.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवपितृमनुष्यभूतर्षिपूजकः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devapitṛmanuṣyabhūtarṣipūjakaḥ ||</p></div><div class="bv-en" data-show="en"><p>He shall worship gods, manes, men, goblins, (and) Ṛṣis.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">5.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यस्वाध्यायः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityasvādhyāyaḥ ||</p></div><div class="bv-en" data-show="en"><p>Every day he shall recite privately (a portion of the Veda),</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">5.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितृभ्यश्चोदकदानं ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitṛbhyaś codakadānaṃ ||</p></div><div class="bv-en" data-show="en"><p>And the (daily) libation of water to the manes (is obligatory on him).</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">5.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथोत्साहमन्यत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathotsāham anyat ||</p></div><div class="bv-en" data-show="en"><p>Other (rites than these he may perform) according to his ability.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">5.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भार्यादिरग्निर्दायादिर्वा ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāryādir agnir dāyādir vā ||</p></div><div class="bv-en" data-show="en"><p>The (sacred) fire (must be kindled) on his marriage or on the division of the family estate.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">5.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मिन्गृह्याणि कर्माणि ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmin gṛhyāṇi karmāṇi ||</p></div><div class="bv-en" data-show="en"><p>The domestic (ceremonies must be performed) with (the aid of) that (fire).</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">5.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवपितृमनुष्ययज्ञाः स्वाध्यायश्च बलिकर्म ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devapitṛmanuṣyayajñāḥ svādhyāyaś ca balikarma ||</p></div><div class="bv-en" data-show="en"><p>(Also) the sacrifices to the gods, manes, (and) men, and the private recitation (and) the Bali-offerings.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">5.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्नावग्निर्धन्वन्तरिर्विश्वे देवाः प्रजापतिःस्विष्टकृदिति होमः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agnāv agnir dhanvantarir viśve devāḥ prajāpatiḥsviṣṭakṛd iti homaḥ ||</p></div><div class="bv-en" data-show="en"><p>The oblations (which are thrown) into the (sacred) fire (at the Vaiśvadeva-sacrifice are offered) to Agni, to Dhanvantari, to all the gods, to Prajāpati, (and to Agni) Sviṣṭakṛt;</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">5.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिग्देवताभ्यश्च यथास्वम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">digdevatābhyaś ca yathāsvam ||</p></div><div class="bv-en" data-show="en"><p>And (Bali-offerings must be given) to the deities presiding over the (eight) points of the horizon, in their respective places,</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">5.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वार्षु महद्भ्यः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvārṣu mahadbhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>At the doors (of the house) to the Maruts,</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">5.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गृहदेवताभ्यः प्रविश्य ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gṛhadevatābhyaḥ praviśya ||</p></div><div class="bv-en" data-show="en"><p>To the deities of the dwelling inside (the house),</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">5.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मणे मध्ये ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmaṇe madhye ||</p></div><div class="bv-en" data-show="en"><p>To Brahman in the centre (of the house),</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">5.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अद्भ्य उदकुम्भे ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adbhya udakumbhe ||</p></div><div class="bv-en" data-show="en"><p>To the Waters near the water-pot,</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">5.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकाशायेत्यन्तरिक्षे ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākāśāyety antarikṣe ||</p></div><div class="bv-en" data-show="en"><p>To the Ether in the air,</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">5.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नक्तंचरेभ्यश्च सायम् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">naktaṃcarebhyaś ca sāyam ||</p></div><div class="bv-en" data-show="en"><p>And to the Beings walking about at night in the evening.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">5.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वस्तिवाच्य भिक्षादानमप्पूर्वम् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svastivācya bhikṣādānam appūrvam ||</p></div><div class="bv-en" data-show="en"><p>A gift of food shall be preceded by a libation of water and (it shall be presented) after (the recipient) has been made to say, 'May welfare attend thee.'</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">5.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ददातिषु चैवं धर्म्येषु ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dadātiṣu caivaṃ dharmyeṣu ||</p></div><div class="bv-en" data-show="en"><p>And the same (rule applies) to all gifts presented for the sake of spiritual merit.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">5.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समद्विगुणसाहस्रानन्त्यानि फलान्यब्राह्मणब्राह्मणश्रोत्रियवेदपारगेभ्यः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samadviguṇasāhasrānantyāni phalānyabrāhmaṇabrāhmaṇaśrotriyavedapāragebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>The reward of a gift (offered) to a person who is not a Brāhmaṇa is equal (to the value of the gift), those (of presents given) to a Brāhmaṇa twofold, to a Śrotriya thousandfold, to one who knows the whole Veda (vedapāraga) endless.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">5.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुर्वर्थनिवेशौषधार्थवृत्तिक्षीणयक्ष्यमाणाध्ययनाध्वसंयोगवैश्वजितेषु द्रव्यसंविभागो बहिर्वेदि ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gurvarthaniveśauṣadhārthavṛttikṣīṇayakṣyamāṇādhyayanādhvasaṃyogavaiśvajiteṣu dravyasaṃvibhāgo bahirvedi ||</p></div><div class="bv-en" data-show="en"><p>Presents of money (must be given) outside the Vedi to persons begging for their Gurus, (or) in order to defray the expenses of their wedding, (or to procure) medicine for the sick, to those who are without means of subsistence, to those who are going to offer a sacrifice, to those engaged in study, to travellers, (and) to those who have performed the Viśvajit-sacrifice.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">5.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भिक्षमाणेषु कृतान्नमितरेषु ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhikṣamāṇeṣu kṛtānnam itareṣu ||</p></div><div class="bv-en" data-show="en"><p>Prepared food (must be given) to other beggars.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">5.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिश्रुत्याप्यधर्मसंयुक्ताय न दद्यात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiśrutyāpy adharmasaṃyuktāya na dadyāt ||</p></div><div class="bv-en" data-show="en"><p>For an unlawful purpose he shall not give (anything), though he may have promised it.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">5.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रुद्धहृष्टभीतार्तलुब्धबालस्थविरमूढमत्तोन्मत्तवाक्यान्यनृतान्यपातकानि ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kruddhahṛṣṭabhītārtalubdhabālasthaviramūḍhamattonmattavākyānyanṛtānyapātakāni ||</p></div><div class="bv-en" data-show="en"><p>An untruth spoken by people under the influence of anger, excessive joy, fear, pain (or) greed, by infants, very old men, persons labouring under a delusion, those being under the influence of drink (or) by mad men does not cause (the speaker) to fall.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">5.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोजयेत्पूर्वमतिथिकुमारव्याधितगर्भिणीस्ववासिनीस्थविराञ्जघन्यांश् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhojayet pūrvamatithikumāravyādhitagarbhiṇīsvavāsinīsthavirāñ jaghanyāṃś ||</p></div><div class="bv-en" data-show="en"><p>Before (a householder eats) he shall feed his guests, the infants, the sick people, the pregnant women, the females under his protection, the very aged men, and those of low condition (who may be in his house).</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">5.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आचार्यपितृसखीनां च निवेद्य पचनक्रिया ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ācāryapitṛsakhīnāṃ ca nivedya pacanakriyā ||</p></div><div class="bv-en" data-show="en"><p>But (when) his teacher, parents (or intimate) friends (visit his house), he shall proceed to the preparation of the dinner after asking them (for orders).</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">5.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋत्विगाचार्यश्वशुरपितृव्यमातुलानामुपस्थानेमधुपर्कः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛtvigācāryaśvaśurapitṛvyamātulānām upasthānemadhuparkaḥ ||</p></div><div class="bv-en" data-show="en"><p>When an officiating priest, his teacher, his father-in-law, paternal or maternal uncles visit (him), a Madhuparka (or honey-mixture must be offered to them).</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">5.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्वत्सरे पुनः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samvatsare punaḥ ||</p></div><div class="bv-en" data-show="en"><p>(If they have been once honoured in this manner the ceremony need be) repeated (only) after a year.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">5.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञविवाहयोरर्वाक् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñavivāhayor arvāk ||</p></div><div class="bv-en" data-show="en"><p>(But) on (the occasion of) a sacrifice and of the wedding (a Madhuparka must be offered, though) less than a year (has passed since the last visit of the persons thus honoured).</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">5.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राज्ञश्च श्रोत्रियस्य ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājñaś ca śrotriyasya ||</p></div><div class="bv-en" data-show="en"><p>And to a king who is a Śrotriya (a Madhuparka must be offered as often as he comes),</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">5.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्रोत्रियस्यासनोदके ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśrotriyasyāsanodake ||</p></div><div class="bv-en" data-show="en"><p>(But to a king) who is not a Śrotriya a seat and water.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">5.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रोत्रियस्य तु पाद्यमर्घ्यमन्नविशेषांश्चप्रकारयेत् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrotriyasya tu pādyam arghyam annaviśeṣāṃś caprakārayet ||</p></div><div class="bv-en" data-show="en"><p>But for a Śrotriya he shall cause to be prepared a foot-bath, an Arghya, and food of a superior quality,</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">5.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यं वा संस्कारविशिष्टम् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaṃ vā saṃskāraviśiṣṭam ||</p></div><div class="bv-en" data-show="en"><p>Or his usual food distinguished by a (particularly careful) preparation.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">5.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यतोऽन्नदानमवैद्ये साधुवृत्ते ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyato 'nnadānam avaidye sādhuvṛtte ||</p></div><div class="bv-en" data-show="en"><p>To a (Brāhmaṇa) who is not learned in the Vedas, (but) of good conduct, food of a middling (quality) shall be given,</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">5.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विपरीतेषुतृणोदकभूमि ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viparīteṣutṛṇodakabhūmi ||</p></div><div class="bv-en" data-show="en"><p>To one who is the reverse (of virtuous) grass and water,</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">5.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वागतमन्ततः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svāgatam antataḥ ||</p></div><div class="bv-en" data-show="en"><p>(Or) at least a welcome.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">5.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूजानत्याशश्च ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūjānatyāśaś ca ||</p></div><div class="bv-en" data-show="en"><p>Honour (must be shown to a guest, and the host must) not dine better (than his guest).</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">5.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शय्यासनावसथानुव्रज्योपासनानि सदृक्श्रेयसोःसमानानि ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śayyāsanāvasathānuvrajyopāsanāni sadṛkśreyasoḥsamānāni ||</p></div><div class="bv-en" data-show="en"><p>A couch, a seat, (and) a lodging (of the) same (quality as the host uses must be given) to (a guest) of equal condition and to one's betters; they must be accompanied (on departure) and respectfully attended to (during their stay).</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">5.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अल्पशोऽपि हीने ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">alpaśo 'pi hīne ||</p></div><div class="bv-en" data-show="en"><p>(The host shall show similar) though less (attention) to (a guest) who is inferior (to himself).</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">5.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असमानग्रामोऽतिथिरैकरात्रिकोऽधिवृक्षसूर्योपस्थायी ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asamānagrāmo 'tithiraikarātriko 'dhivṛkṣasūryopasthāyī ||</p></div><div class="bv-en" data-show="en"><p>He is called a guest who, belonging to a different village (and) intending to stay for one night only, arrives when the sun's beams pass over the trees.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">5.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुशलानामयारोग्याणामनुप्रश्नः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kuśalānāmayārogyāṇām anupraśnaḥ ||</p></div><div class="bv-en" data-show="en"><p>According (to his caste a guest) must be asked about his well-being (kuśala), about his being free from hurt (anāmaya), or about his health (ārogya).</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">5.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्त्यं शूद्रस्य ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antyaṃ śūdrasya ||</p></div><div class="bv-en" data-show="en"><p>The last (formula must also be used in addressing) a Śūdra.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">5.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्यानतिथिरब्राह्मणः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyānatithir abrāhmaṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>A man of a lower caste (is) not (to be considered) a guest by a Brāhmaṇa,</p></div></div></div>
-<div class="bv prose" id="v43-2"><p class="bv-n"><a href="#v43-2">5.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञे संवृतश्चेत् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñe saṃvṛtaś cet ||</p></div><div class="bv-en" data-show="en"><p>except if he has approached on (the occasion of) a sacrifice.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">5.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोजनं तु क्षत्रियस्योर्ध्वं ब्राह्मनेभ्यः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhojanaṃ tu kṣatriyasyordhvaṃ brāhmanebhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>But a Kṣatriya must be fed after the Brāhmaṇa (guests).</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">5.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यान्भृत्यैः सहानृशंस्यार्थमानृशंस्यार्थम् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyān bhṛtyaiḥ sahānṛśaṃsyārtham ānṛśaṃsyārtham ||</p></div><div class="bv-en" data-show="en"><p>(Men of) other (castes he shall feed) with his servants for mercy's sake.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋताव्(ऋतु) उपेयात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛtāv(ṛtu) upeyāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="4.html">← 4</a><a class="next" rel="next" href="6.html">6 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-dharmasUtra.xml">GRETIL</a>; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gautama-dharmasutra">About this text</a>.</p>
-<p class="lic">English by Georg Bühler, from <a href="https://archive.org/details/pt1sacredlawsof02bhuoft">The Sacred Laws of the Āryas, part 1 (Sacred Books of the East 2, Oxford, 1879)</a>; in the public domain. <a href="../../attributions.html#text-gautama-dharmasutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>(A householder) shall approach (his wife) in the proper season,</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वत्र वा प्रतिषिद्धवर्जम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvatra vā pratiṣiddhavarjam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or (he may do so) at any time except on the forbidden (days).</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवपितृमनुष्यभूतर्षिपूजकः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devapitṛmanuṣyabhūtarṣipūjakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall worship gods, manes, men, goblins, (and) Ṛṣis.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यस्वाध्यायः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityasvādhyāyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Every day he shall recite privately (a portion of the Veda),</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितृभ्यश्चोदकदानं ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitṛbhyaś codakadānaṃ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the (daily) libation of water to the manes (is obligatory on him).</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथोत्साहमन्यत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathotsāham anyat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Other (rites than these he may perform) according to his ability.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भार्यादिरग्निर्दायादिर्वा ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāryādir agnir dāyādir vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The (sacred) fire (must be kindled) on his marriage or on the division of the family estate.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मिन्गृह्याणि कर्माणि ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmin gṛhyāṇi karmāṇi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The domestic (ceremonies must be performed) with (the aid of) that (fire).</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवपितृमनुष्ययज्ञाः स्वाध्यायश्च बलिकर्म ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devapitṛmanuṣyayajñāḥ svādhyāyaś ca balikarma ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Also) the sacrifices to the gods, manes, (and) men, and the private recitation (and) the Bali-offerings.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्नावग्निर्धन्वन्तरिर्विश्वे देवाः प्रजापतिःस्विष्टकृदिति होमः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agnāv agnir dhanvantarir viśve devāḥ prajāpatiḥsviṣṭakṛd iti homaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The oblations (which are thrown) into the (sacred) fire (at the Vaiśvadeva-sacrifice are offered) to Agni, to Dhanvantari, to all the gods, to Prajāpati, (and to Agni) Sviṣṭakṛt;</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिग्देवताभ्यश्च यथास्वम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">digdevatābhyaś ca yathāsvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (Bali-offerings must be given) to the deities presiding over the (eight) points of the horizon, in their respective places,</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वार्षु महद्भ्यः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvārṣu mahadbhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At the doors (of the house) to the Maruts,</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गृहदेवताभ्यः प्रविश्य ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gṛhadevatābhyaḥ praviśya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the deities of the dwelling inside (the house),</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मणे मध्ये ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmaṇe madhye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To Brahman in the centre (of the house),</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अद्भ्य उदकुम्भे ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adbhya udakumbhe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the Waters near the water-pot,</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकाशायेत्यन्तरिक्षे ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākāśāyety antarikṣe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the Ether in the air,</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नक्तंचरेभ्यश्च सायम् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">naktaṃcarebhyaś ca sāyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And to the Beings walking about at night in the evening.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वस्तिवाच्य भिक्षादानमप्पूर्वम् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svastivācya bhikṣādānam appūrvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A gift of food shall be preceded by a libation of water and (it shall be presented) after (the recipient) has been made to say, ‘May welfare attend thee.’</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ददातिषु चैवं धर्म्येषु ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dadātiṣu caivaṃ dharmyeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the same (rule applies) to all gifts presented for the sake of spiritual merit.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समद्विगुणसाहस्रानन्त्यानि फलान्यब्राह्मणब्राह्मणश्रोत्रियवेदपारगेभ्यः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samadviguṇasāhasrānantyāni phalānyabrāhmaṇabrāhmaṇaśrotriyavedapāragebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The reward of a gift (offered) to a person who is not a Brāhmaṇa is equal (to the value of the gift), those (of presents given) to a Brāhmaṇa twofold, to a Śrotriya thousandfold, to one who knows the whole Veda (vedapāraga) endless.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुर्वर्थनिवेशौषधार्थवृत्तिक्षीणयक्ष्यमाणाध्ययनाध्वसंयोगवैश्वजितेषु द्रव्यसंविभागो बहिर्वेदि ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gurvarthaniveśauṣadhārthavṛttikṣīṇayakṣyamāṇādhyayanādhvasaṃyogavaiśvajiteṣu dravyasaṃvibhāgo bahirvedi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Presents of money (must be given) outside the Vedi to persons begging for their Gurus, (or) in order to defray the expenses of their wedding, (or to procure) medicine for the sick, to those who are without means of subsistence, to those who are going to offer a sacrifice, to those engaged in study, to travellers, (and) to those who have performed the Viśvajit-sacrifice.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भिक्षमाणेषु कृतान्नमितरेषु ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhikṣamāṇeṣu kṛtānnam itareṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Prepared food (must be given) to other beggars.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिश्रुत्याप्यधर्मसंयुक्ताय न दद्यात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiśrutyāpy adharmasaṃyuktāya na dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For an unlawful purpose he shall not give (anything), though he may have promised it.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रुद्धहृष्टभीतार्तलुब्धबालस्थविरमूढमत्तोन्मत्तवाक्यान्यनृतान्यपातकानि ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kruddhahṛṣṭabhītārtalubdhabālasthaviramūḍhamattonmattavākyānyanṛtānyapātakāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An untruth spoken by people under the influence of anger, excessive joy, fear, pain (or) greed, by infants, very old men, persons labouring under a delusion, those being under the influence of drink (or) by mad men does not cause (the speaker) to fall.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोजयेत्पूर्वमतिथिकुमारव्याधितगर्भिणीस्ववासिनीस्थविराञ्जघन्यांश् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhojayet pūrvamatithikumāravyādhitagarbhiṇīsvavāsinīsthavirāñ jaghanyāṃś ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Before (a householder eats) he shall feed his guests, the infants, the sick people, the pregnant women, the females under his protection, the very aged men, and those of low condition (who may be in his house).</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आचार्यपितृसखीनां च निवेद्य पचनक्रिया ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ācāryapitṛsakhīnāṃ ca nivedya pacanakriyā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But (when) his teacher, parents (or intimate) friends (visit his house), he shall proceed to the preparation of the dinner after asking them (for orders).</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋत्विगाचार्यश्वशुरपितृव्यमातुलानामुपस्थानेमधुपर्कः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛtvigācāryaśvaśurapitṛvyamātulānām upasthānemadhuparkaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When an officiating priest, his teacher, his father-in-law, paternal or maternal uncles visit (him), a Madhuparka (or honey-mixture must be offered to them).</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्वत्सरे पुनः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samvatsare punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(If they have been once honoured in this manner the ceremony need be) repeated (only) after a year.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञविवाहयोरर्वाक् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñavivāhayor arvāk ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(But) on (the occasion of) a sacrifice and of the wedding (a Madhuparka must be offered, though) less than a year (has passed since the last visit of the persons thus honoured).</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राज्ञश्च श्रोत्रियस्य ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājñaś ca śrotriyasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And to a king who is a Śrotriya (a Madhuparka must be offered as often as he comes),</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्रोत्रियस्यासनोदके ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśrotriyasyāsanodake ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(But to a king) who is not a Śrotriya a seat and water.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रोत्रियस्य तु पाद्यमर्घ्यमन्नविशेषांश्चप्रकारयेत् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrotriyasya tu pādyam arghyam annaviśeṣāṃś caprakārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But for a Śrotriya he shall cause to be prepared a foot-bath, an Arghya, and food of a superior quality,</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यं वा संस्कारविशिष्टम् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaṃ vā saṃskāraviśiṣṭam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or his usual food distinguished by a (particularly careful) preparation.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यतोऽन्नदानमवैद्ये साधुवृत्ते ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyato ’nnadānam avaidye sādhuvṛtte ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To a (Brāhmaṇa) who is not learned in the Vedas, (but) of good conduct, food of a middling (quality) shall be given,</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विपरीतेषुतृणोदकभूमि ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viparīteṣutṛṇodakabhūmi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To one who is the reverse (of virtuous) grass and water,</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वागतमन्ततः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svāgatam antataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Or) at least a welcome.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूजानत्याशश्च ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūjānatyāśaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Honour (must be shown to a guest, and the host must) not dine better (than his guest).</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शय्यासनावसथानुव्रज्योपासनानि सदृक्श्रेयसोःसमानानि ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śayyāsanāvasathānuvrajyopāsanāni sadṛkśreyasoḥsamānāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A couch, a seat, (and) a lodging (of the) same (quality as the host uses must be given) to (a guest) of equal condition and to one’s betters; they must be accompanied (on departure) and respectfully attended to (during their stay).</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अल्पशोऽपि हीने ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">alpaśo ’pi hīne ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The host shall show similar) though less (attention) to (a guest) who is inferior (to himself).</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असमानग्रामोऽतिथिरैकरात्रिकोऽधिवृक्षसूर्योपस्थायी ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asamānagrāmo ’tithiraikarātriko ’dhivṛkṣasūryopasthāyī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is called a guest who, belonging to a different village (and) intending to stay for one night only, arrives when the sun’s beams pass over the trees.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुशलानामयारोग्याणामनुप्रश्नः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kuśalānāmayārogyāṇām anupraśnaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>According (to his caste a guest) must be asked about his well-being (kuśala), about his being free from hurt (anāmaya), or about his health (ārogya).</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्त्यं शूद्रस्य ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antyaṃ śūdrasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The last (formula must also be used in addressing) a Śūdra.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्यानतिथिरब्राह्मणः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyānatithir abrāhmaṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A man of a lower caste (is) not (to be considered) a guest by a Brāhmaṇa,</p></div>
+</div>
+<div class="bv prose" id="v43-2">
+<p class="bv-n"><a href="#v43-2">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञे संवृतश्चेत् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñe saṃvṛtaś cet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>except if he has approached on (the occasion of) a sacrifice.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोजनं तु क्षत्रियस्योर्ध्वं ब्राह्मनेभ्यः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhojanaṃ tu kṣatriyasyordhvaṃ brāhmanebhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But a Kṣatriya must be fed after the Brāhmaṇa (guests).</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यान्भृत्यैः सहानृशंस्यार्थमानृशंस्यार्थम् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyān bhṛtyaiḥ sahānṛśaṃsyārtham ānṛśaṃsyārtham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Men of) other (castes he shall feed) with his servants for mercy’s sake.</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text gives the number 43 more than once.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="4.html"><span>Before</span> Forms of marriage and children of mixed castes</a>
+<a rel="next" href="6.html"><span>After</span> Greeting elders and giving way on the road</a>
+</nav>
 </article>
 </main>
 </body>

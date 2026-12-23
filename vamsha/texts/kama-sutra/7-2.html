@@ -1,125 +1,589 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#7d2440">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kāma Sūtra 7.2 · Indic Library</title>
+<title>Kāma Sūtra 7.2: (7.2) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Kāma Sūtra, Adhikaraṇa 7, adhyāya 2: 59 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: caṇḍa-vegāṃ rañjayitum aśaknuvan yogān ācaret.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Kāma Sūtra, book 7, chapter 2: (7.2). 59 sūtras in Sanskrit and transliteration, with an English translation. “If a man is unable to satisfy a Hastini, or elephant woman, he should have recourse to various means to excite…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/kama-sutra/7-2">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kāma Sūtra 7.2 · Indic Library">
-<meta property="og:description" content="Kāma Sūtra, Adhikaraṇa 7, adhyāya 2: 59 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: caṇḍa-vegāṃ rañjayitum aśaknuvan yogān ācaret.">
+<meta property="og:title" content="Kāma Sūtra 7.2: (7.2) · Indic Library">
+<meta property="og:description" content="Kāma Sūtra, book 7, chapter 2: (7.2). 59 sūtras in Sanskrit and transliteration, with an English translation. “If a man is unable to satisfy a Hastini, or elephant woman, he should have recourse to various means to excite…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/kama-sutra/7-2">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="7-1.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Kāma Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Kāma Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-anvaya" checked> Anvaya (word by word)</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-anvaya" checked> Anvaya, word by word</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Kāma Sūtra <span class="ref">7.2</span> <span class="ref-sa" lang="sa">७.२</span></h1>
-<p class="ch-sub">Adhikaraṇa 7, adhyāya 2: 59 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Kāma Sūtra" data-sa="कामसूत्रम्" data-ref="7.2">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ७, अध्यायः २</p>
+<p class="over">Book 7, chapter 2</p>
+<h1>(7.2)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-kama-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-kama-sutra">Richard Burton and others, 1883</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">7.2.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चण्डवेगां रञ्जयितुमशक्नुवन्योगानाचरेत् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caṇḍa-vegāṃ rañjayitum aśaknuvan yogān ācaret ||</p></div><div class="bv-en" data-show="en"><p>If a man is unable to satisfy a Hastini, or elephant woman, he should have recourse to various means to excite her passion.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">caṇḍa-vegām</i>… a woman of strong passion</span>; <span class="aw"><i lang="sa-Latn">rañjayitum</i>… to satisfy</span>; <span class="aw"><i lang="sa-Latn">aśaknuvan</i>… one who is not able</span>; <span class="aw"><i lang="sa-Latn">yogān</i>… devices</span>; <span class="aw"><i lang="sa-Latn">ācaret</i>… should use</span>.</p></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">7.2.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रागस्योपक्रमे संबाधस्य करेणोपमर्दनं तस्या रसप्राप्तिकाले च रतयोजनमिति रागप्रत्यानयनम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rāgasyopakrame saṃbādhasya kareṇopamardanaṃ tasyā rasa-prāpti-kāle ca rata-yojanam iti rāga-pratyānayanam ||</p></div><div class="bv-en" data-show="en"><p>At the commencement he should rub her yoni with his hand or fingers, and not begin to have intercourse with her until she becomes excited, or experiences pleasure. This is one way of exciting a woman.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">rāgasya</i>… of passion</span>; <span class="aw"><i lang="sa-Latn">upakrame</i>… at the beginning</span>; <span class="aw"><i lang="sa-Latn">kareṇa</i>… with the hand</span>; <span class="aw"><i lang="sa-Latn">saṃbādhasya</i>… of the vulva</span>; <span class="aw"><i lang="sa-Latn">upamardanam</i>… the rubbing</span>; <span class="aw"><i lang="sa-Latn">tasyāḥ</i>… her</span>; <span class="aw"><i lang="sa-Latn">rasa-prāpti-kāle ca</i>… and at the time of reaching pleasure</span>; <span class="aw"><i lang="sa-Latn">rata-yojanam</i>… the starting of union</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>; <span class="aw"><i lang="sa-Latn">rāga-pratyānayanam</i>… (is) the bringing back of passion</span>.</p></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">7.2.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">औपरिष्टकं मन्दवेगस्य गतवयसो व्यायतस्य रतश्रान्तस्य च रागप्रत्यानयनम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aupariṣṭakaṃ manda-vegasya gata-vayaso vyāyatasya rata-śrāntasya ca rāga-pratyānayanam ||</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">manda-vegasya</i>… of a man of weak passion</span>; <span class="aw"><i lang="sa-Latn">gata-vayasaḥ</i>… past his youth</span>; <span class="aw"><i lang="sa-Latn">vyāyatasya</i>… of a heavily built one</span>; <span class="aw"><i lang="sa-Latn">rata-śrāntasya ca</i>… and of one tired by love-making</span>; <span class="aw"><i lang="sa-Latn">aupariṣṭakam</i>… oral union</span>; <span class="aw"><i lang="sa-Latn">rāga-pratyānayanam</i>… (is) the bringing back of passion</span>.</p></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">7.2.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपद्रव्याणि वा योजयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apadravyāṇi vā yojayet ||</p></div><div class="bv-en" data-show="en"><p>Or, he may make use of certain Apadravyas, or things which are put on or around the lingam to supplement its length or its thickness, so as to fit it to the yoni.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">apadravyāṇi vā</i>… or artificial aids</span>; <span class="aw"><i lang="sa-Latn">yojayet</i>… he may apply</span>.</p></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v5">7.2.5–6</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v5" data-n="7.2.5"><p class="sloka" lang="sa" data-show="sa">तानि सुवर्णरजतताम्रकालायसगजदन्तगवलद्रव्यमयाणि ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāni suvarṇa-rajata-tāmra-kālāyasa-gajadanta-gavala-dravya-mayāṇi ||</p></div><div class="bv-part" id="v6" data-n="7.2.6"><p class="sloka" lang="sa" data-show="sa">त्रापुषाणि सैसकानि च मृदूनि शीतवीर्याणि कर्मणि च धृष्णूनि भवन्तीति बाभ्रवीया योगाः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">trāpuṣāṇi saisakāni ca mṛdūni śīta-vīryāṇi karmaṇi ca dhṛṣṇūni bhavantīti bābhravīyā yogāḥ ||</p></div></div><div class="bv-en" data-show="en"><p>In the opinion of Babhravya, these Apadravyas should be made of gold, silver, copper, iron, ivory, buffalo’s horn, various kinds of wood, tin or lead, and should be soft, cool, provocative of sexual vigour, and well fitted to serve the intended purpose.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tāni</i>… these</span>; <span class="aw"><i lang="sa-Latn">suvarṇa-rajata-tāmra-kālāyasa-gajadanta-gavala-dravya-mayāṇi</i>… (are) made of the materials gold, silver, copper, iron, ivory and buffalo horn</span>.</p></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">trāpuṣāṇi</i>… those of tin</span>; <span class="aw"><i lang="sa-Latn">saisakāni ca</i>… and those of lead</span>; <span class="aw"><i lang="sa-Latn">mṛdūni</i>… soft</span>; <span class="aw"><i lang="sa-Latn">śīta-vīryāṇi</i>… cooling in effect</span>; <span class="aw"><i lang="sa-Latn">karmaṇi ca</i>… and in the act</span>; <span class="aw"><i lang="sa-Latn">dhṛṣṇūni</i>… bold</span>; <span class="aw"><i lang="sa-Latn">bhavanti</i>… are</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus (are)</span>; <span class="aw"><i lang="sa-Latn">bābhravīyāḥ</i>… of the followers of Bābhravya</span>; <span class="aw"><i lang="sa-Latn">yogāḥ</i>… the devices</span>.</p></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">7.2.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दारुमयानि साम्यतश्चेति वात्स्यायनः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dāru-mayāni sāmyataś ceti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>Vatsyayana, however, says that they may be made according to the natural liking of each individual.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">dāru-mayāni</i>… those made of wood</span>; <span class="aw"><i lang="sa-Latn">sāmyataḥ ca</i>… also, by likeness (to the organ)</span>; <span class="aw"><i lang="sa-Latn">iti vātsyāyanaḥ</i>… so (says) Vātsyāyana</span>.</p></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">7.2.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लिङ्गप्रमाणान्तरं बिन्दुभिः कर्कशपर्यन्तं बहुलं स्यात् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">liṅga-pramāṇāntaraṃ bindubhiḥ karkaśa-paryantaṃ bahulaṃ syāt ||</p></div><div class="bv-en" data-show="en"><p>The following are the different kinds of Apadravyas. (1). “The armlet” (Valaya) should be of the same size as the lingam, and should have its outer surface made rough with globules.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">liṅga-pramāṇa-antaram</i>… with an inside of the measure of the organ</span>; <span class="aw"><i lang="sa-Latn">bindubhiḥ</i>… with drops (raised dots)</span>; <span class="aw"><i lang="sa-Latn">karkaśa-paryantam</i>… rough at the edge</span>; <span class="aw"><i lang="sa-Latn">bahulam</i>… thickly set</span>; <span class="aw"><i lang="sa-Latn">syāt</i>… (the ring) should be</span>.</p></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">7.2.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एते एव द्वे संघाटी ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ete eva dve saṃghāṭī ||</p></div><div class="bv-en" data-show="en"><p>(2). “The couple” (Sanghati) is formed of two armlets.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ete eva</i>… these same</span>; <span class="aw"><i lang="sa-Latn">dve</i>… two</span>; <span class="aw"><i lang="sa-Latn">saṃghāṭī</i>… (are) the saṃghāṭī (the pair)</span>.</p></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">7.2.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिप्रभृति यावत्प्रमाणं वा चूडकः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tri-prabhṛti yāvat pramāṇaṃ vā cūḍakaḥ ||</p></div><div class="bv-en" data-show="en"><p>(3). “The bracelet” (Chudaka) is made by joining three or more armlets, until they come up to the required length of the lingam.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tri-prabhṛti</i>… beginning with three (rings)</span>; <span class="aw"><i lang="sa-Latn">yāvat pramāṇam vā</i>… or as far as the measure (goes)</span>; <span class="aw"><i lang="sa-Latn">cūḍakaḥ</i>… (is) the cūḍaka (the bracelet)</span>.</p></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">7.2.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकामेव लतिकां प्रमाणवशेन वेष्टयेदित्येकचूडकः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekām eva latikāṃ pramāṇa-vaśena veṣṭayed ity eka-cūḍakaḥ ||</p></div><div class="bv-en" data-show="en"><p>(4). “The single bracelet” is formed by wrapping a single wire around the lingam, according to its dimensions.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ekām eva</i>… just one</span>; <span class="aw"><i lang="sa-Latn">latikām</i>… thin strand</span>; <span class="aw"><i lang="sa-Latn">pramāṇa-vaśena</i>… according to the measure</span>; <span class="aw"><i lang="sa-Latn">veṣṭayet</i>… one should wind round</span>; <span class="aw"><i lang="sa-Latn">iti</i>… this</span>; <span class="aw"><i lang="sa-Latn">eka-cūḍakaḥ</i>… (is) the single cūḍaka</span>.</p></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">7.2.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उभयतोमुखच्छिद्रः स्थूलकर्कशवृषणगुटिकायुक्तः प्रमाणवशयोगी कट्यां बद्धः कञ्चुको जालकं वा ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ubhayatomukha-cchidraḥ sthūla-karkaśa-vṛṣaṇa-guṭikāyuktaḥ pramāṇa-vaśa-yogī kaṭyāṃ baddhaḥ kañcuko jālakaṃ vā ||</p></div><div class="bv-en" data-show="en"><p>(5). The Kantuka or Jalaka is a tube open at both ends, with a hole through it, outwardly rough and studded with soft globules, and made to fit the side of the yoni, and tied to the waist.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ubhayatomukha-chidraḥ</i>… having an opening at both ends</span>; <span class="aw"><i lang="sa-Latn">sthūla-karkaśa-vṛṣaṇa-guṭikā-yuktaḥ</i>… fitted with large, rough, testicle-shaped beads</span>; <span class="aw"><i lang="sa-Latn">pramāṇa-vaśa-yogī</i>… fitting according to the measure</span>; <span class="aw"><i lang="sa-Latn">kaṭyām</i>… on the waist</span>; <span class="aw"><i lang="sa-Latn">baddhaḥ</i>… tied</span>; <span class="aw"><i lang="sa-Latn">kañcukaḥ</i>… (is) the kañcuka (the jacket)</span>; <span class="aw"><i lang="sa-Latn">jālakam vā</i>… or the jālaka (the net)</span>.</p></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">7.2.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदभावेऽलाबूनालकं वेणुश्च तैलकषायैः सुभावितः सूत्रेण कट्यां बद्धः श्लक्ष्णा काष्ठमाला वा ग्रथिता बहुभिरामलकास्थिभिः संयुक्तेत्यपविद्धयोगाः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad-abhāve 'lābūnālakaṃ veṇuś ca taila-kaṣāyaiḥ subhāvitaḥ sūtreṇa kaṭyāṃ baddhaḥ ślakṣṇā kāṣṭha-mālā vā grathitā bahubhir āmalakāsthibhiḥ saṃyuktety apaviddha-yogāḥ ||</p></div><div class="bv-en" data-show="en"><p>When such a thing cannot be obtained, then a tube made of the wood apple, or tubular stalk of the bottle gourd, or a reed made soft with oil and extracts of plants, and tied to the waist with strings, may be made use of, as also a row of soft pieces of wood tied together. The above are the things that can be used in connection with or in the place of the lingam.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tad-abhāve</i>… in the absence of that</span>; <span class="aw"><i lang="sa-Latn">alābū-nālakam</i>… the hollow stalk of a bottle gourd</span>; <span class="aw"><i lang="sa-Latn">veṇuḥ ca</i>… and a bamboo</span>; <span class="aw"><i lang="sa-Latn">taila-kaṣāyaiḥ</i>… with oils and decoctions</span>; <span class="aw"><i lang="sa-Latn">subhāvitaḥ</i>… well steeped</span>; <span class="aw"><i lang="sa-Latn">sūtreṇa</i>… with a string</span>; <span class="aw"><i lang="sa-Latn">kaṭyām</i>… on the waist</span>; <span class="aw"><i lang="sa-Latn">baddhaḥ</i>… tied</span>; <span class="aw"><i lang="sa-Latn">ślakṣṇā</i>… smooth</span>; <span class="aw"><i lang="sa-Latn">kāṣṭha-mālā vā</i>… or a string of wooden beads</span>; <span class="aw"><i lang="sa-Latn">bahubhiḥ</i>… with many</span>; <span class="aw"><i lang="sa-Latn">āmalaka-asthibhiḥ</i>… stones of āmalaka (emblic myrobalan)</span>; <span class="aw"><i lang="sa-Latn">saṃyuktā</i>… joined</span>; <span class="aw"><i lang="sa-Latn">grathitā</i>… strung</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus (are)</span>; <span class="aw"><i lang="sa-Latn">apaviddha-yogāḥ</i>… the devices without piercing</span>.</p></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">7.2.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न त्वविद्धस्य कस्य चिद्व्यवहृतिरस्तीति ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tv aviddhasya kasya cid vyavahṛtir astīti ||</p></div><div class="bv-en" data-show="en"><p>The people of the southern countries think that true sexual pleasure cannot be obtained without perforating the lingam,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">aviddhasya tu</i>… but of one not pierced</span>; <span class="aw"><i lang="sa-Latn">kasya cit</i>… of any man</span>; <span class="aw"><i lang="sa-Latn">vyavahṛtiḥ</i>… the practice (of love)</span>; <span class="aw"><i lang="sa-Latn">na asti</i>… does not exist</span>; <span class="aw"><i lang="sa-Latn">iti</i>… so (it is said)</span>.</p></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">7.2.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दाक्षिणात्यानां लिङ्गस्य कर्णयोरिव व्यधनं बालस्य ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dākṣiṇātyānāṃ liṅgasya karṇayor iva vyadhanaṃ bālasya ||</p></div><div class="bv-en" data-show="en"><p>and they therefore cause it to be pierced like the lobes of the ears of an infant pierced for earrings.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">7.2.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युवा तु शस्त्रेण छेदयित्वा यावद्रुधिरस्यागमनं तावदुदके तिष्ठेत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yuvā tu śastreṇa chedayitvā yāvad rudhirasyāgamanaṃ tāvad udake tiṣṭhet ||</p></div><div class="bv-en" data-show="en"><p>Now, when a young man perforates his lingam he should pierce it with a sharp instrument, and then stand in water so long as the blood continues to flow.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yuvā tu</i>… but a young man</span>; <span class="aw"><i lang="sa-Latn">śastreṇa</i>… with a blade</span>; <span class="aw"><i lang="sa-Latn">chedayitvā</i>… having had (it) cut</span>; <span class="aw"><i lang="sa-Latn">yāvat</i>… as long as</span>; <span class="aw"><i lang="sa-Latn">rudhirasya</i>… of blood</span>; <span class="aw"><i lang="sa-Latn">āgamanam</i>… (there is) a coming</span>; <span class="aw"><i lang="sa-Latn">tāvat</i>… so long</span>; <span class="aw"><i lang="sa-Latn">udake</i>… in water</span>; <span class="aw"><i lang="sa-Latn">tiṣṭhet</i>… should stand</span>.</p></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">7.2.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैशद्यार्थं च तस्यां रात्रौ निर्बन्धाद्व्यवायः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśadyārthaṃ ca tasyāṃ rātrau nirbandhād vyavāyaḥ ||</p></div><div class="bv-en" data-show="en"><p>At night he should engage in sexual intercourse, even with vigour, so as to clean the hole.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">vaiśadya-artham ca</i>… and for the clearing (of the hole)</span>; <span class="aw"><i lang="sa-Latn">tasyām</i>… on that</span>; <span class="aw"><i lang="sa-Latn">rātrau</i>… night</span>; <span class="aw"><i lang="sa-Latn">nirbandhāt</i>… with persistence</span>; <span class="aw"><i lang="sa-Latn">vyavāyaḥ</i>… (there should be) sexual union</span>.</p></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">7.2.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः कषायैरेकदिनान्तरितं शोधनम् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ kaṣāyair eka-dināntaritaṃ śodhanam ||</p></div><div class="bv-en" data-show="en"><p>After this he should continue to wash the hole with decoctions,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tataḥ</i>… then</span>; <span class="aw"><i lang="sa-Latn">kaṣāyaiḥ</i>… with decoctions</span>; <span class="aw"><i lang="sa-Latn">eka-dina-antaritam</i>… at intervals of one day</span>; <span class="aw"><i lang="sa-Latn">śodhanam</i>… (there is) the cleansing</span>.</p></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">7.2.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेतसकुटजशङ्कुभिः क्रमेण वर्धमानस्य वर्धनैर्बन्धनम् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vetasa-kuṭaja-śaṅkubhiḥ krameṇa vardhamānasya vardhanair bandhanam ||</p></div><div class="bv-en" data-show="en"><p>and increase the size by putting into it small pieces of cane, and the wrightia antidysenterica, and thus gradually enlarging the orifice.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">vetasa-kuṭaja-śaṅkubhiḥ</i>… with pegs of vetasa (cane) and kuṭaja</span>; <span class="aw"><i lang="sa-Latn">vardhanaiḥ</i>… that enlarge</span>; <span class="aw"><i lang="sa-Latn">krameṇa</i>… by degrees</span>; <span class="aw"><i lang="sa-Latn">vardhamānasya</i>… of the growing (hole)</span>; <span class="aw"><i lang="sa-Latn">bandhanam</i>… (there is) the binding</span>.</p></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">7.2.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यष्टीमधुकेन मधुयुक्तेन शोधनम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaṣṭī-madhukena madhu-yuktena śodhanam ||</p></div><div class="bv-en" data-show="en"><p>It may also be washed with liquorice mixed with honey,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">madhu-yuktena</i>… joined with honey</span>; <span class="aw"><i lang="sa-Latn">yaṣṭī-madhukena</i>… with yaṣṭī-madhuka (liquorice)</span>; <span class="aw"><i lang="sa-Latn">śodhanam</i>… (there is) the cleansing</span>.</p></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">7.2.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः सीसकपत्त्रकर्णिकया वर्धयेत् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ sīsaka-pattra-karṇikayā vardhayet ||</p></div><div class="bv-en" data-show="en"><p>and the size of the hole increased by the fruit stalks of the sima-patra plant.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tataḥ</i>… then</span>; <span class="aw"><i lang="sa-Latn">sīsaka-pattra-karṇikayā</i>… with a roll of leaf-lead</span>; <span class="aw"><i lang="sa-Latn">vardhayet</i>… one should enlarge (it)</span>.</p></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">7.2.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">म्रक्षयेद्भल्लातकतैलेनेति व्यधनयोगाः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mrakṣayed bhallātaka-taileneti vyadhana-yogāḥ ||</p></div><div class="bv-en" data-show="en"><p>The hole should be annointed with a small quantity of oil.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bhallātaka-tailena</i>… with oil of bhallātaka (marking-nut)</span>; <span class="aw"><i lang="sa-Latn">mrakṣayet</i>… one should rub (it)</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus (end)</span>; <span class="aw"><i lang="sa-Latn">vyadhana-yogāḥ</i>… the methods of piercing</span>.</p></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">7.2.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मिन्ननेकाकृतिविकल्पान्यपद्रव्याणि योजयेत् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasminn anekākṛti-vikalpāny apadravyāṇi yojayet ||</p></div><div class="bv-en" data-show="en"><p>In the hole made in the lingam a man may put Apadravyas of various forms,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tasmin</i>… in that (hole)</span>; <span class="aw"><i lang="sa-Latn">aneka-ākṛti-vikalpāni</i>… of many different shapes</span>; <span class="aw"><i lang="sa-Latn">apadravyāṇi</i>… artificial aids</span>; <span class="aw"><i lang="sa-Latn">yojayet</i>… he may put</span>.</p></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">7.2.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वृत्तमेकतो वृतअमुदूखलकं कुसुमकं कण्टकितं कङ्कास्थि गजकरकमष्टमण्डलकं भ्रमरकं शृङ्गाटकमन्यानि वोपायतः कर्मतश्च बहुकर्मसहता चैषां मृदुकर्कशता यथासात्म्यम् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vṛttam ekato vṛtaam udūkhalakaṃ kusumakaṃ kaṇṭakitaṃ kaṅkāsthi gaja-karakam aṣṭa-maṇḍalakaṃ bhramarakaṃ śṛṅgāṭakam anyāni vopāyataḥ karmataś ca bahu-karma-sahatā caiṣāṃ mṛdu-karkaśatā yathā-sātmyam ||</p></div><div class="bv-en" data-show="en"><p>such as the “round,” the “round on one side,” the “wooden mortar,” the “flower,” the “armlet,” the “bone of the heron,” the “goad of the elephant,” the “collection of eight balls,” the “lock of hair,” the “place where four roads meet,” and other things named according to their forms and means of using them. All these Apadravyas should be rough on the outside according to their requirements.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">vṛttam</i>… the round</span>; <span class="aw"><i lang="sa-Latn">ekataḥ vṛttam</i>… the round on one side</span>; <span class="aw"><i lang="sa-Latn">udūkhalakam</i>… the little mortar</span>; <span class="aw"><i lang="sa-Latn">kusumakam</i>… the little flower</span>; <span class="aw"><i lang="sa-Latn">kaṇṭakitam</i>… the thorny</span>; <span class="aw"><i lang="sa-Latn">kaṅka-asthi</i>… the heron’s bone</span>; <span class="aw"><i lang="sa-Latn">gaja-karakam</i>… the elephant’s trunk</span>; <span class="aw"><i lang="sa-Latn">aṣṭa-maṇḍalakam</i>… the eight-circled</span>; <span class="aw"><i lang="sa-Latn">bhramarakam</i>… the little bee</span>; <span class="aw"><i lang="sa-Latn">śṛṅgāṭakam</i>… the water chestnut</span>; <span class="aw"><i lang="sa-Latn">anyāni vā</i>… or others</span>; <span class="aw"><i lang="sa-Latn">upāyataḥ</i>… by the means</span>; <span class="aw"><i lang="sa-Latn">karmataḥ ca</i>… and by the action</span>; <span class="aw"><i lang="sa-Latn">eṣām ca</i>… and of these</span>; <span class="aw"><i lang="sa-Latn">bahu-karma-sahatā</i>… the being fit for much use</span>; <span class="aw"><i lang="sa-Latn">mṛdu-karkaśatā</i>… the being soft or rough</span>; <span class="aw"><i lang="sa-Latn">yathā-sātmyam</i>… (is) as suits (each person)</span>.</p></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">7.2.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं वृक्षजानां जन्तूनां शूकैरुपहितं लिङ्गं दशरात्रं तैलेन मृदितं पुनरुपतृंहितं पुनः प्रमृदितमिति जातशोफं खट्वायामधोमुखस्तदन्तरे लम्बयेत् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ vṛkṣa-jānāṃ jantūnāṃ śūkair upahitaṃ liṅgaṃ daśarātraṃ tailena mṛditaṃ punar upatṛṃhitaṃ punaḥ pramṛditam iti jāta-śophaṃ khaṭvāyām adho-mukhas tad-antare lambayet ||</p></div><div class="bv-en" data-show="en"><p>The ways of enlarging the lingam must be now related. When a man wishes to enlarge his lingam, he should rub it with the bristles of certain insects that live in trees, and then, after rubbing it for ten nights with oils, he should again rub it with the bristles as before. By continuing to do this a swelling will be gradually produced in the lingam, and he should then lie on a cot, and cause his lingam to hang down through a hole in the cot.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">evam</i>… thus</span>; <span class="aw"><i lang="sa-Latn">vṛkṣa-jānām</i>… born on trees</span>; <span class="aw"><i lang="sa-Latn">jantūnām</i>… of insects</span>; <span class="aw"><i lang="sa-Latn">śūkaiḥ</i>… with the bristles</span>; <span class="aw"><i lang="sa-Latn">upahitam</i>… covered</span>; <span class="aw"><i lang="sa-Latn">liṅgam</i>… the organ</span>; <span class="aw"><i lang="sa-Latn">daśa-rātram</i>… for ten nights</span>; <span class="aw"><i lang="sa-Latn">tailena</i>… with oil</span>; <span class="aw"><i lang="sa-Latn">mṛditam</i>… rubbed</span>; <span class="aw"><i lang="sa-Latn">punaḥ</i>… again</span>; <span class="aw"><i lang="sa-Latn">upabṛṃhitam</i>… made to swell</span>; <span class="aw"><i lang="sa-Latn">punaḥ</i>… again</span>; <span class="aw"><i lang="sa-Latn">pramṛditam</i>… well rubbed</span>; <span class="aw"><i lang="sa-Latn">iti</i>… thus</span>; <span class="aw"><i lang="sa-Latn">jāta-śopham</i>… when the swelling has arisen</span>; <span class="aw"><i lang="sa-Latn">khaṭvāyām</i>… on a cot</span>; <span class="aw"><i lang="sa-Latn">adhaḥ-mukhaḥ</i>… (lying) face down</span>; <span class="aw"><i lang="sa-Latn">tad-antare</i>… through an opening in it</span>; <span class="aw"><i lang="sa-Latn">lambayet</i>… he should let hang</span>.</p></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">7.2.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र शीतैः कषायैः कृतवेदनानिग्रहं सोपक्रमेण निष्पादयेत् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra śītaiḥ kaṣāyaiḥ kṛta-vedanānigrahaṃ sopakrameṇa niṣpādayet ||</p></div><div class="bv-en" data-show="en"><p>After this he should take away all the pain from the swelling by using cool concoctions.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tatra</i>… then</span>; <span class="aw"><i lang="sa-Latn">śītaiḥ</i>… with cool</span>; <span class="aw"><i lang="sa-Latn">kaṣāyaiḥ</i>… decoctions</span>; <span class="aw"><i lang="sa-Latn">kṛta-vedanā-nigraham</i>… with the pain subdued</span>; <span class="aw"><i lang="sa-Latn">sopakrameṇa</i>… with treatment</span>; <span class="aw"><i lang="sa-Latn">niṣpādayet</i>… he should complete (it)</span>.</p></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">7.2.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स यावज्जीवं शूकजो नाम शोफो विटानाम् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa yāvaj-jīvaṃ śūkajo nāma śopho viṭānām ||</p></div><div class="bv-en" data-show="en"><p>The swelling, which is called “Suka,” and is often brought about among the people of the Dravida country, lasts for life.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">saḥ</i>… that</span>; <span class="aw"><i lang="sa-Latn">śūka-jaḥ nāma</i>… called born of bristles</span>; <span class="aw"><i lang="sa-Latn">viṭānām</i>… of gallants</span>; <span class="aw"><i lang="sa-Latn">śophaḥ</i>… swelling</span>; <span class="aw"><i lang="sa-Latn">yāvat-jīvam</i>… (lasts) for life</span>.</p></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">7.2.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्वगन्धाशबरकन्दजलशूकबृहतीफलमहीषनवनीतहस्तिकर्णवज्रवल्लीरसैरेकैकेन परिमर्दनं मासिकं वर्धनम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśvagandhā-śabarakanda-jalaśūka-bṛhatīphala-mahīṣa-navanīta-hastikarṇa-vajravallī-rasair ekaikena parimardanaṃ māsikaṃ vardhanam ||</p></div><div class="bv-en" data-show="en"><p>If the lingam is rubbed with the following things, viz., the plant physalis flexuosa, the shavara-kandaka plant, the jalasuka plant, the fruit of the egg plant, the butter of a she buffalo, the hastri-charma plant, and the juice of the vajra-rasa plant, a swelling lasting for one month will be produced.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">aśvagandhā-śabarakanda-jalaśūka-bṛhatīphala-māhiṣa-navanīta-hastikarṇa-vajravallī-rasaiḥ</i>… with the juices of aśvagandhā (winter cherry), śabara-kanda, jala-śūka, bṛhatī fruit (wild eggplant), buffalo butter, hastikarṇa and vajravallī</span>; <span class="aw"><i lang="sa-Latn">ekaikena</i>… with each singly</span>; <span class="aw"><i lang="sa-Latn">parimardanam</i>… the rubbing</span>; <span class="aw"><i lang="sa-Latn">māsikam</i>… lasting a month</span>; <span class="aw"><i lang="sa-Latn">vardhanam</i>… (is) an enlargement</span>.</p></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">7.2.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतैरेव कषायैः पक्वेन तैलेन परिमर्दनं षाण्मास्यम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etair eva kaṣāyaiḥ pakvena tailena parimardanaṃ ṣāṇmāsyam ||</p></div><div class="bv-en" data-show="en"><p>By rubbing it with oil boiled in the concoctions of the above things, the same effect will be produced, but lasting for six months.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">etaiḥ eva</i>… with these same</span>; <span class="aw"><i lang="sa-Latn">kaṣāyaiḥ</i>… decoctions</span>; <span class="aw"><i lang="sa-Latn">pakvena</i>… cooked</span>; <span class="aw"><i lang="sa-Latn">tailena</i>… with oil</span>; <span class="aw"><i lang="sa-Latn">parimardanam</i>… the rubbing</span>; <span class="aw"><i lang="sa-Latn">ṣāṇmāsyam</i>… (is) lasting six months</span>.</p></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">7.2.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दाडिमत्रापुषबीजानि बालुका बृहतीफलरसश्चेति मिद्वग्निना पक्वेन तैलेन परिमर्दनं परिषेको वा ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dāḍima-trāpuṣa-bījāni bālukā bṛhatī-phala-rasaś ceti midv-agninā pakvena tailena parimardanaṃ pariṣeko vā ||</p></div><div class="bv-en" data-show="en"><p>The enlargement of the lingam is also effected by rubbing it or moistening it with oil boiled on a moderate fire along with the seeds of the pomegranate, and the cucumber, the juices of the valuka plant, the hasti-charma plant, and the egg-plant.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">dāḍima-trāpuṣa-bījāni</i>… seeds of dāḍima (pomegranate) and trapuṣa (cucumber)</span>; <span class="aw"><i lang="sa-Latn">bālukā</i>… bālukā</span>; <span class="aw"><i lang="sa-Latn">bṛhatī-phala-rasaḥ ca</i>… and the juice of bṛhatī fruit (wild eggplant)</span>; <span class="aw"><i lang="sa-Latn">iti</i>… with these</span>; <span class="aw"><i lang="sa-Latn">mṛdu-agninā</i>… over a gentle fire</span>; <span class="aw"><i lang="sa-Latn">pakvena</i>… cooked</span>; <span class="aw"><i lang="sa-Latn">tailena</i>… with oil</span>; <span class="aw"><i lang="sa-Latn">parimardanam</i>… (there is) the rubbing</span>; <span class="aw"><i lang="sa-Latn">pariṣekaḥ vā</i>… or the pouring on</span>.</p></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">7.2.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तांस्तांश्च योगानाप्तेभ्यो बुध्येत ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāṃs tāṃś ca yogān āptebhyo budhyeta ||</p></div><div class="bv-en" data-show="en"><p>In addition to the above, other means may be learnt from experienced and confidential persons.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tān tān ca</i>… and various</span>; <span class="aw"><i lang="sa-Latn">yogān</i>… devices</span>; <span class="aw"><i lang="sa-Latn">āptebhyaḥ</i>… from trustworthy people</span>; <span class="aw"><i lang="sa-Latn">budhyeta</i>… one should learn</span>.</p></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">7.2.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथ स्नुहीकण्टकचूर्णैः पुनर्नवावानरपुरिषलाङ्गलिकामूलमिश्रैर्यामवकिरेत्सा नान्यं कामयेत् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atha snuhī-kaṇṭaka-cūrṇaiḥ punarnavā-vānara-puriṣa-lāṅgalikā-mūla-miśrair yām avakiret sā nānyaṃ kāmayet ||</p></div><div class="bv-en" data-show="en"><p>The miscellaneous experiments and recipes are as follows: (a). If a man mixes the powder of the milk hedge plant, and the kantaka plant with the excrement of a monkey, and the powdered root of the lanjalalika plant, and throws this mixture on a woman, she will not love any body else afterwards.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">atha</i>… now</span>; <span class="aw"><i lang="sa-Latn">punarnavā-vānara-purīṣa-lāṅgalikā-mūla-miśraiḥ</i>… mixed with punarnavā (hogweed), monkey’s dung and root of lāṅgalikā</span>; <span class="aw"><i lang="sa-Latn">snuhī-kaṇṭaka-cūrṇaiḥ</i>… with powders of thorns of snuhī (a spurge)</span>; <span class="aw"><i lang="sa-Latn">yām</i>… whom</span>; <span class="aw"><i lang="sa-Latn">avakiret</i>… one may sprinkle</span>; <span class="aw"><i lang="sa-Latn">sā</i>… she</span>; <span class="aw"><i lang="sa-Latn">anyam</i>… another man</span>; <span class="aw"><i lang="sa-Latn">na kāmayet</i>… would not desire</span>.</p></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">7.2.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथा सोमलतावल्गुजाभृङ्गलोहोपजिह्विकाचूर्णैर्व्याधिघातकजम्बूफलरसनिर्यासेन घनीकृतेन च लिप्तसंबाधां गच्छतो रागो नश्यति ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathā somalatāvalgujā-bhṛṅga-lohopajihvikā-cūrṇair vyādhi-ghātaka-jambū-phala-rasa-niryāsena ghanī-kṛtena ca lipta-saṃbādhāṃ gacchato rāgo naśyati ||</p></div><div class="bv-en" data-show="en"><p>(b). If a man thickens the juice of the fruits of the cassia fistula, and the eugenia jambolana by mixing them with the powder of the soma plant, the vernonia anthelmintica, the eclipta prostata, and the lohopa-jihirka, and applies this composition to the yoni of a woman, and then has sexual intercourse with her, his love for her will be destroyed.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tathā</i>… likewise</span>; <span class="aw"><i lang="sa-Latn">somalatā-avalgujā-bhṛṅga-loha-upajihvikā-cūrṇaiḥ</i>… with powders of somalatā, avalgujā, bhṛṅga (false daisy), iron and termite</span>; <span class="aw"><i lang="sa-Latn">ghanīkṛtena ca</i>… and with the thickened</span>; <span class="aw"><i lang="sa-Latn">vyādhighātaka-jambū-phala-rasa-niryāsena</i>… extract of juice of the fruits of vyādhighātaka (golden shower tree) and jambū (black plum)</span>; <span class="aw"><i lang="sa-Latn">lipta-saṃbādhām</i>… to a woman whose vulva is smeared</span>; <span class="aw"><i lang="sa-Latn">gacchataḥ</i>… of a man going</span>; <span class="aw"><i lang="sa-Latn">rāgaḥ</i>… the passion</span>; <span class="aw"><i lang="sa-Latn">naśyati</i>… perishes</span>.</p></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">7.2.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोपालिकाबहुपादिकाजिह्विकाचूर्णैर्माहिषतक्रयुक्तैः स्नातां गच्छतो रागो नश्यति ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gopālikā-bahupādikā-jihvikā-cūrṇair māhiṣa-takra-yuktaiḥ snātāṃ gacchato rāgo naśyati ||</p></div><div class="bv-en" data-show="en"><p>(c). The same effect is produced if a man has connection with a woman who has bathed in the butter-milk of a she-buffalo mixed with the powders of the gopalika plant, the banu-padika plant, and the yellow amaranth.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">māhiṣa-takra-yuktaiḥ</i>… joined with buffalo buttermilk</span>; <span class="aw"><i lang="sa-Latn">gopālikā-bahupādikā-jihvikā-cūrṇaiḥ</i>… with powders of gopālikā, bahupādikā and jihvikā</span>; <span class="aw"><i lang="sa-Latn">snātām</i>… to a woman who has bathed</span>; <span class="aw"><i lang="sa-Latn">gacchataḥ</i>… of a man going</span>; <span class="aw"><i lang="sa-Latn">rāgaḥ</i>… the passion</span>; <span class="aw"><i lang="sa-Latn">naśyati</i>… perishes</span>.</p></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">7.2.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नीपाम्रातकजम्बूकुसुमयुक्तमनुलेपनं दौर्भाग्यकरं स्रजश्च ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nīpāmrātaka-jambū-kusuma-yuktam anu-lepanaṃ daurbhāgya-karaṃ srajaś ca ||</p></div><div class="bv-en" data-show="en"><p>(d). An ointment made of the flowers of the nauclea cadamba, the hog plum, and the eugenia jambolana, and used by a woman, causes her to be disliked by her husband. (e). Garlands made of the above flowers, when worn by the woman, produce the same effect.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">nīpa-āmrātaka-jambū-kusuma-yuktam</i>… joined with the flowers of nīpa (kadamba), āmrātaka (hog plum) and jambū (black plum)</span>; <span class="aw"><i lang="sa-Latn">anulepanam</i>… an ointment</span>; <span class="aw"><i lang="sa-Latn">daurbhāgya-karam</i>… (is) a cause of being disliked</span>; <span class="aw"><i lang="sa-Latn">srajaḥ ca</i>… garlands too</span>.</p></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">7.2.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोकिलाक्षप्रलेपो हस्तिन्याः संहतमेकरात्रे करोति ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kokilākṣa-pralepo hastinyāḥ saṃhatam ekarātre karoti ||</p></div><div class="bv-en" data-show="en"><p>(f). An ointment made of the fruit of the asteracantha longifolia (kokilaksha) will contract the yoni of a Hastini or elephant woman, and this contraction lasts for one night.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kokilākṣa-pralepaḥ</i>… a paste of kokilākṣa</span>; <span class="aw"><i lang="sa-Latn">hastinyāḥ</i>… of the elephant woman</span>; <span class="aw"><i lang="sa-Latn">saṃhatam</i>… a contraction</span>; <span class="aw"><i lang="sa-Latn">eka-rātre</i>… for one night</span>; <span class="aw"><i lang="sa-Latn">karoti</i>… makes</span>.</p></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">7.2.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पद्मोत्पलकदम्बसर्जकसुगन्धचूर्णानि मधुना पिष्टानि लेपो मृग्या विशालीकरणम् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">padmotpala-kadamba-sarjaka-sugandha-cūrṇāni madhunā piṣṭāni lepo mṛgyā viśālī-karaṇam ||</p></div><div class="bv-en" data-show="en"><p>(g). An ointment made by pounding the roots of the nelumbrium speciosum, and of the blue lotus, and the powder of the plant physalis flexuosa mixed with ghee and honey, will enlarge the yoni of the Mrigi or deer woman.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">madhunā</i>… with honey</span>; <span class="aw"><i lang="sa-Latn">piṣṭāni</i>… ground</span>; <span class="aw"><i lang="sa-Latn">padma-utpala-kadamba-sarjaka-sugandha-cūrṇāni</i>… the powders of padma (lotus), utpala (blue lotus), kadamba, sarjaka and sugandha</span>; <span class="aw"><i lang="sa-Latn">lepaḥ</i>… (as) a paste</span>; <span class="aw"><i lang="sa-Latn">mṛgyāḥ</i>… of the deer woman</span>; <span class="aw"><i lang="sa-Latn">viśālīkaraṇam</i>… (are) the widening</span>.</p></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">7.2.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्नुहीसोमार्कक्षारैरवल्गुजाफलैर्भावितान्यामलकानि केशानां श्वेतीकरणम् ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">snuhī-somārka-kṣārair avalgujā-phalair bhāvitāny āmalakāni keśānāṃ śvetī-karaṇam ||</p></div><div class="bv-en" data-show="en"><p>(h). An ointment made of the fruit of the emblica myrabolans soaked in the milky juice of the milk hedge plant, of the soma plant, the calotropis gigantea, and the juice of the fruit of the vernonia anthelmintica, will make the hair white.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">snuhī-soma-arka-kṣāraiḥ</i>… in the alkalis of snuhī (a spurge), soma and arka (crown flower)</span>; <span class="aw"><i lang="sa-Latn">avalgujā-phalaiḥ</i>… with the fruits of avalgujā</span>; <span class="aw"><i lang="sa-Latn">bhāvitāni</i>… steeped</span>; <span class="aw"><i lang="sa-Latn">āmalakāni</i>… āmalaka fruits (emblic myrobalan)</span>; <span class="aw"><i lang="sa-Latn">keśānām</i>… of the hair</span>; <span class="aw"><i lang="sa-Latn">śvetīkaraṇam</i>… (are) the whitening</span>.</p></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">7.2.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मदयन्तिकाकुटजकाञ्जनिकागिरिकर्णिकाश्लक्ष्णपर्णीमूलैः स्नानं केषानां प्रत्यानयनम् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madayantikā-kuṭaja-kāñjanikā-girikarṇikā-ślakṣṇaparṇī-mūlaiḥ snānaṃ keṣānāṃ pratyānayanam ||</p></div><div class="bv-en" data-show="en"><p>(i). The juice of the roots of the madayantaka plant, the yellow amaranth, the anjanika plant, the clitoria ternateea, and the shlakshnaparni plant, used as a lotion, will make the hair grow.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">madayantikā-kuṭaja-kāñjanikā-girikarṇikā-ślakṣṇaparṇī-mūlaiḥ</i>… with the roots of madayantikā, kuṭaja, kāñjanikā, girikarṇikā (butterfly pea) and ślakṣṇaparṇī</span>; <span class="aw"><i lang="sa-Latn">snānam</i>… washing</span>; <span class="aw"><i lang="sa-Latn">keśānām</i>… of the hair</span>; <span class="aw"><i lang="sa-Latn">pratyānayanam</i>… (is) the bringing back</span>.</p></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">7.2.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतैरेव सुपक्वेन तैलेनाभ्यङ्गात्कृष्णीकरणात्क्रमेणास्य प्रत्यानयनम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etair eva supakvena tailenābhyaṅgāt kṛṣṇī-karaṇāt krameṇāsya pratyānayanam ||</p></div><div class="bv-en" data-show="en"><p>(j). An ointment made by boiling the above roots in oil, and rubbed in, will make the hair black, and will also gradually restore hair that has fallen off.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">etaiḥ eva</i>… with these same</span>; <span class="aw"><i lang="sa-Latn">supakvena</i>… well cooked</span>; <span class="aw"><i lang="sa-Latn">tailena</i>… with oil</span>; <span class="aw"><i lang="sa-Latn">abhyaṅgāt</i>… from the anointing</span>; <span class="aw"><i lang="sa-Latn">kṛṣṇīkaraṇāt</i>… from the blackening</span>; <span class="aw"><i lang="sa-Latn">krameṇa</i>… by degrees</span>; <span class="aw"><i lang="sa-Latn">asya</i>… of it</span>; <span class="aw"><i lang="sa-Latn">pratyānayanam</i>… (there is) the bringing back</span>.</p></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">7.2.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्वेताश्वस्य मुष्कस्वेदैः सप्तकृत्वो भावितेनालक्तकेन रक्तोऽधरः श्वेतो भवति ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śvetāśvasya muṣka-svedaiḥ sapta-kṛtvo bhāvitenālaktakena rakto 'dharaḥ śveto bhavati ||</p></div><div class="bv-en" data-show="en"><p>(k) If lac is saturated seven times in the sweat of the testicle of a white horse, and applied to a red lip, the lip will become white.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śveta-aśvasya</i>… of a white horse</span>; <span class="aw"><i lang="sa-Latn">muṣka-svedaiḥ</i>… in the sweat of the testicles</span>; <span class="aw"><i lang="sa-Latn">saptakṛtvaḥ</i>… seven times</span>; <span class="aw"><i lang="sa-Latn">bhāvitena</i>… steeped</span>; <span class="aw"><i lang="sa-Latn">alaktakena</i>… by red lac</span>; <span class="aw"><i lang="sa-Latn">raktaḥ</i>… a red</span>; <span class="aw"><i lang="sa-Latn">adharaḥ</i>… lower lip</span>; <span class="aw"><i lang="sa-Latn">śvetaḥ</i>… white</span>; <span class="aw"><i lang="sa-Latn">bhavati</i>… becomes</span>.</p></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">7.2.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मदयन्तिकादीन्येव प्रत्यानयनम् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madayantikādīny eva pratyānayanam ||</p></div><div class="bv-en" data-show="en"><p>(l). The colour of the lips can be regained by means of the madayantika and other plants mentioned above under (i).</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">madayantikā-ādīni eva</i>… just madayantikā and the others</span>; <span class="aw"><i lang="sa-Latn">pratyānayanam</i>… (are) the bringing back</span>.</p></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">7.2.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहुपादिकाकुष्ठतगरतालीसदेवदारुवज्रकन्दकैरुपलिप्तं वंशं वादयतो या शब्दं शृणोति सा वश्या भवति ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahupādikā-kuṣṭha-tagara-tālīsa-devadāru-vajrakandakair upaliptaṃ vaṃśaṃ vādayato yā śabdaṃ śṛṇoti sā vaśyā bhavati ||</p></div><div class="bv-en" data-show="en"><p>(m). A woman who hears a man playing on a reed pipe which has been dressed with the juices of the bahupadika plant, the tabernamontana coronaria, the costus speciosus or arabicus, the pinus deodora, the euphorbia antiquorum, the vajra and the kantaka plant, becomes his slave.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bahupādikā-kuṣṭha-tagara-tālīsa-devadāru-vajrakandakaiḥ</i>… with bahupādikā, kuṣṭha (costus), tagara, tālīsa, devadāru (deodar) and vajrakandaka</span>; <span class="aw"><i lang="sa-Latn">upaliptam</i>… smeared</span>; <span class="aw"><i lang="sa-Latn">vaṃśam</i>… a bamboo flute</span>; <span class="aw"><i lang="sa-Latn">vādayataḥ</i>… of a man playing</span>; <span class="aw"><i lang="sa-Latn">śabdam</i>… the sound</span>; <span class="aw"><i lang="sa-Latn">yā</i>… which woman</span>; <span class="aw"><i lang="sa-Latn">śṛṇoti</i>… hears</span>; <span class="aw"><i lang="sa-Latn">sā</i>… she</span>; <span class="aw"><i lang="sa-Latn">vaśyā</i>… subject (to him)</span>; <span class="aw"><i lang="sa-Latn">bhavati</i>… becomes</span>.</p></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">7.2.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धत्तूरफलयुक्तोऽभ्यवहार उन्मादकः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhattūra-phala-yukto 'bhyavahāra unmādakaḥ ||</p></div><div class="bv-en" data-show="en"><p>(n). If food be mixed with the fruit of the thorn apple (Dathura) it causes intoxication.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">dhattūra-phala-yuktaḥ</i>… joined with the fruit of dhattūra (thorn-apple)</span>; <span class="aw"><i lang="sa-Latn">abhyavahāraḥ</i>… food</span>; <span class="aw"><i lang="sa-Latn">unmādakaḥ</i>… (is) maddening</span>.</p></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">7.2.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुडो जीर्णितश्च प्रत्यानयनम् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">guḍo jīrṇitaś ca pratyānayanam ||</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">guḍaḥ</i>… molasses</span>; <span class="aw"><i lang="sa-Latn">jīrṇitaḥ ca</i>… and when digested</span>; <span class="aw"><i lang="sa-Latn">pratyānayanam</i>… (is) the bringing back (to sense)</span>.</p></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">7.2.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हरितालमनःशिलाभक्षिणो मयूरस्य पुरीषेण लिप्तहस्तो यद्द्रव्यं स्पृशति तन्न दृश्यते ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">haritāla-manaḥśilā-bhakṣiṇo mayūrasya purīṣeṇa lipta-hasto yad dravyaṃ spṛśati tan na dṛśyate ||</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">haritāla-manaḥśilā-bhakṣiṇaḥ</i>… that has eaten orpiment and realgar</span>; <span class="aw"><i lang="sa-Latn">mayūrasya</i>… of a peacock</span>; <span class="aw"><i lang="sa-Latn">purīṣeṇa</i>… with the dung</span>; <span class="aw"><i lang="sa-Latn">lipta-hastaḥ</i>… a man whose hand is smeared</span>; <span class="aw"><i lang="sa-Latn">yat</i>… which</span>; <span class="aw"><i lang="sa-Latn">dravyam</i>… thing</span>; <span class="aw"><i lang="sa-Latn">spṛśati</i>… touches</span>; <span class="aw"><i lang="sa-Latn">tat</i>… that</span>; <span class="aw"><i lang="sa-Latn">na dṛśyate</i>… is not seen</span>.</p></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">7.2.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अङ्गारतृणभस्मना तैलेन विमिश्रमुदकं क्षीरवर्णं भवति ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṅgāra-tṛṇa-bhasmanā tailena vimiśram udakaṃ kṣīra-varṇaṃ bhavati ||</p></div><div class="bv-en" data-show="en"><p>(o). If water be mixed with oil and the ashes of any kind of grass except the kusha grass, it becomes the colour of milk.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">aṅgāra-tṛṇa-bhasmanā</i>… with the ash of aṅgāra-tṛṇa grass</span>; <span class="aw"><i lang="sa-Latn">tailena</i>… with oil</span>; <span class="aw"><i lang="sa-Latn">vimiśram</i>… mixed</span>; <span class="aw"><i lang="sa-Latn">udakam</i>… water</span>; <span class="aw"><i lang="sa-Latn">kṣīra-varṇam</i>… milk-coloured</span>; <span class="aw"><i lang="sa-Latn">bhavati</i>… becomes</span>.</p></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">7.2.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हरीतकाम्रातकयोः श्रवणप्रियङ्गुकाभिश्च पिष्टाभिर्लिप्तानि लोहभाण्डानि ताम्रीभवन्ति ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">harītakāmrātakayoḥ śravaṇa-priyaṅgukābhiś ca piṣṭābhir liptāni loha-bhāṇḍāni tāmrībhavanti ||</p></div><div class="bv-en" data-show="en"><p>(p). If yellow myrabolans, the hog plum, the shrawana plant, and the priyangu plant be all pounded together, and applied to iron pots, these pots become red.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">harītaka-āmrātakayoḥ</i>… of harītaka (chebulic myrobalan) and āmrātaka (hog plum)</span>; <span class="aw"><i lang="sa-Latn">piṣṭābhiḥ</i>… ground</span>; <span class="aw"><i lang="sa-Latn">śravaṇa-priyaṅgukābhiḥ ca</i>… and with śravaṇa and priyaṅgukā</span>; <span class="aw"><i lang="sa-Latn">liptāni</i>… smeared</span>; <span class="aw"><i lang="sa-Latn">loha-bhāṇḍāni</i>… iron vessels</span>; <span class="aw"><i lang="sa-Latn">tāmrībhavanti</i>… become (like) copper</span>.</p></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">7.2.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रवणप्रियङ्गुकातैलेन दुकूलसर्पनिर्मोकेण वर्त्त्या दीपं प्रज्वाल्य पार्श्वे दीर्घीकृतानि काष्ठानि सर्पवद्दृश्यन्ते ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śravaṇa-priyaṅgukā-tailena dukūla-sarpanirmokeṇa varttyā dīpaṃ prajvālya pārśve dīrghī-kṛtāni kāṣṭhāni sarpavad dṛśyante ||</p></div><div class="bv-en" data-show="en"><p>(q). If a lamp, trimmed with oil extracted from the shrawana and priyangn plants, its wick being made of cloth and the slough of the skins of snakes, is lighted, and long pieces of wood placed near it, those pieces of wood will resemble so many snakes.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śravaṇa-priyaṅgukā-tailena</i>… with oil of śravaṇa and priyaṅgukā</span>; <span class="aw"><i lang="sa-Latn">dukūla-sarpanirmokeṇa</i>… of fine cloth and a snake’s slough</span>; <span class="aw"><i lang="sa-Latn">varttyā</i>… with a wick</span>; <span class="aw"><i lang="sa-Latn">dīpam</i>… a lamp</span>; <span class="aw"><i lang="sa-Latn">prajvālya</i>… having lit</span>; <span class="aw"><i lang="sa-Latn">pārśve</i>… at its side</span>; <span class="aw"><i lang="sa-Latn">dīrghīkṛtāni</i>… laid out lengthwise</span>; <span class="aw"><i lang="sa-Latn">kāṣṭhāni</i>… pieces of wood</span>; <span class="aw"><i lang="sa-Latn">sarpavat</i>… like snakes</span>; <span class="aw"><i lang="sa-Latn">dṛśyante</i>… are seen</span>.</p></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">7.2.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्वेतायाः श्वेतवत्साया गोः क्षीरस्य पानं यशस्यमायुष्यम् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śvetāyāḥ śveta-vatsāyā goḥ kṣīrasya pānaṃ yaśasyam āyuṣyam ||</p></div><div class="bv-en" data-show="en"><p>(r). Drinking the milk of a white cow who has a white calf at her feet is auspicious, produces fame, and preserves life.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śveta-vatsāyāḥ</i>… with a white calf</span>; <span class="aw"><i lang="sa-Latn">śvetāyāḥ</i>… of a white</span>; <span class="aw"><i lang="sa-Latn">goḥ</i>… cow</span>; <span class="aw"><i lang="sa-Latn">kṣīrasya</i>… of the milk</span>; <span class="aw"><i lang="sa-Latn">pānam</i>… the drinking</span>; <span class="aw"><i lang="sa-Latn">yaśasyam</i>… (is) giving fame</span>; <span class="aw"><i lang="sa-Latn">āyuṣyam</i>… giving long life</span>.</p></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">7.2.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणानां प्रशास्तानामाशिषः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇānāṃ praśāstānām āśiṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>(s). The blessings of venerable Brahmans, well propitiated, have the same effect.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">praśastānām</i>… of esteemed</span>; <span class="aw"><i lang="sa-Latn">brāhmaṇānām</i>… brahmins</span>; <span class="aw"><i lang="sa-Latn">āśiṣaḥ</i>… the blessings (too)</span>.</p></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">7.2.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वशास्त्राणि संदृश्य प्रयोगाननुसृत्य च ।<br>कामसूत्रमिदं यत्नात्संक्षेपेण निवेदितम् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrva-śāstrāṇi saṃdṛśya prayogān anusṛtya ca |<br>kāma-sūtram idaṃ yatnāt saṃkṣepeṇa niveditam ||</p></div><div class="bv-en" data-show="en"><p>There are also some verses in conclusion: “Thus have I written in a few words the ‘Science of love,’ after reading the texts of ancient authors, and following the ways of enjoyment mentioned in them.”</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">pūrva-śāstrāṇi</i>… the earlier treatises</span>; <span class="aw"><i lang="sa-Latn">saṃdṛśya</i>… having looked through</span>; <span class="aw"><i lang="sa-Latn">prayogān</i>… the practices</span>; <span class="aw"><i lang="sa-Latn">anusṛtya ca</i>… and having followed</span>; <span class="aw"><i lang="sa-Latn">idam</i>… this</span>; <span class="aw"><i lang="sa-Latn">kāma-sūtram</i>… Kāma Sūtra</span>; <span class="aw"><i lang="sa-Latn">yatnāt</i>… with effort</span>; <span class="aw"><i lang="sa-Latn">saṃkṣepeṇa</i>… in brief</span>; <span class="aw"><i lang="sa-Latn">niveditam</i>… has been set forth</span>.</p></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">7.2.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्ममर्थं च कामं च प्रत्ययं लोकमेव च ।<br>पश्यत्येतस्य तत्त्वज्ञो न च रागात्प्रवर्तते ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmam arthaṃ ca kāmaṃ ca pratyayaṃ lokam eva ca |<br>paśyaty etasya tattva-jño na ca rāgāt pravartate ||</p></div><div class="bv-en" data-show="en"><p>“He who is acquainted with the true principles of this science pays regard to Dharma, Artha, Kama, and to his own experiences, as well as to the teachings of others, and does not act simply on the dictates of his own desire.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">etasya</i>… of this (treatise)</span>; <span class="aw"><i lang="sa-Latn">tattva-jñaḥ</i>… one who knows the truth</span>; <span class="aw"><i lang="sa-Latn">dharmam</i>… dharma</span>; <span class="aw"><i lang="sa-Latn">artham ca</i>… and wealth</span>; <span class="aw"><i lang="sa-Latn">kāmam ca</i>… and pleasure</span>; <span class="aw"><i lang="sa-Latn">pratyayam</i>… (his own) conviction</span>; <span class="aw"><i lang="sa-Latn">lokam eva ca</i>… and the world too</span>; <span class="aw"><i lang="sa-Latn">paśyati</i>… regards</span>; <span class="aw"><i lang="sa-Latn">rāgāt ca</i>… and from passion</span>; <span class="aw"><i lang="sa-Latn">na pravartate</i>… does not act</span>.</p></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">7.2.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अधिकारवशादुक्ता ये चित्रा रागवर्धनाः ।<br>तदनन्तरमत्रैव ते यत्नाद्विनिवारिताः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhikāra-vaśād uktā ye citrā rāga-vardhanāḥ |<br>tad-anantaram atraiva te yatnād vinivāritāḥ ||</p></div><div class="bv-en" data-show="en"><p>As for the errors in the science of love which I have mentioned in this work, on my own authority as an author, I have, immediately after mentioning them, carefully censured and prohibited them.”</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">ye</i>… which</span>; <span class="aw"><i lang="sa-Latn">rāga-vardhanāḥ</i>… increasers of passion</span>; <span class="aw"><i lang="sa-Latn">citrāḥ</i>… strange</span>; <span class="aw"><i lang="sa-Latn">adhikāra-vaśāt</i>… because of the subject in hand</span>; <span class="aw"><i lang="sa-Latn">uktāḥ</i>… have been told</span>; <span class="aw"><i lang="sa-Latn">te</i>… those</span>; <span class="aw"><i lang="sa-Latn">tad-anantaram</i>… immediately after that</span>; <span class="aw"><i lang="sa-Latn">atra eva</i>… right here</span>; <span class="aw"><i lang="sa-Latn">yatnāt</i>… with care</span>; <span class="aw"><i lang="sa-Latn">vinivāritāḥ</i>… have been forbidden</span>.</p></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">7.2.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न शास्त्रमस्तीत्येतेन प्रयोगो हि समीक्ष्यते ।<br>शास्त्रार्थान्व्यापिनो विद्यात्प्रयोगांस्त्वेकदेशिकान् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na śāstram astīty etena prayogo hi samīkṣyate |<br>śāstrārthān vyāpino vidyāt prayogāṃs tv eka-deśikān ||</p></div><div class="bv-en" data-show="en"><p>“An act is never looked upon with indulgence for the simple reason that it is authorised by the science, because it ought to be remembered that it is the intention of the science, that the rules which it contains should only be acted upon in particular cases.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">śāstram</i>… a treatise</span>; <span class="aw"><i lang="sa-Latn">asti</i>… exists</span>; <span class="aw"><i lang="sa-Latn">iti etena</i>… for this reason</span>; <span class="aw"><i lang="sa-Latn">prayogaḥ hi</i>… the practice indeed</span>; <span class="aw"><i lang="sa-Latn">na samīkṣyate</i>… is not regarded (as right)</span>; <span class="aw"><i lang="sa-Latn">śāstra-arthān</i>… the teachings of a treatise</span>; <span class="aw"><i lang="sa-Latn">vyāpinaḥ</i>… as reaching everywhere</span>; <span class="aw"><i lang="sa-Latn">vidyāt</i>… one should know</span>; <span class="aw"><i lang="sa-Latn">prayogān tu</i>… but the practices</span>; <span class="aw"><i lang="sa-Latn">ekadeśikān</i>… as belonging to one region</span>.</p></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">7.2.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बाभ्रवीयांश्च सूत्रार्थानागमय्य विमृश्य च ।<br>वात्स्यायनश्चकारेदं कामसूत्रं यथाविधि ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bābhravīyāṃś ca sūtrārthān āgamayya vimṛśya ca |<br>vātsyāyanaś cakāredaṃ kāma-sūtraṃ yathā-vidhi ||</p></div><div class="bv-en" data-show="en"><p>After reading and considering the works of Babhravya and other ancient authors, and thinking over the meaning of the rules given by them, the Kama Sutra was composed, according to the precepts of Holy Writ,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bābhravīyān ca</i>… and of Bābhravya</span>; <span class="aw"><i lang="sa-Latn">sūtra-arthān</i>… the meanings of the sūtras</span>; <span class="aw"><i lang="sa-Latn">āgamayya</i>… having learnt</span>; <span class="aw"><i lang="sa-Latn">vimṛśya ca</i>… and having pondered</span>; <span class="aw"><i lang="sa-Latn">vātsyāyanaḥ</i>… Vātsyāyana</span>; <span class="aw"><i lang="sa-Latn">idam</i>… this</span>; <span class="aw"><i lang="sa-Latn">kāma-sūtram</i>… Kāma Sūtra</span>; <span class="aw"><i lang="sa-Latn">yathā-vidhi</i>… according to rule</span>; <span class="aw"><i lang="sa-Latn">cakāra</i>… made</span>.</p></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">7.2.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेतद्ब्रह्मचर्येण परेण च समाधिना ।<br>विहितं लोकयात्रार्थं न रागार्थोऽस्य संविधिः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad etad brahmacaryeṇa pareṇa ca samādhinā |<br>vihitaṃ loka-yātrārthaṃ na rāgārtho 'sya saṃvidhiḥ ||</p></div><div class="bv-en" data-show="en"><p>for the benefit of the world, by Vatsyayana, while leading the life of a religious student, and wholly engaged in the contemplation of the Deity.” “This work is not intended to be used merely as an instrument for satisfying our desires.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tat etat</i>… this same (work)</span>; <span class="aw"><i lang="sa-Latn">brahmacaryeṇa</i>… with chastity</span>; <span class="aw"><i lang="sa-Latn">pareṇa ca</i>… and with the highest</span>; <span class="aw"><i lang="sa-Latn">samādhinā</i>… concentration</span>; <span class="aw"><i lang="sa-Latn">loka-yātrā-artham</i>… for the course of the world’s life</span>; <span class="aw"><i lang="sa-Latn">vihitam</i>… was composed</span>; <span class="aw"><i lang="sa-Latn">asya</i>… of it</span>; <span class="aw"><i lang="sa-Latn">saṃvidhiḥ</i>… the arrangement</span>; <span class="aw"><i lang="sa-Latn">na rāga-arthaḥ</i>… (is) not for the sake of passion</span>.</p></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">7.2.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रक्षन्धर्मार्थकामानां स्थितिं स्वां लोकवर्तिनीम् ।<br>अस्य शास्त्रस्य तत्त्वज्ञो भवत्येव जितेन्द्रियः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rakṣan dharmārtha-kāmānāṃ sthitiṃ svāṃ loka-vartinīm |<br>asya śāstrasya tattva-jño bhavaty eva jitendriyaḥ ||</p></div><div class="bv-en" data-show="en"><p>A person, acquainted with the true principles of this science, and who preserves his Dharma, Artha, and Kama, and has regard for the practices of the people, is sure to obtain the mastery over his senses.”</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">asya</i>… of this</span>; <span class="aw"><i lang="sa-Latn">śāstrasya</i>… treatise</span>; <span class="aw"><i lang="sa-Latn">tattva-jñaḥ</i>… one who knows the truth</span>; <span class="aw"><i lang="sa-Latn">dharma-artha-kāmānām</i>… of dharma, wealth and pleasure</span>; <span class="aw"><i lang="sa-Latn">svām</i>… his own</span>; <span class="aw"><i lang="sa-Latn">loka-vartinīm</i>… observed in the world</span>; <span class="aw"><i lang="sa-Latn">sthitim</i>… the standing</span>; <span class="aw"><i lang="sa-Latn">rakṣan</i>… preserving</span>; <span class="aw"><i lang="sa-Latn">jita-indriyaḥ</i>… one whose senses are conquered</span>; <span class="aw"><i lang="sa-Latn">bhavati eva</i>… surely becomes</span>.</p></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">7.2.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेतत्कुशलो विद्वान्धर्मार्थाववलोकयन् ।<br>नातिरागात्मकः कामी प्रयुञ्जानः प्रसिध्यति ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad etat kuśalo vidvān dharmārthāv avalokayan |<br>nātirāgātmakaḥ kāmī prayuñjānaḥ prasidhyati ||</p></div><div class="bv-en" data-show="en"><p>“In short, an intelligent and prudent person, attending to Dharma and Artha, and attending to Kama also, without becoming the slave of his passions, obtains success in everything that he may undertake.”</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">kuśalaḥ</i>… skilful</span>; <span class="aw"><i lang="sa-Latn">vidvān</i>… a wise man</span>; <span class="aw"><i lang="sa-Latn">dharma-arthau</i>… dharma and wealth</span>; <span class="aw"><i lang="sa-Latn">avalokayan</i>… looking to</span>; <span class="aw"><i lang="sa-Latn">na atirāga-ātmakaḥ</i>… not given to too much passion</span>; <span class="aw"><i lang="sa-Latn">kāmī</i>… as a lover</span>; <span class="aw"><i lang="sa-Latn">tat etat</i>… this same (teaching)</span>; <span class="aw"><i lang="sa-Latn">prayuñjānaḥ</i>… using</span>; <span class="aw"><i lang="sa-Latn">prasidhyati</i>… succeeds</span>.</p></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चण्डवेगां रञ्जयितुमशक्नुवन्योगानाचरेत् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caṇḍa-vegāṃ rañjayitum aśaknuvan yogān ācaret ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">caṇḍa-vegām</i> a woman of strong passion; <i lang="sa-Latn">rañjayitum</i> to satisfy; <i lang="sa-Latn">aśaknuvan</i> one who is not able; <i lang="sa-Latn">yogān</i> devices; <i lang="sa-Latn">ācaret</i> should use.</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="7-1.html">← 7.1</a><span></span></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_vAtsyAyana-kAmasUtra.xml">GRETIL</a>, data entry by Jean Fezas; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-kama-sutra">About this text</a>.</p>
-<p class="lic">English by Richard Burton, F. F. Arbuthnot, Bhagvanlal Indraji and Shivaram Parashuram Bhide, from <a href="https://www.gutenberg.org/ebooks/27827">The Kama Sutra of Vatsyayana (Kama Shastra Society, 1883)</a>; in the public domain. <a href="../../attributions.html#text-kama-sutra">About the translation</a>.</p>
-<p class="lic">Anvaya (the words in prose order, each with its meaning) made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="../../attributions.html#anvaya">About the anvaya</a>.</p>
-<p class="lic">By choice, 7.2.15 has none: they describe sexual contact with, or harm to, a child, a young girl or someone unwilling.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>If a man is unable to satisfy a Hastini, or elephant woman, he should have recourse to various means to excite her passion.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रागस्योपक्रमे संबाधस्य करेणोपमर्दनं तस्या रसप्राप्तिकाले च रतयोजनमिति रागप्रत्यानयनम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rāgasyopakrame saṃbādhasya kareṇopamardanaṃ tasyā rasa-prāpti-kāle ca rata-yojanam iti rāga-pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">rāgasya</i> of passion; <i lang="sa-Latn">upakrame</i> at the beginning; <i lang="sa-Latn">kareṇa</i> with the hand; <i lang="sa-Latn">saṃbādhasya</i> of the vulva; <i lang="sa-Latn">upamardanam</i> the rubbing; <i lang="sa-Latn">tasyāḥ</i> her; <i lang="sa-Latn">rasa-prāpti-kāle ca</i> and at the time of reaching pleasure; <i lang="sa-Latn">rata-yojanam</i> the starting of union; <i lang="sa-Latn">iti</i> thus; <i lang="sa-Latn">rāga-pratyānayanam</i> (is) the bringing back of passion.</p>
+</div>
+<div class="bv-en" data-show="en"><p>At the commencement he should rub her yoni with his hand or fingers, and not begin to have intercourse with her until she becomes excited, or experiences pleasure. This is one way of exciting a woman.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">औपरिष्टकं मन्दवेगस्य गतवयसो व्यायतस्य रतश्रान्तस्य च रागप्रत्यानयनम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aupariṣṭakaṃ manda-vegasya gata-vayaso vyāyatasya rata-śrāntasya ca rāga-pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">manda-vegasya</i> of a man of weak passion; <i lang="sa-Latn">gata-vayasaḥ</i> past his youth; <i lang="sa-Latn">vyāyatasya</i> of a heavily built one; <i lang="sa-Latn">rata-śrāntasya ca</i> and of one tired by love-making; <i lang="sa-Latn">aupariṣṭakam</i> oral union; <i lang="sa-Latn">rāga-pratyānayanam</i> (is) the bringing back of passion.</p>
+</div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपद्रव्याणि वा योजयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apadravyāṇi vā yojayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">apadravyāṇi vā</i> or artificial aids; <i lang="sa-Latn">yojayet</i> he may apply.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, he may make use of certain Apadravyas, or things which are put on or around the lingam to supplement its length or its thickness, so as to fit it to the yoni.</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v5">5–6</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v5" data-n="5">
+<p class="sloka" lang="sa" data-show="sa">तानि सुवर्णरजतताम्रकालायसगजदन्तगवलद्रव्यमयाणि ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāni suvarṇa-rajata-tāmra-kālāyasa-gajadanta-gavala-dravya-mayāṇi ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tāni</i> these; <i lang="sa-Latn">suvarṇa-rajata-tāmra-kālāyasa-gajadanta-gavala-dravya-mayāṇi</i> (are) made of the materials gold, silver, copper, iron, ivory and buffalo horn.</p>
+</div>
+<div class="bv-part" id="v6" data-n="6">
+<p class="sloka" lang="sa" data-show="sa">त्रापुषाणि सैसकानि च मृदूनि शीतवीर्याणि कर्मणि च धृष्णूनि भवन्तीति बाभ्रवीया योगाः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">trāpuṣāṇi saisakāni ca mṛdūni śīta-vīryāṇi karmaṇi ca dhṛṣṇūni bhavantīti bābhravīyā yogāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">trāpuṣāṇi</i> those of tin; <i lang="sa-Latn">saisakāni ca</i> and those of lead; <i lang="sa-Latn">mṛdūni</i> soft; <i lang="sa-Latn">śīta-vīryāṇi</i> cooling in effect; <i lang="sa-Latn">karmaṇi ca</i> and in the act; <i lang="sa-Latn">dhṛṣṇūni</i> bold; <i lang="sa-Latn">bhavanti</i> are; <i lang="sa-Latn">iti</i> thus (are); <i lang="sa-Latn">bābhravīyāḥ</i> of the followers of Bābhravya; <i lang="sa-Latn">yogāḥ</i> the devices.</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>In the opinion of Babhravya, these Apadravyas should be made of gold, silver, copper, iron, ivory, buffalo’s horn, various kinds of wood, tin or lead, and should be soft, cool, provocative of sexual vigour, and well fitted to serve the intended purpose.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दारुमयानि साम्यतश्चेति वात्स्यायनः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dāru-mayāni sāmyataś ceti vātsyāyanaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">dāru-mayāni</i> those made of wood; <i lang="sa-Latn">sāmyataḥ ca</i> also, by likeness (to the organ); <i lang="sa-Latn">iti vātsyāyanaḥ</i> so (says) Vātsyāyana.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Vatsyayana, however, says that they may be made according to the natural liking of each individual.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लिङ्गप्रमाणान्तरं बिन्दुभिः कर्कशपर्यन्तं बहुलं स्यात् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">liṅga-pramāṇāntaraṃ bindubhiḥ karkaśa-paryantaṃ bahulaṃ syāt ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">liṅga-pramāṇa-antaram</i> with an inside of the measure of the organ; <i lang="sa-Latn">bindubhiḥ</i> with drops (raised dots); <i lang="sa-Latn">karkaśa-paryantam</i> rough at the edge; <i lang="sa-Latn">bahulam</i> thickly set; <i lang="sa-Latn">syāt</i> (the ring) should be.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The following are the different kinds of Apadravyas. (1). “The armlet” (Valaya) should be of the same size as the lingam, and should have its outer surface made rough with globules.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एते एव द्वे संघाटी ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ete eva dve saṃghāṭī ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ete eva</i> these same; <i lang="sa-Latn">dve</i> two; <i lang="sa-Latn">saṃghāṭī</i> (are) the saṃghāṭī (the pair).</p>
+</div>
+<div class="bv-en" data-show="en"><p>(2). “The couple” (Sanghati) is formed of two armlets.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिप्रभृति यावत्प्रमाणं वा चूडकः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tri-prabhṛti yāvat pramāṇaṃ vā cūḍakaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tri-prabhṛti</i> beginning with three (rings); <i lang="sa-Latn">yāvat pramāṇam vā</i> or as far as the measure (goes); <i lang="sa-Latn">cūḍakaḥ</i> (is) the cūḍaka (the bracelet).</p>
+</div>
+<div class="bv-en" data-show="en"><p>(3). “The bracelet” (Chudaka) is made by joining three or more armlets, until they come up to the required length of the lingam.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकामेव लतिकां प्रमाणवशेन वेष्टयेदित्येकचूडकः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekām eva latikāṃ pramāṇa-vaśena veṣṭayed ity eka-cūḍakaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ekām eva</i> just one; <i lang="sa-Latn">latikām</i> thin strand; <i lang="sa-Latn">pramāṇa-vaśena</i> according to the measure; <i lang="sa-Latn">veṣṭayet</i> one should wind round; <i lang="sa-Latn">iti</i> this; <i lang="sa-Latn">eka-cūḍakaḥ</i> (is) the single cūḍaka.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(4). “The single bracelet” is formed by wrapping a single wire around the lingam, according to its dimensions.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उभयतोमुखच्छिद्रः स्थूलकर्कशवृषणगुटिकायुक्तः प्रमाणवशयोगी कट्यां बद्धः कञ्चुको जालकं वा ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ubhayatomukha-cchidraḥ sthūla-karkaśa-vṛṣaṇa-guṭikāyuktaḥ pramāṇa-vaśa-yogī kaṭyāṃ baddhaḥ kañcuko jālakaṃ vā ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ubhayatomukha-chidraḥ</i> having an opening at both ends; <i lang="sa-Latn">sthūla-karkaśa-vṛṣaṇa-guṭikā-yuktaḥ</i> fitted with large, rough, testicle-shaped beads; <i lang="sa-Latn">pramāṇa-vaśa-yogī</i> fitting according to the measure; <i lang="sa-Latn">kaṭyām</i> on the waist; <i lang="sa-Latn">baddhaḥ</i> tied; <i lang="sa-Latn">kañcukaḥ</i> (is) the kañcuka (the jacket); <i lang="sa-Latn">jālakam vā</i> or the jālaka (the net).</p>
+</div>
+<div class="bv-en" data-show="en"><p>(5). The Kantuka or Jalaka is a tube open at both ends, with a hole through it, outwardly rough and studded with soft globules, and made to fit the side of the yoni, and tied to the waist.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदभावेऽलाबूनालकं वेणुश्च तैलकषायैः सुभावितः सूत्रेण कट्यां बद्धः श्लक्ष्णा काष्ठमाला वा ग्रथिता बहुभिरामलकास्थिभिः संयुक्तेत्यपविद्धयोगाः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad-abhāve ’lābūnālakaṃ veṇuś ca taila-kaṣāyaiḥ subhāvitaḥ sūtreṇa kaṭyāṃ baddhaḥ ślakṣṇā kāṣṭha-mālā vā grathitā bahubhir āmalakāsthibhiḥ saṃyuktety apaviddha-yogāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tad-abhāve</i> in the absence of that; <i lang="sa-Latn">alābū-nālakam</i> the hollow stalk of a bottle gourd; <i lang="sa-Latn">veṇuḥ ca</i> and a bamboo; <i lang="sa-Latn">taila-kaṣāyaiḥ</i> with oils and decoctions; <i lang="sa-Latn">subhāvitaḥ</i> well steeped; <i lang="sa-Latn">sūtreṇa</i> with a string; <i lang="sa-Latn">kaṭyām</i> on the waist; <i lang="sa-Latn">baddhaḥ</i> tied; <i lang="sa-Latn">ślakṣṇā</i> smooth; <i lang="sa-Latn">kāṣṭha-mālā vā</i> or a string of wooden beads; <i lang="sa-Latn">bahubhiḥ</i> with many; <i lang="sa-Latn">āmalaka-asthibhiḥ</i> stones of āmalaka (emblic myrobalan); <i lang="sa-Latn">saṃyuktā</i> joined; <i lang="sa-Latn">grathitā</i> strung; <i lang="sa-Latn">iti</i> thus (are); <i lang="sa-Latn">apaviddha-yogāḥ</i> the devices without piercing.</p>
+</div>
+<div class="bv-en" data-show="en"><p>When such a thing cannot be obtained, then a tube made of the wood apple, or tubular stalk of the bottle gourd, or a reed made soft with oil and extracts of plants, and tied to the waist with strings, may be made use of, as also a row of soft pieces of wood tied together. The above are the things that can be used in connection with or in the place of the lingam.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न त्वविद्धस्य कस्य चिद्व्यवहृतिरस्तीति ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tv aviddhasya kasya cid vyavahṛtir astīti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">aviddhasya tu</i> but of one not pierced; <i lang="sa-Latn">kasya cit</i> of any man; <i lang="sa-Latn">vyavahṛtiḥ</i> the practice (of love); <i lang="sa-Latn">na asti</i> does not exist; <i lang="sa-Latn">iti</i> so (it is said).</p>
+</div>
+<div class="bv-en" data-show="en"><p>The people of the southern countries think that true sexual pleasure cannot be obtained without perforating the lingam,</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दाक्षिणात्यानां लिङ्गस्य कर्णयोरिव व्यधनं बालस्य ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dākṣiṇātyānāṃ liṅgasya karṇayor iva vyadhanaṃ bālasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and they therefore cause it to be pierced like the lobes of the ears of an infant pierced for earrings.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युवा तु शस्त्रेण छेदयित्वा यावद्रुधिरस्यागमनं तावदुदके तिष्ठेत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yuvā tu śastreṇa chedayitvā yāvad rudhirasyāgamanaṃ tāvad udake tiṣṭhet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yuvā tu</i> but a young man; <i lang="sa-Latn">śastreṇa</i> with a blade; <i lang="sa-Latn">chedayitvā</i> having had (it) cut; <i lang="sa-Latn">yāvat</i> as long as; <i lang="sa-Latn">rudhirasya</i> of blood; <i lang="sa-Latn">āgamanam</i> (there is) a coming; <i lang="sa-Latn">tāvat</i> so long; <i lang="sa-Latn">udake</i> in water; <i lang="sa-Latn">tiṣṭhet</i> should stand.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now, when a young man perforates his lingam he should pierce it with a sharp instrument, and then stand in water so long as the blood continues to flow.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैशद्यार्थं च तस्यां रात्रौ निर्बन्धाद्व्यवायः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśadyārthaṃ ca tasyāṃ rātrau nirbandhād vyavāyaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">vaiśadya-artham ca</i> and for the clearing (of the hole); <i lang="sa-Latn">tasyām</i> on that; <i lang="sa-Latn">rātrau</i> night; <i lang="sa-Latn">nirbandhāt</i> with persistence; <i lang="sa-Latn">vyavāyaḥ</i> (there should be) sexual union.</p>
+</div>
+<div class="bv-en" data-show="en"><p>At night he should engage in sexual intercourse, even with vigour, so as to clean the hole.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः कषायैरेकदिनान्तरितं शोधनम् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ kaṣāyair eka-dināntaritaṃ śodhanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tataḥ</i> then; <i lang="sa-Latn">kaṣāyaiḥ</i> with decoctions; <i lang="sa-Latn">eka-dina-antaritam</i> at intervals of one day; <i lang="sa-Latn">śodhanam</i> (there is) the cleansing.</p>
+</div>
+<div class="bv-en" data-show="en"><p>After this he should continue to wash the hole with decoctions,</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेतसकुटजशङ्कुभिः क्रमेण वर्धमानस्य वर्धनैर्बन्धनम् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vetasa-kuṭaja-śaṅkubhiḥ krameṇa vardhamānasya vardhanair bandhanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">vetasa-kuṭaja-śaṅkubhiḥ</i> with pegs of vetasa (cane) and kuṭaja; <i lang="sa-Latn">vardhanaiḥ</i> that enlarge; <i lang="sa-Latn">krameṇa</i> by degrees; <i lang="sa-Latn">vardhamānasya</i> of the growing (hole); <i lang="sa-Latn">bandhanam</i> (there is) the binding.</p>
+</div>
+<div class="bv-en" data-show="en"><p>and increase the size by putting into it small pieces of cane, and the wrightia antidysenterica, and thus gradually enlarging the orifice.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यष्टीमधुकेन मधुयुक्तेन शोधनम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaṣṭī-madhukena madhu-yuktena śodhanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">madhu-yuktena</i> joined with honey; <i lang="sa-Latn">yaṣṭī-madhukena</i> with yaṣṭī-madhuka (liquorice); <i lang="sa-Latn">śodhanam</i> (there is) the cleansing.</p>
+</div>
+<div class="bv-en" data-show="en"><p>It may also be washed with liquorice mixed with honey,</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः सीसकपत्त्रकर्णिकया वर्धयेत् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ sīsaka-pattra-karṇikayā vardhayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tataḥ</i> then; <i lang="sa-Latn">sīsaka-pattra-karṇikayā</i> with a roll of leaf-lead; <i lang="sa-Latn">vardhayet</i> one should enlarge (it).</p>
+</div>
+<div class="bv-en" data-show="en"><p>and the size of the hole increased by the fruit stalks of the sima-patra plant.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">म्रक्षयेद्भल्लातकतैलेनेति व्यधनयोगाः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mrakṣayed bhallātaka-taileneti vyadhana-yogāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bhallātaka-tailena</i> with oil of bhallātaka (marking-nut); <i lang="sa-Latn">mrakṣayet</i> one should rub (it); <i lang="sa-Latn">iti</i> thus (end); <i lang="sa-Latn">vyadhana-yogāḥ</i> the methods of piercing.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The hole should be annointed with a small quantity of oil.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मिन्ननेकाकृतिविकल्पान्यपद्रव्याणि योजयेत् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasminn anekākṛti-vikalpāny apadravyāṇi yojayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tasmin</i> in that (hole); <i lang="sa-Latn">aneka-ākṛti-vikalpāni</i> of many different shapes; <i lang="sa-Latn">apadravyāṇi</i> artificial aids; <i lang="sa-Latn">yojayet</i> he may put.</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the hole made in the lingam a man may put Apadravyas of various forms,</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वृत्तमेकतो वृतअमुदूखलकं कुसुमकं कण्टकितं कङ्कास्थि गजकरकमष्टमण्डलकं भ्रमरकं शृङ्गाटकमन्यानि वोपायतः कर्मतश्च बहुकर्मसहता चैषां मृदुकर्कशता यथासात्म्यम् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vṛttam ekato vṛtaam udūkhalakaṃ kusumakaṃ kaṇṭakitaṃ kaṅkāsthi gaja-karakam aṣṭa-maṇḍalakaṃ bhramarakaṃ śṛṅgāṭakam anyāni vopāyataḥ karmataś ca bahu-karma-sahatā caiṣāṃ mṛdu-karkaśatā yathā-sātmyam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">vṛttam</i> the round; <i lang="sa-Latn">ekataḥ vṛttam</i> the round on one side; <i lang="sa-Latn">udūkhalakam</i> the little mortar; <i lang="sa-Latn">kusumakam</i> the little flower; <i lang="sa-Latn">kaṇṭakitam</i> the thorny; <i lang="sa-Latn">kaṅka-asthi</i> the heron’s bone; <i lang="sa-Latn">gaja-karakam</i> the elephant’s trunk; <i lang="sa-Latn">aṣṭa-maṇḍalakam</i> the eight-circled; <i lang="sa-Latn">bhramarakam</i> the little bee; <i lang="sa-Latn">śṛṅgāṭakam</i> the water chestnut; <i lang="sa-Latn">anyāni vā</i> or others; <i lang="sa-Latn">upāyataḥ</i> by the means; <i lang="sa-Latn">karmataḥ ca</i> and by the action; <i lang="sa-Latn">eṣām ca</i> and of these; <i lang="sa-Latn">bahu-karma-sahatā</i> the being fit for much use; <i lang="sa-Latn">mṛdu-karkaśatā</i> the being soft or rough; <i lang="sa-Latn">yathā-sātmyam</i> (is) as suits (each person).</p>
+</div>
+<div class="bv-en" data-show="en"><p>such as the “round,” the “round on one side,” the “wooden mortar,” the “flower,” the “armlet,” the “bone of the heron,” the “goad of the elephant,” the “collection of eight balls,” the “lock of hair,” the “place where four roads meet,” and other things named according to their forms and means of using them. All these Apadravyas should be rough on the outside according to their requirements.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं वृक्षजानां जन्तूनां शूकैरुपहितं लिङ्गं दशरात्रं तैलेन मृदितं पुनरुपतृंहितं पुनः प्रमृदितमिति जातशोफं खट्वायामधोमुखस्तदन्तरे लम्बयेत् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ vṛkṣa-jānāṃ jantūnāṃ śūkair upahitaṃ liṅgaṃ daśarātraṃ tailena mṛditaṃ punar upatṛṃhitaṃ punaḥ pramṛditam iti jāta-śophaṃ khaṭvāyām adho-mukhas tad-antare lambayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">evam</i> thus; <i lang="sa-Latn">vṛkṣa-jānām</i> born on trees; <i lang="sa-Latn">jantūnām</i> of insects; <i lang="sa-Latn">śūkaiḥ</i> with the bristles; <i lang="sa-Latn">upahitam</i> covered; <i lang="sa-Latn">liṅgam</i> the organ; <i lang="sa-Latn">daśa-rātram</i> for ten nights; <i lang="sa-Latn">tailena</i> with oil; <i lang="sa-Latn">mṛditam</i> rubbed; <i lang="sa-Latn">punaḥ</i> again; <i lang="sa-Latn">upabṛṃhitam</i> made to swell; <i lang="sa-Latn">punaḥ</i> again; <i lang="sa-Latn">pramṛditam</i> well rubbed; <i lang="sa-Latn">iti</i> thus; <i lang="sa-Latn">jāta-śopham</i> when the swelling has arisen; <i lang="sa-Latn">khaṭvāyām</i> on a cot; <i lang="sa-Latn">adhaḥ-mukhaḥ</i> (lying) face down; <i lang="sa-Latn">tad-antare</i> through an opening in it; <i lang="sa-Latn">lambayet</i> he should let hang.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The ways of enlarging the lingam must be now related. When a man wishes to enlarge his lingam, he should rub it with the bristles of certain insects that live in trees, and then, after rubbing it for ten nights with oils, he should again rub it with the bristles as before. By continuing to do this a swelling will be gradually produced in the lingam, and he should then lie on a cot, and cause his lingam to hang down through a hole in the cot.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र शीतैः कषायैः कृतवेदनानिग्रहं सोपक्रमेण निष्पादयेत् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra śītaiḥ kaṣāyaiḥ kṛta-vedanānigrahaṃ sopakrameṇa niṣpādayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tatra</i> then; <i lang="sa-Latn">śītaiḥ</i> with cool; <i lang="sa-Latn">kaṣāyaiḥ</i> decoctions; <i lang="sa-Latn">kṛta-vedanā-nigraham</i> with the pain subdued; <i lang="sa-Latn">sopakrameṇa</i> with treatment; <i lang="sa-Latn">niṣpādayet</i> he should complete (it).</p>
+</div>
+<div class="bv-en" data-show="en"><p>After this he should take away all the pain from the swelling by using cool concoctions.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स यावज्जीवं शूकजो नाम शोफो विटानाम् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa yāvaj-jīvaṃ śūkajo nāma śopho viṭānām ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">saḥ</i> that; <i lang="sa-Latn">śūka-jaḥ nāma</i> called born of bristles; <i lang="sa-Latn">viṭānām</i> of gallants; <i lang="sa-Latn">śophaḥ</i> swelling; <i lang="sa-Latn">yāvat-jīvam</i> (lasts) for life.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The swelling, which is called “Suka,” and is often brought about among the people of the Dravida country, lasts for life.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्वगन्धाशबरकन्दजलशूकबृहतीफलमहीषनवनीतहस्तिकर्णवज्रवल्लीरसैरेकैकेन परिमर्दनं मासिकं वर्धनम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśvagandhā-śabarakanda-jalaśūka-bṛhatīphala-mahīṣa-navanīta-hastikarṇa-vajravallī-rasair ekaikena parimardanaṃ māsikaṃ vardhanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">aśvagandhā-śabarakanda-jalaśūka-bṛhatīphala-māhiṣa-navanīta-hastikarṇa-vajravallī-rasaiḥ</i> with the juices of aśvagandhā (winter cherry), śabara-kanda, jala-śūka, bṛhatī fruit (wild eggplant), buffalo butter, hastikarṇa and vajravallī; <i lang="sa-Latn">ekaikena</i> with each singly; <i lang="sa-Latn">parimardanam</i> the rubbing; <i lang="sa-Latn">māsikam</i> lasting a month; <i lang="sa-Latn">vardhanam</i> (is) an enlargement.</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the lingam is rubbed with the following things, viz., the plant physalis flexuosa, the shavara-kandaka plant, the jalasuka plant, the fruit of the egg plant, the butter of a she buffalo, the hastri-charma plant, and the juice of the vajra-rasa plant, a swelling lasting for one month will be produced.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतैरेव कषायैः पक्वेन तैलेन परिमर्दनं षाण्मास्यम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etair eva kaṣāyaiḥ pakvena tailena parimardanaṃ ṣāṇmāsyam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">etaiḥ eva</i> with these same; <i lang="sa-Latn">kaṣāyaiḥ</i> decoctions; <i lang="sa-Latn">pakvena</i> cooked; <i lang="sa-Latn">tailena</i> with oil; <i lang="sa-Latn">parimardanam</i> the rubbing; <i lang="sa-Latn">ṣāṇmāsyam</i> (is) lasting six months.</p>
+</div>
+<div class="bv-en" data-show="en"><p>By rubbing it with oil boiled in the concoctions of the above things, the same effect will be produced, but lasting for six months.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दाडिमत्रापुषबीजानि बालुका बृहतीफलरसश्चेति मिद्वग्निना पक्वेन तैलेन परिमर्दनं परिषेको वा ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dāḍima-trāpuṣa-bījāni bālukā bṛhatī-phala-rasaś ceti midv-agninā pakvena tailena parimardanaṃ pariṣeko vā ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">dāḍima-trāpuṣa-bījāni</i> seeds of dāḍima (pomegranate) and trapuṣa (cucumber); <i lang="sa-Latn">bālukā</i> bālukā; <i lang="sa-Latn">bṛhatī-phala-rasaḥ ca</i> and the juice of bṛhatī fruit (wild eggplant); <i lang="sa-Latn">iti</i> with these; <i lang="sa-Latn">mṛdu-agninā</i> over a gentle fire; <i lang="sa-Latn">pakvena</i> cooked; <i lang="sa-Latn">tailena</i> with oil; <i lang="sa-Latn">parimardanam</i> (there is) the rubbing; <i lang="sa-Latn">pariṣekaḥ vā</i> or the pouring on.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The enlargement of the lingam is also effected by rubbing it or moistening it with oil boiled on a moderate fire along with the seeds of the pomegranate, and the cucumber, the juices of the valuka plant, the hasti-charma plant, and the egg-plant.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तांस्तांश्च योगानाप्तेभ्यो बुध्येत ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāṃs tāṃś ca yogān āptebhyo budhyeta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tān tān ca</i> and various; <i lang="sa-Latn">yogān</i> devices; <i lang="sa-Latn">āptebhyaḥ</i> from trustworthy people; <i lang="sa-Latn">budhyeta</i> one should learn.</p>
+</div>
+<div class="bv-en" data-show="en"><p>In addition to the above, other means may be learnt from experienced and confidential persons.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथ स्नुहीकण्टकचूर्णैः पुनर्नवावानरपुरिषलाङ्गलिकामूलमिश्रैर्यामवकिरेत्सा नान्यं कामयेत् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atha snuhī-kaṇṭaka-cūrṇaiḥ punarnavā-vānara-puriṣa-lāṅgalikā-mūla-miśrair yām avakiret sā nānyaṃ kāmayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">atha</i> now; <i lang="sa-Latn">punarnavā-vānara-purīṣa-lāṅgalikā-mūla-miśraiḥ</i> mixed with punarnavā (hogweed), monkey’s dung and root of lāṅgalikā; <i lang="sa-Latn">snuhī-kaṇṭaka-cūrṇaiḥ</i> with powders of thorns of snuhī (a spurge); <i lang="sa-Latn">yām</i> whom; <i lang="sa-Latn">avakiret</i> one may sprinkle; <i lang="sa-Latn">sā</i> she; <i lang="sa-Latn">anyam</i> another man; <i lang="sa-Latn">na kāmayet</i> would not desire.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The miscellaneous experiments and recipes are as follows: (a). If a man mixes the powder of the milk hedge plant, and the kantaka plant with the excrement of a monkey, and the powdered root of the lanjalalika plant, and throws this mixture on a woman, she will not love any body else afterwards.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथा सोमलतावल्गुजाभृङ्गलोहोपजिह्विकाचूर्णैर्व्याधिघातकजम्बूफलरसनिर्यासेन घनीकृतेन च लिप्तसंबाधां गच्छतो रागो नश्यति ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathā somalatāvalgujā-bhṛṅga-lohopajihvikā-cūrṇair vyādhi-ghātaka-jambū-phala-rasa-niryāsena ghanī-kṛtena ca lipta-saṃbādhāṃ gacchato rāgo naśyati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tathā</i> likewise; <i lang="sa-Latn">somalatā-avalgujā-bhṛṅga-loha-upajihvikā-cūrṇaiḥ</i> with powders of somalatā, avalgujā, bhṛṅga (false daisy), iron and termite; <i lang="sa-Latn">ghanīkṛtena ca</i> and with the thickened; <i lang="sa-Latn">vyādhighātaka-jambū-phala-rasa-niryāsena</i> extract of juice of the fruits of vyādhighātaka (golden shower tree) and jambū (black plum); <i lang="sa-Latn">lipta-saṃbādhām</i> to a woman whose vulva is smeared; <i lang="sa-Latn">gacchataḥ</i> of a man going; <i lang="sa-Latn">rāgaḥ</i> the passion; <i lang="sa-Latn">naśyati</i> perishes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(b). If a man thickens the juice of the fruits of the cassia fistula, and the eugenia jambolana by mixing them with the powder of the soma plant, the vernonia anthelmintica, the eclipta prostata, and the lohopa-jihirka, and applies this composition to the yoni of a woman, and then has sexual intercourse with her, his love for her will be destroyed.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोपालिकाबहुपादिकाजिह्विकाचूर्णैर्माहिषतक्रयुक्तैः स्नातां गच्छतो रागो नश्यति ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gopālikā-bahupādikā-jihvikā-cūrṇair māhiṣa-takra-yuktaiḥ snātāṃ gacchato rāgo naśyati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">māhiṣa-takra-yuktaiḥ</i> joined with buffalo buttermilk; <i lang="sa-Latn">gopālikā-bahupādikā-jihvikā-cūrṇaiḥ</i> with powders of gopālikā, bahupādikā and jihvikā; <i lang="sa-Latn">snātām</i> to a woman who has bathed; <i lang="sa-Latn">gacchataḥ</i> of a man going; <i lang="sa-Latn">rāgaḥ</i> the passion; <i lang="sa-Latn">naśyati</i> perishes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(c). The same effect is produced if a man has connection with a woman who has bathed in the butter-milk of a she-buffalo mixed with the powders of the gopalika plant, the banu-padika plant, and the yellow amaranth.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नीपाम्रातकजम्बूकुसुमयुक्तमनुलेपनं दौर्भाग्यकरं स्रजश्च ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nīpāmrātaka-jambū-kusuma-yuktam anu-lepanaṃ daurbhāgya-karaṃ srajaś ca ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">nīpa-āmrātaka-jambū-kusuma-yuktam</i> joined with the flowers of nīpa (kadamba), āmrātaka (hog plum) and jambū (black plum); <i lang="sa-Latn">anulepanam</i> an ointment; <i lang="sa-Latn">daurbhāgya-karam</i> (is) a cause of being disliked; <i lang="sa-Latn">srajaḥ ca</i> garlands too.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(d). An ointment made of the flowers of the nauclea cadamba, the hog plum, and the eugenia jambolana, and used by a woman, causes her to be disliked by her husband. (e). Garlands made of the above flowers, when worn by the woman, produce the same effect.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोकिलाक्षप्रलेपो हस्तिन्याः संहतमेकरात्रे करोति ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kokilākṣa-pralepo hastinyāḥ saṃhatam ekarātre karoti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kokilākṣa-pralepaḥ</i> a paste of kokilākṣa; <i lang="sa-Latn">hastinyāḥ</i> of the elephant woman; <i lang="sa-Latn">saṃhatam</i> a contraction; <i lang="sa-Latn">eka-rātre</i> for one night; <i lang="sa-Latn">karoti</i> makes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(f). An ointment made of the fruit of the asteracantha longifolia (kokilaksha) will contract the yoni of a Hastini or elephant woman, and this contraction lasts for one night.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पद्मोत्पलकदम्बसर्जकसुगन्धचूर्णानि मधुना पिष्टानि लेपो मृग्या विशालीकरणम् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">padmotpala-kadamba-sarjaka-sugandha-cūrṇāni madhunā piṣṭāni lepo mṛgyā viśālī-karaṇam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">madhunā</i> with honey; <i lang="sa-Latn">piṣṭāni</i> ground; <i lang="sa-Latn">padma-utpala-kadamba-sarjaka-sugandha-cūrṇāni</i> the powders of padma (lotus), utpala (blue lotus), kadamba, sarjaka and sugandha; <i lang="sa-Latn">lepaḥ</i> (as) a paste; <i lang="sa-Latn">mṛgyāḥ</i> of the deer woman; <i lang="sa-Latn">viśālīkaraṇam</i> (are) the widening.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(g). An ointment made by pounding the roots of the nelumbrium speciosum, and of the blue lotus, and the powder of the plant physalis flexuosa mixed with ghee and honey, will enlarge the yoni of the Mrigi or deer woman.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्नुहीसोमार्कक्षारैरवल्गुजाफलैर्भावितान्यामलकानि केशानां श्वेतीकरणम् ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">snuhī-somārka-kṣārair avalgujā-phalair bhāvitāny āmalakāni keśānāṃ śvetī-karaṇam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">snuhī-soma-arka-kṣāraiḥ</i> in the alkalis of snuhī (a spurge), soma and arka (crown flower); <i lang="sa-Latn">avalgujā-phalaiḥ</i> with the fruits of avalgujā; <i lang="sa-Latn">bhāvitāni</i> steeped; <i lang="sa-Latn">āmalakāni</i> āmalaka fruits (emblic myrobalan); <i lang="sa-Latn">keśānām</i> of the hair; <i lang="sa-Latn">śvetīkaraṇam</i> (are) the whitening.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(h). An ointment made of the fruit of the emblica myrabolans soaked in the milky juice of the milk hedge plant, of the soma plant, the calotropis gigantea, and the juice of the fruit of the vernonia anthelmintica, will make the hair white.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मदयन्तिकाकुटजकाञ्जनिकागिरिकर्णिकाश्लक्ष्णपर्णीमूलैः स्नानं केषानां प्रत्यानयनम् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madayantikā-kuṭaja-kāñjanikā-girikarṇikā-ślakṣṇaparṇī-mūlaiḥ snānaṃ keṣānāṃ pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">madayantikā-kuṭaja-kāñjanikā-girikarṇikā-ślakṣṇaparṇī-mūlaiḥ</i> with the roots of madayantikā, kuṭaja, kāñjanikā, girikarṇikā (butterfly pea) and ślakṣṇaparṇī; <i lang="sa-Latn">snānam</i> washing; <i lang="sa-Latn">keśānām</i> of the hair; <i lang="sa-Latn">pratyānayanam</i> (is) the bringing back.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(i). The juice of the roots of the madayantaka plant, the yellow amaranth, the anjanika plant, the clitoria ternateea, and the shlakshnaparni plant, used as a lotion, will make the hair grow.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतैरेव सुपक्वेन तैलेनाभ्यङ्गात्कृष्णीकरणात्क्रमेणास्य प्रत्यानयनम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etair eva supakvena tailenābhyaṅgāt kṛṣṇī-karaṇāt krameṇāsya pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">etaiḥ eva</i> with these same; <i lang="sa-Latn">supakvena</i> well cooked; <i lang="sa-Latn">tailena</i> with oil; <i lang="sa-Latn">abhyaṅgāt</i> from the anointing; <i lang="sa-Latn">kṛṣṇīkaraṇāt</i> from the blackening; <i lang="sa-Latn">krameṇa</i> by degrees; <i lang="sa-Latn">asya</i> of it; <i lang="sa-Latn">pratyānayanam</i> (there is) the bringing back.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(j). An ointment made by boiling the above roots in oil, and rubbed in, will make the hair black, and will also gradually restore hair that has fallen off.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्वेताश्वस्य मुष्कस्वेदैः सप्तकृत्वो भावितेनालक्तकेन रक्तोऽधरः श्वेतो भवति ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śvetāśvasya muṣka-svedaiḥ sapta-kṛtvo bhāvitenālaktakena rakto ’dharaḥ śveto bhavati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śveta-aśvasya</i> of a white horse; <i lang="sa-Latn">muṣka-svedaiḥ</i> in the sweat of the testicles; <i lang="sa-Latn">saptakṛtvaḥ</i> seven times; <i lang="sa-Latn">bhāvitena</i> steeped; <i lang="sa-Latn">alaktakena</i> by red lac; <i lang="sa-Latn">raktaḥ</i> a red; <i lang="sa-Latn">adharaḥ</i> lower lip; <i lang="sa-Latn">śvetaḥ</i> white; <i lang="sa-Latn">bhavati</i> becomes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(k) If lac is saturated seven times in the sweat of the testicle of a white horse, and applied to a red lip, the lip will become white.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मदयन्तिकादीन्येव प्रत्यानयनम् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madayantikādīny eva pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">madayantikā-ādīni eva</i> just madayantikā and the others; <i lang="sa-Latn">pratyānayanam</i> (are) the bringing back.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(l). The colour of the lips can be regained by means of the madayantika and other plants mentioned above under (i).</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहुपादिकाकुष्ठतगरतालीसदेवदारुवज्रकन्दकैरुपलिप्तं वंशं वादयतो या शब्दं शृणोति सा वश्या भवति ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahupādikā-kuṣṭha-tagara-tālīsa-devadāru-vajrakandakair upaliptaṃ vaṃśaṃ vādayato yā śabdaṃ śṛṇoti sā vaśyā bhavati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bahupādikā-kuṣṭha-tagara-tālīsa-devadāru-vajrakandakaiḥ</i> with bahupādikā, kuṣṭha (costus), tagara, tālīsa, devadāru (deodar) and vajrakandaka; <i lang="sa-Latn">upaliptam</i> smeared; <i lang="sa-Latn">vaṃśam</i> a bamboo flute; <i lang="sa-Latn">vādayataḥ</i> of a man playing; <i lang="sa-Latn">śabdam</i> the sound; <i lang="sa-Latn">yā</i> which woman; <i lang="sa-Latn">śṛṇoti</i> hears; <i lang="sa-Latn">sā</i> she; <i lang="sa-Latn">vaśyā</i> subject (to him); <i lang="sa-Latn">bhavati</i> becomes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(m). A woman who hears a man playing on a reed pipe which has been dressed with the juices of the bahupadika plant, the tabernamontana coronaria, the costus speciosus or arabicus, the pinus deodora, the euphorbia antiquorum, the vajra and the kantaka plant, becomes his slave.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धत्तूरफलयुक्तोऽभ्यवहार उन्मादकः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhattūra-phala-yukto ’bhyavahāra unmādakaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">dhattūra-phala-yuktaḥ</i> joined with the fruit of dhattūra (thorn-apple); <i lang="sa-Latn">abhyavahāraḥ</i> food; <i lang="sa-Latn">unmādakaḥ</i> (is) maddening.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(n). If food be mixed with the fruit of the thorn apple (Dathura) it causes intoxication.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुडो जीर्णितश्च प्रत्यानयनम् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">guḍo jīrṇitaś ca pratyānayanam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">guḍaḥ</i> molasses; <i lang="sa-Latn">jīrṇitaḥ ca</i> and when digested; <i lang="sa-Latn">pratyānayanam</i> (is) the bringing back (to sense).</p>
+</div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हरितालमनःशिलाभक्षिणो मयूरस्य पुरीषेण लिप्तहस्तो यद्द्रव्यं स्पृशति तन्न दृश्यते ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">haritāla-manaḥśilā-bhakṣiṇo mayūrasya purīṣeṇa lipta-hasto yad dravyaṃ spṛśati tan na dṛśyate ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">haritāla-manaḥśilā-bhakṣiṇaḥ</i> that has eaten orpiment and realgar; <i lang="sa-Latn">mayūrasya</i> of a peacock; <i lang="sa-Latn">purīṣeṇa</i> with the dung; <i lang="sa-Latn">lipta-hastaḥ</i> a man whose hand is smeared; <i lang="sa-Latn">yat</i> which; <i lang="sa-Latn">dravyam</i> thing; <i lang="sa-Latn">spṛśati</i> touches; <i lang="sa-Latn">tat</i> that; <i lang="sa-Latn">na dṛśyate</i> is not seen.</p>
+</div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अङ्गारतृणभस्मना तैलेन विमिश्रमुदकं क्षीरवर्णं भवति ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṅgāra-tṛṇa-bhasmanā tailena vimiśram udakaṃ kṣīra-varṇaṃ bhavati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">aṅgāra-tṛṇa-bhasmanā</i> with the ash of aṅgāra-tṛṇa grass; <i lang="sa-Latn">tailena</i> with oil; <i lang="sa-Latn">vimiśram</i> mixed; <i lang="sa-Latn">udakam</i> water; <i lang="sa-Latn">kṣīra-varṇam</i> milk-coloured; <i lang="sa-Latn">bhavati</i> becomes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(o). If water be mixed with oil and the ashes of any kind of grass except the kusha grass, it becomes the colour of milk.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हरीतकाम्रातकयोः श्रवणप्रियङ्गुकाभिश्च पिष्टाभिर्लिप्तानि लोहभाण्डानि ताम्रीभवन्ति ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">harītakāmrātakayoḥ śravaṇa-priyaṅgukābhiś ca piṣṭābhir liptāni loha-bhāṇḍāni tāmrībhavanti ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">harītaka-āmrātakayoḥ</i> of harītaka (chebulic myrobalan) and āmrātaka (hog plum); <i lang="sa-Latn">piṣṭābhiḥ</i> ground; <i lang="sa-Latn">śravaṇa-priyaṅgukābhiḥ ca</i> and with śravaṇa and priyaṅgukā; <i lang="sa-Latn">liptāni</i> smeared; <i lang="sa-Latn">loha-bhāṇḍāni</i> iron vessels; <i lang="sa-Latn">tāmrībhavanti</i> become (like) copper.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(p). If yellow myrabolans, the hog plum, the shrawana plant, and the priyangu plant be all pounded together, and applied to iron pots, these pots become red.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रवणप्रियङ्गुकातैलेन दुकूलसर्पनिर्मोकेण वर्त्त्या दीपं प्रज्वाल्य पार्श्वे दीर्घीकृतानि काष्ठानि सर्पवद्दृश्यन्ते ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śravaṇa-priyaṅgukā-tailena dukūla-sarpanirmokeṇa varttyā dīpaṃ prajvālya pārśve dīrghī-kṛtāni kāṣṭhāni sarpavad dṛśyante ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śravaṇa-priyaṅgukā-tailena</i> with oil of śravaṇa and priyaṅgukā; <i lang="sa-Latn">dukūla-sarpanirmokeṇa</i> of fine cloth and a snake’s slough; <i lang="sa-Latn">varttyā</i> with a wick; <i lang="sa-Latn">dīpam</i> a lamp; <i lang="sa-Latn">prajvālya</i> having lit; <i lang="sa-Latn">pārśve</i> at its side; <i lang="sa-Latn">dīrghīkṛtāni</i> laid out lengthwise; <i lang="sa-Latn">kāṣṭhāni</i> pieces of wood; <i lang="sa-Latn">sarpavat</i> like snakes; <i lang="sa-Latn">dṛśyante</i> are seen.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(q). If a lamp, trimmed with oil extracted from the shrawana and priyangn plants, its wick being made of cloth and the slough of the skins of snakes, is lighted, and long pieces of wood placed near it, those pieces of wood will resemble so many snakes.</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्वेतायाः श्वेतवत्साया गोः क्षीरस्य पानं यशस्यमायुष्यम् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śvetāyāḥ śveta-vatsāyā goḥ kṣīrasya pānaṃ yaśasyam āyuṣyam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śveta-vatsāyāḥ</i> with a white calf; <i lang="sa-Latn">śvetāyāḥ</i> of a white; <i lang="sa-Latn">goḥ</i> cow; <i lang="sa-Latn">kṣīrasya</i> of the milk; <i lang="sa-Latn">pānam</i> the drinking; <i lang="sa-Latn">yaśasyam</i> (is) giving fame; <i lang="sa-Latn">āyuṣyam</i> giving long life.</p>
+</div>
+<div class="bv-en" data-show="en"><p>(r). Drinking the milk of a white cow who has a white calf at her feet is auspicious, produces fame, and preserves life.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणानां प्रशास्तानामाशिषः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇānāṃ praśāstānām āśiṣaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">praśastānām</i> of esteemed; <i lang="sa-Latn">brāhmaṇānām</i> brahmins; <i lang="sa-Latn">āśiṣaḥ</i> the blessings (too).</p>
+</div>
+<div class="bv-en" data-show="en"><p>(s). The blessings of venerable Brahmans, well propitiated, have the same effect.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वशास्त्राणि संदृश्य प्रयोगाननुसृत्य च ।<br>कामसूत्रमिदं यत्नात्संक्षेपेण निवेदितम् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrva-śāstrāṇi saṃdṛśya prayogān anusṛtya ca |<br>kāma-sūtram idaṃ yatnāt saṃkṣepeṇa niveditam ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">pūrva-śāstrāṇi</i> the earlier treatises; <i lang="sa-Latn">saṃdṛśya</i> having looked through; <i lang="sa-Latn">prayogān</i> the practices; <i lang="sa-Latn">anusṛtya ca</i> and having followed; <i lang="sa-Latn">idam</i> this; <i lang="sa-Latn">kāma-sūtram</i> Kāma Sūtra; <i lang="sa-Latn">yatnāt</i> with effort; <i lang="sa-Latn">saṃkṣepeṇa</i> in brief; <i lang="sa-Latn">niveditam</i> has been set forth.</p>
+</div>
+<div class="bv-en" data-show="en"><p>There are also some verses in conclusion: “Thus have I written in a few words the ‘Science of love,’ after reading the texts of ancient authors, and following the ways of enjoyment mentioned in them.”</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्ममर्थं च कामं च प्रत्ययं लोकमेव च ।<br>पश्यत्येतस्य तत्त्वज्ञो न च रागात्प्रवर्तते ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmam arthaṃ ca kāmaṃ ca pratyayaṃ lokam eva ca |<br>paśyaty etasya tattva-jño na ca rāgāt pravartate ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">etasya</i> of this (treatise); <i lang="sa-Latn">tattva-jñaḥ</i> one who knows the truth; <i lang="sa-Latn">dharmam</i> dharma; <i lang="sa-Latn">artham ca</i> and wealth; <i lang="sa-Latn">kāmam ca</i> and pleasure; <i lang="sa-Latn">pratyayam</i> (his own) conviction; <i lang="sa-Latn">lokam eva ca</i> and the world too; <i lang="sa-Latn">paśyati</i> regards; <i lang="sa-Latn">rāgāt ca</i> and from passion; <i lang="sa-Latn">na pravartate</i> does not act.</p>
+</div>
+<div class="bv-en" data-show="en"><p>“He who is acquainted with the true principles of this science pays regard to Dharma, Artha, Kama, and to his own experiences, as well as to the teachings of others, and does not act simply on the dictates of his own desire.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अधिकारवशादुक्ता ये चित्रा रागवर्धनाः ।<br>तदनन्तरमत्रैव ते यत्नाद्विनिवारिताः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhikāra-vaśād uktā ye citrā rāga-vardhanāḥ |<br>tad-anantaram atraiva te yatnād vinivāritāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">ye</i> which; <i lang="sa-Latn">rāga-vardhanāḥ</i> increasers of passion; <i lang="sa-Latn">citrāḥ</i> strange; <i lang="sa-Latn">adhikāra-vaśāt</i> because of the subject in hand; <i lang="sa-Latn">uktāḥ</i> have been told; <i lang="sa-Latn">te</i> those; <i lang="sa-Latn">tad-anantaram</i> immediately after that; <i lang="sa-Latn">atra eva</i> right here; <i lang="sa-Latn">yatnāt</i> with care; <i lang="sa-Latn">vinivāritāḥ</i> have been forbidden.</p>
+</div>
+<div class="bv-en" data-show="en"><p>As for the errors in the science of love which I have mentioned in this work, on my own authority as an author, I have, immediately after mentioning them, carefully censured and prohibited them.”</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न शास्त्रमस्तीत्येतेन प्रयोगो हि समीक्ष्यते ।<br>शास्त्रार्थान्व्यापिनो विद्यात्प्रयोगांस्त्वेकदेशिकान् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na śāstram astīty etena prayogo hi samīkṣyate |<br>śāstrārthān vyāpino vidyāt prayogāṃs tv eka-deśikān ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">śāstram</i> a treatise; <i lang="sa-Latn">asti</i> exists; <i lang="sa-Latn">iti etena</i> for this reason; <i lang="sa-Latn">prayogaḥ hi</i> the practice indeed; <i lang="sa-Latn">na samīkṣyate</i> is not regarded (as right); <i lang="sa-Latn">śāstra-arthān</i> the teachings of a treatise; <i lang="sa-Latn">vyāpinaḥ</i> as reaching everywhere; <i lang="sa-Latn">vidyāt</i> one should know; <i lang="sa-Latn">prayogān tu</i> but the practices; <i lang="sa-Latn">ekadeśikān</i> as belonging to one region.</p>
+</div>
+<div class="bv-en" data-show="en"><p>“An act is never looked upon with indulgence for the simple reason that it is authorised by the science, because it ought to be remembered that it is the intention of the science, that the rules which it contains should only be acted upon in particular cases.</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बाभ्रवीयांश्च सूत्रार्थानागमय्य विमृश्य च ।<br>वात्स्यायनश्चकारेदं कामसूत्रं यथाविधि ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bābhravīyāṃś ca sūtrārthān āgamayya vimṛśya ca |<br>vātsyāyanaś cakāredaṃ kāma-sūtraṃ yathā-vidhi ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bābhravīyān ca</i> and of Bābhravya; <i lang="sa-Latn">sūtra-arthān</i> the meanings of the sūtras; <i lang="sa-Latn">āgamayya</i> having learnt; <i lang="sa-Latn">vimṛśya ca</i> and having pondered; <i lang="sa-Latn">vātsyāyanaḥ</i> Vātsyāyana; <i lang="sa-Latn">idam</i> this; <i lang="sa-Latn">kāma-sūtram</i> Kāma Sūtra; <i lang="sa-Latn">yathā-vidhi</i> according to rule; <i lang="sa-Latn">cakāra</i> made.</p>
+</div>
+<div class="bv-en" data-show="en"><p>After reading and considering the works of Babhravya and other ancient authors, and thinking over the meaning of the rules given by them, the Kama Sutra was composed, according to the precepts of Holy Writ,</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेतद्ब्रह्मचर्येण परेण च समाधिना ।<br>विहितं लोकयात्रार्थं न रागार्थोऽस्य संविधिः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad etad brahmacaryeṇa pareṇa ca samādhinā |<br>vihitaṃ loka-yātrārthaṃ na rāgārtho ’sya saṃvidhiḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tat etat</i> this same (work); <i lang="sa-Latn">brahmacaryeṇa</i> with chastity; <i lang="sa-Latn">pareṇa ca</i> and with the highest; <i lang="sa-Latn">samādhinā</i> concentration; <i lang="sa-Latn">loka-yātrā-artham</i> for the course of the world’s life; <i lang="sa-Latn">vihitam</i> was composed; <i lang="sa-Latn">asya</i> of it; <i lang="sa-Latn">saṃvidhiḥ</i> the arrangement; <i lang="sa-Latn">na rāga-arthaḥ</i> (is) not for the sake of passion.</p>
+</div>
+<div class="bv-en" data-show="en"><p>for the benefit of the world, by Vatsyayana, while leading the life of a religious student, and wholly engaged in the contemplation of the Deity.” “This work is not intended to be used merely as an instrument for satisfying our desires.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रक्षन्धर्मार्थकामानां स्थितिं स्वां लोकवर्तिनीम् ।<br>अस्य शास्त्रस्य तत्त्वज्ञो भवत्येव जितेन्द्रियः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rakṣan dharmārtha-kāmānāṃ sthitiṃ svāṃ loka-vartinīm |<br>asya śāstrasya tattva-jño bhavaty eva jitendriyaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">asya</i> of this; <i lang="sa-Latn">śāstrasya</i> treatise; <i lang="sa-Latn">tattva-jñaḥ</i> one who knows the truth; <i lang="sa-Latn">dharma-artha-kāmānām</i> of dharma, wealth and pleasure; <i lang="sa-Latn">svām</i> his own; <i lang="sa-Latn">loka-vartinīm</i> observed in the world; <i lang="sa-Latn">sthitim</i> the standing; <i lang="sa-Latn">rakṣan</i> preserving; <i lang="sa-Latn">jita-indriyaḥ</i> one whose senses are conquered; <i lang="sa-Latn">bhavati eva</i> surely becomes.</p>
+</div>
+<div class="bv-en" data-show="en"><p>A person, acquainted with the true principles of this science, and who preserves his Dharma, Artha, and Kama, and has regard for the practices of the people, is sure to obtain the mastery over his senses.”</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेतत्कुशलो विद्वान्धर्मार्थाववलोकयन् ।<br>नातिरागात्मकः कामी प्रयुञ्जानः प्रसिध्यति ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad etat kuśalo vidvān dharmārthāv avalokayan |<br>nātirāgātmakaḥ kāmī prayuñjānaḥ prasidhyati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">kuśalaḥ</i> skilful; <i lang="sa-Latn">vidvān</i> a wise man; <i lang="sa-Latn">dharma-arthau</i> dharma and wealth; <i lang="sa-Latn">avalokayan</i> looking to; <i lang="sa-Latn">na atirāga-ātmakaḥ</i> not given to too much passion; <i lang="sa-Latn">kāmī</i> as a lover; <i lang="sa-Latn">tat etat</i> this same (teaching); <i lang="sa-Latn">prayuñjānaḥ</i> using; <i lang="sa-Latn">prasidhyati</i> succeeds.</p>
+</div>
+<div class="bv-en" data-show="en"><p>“In short, an intelligent and prudent person, attending to Dharma and Artha, and attending to Kama also, without becoming the slave of his passions, obtains success in everything that he may undertake.”</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="7-1.html"><span>Before</span> (7.1)</a>
+</nav>
 </article>
 </main>
 </body>

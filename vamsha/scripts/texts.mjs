@@ -8,8 +8,8 @@
 import fs from "node:fs";
 import { loadAnvaya } from "./anvaya.mjs";
 import { workVerses } from "./anvaya-texts.mjs";
-import { GROUPS } from "./book.mjs";
-import { cap, contents, curly, devNum, esc, englishRuns, num, page, titleOf } from "./reader.mjs";
+import { BOOKS, GROUPS } from "./book.mjs";
+import { cap, contents, curly, devNum, esc, englishRuns, page, titleOf } from "./reader.mjs";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/texts/${f}`, import.meta.url), "utf8"));
 
@@ -58,22 +58,22 @@ export const texts = () => (made ||= read("catalogue.json").works.map((w) => ({
     credit: { sa: w.edition ? `${w.edition.replace(/ \([^)]*\)/g, "")}, from GRETIL` : "GRETIL’s text", en: translator(w.english) },
     divisions: divisions(w, chapters(w)),
     from: w,
-}))));
+})));
 
-/** All Texts: every book of the bookcase, in its groups and in its order there. */
-export function allTexts(site) {
-    const total = GROUPS.reduce((n, g) => n + g.books.length, 0);
-    return {
-        "texts/index.html": page(site, "texts/index.html", {
-            title: "All Texts",
-            description: `The ${total} books of the Indic Library: the Ṛgveda and the Upaniṣads, the epics and Purāṇas, poetry, philosophy, yoga and law, each in Sanskrit and transliteration with an English translation beside it.`,
-            script: "",
-            body: `<main class="page front all">
+/** The list of all the books, in the bookcase's groups and in its order. */
+export const booksList = (from) => GROUPS.map((g) => `<h2 class="toc-part">${esc(g.en)}</h2>
+${contents(from, g.books.map((b) => ({ n: "", file: `${b.at}/index.html`, title: b.en, sa: b.sa, about: b.about })))}`).join("\n");
+
+/** All Texts: that list, as a page. */
+export const allTexts = (site) => ({
+    "texts/index.html": page(site, "texts/index.html", {
+        title: "All Texts",
+        description: `The ${BOOKS.length} books of the Indic Library: the Ṛgveda and the Upaniṣads, the epics and Purāṇas, poetry, philosophy, yoga and law, each in Sanskrit and transliteration with an English translation beside it.`,
+        script: "",
+        body: `<main class="page front all">
 <h1>All Texts</h1>
-<p class="lede">${num(total)} books, each in Sanskrit with an English translation beside it.</p>
-${GROUPS.map((g) => `<h2 class="toc-part">${esc(g.en)}</h2>
-${contents("texts/index.html", g.books.map((b) => ({ n: "", file: `${b.at}/index.html`, title: b.en, sa: b.sa, about: b.about })))}`).join("\n")}
+<p class="lede">${BOOKS.length} books, each in Sanskrit with an English translation beside it.</p>
+${booksList("texts/index.html")}
 </main>`,
-        }),
-    };
-}
+    }),
+});

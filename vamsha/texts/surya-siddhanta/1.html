@@ -1,134 +1,624 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 1 · Indic Library</title>
+<title>Sūrya Siddhānta 1: (1) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 1: 70 verses in Sanskrit and transliteration, with an English translation. It begins: acintyāvyaktarūpāya nirguṇāya guṇātmane.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 1: (1). 70 verses in Sanskrit and transliteration, with an English translation. “To him whose shape is inconceivable and unmanifested, who is unaffected by the qualities, whose nature is…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/1">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 1 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 1: 70 verses in Sanskrit and transliteration, with an English translation. It begins: acintyāvyaktarūpāya nirguṇāya guṇātmane.">
+<meta property="og:title" content="Sūrya Siddhānta 1: (1) · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 1: (1). 70 verses in Sanskrit and transliteration, with an English translation. “To him whose shape is inconceivable and unmanifested, who is unaffected by the qualities, whose nature is…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/1">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="index.html">
+<link rel="next" href="2.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">1</span> <span class="ref-sa" lang="sa">१</span></h1>
-<p class="ch-sub">Adhyāya 1: 70 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="1">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः १</p>
+<p class="over">Chapter 1</p>
+<h1>(1)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">1.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अचिन्त्याव्यक्तरूपाय निर्गुणाय गुणात्मने ।<br>समस्तजगदाधारमूर्तये ब्रह्मणे नमः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">acintyāvyaktarūpāya nirguṇāya guṇātmane |<br>samastajagadādhāramūrtaye brahmaṇe namaḥ ||</p></div><div class="bv-en" data-show="en"><p>To him whose shape is inconceivable and unmanifested, who is unaffected by the qualities, whose nature is quality, whose form is the support of the entire creation—to Brahma be homage!</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">1.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अल्पावशिष्टे तु कृते मयो नाम महासुरः ।<br>रहस्यं परमं पुण्यं जिज्ञासुर्ज्ञानमुत्तमम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">alpāvaśiṣṭe tu kṛte mayo nāma mahāsuraḥ |<br>rahasyaṃ paramaṃ puṇyaṃ jijñāsur jñānam uttamam ||</p></div><div class="bv-en" data-show="en"><p>When but little of the Golden Age (kṛta yuga) was left, a great demon (asura), named Maya, being desirous to know that mysterious, supreme, pure, and exalted science,</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">1.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेदाङ्गमग्र्यमखिलं ज्योतिषां गतिकारणम् ।<br>आराधयन्विवस्वन्तं तपस्तेपे सुदुश्चरम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vedāṅgam agryam akhilaṃ jyotiṣāṃ gatikāraṇam |<br>ārādhayan vivasvantaṃ tapas tepe suduścaram ||</p></div><div class="bv-en" data-show="en"><p>That chief auxiliary of the scripture (vedāṅga), in its entirety—the cause, namely, of the motion of the heavenly bodies (jyotis), performed, in propitiation of the Sun, very severe religious austerities.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">1.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तोषितस्तपसा तेन प्रीतस्तस्मै वरार्थिने ।<br>ग्रहाणां चरितं प्रादान्मयाय सविता स्वयम् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">toṣitas tapasā tena prītas tasmai varārthine |<br>grahāṇāṃ caritaṃ prādān mayāya savitā svayam ||</p></div><div class="bv-en" data-show="en"><p>Gratified by these austerities, and rendered propitious, the Sun himself delivered unto that Maya, who besought a boon, the system of the planets.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">1.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विदितस्ते मया भावस्तोषितस्तपसा ह्यहम् ।<br>दद्यां कालाश्रयं ज्ञानं ग्रहाणां चरितं महत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viditas te mayā bhāvas toṣitas tapasā hy aham |<br>dadyāṃ kālāśrayaṃ jñānaṃ grahāṇāṃ caritaṃ mahat ||</p></div><div class="bv-en" data-show="en"><p>Thine intent is known to me; I am gratified by thine austerities; I will give thee the science upon which time is founded, the grand system of the planets.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">1.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मे तेजःसहः कश्चिदाख्यातुं नास्ति मे क्षणः ।<br>मदंशः पुरुषोऽयं ते निःशेषं कथयिष्यति ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na me tejaḥsahaḥ kaścid ākhyātuṃ nāsti me kṣaṇaḥ |<br>madaṃśaḥ puruṣo 'yaṃ te niḥśeṣaṃ kathayiṣyati ||</p></div><div class="bv-en" data-show="en"><p>No one is able to endure my brilliancy; for communication I have no leisure; this person, who is a part of me, shall relate to thee the whole.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">1.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इत्युक्त्वान्तर्दधे देवः समादिश्यांशमात्मनः ।<br>स पुमान्मयमाहेदं प्रणतं प्राञ्जलिस्थितम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ity uktvāntardadhe devaḥ samādiśyāṃśam ātmanaḥ |<br>sa pumān mayam āhedaṃ praṇataṃ prāñjalisthitam ||</p></div><div class="bv-en" data-show="en"><p>Thus having spoken, the god disappeared, having given directions unto the part of himself. This latter person thus addressed Maya, as he stood bowed forward, his hands suppliantly joined before him:</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">1.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शृणुष्वैकमनाः पूर्वं यदुक्तं ज्ञानमुत्तमम् ।<br>युगे युगे महर्षीणां स्वयमेव विवस्वता ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śṛṇuṣvaikamanāḥ pūrvaṃ yad uktaṃ jñānam uttamam |<br>yuge yuge maharṣīṇāṃ svayam eva vivasvatā ||</p></div><div class="bv-en" data-show="en"><p>Listen with concentrated attention to the ancient and exalted science, which has been spoken, in each successive Age, to the Great Sages (maharṣi), by the Sun himself.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">1.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शास्त्रमाद्यं तदेवेदं यत्पूर्वं प्राह भास्करः ।<br>युगानां परिवर्तेन कालभेदोऽत्र केवलः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāstram ādyaṃ tad evedaṃ yat pūrvaṃ prāha bhāskaraḥ |<br>yugānāṃ parivartena kālabhedo 'tra kevalaḥ ||</p></div><div class="bv-en" data-show="en"><p>This is that very same original text-book which the Sun of old promulgated: only, by reason of the revolution of the Ages, there is here a difference of times.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">1.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोकानामन्तकृत्कालः कालोऽन्यः कलनात्मकः ।<br>स द्विधा स्थूलसूक्ष्मत्वान्मूर्तश्चामूर्त उच्यते ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lokānām antakṛt kālaḥ kālo 'nyaḥ kalanātmakaḥ |<br>sa dvidhā sthūlasūkṣmatvān mūrtaś cāmūrta ucyate ||</p></div><div class="bv-en" data-show="en"><p>Time is the destroyer of the worlds; another Time has for its nature to bring to pass. This latter, according as it is gross or minute, is called by two names, real (mūrta) and unreal (amūrta).</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">1.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राणादिः कथितो मूर्तस्त्रुट्याद्योऽमूर्तसंज्ञकः ।<br>षड्भिः प्राणैर्विनाडी स्यात्तत्षष्ट्या नाडिका स्मृता ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāṇādiḥ kathito mūrtas truṭyādyo 'mūrtasaṃjñakaḥ |<br>ṣaḍbhiḥ prāṇair vināḍī syāt tatṣaṣṭyā nāḍikā smṛtā ||</p></div><div class="bv-en" data-show="en"><p>That which begins with respirations (prāṇa) is called real; that which begins with atoms (truṭi) is called unreal. Six respirations make a vināḍī, sixty of these a nāḍī;</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">1.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाडीषष्ट्या तु नाक्षत्रमहोरात्रं प्रकीर्तितम् ।<br>तत्त्रिंशता भवेन्मासः सावनोऽर्कोदयैस्तथा ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāḍīṣaṣṭyā tu nākṣatram ahorātraṃ prakīrtitam |<br>tattriṃśatā bhaven māsaḥ sāvano 'rkodayais tathā ||</p></div><div class="bv-en" data-show="en"><p>And sixty nāḍīs make a sidereal day and night. Of thirty of these sidereal days is composed a month; a civil (sāvana) month consists of as many sunrises;</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">1.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऐन्दवस्तिथिभिस्तद्वत्संक्रान्त्या सौर उच्यते ।<br>मासैर्द्वादशभिर्वर्षं दिव्यं तदह उच्यते ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aindavas tithibhis tadvat saṃkrāntyā saura ucyate |<br>māsair dvādaśabhir varṣaṃ divyaṃ tad aha ucyate ||</p></div><div class="bv-en" data-show="en"><p>A lunar month, of as many lunar days (tithi); a solar (saura) month is determined by the entrance of the sun into a sign of the zodiac: twelve months make a year. This is called a day of the gods.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">1.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुरासुराणामन्योन्यमहोरात्रं विपर्ययात् ।<br>तत्षष्टिः षड्गुणा दिव्यं वर्षमासुरमेव च ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">surāsurāṇām anyonyam ahorātraṃ viparyayāt |<br>tatṣaṣṭiḥ ṣaḍguṇā divyaṃ varṣam āsuram eva ca ||</p></div><div class="bv-en" data-show="en"><p>The day and night of the gods and of the demons are mutually opposed to one another. Six times sixty of them are a year of the gods, and likewise of the demons.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">1.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्द्वादशसहस्राणि चतुर्युगमुदाहृतम् ।<br>सूर्याब्दसंख्यया द्वित्रिसागरैरयुताहतैः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taddvādaśasahasrāṇi caturyugam udāhṛtam |<br>sūryābdasaṃkhyayā dvitrisāgarair ayutāhataiḥ ||</p></div><div class="bv-en" data-show="en"><p>Twelve thousand of these divine years are denominated a Quadruple Age (caturyuga); of ten thousand times four hundred and thirty-two solar years,</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">1.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सन्ध्यासन्ध्यांशसहितं विज्ञेयं तच्चतुर्युगम् ।<br>कृतादीनां व्यवस्थेयं धर्मपादव्यवस्थया ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sandhyāsandhyāṃśasahitaṃ vijñeyaṃ taccaturyugam |<br>kṛtādīnāṃ vyavastheyaṃ dharmapādavyavasthayā ||</p></div><div class="bv-en" data-show="en"><p>Is composed that Quadruple Age, with its dawn and twilight. The difference of the Golden and the other Ages, as measured by the difference in the number of the feet of Virtue in each, is as follows:</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">1.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युगस्य दशमो भागश्चतुस्त्रिद्व्येकसङ्गुणः ।<br>क्रमात्कृतयुगादीनां षष्ठांशः सन्ध्ययोः स्वकः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yugasya daśamo bhāgaś catustridvyekasaṅguṇaḥ |<br>kramāt kṛtayugādīnāṃ ṣaṣṭhāṃśaḥ sandhyayoḥ svakaḥ ||</p></div><div class="bv-en" data-show="en"><p>The tenth part of an Age, multiplied successively by four, three, two, and one, gives the length of the Golden and the other Ages, in order: the sixth part of each belongs to its dawn and twilight.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">1.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युगानां सप्ततिः सैका मन्वन्तरमिहोच्यते ।<br>कृताब्दसंख्यास्तस्यान्ते सन्धिः प्रोक्तो जलप्लवः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yugānāṃ saptatiḥ saikā manvantaram ihocyate |<br>kṛtābdasaṃkhyās tasyānte sandhiḥ prokto jalaplavaḥ ||</p></div><div class="bv-en" data-show="en"><p>One and seventy Ages are styled here a Patriarchate (manvantara), at its end is said to be a twilight which has the number of years of a Golden Age, and which is a deluge.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">1.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ससन्धयस्ते मनवः कल्पे ज्ञेयास्चतुर्दश ।<br>कृतप्रमाणः कल्पादौ सन्धिः पञ्चदशः स्मृतः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sasandhayas te manavaḥ kalpe jñeyās caturdaśa |<br>kṛtapramāṇaḥ kalpādau sandhiḥ pañcadaśaḥ smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>In an Æon (kalpa) are reckoned fourteen such Patriarchs (manu) with their respective twilights; at the commencement of the Æon is a fifteenth dawn, having the length of a Golden Age.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">1.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इत्थम्युगसहस्रेण भूतसंहारकारकः ।<br>कल्पो ब्राह्ममहः प्रोक्तं शर्वरी तस्य तावती ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ittham yugasahasreṇa bhūtasaṃhārakārakaḥ |<br>kalpo brāhmam ahaḥ proktaṃ śarvarī tasya tāvatī ||</p></div><div class="bv-en" data-show="en"><p>The Æon, thus composed of a thousand Ages, and which brings about the destruction of all that exists, is styled a day of Brahma; his night is of the same length.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">1.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परमायुः शतं तस्य तयाहोरात्रसंख्यया ।<br>आयुषोऽर्धमितं तस्य शेषकल्पोऽयमादिमः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paramāyuḥ śataṃ tasya tayāhorātrasaṃkhyayā |<br>āyuṣo 'rdhamitaṃ tasya śeṣakalpo 'yam ādimaḥ ||</p></div><div class="bv-en" data-show="en"><p>His extreme age is a hundred, according to this valuation of a day and a night. The half of his life is past; of the remainder, this is the first Æon.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">1.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कल्पादस्माच्च मनवः षड्व्यतीताः ससन्धयः ।<br>वैवस्वतस्य च मनोर्युगानां त्रिघनो गतः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kalpād asmāc ca manavaḥ ṣaḍ vyatītāḥ sasandhayaḥ |<br>vaivasvatasya ca manor yugānāṃ trighano gataḥ ||</p></div><div class="bv-en" data-show="en"><p>And of this Æon, six Patriarchs (manu) are past, with their respective twilights; and of the Patriarch Manu son of Vivasvant, twenty-seven Ages are past;</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">1.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टाविंशाद्युगादस्माद्यातमेतत्कृतं युगम् ।<br>अतः कालं प्रसंख्याय संख्यामेकत्र पिण्डयेत् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭāviṃśād yugād asmād yātam etat kṛtaṃ yugam |<br>ataḥ kālaṃ prasaṃkhyāya saṃkhyām ekatra piṇḍayet ||</p></div><div class="bv-en" data-show="en"><p>Of the present, the twenty-eighth, Age, this Golden Age is past: from this point, reckoning up the time, one should compute together the whole number.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">1.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्रहर्क्षदेवदैत्यादि सृजतोऽस्य चराचरम् ।<br>कृताद्रिवेदा दिव्याब्दाः शतघ्ना वेधसो गताः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">graharkṣadevadaityādi sṛjato 'sya carācaram |<br>kṛtādrivedā divyābdāḥ śataghnā vedhaso gatāḥ ||</p></div><div class="bv-en" data-show="en"><p>One hundred times four hundred and seventy-four divine years passed while the All-wise was employed in creating the animate and inanimate creation, plants, stars, gods, demons, and the rest.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">1.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पश्चाद्व्रजन्तोऽतिजवान्नक्षत्रैः सततं ग्रहाः ।<br>जीयमानास्तु लम्बन्ते तुल्यमेव स्वमार्गगाः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paścād vrajanto 'tijavān nakṣatraiḥ satataṃ grahāḥ |<br>jīyamānās tu lambante tulyam eva svamārgagāḥ ||</p></div><div class="bv-en" data-show="en"><p>The planets, moving westward with exceeding velocity, but constantly beaten by the asterisms, fall behind, at a rate precisely equal, proceeding each in its own path.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">1.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राग्गतित्वमतस्तेषां भगणैः प्रत्यहं गतिः ।<br>परिणाहवशाद्भिन्ना तद्वशाद्भानि भुञ्जते ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāggatitvam atas teṣāṃ bhagaṇaiḥ pratyahaṃ gatiḥ |<br>pariṇāhavaśād bhinnā tadvaśād bhāni bhuñjate ||</p></div><div class="bv-en" data-show="en"><p>Hence they have an eastward motion. From the number of their revolutions is derived their daily motion, which is different according to the size of their orbits; in proportion to this daily motion they pass through the asterisms.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">1.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शीघ्रगस्तान्यथाल्पेन कालेन महताल्पगः ।<br>तेषां तु परिवर्तेन पौष्णान्ते भगणः स्मृतः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śīghragas tāny athālpena kālena mahatālpagaḥ |<br>teṣāṃ tu parivartena pauṣṇānte bhagaṇaḥ smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>One which moves swiftly passes through them in a short time; one which moves slowly, in a long time. By their movement, the revolution is accounted complete at the end of the asterism Revatī.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">1.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकलानां कला षष्ट्या तत्षष्ट्या भाग उच्यते ।<br>तत्त्रिंशता भवेद्राशिर्भगणो द्वादशैव ते ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikalānāṃ kalā ṣaṣṭyā tatṣaṣṭyā bhāga ucyate |<br>tattriṃśatā bhaved rāśir bhagaṇo dvādaśaiva te ||</p></div><div class="bv-en" data-show="en"><p>Sixty seconds (vikalā) make a minute (kalā); sixty of these, a degree (bhāga); of thirty of the latter is composed a sign (rāśi); twelve of these are a revolution (bhagana).</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">1.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युगे सूर्यज्ञशुक्राणाम्खचतुष्करदार्णवाः ।<br>कुजार्किगुरुशीघ्राणां भगणाः पूर्वयायिनाम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yuge sūryajñaśukrāṇām khacatuṣkaradārṇavāḥ |<br>kujārkiguruśīghrāṇāṃ bhagaṇāḥ pūrvayāyinām ||</p></div><div class="bv-en" data-show="en"><p>In an Age (yuga), the revolutions of the sun, Mercury, and Venus, and of the conjunctions (śīghra) of Mars, Saturn, and Jupiter, moving eastward, are four million, three hundred and twenty thousand;</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">1.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इन्दो रसाग्नित्रित्रीषुसप्तभूधरमार्गणाः ।<br>दस्रत्र्यष्टरसाङ्काक्षिलोचनानि कुजस्य तु ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">indo rasāgnitritrīṣusaptabhūdharamārgaṇāḥ |<br>dasratryaṣṭarasāṅkākṣilocanāni kujasya tu ||</p></div><div class="bv-en" data-show="en"><p>Of the moon, fifty-seven million, seven hundred and fifty-three thousand, three hundred and thirty-six; of Mars, two million, two hundred and ninety-six thousand, eight hundred and thirty-two;</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">1.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बुधशीघ्रस्य शून्यर्तुखाद्रित्र्यङ्कनगेन्दवः ।<br>बृहस्पतेः खदस्राक्षिवेदषड्वह्नयस्तथा ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">budhaśīghrasya śūnyartukhādritryaṅkanagendavaḥ |<br>bṛhaspateḥ khadasrākṣivedaṣaḍvahnayas tathā ||</p></div><div class="bv-en" data-show="en"><p>Of Mercury’s conjunction (śīghra) seventeen million, nine hundred and thirty-seven thousand, and sixty; of Jupiter, three hundred and sixty-four thousand, two hundred and twenty;</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">1.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सितशीघ्रस्य षट्सप्तत्रियमाश्विखभूधराः ।<br>शनेर्भुजङ्गषट्पञ्चरसवेदनिशाकराः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sitaśīghrasya ṣaṭsaptatriyamāśvikhabhūdharāḥ |<br>śaner bhujaṅgaṣaṭpañcarasavedaniśākarāḥ ||</p></div><div class="bv-en" data-show="en"><p>Of Venus’s conjunction (śīghra), seven million, twenty-two thousand, three hundred and seventy-six; of Saturn, one hundred and forty-six thousand, five hundred and sixty-eight;</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">1.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चन्द्रोच्चस्याग्निशून्याश्विवसुसर्पार्णवा युगे ।<br>वामं पातस्य वस्वग्नियमाश्विशिखिदस्रकाः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">candroccasyāgniśūnyāśvivasusarpārṇavā yuge |<br>vāmaṃ pātasya vasvagniyamāśviśikhidasrakāḥ ||</p></div><div class="bv-en" data-show="en"><p>Of the moon’s apsis (ucca), in an Age, four hundred and eighty-eight thousand, two hundred and three; of its node (pāta), in the contrary direction, two hundred and thirty-two thousand two hundred and thirty-eight;</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">1.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भानामष्टाक्षिवस्वद्रित्रिद्विद्व्यष्टशरेन्दवः ।<br>भोदया भगणैः स्वैः स्वैरूनाः स्वस्वोदया युगे ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhānām aṣṭākṣivasvadritridvidvyaṣṭaśarendavaḥ |<br>bhodayā bhagaṇaiḥ svaiḥ svair ūnāḥ svasvodayā yuge ||</p></div><div class="bv-en" data-show="en"><p>Of the asterisms, one billion, five hundred and eighty-two million, two hundred and thirty-seven thousand, eight hundred and twenty-eight. The number of risings of the asterisms, diminished by the number of the revolutions of each planet respectively, gives the number of risings of the planets in an Age.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">1.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भवन्ति शशिनो मासाः सूर्येन्दुभगणान्तरम् ।<br>रविमासोनितास्ते तु शेषाः स्युरधिमासकाः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhavanti śaśino māsāḥ sūryendubhagaṇāntaram |<br>ravimāsonitās te tu śeṣāḥ syur adhimāsakāḥ ||</p></div><div class="bv-en" data-show="en"><p>The number of lunar months is the difference between the number of revolutions of the sun and of the moon. If from it the number of solar months be subtracted, the remainder is the number of intercalary months.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">1.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सावहाहानि चान्द्रेभ्यो द्युभ्यः प्रोज्झ्य तिथिक्षयाः ।<br>उदयादुदयं भानोर्भूमिसावनवासरः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāvahāhāni cāndrebhyo dyubhyaḥ projjhya tithikṣayāḥ |<br>udayād udayaṃ bhānor bhūmisāvanavāsaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Take the civil days from the lunar, the remainder is the number of omitted lunar days (tithikṣaya). From rising to rising of the sun are reckoned terrestrial civil days;</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">1.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वसुद्व्यष्टाद्रिरूपाङ्कसप्ताद्रितिथयो युगे ।<br>चान्द्राः खाष्टखखव्योमखाग्निखर्तुनिशाकराः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vasudvyaṣṭādrirūpāṅkasaptādritithayo yuge |<br>cāndrāḥ khāṣṭakhakhavyomakhāgnikhartuniśākarāḥ ||</p></div><div class="bv-en" data-show="en"><p>Of these there are, in an Age, one billion, five hundred and seventy-seven million, nine hundred and seventeen thousand, eight hundred and twenty-eight; of lunar days, one billion, six hundred and three million, and eighty;</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">1.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षड्वह्नित्रिहुताशाङ्कतिथयश्चाधिमासकाः ।<br>तिथिक्षया यमार्थाश्विद्व्यष्टव्योमशराश्विनः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaḍvahnitrihutāśāṅkatithayaś cādhimāsakāḥ |<br>tithikṣayā yamārthāśvidvyaṣṭavyomaśarāśvinaḥ ||</p></div><div class="bv-en" data-show="en"><p>Of intercalary months, one million, five hundred and ninety-three thousand, three hundred and thirty-six; of omitted lunar days, twenty-five million, eighty-two thousand, two hundred and fifty-two;</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">1.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">खचतुष्कसमुद्राष्टकुपञ्च रविमासकाः ।<br>भवन्ति भोदया भानुभगणैरूनिताः क्वहाः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">khacatuṣkasamudrāṣṭakupañca ravimāsakāḥ |<br>bhavanti bhodayā bhānubhagaṇair ūnitāḥ kvahāḥ ||</p></div><div class="bv-en" data-show="en"><p>Of solar months, fifty-one million, eight hundred and forty thousand. The number of risings of the asterisms, diminished by that of the revolutions of the sun, gives the number of terrestrial days.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">1.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अधिमासोनरात्र्यार्क्षचान्द्रसावनवासराः ।<br>एते सहस्रगुणिताः कल्पे स्युर्भगणादयः ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhimāsonarātryārkṣacāndrasāvanavāsarāḥ |<br>ete sahasraguṇitāḥ kalpe syur bhagaṇādayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The intercalary months, the omitted lunar days, the sidereal, lunar, and civil days—these, multiplied by a thousand, are the number of revolutions, etc., in an Æon.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">1.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राग्गतेः सूर्यमन्दस्य कल्पे सप्ताष्टवह्नयः ।<br>कौजस्य वेदखयमा बौधस्याष्टर्तुवह्नयः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāggateḥ sūryamandasya kalpe saptāṣṭavahnayaḥ |<br>kaujasya vedakhayamā baudhasyāṣṭartuvahnayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The revolutions of the sun’s apsis (manda), moving eastward, in an Æon, are three hundred and eighty-seven; of that of Mars, two hundred and four; of that of Mercury, three hundred and sixty-eight;</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">1.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">खखरन्ध्राणि जैवस्य शौक्रस्यार्थगुणेषवः ।<br>गोऽग्नयः शनिमन्दस्य पातानामथ वामतः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">khakharandhrāṇi jaivasya śaukrasyārthaguṇeṣavaḥ |<br>go 'gnayaḥ śanimandasya pātānām atha vāmataḥ ||</p></div><div class="bv-en" data-show="en"><p>Of that of Jupiter, nine hundred; of that of Venus, five hundred and thirty-five; of the apsis of Saturn, thirty-nine. Farther, the revolutions of the nodes, retrograde, are:</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">1.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मनुदस्रास्तु कौजस्य बौधस्याष्टाष्टसागराः ।<br>कृताद्रिचन्द्रा जैवस्य त्रिखाङ्काश्च तथा भृगोस् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">manudasrās tu kaujasya baudhasyāṣṭāṣṭasāgarāḥ |<br>kṛtādricandrā jaivasya trikhāṅkāś ca tathā bhṛgos ||</p></div><div class="bv-en" data-show="en"><p>Of that of Mars, two hundred and fourteen; of that of Mercury, four hundred and eighty-eight; of that of Jupiter, one hundred and seventy-four; of that of Venus, nine hundred and three;</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">1.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शनिपातस्य भगणाः कल्पे यमरसर्तवः ।<br>भगणाः पूर्वमेवात्र प्रोक्ताश्चन्द्रोच्चपातयोः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śanipātasya bhagaṇāḥ kalpe yamarasartavaḥ |<br>bhagaṇāḥ pūrvam evātra proktāś candroccapātayoḥ ||</p></div><div class="bv-en" data-show="en"><p>Of the node of Saturn, the revolutions in an Æon are six hundred and sixty-two: the revolutions of the moon’s apsis and node have been given here already.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">1.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षण्मनूनां तु सम्पीड्य कालं तत्सन्धिभिः सह ।<br>कल्पादिसन्धिना सार्धं वैवस्वतमनोस्तथा ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṇmanūnāṃ tu sampīḍya kālaṃ tatsandhibhiḥ saha |<br>kalpādisandhinā sārdhaṃ vaivasvatamanos tathā ||</p></div><div class="bv-en" data-show="en"><p>Now add together the time of the six Patriarchs (manu), with their respective twilights, and with the dawn at the commencement of the Æon (kalpa); farther, of the Patriarch Manu, son of Vivasvant,</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">1.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युगानाम्त्रिघनं यातं तथा कृतयुगं त्विदम् ।<br>प्रोज्झ्य सृष्टेस्ततः कालं पूर्वोक्तं दिव्यसंख्यया ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yugānām trighanaṃ yātaṃ tathā kṛtayugaṃ tv idam |<br>projjhya sṛṣṭes tataḥ kālaṃ pūrvoktaṃ divyasaṃkhyayā ||</p></div><div class="bv-en" data-show="en"><p>The twenty-seven Ages (yuga) that are past, and likewise the present Golden Age (kṛta yuga); from their sum subtract the time of creation, already stated in terms of divine years,</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">1.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सूर्याब्दसंख्यया ज्ञेयाः कृतस्यान्ते गता अमी ।<br>खचतुष्कयमाद्र्यग्निशररन्ध्रनिशाकराः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sūryābdasaṃkhyayā jñeyāḥ kṛtasyānte gatā amī |<br>khacatuṣkayamādryagniśararandhraniśākarāḥ ||</p></div><div class="bv-en" data-show="en"><p>In solar years: the result is the time elapsed at the end of the Golden Age; namely, one billion, nine hundred and fifty-three million, seven Hundred and twenty thousand solar years.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">1.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वममी युक्ता गतकालाब्दसंख्यया ।<br>मासीकृता युता मासैर्मधुशुक्लादिभिर्गतैः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvam amī yuktā gatakālābdasaṃkhyayā |<br>māsīkṛtā yutā māsair madhuśuklādibhir gataiḥ ||</p></div><div class="bv-en" data-show="en"><p>To this, add the number of years of the time since past. Reduce the sum to months, and add the months expired of the current year, beginning with the light half of Caitra.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">1.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पृथक्ष्थास्तेऽधिमासघ्नाः सूर्यमासविभाजिताः ।<br>लब्धाधिमासकैर्युक्ता दिनीकृत्य दिनान्विताः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pṛthakṣthās te 'dhimāsaghnāḥ sūryamāsavibhājitāḥ |<br>labdhādhimāsakair yuktā dinīkṛtya dinānvitāḥ ||</p></div><div class="bv-en" data-show="en"><p>Set the result down in two places; multiply it by the number of intercalary months, and divide by that of solar months, and add to the last result the number of intercalary months thus found; reduce the sum to days, and add the days expired of the current month;</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">1.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विष्ठास्तिथिक्षयाभ्यस्ताश्चान्द्रवासरभाजिताः ।<br>लब्धोनरात्रिरहिता लङ्कायामार्धरात्रिकः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dviṣṭhās tithikṣayābhyastāś cāndravāsarabhājitāḥ |<br>labdhonarātrirahitā laṅkāyām ārdharātrikaḥ ||</p></div><div class="bv-en" data-show="en"><p>Set the result down in two places; multiply it by the number of omitted lunar days, and divide by that of lunar days; subtract from the last result the number of omitted lunar days thus obtained: the remainder is, at midnight, on the meridian of Laṅkā,</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">1.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सावनो द्युगणः सूर्याद्दिनमासाब्दपास्ततः ।<br>सप्तभिः क्षयितः शेषः सूर्याद्यो वासरेश्वरः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāvano dyugaṇaḥ sūryād dinamāsābdapās tataḥ |<br>saptabhiḥ kṣayitaḥ śeṣaḥ sūryādyo vāsareśvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>The sum of days, in civil reckoning. From this may be found the lords of the day, the month, and the year, counting from the sun. If the number be divided by seven, the remainder marks the lord of the day, beginning with the sun.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">1.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मासाब्ददिनसंख्याप्तं द्वित्रिघ्नं रूपसंयुतम् ।<br>सप्तोद्धृतावशेषौ तु विज्ञेयौ मासवर्षौ ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māsābdadinasaṃkhyāptaṃ dvitrighnaṃ rūpasaṃyutam |<br>saptoddhṛtāvaśeṣau tu vijñeyau māsavarṣau ||</p></div><div class="bv-en" data-show="en"><p>Divide the same number by the number of days in a month and in a year, multiply the one quotient by two and the other by three, add one to each product, and divide by seven; the remainders indicate the lords of the month and of the year.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">1.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा स्वभगनाभ्यस्तो दिनराशिः कुवासरैः ।<br>विभाजितो मध्यगत्या भगणादिर्ग्रहो भवेत् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā svabhaganābhyasto dinarāśiḥ kuvāsaraiḥ |<br>vibhājito madhyagatyā bhagaṇādir graho bhavet ||</p></div><div class="bv-en" data-show="en"><p>Multiply the sum of days (dinarāśi) by the number of revolutions of any planet, and divide by the number of civil days; the result is the position of that planet, in virtue of its mean motion, in revolutions and parts of a revolution.</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">1.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं स्वशीघ्रमन्दोच्चा ये प्रोक्ताः पूर्वयायिनः ।<br>विलोमगतयः पातास्तद्वच्चक्राद्विशोधिताः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ svaśīghramandoccā ye proktāḥ pūrvayāyinaḥ |<br>vilomagatayaḥ pātās tadvac cakrād viśodhitāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus also are ascertained the places of the conjunction (śīghra) and apsis (mandocca) of each planet, which have been mentioned as moving eastward; and in like manner of the nodes, which have a retrograde motion, subtracting the result from a whole circle.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">1.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः ।<br>राशिभिः सहिताः शुद्धाः षष्ट्या स्युर्विजयादयः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvādaśaghnā guror yātā bhagaṇā vartamānakaiḥ |<br>rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syur vijayādayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Multiply by twelve the past revolutions of Jupiter, add the signs of the current revolution, and divide by sixty; the remainder marks the year of Jupiter’s cycle, counting from Vijaya.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">1.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विस्तरेणैतदुदितं संक्षेपाद्व्यावहारिकम् ।<br>मध्यमानयनं कार्यं ग्रहाणामिष्टतो युगात् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vistareṇaitad uditaṃ saṃkṣepād vyāvahārikam |<br>madhyamānayanaṃ kāryaṃ grahāṇām iṣṭato yugāt ||</p></div><div class="bv-en" data-show="en"><p>The processes which have thus been stated in full detail, are practically applied in an abridged form. The calculation of the mean place of the planets may be made from any epoch (yuga) that may be fixed upon.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">1.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्मिन्कृतयुगस्यान्ते सर्वे मध्यगता ग्रहाः ।<br>विना तु पातमन्दोच्चान्मेषादौ तुल्यतामिताः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asmin kṛtayugasyānte sarve madhyagatā grahāḥ |<br>vinā tu pātamandoccān meṣādau tulyatām itāḥ ||</p></div><div class="bv-en" data-show="en"><p>Now, at the end of the Golden Age (kṛta yuga), all the planets, by their mean motion—excepting, however, their nodes and apsides (mandocca)—are in conjunction in the first of Aries,</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">1.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मकरादौ शशाङ्कोच्चं तत्पातस्तु तुलादिगः ।<br>निरंशत्वम्गताश्चान्ये नोक्तास्ते मन्दचारिणः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">makarādau śaśāṅkoccaṃ tatpātas tu tulādigaḥ |<br>niraṃśatvam gatāś cānye noktās te mandacāriṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>The moon’s apsis (ucca) is in the first of Capricorn, and its node is in the first of Libra; and the rest, which have been stated above to have a slow motion—their position cannot be expressed in whole signs.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">1.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">योजनानि शतान्यष्टौ भूकर्णो द्विगुणानि तु ।<br>तद्वर्गतो दशगुणात्पदं भूपरिधिर्भवेत् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yojanāni śatāny aṣṭau bhūkarṇo dviguṇāni tu |<br>tadvargato daśaguṇāt padaṃ bhūparidhir bhavet ||</p></div><div class="bv-en" data-show="en"><p>Twice eight hundred yojanas are the diameter of the earth: the square root of ten times the square of that is the earth’s circumference.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">1.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लम्बज्याघ्नस्त्रिजीवाप्तः स्फुटो भूपरिधिः स्वकः ।<br>तेन देशान्तराभ्यस्ता ग्रहभुक्तिर्विभाजिता ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lambajyāghnas trijīvāptaḥ sphuṭo bhūparidhiḥ svakaḥ |<br>tena deśāntarābhyastā grahabhuktir vibhājitā ||</p></div><div class="bv-en" data-show="en"><p>This, multiplied by the sine of the co-latitude (lambajyā) of any place, and divided by radius (trijīvā), is the corrected (sphuṭa) circumference of the earth at that place. Multiply the daily motion of a planet by the distance in longitude (deśāntara) of any place, and divide by its corrected circumference;</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">1.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कलादि तत्फलं प्राच्यां ग्रहेभ्यः परिशोधयेत् ।<br>रेखाप्रतीचीसंस्थाने प्रक्षिपेत्स्युः स्वदेशजा ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kalādi tat phalaṃ prācyāṃ grahebhyaḥ pariśodhayet |<br>rekhāpratīcīsaṃsthāne prakṣipet syuḥ svadeśajā ||</p></div><div class="bv-en" data-show="en"><p>The quotient, in minutes, subtract from the mean position of the planet as found, if the place be east of the prime meridian (rekhā); add, if it be west; the result is the planet’s mean position at the given place.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">1.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राक्षसालयदेवौकःशैलयोर्मध्यसूत्रगाः ।<br>रोहीतकमवन्ती च यथा सन्निहितं सरः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rākṣasālayadevaukaḥśailayor madhyasūtragāḥ |<br>rohītakam avantī ca yathā sannihitaṃ saraḥ ||</p></div><div class="bv-en" data-show="en"><p>Situated upon the line which passes through the haunt of the demons (rākṣasa) and the mountain which is the seat of the gods, are Rohītaka and Avantī, as also the adjacent lake.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">1.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतीत्योन्मीलनादिन्दोः पश्चात्तद्गणितागतात् ।<br>यदा भवेत्तदा प्राच्यां स्वस्थानं मध्यतो भवेत् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atītyonmīlanād indoḥ paścāt tadgaṇitāgatāt |<br>yadā bhavet tadā prācyāṃ svasthānaṃ madhyato bhavet ||</p></div><div class="bv-en" data-show="en"><p>When, in a total eclipse of the moon, the emergence (unmīlana) takes place after the calculated time for its occurrence, then the place of the observer is to the east of the central meridian;</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">1.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अप्राप्य च भवेत्पश्चादेवं वापि निमीलनात् ।<br>तयोरन्तरनाडीभिर्हन्याद्भूपरिधिं स्फुटम् ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aprāpya ca bhavet paścād evaṃ vāpi nimīlanāt |<br>tayor antaranāḍībhir hanyād bhūparidhiṃ sphuṭam ||</p></div><div class="bv-en" data-show="en"><p>When it takes place before the calculated time, his place is to the west: the same thing may be ascertained likewise from the immersion (nimīlana). Multiply by the difference of the two times in nāḍīs the corrected circumference of the earth at the place of observation,</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">1.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षष्ट्या विभज्य लब्धैस्तु योजनैः प्रागथापरैः ।<br>स्वदेशः परिधौ ज्ञेयः कुर्याद्देशान्तरं हि तैः ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭyā vibhajya labdhais tu yojanaiḥ prāg athāparaiḥ |<br>svadeśaḥ paridhau jñeyaḥ kuryād deśāntaraṃ hi taiḥ ||</p></div><div class="bv-en" data-show="en"><p>And divide by sixty: the result, in yojanas, indicates the distance of the observer from the meridian, to the east or to the west, upon his own parallel; and by means of that is made the correction for difference of longitude.</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">1.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वारप्रवृत्तिः प्राग्देशे क्षपार्धेऽभ्यधिके भवेत् ।<br>तद्देशान्तरनाडीभिः पश्चादूने विनिर्दिशेत् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vārapravṛttiḥ prāgdeśe kṣapārdhe 'bhyadhike bhavet |<br>taddeśāntaranāḍībhiḥ paścād ūne vinirdiśet ||</p></div><div class="bv-en" data-show="en"><p>The succession of the week-day (vāra) takes place, to the east of the meridian, at a time after midnight equal to the difference of longitude in nāḍīs; to the west of the meridian, at a corresponding time before midnight.</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">1.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इष्टनाडीगुणा भुक्तिः षष्ट्या भक्ता कलादिकम् ।<br>गते शोध्यं युतं गम्ये कृत्वा तात्कालिको भवेत् ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iṣṭanāḍīguṇā bhuktiḥ ṣaṣṭyā bhaktā kalādikam |<br>gate śodhyaṃ yutaṃ gamye kṛtvā tātkāliko bhavet ||</p></div><div class="bv-en" data-show="en"><p>Multiply the mean daily motion of a planet by the number of nāḍīs of the time fixed upon, and divide by sixty: subtract the quotient from the place of the planet, if the time be before midnight; add, if it be after: the result is its place at the given time.</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">1.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भचक्रलिप्ताशीत्यंशं परमं दक्षिणोत्तरम् ।<br>विक्षिप्यते स्वपातेन स्वक्रान्त्यन्तादनुष्णगुः ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhacakraliptāśītyaṃśaṃ paramaṃ dakṣiṇottaram |<br>vikṣipyate svapātena svakrāntyantād anuṣṇaguḥ ||</p></div><div class="bv-en" data-show="en"><p>The moon is, by its node, caused to deviate from the limit of its declination (krānti), northward and southward, to a distance, when greatest, of an eightieth part of the minutes of a circle;</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">1.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तन्नवांशं द्विगुणितं जीवस्त्रिगुणितं कुजः ।<br>बुधशुक्रार्कजाः पातैर्विक्षिप्यन्ते चतुर्गुणम् ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tannavāṃśaṃ dviguṇitaṃ jīvas triguṇitaṃ kujaḥ |<br>budhaśukrārkajāḥ pātair vikṣipyante caturguṇam ||</p></div><div class="bv-en" data-show="en"><p>Jupiter, to the ninth part of that multiplied by two; Mars, to the same amount multiplied by three; Mercury, Venus, and Saturn are by their nodes caused to deviate to the same amount multiplied by four.</p></div></div></div>
-<div class="bv" id="v70"><p class="bv-n"><a href="#v70">1.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवम्त्रिघनरन्ध्रार्करसार्कार्का दशाहताः ।<br>चन्द्रादीनां क्रमादुक्ता मध्यविकेषेपलिप्तिकाः ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam trighanarandhrārkarasārkārkā daśāhatāḥ |<br>candrādīnāṃ kramād uktā madhyavikeṣepaliptikāḥ ||</p></div><div class="bv-en" data-show="en"><p>So also, twenty-seven, nine, twelve, six, twelve, and twelve, multiplied respectively by ten, give the number of minutes of mean latitude (vikṣepa) of the moon and the rest, in their order.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अचिन्त्याव्यक्तरूपाय निर्गुणाय गुणात्मने ।<br>समस्तजगदाधारमूर्तये ब्रह्मणे नमः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">acintyāvyaktarūpāya nirguṇāya guṇātmane |<br>samastajagadādhāramūrtaye brahmaṇe namaḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><span></span><a class="next" rel="next" href="2.html">2 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>To him whose shape is inconceivable and unmanifested, who is unaffected by the qualities, whose nature is quality, whose form is the support of the entire creation—to Brahma be homage!</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अल्पावशिष्टे तु कृते मयो नाम महासुरः ।<br>रहस्यं परमं पुण्यं जिज्ञासुर्ज्ञानमुत्तमम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">alpāvaśiṣṭe tu kṛte mayo nāma mahāsuraḥ |<br>rahasyaṃ paramaṃ puṇyaṃ jijñāsur jñānam uttamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When but little of the Golden Age (kṛta yuga) was left, a great demon (asura), named Maya, being desirous to know that mysterious, supreme, pure, and exalted science,</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेदाङ्गमग्र्यमखिलं ज्योतिषां गतिकारणम् ।<br>आराधयन्विवस्वन्तं तपस्तेपे सुदुश्चरम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vedāṅgam agryam akhilaṃ jyotiṣāṃ gatikāraṇam |<br>ārādhayan vivasvantaṃ tapas tepe suduścaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That chief auxiliary of the scripture (vedāṅga), in its entirety—the cause, namely, of the motion of the heavenly bodies (jyotis), performed, in propitiation of the Sun, very severe religious austerities.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तोषितस्तपसा तेन प्रीतस्तस्मै वरार्थिने ।<br>ग्रहाणां चरितं प्रादान्मयाय सविता स्वयम् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">toṣitas tapasā tena prītas tasmai varārthine |<br>grahāṇāṃ caritaṃ prādān mayāya savitā svayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gratified by these austerities, and rendered propitious, the Sun himself delivered unto that Maya, who besought a boon, the system of the planets.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विदितस्ते मया भावस्तोषितस्तपसा ह्यहम् ।<br>दद्यां कालाश्रयं ज्ञानं ग्रहाणां चरितं महत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viditas te mayā bhāvas toṣitas tapasā hy aham |<br>dadyāṃ kālāśrayaṃ jñānaṃ grahāṇāṃ caritaṃ mahat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thine intent is known to me; I am gratified by thine austerities; I will give thee the science upon which time is founded, the grand system of the planets.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मे तेजःसहः कश्चिदाख्यातुं नास्ति मे क्षणः ।<br>मदंशः पुरुषोऽयं ते निःशेषं कथयिष्यति ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na me tejaḥsahaḥ kaścid ākhyātuṃ nāsti me kṣaṇaḥ |<br>madaṃśaḥ puruṣo ’yaṃ te niḥśeṣaṃ kathayiṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No one is able to endure my brilliancy; for communication I have no leisure; this person, who is a part of me, shall relate to thee the whole.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इत्युक्त्वान्तर्दधे देवः समादिश्यांशमात्मनः ।<br>स पुमान्मयमाहेदं प्रणतं प्राञ्जलिस्थितम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ity uktvāntardadhe devaḥ samādiśyāṃśam ātmanaḥ |<br>sa pumān mayam āhedaṃ praṇataṃ prāñjalisthitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus having spoken, the god disappeared, having given directions unto the part of himself. This latter person thus addressed Maya, as he stood bowed forward, his hands suppliantly joined before him:</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शृणुष्वैकमनाः पूर्वं यदुक्तं ज्ञानमुत्तमम् ।<br>युगे युगे महर्षीणां स्वयमेव विवस्वता ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śṛṇuṣvaikamanāḥ pūrvaṃ yad uktaṃ jñānam uttamam |<br>yuge yuge maharṣīṇāṃ svayam eva vivasvatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Listen with concentrated attention to the ancient and exalted science, which has been spoken, in each successive Age, to the Great Sages (maharṣi), by the Sun himself.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शास्त्रमाद्यं तदेवेदं यत्पूर्वं प्राह भास्करः ।<br>युगानां परिवर्तेन कालभेदोऽत्र केवलः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāstram ādyaṃ tad evedaṃ yat pūrvaṃ prāha bhāskaraḥ |<br>yugānāṃ parivartena kālabhedo ’tra kevalaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is that very same original text-book which the Sun of old promulgated: only, by reason of the revolution of the Ages, there is here a difference of times.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोकानामन्तकृत्कालः कालोऽन्यः कलनात्मकः ।<br>स द्विधा स्थूलसूक्ष्मत्वान्मूर्तश्चामूर्त उच्यते ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lokānām antakṛt kālaḥ kālo ’nyaḥ kalanātmakaḥ |<br>sa dvidhā sthūlasūkṣmatvān mūrtaś cāmūrta ucyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Time is the destroyer of the worlds; another Time has for its nature to bring to pass. This latter, according as it is gross or minute, is called by two names, real (mūrta) and unreal (amūrta).</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राणादिः कथितो मूर्तस्त्रुट्याद्योऽमूर्तसंज्ञकः ।<br>षड्भिः प्राणैर्विनाडी स्यात्तत्षष्ट्या नाडिका स्मृता ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāṇādiḥ kathito mūrtas truṭyādyo ’mūrtasaṃjñakaḥ |<br>ṣaḍbhiḥ prāṇair vināḍī syāt tatṣaṣṭyā nāḍikā smṛtā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which begins with respirations (prāṇa) is called real; that which begins with atoms (truṭi) is called unreal. Six respirations make a vināḍī, sixty of these a nāḍī;</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाडीषष्ट्या तु नाक्षत्रमहोरात्रं प्रकीर्तितम् ।<br>तत्त्रिंशता भवेन्मासः सावनोऽर्कोदयैस्तथा ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāḍīṣaṣṭyā tu nākṣatram ahorātraṃ prakīrtitam |<br>tattriṃśatā bhaven māsaḥ sāvano ’rkodayais tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And sixty nāḍīs make a sidereal day and night. Of thirty of these sidereal days is composed a month; a civil (sāvana) month consists of as many sunrises;</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऐन्दवस्तिथिभिस्तद्वत्संक्रान्त्या सौर उच्यते ।<br>मासैर्द्वादशभिर्वर्षं दिव्यं तदह उच्यते ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aindavas tithibhis tadvat saṃkrāntyā saura ucyate |<br>māsair dvādaśabhir varṣaṃ divyaṃ tad aha ucyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A lunar month, of as many lunar days (tithi); a solar (saura) month is determined by the entrance of the sun into a sign of the zodiac: twelve months make a year. This is called a day of the gods.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुरासुराणामन्योन्यमहोरात्रं विपर्ययात् ।<br>तत्षष्टिः षड्गुणा दिव्यं वर्षमासुरमेव च ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">surāsurāṇām anyonyam ahorātraṃ viparyayāt |<br>tatṣaṣṭiḥ ṣaḍguṇā divyaṃ varṣam āsuram eva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The day and night of the gods and of the demons are mutually opposed to one another. Six times sixty of them are a year of the gods, and likewise of the demons.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्द्वादशसहस्राणि चतुर्युगमुदाहृतम् ।<br>सूर्याब्दसंख्यया द्वित्रिसागरैरयुताहतैः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taddvādaśasahasrāṇi caturyugam udāhṛtam |<br>sūryābdasaṃkhyayā dvitrisāgarair ayutāhataiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twelve thousand of these divine years are denominated a Quadruple Age (caturyuga); of ten thousand times four hundred and thirty-two solar years,</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सन्ध्यासन्ध्यांशसहितं विज्ञेयं तच्चतुर्युगम् ।<br>कृतादीनां व्यवस्थेयं धर्मपादव्यवस्थया ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sandhyāsandhyāṃśasahitaṃ vijñeyaṃ taccaturyugam |<br>kṛtādīnāṃ vyavastheyaṃ dharmapādavyavasthayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is composed that Quadruple Age, with its dawn and twilight. The difference of the Golden and the other Ages, as measured by the difference in the number of the feet of Virtue in each, is as follows:</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युगस्य दशमो भागश्चतुस्त्रिद्व्येकसङ्गुणः ।<br>क्रमात्कृतयुगादीनां षष्ठांशः सन्ध्ययोः स्वकः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yugasya daśamo bhāgaś catustridvyekasaṅguṇaḥ |<br>kramāt kṛtayugādīnāṃ ṣaṣṭhāṃśaḥ sandhyayoḥ svakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The tenth part of an Age, multiplied successively by four, three, two, and one, gives the length of the Golden and the other Ages, in order: the sixth part of each belongs to its dawn and twilight.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युगानां सप्ततिः सैका मन्वन्तरमिहोच्यते ।<br>कृताब्दसंख्यास्तस्यान्ते सन्धिः प्रोक्तो जलप्लवः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yugānāṃ saptatiḥ saikā manvantaram ihocyate |<br>kṛtābdasaṃkhyās tasyānte sandhiḥ prokto jalaplavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One and seventy Ages are styled here a Patriarchate (manvantara), at its end is said to be a twilight which has the number of years of a Golden Age, and which is a deluge.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ससन्धयस्ते मनवः कल्पे ज्ञेयास्चतुर्दश ।<br>कृतप्रमाणः कल्पादौ सन्धिः पञ्चदशः स्मृतः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sasandhayas te manavaḥ kalpe jñeyās caturdaśa |<br>kṛtapramāṇaḥ kalpādau sandhiḥ pañcadaśaḥ smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In an Æon (kalpa) are reckoned fourteen such Patriarchs (manu) with their respective twilights; at the commencement of the Æon is a fifteenth dawn, having the length of a Golden Age.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इत्थम्युगसहस्रेण भूतसंहारकारकः ।<br>कल्पो ब्राह्ममहः प्रोक्तं शर्वरी तस्य तावती ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ittham yugasahasreṇa bhūtasaṃhārakārakaḥ |<br>kalpo brāhmam ahaḥ proktaṃ śarvarī tasya tāvatī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Æon, thus composed of a thousand Ages, and which brings about the destruction of all that exists, is styled a day of Brahma; his night is of the same length.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परमायुः शतं तस्य तयाहोरात्रसंख्यया ।<br>आयुषोऽर्धमितं तस्य शेषकल्पोऽयमादिमः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paramāyuḥ śataṃ tasya tayāhorātrasaṃkhyayā |<br>āyuṣo ’rdhamitaṃ tasya śeṣakalpo ’yam ādimaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>His extreme age is a hundred, according to this valuation of a day and a night. The half of his life is past; of the remainder, this is the first Æon.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कल्पादस्माच्च मनवः षड्व्यतीताः ससन्धयः ।<br>वैवस्वतस्य च मनोर्युगानां त्रिघनो गतः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kalpād asmāc ca manavaḥ ṣaḍ vyatītāḥ sasandhayaḥ |<br>vaivasvatasya ca manor yugānāṃ trighano gataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And of this Æon, six Patriarchs (manu) are past, with their respective twilights; and of the Patriarch Manu son of Vivasvant, twenty-seven Ages are past;</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टाविंशाद्युगादस्माद्यातमेतत्कृतं युगम् ।<br>अतः कालं प्रसंख्याय संख्यामेकत्र पिण्डयेत् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭāviṃśād yugād asmād yātam etat kṛtaṃ yugam |<br>ataḥ kālaṃ prasaṃkhyāya saṃkhyām ekatra piṇḍayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the present, the twenty-eighth, Age, this Golden Age is past: from this point, reckoning up the time, one should compute together the whole number.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्रहर्क्षदेवदैत्यादि सृजतोऽस्य चराचरम् ।<br>कृताद्रिवेदा दिव्याब्दाः शतघ्ना वेधसो गताः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">graharkṣadevadaityādi sṛjato ’sya carācaram |<br>kṛtādrivedā divyābdāḥ śataghnā vedhaso gatāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One hundred times four hundred and seventy-four divine years passed while the All-wise was employed in creating the animate and inanimate creation, plants, stars, gods, demons, and the rest.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पश्चाद्व्रजन्तोऽतिजवान्नक्षत्रैः सततं ग्रहाः ।<br>जीयमानास्तु लम्बन्ते तुल्यमेव स्वमार्गगाः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paścād vrajanto ’tijavān nakṣatraiḥ satataṃ grahāḥ |<br>jīyamānās tu lambante tulyam eva svamārgagāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The planets, moving westward with exceeding velocity, but constantly beaten by the asterisms, fall behind, at a rate precisely equal, proceeding each in its own path.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राग्गतित्वमतस्तेषां भगणैः प्रत्यहं गतिः ।<br>परिणाहवशाद्भिन्ना तद्वशाद्भानि भुञ्जते ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāggatitvam atas teṣāṃ bhagaṇaiḥ pratyahaṃ gatiḥ |<br>pariṇāhavaśād bhinnā tadvaśād bhāni bhuñjate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence they have an eastward motion. From the number of their revolutions is derived their daily motion, which is different according to the size of their orbits; in proportion to this daily motion they pass through the asterisms.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शीघ्रगस्तान्यथाल्पेन कालेन महताल्पगः ।<br>तेषां तु परिवर्तेन पौष्णान्ते भगणः स्मृतः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śīghragas tāny athālpena kālena mahatālpagaḥ |<br>teṣāṃ tu parivartena pauṣṇānte bhagaṇaḥ smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One which moves swiftly passes through them in a short time; one which moves slowly, in a long time. By their movement, the revolution is accounted complete at the end of the asterism Revatī.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकलानां कला षष्ट्या तत्षष्ट्या भाग उच्यते ।<br>तत्त्रिंशता भवेद्राशिर्भगणो द्वादशैव ते ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikalānāṃ kalā ṣaṣṭyā tatṣaṣṭyā bhāga ucyate |<br>tattriṃśatā bhaved rāśir bhagaṇo dvādaśaiva te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sixty seconds (vikalā) make a minute (kalā); sixty of these, a degree (bhāga); of thirty of the latter is composed a sign (rāśi); twelve of these are a revolution (bhagana).</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युगे सूर्यज्ञशुक्राणाम्खचतुष्करदार्णवाः ।<br>कुजार्किगुरुशीघ्राणां भगणाः पूर्वयायिनाम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yuge sūryajñaśukrāṇām khacatuṣkaradārṇavāḥ |<br>kujārkiguruśīghrāṇāṃ bhagaṇāḥ pūrvayāyinām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In an Age (yuga), the revolutions of the sun, Mercury, and Venus, and of the conjunctions (śīghra) of Mars, Saturn, and Jupiter, moving eastward, are four million, three hundred and twenty thousand;</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इन्दो रसाग्नित्रित्रीषुसप्तभूधरमार्गणाः ।<br>दस्रत्र्यष्टरसाङ्काक्षिलोचनानि कुजस्य तु ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">indo rasāgnitritrīṣusaptabhūdharamārgaṇāḥ |<br>dasratryaṣṭarasāṅkākṣilocanāni kujasya tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the moon, fifty-seven million, seven hundred and fifty-three thousand, three hundred and thirty-six; of Mars, two million, two hundred and ninety-six thousand, eight hundred and thirty-two;</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बुधशीघ्रस्य शून्यर्तुखाद्रित्र्यङ्कनगेन्दवः ।<br>बृहस्पतेः खदस्राक्षिवेदषड्वह्नयस्तथा ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">budhaśīghrasya śūnyartukhādritryaṅkanagendavaḥ |<br>bṛhaspateḥ khadasrākṣivedaṣaḍvahnayas tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of Mercury’s conjunction (śīghra) seventeen million, nine hundred and thirty-seven thousand, and sixty; of Jupiter, three hundred and sixty-four thousand, two hundred and twenty;</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सितशीघ्रस्य षट्सप्तत्रियमाश्विखभूधराः ।<br>शनेर्भुजङ्गषट्पञ्चरसवेदनिशाकराः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sitaśīghrasya ṣaṭsaptatriyamāśvikhabhūdharāḥ |<br>śaner bhujaṅgaṣaṭpañcarasavedaniśākarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of Venus’s conjunction (śīghra), seven million, twenty-two thousand, three hundred and seventy-six; of Saturn, one hundred and forty-six thousand, five hundred and sixty-eight;</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चन्द्रोच्चस्याग्निशून्याश्विवसुसर्पार्णवा युगे ।<br>वामं पातस्य वस्वग्नियमाश्विशिखिदस्रकाः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">candroccasyāgniśūnyāśvivasusarpārṇavā yuge |<br>vāmaṃ pātasya vasvagniyamāśviśikhidasrakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the moon’s apsis (ucca), in an Age, four hundred and eighty-eight thousand, two hundred and three; of its node (pāta), in the contrary direction, two hundred and thirty-two thousand two hundred and thirty-eight;</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भानामष्टाक्षिवस्वद्रित्रिद्विद्व्यष्टशरेन्दवः ।<br>भोदया भगणैः स्वैः स्वैरूनाः स्वस्वोदया युगे ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhānām aṣṭākṣivasvadritridvidvyaṣṭaśarendavaḥ |<br>bhodayā bhagaṇaiḥ svaiḥ svair ūnāḥ svasvodayā yuge ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the asterisms, one billion, five hundred and eighty-two million, two hundred and thirty-seven thousand, eight hundred and twenty-eight. The number of risings of the asterisms, diminished by the number of the revolutions of each planet respectively, gives the number of risings of the planets in an Age.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भवन्ति शशिनो मासाः सूर्येन्दुभगणान्तरम् ।<br>रविमासोनितास्ते तु शेषाः स्युरधिमासकाः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhavanti śaśino māsāḥ sūryendubhagaṇāntaram |<br>ravimāsonitās te tu śeṣāḥ syur adhimāsakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The number of lunar months is the difference between the number of revolutions of the sun and of the moon. If from it the number of solar months be subtracted, the remainder is the number of intercalary months.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सावहाहानि चान्द्रेभ्यो द्युभ्यः प्रोज्झ्य तिथिक्षयाः ।<br>उदयादुदयं भानोर्भूमिसावनवासरः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāvahāhāni cāndrebhyo dyubhyaḥ projjhya tithikṣayāḥ |<br>udayād udayaṃ bhānor bhūmisāvanavāsaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take the civil days from the lunar, the remainder is the number of omitted lunar days (tithikṣaya). From rising to rising of the sun are reckoned terrestrial civil days;</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वसुद्व्यष्टाद्रिरूपाङ्कसप्ताद्रितिथयो युगे ।<br>चान्द्राः खाष्टखखव्योमखाग्निखर्तुनिशाकराः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vasudvyaṣṭādrirūpāṅkasaptādritithayo yuge |<br>cāndrāḥ khāṣṭakhakhavyomakhāgnikhartuniśākarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of these there are, in an Age, one billion, five hundred and seventy-seven million, nine hundred and seventeen thousand, eight hundred and twenty-eight; of lunar days, one billion, six hundred and three million, and eighty;</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षड्वह्नित्रिहुताशाङ्कतिथयश्चाधिमासकाः ।<br>तिथिक्षया यमार्थाश्विद्व्यष्टव्योमशराश्विनः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaḍvahnitrihutāśāṅkatithayaś cādhimāsakāḥ |<br>tithikṣayā yamārthāśvidvyaṣṭavyomaśarāśvinaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of intercalary months, one million, five hundred and ninety-three thousand, three hundred and thirty-six; of omitted lunar days, twenty-five million, eighty-two thousand, two hundred and fifty-two;</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">खचतुष्कसमुद्राष्टकुपञ्च रविमासकाः ।<br>भवन्ति भोदया भानुभगणैरूनिताः क्वहाः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">khacatuṣkasamudrāṣṭakupañca ravimāsakāḥ |<br>bhavanti bhodayā bhānubhagaṇair ūnitāḥ kvahāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of solar months, fifty-one million, eight hundred and forty thousand. The number of risings of the asterisms, diminished by that of the revolutions of the sun, gives the number of terrestrial days.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अधिमासोनरात्र्यार्क्षचान्द्रसावनवासराः ।<br>एते सहस्रगुणिताः कल्पे स्युर्भगणादयः ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhimāsonarātryārkṣacāndrasāvanavāsarāḥ |<br>ete sahasraguṇitāḥ kalpe syur bhagaṇādayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The intercalary months, the omitted lunar days, the sidereal, lunar, and civil days—these, multiplied by a thousand, are the number of revolutions, etc., in an Æon.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राग्गतेः सूर्यमन्दस्य कल्पे सप्ताष्टवह्नयः ।<br>कौजस्य वेदखयमा बौधस्याष्टर्तुवह्नयः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāggateḥ sūryamandasya kalpe saptāṣṭavahnayaḥ |<br>kaujasya vedakhayamā baudhasyāṣṭartuvahnayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The revolutions of the sun’s apsis (manda), moving eastward, in an Æon, are three hundred and eighty-seven; of that of Mars, two hundred and four; of that of Mercury, three hundred and sixty-eight;</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">खखरन्ध्राणि जैवस्य शौक्रस्यार्थगुणेषवः ।<br>गोऽग्नयः शनिमन्दस्य पातानामथ वामतः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">khakharandhrāṇi jaivasya śaukrasyārthaguṇeṣavaḥ |<br>go ’gnayaḥ śanimandasya pātānām atha vāmataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of that of Jupiter, nine hundred; of that of Venus, five hundred and thirty-five; of the apsis of Saturn, thirty-nine. Farther, the revolutions of the nodes, retrograde, are:</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मनुदस्रास्तु कौजस्य बौधस्याष्टाष्टसागराः ।<br>कृताद्रिचन्द्रा जैवस्य त्रिखाङ्काश्च तथा भृगोस् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">manudasrās tu kaujasya baudhasyāṣṭāṣṭasāgarāḥ |<br>kṛtādricandrā jaivasya trikhāṅkāś ca tathā bhṛgos ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of that of Mars, two hundred and fourteen; of that of Mercury, four hundred and eighty-eight; of that of Jupiter, one hundred and seventy-four; of that of Venus, nine hundred and three;</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शनिपातस्य भगणाः कल्पे यमरसर्तवः ।<br>भगणाः पूर्वमेवात्र प्रोक्ताश्चन्द्रोच्चपातयोः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śanipātasya bhagaṇāḥ kalpe yamarasartavaḥ |<br>bhagaṇāḥ pūrvam evātra proktāś candroccapātayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the node of Saturn, the revolutions in an Æon are six hundred and sixty-two: the revolutions of the moon’s apsis and node have been given here already.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षण्मनूनां तु सम्पीड्य कालं तत्सन्धिभिः सह ।<br>कल्पादिसन्धिना सार्धं वैवस्वतमनोस्तथा ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṇmanūnāṃ tu sampīḍya kālaṃ tatsandhibhiḥ saha |<br>kalpādisandhinā sārdhaṃ vaivasvatamanos tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now add together the time of the six Patriarchs (manu), with their respective twilights, and with the dawn at the commencement of the Æon (kalpa); farther, of the Patriarch Manu, son of Vivasvant,</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युगानाम्त्रिघनं यातं तथा कृतयुगं त्विदम् ।<br>प्रोज्झ्य सृष्टेस्ततः कालं पूर्वोक्तं दिव्यसंख्यया ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yugānām trighanaṃ yātaṃ tathā kṛtayugaṃ tv idam |<br>projjhya sṛṣṭes tataḥ kālaṃ pūrvoktaṃ divyasaṃkhyayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The twenty-seven Ages (yuga) that are past, and likewise the present Golden Age (kṛta yuga); from their sum subtract the time of creation, already stated in terms of divine years,</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सूर्याब्दसंख्यया ज्ञेयाः कृतस्यान्ते गता अमी ।<br>खचतुष्कयमाद्र्यग्निशररन्ध्रनिशाकराः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sūryābdasaṃkhyayā jñeyāḥ kṛtasyānte gatā amī |<br>khacatuṣkayamādryagniśararandhraniśākarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In solar years: the result is the time elapsed at the end of the Golden Age; namely, one billion, nine hundred and fifty-three million, seven Hundred and twenty thousand solar years.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वममी युक्ता गतकालाब्दसंख्यया ।<br>मासीकृता युता मासैर्मधुशुक्लादिभिर्गतैः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvam amī yuktā gatakālābdasaṃkhyayā |<br>māsīkṛtā yutā māsair madhuśuklādibhir gataiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To this, add the number of years of the time since past. Reduce the sum to months, and add the months expired of the current year, beginning with the light half of Caitra.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पृथक्ष्थास्तेऽधिमासघ्नाः सूर्यमासविभाजिताः ।<br>लब्धाधिमासकैर्युक्ता दिनीकृत्य दिनान्विताः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pṛthakṣthās te ’dhimāsaghnāḥ sūryamāsavibhājitāḥ |<br>labdhādhimāsakair yuktā dinīkṛtya dinānvitāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Set the result down in two places; multiply it by the number of intercalary months, and divide by that of solar months, and add to the last result the number of intercalary months thus found; reduce the sum to days, and add the days expired of the current month;</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विष्ठास्तिथिक्षयाभ्यस्ताश्चान्द्रवासरभाजिताः ।<br>लब्धोनरात्रिरहिता लङ्कायामार्धरात्रिकः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dviṣṭhās tithikṣayābhyastāś cāndravāsarabhājitāḥ |<br>labdhonarātrirahitā laṅkāyām ārdharātrikaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Set the result down in two places; multiply it by the number of omitted lunar days, and divide by that of lunar days; subtract from the last result the number of omitted lunar days thus obtained: the remainder is, at midnight, on the meridian of Laṅkā,</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सावनो द्युगणः सूर्याद्दिनमासाब्दपास्ततः ।<br>सप्तभिः क्षयितः शेषः सूर्याद्यो वासरेश्वरः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāvano dyugaṇaḥ sūryād dinamāsābdapās tataḥ |<br>saptabhiḥ kṣayitaḥ śeṣaḥ sūryādyo vāsareśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sum of days, in civil reckoning. From this may be found the lords of the day, the month, and the year, counting from the sun. If the number be divided by seven, the remainder marks the lord of the day, beginning with the sun.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मासाब्ददिनसंख्याप्तं द्वित्रिघ्नं रूपसंयुतम् ।<br>सप्तोद्धृतावशेषौ तु विज्ञेयौ मासवर्षौ ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māsābdadinasaṃkhyāptaṃ dvitrighnaṃ rūpasaṃyutam |<br>saptoddhṛtāvaśeṣau tu vijñeyau māsavarṣau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Divide the same number by the number of days in a month and in a year, multiply the one quotient by two and the other by three, add one to each product, and divide by seven; the remainders indicate the lords of the month and of the year.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा स्वभगनाभ्यस्तो दिनराशिः कुवासरैः ।<br>विभाजितो मध्यगत्या भगणादिर्ग्रहो भवेत् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā svabhaganābhyasto dinarāśiḥ kuvāsaraiḥ |<br>vibhājito madhyagatyā bhagaṇādir graho bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the sum of days (dinarāśi) by the number of revolutions of any planet, and divide by the number of civil days; the result is the position of that planet, in virtue of its mean motion, in revolutions and parts of a revolution.</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं स्वशीघ्रमन्दोच्चा ये प्रोक्ताः पूर्वयायिनः ।<br>विलोमगतयः पातास्तद्वच्चक्राद्विशोधिताः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ svaśīghramandoccā ye proktāḥ pūrvayāyinaḥ |<br>vilomagatayaḥ pātās tadvac cakrād viśodhitāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus also are ascertained the places of the conjunction (śīghra) and apsis (mandocca) of each planet, which have been mentioned as moving eastward; and in like manner of the nodes, which have a retrograde motion, subtracting the result from a whole circle.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः ।<br>राशिभिः सहिताः शुद्धाः षष्ट्या स्युर्विजयादयः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvādaśaghnā guror yātā bhagaṇā vartamānakaiḥ |<br>rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syur vijayādayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply by twelve the past revolutions of Jupiter, add the signs of the current revolution, and divide by sixty; the remainder marks the year of Jupiter’s cycle, counting from Vijaya.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विस्तरेणैतदुदितं संक्षेपाद्व्यावहारिकम् ।<br>मध्यमानयनं कार्यं ग्रहाणामिष्टतो युगात् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vistareṇaitad uditaṃ saṃkṣepād vyāvahārikam |<br>madhyamānayanaṃ kāryaṃ grahāṇām iṣṭato yugāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The processes which have thus been stated in full detail, are practically applied in an abridged form. The calculation of the mean place of the planets may be made from any epoch (yuga) that may be fixed upon.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्मिन्कृतयुगस्यान्ते सर्वे मध्यगता ग्रहाः ।<br>विना तु पातमन्दोच्चान्मेषादौ तुल्यतामिताः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asmin kṛtayugasyānte sarve madhyagatā grahāḥ |<br>vinā tu pātamandoccān meṣādau tulyatām itāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now, at the end of the Golden Age (kṛta yuga), all the planets, by their mean motion—excepting, however, their nodes and apsides (mandocca)—are in conjunction in the first of Aries,</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मकरादौ शशाङ्कोच्चं तत्पातस्तु तुलादिगः ।<br>निरंशत्वम्गताश्चान्ये नोक्तास्ते मन्दचारिणः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">makarādau śaśāṅkoccaṃ tatpātas tu tulādigaḥ |<br>niraṃśatvam gatāś cānye noktās te mandacāriṇaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The moon’s apsis (ucca) is in the first of Capricorn, and its node is in the first of Libra; and the rest, which have been stated above to have a slow motion—their position cannot be expressed in whole signs.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">योजनानि शतान्यष्टौ भूकर्णो द्विगुणानि तु ।<br>तद्वर्गतो दशगुणात्पदं भूपरिधिर्भवेत् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yojanāni śatāny aṣṭau bhūkarṇo dviguṇāni tu |<br>tadvargato daśaguṇāt padaṃ bhūparidhir bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twice eight hundred yojanas are the diameter of the earth: the square root of ten times the square of that is the earth’s circumference.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लम्बज्याघ्नस्त्रिजीवाप्तः स्फुटो भूपरिधिः स्वकः ।<br>तेन देशान्तराभ्यस्ता ग्रहभुक्तिर्विभाजिता ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lambajyāghnas trijīvāptaḥ sphuṭo bhūparidhiḥ svakaḥ |<br>tena deśāntarābhyastā grahabhuktir vibhājitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This, multiplied by the sine of the co-latitude (lambajyā) of any place, and divided by radius (trijīvā), is the corrected (sphuṭa) circumference of the earth at that place. Multiply the daily motion of a planet by the distance in longitude (deśāntara) of any place, and divide by its corrected circumference;</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कलादि तत्फलं प्राच्यां ग्रहेभ्यः परिशोधयेत् ।<br>रेखाप्रतीचीसंस्थाने प्रक्षिपेत्स्युः स्वदेशजा ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kalādi tat phalaṃ prācyāṃ grahebhyaḥ pariśodhayet |<br>rekhāpratīcīsaṃsthāne prakṣipet syuḥ svadeśajā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The quotient, in minutes, subtract from the mean position of the planet as found, if the place be east of the prime meridian (rekhā); add, if it be west; the result is the planet’s mean position at the given place.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राक्षसालयदेवौकःशैलयोर्मध्यसूत्रगाः ।<br>रोहीतकमवन्ती च यथा सन्निहितं सरः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rākṣasālayadevaukaḥśailayor madhyasūtragāḥ |<br>rohītakam avantī ca yathā sannihitaṃ saraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Situated upon the line which passes through the haunt of the demons (rākṣasa) and the mountain which is the seat of the gods, are Rohītaka and Avantī, as also the adjacent lake.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतीत्योन्मीलनादिन्दोः पश्चात्तद्गणितागतात् ।<br>यदा भवेत्तदा प्राच्यां स्वस्थानं मध्यतो भवेत् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atītyonmīlanād indoḥ paścāt tadgaṇitāgatāt |<br>yadā bhavet tadā prācyāṃ svasthānaṃ madhyato bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When, in a total eclipse of the moon, the emergence (unmīlana) takes place after the calculated time for its occurrence, then the place of the observer is to the east of the central meridian;</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अप्राप्य च भवेत्पश्चादेवं वापि निमीलनात् ।<br>तयोरन्तरनाडीभिर्हन्याद्भूपरिधिं स्फुटम् ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aprāpya ca bhavet paścād evaṃ vāpi nimīlanāt |<br>tayor antaranāḍībhir hanyād bhūparidhiṃ sphuṭam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When it takes place before the calculated time, his place is to the west: the same thing may be ascertained likewise from the immersion (nimīlana). Multiply by the difference of the two times in nāḍīs the corrected circumference of the earth at the place of observation,</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षष्ट्या विभज्य लब्धैस्तु योजनैः प्रागथापरैः ।<br>स्वदेशः परिधौ ज्ञेयः कुर्याद्देशान्तरं हि तैः ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭyā vibhajya labdhais tu yojanaiḥ prāg athāparaiḥ |<br>svadeśaḥ paridhau jñeyaḥ kuryād deśāntaraṃ hi taiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And divide by sixty: the result, in yojanas, indicates the distance of the observer from the meridian, to the east or to the west, upon his own parallel; and by means of that is made the correction for difference of longitude.</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वारप्रवृत्तिः प्राग्देशे क्षपार्धेऽभ्यधिके भवेत् ।<br>तद्देशान्तरनाडीभिः पश्चादूने विनिर्दिशेत् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vārapravṛttiḥ prāgdeśe kṣapārdhe ’bhyadhike bhavet |<br>taddeśāntaranāḍībhiḥ paścād ūne vinirdiśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The succession of the week-day (vāra) takes place, to the east of the meridian, at a time after midnight equal to the difference of longitude in nāḍīs; to the west of the meridian, at a corresponding time before midnight.</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इष्टनाडीगुणा भुक्तिः षष्ट्या भक्ता कलादिकम् ।<br>गते शोध्यं युतं गम्ये कृत्वा तात्कालिको भवेत् ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iṣṭanāḍīguṇā bhuktiḥ ṣaṣṭyā bhaktā kalādikam |<br>gate śodhyaṃ yutaṃ gamye kṛtvā tātkāliko bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the mean daily motion of a planet by the number of nāḍīs of the time fixed upon, and divide by sixty: subtract the quotient from the place of the planet, if the time be before midnight; add, if it be after: the result is its place at the given time.</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भचक्रलिप्ताशीत्यंशं परमं दक्षिणोत्तरम् ।<br>विक्षिप्यते स्वपातेन स्वक्रान्त्यन्तादनुष्णगुः ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhacakraliptāśītyaṃśaṃ paramaṃ dakṣiṇottaram |<br>vikṣipyate svapātena svakrāntyantād anuṣṇaguḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The moon is, by its node, caused to deviate from the limit of its declination (krānti), northward and southward, to a distance, when greatest, of an eightieth part of the minutes of a circle;</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तन्नवांशं द्विगुणितं जीवस्त्रिगुणितं कुजः ।<br>बुधशुक्रार्कजाः पातैर्विक्षिप्यन्ते चतुर्गुणम् ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tannavāṃśaṃ dviguṇitaṃ jīvas triguṇitaṃ kujaḥ |<br>budhaśukrārkajāḥ pātair vikṣipyante caturguṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Jupiter, to the ninth part of that multiplied by two; Mars, to the same amount multiplied by three; Mercury, Venus, and Saturn are by their nodes caused to deviate to the same amount multiplied by four.</p></div>
+</div>
+<div class="bv" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवम्त्रिघनरन्ध्रार्करसार्कार्का दशाहताः ।<br>चन्द्रादीनां क्रमादुक्ता मध्यविकेषेपलिप्तिकाः ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam trighanarandhrārkarasārkārkā daśāhatāḥ |<br>candrādīnāṃ kramād uktā madhyavikeṣepaliptikāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So also, twenty-seven, nine, twelve, six, twelve, and twelve, multiplied respectively by ten, give the number of minutes of mean latitude (vikṣepa) of the moon and the rest, in their order.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="next" href="2.html"><span>After</span> (2)</a>
+</nav>
 </article>
 </main>
 </body>

@@ -55,6 +55,8 @@ function marry(a, b) {
     R(b).spouses.add(a);
 }
 const appears = (id, tree, anchor) => { if (!R(id).trees.has(tree.id)) R(id).trees.set(tree.id, anchor); };
+// someone who is only named beside another is found where that other one stands
+const beside = [];
 
 function walk(node, tree, seen) {
     const where = `tree ${tree.id}`;
@@ -62,7 +64,7 @@ function walk(node, tree, seen) {
     if (seen.has(node.p)) fail(`${node.p} is drawn twice in ${where}`);
     seen.add(node.p);
     appears(node.p, tree, `t-${tree.id}-${node.p}`);
-    if (node.by) person(node.by, where);
+    if (node.by) { person(node.by, where); beside.push([node.by, tree, `t-${tree.id}-${node.p}`]); }
     if (node.go && !trees.some((t) => t.id === node.go)) fail(`${node.p}: go to unknown tree "${node.go}"`);
     for (const u of node.u || []) {
         if (u.w && !isText(u.w)) {
@@ -101,12 +103,13 @@ for (const tree of trees) {
             if (wives.length === 1 && !(prev.w || []).some(isText)) parentOf(entry.p, wives[0]);
         }
         for (const w of entry.w || []) if (!isText(w)) { person(w, tree.id); marry(entry.p, w); appears(w, tree, `l-${tree.id}-${entry.p}`); }
-        for (const a of entry.also || []) { person(a, tree.id); parentOf(a, entry.p); }
+        for (const a of entry.also || []) { person(a, tree.id); parentOf(a, entry.p); beside.push([a, tree, `l-${tree.id}-${entry.p}`]); }
         prev = entry;
     }
     if (prev) parentOf(tree.root.p, prev.p);
     walk(tree.root, tree, seen);
 }
+for (const [id, tree, anchor] of beside) if (!R(id).trees.size) appears(id, tree, anchor);
 for (const w of works) {
     if (!w.en || !w.people?.length) fail(`data/works.json: ${w.id}: needs en and people`);
     if (w.at && !BOOKS.some((b) => b.at === w.at)) fail(`data/works.json: ${w.id}: ${w.at} is not on the bookcase`);

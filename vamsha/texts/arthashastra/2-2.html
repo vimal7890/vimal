@@ -1,80 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 2.2 · Indic Library</title>
+<title>Arthaśāstra 2.2: (2.2) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 2, chapter 2: 16 sūtras in Sanskrit and transliteration, with an English translation. It begins: akṛṣyāyāṃ bhūmau paśubhyo vivītāni prayacchet.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 2, chapter 2: (2.2). 16 sūtras in Sanskrit and transliteration, with an English translation. “The King shall make provision for pasture grounds on uncultivable tracts.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/2-2">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 2.2 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 2, chapter 2: 16 sūtras in Sanskrit and transliteration, with an English translation. It begins: akṛṣyāyāṃ bhūmau paśubhyo vivītāni prayacchet.">
+<meta property="og:title" content="Arthaśāstra 2.2: (2.2) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 2, chapter 2: (2.2). 16 sūtras in Sanskrit and transliteration, with an English translation. “The King shall make provision for pasture grounds on uncultivable tracts.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/2-2">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-1.html">
+<link rel="next" href="2-3.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">2.2</span> <span class="ref-sa" lang="sa">२.२</span></h1>
-<p class="ch-sub">Book 2, chapter 2: 16 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="2.2">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् २, अध्यायः २</p>
+<p class="over">Book 2, chapter 2</p>
+<h1>(2.2)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.2.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकृष्यायां भूमौ पशुभ्यो विवीतानि प्रयच्छेत् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akṛṣyāyāṃ bhūmau paśubhyo vivītāni prayacchet ||</p></div><div class="bv-en" data-show="en"><p>The King shall make provision for pasture grounds on uncultivable tracts.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.2.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रदिष्टाभयस्थावरजङ्गमानि च ब्रह्मसोमारण्यानि तपस्विभ्यो गोरुतपराणि प्रयच्छेत् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pradiṣṭābhayasthāvarajaṅgamāni ca brahmasomāraṇyāni tapasvibhyo gorutaparāṇi prayacchet ||</p></div><div class="bv-en" data-show="en"><p>Brahmans shall be provided with forests for soma plantation, for religious learning, and for the performance of penance, such forests being rendered safe from the dangers from animate or inanimate objects, and being named after the tribal name (gotra) of the Brahmans resident therein.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.2.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावन्मात्रमेकद्वारं खातगुप्तं स्वादुफलगुल्मगुच्छमकण्टकिद्रुममुत्तानतोयाशयं दान्तमृगचतुष्पदं भग्ननखदंष्ट्रव्यालं मार्गयुकहस्तिहस्तिनीकलभं मृगवनं विहारार्थं राज्ञः कारयेत् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvanmātram ekadvāraṃ khātaguptaṃ svāduphalagulmaguccham akaṇṭakidrumam uttānatoyāśayaṃ dāntamṛgacatuṣpadaṃ bhagnanakhadaṃṣṭravyālaṃ mārgayukahastihastinīkalabhaṃ mṛgavanaṃ vihārārthaṃ rājñaḥ kārayet ||</p></div><div class="bv-en" data-show="en"><p>A forest as extensive as the above, provided with only one entrance rendered inaccessible by the construction of ditches all round, with plantations of delicious fruit trees, bushes, bowers, and thornless trees, with an expansive lake of water full of harmless animals, and with tigers (vyāla), beasts of prey (mārgāyuka), male and female elephants, young elephants, and bisons—all deprived of their claws and teeth—shall be formed for the king’s sports.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.2.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वातिथिमृगं प्रत्यन्ते चान्यन्मृगवनं भूमिवशेन वा निवेशयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvātithimṛgaṃ pratyante cānyanmṛgavanaṃ bhūmivaśena vā niveśayet ||</p></div><div class="bv-en" data-show="en"><p>On the extreme limit of the country or in any other suitable locality, another game-forest with game-beasts; open to all, shall also be made.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.2.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुप्यप्रदिष्टानां च द्रव्याणामेकैकशो वनानि निवेशयेत्, द्रव्यवनकर्मान्तानटवीश्च द्रव्यवनापाश्रयाः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kupyapradiṣṭānāṃ ca dravyāṇām ekaikaśo vanāni niveśayet, dravyavanakarmāntān aṭavīś ca dravyavanāpāśrayāḥ ||</p></div><div class="bv-en" data-show="en"><p>In view of procuring all kinds of forest-produce described elsewhere, one or several forests shall be specially reserved. Manufactories to prepare commodities from forest produce shall also be set up. Wild tracts shall be separated from timber-forests.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.2.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रत्यन्ते हस्तिवनमटव्यारक्षं निवेशयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratyante hastivanam aṭavyārakṣaṃ niveśayet ||</p></div><div class="bv-en" data-show="en"><p>In the extreme limit of the country, elephant forests, separated from wild tracts, shall be formed.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.2.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नागवनाध्यक्षः पार्वतं नादेयं सारसमानूपं च नागवनं विदितपर्यन्तप्रवेशनिष्कासं नागवनपालैः पालयेत् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāgavanādhyakṣaḥ pārvataṃ nādeyaṃ sārasamānūpaṃ ca nāgavanaṃ viditaparyantapraveśaniṣkāsaṃ nāgavanapālaiḥ pālayet ||</p></div><div class="bv-en" data-show="en"><p>The superintendent of forests with his retinue of forest guards shall not only maintain the up-keep of the forests, but also acquaint himself with all passages for entrance into, or exit from such of them as are mountainous or boggy or contain rivers or lakes.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.2.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हस्तिघातिनं हन्युः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hastighātinaṃ hanyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever kills an elephant shall be put to death.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.2.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दन्तयुगं स्वयंमृतस्याहरतः सपादचतुष्पणो लाभः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dantayugaṃ svayaṃmṛtasyāharataḥ sapādacatuṣpaṇo lābhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever brings in the pair of tusks of an elephant, dead from natural causes, shall receive a reward of four-and-a-half paṇas.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.2.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नागवनपाला हस्तिपकपादपाशिकसैमिकवनचरकपारिकर्मिकसखा हस्तिमूत्रपुरीषच्छन्नगन्धा भल्लातकीशाखाप्रच्छन्नाः पञ्चभिः सप्तभिर्वा हस्तिबन्धकीभिः सह चरन्तः शय्यास्थानपद्यालेण्डकूलघातोद्देशेन हस्तिकुलपर्यग्रं विद्युः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāgavanapālā hastipakapādapāśikasaimikavanacarakapārikarmikasakhā hastimūtrapurīṣacchannagandhā bhallātakīśākhāpracchannāḥ pañcabhiḥ saptabhir vā hastibandhakībhiḥ saha carantaḥ śayyāsthānapadyāleṇḍakūlaghātoddeśena hastikulaparyagraṃ vidyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Guards of elephant forests, assisted by those who rear elephants, those who enchain the legs of elephants, those who guard the boundaries, those who live in forests, as well as by those who nurse elephants, shall, with the help of five or seven female elephants to help in tethering wild ones, trace the whereabouts of herds of elephants by following the course of urine and dungs left by elephants and along forest-tracts covered over with branches of Bhallātakī (Semecarpus Anacardium), and by observing the spots where elephants slept or sat before or left dungs, or where they had just destroyed the banks of rivers or lakes.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.2.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यूथचरमेकचरं निर्यूथं यूथपतिं हस्तिनं व्यालं मत्तं पोतं बन्धमुक्तं च निबन्धेन विद्युः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yūthacaram ekacaraṃ niryūthaṃ yūthapatiṃ hastinaṃ vyālaṃ mattaṃ potaṃ bandhamuktaṃ ca nibandhena vidyuḥ ||</p></div><div class="bv-en" data-show="en"><p>They shall also precisely ascertain whether any mark is due to the movements of elephants in herds, of an elephant roaming single, of a stray elephant, of a leader of herds, of a tusker, of a rogue elephant, of an elephant in rut, of a young elephant, or of an elephant that has escaped from the cage.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.2.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनीकस्थप्रमाणैः प्रशस्तव्यञ्जनाचारान्हस्तिनो गृह्णीयुः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anīkasthapramāṇaiḥ praśastavyañjanācārān hastino gṛhṇīyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Experts in catching elephants shall follow the instructions given to them by the elephant doctor (anīkastha) and catch such elephants as are possessed of auspicious characteristics and good character.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.2.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हस्तिप्रधानं विजयो राज्ञः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hastipradhānaṃ vijayo rājñaḥ ||</p></div><div class="bv-en" data-show="en"><p>The victory of kings (in battles) depends mainly upon elephants;</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.2.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परानीकव्यूहदुर्गस्कन्धावारप्रमर्दना ह्यतिप्रमाणशरीराः प्राणहरकर्माणो हस्तिनः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parānīkavyūhadurgaskandhāvārapramardanā hy atipramāṇaśarīrāḥ prāṇaharakarmāṇo hastinaḥ ||</p></div><div class="bv-en" data-show="en"><p>for elephants, being of large bodily frame, are capable not only to destroy the arrayed army of an enemy, his fortifications, and encampments, but also to undertake works that are dangerous to life.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.2.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कालिङ्गाङ्गरजाः श्रेष्ठाः प्राच्याश्चेदिकरूषजाः ।<br>दाशार्णाश्चापरान्ताश्च द्विपानां मध्यमा मताः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāliṅgāṅgarajāḥ śreṣṭhāḥ prācyāś cedikarūṣajāḥ |<br>dāśārṇāś cāparāntāś ca dvipānāṃ madhyamā matāḥ ||</p></div><div class="bv-en" data-show="en"><p>Elephants bred in countries, such as Kāliṅgā, Aṅga, Karūṣa, and the East are the best; those of the Daśārṇa and western countries are of middle quality;</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.2.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सौराष्ट्रिकाः पाञ्चनदास्तेषां प्रत्यवराः स्मृताः ।<br>सर्वेषां कर्मणा वीर्यं जवस्तेजश्च वर्धते ।<br>ए ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saurāṣṭrikāḥ pāñcanadās teṣāṃ pratyavarāḥ smṛtāḥ |<br>sarveṣāṃ karmaṇā vīryaṃ javas tejaś ca vardhate |<br>e ||</p></div><div class="bv-en" data-show="en"><p>and those of Saurāṣṭra and Pañcajana countries are of low quality. The might and energy of all can, however, be improved by suitable training.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकृष्यायां भूमौ पशुभ्यो विवीतानि प्रयच्छेत् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akṛṣyāyāṃ bhūmau paśubhyo vivītāni prayacchet ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-1.html">← 2.1</a><a class="next" rel="next" href="2-3.html">2.3 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The King shall make provision for pasture grounds on uncultivable tracts.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रदिष्टाभयस्थावरजङ्गमानि च ब्रह्मसोमारण्यानि तपस्विभ्यो गोरुतपराणि प्रयच्छेत् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pradiṣṭābhayasthāvarajaṅgamāni ca brahmasomāraṇyāni tapasvibhyo gorutaparāṇi prayacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Brahmans shall be provided with forests for soma plantation, for religious learning, and for the performance of penance, such forests being rendered safe from the dangers from animate or inanimate objects, and being named after the tribal name (gotra) of the Brahmans resident therein.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावन्मात्रमेकद्वारं खातगुप्तं स्वादुफलगुल्मगुच्छमकण्टकिद्रुममुत्तानतोयाशयं दान्तमृगचतुष्पदं भग्ननखदंष्ट्रव्यालं मार्गयुकहस्तिहस्तिनीकलभं मृगवनं विहारार्थं राज्ञः कारयेत् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvanmātram ekadvāraṃ khātaguptaṃ svāduphalagulmaguccham akaṇṭakidrumam uttānatoyāśayaṃ dāntamṛgacatuṣpadaṃ bhagnanakhadaṃṣṭravyālaṃ mārgayukahastihastinīkalabhaṃ mṛgavanaṃ vihārārthaṃ rājñaḥ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A forest as extensive as the above, provided with only one entrance rendered inaccessible by the construction of ditches all round, with plantations of delicious fruit trees, bushes, bowers, and thornless trees, with an expansive lake of water full of harmless animals, and with tigers (vyāla), beasts of prey (mārgāyuka), male and female elephants, young elephants, and bisons—all deprived of their claws and teeth—shall be formed for the king’s sports.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वातिथिमृगं प्रत्यन्ते चान्यन्मृगवनं भूमिवशेन वा निवेशयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvātithimṛgaṃ pratyante cānyanmṛgavanaṃ bhūmivaśena vā niveśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On the extreme limit of the country or in any other suitable locality, another game-forest with game-beasts; open to all, shall also be made.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुप्यप्रदिष्टानां च द्रव्याणामेकैकशो वनानि निवेशयेत्, द्रव्यवनकर्मान्तानटवीश्च द्रव्यवनापाश्रयाः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kupyapradiṣṭānāṃ ca dravyāṇām ekaikaśo vanāni niveśayet, dravyavanakarmāntān aṭavīś ca dravyavanāpāśrayāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In view of procuring all kinds of forest-produce described elsewhere, one or several forests shall be specially reserved. Manufactories to prepare commodities from forest produce shall also be set up. Wild tracts shall be separated from timber-forests.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रत्यन्ते हस्तिवनमटव्यारक्षं निवेशयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratyante hastivanam aṭavyārakṣaṃ niveśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the extreme limit of the country, elephant forests, separated from wild tracts, shall be formed.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नागवनाध्यक्षः पार्वतं नादेयं सारसमानूपं च नागवनं विदितपर्यन्तप्रवेशनिष्कासं नागवनपालैः पालयेत् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāgavanādhyakṣaḥ pārvataṃ nādeyaṃ sārasamānūpaṃ ca nāgavanaṃ viditaparyantapraveśaniṣkāsaṃ nāgavanapālaiḥ pālayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The superintendent of forests with his retinue of forest guards shall not only maintain the up-keep of the forests, but also acquaint himself with all passages for entrance into, or exit from such of them as are mountainous or boggy or contain rivers or lakes.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हस्तिघातिनं हन्युः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hastighātinaṃ hanyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever kills an elephant shall be put to death.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दन्तयुगं स्वयंमृतस्याहरतः सपादचतुष्पणो लाभः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dantayugaṃ svayaṃmṛtasyāharataḥ sapādacatuṣpaṇo lābhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever brings in the pair of tusks of an elephant, dead from natural causes, shall receive a reward of four-and-a-half paṇas.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नागवनपाला हस्तिपकपादपाशिकसैमिकवनचरकपारिकर्मिकसखा हस्तिमूत्रपुरीषच्छन्नगन्धा भल्लातकीशाखाप्रच्छन्नाः पञ्चभिः सप्तभिर्वा हस्तिबन्धकीभिः सह चरन्तः शय्यास्थानपद्यालेण्डकूलघातोद्देशेन हस्तिकुलपर्यग्रं विद्युः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāgavanapālā hastipakapādapāśikasaimikavanacarakapārikarmikasakhā hastimūtrapurīṣacchannagandhā bhallātakīśākhāpracchannāḥ pañcabhiḥ saptabhir vā hastibandhakībhiḥ saha carantaḥ śayyāsthānapadyāleṇḍakūlaghātoddeśena hastikulaparyagraṃ vidyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Guards of elephant forests, assisted by those who rear elephants, those who enchain the legs of elephants, those who guard the boundaries, those who live in forests, as well as by those who nurse elephants, shall, with the help of five or seven female elephants to help in tethering wild ones, trace the whereabouts of herds of elephants by following the course of urine and dungs left by elephants and along forest-tracts covered over with branches of Bhallātakī (Semecarpus Anacardium), and by observing the spots where elephants slept or sat before or left dungs, or where they had just destroyed the banks of rivers or lakes.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यूथचरमेकचरं निर्यूथं यूथपतिं हस्तिनं व्यालं मत्तं पोतं बन्धमुक्तं च निबन्धेन विद्युः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yūthacaram ekacaraṃ niryūthaṃ yūthapatiṃ hastinaṃ vyālaṃ mattaṃ potaṃ bandhamuktaṃ ca nibandhena vidyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They shall also precisely ascertain whether any mark is due to the movements of elephants in herds, of an elephant roaming single, of a stray elephant, of a leader of herds, of a tusker, of a rogue elephant, of an elephant in rut, of a young elephant, or of an elephant that has escaped from the cage.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनीकस्थप्रमाणैः प्रशस्तव्यञ्जनाचारान्हस्तिनो गृह्णीयुः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anīkasthapramāṇaiḥ praśastavyañjanācārān hastino gṛhṇīyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Experts in catching elephants shall follow the instructions given to them by the elephant doctor (anīkastha) and catch such elephants as are possessed of auspicious characteristics and good character.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हस्तिप्रधानं विजयो राज्ञः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hastipradhānaṃ vijayo rājñaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The victory of kings (in battles) depends mainly upon elephants;</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परानीकव्यूहदुर्गस्कन्धावारप्रमर्दना ह्यतिप्रमाणशरीराः प्राणहरकर्माणो हस्तिनः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parānīkavyūhadurgaskandhāvārapramardanā hy atipramāṇaśarīrāḥ prāṇaharakarmāṇo hastinaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for elephants, being of large bodily frame, are capable not only to destroy the arrayed army of an enemy, his fortifications, and encampments, but also to undertake works that are dangerous to life.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कालिङ्गाङ्गरजाः श्रेष्ठाः प्राच्याश्चेदिकरूषजाः ।<br>दाशार्णाश्चापरान्ताश्च द्विपानां मध्यमा मताः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāliṅgāṅgarajāḥ śreṣṭhāḥ prācyāś cedikarūṣajāḥ |<br>dāśārṇāś cāparāntāś ca dvipānāṃ madhyamā matāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Elephants bred in countries, such as Kāliṅgā, Aṅga, Karūṣa, and the East are the best; those of the Daśārṇa and western countries are of middle quality;</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सौराष्ट्रिकाः पाञ्चनदास्तेषां प्रत्यवराः स्मृताः ।<br>सर्वेषां कर्मणा वीर्यं जवस्तेजश्च वर्धते ।<br>ए ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saurāṣṭrikāḥ pāñcanadās teṣāṃ pratyavarāḥ smṛtāḥ |<br>sarveṣāṃ karmaṇā vīryaṃ javas tejaś ca vardhate |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and those of Saurāṣṭra and Pañcajana countries are of low quality. The might and energy of all can, however, be improved by suitable training.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-1.html"><span>Before</span> (2.1)</a>
+<a rel="next" href="2-3.html"><span>After</span> (2.3)</a>
+</nav>
 </article>
 </main>
 </body>

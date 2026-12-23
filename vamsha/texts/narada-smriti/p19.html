@@ -1,133 +1,615 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3f2a3c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nārada Smṛti Pariśiṣṭa 19 · Indic Library</title>
+<title>Nārada Smṛti 19: Catching and punishing thieves · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nārada Smṛti, Pariśiṣṭa 19: 69 verses in Sanskrit and transliteration, with an English translation. It begins: dvividhās taskarā jñeyāḥ paradravyāpahāriṇaḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nārada Smṛti, appendix, 19: Catching and punishing thieves. 69 verses in Sanskrit and transliteration, with an English translation. “Two kinds of robbers who steal the goods of others have to be distinguished, the one kind open, and the other…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/narada-smriti/p19">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nārada Smṛti Pariśiṣṭa 19 · Indic Library">
-<meta property="og:description" content="Nārada Smṛti, Pariśiṣṭa 19: 69 verses in Sanskrit and transliteration, with an English translation. It begins: dvividhās taskarā jñeyāḥ paradravyāpahāriṇaḥ.">
+<meta property="og:title" content="Nārada Smṛti 19: Catching and punishing thieves · Indic Library">
+<meta property="og:description" content="Nārada Smṛti, appendix, 19: Catching and punishing thieves. 69 verses in Sanskrit and transliteration, with an English translation. “Two kinds of robbers who steal the goods of others have to be distinguished, the one kind open, and the other…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/narada-smriti/p19">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="v18.html">
+<link rel="next" href="p20.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nārada Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nārada Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nārada Smṛti <span class="ref">Pariśiṣṭa 19</span> <span class="ref-sa" lang="sa"></span></h1>
-<p class="ch-sub">Pariśiṣṭa 19: 69 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nārada Smṛti" data-sa="नारदस्मृतिः" data-ref="19">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">परिशिष्टम् १९</p>
+<p class="over">Appendix, 19</p>
+<h1>Catching and punishing thieves</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-narada-smriti">Richard W. Lariviere’s critical edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-narada-smriti">Julius Jolly, 1889</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">19.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विविधास्तस्करा ज्ञेयाः परद्रव्यापहारिणः ।<br>प्रकाशाश्चाप्रकाशाश्च तान्विद्यादात्मवान्नृपः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvividhās taskarā jñeyāḥ paradravyāpahāriṇaḥ |<br>prakāśāś cāprakāśāś ca tān vidyād ātmavān nṛpaḥ ||</p></div><div class="bv-en" data-show="en"><p>Two kinds of robbers who steal the goods of others have to be distinguished, the one kind open, and the other kind concealed. Let a prudent king try to find them out.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">19.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रकाशवञ्चकास्तत्र कूटमानतुलाश्रिताः ।<br>उत्कोटकाः साहसिकाः कितवाः पण्ययोषितः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakāśavañcakās tatra kūṭamānatulāśritāḥ |<br>utkoṭakāḥ sāhasikāḥ kitavāḥ paṇyayoṣitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Open rogues are those who forge measures and weights, receivers of bribes, robbers, gamblers, public prostitutes,</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">19.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिरूपकराश्चैव मङ्गलोद्देशवृत्तयः ।<br>इत्येवमादयो ज्ञेयाः प्रकाशलोकवञ्चकाः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratirūpakarāś caiva maṅgaloddeśavṛttayaḥ |<br>ity evamādayo jñeyāḥ prakāśalokavañcakāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who walk in disguise, those who live by teaching the performance of auspicious ceremonies, these and such like persons are considered open rogues.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">19.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अप्रकाशाश्च विज्ञेया बहिरभ्यन्तराश्रिताः ।<br>सुप्तान्प्रमत्तांश्च नरा मुष्णन्त्याक्रम्य चैव ते ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aprakāśāś ca vijñeyā bahirabhyantarāśritāḥ |<br>suptān pramattāṃś ca narā muṣṇanty ākramya caiva te ||</p></div><div class="bv-en" data-show="en"><p>Rogues acting in secret are those who roam in the wood, or lie concealed, as well as those who make a profession of stealing. They attack and rob (those who do not beware of them).</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">19.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशग्रामगृहघ्नाश्च पथिघ्ना ग्रन्थिमोचकाः ।<br>इत्येवमादयो ज्ञेया अप्रकाशाश्च तस्कराः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśagrāmagṛhaghnāś ca pathighnā granthimocakāḥ |<br>ity evamādayo jñeyā aprakāśāś ca taskarāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who infest a country, a village, or a house, or disturb a sacrificial act, cut-purses, and other persons of this sort have to be considered as concealed rogues also.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">19.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तान्विदित्वा सुकुशलैश्चारैस्तत्कर्मकारिभिः ।<br>अनुसृत्य गृहीतव्या गूढप्रणिहितैर्नरैः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tān viditvā sukuśalaiś cārais tatkarmakāribhiḥ |<br>anusṛtya gṛhītavyā gūḍhapraṇihitair naraiḥ ||</p></div><div class="bv-en" data-show="en"><p>After having traced those (robbers) with the aid of able spies acquainted with their habits, he shall avoid frightening them, and shall cause them to be arrested by officials secretly set upon them.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">19.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सभाप्रपापूपशालावेशमद्यान्नविक्रयाः ।<br>चतुष्पथाश्चैत्यवृक्षाः समाजाः प्रेक्षणानि च ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sabhāprapāpūpaśālāveśamadyānnavikrayāḥ |<br>catuṣpathāś caityavṛkṣāḥ samājāḥ prekṣaṇāni ca ||</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">19.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शून्यागाराण्यरण्यानि देवतायतनानि च ।<br>चारैर्विनेयान्येतानि चौरग्रहणतत्परैः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūnyāgārāṇy araṇyāni devatāyatanāni ca |<br>cārair vineyāny etāni cauragrahaṇatatparaiḥ ||</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">19.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तथैवान्ये प्रणिहिताः श्रद्धेयाश्चित्रवादिनः ।<br>चरा ह्युत्साहयेयुस्तांस्तस्करान्पूर्वतस्कराः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tathaivānye praṇihitāḥ śraddheyāś citravādinaḥ |<br>carā hy utsāhayeyus tāṃs taskarān pūrvataskarāḥ ||</p></div><div class="bv-en" data-show="en"><p>(The king) shall endeavour to inveigle (thieves and robbers) through cunning spies who are anxious to catch thieves. Other skilful and reliable persons also, artful talkers and former thieves, shall (be appointed to) detect the thieves.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">19.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्नपानसमादानैः समाजोत्सवदर्शनैः ।<br>तथा चौर्यापदेशैश्च कुर्युस्तेषां समागमम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">annapānasamādānaiḥ samājotsavadarśanaiḥ |<br>tathā cauryāpadeśaiś ca kuryus teṣāṃ samāgamam ||</p></div><div class="bv-en" data-show="en"><p>By giving them wealth and valuable presents, by causing them to attend at public shows and festivals, and by pretending intended robberies, they shall cause (the thieves) to assemble together.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">19.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ये तत्र नोपसर्पन्ति सृताः प्रणिहिता अपि ।<br>तेऽभिसार्य गृहीतव्याः सपुत्रपशुबान्धवाः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ye tatra nopasarpanti sṛtāḥ praṇihitā api |<br>te 'bhisārya gṛhītavyāḥ saputrapaśubāndhavāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who fail to make their appearance on such occasions, though skilful spies have been set on them, shall be arrested together with their sons, kinsmen, and relatives.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">19.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यांस्तत्र चौरान्गृह्णीयात्तान्विताड्य विडम्ब्य च ।<br>अवघुष्य च सर्वत्र वध्याश्चित्रवधेन ते ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāṃs tatra caurān gṛhṇīyāt tān vitāḍya viḍambya ca |<br>avaghuṣya ca sarvatra vadhyāś citravadhena te ||</p></div><div class="bv-en" data-show="en"><p>He shall then arrest the thieves after having convicted and enticed them (to make their appearance), and shall inflict capital punishment on them in various ways, after having proclaimed (their deeds) everywhere.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">19.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न त्वहोढान्विताश्चौरा राज्ञा वध्या ह्यनागमाः ।<br>सहोढान्सोपकरणान्क्षिप्रं चौरान्प्रशासयेत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tv ahoḍhānvitāś caurā rājñā vadhyā hy anāgamāḥ |<br>sahoḍhān sopakaraṇān kṣipraṃ caurān praśāsayet ||</p></div><div class="bv-en" data-show="en"><p>Blameless persons with whom the stolen goods are not found must not be chastised as robbers by the king; but let him quickly punish those robbers as guilty of theft with whom the stolen goods have been found.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">19.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वदेशघातिनो ये स्युस्तथा पन्थावरोधिनः ।<br>तेषां सर्वस्वमादाय भूयो निन्दां प्रकल्पयेत् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadeśaghātino ye syus tathā panthāvarodhinaḥ |<br>teṣāṃ sarvasvam ādāya bhūyo nindāṃ prakalpayet ||</p></div><div class="bv-en" data-show="en"><p>Those (rogues) who ravage in their own country, and those who disturb sacrificial acts, he shall strip of their entire wealth and rebuke them severely.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">19.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहोढान्विमृशेच्चौरान्गृहीतान्परिशङ्कया ।<br>भयोपधाभिश्चित्राभिर्ब्रूयुस्तथा यथाकृतम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ahoḍhān vimṛśec caurān gṛhītān pariśaṅkayā |<br>bhayopadhābhiś citrābhir brūyus tathā yathākṛtam ||</p></div><div class="bv-en" data-show="en"><p>Those on whom the stolen goods have not been seized he must examine, when they have been arrested from suspicion. Their fear having been excited, they will give evidence, through anxiety, in accordance with the facts of the case.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">19.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशं कालं दिशं जातिं नाम वा संप्रतिश्रयम् ।<br>कृत्यं कर्मकरा वा स्युः प्रष्टव्यास्ते विनिग्रहे ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśaṃ kālaṃ diśaṃ jātiṃ nāma vā saṃpratiśrayam |<br>kṛtyaṃ karmakarā vā syuḥ praṣṭavyās te vinigrahe ||</p></div><div class="bv-en" data-show="en"><p>Questions shall be proposed to them antithetically with regard to place, time, region, their caste, their name, their dwelling, and their occupation, in case they happen to be workmen.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">19.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्णस्वराकारभेदात्ससंदिग्धनिवेदनात् ।<br>अदेशकालदृष्टत्वाद्वासस्याप्यविशोधनात् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṇasvarākārabhedāt sasaṃdigdhanivedanāt |<br>adeśakāladṛṣṭatvād vāsasyāpy aviśodhanāt ||</p></div><div class="bv-en" data-show="en"><p>When the face changes colour or the voice falters, or the features look suspicious, when they do not give evidence in public, when they make impossible statements as to place and time, when there exists a doubt as to their place of residence,</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">19.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असद्व्ययात्पूर्वचौर्यादसत्संसर्गकारणात् ।<br>लेशैरप्यवगन्तव्या न होढेनैव केवलम् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asadvyayāt pūrvacauryād asatsaṃsargakāraṇāt |<br>leśair apy avagantavyā na hoḍhenaiva kevalam ||</p></div><div class="bv-en" data-show="en"><p>When they indulge in expense for bad purposes, when they have been previously convicted of larceny, when they keep bad company, or when documents speak against them, (by all such circumstances) they may be discovered (to be thieves), not by the possession of the stolen goods alone.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">19.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दस्युवृत्ते यदि नरे शङ्का स्यात्तस्करेऽपि वा ।<br>यदि स्पृश्येत लेशेन कार्यः स्याच्छपथः ततः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dasyuvṛtte yadi nare śaṅkā syāt taskare 'pi vā |<br>yadi spṛśyeta leśena kāryaḥ syāc chapathaḥ tataḥ ||</p></div><div class="bv-en" data-show="en"><p>When a ruffian or robber becomes suspected, and (the judge) has found out circumstantial evidence (which speaks against him), he shall be caused to make an oath.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">19.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चौराणां भक्तदा ये स्युस्तथाग्न्युदकदायकाः ।<br>आवासदा देशिकदास्तथैवोत्तरदायकाः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caurāṇāṃ bhaktadā ye syus tathāgnyudakadāyakāḥ |<br>āvāsadā deśikadās tathaivottaradāyakāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who give food to thieves, as well as those who supply them with fire or water, or who give shelter, or show the way to them, or make their defence,</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">19.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रेतारश्चैव भाण्डानां प्रतिग्राहिण एव च ।<br>समदण्डाः स्मृता ह्येते ये च प्रच्छादयन्ति तान् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kretāraś caiva bhāṇḍānāṃ pratigrāhiṇa eva ca |<br>samadaṇḍāḥ smṛtā hy ete ye ca pracchādayanti tān ||</p></div><div class="bv-en" data-show="en"><p>Or who buy their goods, or receive (their goods), are held to be equally punishable as they, and so are those who conceal them.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">19.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राष्ट्रेषु राष्ट्राधिकृताः सामन्ताश्चैव चोदिताः ।<br>अभ्याघातेषु मध्यस्था यथा चौरास्तथैव ते ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rāṣṭreṣu rāṣṭrādhikṛtāḥ sāmantāś caiva coditāḥ |<br>abhyāghāteṣu madhyasthā yathā caurās tathaiva te ||</p></div><div class="bv-en" data-show="en"><p>Those who in a principality are the governors of that principality, and the neighbours called in (to watch over the safety of life and property) are (reckoned as) equal to thieves, when they stand neutral during the attack (of robbers).</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">19.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोचरे यस्य मुष्येत तेन चौराः प्रयत्नतः ।<br>मृग्या दाप्योऽन्यथा मोषं पदं यदि न निर्गतम् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gocare yasya muṣyeta tena caurāḥ prayatnataḥ |<br>mṛgyā dāpyo 'nyathā moṣaṃ padaṃ yadi na nirgatam ||</p></div><div class="bv-en" data-show="en"><p>He on whose ground a robbery has been committed, must trace the thieves to the best of his power, or else he must make good what has been stolen, unless the footmarks can be traced from that ground (into another man’s ground).</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">19.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निर्गते तु पदे तस्मिन्नष्टेऽन्यत्र निपातिते ।<br>सामन्तान्मार्गपालांश्च दिक्पालांश्चैव दापयेत् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirgate tu pade tasmin naṣṭe 'nyatra nipātite |<br>sāmantān mārgapālāṃś ca dikpālāṃś caiva dāpayet ||</p></div><div class="bv-en" data-show="en"><p>When the footmarks, after leaving that ground, are lost and cannot be traced any further, the neighbours, inspectors of the road, and governors of that region shall be made responsible for the loss.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">19.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गृहे वै मुषिते राजा चौरग्राहांस्तु दापयेत् ।<br>आरक्षकान्राष्ट्रिकांश्च यदि चौरो न लभ्यते ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gṛhe vai muṣite rājā cauragrāhāṃs tu dāpayet |<br>ārakṣakān rāṣṭrikāṃś ca yadi cauro na labhyate ||</p></div><div class="bv-en" data-show="en"><p>When a house has been plundered, the king shall cause the thief-catchers, the guards, and the inhabitants of that kingdom to make good the loss, when the thief is not caught.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">19.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदि वा दाप्यमानानां तस्मिन्मोषे तु संशयः ।<br>मुषितः शपथं शाप्यो मोषे वैशोध्यकारणात् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadi vā dāpyamānānāṃ tasmin moṣe tu saṃśayaḥ |<br>muṣitaḥ śapathaṃ śāpyo moṣe vaiśodhyakāraṇāt ||</p></div><div class="bv-en" data-show="en"><p>Or, if he is a wicked man and there exists a doubt as to (whether) the robbery (was actually committed or not), the person (alleged to have been) robbed shall be caused to make an oath regarding the robbery, to clear himself (from suspicion).</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">19.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अचौरे दापिते मोषं चौर्यवैशोध्यकारणात् ।<br>चौरे लब्धे लभेयुस्ते द्विगुणं प्रतिपादिताः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">acaure dāpite moṣaṃ cauryavaiśodhyakāraṇāt |<br>caure labdhe labheyus te dviguṇaṃ pratipāditāḥ ||</p></div><div class="bv-en" data-show="en"><p>When another person than the thief has been accused of robbery and has been declared thief, because he is unable to prove his innocence, he shall be paid twice as much (as has been stolen), after the (real) thief has been detected.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">19.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चौरहृतं प्रयत्नेन सरूपं प्रतिपादयेत् ।<br>तदभावे तु मूल्यं स्याद्दण्डं दाप्यश्च तत्समम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caurahṛtaṃ prayatnena sarūpaṃ pratipādayet |<br>tadabhāve tu mūlyaṃ syād daṇḍaṃ dāpyaś ca tatsamam ||</p></div><div class="bv-en" data-show="en"><p>When a man has obtained property stolen by a thief, he must restore it in its pristine shape; if it be no longer in existence, he must make good its value, and must be made to pay a fine to the same amount</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">19.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काष्ठकाण्डतृणादीनां मृन्मयानां तथैव च ।<br>वेणुवैणवभाण्डानां वेत्रस्नाय्वस्थिचर्मणाम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāṣṭhakāṇḍatṛṇādīnāṃ mṛnmayānāṃ tathaiva ca |<br>veṇuvaiṇavabhāṇḍānāṃ vetrasnāyvasthicarmaṇām ||</p></div><div class="bv-en" data-show="en"><p>For stealing wood, cane, grass and the like, (utensils) made of clay, bamboo, utensils made of bamboo, rattan, bone, leather,</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">19.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शाकहरितमूलानां हरणे फलपुष्पयोः ।<br>गोरसेक्षुविकाराणां तथा लवणतैलयोः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śākaharitamūlānāṃ haraṇe phalapuṣpayoḥ |<br>gorasekṣuvikārāṇāṃ tathā lavaṇatailayoḥ ||</p></div><div class="bv-en" data-show="en"><p>Vegetables, green roots, grass or flowers, cow-milk, molasses, salt, or oil,</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">19.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पक्वान्नानां कृतान्नानां मद्यानामामिषस्य च ।<br>सर्वेषामल्पमूल्यानां मूल्यात्पञ्चगुणो दमः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pakvānnānāṃ kṛtānnānāṃ madyānām āmiṣasya ca |<br>sarveṣām alpamūlyānāṃ mūlyāt pañcaguṇo damaḥ ||</p></div><div class="bv-en" data-show="en"><p>Cooked food (and other) prepared food, spirituous liquor, flesh, and every sort of objects of small value — (for stealing any of these) a fine five times the value (of the article stolen should be paid).</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">19.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुलाधरिममेयानां गणिमानां च सर्वशः ।<br>एभ्यस्तूत्कृष्टमूल्यानां मूल्याद्दशगुणो दमः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tulādharimameyānāṃ gaṇimānāṃ ca sarvaśaḥ |<br>ebhyas tūtkṛṣṭamūlyānāṃ mūlyād daśaguṇo damaḥ ||</p></div><div class="bv-en" data-show="en"><p>(For stealing) any articles sold by weight or measure or tale, the fine shall be eight times their amount, in case they are very valuable.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">19.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धान्यं दशभ्यः कुम्भेभ्यो हरतोऽभ्यधिकं वधः ।<br>न्यूनं त्वेकादशगुणं दण्डं दाप्योऽब्रवीन्मनुः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhānyaṃ daśabhyaḥ kumbhebhyo harato 'bhyadhikaṃ vadhaḥ |<br>nyūnaṃ tv ekādaśaguṇaṃ daṇḍaṃ dāpyo 'bravīn manuḥ ||</p></div><div class="bv-en" data-show="en"><p>Corporal punishment (or death) shall be inflicted on him who steals more than ten Kumbhas of grain; where the amount is less, he shall be made to pay eleven times as much. Thus Manu has declared.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">19.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुवर्णरजतादीनामुत्तमानां च वाससाम् ।<br>रत्नानां चैव मुख्यानां शतादभ्यधिकं वधः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suvarṇarajatādīnām uttamānāṃ ca vāsasām |<br>ratnānāṃ caiva mukhyānāṃ śatād abhyadhikaṃ vadhaḥ ||</p></div><div class="bv-en" data-show="en"><p>(For stealing) more than a hundred (Palas’ worth) of gold, silver, or other (precious metals), or the finest clothes, or very precious gems, corporal punishment (or death shall be inflicted).</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">19.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुरुषं हरतः पात्यो दण्ड उत्तमसाहसः ।<br>सर्वस्वं स्त्रीं तु हरतः कन्यां तु हरतो वधः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">puruṣaṃ harataḥ pātyo daṇḍa uttamasāhasaḥ |<br>sarvasvaṃ strīṃ tu harataḥ kanyāṃ tu harato vadhaḥ ||</p></div><div class="bv-en" data-show="en"><p>He who steals a man shall have to pay the highest fine; he who steals a woman (shall be stripped) of his entire wealth; and he who steals a maiden (shall suffer) corporal punishment.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">19.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महापशून्स्तेनयतो दण्ड उत्तमसाहसः ।<br>मध्यमो मध्यमपशुं पूर्वः क्षुद्रपशुं हरन् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahāpaśūn stenayato daṇḍa uttamasāhasaḥ |<br>madhyamo madhyamapaśuṃ pūrvaḥ kṣudrapaśuṃ haran ||</p></div><div class="bv-en" data-show="en"><p>On him who forcibly seizes large domestic animals, the highest fine shall be inflicted; the middlemost amercement on him who takes cattle of middle size; and the smallest fine on him who steals small cattle.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">19.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्विंशावरः पूर्वः परः षण्णवतिर्भवेत् ।<br>शतानि पञ्च तु परो मध्यमो द्विशतावरः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturviṃśāvaraḥ pūrvaḥ paraḥ ṣaṇṇavatir bhavet |<br>śatāni pañca tu paro madhyamo dviśatāvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>The first (or lowest) fine to be inflicted on a guilty person shall amount to neither more nor less than twenty-four (Paṇas). The middlemost fine shall consist of not more than four hundred, and not less than two hundred (Paṇas).</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">19.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सहस्रं तूत्तमो ज्ञेयः परः पञ्चशतावरः ।<br>त्रिविधः साहसेष्वेव दण्डः प्रोक्तः स्वयंभुवा ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sahasraṃ tūttamo jñeyaḥ paraḥ pañcaśatāvaraḥ |<br>trividhaḥ sāhaseṣv eva daṇḍaḥ proktaḥ svayaṃbhuvā ||</p></div><div class="bv-en" data-show="en"><p>The highest fine should be known to consist of not more than a thousand, and not less than five hundred (Paṇas). This is the threefold gradation of punishment, which has been proposed by the Self-Existent for robberies.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">19.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रथमे ग्रन्थिभेदानामङ्गुल्यङ्गुष्ठयोर्वधः ।<br>द्वितीये चैव तच्छेषं दण्डः पूर्वश्च साहसः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prathame granthibhedānām aṅgulyaṅguṣṭhayor vadhaḥ |<br>dvitīye caiva taccheṣaṃ daṇḍaḥ pūrvaś ca sāhasaḥ ||</p></div><div class="bv-en" data-show="en"><p>(When the offence has been committed) for the first time, cut-purses shall have their (little) finger and thumb cut off. (When it has been committed) for the second time, the first fine shall be levied on them.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">19.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोषु ब्राह्मणसंस्थासु स्थूरायाश्छेदनं भवेत् ।<br>दासीं तु हरतो नित्यमर्धपादविकर्तनम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">goṣu brāhmaṇasaṃsthāsu sthūrāyāś chedanaṃ bhavet |<br>dāsīṃ tu harato nityam ardhapādavikartanam ||</p></div><div class="bv-en" data-show="en"><p>For (stealing) cows belonging to a Brāhman, for piercing (the nostrils of) a barren cow, and for stealing a female slave, (the thief) shall in every case lose half his feet.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">19.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">येन येन विशेषेण स्तेनाङ्गेन विचेष्टते ।<br>तत्तदेवास्य छेत्तव्यं तन्मनोरनुशासनम् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yena yena viśeṣeṇa stenāṅgena viceṣṭate |<br>tat tad evāsya chettavyaṃ tan manor anuśāsanam ||</p></div><div class="bv-en" data-show="en"><p>With whatever limb a thief acts among men, that very (limb) shall be taken from him, this is a law enacted by Manu.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">19.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गरीयसि गरीयांसमगरीयसि वा पुनः ।<br>स्तेने निपातयेद्दण्डं न यथा प्रथमे तथा ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">garīyasi garīyāṃsam agarīyasi vā punaḥ |<br>stene nipātayed daṇḍaṃ na yathā prathame tathā ||</p></div><div class="bv-en" data-show="en"><p>Let him inflict a specially heavy punishment on a specially criminal thief, or (a lighter one) on one whose offence is less heavy. But let him not (punish an habitual thief) In the same way as for the first offence.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">19.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दश स्थानानि दण्डस्य मनुः स्वायंभुवोऽब्रवीत् ।<br>त्रिषु वर्णेषु यानि स्युर्ब्राह्मणो रक्षितः सदा ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daśa sthānāni daṇḍasya manuḥ svāyaṃbhuvo 'bravīt |<br>triṣu varṇeṣu yāni syur brāhmaṇo rakṣitaḥ sadā ||</p></div><div class="bv-en" data-show="en"><p>Manu, the son of the Self-Existent, has declared ten places of punishment, which should be (selected) In (punishing members of the) three (lower) castes; a Brāhman should remain uninjured always.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">19.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपस्थमुदरं जिह्वा हस्तौ पादौ च पञ्चमम् ।<br>चक्षुर्नासा च कर्णौ च धनं देहस्तथैव च ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upastham udaraṃ jihvā hastau pādau ca pañcamam |<br>cakṣur nāsā ca karṇau ca dhanaṃ dehas tathaiva ca ||</p></div><div class="bv-en" data-show="en"><p>(Those places are) the privy parts, the belly, the tongue, the two hands, and, fifthly, the two feet; as well as the eye, the nose, the two ears, the property, and the body.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">19.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपराधं परिज्ञाय देशकालौ च तत्त्वतः ।<br>सारानुबन्धावालोक्य दण्डानेतान्प्रकल्पयेत् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aparādhaṃ parijñāya deśakālau ca tattvataḥ |<br>sārānubandhāv ālokya daṇḍān etān prakalpayet ||</p></div><div class="bv-en" data-show="en"><p>After carefully considering the (nature of the) offence, the place and time, and after examining the ability (of the offender), and the motive (by which he was actuated), he shall inflict these punishments.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">19.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मित्रकारणाद्राज्ञा विपुलाद्वा धनागमात् ।<br>उत्स्रष्टव्यः साहसिकस्त्यक्तात्मा मनुरब्रवीत् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na mitrakāraṇād rājñā vipulād vā dhanāgamāt |<br>utsraṣṭavyaḥ sāhasikas tyaktātmā manur abravīt ||</p></div><div class="bv-en" data-show="en"><p>Neither for the purpose of gaining a friend (in him), nor for the acquisition of large wealth, must a wicked criminal be suffered to go free by the king. Thus Manu has declared.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">19.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यावानवध्यस्य वधे तावान्वध्यस्य मोक्षणे ।<br>भवत्यधर्मो नृपतेर्धर्मस्तु विनियच्छतः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāvān avadhyasya vadhe tāvān vadhyasya mokṣaṇe |<br>bhavaty adharmo nṛpater dharmas tu viniyacchataḥ ||</p></div><div class="bv-en" data-show="en"><p>By pardoning an offender, a king commits the same offence as by punishing an innocent man. Religious merit accrues to him from punishing (the wicked).</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">19.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न जातु ब्राह्मणं हन्यात्सर्वपापेष्वपि स्थितम् ।<br>निर्वासं कारयेत्काममिति धर्मो व्यवस्थितः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na jātu brāhmaṇaṃ hanyāt sarvapāpeṣv api sthitam |<br>nirvāsaṃ kārayet kāmam iti dharmo vyavasthitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Let him not on any account kill a Brāhman, though convicted of all possible crimes. He may at pleasure cause him to be banished, thus has the law been settled.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">19.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वस्वं वा हरेद्राजा चतुर्थं वावशेषयेत् ।<br>भृत्येभ्योऽनुस्मरन्धर्मं प्राजापत्यमिति स्थितिः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvasvaṃ vā hared rājā caturthaṃ vāvaśeṣayet |<br>bhṛtyebhyo 'nusmaran dharmaṃ prājāpatyam iti sthitiḥ ||</p></div><div class="bv-en" data-show="en"><p>Let the king take his entire wealth from him or leave him a fourth part of it (only he must not take his life), remembering the law promulgated by the Creator. This is just.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">19.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्यापराधे तु चतुःस्वङ्को विधीयते ।<br>गुरुतल्पे सुरापाने स्तेये ब्राह्मणहिंसने ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyāparādhe tu catuḥsv aṅko vidhīyate |<br>gurutalpe surāpāne steye brāhmaṇahiṃsane ||</p></div><div class="bv-en" data-show="en"><p>For four offences of a Brāhman, branding him is ordained (as punishment): for violating the bed of a Guru, for drinking spirituous liquor, for theft, and for hurting another Brāhman.</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">19.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुरुतल्पे भगः कार्यः सुरापाने ध्वजः स्मृतः ।<br>स्तेये तु श्वपदं कृत्वा शिखिपित्तेन कूटयेत् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gurutalpe bhagaḥ kāryaḥ surāpāne dhvajaḥ smṛtaḥ |<br>steye tu śvapadaṃ kṛtvā śikhipittena kūṭayet ||</p></div><div class="bv-en" data-show="en"><p>For violating the bed of a Guru, (the brand of) a female part should be made; for drinking Spirituous liquor, (the brand of) a liquor sign is ordained; for theft, he shall make (the brand of) a dog’s foot (on his forehead).</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">19.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विशिराः पुरुषः कार्यो ललाटे भ्रूणघातिनः ।<br>असंभाष्यश्च कर्तव्यस्तन्मनोरनुशासनम् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viśirāḥ puruṣaḥ kāryo lalāṭe bhrūṇaghātinaḥ |<br>asaṃbhāṣyaś ca kartavyas tan manor anuśāsanam ||</p></div><div class="bv-en" data-show="en"><p>The slayer of a Brāhman shall have (the brand of) a headless man stamped on his forehead, and it is forbidden to speak to him. This is a law enacted by Manu.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">19.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजा स्तेनेन गन्तव्यो मुक्तकेशेन धावता ।<br>आचक्षाणेन तत्स्तेयमेवं कर्तास्मि शाधि माम् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājā stenena gantavyo muktakeśena dhāvatā |<br>ācakṣāṇena tatsteyam evaṃ kartāsmi śādhi mām ||</p></div><div class="bv-en" data-show="en"><p>A thief must approach the king with flying hair, running, and proclaiming his theft (with the words): ‘Thus have I acted. Chastise me.’</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">19.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनेना भवति स्तेनः स्वकर्मप्रतिपादनात् ।<br>राजानं तत्स्पृशेदेन उत्सृजन्तं सकिल्बिषम् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anenā bhavati stenaḥ svakarmapratipādanāt |<br>rājānaṃ tat spṛśed ena utsṛjantaṃ sakilbiṣam ||</p></div><div class="bv-en" data-show="en"><p>By so doing he is cleared from guilt, because he has confessed his deed; the king, thereupon, shall touch him (with a club), or dismiss him, if he is innocent.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">19.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजभिर्धृतदण्डास्तु कृत्वा पापानि मानवाः ।<br>निर्मलाः स्वर्गमायान्ति सन्तः सुकृतिनो यथा ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājabhir dhṛtadaṇḍās tu kṛtvā pāpāni mānavāḥ |<br>nirmalāḥ svargam āyānti santaḥ sukṛtino yathā ||</p></div><div class="bv-en" data-show="en"><p>Those men who have received a punishment from the king for an offence committed by them, proceed to heaven, free from sin, as (if they were) virtuous men who had acted well.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">19.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शासनाद्वा विमोक्षाद्वा स्तेनो मुच्यते किल्बिषात् ।<br>अशासनात्तु तद्राजा स्तेनस्याप्नोति किल्बिषम् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāsanād vā vimokṣād vā steno mucyate kilbiṣāt |<br>aśāsanāt tu tad rājā stenasyāpnoti kilbiṣam ||</p></div><div class="bv-en" data-show="en"><p>Whether he be punished or released, the thief is freed from his crime; if, however, the king does not punish him, the crime committed by the thief falls on (the king) himself.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">19.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुरुरात्मवतां शास्ता शास्ता राजा दुरात्मनाम् ।<br>अथ प्रच्छन्नपापानां शास्ता वैवस्वतो यमः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gurur ātmavatāṃ śāstā śāstā rājā durātmanām |<br>atha pracchannapāpānāṃ śāstā vaivasvato yamaḥ ||</p></div><div class="bv-en" data-show="en"><p>Self-possessed men are corrected by their Guru; wicked men are corrected (or punished) by the king; but those who have sinned in secret are corrected by Yama, the son of Vivasvat.</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">19.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टापाद्यं तु शूद्रस्य स्तेये भवति किल्बिषम् ।<br>द्विरष्टापाद्यं वैश्यस्य द्वात्रिंशत्क्षत्रियस्य तु ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭāpādyaṃ tu śūdrasya steye bhavati kilbiṣam |<br>dvir aṣṭāpādyaṃ vaiśyasya dvātriṃśat kṣatriyasya tu ||</p></div><div class="bv-en" data-show="en"><p>The crime of a Śūdra in theft is eightfold (that of a man of the lowest caste); of a Vaiśya, sixteenfold; and of a Kṣatriya, thirty-twofold.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">19.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्य चतुःषष्टीत्येवं स्वायंभुवोऽब्रवीत् ।<br>तत्रापि च विशेषेण विद्वत्स्वभ्यधिकं भवेत् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasya catuḥṣaṣṭīty evaṃ svāyaṃbhuvo 'bravīt |<br>tatrāpi ca viśeṣeṇa vidvatsv abhyadhikaṃ bhavet ||</p></div><div class="bv-en" data-show="en"><p>Of a Brāhman, sixty-fourfold; thus the son of the Self-Existent has declared. Knowledge makes a difference also. For knowing persons, (the punishment) is specially severe.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">19.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शारीरश्चार्थदण्डश्च दण्डस्तु द्विविधः स्मृतः ।<br>शारीरा दशधा प्रोक्ता अर्थदण्डास्त्वनेकधा ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śārīraś cārthadaṇḍaś ca daṇḍas tu dvividhaḥ smṛtaḥ |<br>śārīrā daśadhā proktā arthadaṇḍās tv anekadhā ||</p></div><div class="bv-en" data-show="en"><p>Punishment is pronounced to be twofold: corporal punishment and fines. Corporal punishment is again declared to be of ten sorts; fines are (also) of more than one kind.</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">19.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकण्यादिस्त्वर्थदण्डः सर्वस्वान्तस्तथैव च ।<br>शारीरस्त्ववरोधादिर्जीवितान्तस्तथैव च ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākaṇyādis tv arthadaṇḍaḥ sarvasvāntas tathaiva ca |<br>śārīras tv avarodhādir jīvitāntas tathaiva ca ||</p></div><div class="bv-en" data-show="en"><p>Fines begin with a Kākaṇī, and the highest amount of a fine is one’s entire property. Corporal punishment begins with confinement and ends with capital punishment.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">19.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकण्यादिस्तु यो दण्डः स तु माषापरः स्मृतः ।<br>माषावराद्यो यः प्रोक्तः कार्षापणपरस्तु सः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākaṇyādis tu yo daṇḍaḥ sa tu māṣāparaḥ smṛtaḥ |<br>māṣāvarādyo yaḥ proktaḥ kārṣāpaṇaparas tu saḥ ||</p></div><div class="bv-en" data-show="en"><p>‘Fines beginning with a Kākaṇī’ are declared to amount to no less than one Māṣa. Those are called ‘fines amounting to no less than a Māṣa’ which amount to one Kārṣāpaṇa at most.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">19.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्षापणापराद्यस्तु चतुःकार्षापणः परः ।<br>द्व्यवरोऽष्टापरश्चान्यस्त्र्यवरो द्वादशोत्तरः ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇāparādyas tu catuḥkārṣāpaṇaḥ paraḥ |<br>dvyavaro 'ṣṭāparaś cānyas tryavaro dvādaśottaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Fines beginning with a Kārṣāpaṇa may amount to four Kārṣāpaṇas at most (in heavy cases); there are others beginning with two and rising to eight, or beginning with three and rising to twelve Kārṣāpaṇas.</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">19.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्षापणाद्या ये प्रोक्ताः सर्वे ते स्युश्चतुर्गुणाः ।<br>एवमन्ये तु विज्ञेयाः प्राक्च ते पूर्वसाहसात् ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇādyā ye proktāḥ sarve te syuś caturguṇāḥ |<br>evam anye tu vijñeyāḥ prāk ca te pūrvasāhasāt ||</p></div><div class="bv-en" data-show="en"><p>All those (fines) which have been declared to begin with one Kārṣāpaṇa may be raised to the fourfold amount; the same rule applies to the other fines as well, excepting the highest fine (which consists of 2500 Paṇas).</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">19.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्षापणो दक्षिणस्यां दिशि रौप्यः प्रवर्तते ।<br>पणैर्निबद्धः पूर्वस्यां षोडशैव पणाः स तु ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇo dakṣiṇasyāṃ diśi raupyaḥ pravartate |<br>paṇair nibaddhaḥ pūrvasyāṃ ṣoḍaśaiva paṇāḥ sa tu ||</p></div><div class="bv-en" data-show="en"><p>A Kārṣāpaṇa is a silver coin in the southern country; in the east, it is an equivalent for (a certain number of) Paṇas, and is equal to twenty Paṇas.</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">19.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">माषो विंशतिभागस्तु ज्ञेयः कार्षापणस्य तु ।<br>काकणी तु चतुर्भागो माषस्य च पणस्य च ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māṣo viṃśatibhāgas tu jñeyaḥ kārṣāpaṇasya tu |<br>kākaṇī tu caturbhāgo māṣasya ca paṇasya ca ||</p></div><div class="bv-en" data-show="en"><p>A Māṣa should be known to be the twentieth part of a Kārṣāpaṇa. A Kākaṇī is the fourth part of a Māṣa or Pala.</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">19.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाञ्चनद्याः प्रदेशे तु संज्ञा या व्यावहारिकी ।<br>कार्षापणप्रमाणं तु निबद्धमिह वै तया ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāñcanadyāḥ pradeśe tu saṃjñā yā vyāvahārikī |<br>kārṣāpaṇapramāṇaṃ tu nibaddham iha vai tayā ||</p></div><div class="bv-en" data-show="en"><p>By that appellation which is in general use in the region of the Punjaub, the value of a Kārṣāpaṇa is not circumscribed here.</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">19.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्षापणोऽण्डिका ज्ञेयाश्चतस्रस्तास्तु धानकः ।<br>तद्द्वादश सुवर्णस्य दीनारश्चित्रकः स्मृतः ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇo 'ṇḍikā jñeyāś catasras tās tu dhānakaḥ |<br>taddvādaśa suvarṇasya dīnāraś citrakaḥ smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>A Kārṣāpaṇa has to be taken as equal to an Aṇḍikā; four of these are a Dhānaka; twelve of the latter are a Suvarṇa, which is called Dīnāra otherwise.</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">19.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वार्त्तां त्रयीं चाप्यथ दण्डनीतिम्राजानुवर्तेत्संतताप्रमत्तः ।<br>हन्यादुपायैर्निपुणैर्गृहीतान्पुरे च राष्ट्रे निगृह्णीयात्पापान् ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vārttāṃ trayīṃ cāpy atha daṇḍanītim rājānuvartet saṃtatāpramattaḥ |<br>hanyād upāyair nipuṇair gṛhītān pure ca rāṣṭre nigṛhṇīyāt pāpān ||</p></div><div class="bv-en" data-show="en"><p>Let the king practise the duties of his office, and (follow) the rule of inflicting punishment, faithful to the tenets (of the sacred law). Let him destroy accordingly, as governor, the evil-doers, after having traced them by the application of cunning stratagems and arrested them.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विविधास्तस्करा ज्ञेयाः परद्रव्यापहारिणः ।<br>प्रकाशाश्चाप्रकाशाश्च तान्विद्यादात्मवान्नृपः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvividhās taskarā jñeyāḥ paradravyāpahāriṇaḥ |<br>prakāśāś cāprakāśāś ca tān vidyād ātmavān nṛpaḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="v18.html">← Title 18</a><a class="next" rel="next" href="p20.html">Pariśiṣṭa 20 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAradasmRti.xml">GRETIL</a>, data entry by Yasuke Ikari, from Richard W. Lariviere’s critical edition (Philadelphia, 1989); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-narada-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/p1minorlawbooks00jolluoft">The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)</a>; in the public domain. <a href="../../attributions.html#text-narada-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Two kinds of robbers who steal the goods of others have to be distinguished, the one kind open, and the other kind concealed. Let a prudent king try to find them out.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकाशवञ्चकास्तत्र कूटमानतुलाश्रिताः ।<br>उत्कोटकाः साहसिकाः कितवाः पण्ययोषितः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakāśavañcakās tatra kūṭamānatulāśritāḥ |<br>utkoṭakāḥ sāhasikāḥ kitavāḥ paṇyayoṣitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Open rogues are those who forge measures and weights, receivers of bribes, robbers, gamblers, public prostitutes,</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिरूपकराश्चैव मङ्गलोद्देशवृत्तयः ।<br>इत्येवमादयो ज्ञेयाः प्रकाशलोकवञ्चकाः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratirūpakarāś caiva maṅgaloddeśavṛttayaḥ |<br>ity evamādayo jñeyāḥ prakāśalokavañcakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who walk in disguise, those who live by teaching the performance of auspicious ceremonies, these and such like persons are considered open rogues.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अप्रकाशाश्च विज्ञेया बहिरभ्यन्तराश्रिताः ।<br>सुप्तान्प्रमत्तांश्च नरा मुष्णन्त्याक्रम्य चैव ते ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aprakāśāś ca vijñeyā bahirabhyantarāśritāḥ |<br>suptān pramattāṃś ca narā muṣṇanty ākramya caiva te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Rogues acting in secret are those who roam in the wood, or lie concealed, as well as those who make a profession of stealing. They attack and rob (those who do not beware of them).</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशग्रामगृहघ्नाश्च पथिघ्ना ग्रन्थिमोचकाः ।<br>इत्येवमादयो ज्ञेया अप्रकाशाश्च तस्कराः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśagrāmagṛhaghnāś ca pathighnā granthimocakāḥ |<br>ity evamādayo jñeyā aprakāśāś ca taskarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who infest a country, a village, or a house, or disturb a sacrificial act, cut-purses, and other persons of this sort have to be considered as concealed rogues also.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तान्विदित्वा सुकुशलैश्चारैस्तत्कर्मकारिभिः ।<br>अनुसृत्य गृहीतव्या गूढप्रणिहितैर्नरैः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tān viditvā sukuśalaiś cārais tatkarmakāribhiḥ |<br>anusṛtya gṛhītavyā gūḍhapraṇihitair naraiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After having traced those (robbers) with the aid of able spies acquainted with their habits, he shall avoid frightening them, and shall cause them to be arrested by officials secretly set upon them.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सभाप्रपापूपशालावेशमद्यान्नविक्रयाः ।<br>चतुष्पथाश्चैत्यवृक्षाः समाजाः प्रेक्षणानि च ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sabhāprapāpūpaśālāveśamadyānnavikrayāḥ |<br>catuṣpathāś caityavṛkṣāḥ samājāḥ prekṣaṇāni ca ||</p>
+</div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शून्यागाराण्यरण्यानि देवतायतनानि च ।<br>चारैर्विनेयान्येतानि चौरग्रहणतत्परैः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūnyāgārāṇy araṇyāni devatāyatanāni ca |<br>cārair vineyāny etāni cauragrahaṇatatparaiḥ ||</p>
+</div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तथैवान्ये प्रणिहिताः श्रद्धेयाश्चित्रवादिनः ।<br>चरा ह्युत्साहयेयुस्तांस्तस्करान्पूर्वतस्कराः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tathaivānye praṇihitāḥ śraddheyāś citravādinaḥ |<br>carā hy utsāhayeyus tāṃs taskarān pūrvataskarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The king) shall endeavour to inveigle (thieves and robbers) through cunning spies who are anxious to catch thieves. Other skilful and reliable persons also, artful talkers and former thieves, shall (be appointed to) detect the thieves.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्नपानसमादानैः समाजोत्सवदर्शनैः ।<br>तथा चौर्यापदेशैश्च कुर्युस्तेषां समागमम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">annapānasamādānaiḥ samājotsavadarśanaiḥ |<br>tathā cauryāpadeśaiś ca kuryus teṣāṃ samāgamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By giving them wealth and valuable presents, by causing them to attend at public shows and festivals, and by pretending intended robberies, they shall cause (the thieves) to assemble together.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ये तत्र नोपसर्पन्ति सृताः प्रणिहिता अपि ।<br>तेऽभिसार्य गृहीतव्याः सपुत्रपशुबान्धवाः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ye tatra nopasarpanti sṛtāḥ praṇihitā api |<br>te ’bhisārya gṛhītavyāḥ saputrapaśubāndhavāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who fail to make their appearance on such occasions, though skilful spies have been set on them, shall be arrested together with their sons, kinsmen, and relatives.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यांस्तत्र चौरान्गृह्णीयात्तान्विताड्य विडम्ब्य च ।<br>अवघुष्य च सर्वत्र वध्याश्चित्रवधेन ते ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāṃs tatra caurān gṛhṇīyāt tān vitāḍya viḍambya ca |<br>avaghuṣya ca sarvatra vadhyāś citravadhena te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall then arrest the thieves after having convicted and enticed them (to make their appearance), and shall inflict capital punishment on them in various ways, after having proclaimed (their deeds) everywhere.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न त्वहोढान्विताश्चौरा राज्ञा वध्या ह्यनागमाः ।<br>सहोढान्सोपकरणान्क्षिप्रं चौरान्प्रशासयेत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tv ahoḍhānvitāś caurā rājñā vadhyā hy anāgamāḥ |<br>sahoḍhān sopakaraṇān kṣipraṃ caurān praśāsayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Blameless persons with whom the stolen goods are not found must not be chastised as robbers by the king; but let him quickly punish those robbers as guilty of theft with whom the stolen goods have been found.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वदेशघातिनो ये स्युस्तथा पन्थावरोधिनः ।<br>तेषां सर्वस्वमादाय भूयो निन्दां प्रकल्पयेत् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadeśaghātino ye syus tathā panthāvarodhinaḥ |<br>teṣāṃ sarvasvam ādāya bhūyo nindāṃ prakalpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those (rogues) who ravage in their own country, and those who disturb sacrificial acts, he shall strip of their entire wealth and rebuke them severely.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहोढान्विमृशेच्चौरान्गृहीतान्परिशङ्कया ।<br>भयोपधाभिश्चित्राभिर्ब्रूयुस्तथा यथाकृतम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ahoḍhān vimṛśec caurān gṛhītān pariśaṅkayā |<br>bhayopadhābhiś citrābhir brūyus tathā yathākṛtam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those on whom the stolen goods have not been seized he must examine, when they have been arrested from suspicion. Their fear having been excited, they will give evidence, through anxiety, in accordance with the facts of the case.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशं कालं दिशं जातिं नाम वा संप्रतिश्रयम् ।<br>कृत्यं कर्मकरा वा स्युः प्रष्टव्यास्ते विनिग्रहे ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśaṃ kālaṃ diśaṃ jātiṃ nāma vā saṃpratiśrayam |<br>kṛtyaṃ karmakarā vā syuḥ praṣṭavyās te vinigrahe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Questions shall be proposed to them antithetically with regard to place, time, region, their caste, their name, their dwelling, and their occupation, in case they happen to be workmen.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्णस्वराकारभेदात्ससंदिग्धनिवेदनात् ।<br>अदेशकालदृष्टत्वाद्वासस्याप्यविशोधनात् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṇasvarākārabhedāt sasaṃdigdhanivedanāt |<br>adeśakāladṛṣṭatvād vāsasyāpy aviśodhanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the face changes colour or the voice falters, or the features look suspicious, when they do not give evidence in public, when they make impossible statements as to place and time, when there exists a doubt as to their place of residence,</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असद्व्ययात्पूर्वचौर्यादसत्संसर्गकारणात् ।<br>लेशैरप्यवगन्तव्या न होढेनैव केवलम् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asadvyayāt pūrvacauryād asatsaṃsargakāraṇāt |<br>leśair apy avagantavyā na hoḍhenaiva kevalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When they indulge in expense for bad purposes, when they have been previously convicted of larceny, when they keep bad company, or when documents speak against them, (by all such circumstances) they may be discovered (to be thieves), not by the possession of the stolen goods alone.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दस्युवृत्ते यदि नरे शङ्का स्यात्तस्करेऽपि वा ।<br>यदि स्पृश्येत लेशेन कार्यः स्याच्छपथः ततः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dasyuvṛtte yadi nare śaṅkā syāt taskare ’pi vā |<br>yadi spṛśyeta leśena kāryaḥ syāc chapathaḥ tataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a ruffian or robber becomes suspected, and (the judge) has found out circumstantial evidence (which speaks against him), he shall be caused to make an oath.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चौराणां भक्तदा ये स्युस्तथाग्न्युदकदायकाः ।<br>आवासदा देशिकदास्तथैवोत्तरदायकाः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caurāṇāṃ bhaktadā ye syus tathāgnyudakadāyakāḥ |<br>āvāsadā deśikadās tathaivottaradāyakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who give food to thieves, as well as those who supply them with fire or water, or who give shelter, or show the way to them, or make their defence,</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रेतारश्चैव भाण्डानां प्रतिग्राहिण एव च ।<br>समदण्डाः स्मृता ह्येते ये च प्रच्छादयन्ति तान् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kretāraś caiva bhāṇḍānāṃ pratigrāhiṇa eva ca |<br>samadaṇḍāḥ smṛtā hy ete ye ca pracchādayanti tān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or who buy their goods, or receive (their goods), are held to be equally punishable as they, and so are those who conceal them.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राष्ट्रेषु राष्ट्राधिकृताः सामन्ताश्चैव चोदिताः ।<br>अभ्याघातेषु मध्यस्था यथा चौरास्तथैव ते ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rāṣṭreṣu rāṣṭrādhikṛtāḥ sāmantāś caiva coditāḥ |<br>abhyāghāteṣu madhyasthā yathā caurās tathaiva te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who in a principality are the governors of that principality, and the neighbours called in (to watch over the safety of life and property) are (reckoned as) equal to thieves, when they stand neutral during the attack (of robbers).</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोचरे यस्य मुष्येत तेन चौराः प्रयत्नतः ।<br>मृग्या दाप्योऽन्यथा मोषं पदं यदि न निर्गतम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gocare yasya muṣyeta tena caurāḥ prayatnataḥ |<br>mṛgyā dāpyo ’nyathā moṣaṃ padaṃ yadi na nirgatam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He on whose ground a robbery has been committed, must trace the thieves to the best of his power, or else he must make good what has been stolen, unless the footmarks can be traced from that ground (into another man’s ground).</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निर्गते तु पदे तस्मिन्नष्टेऽन्यत्र निपातिते ।<br>सामन्तान्मार्गपालांश्च दिक्पालांश्चैव दापयेत् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirgate tu pade tasmin naṣṭe ’nyatra nipātite |<br>sāmantān mārgapālāṃś ca dikpālāṃś caiva dāpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the footmarks, after leaving that ground, are lost and cannot be traced any further, the neighbours, inspectors of the road, and governors of that region shall be made responsible for the loss.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गृहे वै मुषिते राजा चौरग्राहांस्तु दापयेत् ।<br>आरक्षकान्राष्ट्रिकांश्च यदि चौरो न लभ्यते ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gṛhe vai muṣite rājā cauragrāhāṃs tu dāpayet |<br>ārakṣakān rāṣṭrikāṃś ca yadi cauro na labhyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a house has been plundered, the king shall cause the thief-catchers, the guards, and the inhabitants of that kingdom to make good the loss, when the thief is not caught.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदि वा दाप्यमानानां तस्मिन्मोषे तु संशयः ।<br>मुषितः शपथं शाप्यो मोषे वैशोध्यकारणात् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadi vā dāpyamānānāṃ tasmin moṣe tu saṃśayaḥ |<br>muṣitaḥ śapathaṃ śāpyo moṣe vaiśodhyakāraṇāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, if he is a wicked man and there exists a doubt as to (whether) the robbery (was actually committed or not), the person (alleged to have been) robbed shall be caused to make an oath regarding the robbery, to clear himself (from suspicion).</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अचौरे दापिते मोषं चौर्यवैशोध्यकारणात् ।<br>चौरे लब्धे लभेयुस्ते द्विगुणं प्रतिपादिताः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">acaure dāpite moṣaṃ cauryavaiśodhyakāraṇāt |<br>caure labdhe labheyus te dviguṇaṃ pratipāditāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When another person than the thief has been accused of robbery and has been declared thief, because he is unable to prove his innocence, he shall be paid twice as much (as has been stolen), after the (real) thief has been detected.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चौरहृतं प्रयत्नेन सरूपं प्रतिपादयेत् ।<br>तदभावे तु मूल्यं स्याद्दण्डं दाप्यश्च तत्समम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caurahṛtaṃ prayatnena sarūpaṃ pratipādayet |<br>tadabhāve tu mūlyaṃ syād daṇḍaṃ dāpyaś ca tatsamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a man has obtained property stolen by a thief, he must restore it in its pristine shape; if it be no longer in existence, he must make good its value, and must be made to pay a fine to the same amount</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काष्ठकाण्डतृणादीनां मृन्मयानां तथैव च ।<br>वेणुवैणवभाण्डानां वेत्रस्नाय्वस्थिचर्मणाम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāṣṭhakāṇḍatṛṇādīnāṃ mṛnmayānāṃ tathaiva ca |<br>veṇuvaiṇavabhāṇḍānāṃ vetrasnāyvasthicarmaṇām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For stealing wood, cane, grass and the like, (utensils) made of clay, bamboo, utensils made of bamboo, rattan, bone, leather,</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शाकहरितमूलानां हरणे फलपुष्पयोः ।<br>गोरसेक्षुविकाराणां तथा लवणतैलयोः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śākaharitamūlānāṃ haraṇe phalapuṣpayoḥ |<br>gorasekṣuvikārāṇāṃ tathā lavaṇatailayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Vegetables, green roots, grass or flowers, cow-milk, molasses, salt, or oil,</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पक्वान्नानां कृतान्नानां मद्यानामामिषस्य च ।<br>सर्वेषामल्पमूल्यानां मूल्यात्पञ्चगुणो दमः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pakvānnānāṃ kṛtānnānāṃ madyānām āmiṣasya ca |<br>sarveṣām alpamūlyānāṃ mūlyāt pañcaguṇo damaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Cooked food (and other) prepared food, spirituous liquor, flesh, and every sort of objects of small value — (for stealing any of these) a fine five times the value (of the article stolen should be paid).</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुलाधरिममेयानां गणिमानां च सर्वशः ।<br>एभ्यस्तूत्कृष्टमूल्यानां मूल्याद्दशगुणो दमः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tulādharimameyānāṃ gaṇimānāṃ ca sarvaśaḥ |<br>ebhyas tūtkṛṣṭamūlyānāṃ mūlyād daśaguṇo damaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(For stealing) any articles sold by weight or measure or tale, the fine shall be eight times their amount, in case they are very valuable.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धान्यं दशभ्यः कुम्भेभ्यो हरतोऽभ्यधिकं वधः ।<br>न्यूनं त्वेकादशगुणं दण्डं दाप्योऽब्रवीन्मनुः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhānyaṃ daśabhyaḥ kumbhebhyo harato ’bhyadhikaṃ vadhaḥ |<br>nyūnaṃ tv ekādaśaguṇaṃ daṇḍaṃ dāpyo ’bravīn manuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Corporal punishment (or death) shall be inflicted on him who steals more than ten Kumbhas of grain; where the amount is less, he shall be made to pay eleven times as much. Thus Manu has declared.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुवर्णरजतादीनामुत्तमानां च वाससाम् ।<br>रत्नानां चैव मुख्यानां शतादभ्यधिकं वधः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suvarṇarajatādīnām uttamānāṃ ca vāsasām |<br>ratnānāṃ caiva mukhyānāṃ śatād abhyadhikaṃ vadhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(For stealing) more than a hundred (Palas’ worth) of gold, silver, or other (precious metals), or the finest clothes, or very precious gems, corporal punishment (or death shall be inflicted).</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुरुषं हरतः पात्यो दण्ड उत्तमसाहसः ।<br>सर्वस्वं स्त्रीं तु हरतः कन्यां तु हरतो वधः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">puruṣaṃ harataḥ pātyo daṇḍa uttamasāhasaḥ |<br>sarvasvaṃ strīṃ tu harataḥ kanyāṃ tu harato vadhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who steals a man shall have to pay the highest fine; he who steals a woman (shall be stripped) of his entire wealth; and he who steals a maiden (shall suffer) corporal punishment.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महापशून्स्तेनयतो दण्ड उत्तमसाहसः ।<br>मध्यमो मध्यमपशुं पूर्वः क्षुद्रपशुं हरन् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahāpaśūn stenayato daṇḍa uttamasāhasaḥ |<br>madhyamo madhyamapaśuṃ pūrvaḥ kṣudrapaśuṃ haran ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On him who forcibly seizes large domestic animals, the highest fine shall be inflicted; the middlemost amercement on him who takes cattle of middle size; and the smallest fine on him who steals small cattle.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्विंशावरः पूर्वः परः षण्णवतिर्भवेत् ।<br>शतानि पञ्च तु परो मध्यमो द्विशतावरः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturviṃśāvaraḥ pūrvaḥ paraḥ ṣaṇṇavatir bhavet |<br>śatāni pañca tu paro madhyamo dviśatāvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The first (or lowest) fine to be inflicted on a guilty person shall amount to neither more nor less than twenty-four (Paṇas). The middlemost fine shall consist of not more than four hundred, and not less than two hundred (Paṇas).</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सहस्रं तूत्तमो ज्ञेयः परः पञ्चशतावरः ।<br>त्रिविधः साहसेष्वेव दण्डः प्रोक्तः स्वयंभुवा ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sahasraṃ tūttamo jñeyaḥ paraḥ pañcaśatāvaraḥ |<br>trividhaḥ sāhaseṣv eva daṇḍaḥ proktaḥ svayaṃbhuvā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The highest fine should be known to consist of not more than a thousand, and not less than five hundred (Paṇas). This is the threefold gradation of punishment, which has been proposed by the Self-Existent for robberies.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रथमे ग्रन्थिभेदानामङ्गुल्यङ्गुष्ठयोर्वधः ।<br>द्वितीये चैव तच्छेषं दण्डः पूर्वश्च साहसः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prathame granthibhedānām aṅgulyaṅguṣṭhayor vadhaḥ |<br>dvitīye caiva taccheṣaṃ daṇḍaḥ pūrvaś ca sāhasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(When the offence has been committed) for the first time, cut-purses shall have their (little) finger and thumb cut off. (When it has been committed) for the second time, the first fine shall be levied on them.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोषु ब्राह्मणसंस्थासु स्थूरायाश्छेदनं भवेत् ।<br>दासीं तु हरतो नित्यमर्धपादविकर्तनम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">goṣu brāhmaṇasaṃsthāsu sthūrāyāś chedanaṃ bhavet |<br>dāsīṃ tu harato nityam ardhapādavikartanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For (stealing) cows belonging to a Brāhman, for piercing (the nostrils of) a barren cow, and for stealing a female slave, (the thief) shall in every case lose half his feet.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">येन येन विशेषेण स्तेनाङ्गेन विचेष्टते ।<br>तत्तदेवास्य छेत्तव्यं तन्मनोरनुशासनम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yena yena viśeṣeṇa stenāṅgena viceṣṭate |<br>tat tad evāsya chettavyaṃ tan manor anuśāsanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With whatever limb a thief acts among men, that very (limb) shall be taken from him, this is a law enacted by Manu.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गरीयसि गरीयांसमगरीयसि वा पुनः ।<br>स्तेने निपातयेद्दण्डं न यथा प्रथमे तथा ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">garīyasi garīyāṃsam agarīyasi vā punaḥ |<br>stene nipātayed daṇḍaṃ na yathā prathame tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him inflict a specially heavy punishment on a specially criminal thief, or (a lighter one) on one whose offence is less heavy. But let him not (punish an habitual thief) In the same way as for the first offence.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दश स्थानानि दण्डस्य मनुः स्वायंभुवोऽब्रवीत् ।<br>त्रिषु वर्णेषु यानि स्युर्ब्राह्मणो रक्षितः सदा ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daśa sthānāni daṇḍasya manuḥ svāyaṃbhuvo ’bravīt |<br>triṣu varṇeṣu yāni syur brāhmaṇo rakṣitaḥ sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Manu, the son of the Self-Existent, has declared ten places of punishment, which should be (selected) In (punishing members of the) three (lower) castes; a Brāhman should remain uninjured always.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपस्थमुदरं जिह्वा हस्तौ पादौ च पञ्चमम् ।<br>चक्षुर्नासा च कर्णौ च धनं देहस्तथैव च ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upastham udaraṃ jihvā hastau pādau ca pañcamam |<br>cakṣur nāsā ca karṇau ca dhanaṃ dehas tathaiva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Those places are) the privy parts, the belly, the tongue, the two hands, and, fifthly, the two feet; as well as the eye, the nose, the two ears, the property, and the body.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपराधं परिज्ञाय देशकालौ च तत्त्वतः ।<br>सारानुबन्धावालोक्य दण्डानेतान्प्रकल्पयेत् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aparādhaṃ parijñāya deśakālau ca tattvataḥ |<br>sārānubandhāv ālokya daṇḍān etān prakalpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After carefully considering the (nature of the) offence, the place and time, and after examining the ability (of the offender), and the motive (by which he was actuated), he shall inflict these punishments.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मित्रकारणाद्राज्ञा विपुलाद्वा धनागमात् ।<br>उत्स्रष्टव्यः साहसिकस्त्यक्तात्मा मनुरब्रवीत् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na mitrakāraṇād rājñā vipulād vā dhanāgamāt |<br>utsraṣṭavyaḥ sāhasikas tyaktātmā manur abravīt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Neither for the purpose of gaining a friend (in him), nor for the acquisition of large wealth, must a wicked criminal be suffered to go free by the king. Thus Manu has declared.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यावानवध्यस्य वधे तावान्वध्यस्य मोक्षणे ।<br>भवत्यधर्मो नृपतेर्धर्मस्तु विनियच्छतः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāvān avadhyasya vadhe tāvān vadhyasya mokṣaṇe |<br>bhavaty adharmo nṛpater dharmas tu viniyacchataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By pardoning an offender, a king commits the same offence as by punishing an innocent man. Religious merit accrues to him from punishing (the wicked).</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न जातु ब्राह्मणं हन्यात्सर्वपापेष्वपि स्थितम् ।<br>निर्वासं कारयेत्काममिति धर्मो व्यवस्थितः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na jātu brāhmaṇaṃ hanyāt sarvapāpeṣv api sthitam |<br>nirvāsaṃ kārayet kāmam iti dharmo vyavasthitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not on any account kill a Brāhman, though convicted of all possible crimes. He may at pleasure cause him to be banished, thus has the law been settled.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वस्वं वा हरेद्राजा चतुर्थं वावशेषयेत् ।<br>भृत्येभ्योऽनुस्मरन्धर्मं प्राजापत्यमिति स्थितिः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvasvaṃ vā hared rājā caturthaṃ vāvaśeṣayet |<br>bhṛtyebhyo ’nusmaran dharmaṃ prājāpatyam iti sthitiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king take his entire wealth from him or leave him a fourth part of it (only he must not take his life), remembering the law promulgated by the Creator. This is just.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्यापराधे तु चतुःस्वङ्को विधीयते ।<br>गुरुतल्पे सुरापाने स्तेये ब्राह्मणहिंसने ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasyāparādhe tu catuḥsv aṅko vidhīyate |<br>gurutalpe surāpāne steye brāhmaṇahiṃsane ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For four offences of a Brāhman, branding him is ordained (as punishment): for violating the bed of a Guru, for drinking spirituous liquor, for theft, and for hurting another Brāhman.</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुरुतल्पे भगः कार्यः सुरापाने ध्वजः स्मृतः ।<br>स्तेये तु श्वपदं कृत्वा शिखिपित्तेन कूटयेत् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gurutalpe bhagaḥ kāryaḥ surāpāne dhvajaḥ smṛtaḥ |<br>steye tu śvapadaṃ kṛtvā śikhipittena kūṭayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For violating the bed of a Guru, (the brand of) a female part should be made; for drinking Spirituous liquor, (the brand of) a liquor sign is ordained; for theft, he shall make (the brand of) a dog’s foot (on his forehead).</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विशिराः पुरुषः कार्यो ललाटे भ्रूणघातिनः ।<br>असंभाष्यश्च कर्तव्यस्तन्मनोरनुशासनम् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viśirāḥ puruṣaḥ kāryo lalāṭe bhrūṇaghātinaḥ |<br>asaṃbhāṣyaś ca kartavyas tan manor anuśāsanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The slayer of a Brāhman shall have (the brand of) a headless man stamped on his forehead, and it is forbidden to speak to him. This is a law enacted by Manu.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजा स्तेनेन गन्तव्यो मुक्तकेशेन धावता ।<br>आचक्षाणेन तत्स्तेयमेवं कर्तास्मि शाधि माम् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājā stenena gantavyo muktakeśena dhāvatā |<br>ācakṣāṇena tatsteyam evaṃ kartāsmi śādhi mām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A thief must approach the king with flying hair, running, and proclaiming his theft (with the words): ‘Thus have I acted. Chastise me.’</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनेना भवति स्तेनः स्वकर्मप्रतिपादनात् ।<br>राजानं तत्स्पृशेदेन उत्सृजन्तं सकिल्बिषम् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anenā bhavati stenaḥ svakarmapratipādanāt |<br>rājānaṃ tat spṛśed ena utsṛjantaṃ sakilbiṣam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By so doing he is cleared from guilt, because he has confessed his deed; the king, thereupon, shall touch him (with a club), or dismiss him, if he is innocent.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजभिर्धृतदण्डास्तु कृत्वा पापानि मानवाः ।<br>निर्मलाः स्वर्गमायान्ति सन्तः सुकृतिनो यथा ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājabhir dhṛtadaṇḍās tu kṛtvā pāpāni mānavāḥ |<br>nirmalāḥ svargam āyānti santaḥ sukṛtino yathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those men who have received a punishment from the king for an offence committed by them, proceed to heaven, free from sin, as (if they were) virtuous men who had acted well.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासनाद्वा विमोक्षाद्वा स्तेनो मुच्यते किल्बिषात् ।<br>अशासनात्तु तद्राजा स्तेनस्याप्नोति किल्बिषम् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsanād vā vimokṣād vā steno mucyate kilbiṣāt |<br>aśāsanāt tu tad rājā stenasyāpnoti kilbiṣam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whether he be punished or released, the thief is freed from his crime; if, however, the king does not punish him, the crime committed by the thief falls on (the king) himself.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुरुरात्मवतां शास्ता शास्ता राजा दुरात्मनाम् ।<br>अथ प्रच्छन्नपापानां शास्ता वैवस्वतो यमः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gurur ātmavatāṃ śāstā śāstā rājā durātmanām |<br>atha pracchannapāpānāṃ śāstā vaivasvato yamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Self-possessed men are corrected by their Guru; wicked men are corrected (or punished) by the king; but those who have sinned in secret are corrected by Yama, the son of Vivasvat.</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टापाद्यं तु शूद्रस्य स्तेये भवति किल्बिषम् ।<br>द्विरष्टापाद्यं वैश्यस्य द्वात्रिंशत्क्षत्रियस्य तु ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭāpādyaṃ tu śūdrasya steye bhavati kilbiṣam |<br>dvir aṣṭāpādyaṃ vaiśyasya dvātriṃśat kṣatriyasya tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The crime of a Śūdra in theft is eightfold (that of a man of the lowest caste); of a Vaiśya, sixteenfold; and of a Kṣatriya, thirty-twofold.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणस्य चतुःषष्टीत्येवं स्वायंभुवोऽब्रवीत् ।<br>तत्रापि च विशेषेण विद्वत्स्वभ्यधिकं भवेत् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇasya catuḥṣaṣṭīty evaṃ svāyaṃbhuvo ’bravīt |<br>tatrāpi ca viśeṣeṇa vidvatsv abhyadhikaṃ bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of a Brāhman, sixty-fourfold; thus the son of the Self-Existent has declared. Knowledge makes a difference also. For knowing persons, (the punishment) is specially severe.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शारीरश्चार्थदण्डश्च दण्डस्तु द्विविधः स्मृतः ।<br>शारीरा दशधा प्रोक्ता अर्थदण्डास्त्वनेकधा ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śārīraś cārthadaṇḍaś ca daṇḍas tu dvividhaḥ smṛtaḥ |<br>śārīrā daśadhā proktā arthadaṇḍās tv anekadhā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Punishment is pronounced to be twofold: corporal punishment and fines. Corporal punishment is again declared to be of ten sorts; fines are (also) of more than one kind.</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकण्यादिस्त्वर्थदण्डः सर्वस्वान्तस्तथैव च ।<br>शारीरस्त्ववरोधादिर्जीवितान्तस्तथैव च ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākaṇyādis tv arthadaṇḍaḥ sarvasvāntas tathaiva ca |<br>śārīras tv avarodhādir jīvitāntas tathaiva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fines begin with a Kākaṇī, and the highest amount of a fine is one’s entire property. Corporal punishment begins with confinement and ends with capital punishment.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकण्यादिस्तु यो दण्डः स तु माषापरः स्मृतः ।<br>माषावराद्यो यः प्रोक्तः कार्षापणपरस्तु सः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākaṇyādis tu yo daṇḍaḥ sa tu māṣāparaḥ smṛtaḥ |<br>māṣāvarādyo yaḥ proktaḥ kārṣāpaṇaparas tu saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>‘Fines beginning with a Kākaṇī’ are declared to amount to no less than one Māṣa. Those are called ‘fines amounting to no less than a Māṣa’ which amount to one Kārṣāpaṇa at most.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्षापणापराद्यस्तु चतुःकार्षापणः परः ।<br>द्व्यवरोऽष्टापरश्चान्यस्त्र्यवरो द्वादशोत्तरः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇāparādyas tu catuḥkārṣāpaṇaḥ paraḥ |<br>dvyavaro ’ṣṭāparaś cānyas tryavaro dvādaśottaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fines beginning with a Kārṣāpaṇa may amount to four Kārṣāpaṇas at most (in heavy cases); there are others beginning with two and rising to eight, or beginning with three and rising to twelve Kārṣāpaṇas.</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्षापणाद्या ये प्रोक्ताः सर्वे ते स्युश्चतुर्गुणाः ।<br>एवमन्ये तु विज्ञेयाः प्राक्च ते पूर्वसाहसात् ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇādyā ye proktāḥ sarve te syuś caturguṇāḥ |<br>evam anye tu vijñeyāḥ prāk ca te pūrvasāhasāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All those (fines) which have been declared to begin with one Kārṣāpaṇa may be raised to the fourfold amount; the same rule applies to the other fines as well, excepting the highest fine (which consists of 2500 Paṇas).</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्षापणो दक्षिणस्यां दिशि रौप्यः प्रवर्तते ।<br>पणैर्निबद्धः पूर्वस्यां षोडशैव पणाः स तु ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇo dakṣiṇasyāṃ diśi raupyaḥ pravartate |<br>paṇair nibaddhaḥ pūrvasyāṃ ṣoḍaśaiva paṇāḥ sa tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Kārṣāpaṇa is a silver coin in the southern country; in the east, it is an equivalent for (a certain number of) Paṇas, and is equal to twenty Paṇas.</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">माषो विंशतिभागस्तु ज्ञेयः कार्षापणस्य तु ।<br>काकणी तु चतुर्भागो माषस्य च पणस्य च ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māṣo viṃśatibhāgas tu jñeyaḥ kārṣāpaṇasya tu |<br>kākaṇī tu caturbhāgo māṣasya ca paṇasya ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Māṣa should be known to be the twentieth part of a Kārṣāpaṇa. A Kākaṇī is the fourth part of a Māṣa or Pala.</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पाञ्चनद्याः प्रदेशे तु संज्ञा या व्यावहारिकी ।<br>कार्षापणप्रमाणं तु निबद्धमिह वै तया ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāñcanadyāḥ pradeśe tu saṃjñā yā vyāvahārikī |<br>kārṣāpaṇapramāṇaṃ tu nibaddham iha vai tayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By that appellation which is in general use in the region of the Punjaub, the value of a Kārṣāpaṇa is not circumscribed here.</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्षापणोऽण्डिका ज्ञेयाश्चतस्रस्तास्तु धानकः ।<br>तद्द्वादश सुवर्णस्य दीनारश्चित्रकः स्मृतः ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kārṣāpaṇo ’ṇḍikā jñeyāś catasras tās tu dhānakaḥ |<br>taddvādaśa suvarṇasya dīnāraś citrakaḥ smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Kārṣāpaṇa has to be taken as equal to an Aṇḍikā; four of these are a Dhānaka; twelve of the latter are a Suvarṇa, which is called Dīnāra otherwise.</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वार्त्तां त्रयीं चाप्यथ दण्डनीतिम्राजानुवर्तेत्संतताप्रमत्तः ।<br>हन्यादुपायैर्निपुणैर्गृहीतान्पुरे च राष्ट्रे निगृह्णीयात्पापान् ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vārttāṃ trayīṃ cāpy atha daṇḍanītim rājānuvartet saṃtatāpramattaḥ |<br>hanyād upāyair nipuṇair gṛhītān pure ca rāṣṭre nigṛhṇīyāt pāpān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king practise the duties of his office, and (follow) the rule of inflicting punishment, faithful to the tenets (of the sacred law). Let him destroy accordingly, as governor, the evil-doers, after having traced them by the application of cunning stratagems and arrested them.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="v18.html"><span>Before</span> The king’s authority and a brahmin’s privileges</a>
+<a rel="next" href="p20.html"><span>After</span> Trial by ordeal when there are no witnesses</a>
+</nav>
 </article>
 </main>
 </body>

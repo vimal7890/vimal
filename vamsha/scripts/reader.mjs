@@ -78,14 +78,13 @@ export const LAYERS = {
     bh: { key: "bh", label: "Śaṅkara’s commentary", on: true },
 };
 
-/** The line of controls: the way back up on the left; the verse menu and what to show on the right.
+/** What a page of a text has in the bar at the top: the way back up; the verse menu and what to show.
  *  reader.js runs them. `up` is [[href, name], …], outermost first; `groups` [[legend, [{ key,
  *  label, on, na }]], …], `na` for a text this page has not got; `jump` the menu's data where every
  *  verse has a page of its own. */
-export const readerBar = ({ up, key, groups, jump, unit = "Verse" }) => `<div class="reader-bar">
-${crumbs(up)}
+export const readerBar = ({ up, key, groups, jump, unit = "Verse" }) => `${crumbs(up)}
 <div class="reader-tools">
-<select class="jump" aria-label="Go to" data-unit="${unit}"${jump ? ` ${jump}` : ""} hidden></select>
+<label class="jump" hidden>${unit} <select${jump ? ` ${jump}` : ""}></select></label>
 <details class="show">
 <summary>Show</summary>
 <div class="show-form" role="group" aria-label="What to show" data-key="${key}">
@@ -94,9 +93,8 @@ ${legend ? `<legend>${legend}</legend>\n` : ""}${items.map((s) => `<label${s.na 
 </fieldset>`).join("\n")}
 </div>
 </details>
-</div>
 </div>`;
-export const crumbs = (up) => `<nav class="crumbs" aria-label="Breadcrumb">${up.map(([href, name]) => `<a href="${href}">${name}</a>`).join(" › ")}</nav>`;
+export const crumbs = (up) => up.length ? `<nav class="crumbs" aria-label="The way back">${up.map(([href, name]) => `<a href="${href}">${name}</a>`).join(" ")}</nav>` : `<span class="crumbs"></span>`;
 
 /** Prose English that does not divide verse by verse: `passages` ([{v: [first, last], en}],
  *  numbers as strings) laid over a chapter's verse numbers. Returns runs in order, each
@@ -130,7 +128,7 @@ const isNagari = (l) => /[\u0900-\u097f]/.test(l);
  *  source marks its own (a long metre printed in four lines has only two), they are kept. */
 export function scripts({ l, n, iast }) {
     const marked = l.slice(0, -1).some((x) => END.test(x)), last = l.length - 1;
-    const no = String(n).replace(/ \((\d+)\)$/, ".$1"), close = /^[1-9][\d.]*$/.test(no) ? `\u00a0॥\u00a0${devNum(no)}\u00a0॥` : "\u00a0॥";
+    const no = String(n).replace(/ \((\d+)\)$/, ".$1"), close = /^[1-9][\d.]*$/.test(no) ? `\u00a0॥\u2060\u00a0${devNum(no)}\u00a0॥` : "\u00a0॥";
     const put = (lines, to, one, end) => lines.map((x, i) => to(x.replace(END, "")) + (i === last ? end : !marked || END.test(l[i]) ? one : ""));
     return {
         sa: put(l, isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
@@ -170,8 +168,9 @@ ${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-
 
 /* ---- pages -------------------------------------------------------------------------------- */
 
-/** A whole page. `site` has what build.mjs stamps on every page: { seoLines, headerLines }. */
-export function page(site, file, { title, description, body, current = "texts/index.html", script = "reader.js" }) {
+/** A whole page. `site` has what build.mjs stamps on every page: { seoLines, headerLines }; `bar` is
+ *  what stands in the bar at the top beside the site's name. */
+export function page(site, file, { title, description, bar = "", body, current = "texts/index.html", script = "reader.js" }) {
     const up = "../".repeat(file.split("/").length - 1), name = title === "Indic Library" ? title : `${title} · Indic Library`;
     return [
         `<!DOCTYPE html>`,
@@ -186,13 +185,15 @@ export function page(site, file, { title, description, body, current = "texts/in
         ...(script ? [`<script src="${up}${script}" defer></script>`] : []),
         `</head>`,
         `<body>`,
-        ...site.headerLines(file, current).map((l) => l.trim()),
+        ...site.headerLines(file, current, bar),
         body,
         `</body>`,
         `</html>`,
         ``,
-    ].join("\n");
+    ].join("\n").replace(STROKE, "$1\u00a0").replace(CLOSE, "॥\u2060\u00a0$1\u00a0॥");
 }
+// the strokes that end a sentence or a verse stay on the line of its last word
+const STROKE = /([\u0900-\u097f][)\]’”]*) (?=[।॥])/g, CLOSE = /॥[ \u00a0]([०-९][०-९.–-]*)[ \u00a0]॥/g;
 
 export const relative = (from, to) => posix.relative(posix.dirname(from), to);
 /** The pages before and after, by their names; the arrow keys go to them too (reader.js). */
@@ -259,11 +260,11 @@ export function workPages(w, site) {
         pages[file] = page(site, file, {
             title: single ? book.en : `${book.en}${c.extra ? "" : ` ${c.ref}`}: ${c.title}`,
             description: `${single ? `${book.en}. ${book.about}` : `${book.en}, ${over.charAt(0).toLowerCase() + over.slice(1)}: ${c.title}.`} ${c.extra ? "In" : `${count(versesOf(c), unit)} in`} Sanskrit and transliteration, with an English translation.${single ? "" : ` “${opening(c, 110)}”`}`,
-            body: `<main class="page reader">
-${readerBar({
+            bar: readerBar({
                 up: single ? [] : [[relative(file, index), esc(book.en)], ...(d.dir ? [[relative(file, partFile(d)), cap(named(w.division, d.n))]] : [])],
                 key: w.key, groups: [["", layers]], unit: cap(unit),
-            })}
+            }),
+            body: `<main class="page reader">
 <article class="reader-main" data-book="${esc(book.en)}" data-sa="${book.sa}"${single ? "" : ` data-ref="${esc(c.ref)}"`}>
 ${single ? front(file, c) : chapterHead({ sa, over, title: c.title, by: by(file, c) })}
 ${c.intro?.length ? `<section class="intro comm" data-show="bh" aria-label="Śaṅkara’s introduction">
@@ -303,8 +304,8 @@ ${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFil
         pages[file] = page(site, file, {
             title: `${book.en}, ${named(w.division, d.n)}: ${d.title}`,
             description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${d.about ? `${d.about} ` : ""}${facts} In Sanskrit and transliteration, with an English translation.`,
+            bar: crumbs([["../index.html", esc(book.en)]]),
             body: `<main class="page part">
-${crumbs([["../index.html", esc(book.en)]])}
 ${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, about: d.about, facts })}
 ${contents(file, rows(d))}
 ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,

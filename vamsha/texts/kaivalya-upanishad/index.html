@@ -1,91 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#7d4a18">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaivalya Upaniṣad · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Kaivalya Upaniṣad: 26 verses in Sanskrit and transliteration, with an English translation. Brahmā teaches Āśvalāyana the way to the aloneness (kaivalya) of the self, with Śiva as its form.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Kaivalya Upaniṣad. Brahmā teaches the way to the aloneness of the self. 26 verses in Sanskrit and transliteration, with an English translation.">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/kaivalya-upanishad/">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kaivalya Upaniṣad · Indic Library">
-<meta property="og:description" content="Kaivalya Upaniṣad: 26 verses in Sanskrit and transliteration, with an English translation. Brahmā teaches Āśvalāyana the way to the aloneness (kaivalya) of the self, with Śiva as its form.">
+<meta property="og:description" content="Kaivalya Upaniṣad. Brahmā teaches the way to the aloneness of the self. 26 verses in Sanskrit and transliteration, with an English translation.">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/kaivalya-upanishad/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<span class="crumbs"></span>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Kaivalya Upaniṣad <span class="ref-sa" lang="sa">कैवल्योपनिषद्</span></h1>
-<p class="lede">Brahmā teaches Āśvalāyana the way to the aloneness (kaivalya) of the self, with Śiva as its form.</p>
-<p class="ch-sub">26 verses.</p>
-<p class="ch-notes">GRETIL’s text gives the numbers 14, 23 more than once.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Kaivalya Upaniṣad" data-sa="कैवल्योपनिषद्">
+<figure class="frontis" style="--r:0.694"><img src="../../frontispieces/kaivalya-upanishad-640.webp" srcset="../../frontispieces/kaivalya-upanishad-640.webp 444w, ../../frontispieces/kaivalya-upanishad-1120.webp 777w" sizes="(max-width: 859px) 38vw, 32vw" width="444" height="640" alt="White, three-eyed Śiva and red-robed Pārvatī sit together on an elephant’s hide that floats among storm clouds, above a row of trees and white birds." fetchpriority="high"><figcaption><i>Shiva and Devi on Gajasura’s hide</i>, Pahari, c. 1675–80. <a href="https://clevelandart.org/art/1952.587">Cleveland Museum of Art</a>, public domain.</figcaption></figure>
+<header class="title">
+<p class="title-sa" lang="sa">कैवल्योपनिषद्</p>
+<h1>Kaivalya Upaniṣad</h1>
+<p class="lede">Brahmā teaches the way to the aloneness of the self.</p>
+<p class="facts">26 verses.</p>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-kaivalya-upanishad">Ramamaya Tarkaratna’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-kaivalya-upanishad">A. Mahadeva Sastri, 1898</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथाश्वलायनो भगवन्तं परमेष्ठिनमुपसमेत्योवाच ।<br>अधीहि भगवन्ब्रह्मविद्यां वरिष्ठां सदा सद्भिः सेव्यमानां निगूढाम् ।<br>यथाचिरात्सर्वपापं व्यपोह्य परात्परं पुरुषं याति विद्वान् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athāśvalāyano bhagavantaṃ parameṣṭhinam upasametyovāca |<br>adhīhi bhagavan brahmavidyāṃ variṣṭhāṃ sadā sadbhiḥ sevyamānāṃ nigūḍhām |<br>yathācirāt sarvapāpaṃ vyapohya parātparaṃ puruṣaṃ yāti vidvān ||</p></div><div class="bv-en" data-show="en"><p>Then did Āśvalāyana approach the Lord Parameshthin, and said: Do thou, O Lord! teach Brahmavidyā, the most excellent, always resorted to by the righteous, quite hidden, by which the wise man ere long shakes off all sin and reaches the Purusha (Spirit), greater than the great.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मै स होवाच पितामहश्च श्रद्धाभक्तिध्यानयोगादवैहि ।<br>न कर्मणा न प्रजया धनेन त्यागेनैके अमृतत्वमानशुः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmai sa hovāca pitāmahaś ca śraddhā-bhakti-dhyāna-yogād avaihi |<br>na karmaṇā na prajayā dhanena tyāgenaike amṛtatvam ānaśuḥ ||</p></div><div class="bv-en" data-show="en"><p>And to him, verily, He, the Grandsire, said: do thou know it by means of Faith, Devotion, and Meditation. Not by work, not by progeny, nor by wealth, but by renouncement, the Great Ones attained immortality.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परेण नाकं निहितं गुहायां विभ्राजते यद्यतयो विशन्ति ।<br>वेदान्तविज्ञानसुनिश्चितार्थाः संन्यासयोगाद्यतयः शुद्धसत्त्वाः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pareṇa nākaṃ nihitaṃ guhāyāṃ vibhrājate yad yatayo viśanti |<br>vedānta-vijñānasuniścitārthāḥ saṃnyāsayogād yatayaḥ śuddhasattvāḥ ||</p></div><div class="bv-en" data-show="en"><p>That which is higher than svarga, That which, seated in the cave, shines resplendent,—That do those aspirants enter, who by vedāntic wisdom have well ascertained the Thing,—those aspirants whose minds have been purified by sannyāsa-yoga.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ते ब्रह्मलोकेषु परान्तकाले परामृताः परिमुच्यन्ति सर्वे ।<br>विविक्तदेशे च सुखासनस्थः शुचिः समग्रीवशिरःशरीरः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">te brahmalokeṣu parāntakāle parāmṛtāḥ parimucyanti sarve |<br>viviktadeśe ca sukhāsanasthaḥ śuciḥ samagrīvaśiraḥśarīraḥ ||</p></div><div class="bv-en" data-show="en"><p>In the regions of Brahmā, at the last moment of Para, they all become released from the Great, the Immortal. At a retired spot, seated in an easy posture, pure, erect being the neck, the head and the body;</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्त्याश्रमस्थः सकलेन्द्रियाणि निरुध्य भक्त्या स्वगुरुं प्रणम्य ।<br>हृत्पुण्डरीकं विरजं विशुद्धं विचिन्त्य मध्ये विषदम्विशोकम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antyāśramasthaḥ sakalendriyāṇi nirudhya bhaktyā svaguruṃ praṇamya |<br>hṛtpuṇḍarīkaṃ virajaṃ viśuddhaṃ vicintya madhye viṣadam viśokam ||</p></div><div class="bv-en" data-show="en"><p>Leading the highest order of life, restraining all the sense-organs, and having saluted his own Guru in devotion, regarding the heart-lotus unstained and quite pure, and in its centre contemplating Him who is free from all taint and grief;</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अचिन्त्यमव्यक्तमनन्तरूपं शिवं प्रशान्तममृतं ब्रह्मयोनिम् ।<br>तमादिमध्यान्तविहीनमेकं विभुं चिदानन्दमरूपमद्भुतम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">acintyam avyaktam anantarūpaṃ śivaṃ praśāntam amṛtaṃ brahmayonim |<br>tam ādimadhyāntavihīnam ekaṃ vibhuṃ cidānandam arūpam adbhutam ||</p></div><div class="bv-en" data-show="en"><p>Who is Unthinkable, the Unmanifest, whose forms are endless; who is the Good, tranquil, immortal; who is the womb of Brahmā; and who is devoid of a beginning, middle, or end; the One; who is Intelligence and Bliss; the Formless; the Wonderful.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उमासहायं परमेश्वरं प्रभुं त्रिलोचनं नीलकण्ठं प्रशान्तम् ।<br>ध्यात्वा मुनिर्गच्छति भूतयोनिं समस्तसाक्षिं तमसः परस्तात् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">umāsahāyaṃ parameśvaraṃ prabhuṃ trilocanaṃ nīlakaṇṭhaṃ praśāntam |<br>dhyātvā munirgacchati bhūtayoniṃ samastasākṣiṃ tamasaḥ parastāt ||</p></div><div class="bv-en" data-show="en"><p>Him whose help-mate is Umā; who is the Supreme Lord, Mighty, Three-eyed; Dark-necked, and Serene: having meditated thus, the sage reaches Him who is the womb of all beings, the witness of all, transcending darkness.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स ब्रह्मा स शिवः सेन्द्रः सोऽक्षरः परमः स्वराट् ।<br>स एव विष्णुः स प्राणः स कालोऽग्निः स चन्द्रमाः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa brahmā sa śivaḥ sendraḥ so 'kṣaraḥ paramaḥ svarāṭ |<br>sa eva viṣṇuḥ sa prāṇaḥ sa kālo 'gniḥ sa candramāḥ ||</p></div><div class="bv-en" data-show="en"><p>He is Brahmā, He is Śiva, He is Indra, He the Indestructible, the Supreme, the Self-luminous; He Himself is Vishṇu. He is Prāṇa. He is Time, He is Fire, He the Moon.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स एव सर्वं यद्भूतं यच्च भव्यं सनातनम् ।<br>ज्ञात्वा तं मृत्युमत्येति नान्यः पन्था विमुक्तये ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa eva sarvaṃ yad bhūtaṃ yac ca bhavyaṃ sanātanam |<br>jñātvā taṃ mṛtyum atyeti nānyaḥ panthā vimuktaye ||</p></div><div class="bv-en" data-show="en"><p>He Himself is all, what has been and what is yet to be, the Eternal. Having known Him, one crosses beyond death. There exists no other path to liberation.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि ।<br>संपश्यन्ब्रह्म परमं याति नान्येन हेतुना ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvabhūtastham ātmānaṃ sarvabhūtāni cātmani |<br>saṃpaśyan brahma paramaṃ yāti nānyena hetunā ||</p></div><div class="bv-en" data-show="en"><p>Seeing the Ātman abiding in all beings and all beings in the Ātman, one reaches the Supreme Brahman,—not by any other means.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मानमरणिं कृत्वा प्रणवं चोत्तरारणिम् ।<br>ज्ञाननिर्मथनाभ्यासात्पापं दहति पण्डितः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātmānam araṇiṃ kṛtvā praṇavaṃ cottarāraṇim |<br>jñānanirmathanābhyāsāt pāpaṃ dahati paṇḍitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Having made the Ātman the araṇi, and Praṇava the upper araṇi, by practice of knowledge, by repeated churning, the wise man burns up the bond (pāśa).</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स एव मायापरिमोहितात्मा शरीरमास्थाय करोति सर्वम् ।<br>स्त्रियन्नपानादिविचित्रभोगैः स एव जाग्रत्परितृप्तिमेति ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa eva māyāparimohitātmā śarīram āsthāya karoti sarvam |<br>striyannapānādivicitrabhogaiḥ sa eva jāgrat paritṛptim eti ||</p></div><div class="bv-en" data-show="en"><p>It is He who becomes deluded as to the real Self by Māyā, and who, seated in the body, does everything. He it is who, while awake, attains satisfaction by women, food, drink and other divers pleasures.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वप्न स जीवः सुखदुःखभोक्ता स्वमायया कल्पितजीवलोके ।<br>सुषुप्तिकाले सकले विलीने तमोऽभिभूतः सुखरूपमेति ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapna sa jīvaḥ sukhaduḥkhabhoktā svamāyayā kalpitajīvaloke |<br>suṣuptikāle sakale vilīne tamo 'bhibhūtaḥ sukharūpam eti ||</p></div><div class="bv-en" data-show="en"><p>In svapna, He, the jīva, is the enjoyer of pleasures and pains in all world created by his own Māyā. At the time of sushupti, everything vanished, by darkness (tamas) enveloped, He attains the blessed condition.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुनश्च जन्मान्तरकर्मयोगात्स एव जीवः स्वपिति प्रबुद्धः ।<br>पुरत्रये क्रीडति यश्च जीवस्ततस्तु जातं सकलं विचित्रम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">punaśca janmāntarakarmayogāt sa eva jīvaḥ svapiti prabuddhaḥ |<br>puratraye krīḍati yaśca jīvas tatas tu jātaṃ sakalaṃ vicitram ||</p></div><div class="bv-en" data-show="en"><p>And again, in virtue of Karma of past births, the self-same jīva dreams or becomes awake. And it is verily from Him, who as the jīva amuses himself in the three bodies, that the whole variegated being is born.</p></div></div></div>
-<div class="bv" id="v14-2"><p class="bv-n"><a href="#v14-2">14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धारमानन्दमखण्डबोधं यस्मिंल्लयं याति पुरत्रयं च ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhāramānandam akhaṇḍabodhaṃ yasmiṃl layaṃ yāti puratrayaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>He is the basis, the Bliss, the Infinite Wisdom, in whom the three bodies and (all) get dissolved.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतस्माज्जायते प्राणो मनः सर्वेन्द्रियाणि च ।<br>खं वायुर्ज्योतिरापः पृथिवी विश्वस्य धारिणी ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etasmāj jāyate prāṇo manaḥ sarvendriyāṇi ca |<br>khaṃ vāyur jyotir āpaḥ pṛthivī viśvasya dhāriṇī ||</p></div><div class="bv-en" data-show="en"><p>From Him are born prāṇa, manas, and all the indriyas; the ākāśa, vāyu, light, water, the earth which maintains the whole universe.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्परं ब्रह्म सर्वात्मा विश्वस्यायतनं महत् ।<br>सूक्ष्मात्सूक्ष्मतरं नित्यं तत्त्वमेव त्वमेव तत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yat paraṃ brahma sarvātmā viśvasyāyatanaṃ mahat |<br>sūkṣmāt sūkṣmataraṃ nityaṃ tat tvam eva tvam eva tat ||</p></div><div class="bv-en" data-show="en"><p>That Supreme Brahman, the Self of all, the great abode of the universe, subtler than the subtle, the Eternal, That is thyself, and thou art That.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जाग्रत्स्वप्नसुषुप्त्यादिप्रपञ्चं यत्प्रकाशते ।<br>तद्ब्रह्माहमिति ज्ञात्वा सर्वबन्धैः प्रमुच्यते ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jāgratsvapnasuṣuptyādiprapañcaṃ yat prakāśate |<br>tad brahmāham iti jñātvā sarvabandhaiḥ pramucyate ||</p></div><div class="bv-en" data-show="en"><p>That which illumines the universe composed of jāgrat, svapna, sushupti and so on,—knowing “I am That Brahman”, from all bonds one is released.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिषु धामसु यद्भोग्यं भोक्ता भोगश्च यद्भवेत् ।<br>तेभ्यो विलक्षणः साक्षी चिन्मात्रोऽहं सदा शिवः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṣu dhāmasu yad bhogyaṃ bhoktā bhogaś ca yad bhavet |<br>tebhyo vilakṣaṇaḥ sākṣī cinmātro 'haṃ sadā śivaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whatever in the three states is the object of enjoyment, the enjoyer and the enjoyment itself, from them distinct am I, the Witness, the pure Intelligence, the Ever-Good.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मय्येव सकलं जातं मयि सर्वं प्रतिष्ठितम् ।<br>मयि सर्वंल्लयं याति तद्ब्रह्माद्वयमस्म्यहम् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mayy eva sakalaṃ jātaṃ mayi sarvaṃ pratiṣṭhitam |<br>mayi sarvaṃl layaṃ yāti tad brahmādvayam asmy aham ||</p></div><div class="bv-en" data-show="en"><p>In me all is born, in me all things firmly stand, in me all attains dissolution. So, I am Brahman, the secondless.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रथमः खण्डः ।<br>अणोरणियानहमेव तद्वन्महानहं विश्वमहं विचित्रम् ।<br>पुरातनोऽहं पुरुषोऽहमीशो हिरण्मयोऽहं शिवरूपमस्मि ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prathamaḥ khaṇḍaḥ |<br>aṇor aṇiyān aham eva tadvan mahān ahaṃ viśvam ahaṃ vicitram |<br>purātano 'haṃ puruṣo 'ham īśo hiraṇmayo 'haṃ śivarūpam asmi ||</p></div><div class="bv-en" data-show="en"><p>I am verily subtler than the subtle, so am I the Great; I am the universe diverse; I am the ancient, I am full (Purusha), the Ruler, I am the Golden; and the Auspicious am I in form.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपाणिपादोऽहमचिन्त्यशक्तिः पश्याम्यचक्षुः स शृणोम्यकर्णः ।<br>अहं विजानामि विविक्तरूपो न चास्ति वेत्ता मम चित्सदाहम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apāṇipādo 'ham acintyaśaktiḥ paśyāmy acakṣuḥ sa śṛṇomy akarṇaḥ |<br>ahaṃ vijānāmi viviktarūpo na cāsti vettā mama cit sadāham ||</p></div><div class="bv-en" data-show="en"><p>Without hands and feet I am of unthinkable activity; without eyes, I see; without ears, I hear; distinct (from Buddhi), I understand; and there is none who knows Me; I am ever conscious.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेदैरनेकैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ।<br>न पुण्यपापे मम नास्ति नाशो न जन्म देहेन्द्रियबुद्धिरस्ति ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vedair anekair aham eva vedyo vedāntakṛd vedavid eva cāham |<br>na puṇyapāpe mama nāsti nāśo na janma dehendriyabuddhir asti ||</p></div><div class="bv-en" data-show="en"><p>I am He who is knowable by the many Vedas: I am the Maker of the Vedānta, as well as the Knower of the Vedas. To me there is no virtue or sin, no death or birth, no body, senses or buddhi.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न भूमिरापो न च वह्निरस्ति न चानिलो मेऽस्ति न चाम्बरं च ।<br>एवं विदित्वा परमात्मरूपं गुहाशयं निष्कलमद्वितीयम् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na bhūmir āpo na ca vahnir asti na cānilo me 'sti na cāmbaraṃ ca |<br>evaṃ viditvā paramātmarūpaṃ guhāśayaṃ niṣkalam advitīyam ||</p></div><div class="bv-en" data-show="en"><p>No earth or water exists for me, and no fire, and no air exists for me, nor ether. Thus knowing the essence of the Paramātman, the Supreme Self lying in the cave, partless and secondless,</p></div></div></div>
-<div class="bv" id="v23-2"><p class="bv-n"><a href="#v23-2">23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समस्तसाक्षिं सदसद्विहीनं प्रयाति शुद्धं परमात्मरूपम् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samastasākṣiṃ sadasadvihīnaṃ prayāti śuddhaṃ paramātmarūpam ||</p></div><div class="bv-en" data-show="en"><p>the Witness of all, having neither the existent nor non-existent, one reaches the pure essence of Paramātman.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यः शतरूद्रीयमधीते सोऽग्निपूतो भवति स वायुपूतो भवति, स आत्मपूतो भवति स सुरापानात्पूतो भवति स ब्रह्महत्यात्पूतो भवति स सुवर्णस्तेयात्पूतो भवति स कृत्याकृत्यात्पूतो भवति तस्मादविमुक्तमाश्रितो भवत्याश्रमी सर्वदा सकृद्वा जपेत् ।<br>अनेन ज्ञानमाप्नोति संसारार्णवनाशनम् ।<br>तस्मादेवं विदित्वैनं कैवल्यं पदमश्नुते ।<br>कैवल्यं पदमश्नुते ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaḥ śatarūdrīyam adhīte so 'gnipūto bhavati sa vāyupūto bhavati, sa ātmapūto bhavati sa surāpānāt pūto bhavati sa brahmahatyātpūto bhavati sa suvarṇasteyāt pūto bhavati sa kṛtyākṛtyāt pūto bhavati tasmād avimuktam āśrito bhavaty āśramī sarvadā sakṛd vā japet |<br>anena jñānam āpnoti saṃsārārṇavanāśanam |<br>tasmād evaṃ viditvainaṃ kaivalyaṃ padam aśnute |<br>kaivalyaṃ padam aśnute ||</p></div><div class="bv-en" data-show="en"><p>He who recites the Śatarudrīya becomes purified by sacred fires; he has atoned for wine-drinking; he has atoned for brāhmanicide; he has atoned for voluntary and involuntary sins. Thereby he is refuged in the Avimukta, (the Lord). He who is of the highest order should recite it always, or once. By this he attains wisdom which is destructive of the ocean of saṃsāra. Therefore, having thus known Him, he attains liberation as the result.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथाश्वलायनो भगवन्तं परमेष्ठिनमुपसमेत्योवाच ।<br>अधीहि भगवन्ब्रह्मविद्यां वरिष्ठां सदा सद्भिः सेव्यमानां निगूढाम् ।<br>यथाचिरात्सर्वपापं व्यपोह्य परात्परं पुरुषं याति विद्वान् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athāśvalāyano bhagavantaṃ parameṣṭhinam upasametyovāca |<br>adhīhi bhagavan brahmavidyāṃ variṣṭhāṃ sadā sadbhiḥ sevyamānāṃ nigūḍhām |<br>yathācirāt sarvapāpaṃ vyapohya parātparaṃ puruṣaṃ yāti vidvān ||</p>
 </div>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kaivalyopaniSad.xml">GRETIL</a>, data entry by Jost Gippert, from a text by Anshuman Pandey, from Ramamaya Tarkaratna’s edition (Calcutta, 1872); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-kaivalya-upanishad">About this text</a>.</p>
-<p class="lic">English by A. Mahadeva Sastri, from <a href="https://archive.org/details/amritabindukaiva00mahauoft">Minor Upanishads, vol. 1: Amritabindu and Kaivalya (Madras: Thompson, 1898)</a>; in the public domain. <a href="../../attributions.html#text-kaivalya-upanishad">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Then did Āśvalāyana approach the Lord Parameshthin, and said: Do thou, O Lord! teach Brahmavidyā, the most excellent, always resorted to by the righteous, quite hidden, by which the wise man ere long shakes off all sin and reaches the Purusha (Spirit), greater than the great.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मै स होवाच पितामहश्च श्रद्धाभक्तिध्यानयोगादवैहि ।<br>न कर्मणा न प्रजया धनेन त्यागेनैके अमृतत्वमानशुः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmai sa hovāca pitāmahaś ca śraddhā-bhakti-dhyāna-yogād avaihi |<br>na karmaṇā na prajayā dhanena tyāgenaike amṛtatvam ānaśuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And to him, verily, He, the Grandsire, said: do thou know it by means of Faith, Devotion, and Meditation. Not by work, not by progeny, nor by wealth, but by renouncement, the Great Ones attained immortality.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परेण नाकं निहितं गुहायां विभ्राजते यद्यतयो विशन्ति ।<br>वेदान्तविज्ञानसुनिश्चितार्थाः संन्यासयोगाद्यतयः शुद्धसत्त्वाः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pareṇa nākaṃ nihitaṃ guhāyāṃ vibhrājate yad yatayo viśanti |<br>vedānta-vijñānasuniścitārthāḥ saṃnyāsayogād yatayaḥ śuddhasattvāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which is higher than svarga, That which, seated in the cave, shines resplendent,—That do those aspirants enter, who by vedāntic wisdom have well ascertained the Thing,—those aspirants whose minds have been purified by sannyāsa-yoga.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ते ब्रह्मलोकेषु परान्तकाले परामृताः परिमुच्यन्ति सर्वे ।<br>विविक्तदेशे च सुखासनस्थः शुचिः समग्रीवशिरःशरीरः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">te brahmalokeṣu parāntakāle parāmṛtāḥ parimucyanti sarve |<br>viviktadeśe ca sukhāsanasthaḥ śuciḥ samagrīvaśiraḥśarīraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the regions of Brahmā, at the last moment of Para, they all become released from the Great, the Immortal. At a retired spot, seated in an easy posture, pure, erect being the neck, the head and the body;</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्त्याश्रमस्थः सकलेन्द्रियाणि निरुध्य भक्त्या स्वगुरुं प्रणम्य ।<br>हृत्पुण्डरीकं विरजं विशुद्धं विचिन्त्य मध्ये विषदम्विशोकम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antyāśramasthaḥ sakalendriyāṇi nirudhya bhaktyā svaguruṃ praṇamya |<br>hṛtpuṇḍarīkaṃ virajaṃ viśuddhaṃ vicintya madhye viṣadam viśokam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Leading the highest order of life, restraining all the sense-organs, and having saluted his own Guru in devotion, regarding the heart-lotus unstained and quite pure, and in its centre contemplating Him who is free from all taint and grief;</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अचिन्त्यमव्यक्तमनन्तरूपं शिवं प्रशान्तममृतं ब्रह्मयोनिम् ।<br>तमादिमध्यान्तविहीनमेकं विभुं चिदानन्दमरूपमद्भुतम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">acintyam avyaktam anantarūpaṃ śivaṃ praśāntam amṛtaṃ brahmayonim |<br>tam ādimadhyāntavihīnam ekaṃ vibhuṃ cidānandam arūpam adbhutam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who is Unthinkable, the Unmanifest, whose forms are endless; who is the Good, tranquil, immortal; who is the womb of Brahmā; and who is devoid of a beginning, middle, or end; the One; who is Intelligence and Bliss; the Formless; the Wonderful.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उमासहायं परमेश्वरं प्रभुं त्रिलोचनं नीलकण्ठं प्रशान्तम् ।<br>ध्यात्वा मुनिर्गच्छति भूतयोनिं समस्तसाक्षिं तमसः परस्तात् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">umāsahāyaṃ parameśvaraṃ prabhuṃ trilocanaṃ nīlakaṇṭhaṃ praśāntam |<br>dhyātvā munirgacchati bhūtayoniṃ samastasākṣiṃ tamasaḥ parastāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Him whose help-mate is Umā; who is the Supreme Lord, Mighty, Three-eyed; Dark-necked, and Serene: having meditated thus, the sage reaches Him who is the womb of all beings, the witness of all, transcending darkness.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स ब्रह्मा स शिवः सेन्द्रः सोऽक्षरः परमः स्वराट् ।<br>स एव विष्णुः स प्राणः स कालोऽग्निः स चन्द्रमाः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa brahmā sa śivaḥ sendraḥ so ’kṣaraḥ paramaḥ svarāṭ |<br>sa eva viṣṇuḥ sa prāṇaḥ sa kālo ’gniḥ sa candramāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is Brahmā, He is Śiva, He is Indra, He the Indestructible, the Supreme, the Self-luminous; He Himself is Vishṇu. He is Prāṇa. He is Time, He is Fire, He the Moon.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स एव सर्वं यद्भूतं यच्च भव्यं सनातनम् ।<br>ज्ञात्वा तं मृत्युमत्येति नान्यः पन्था विमुक्तये ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa eva sarvaṃ yad bhūtaṃ yac ca bhavyaṃ sanātanam |<br>jñātvā taṃ mṛtyum atyeti nānyaḥ panthā vimuktaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He Himself is all, what has been and what is yet to be, the Eternal. Having known Him, one crosses beyond death. There exists no other path to liberation.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि ।<br>संपश्यन्ब्रह्म परमं याति नान्येन हेतुना ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvabhūtastham ātmānaṃ sarvabhūtāni cātmani |<br>saṃpaśyan brahma paramaṃ yāti nānyena hetunā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Seeing the Ātman abiding in all beings and all beings in the Ātman, one reaches the Supreme Brahman,—not by any other means.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मानमरणिं कृत्वा प्रणवं चोत्तरारणिम् ।<br>ज्ञाननिर्मथनाभ्यासात्पापं दहति पण्डितः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātmānam araṇiṃ kṛtvā praṇavaṃ cottarāraṇim |<br>jñānanirmathanābhyāsāt pāpaṃ dahati paṇḍitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having made the Ātman the araṇi, and Praṇava the upper araṇi, by practice of knowledge, by repeated churning, the wise man burns up the bond (pāśa).</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स एव मायापरिमोहितात्मा शरीरमास्थाय करोति सर्वम् ।<br>स्त्रियन्नपानादिविचित्रभोगैः स एव जाग्रत्परितृप्तिमेति ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa eva māyāparimohitātmā śarīram āsthāya karoti sarvam |<br>striyannapānādivicitrabhogaiḥ sa eva jāgrat paritṛptim eti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is He who becomes deluded as to the real Self by Māyā, and who, seated in the body, does everything. He it is who, while awake, attains satisfaction by women, food, drink and other divers pleasures.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वप्न स जीवः सुखदुःखभोक्ता स्वमायया कल्पितजीवलोके ।<br>सुषुप्तिकाले सकले विलीने तमोऽभिभूतः सुखरूपमेति ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapna sa jīvaḥ sukhaduḥkhabhoktā svamāyayā kalpitajīvaloke |<br>suṣuptikāle sakale vilīne tamo ’bhibhūtaḥ sukharūpam eti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In svapna, He, the jīva, is the enjoyer of pleasures and pains in all world created by his own Māyā. At the time of sushupti, everything vanished, by darkness (tamas) enveloped, He attains the blessed condition.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुनश्च जन्मान्तरकर्मयोगात्स एव जीवः स्वपिति प्रबुद्धः ।<br>पुरत्रये क्रीडति यश्च जीवस्ततस्तु जातं सकलं विचित्रम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">punaśca janmāntarakarmayogāt sa eva jīvaḥ svapiti prabuddhaḥ |<br>puratraye krīḍati yaśca jīvas tatas tu jātaṃ sakalaṃ vicitram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And again, in virtue of Karma of past births, the self-same jīva dreams or becomes awake. And it is verily from Him, who as the jīva amuses himself in the three bodies, that the whole variegated being is born.</p></div>
+</div>
+<div class="bv" id="v14-2">
+<p class="bv-n"><a href="#v14-2">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धारमानन्दमखण्डबोधं यस्मिंल्लयं याति पुरत्रयं च ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhāramānandam akhaṇḍabodhaṃ yasmiṃl layaṃ yāti puratrayaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is the basis, the Bliss, the Infinite Wisdom, in whom the three bodies and (all) get dissolved.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतस्माज्जायते प्राणो मनः सर्वेन्द्रियाणि च ।<br>खं वायुर्ज्योतिरापः पृथिवी विश्वस्य धारिणी ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etasmāj jāyate prāṇo manaḥ sarvendriyāṇi ca |<br>khaṃ vāyur jyotir āpaḥ pṛthivī viśvasya dhāriṇī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From Him are born prāṇa, manas, and all the indriyas; the ākāśa, vāyu, light, water, the earth which maintains the whole universe.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्परं ब्रह्म सर्वात्मा विश्वस्यायतनं महत् ।<br>सूक्ष्मात्सूक्ष्मतरं नित्यं तत्त्वमेव त्वमेव तत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yat paraṃ brahma sarvātmā viśvasyāyatanaṃ mahat |<br>sūkṣmāt sūkṣmataraṃ nityaṃ tat tvam eva tvam eva tat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That Supreme Brahman, the Self of all, the great abode of the universe, subtler than the subtle, the Eternal, That is thyself, and thou art That.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जाग्रत्स्वप्नसुषुप्त्यादिप्रपञ्चं यत्प्रकाशते ।<br>तद्ब्रह्माहमिति ज्ञात्वा सर्वबन्धैः प्रमुच्यते ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jāgratsvapnasuṣuptyādiprapañcaṃ yat prakāśate |<br>tad brahmāham iti jñātvā sarvabandhaiḥ pramucyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That which illumines the universe composed of jāgrat, svapna, sushupti and so on,—knowing “I am That Brahman”, from all bonds one is released.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिषु धामसु यद्भोग्यं भोक्ता भोगश्च यद्भवेत् ।<br>तेभ्यो विलक्षणः साक्षी चिन्मात्रोऽहं सदा शिवः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṣu dhāmasu yad bhogyaṃ bhoktā bhogaś ca yad bhavet |<br>tebhyo vilakṣaṇaḥ sākṣī cinmātro ’haṃ sadā śivaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whatever in the three states is the object of enjoyment, the enjoyer and the enjoyment itself, from them distinct am I, the Witness, the pure Intelligence, the Ever-Good.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मय्येव सकलं जातं मयि सर्वं प्रतिष्ठितम् ।<br>मयि सर्वंल्लयं याति तद्ब्रह्माद्वयमस्म्यहम् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mayy eva sakalaṃ jātaṃ mayi sarvaṃ pratiṣṭhitam |<br>mayi sarvaṃl layaṃ yāti tad brahmādvayam asmy aham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In me all is born, in me all things firmly stand, in me all attains dissolution. So, I am Brahman, the secondless.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रथमः खण्डः ।<br>अणोरणियानहमेव तद्वन्महानहं विश्वमहं विचित्रम् ।<br>पुरातनोऽहं पुरुषोऽहमीशो हिरण्मयोऽहं शिवरूपमस्मि ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prathamaḥ khaṇḍaḥ |<br>aṇor aṇiyān aham eva tadvan mahān ahaṃ viśvam ahaṃ vicitram |<br>purātano ’haṃ puruṣo ’ham īśo hiraṇmayo ’haṃ śivarūpam asmi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I am verily subtler than the subtle, so am I the Great; I am the universe diverse; I am the ancient, I am full (Purusha), the Ruler, I am the Golden; and the Auspicious am I in form.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपाणिपादोऽहमचिन्त्यशक्तिः पश्याम्यचक्षुः स शृणोम्यकर्णः ।<br>अहं विजानामि विविक्तरूपो न चास्ति वेत्ता मम चित्सदाहम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apāṇipādo ’ham acintyaśaktiḥ paśyāmy acakṣuḥ sa śṛṇomy akarṇaḥ |<br>ahaṃ vijānāmi viviktarūpo na cāsti vettā mama cit sadāham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Without hands and feet I am of unthinkable activity; without eyes, I see; without ears, I hear; distinct (from Buddhi), I understand; and there is none who knows Me; I am ever conscious.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेदैरनेकैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ।<br>न पुण्यपापे मम नास्ति नाशो न जन्म देहेन्द्रियबुद्धिरस्ति ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vedair anekair aham eva vedyo vedāntakṛd vedavid eva cāham |<br>na puṇyapāpe mama nāsti nāśo na janma dehendriyabuddhir asti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I am He who is knowable by the many Vedas: I am the Maker of the Vedānta, as well as the Knower of the Vedas. To me there is no virtue or sin, no death or birth, no body, senses or buddhi.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न भूमिरापो न च वह्निरस्ति न चानिलो मेऽस्ति न चाम्बरं च ।<br>एवं विदित्वा परमात्मरूपं गुहाशयं निष्कलमद्वितीयम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na bhūmir āpo na ca vahnir asti na cānilo me ’sti na cāmbaraṃ ca |<br>evaṃ viditvā paramātmarūpaṃ guhāśayaṃ niṣkalam advitīyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No earth or water exists for me, and no fire, and no air exists for me, nor ether. Thus knowing the essence of the Paramātman, the Supreme Self lying in the cave, partless and secondless,</p></div>
+</div>
+<div class="bv" id="v23-2">
+<p class="bv-n"><a href="#v23-2">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समस्तसाक्षिं सदसद्विहीनं प्रयाति शुद्धं परमात्मरूपम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samastasākṣiṃ sadasadvihīnaṃ prayāti śuddhaṃ paramātmarūpam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the Witness of all, having neither the existent nor non-existent, one reaches the pure essence of Paramātman.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यः शतरूद्रीयमधीते सोऽग्निपूतो भवति स वायुपूतो भवति, स आत्मपूतो भवति स सुरापानात्पूतो भवति स ब्रह्महत्यात्पूतो भवति स सुवर्णस्तेयात्पूतो भवति स कृत्याकृत्यात्पूतो भवति तस्मादविमुक्तमाश्रितो भवत्याश्रमी सर्वदा सकृद्वा जपेत् ।<br>अनेन ज्ञानमाप्नोति संसारार्णवनाशनम् ।<br>तस्मादेवं विदित्वैनं कैवल्यं पदमश्नुते ।<br>कैवल्यं पदमश्नुते ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaḥ śatarūdrīyam adhīte so ’gnipūto bhavati sa vāyupūto bhavati, sa ātmapūto bhavati sa surāpānāt pūto bhavati sa brahmahatyātpūto bhavati sa suvarṇasteyāt pūto bhavati sa kṛtyākṛtyāt pūto bhavati tasmād avimuktam āśrito bhavaty āśramī sarvadā sakṛd vā japet |<br>anena jñānam āpnoti saṃsārārṇavanāśanam |<br>tasmād evaṃ viditvainaṃ kaivalyaṃ padam aśnute |<br>kaivalyaṃ padam aśnute ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who recites the Śatarudrīya becomes purified by sacred fires; he has atoned for wine-drinking; he has atoned for brāhmanicide; he has atoned for voluntary and involuntary sins. Thereby he is refuged in the Avimukta, (the Lord). He who is of the highest order should recite it always, or once. By this he attains wisdom which is destructive of the ocean of saṃsāra. Therefore, having thus known Him, he attains liberation as the result.</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text gives the numbers 14, 23 more than once.</li>
+</ul>
+</section>
 </article>
 </main>
 </body>

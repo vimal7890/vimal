@@ -218,14 +218,16 @@ def brass(name):
     worn = n.ramp(n.math('MULTIPLY', d, 100), .02, .5, (.30, .24, .17, 1), (1, 1, 1, 1)); c = n.mix(1.0, c, worn, 'MULTIPLY'); c = n.mix(line, c, (.10, .055, .02, 1))
     n.l(c, n.b.inputs['Base Color']); n.b.inputs['Metallic'].default_value = 1.0; n.l(n.math('ADD', n.math('MULTIPLY', n.noise(n.coords((6, 6, 900)), 1.0, 3), .08), .27), n.b.inputs['Roughness']); return n.m
 BR = brass('brass'); PLATES = []
-def dome(name, x, z, y, m):  # the face of a plate, a little proud in the middle, so that it catches the light in a band
-    NX, NZ = 48, 14; vs = [(x - PW / 2 + PW * i / NX, y - .0011 * (1 - (2 * j / NZ - 1) ** 2) * min(1, 9 * min(i, NX - i) / NX) - .0002, z - PH / 2 + PH * j / NZ) for j in range(NZ + 1) for i in range(NX + 1)]
+def dome(name, x, z, y, m, w):  # the face of a plate, a little proud in the middle, so that it catches the light in a band
+    NX, NZ = 48, 14; vs = [(x - w / 2 + w * i / NX, y - .0011 * (1 - (2 * j / NZ - 1) ** 2) * min(1, 9 * min(i, NX - i) / NX) - .0002, z - PH / 2 + PH * j / NZ) for j in range(NZ + 1) for i in range(NX + 1)]
     o = mesh(name, vs, [(j * (NX + 1) + i, j * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i) for j in range(NZ) for i in range(NX)], m)
     for f in o.data.polygons: f.use_smooth = True
 for g, x, z, span in plates:
-    pz = z - T / 2; PLATES.append((g, x, pz, PW)); box(f'plate-{g}-{pz:.2f}', (x - PW / 2, -.0165, pz - PH / 2), (x + PW / 2, -.008, pz + PH / 2), BR, .0012); dome(f'face-{g}-{pz:.2f}', x, pz, -.0165, BR)
+    # two on one shelf are as narrow as it takes to stand apart, and none runs into the side of the case
+    w = min([PW] + [abs(x - o[1]) - .02 for o in plates if o[2] == z and o[0] != g]); m = W / 2 - .012 - w / 2; x = max(-m, min(m, x))
+    pz = z - T / 2; PLATES.append((g, x, pz, w)); box(f'plate-{g}-{pz:.2f}', (x - w / 2, -.0165, pz - PH / 2), (x + w / 2, -.008, pz + PH / 2), BR, .0012); dome(f'face-{g}-{pz:.2f}', x, pz, -.0165, BR, w)
     for sx in (-1, 1):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=.0026, location=(x + sx * (PW / 2 - .0095), -.0172, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.0026, location=(x + sx * (w / 2 - .0095), -.0172, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
 def pothi(x, z, L_, h):  # a palm-leaf manuscript between its boards, tied with cord
     n = N('leaf'); q = n.noise(n.coords((3, 3, 1500)), 1.0, 3); c = n.mix(n.ramp(q, .3, .7), (.20, .11, .045, 1), (.40, .25, .11, 1)); n.l(c, n.b.inputs['Base Color']); n.b.inputs['Roughness'].default_value = .8
     bp = n.add('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .0008; n.l(q, bp.inputs['Height']); n.l(bp.outputs[0], n.b.inputs['Normal'])
@@ -305,7 +307,7 @@ def flat(x0, x1, za, zb, y): a = proj(S, cam, Vector((x0, y, zb))); b_ = proj(S,
 info['flame'] = flat(at['lamp'][0], at['lamp'][0], at['lamp'][1] + (.13 if layout != 'phone' else .066), at['lamp'][1] + .13, .098)[:2]
 info['plates'] = [[g] + flat(x - pw / 2, x + pw / 2, pz - PH / 2, pz + PH / 2, -.0165) for g, x, pz, pw in PLATES]
 info['under'] = [1 - proj(S, cam, Vector((0, -.012, a))).y for a, b_ in shelves][::-1]  # the under side of each shelf, from the top: where the picture may be cut
-if 'scene' in whats: json.dump(info, open(R + f'out/{layout}.json', 'w')); 
+if 'scene' in whats or 'places' in whats: json.dump(info, open(R + f'out/{layout}.json', 'w'))
 if 'scene' in whats: render(R + f'out/{layout}.png')
 for w_ in whats:
     if w_.startswith('crop:'):

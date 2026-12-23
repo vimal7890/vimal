@@ -1,81 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 1.5 · Indic Library</title>
+<title>Arthaśāstra 1.5: (1.5) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 1, chapter 5: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: tasmād daṇḍamūlās tisro vidyāḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 1, chapter 5: (1.5). 17 sūtras in Sanskrit and transliteration, with an English translation. “Hence the (first) three sciences (out of the four) are dependent for their well-being on the science of…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/1-5">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 1.5 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 1, chapter 5: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: tasmād daṇḍamūlās tisro vidyāḥ.">
+<meta property="og:title" content="Arthaśāstra 1.5: (1.5) · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 1, chapter 5: (1.5). 17 sūtras in Sanskrit and transliteration, with an English translation. “Hence the (first) three sciences (out of the four) are dependent for their well-being on the science of…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/1-5">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-4.html">
+<link rel="next" href="1-6.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">1.5</span> <span class="ref-sa" lang="sa">१.५</span></h1>
-<p class="ch-sub">Book 1, chapter 5: 17 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="1.5">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १, अध्यायः ५</p>
+<p class="over">Book 1, chapter 5</p>
+<h1>(1.5)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">1.5.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्माद्दण्डमूलास्तिस्रो विद्याः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmād daṇḍamūlās tisro vidyāḥ ||</p></div><div class="bv-en" data-show="en"><p>Hence the (first) three sciences (out of the four) are dependent for their well-being on the science of government.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">1.5.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विनयमूलो दण्डः प्राणभृतां योगक्षेमावहः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vinayamūlo daṇḍaḥ prāṇabhṛtāṃ yogakṣemāvahaḥ ||</p></div><div class="bv-en" data-show="en"><p>Daṇḍa, punishment, which alone can procure safety and security of life is, in its turn, dependent on discipline (vinaya).</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">1.5.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृतकः स्वाभाविकश्च विनयः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛtakaḥ svābhāvikaś ca vinayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Discipline is of two kinds: artificial and natural;</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">1.5.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रिया हि द्रव्यं विनयति नाद्रव्यम् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kriyā hi dravyaṃ vinayati nādravyam ||</p></div><div class="bv-en" data-show="en"><p>for instruction (kriyā) can render only a docile being conformable to the rules of discipline, and not an undocile being (adravyam).</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">1.5.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुश्रूषा श्रवणग्रहणधारणविज्ञानोहापोहतत्त्वाभिनिविष्टबुद्धिं विद्या विनयति नेतरम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śuśrūṣā śravaṇagrahaṇadhāraṇavijñānohāpohatattvābhiniviṣṭabuddhiṃ vidyā vinayati netaram ||</p></div><div class="bv-en" data-show="en"><p>The study of sciences can tame only those who are possessed of such mental faculties as obedience, hearing, grasping, retentive memory, discrimination, inference, and deliberation, but not others devoid of such faculties.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">1.5.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विद्यानां तु यथास्वमाचार्यप्रामाण्याद्विनयो नियमश्च ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidyānāṃ tu yathāsvam ācāryaprāmāṇyād vinayo niyamaś ca ||</p></div><div class="bv-en" data-show="en"><p>Sciences shall be studied and their precepts strictly observed under the authority of specialist teachers.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">1.5.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वृत्तचौलकर्मा लिपिं संख्यानं चोपयुञ्जीत ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vṛttacaulakarmā lipiṃ saṃkhyānaṃ copayuñjīta ||</p></div><div class="bv-en" data-show="en"><p>Having undergone the ceremony of tonsure, the student shall learn the alphabet (lipi) and arithmetic.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">1.5.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वृत्तोपनयनस्त्रयीमान्वीक्षिकीं च शिष्टेभ्यो वार्त्तामध्यक्षेभ्यो दण्डनीतिं वक्तृप्रयोक्तृभ्यः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vṛttopanayanas trayīm ānvīkṣikīṃ ca śiṣṭebhyo vārttām adhyakṣebhyo daṇḍanītiṃ vaktṛprayoktṛbhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>After investiture with sacred thread, he shall study the triple Vedas, the science of Ānvīkṣakī under teachers of acknowledged authority (śiṣṭa), the science of Vārttā under government superintendents, and the science of Daṇḍanīti under theoretical and practical politicians (vaktṛprayoktṛbhyaḥ).</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">1.5.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मचर्यं च षोडशाद्वर्षात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmacaryaṃ ca ṣoḍaśād varṣāt ||</p></div><div class="bv-en" data-show="en"><p>He (the prince) shall observe celibacy till he becomes sixteen years old.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">1.5.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतो गोदानं दारकर्म चास्य ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ato godānaṃ dārakarma cāsya ||</p></div><div class="bv-en" data-show="en"><p>Then he shall observe the ceremony of tonsure (godāna) and marry.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">1.5.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यश्च विद्यावृद्धसम्योगो विनयवृद्ध्यर्थम्, तन्मूलत्वाद्विनयस्य ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaś ca vidyāvṛddhasamyogo vinayavṛddhyartham, tanmūlatvād vinayasya ||</p></div><div class="bv-en" data-show="en"><p>In view of maintaining efficient discipline, he shall ever and invariably keep company with aged professors of sciences in whom alone discipline has its firm root.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">1.5.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वमहर्भागं हस्त्यश्वरथप्रहरणविद्यासु विनयं गच्छेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrvam aharbhāgaṃ hastyaśvarathapraharaṇavidyāsu vinayaṃ gacchet ||</p></div><div class="bv-en" data-show="en"><p>He shall spend the forenoon in receiving lessons in military arts concerning elephants, horses, chariots, and weapons,</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">1.5.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पश्चिममितिहासश्रवणे ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paścimam itihāsaśravaṇe ||</p></div><div class="bv-en" data-show="en"><p>and the afternoon in hearing the Itihāsa.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">1.5.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुराणमितिवृत्तमाख्यायिकोदाहरणं धर्मशास्त्रमर्थशास्त्रं चेतीतिहासः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">purāṇam itivṛttam ākhyāyikodāharaṇaṃ dharmaśāstram arthaśāstraṃ cetītihāsaḥ ||</p></div><div class="bv-en" data-show="en"><p>Purana, Itivṛtta (history), Ākhyāyikā (tales), Udāharaṇa (illustrative stories), Dharmaśāstra, and Arthaśāstra are (known by the name) Itihāsa.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">1.5.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेषमहोरात्रभागमपूर्वग्रहणं गृहीतपरिचयं च कुर्यात्, अगृहीतानामाभीक्ष्ण्यश्रवणं च ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śeṣam ahorātrabhāgam apūrvagrahaṇaṃ gṛhītaparicayaṃ ca kuryāt, agṛhītānām ābhīkṣṇyaśravaṇaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>During the rest of the day and night, he shall not only receive new lessons and revise old lessons, but also hear over and again what has not been clearly understood.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">1.5.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रुताद्द्हि प्रज्ञोपजायते प्रज्ञाया योगो योगादात्मवत्तेति विद्यानां सामर्थ्यम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrutādd hi prajñopajāyate prajñāyā yogo yogād ātmavatteti vidyānāṃ sāmarthyam ||</p></div><div class="bv-en" data-show="en"><p>For from hearing (sūtra) ensues knowledge; from knowledge steady application (yoga) is possible; and from application self-possession (ātmavattā) is possible. This is what is meant by efficiency of learning (vidyāsāmarthyam).</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">1.5.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विद्याविनीतो राजा हि प्रजानां विनये रतः ।<br>अनन्यां पृथिवीं भुङ्क्ते सर्वभूतहिते रतः ।<br>ए ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidyāvinīto rājā hi prajānāṃ vinaye rataḥ |<br>ananyāṃ pṛthivīṃ bhuṅkte sarvabhūtahite rataḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>The king who is well educated and disciplined in sciences, devoted to good Government of his subjects, and bent on doing good to all people will enjoy the earth unopposed.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्माद्दण्डमूलास्तिस्रो विद्याः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmād daṇḍamūlās tisro vidyāḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-4.html">← 1.4</a><a class="next" rel="next" href="1-6.html">1.6 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Hence the (first) three sciences (out of the four) are dependent for their well-being on the science of government.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विनयमूलो दण्डः प्राणभृतां योगक्षेमावहः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vinayamūlo daṇḍaḥ prāṇabhṛtāṃ yogakṣemāvahaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Daṇḍa, punishment, which alone can procure safety and security of life is, in its turn, dependent on discipline (vinaya).</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृतकः स्वाभाविकश्च विनयः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛtakaḥ svābhāvikaś ca vinayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Discipline is of two kinds: artificial and natural;</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रिया हि द्रव्यं विनयति नाद्रव्यम् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kriyā hi dravyaṃ vinayati nādravyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for instruction (kriyā) can render only a docile being conformable to the rules of discipline, and not an undocile being (adravyam).</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुश्रूषा श्रवणग्रहणधारणविज्ञानोहापोहतत्त्वाभिनिविष्टबुद्धिं विद्या विनयति नेतरम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śuśrūṣā śravaṇagrahaṇadhāraṇavijñānohāpohatattvābhiniviṣṭabuddhiṃ vidyā vinayati netaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The study of sciences can tame only those who are possessed of such mental faculties as obedience, hearing, grasping, retentive memory, discrimination, inference, and deliberation, but not others devoid of such faculties.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विद्यानां तु यथास्वमाचार्यप्रामाण्याद्विनयो नियमश्च ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidyānāṃ tu yathāsvam ācāryaprāmāṇyād vinayo niyamaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sciences shall be studied and their precepts strictly observed under the authority of specialist teachers.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वृत्तचौलकर्मा लिपिं संख्यानं चोपयुञ्जीत ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vṛttacaulakarmā lipiṃ saṃkhyānaṃ copayuñjīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having undergone the ceremony of tonsure, the student shall learn the alphabet (lipi) and arithmetic.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वृत्तोपनयनस्त्रयीमान्वीक्षिकीं च शिष्टेभ्यो वार्त्तामध्यक्षेभ्यो दण्डनीतिं वक्तृप्रयोक्तृभ्यः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vṛttopanayanas trayīm ānvīkṣikīṃ ca śiṣṭebhyo vārttām adhyakṣebhyo daṇḍanītiṃ vaktṛprayoktṛbhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After investiture with sacred thread, he shall study the triple Vedas, the science of Ānvīkṣakī under teachers of acknowledged authority (śiṣṭa), the science of Vārttā under government superintendents, and the science of Daṇḍanīti under theoretical and practical politicians (vaktṛprayoktṛbhyaḥ).</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मचर्यं च षोडशाद्वर्षात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmacaryaṃ ca ṣoḍaśād varṣāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He (the prince) shall observe celibacy till he becomes sixteen years old.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतो गोदानं दारकर्म चास्य ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ato godānaṃ dārakarma cāsya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then he shall observe the ceremony of tonsure (godāna) and marry.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यश्च विद्यावृद्धसम्योगो विनयवृद्ध्यर्थम्, तन्मूलत्वाद्विनयस्य ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaś ca vidyāvṛddhasamyogo vinayavṛddhyartham, tanmūlatvād vinayasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In view of maintaining efficient discipline, he shall ever and invariably keep company with aged professors of sciences in whom alone discipline has its firm root.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वमहर्भागं हस्त्यश्वरथप्रहरणविद्यासु विनयं गच्छेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrvam aharbhāgaṃ hastyaśvarathapraharaṇavidyāsu vinayaṃ gacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall spend the forenoon in receiving lessons in military arts concerning elephants, horses, chariots, and weapons,</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पश्चिममितिहासश्रवणे ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paścimam itihāsaśravaṇe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and the afternoon in hearing the Itihāsa.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुराणमितिवृत्तमाख्यायिकोदाहरणं धर्मशास्त्रमर्थशास्त्रं चेतीतिहासः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">purāṇam itivṛttam ākhyāyikodāharaṇaṃ dharmaśāstram arthaśāstraṃ cetītihāsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Purana, Itivṛtta (history), Ākhyāyikā (tales), Udāharaṇa (illustrative stories), Dharmaśāstra, and Arthaśāstra are (known by the name) Itihāsa.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेषमहोरात्रभागमपूर्वग्रहणं गृहीतपरिचयं च कुर्यात्, अगृहीतानामाभीक्ष्ण्यश्रवणं च ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śeṣam ahorātrabhāgam apūrvagrahaṇaṃ gṛhītaparicayaṃ ca kuryāt, agṛhītānām ābhīkṣṇyaśravaṇaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>During the rest of the day and night, he shall not only receive new lessons and revise old lessons, but also hear over and again what has not been clearly understood.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रुताद्द्हि प्रज्ञोपजायते प्रज्ञाया योगो योगादात्मवत्तेति विद्यानां सामर्थ्यम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrutādd hi prajñopajāyate prajñāyā yogo yogād ātmavatteti vidyānāṃ sāmarthyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For from hearing (sūtra) ensues knowledge; from knowledge steady application (yoga) is possible; and from application self-possession (ātmavattā) is possible. This is what is meant by efficiency of learning (vidyāsāmarthyam).</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विद्याविनीतो राजा हि प्रजानां विनये रतः ।<br>अनन्यां पृथिवीं भुङ्क्ते सर्वभूतहिते रतः ।<br>ए ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidyāvinīto rājā hi prajānāṃ vinaye rataḥ |<br>ananyāṃ pṛthivīṃ bhuṅkte sarvabhūtahite rataḥ |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king who is well educated and disciplined in sciences, devoted to good Government of his subjects, and bent on doing good to all people will enjoy the earth unopposed.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-4.html"><span>Before</span> (1.4)</a>
+<a rel="next" href="1-6.html"><span>After</span> (1.6)</a>
+</nav>
 </article>
 </main>
 </body>

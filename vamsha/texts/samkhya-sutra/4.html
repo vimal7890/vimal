@@ -1,96 +1,321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#31505a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sāṃkhya Sūtra 4 · Indic Library</title>
+<title>Sāṃkhya Sūtra 4: Lessons from the king’s son and other tales · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sāṃkhya Sūtra, Adhyāya 4: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: rājaputravat tatvopadeśāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sāṃkhya Sūtra, chapter 4: Lessons from the king’s son and other tales. 32 sūtras in Sanskrit and transliteration, with an English translation. “As in the case of the king’s son, from instruction as to the truth [comes discrimination between Soul and…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/samkhya-sutra/4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sāṃkhya Sūtra 4 · Indic Library">
-<meta property="og:description" content="Sāṃkhya Sūtra, Adhyāya 4: 32 sūtras in Sanskrit and transliteration, with an English translation. It begins: rājaputravat tatvopadeśāt.">
+<meta property="og:title" content="Sāṃkhya Sūtra 4: Lessons from the king’s son and other tales · Indic Library">
+<meta property="og:description" content="Sāṃkhya Sūtra, chapter 4: Lessons from the king’s son and other tales. 32 sūtras in Sanskrit and transliteration, with an English translation. “As in the case of the king’s son, from instruction as to the truth [comes discrimination between Soul and…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/samkhya-sutra/4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3.html">
+<link rel="next" href="5.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sāṃkhya Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sāṃkhya Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sāṃkhya Sūtra <span class="ref">4</span> <span class="ref-sa" lang="sa">४</span></h1>
-<p class="ch-sub">Adhyāya 4: 32 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sāṃkhya Sūtra" data-sa="सांख्यसूत्रम्" data-ref="4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ४</p>
+<p class="over">Chapter 4</p>
+<h1>Lessons from the king’s son and other tales</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-samkhya-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-samkhya-sutra">James R. Ballantyne, 1885</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजपुत्रवत्तत्वोपदेशात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājaputravat tatvopadeśāt ||</p></div><div class="bv-en" data-show="en"><p>As in the case of the king’s son, from instruction as to the truth [comes discrimination between Soul and Nature].</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पिशाचवदन्यार्थोपदेशेऽपि ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">piśācavadanyārthopadeśe 'pi ||</p></div><div class="bv-en" data-show="en"><p>As in the case of the goblin, even when the instruction was for the sake of another, [the chance hearer may be benefited].</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आवृत्तिरसकृदुपदेशात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āvṛttirasakṛdupadeśāt ||</p></div><div class="bv-en" data-show="en"><p>Repetition [is to be made], if not, from once instructing, [the end be gained].</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">4.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितापुत्रवदुभयोर्दृष्टत्वात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitāputravadubhayordṛṣṭatvāt ||</p></div><div class="bv-en" data-show="en"><p>As in the case of father and son; since both are seen; [the one, to die, and the other, to be born].</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">4.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्येनवत्सुखदुःखी त्याग वियोगाभ्यां ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śyenavat sukhaduḥkhī tyāga viyogābhyāṃ ||</p></div><div class="bv-en" data-show="en"><p>One experiences pleasure or pain [alternatively], from [voluntary] abandonment or [forcible] separation; as in the case of a hawk.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहिनिर्ल्वयिनीवत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ahinirlvayinīvat ||</p></div><div class="bv-en" data-show="en"><p>As in the case of a snake and its skin.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">छिन्नहस्तवद्वा ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">chinnahastavadvā ||</p></div><div class="bv-en" data-show="en"><p>Or as an amputated hand.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असाधनानुचिन्तनं बन्धाय भरतवत् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asādhanānucintanaṃ bandhāya bharatavat ||</p></div><div class="bv-en" data-show="en"><p>What is not a means [of liberation is] not to be thought about, [as this conduces only] to bondage; as in the case of Bharata.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहुभिर्योगे विरोधः रागादिभिः कुमारी कङ्कण (शङ्ख) वत् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahubhiryoge virodhaḥ rāgādibhiḥ kumārī kaṅkaṇa (śaṅkha) vat ||</p></div><div class="bv-en" data-show="en"><p>From [association with] many there is obstruction to concentration, through passion, &amp;c.; as in the case of a girl’s shells.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वाभ्यामपि तथैव ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvābhyāmapi tathaiva ||</p></div><div class="bv-en" data-show="en"><p>Just so, from [the company of] two, also.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">4.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निराशः सुखी पिङ्गलावत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirāśaḥ sukhī piṅgalāvat ||</p></div><div class="bv-en" data-show="en"><p>He who is without hope is happy.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">4.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">(ज्ञाननिष्पत्त्यङ्ग मनोधर्मोः) ।<br>अनारम्भेऽपि परगृहे सुखी सर्पवत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">(jñānaniṣpattyaṅga manodharmoḥ) |<br>anārambhe 'pi paragṛhe sukhī sarpavat ||</p></div><div class="bv-en" data-show="en"><p>[One may be happy,] even without exertion; like a serpent happy in another’s house.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">4.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहुशास्त्र गुरूपासनेऽपि सारादानं षट्पदवत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahuśāstra gurūpāsane 'pi sārādānaṃ ṣaṭpadavat ||</p></div><div class="bv-en" data-show="en"><p>Though he devote himself to many Institutes and teachers, a taking of the essence [is to be made]; as is the case with the bee.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">4.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इषुकारवन्नैकचित्तस्य समाधिहानिः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iṣukāravannaikacittasya samādhihāniḥ ||</p></div><div class="bv-en" data-show="en"><p>The Meditation is not interrupted of him whose mind is intent on one object; like the maker of arrows.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">4.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृतनियमलङ्घनादानर्थक्यं लोकवत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛtaniyamalaṅghanādānarthakyaṃ lokavat ||</p></div><div class="bv-en" data-show="en"><p>Through transgression of the enjoined rules there is failure in the aim; as in the world.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्विस्मरणेऽपि भेकीवत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadvismaraṇe 'pi bhekīvat ||</p></div><div class="bv-en" data-show="en"><p>Moreover, if they be forgotten; as in the case of the female frog.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नोपदेशश्रवणेऽपि कृतकृत्यता परामर्शादृते विरोचनवत् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nopadeśaśravaṇe 'pi kṛtakṛtyatā parāmarśādṛte virocanavat ||</p></div><div class="bv-en" data-show="en"><p>Not even though instruction be heard is the end gained, without reflexion; as in the case of Virocana.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">4.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृष्टस्तयोरिन्द्रस्य ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭastayorindrasya ||</p></div><div class="bv-en" data-show="en"><p>Of those two, it [reflexion,] was seen in the case of Indra [only].</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">4.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रणतिब्रह्मचर्योपसर्पणानि कृत्वा सिद्धिः बहुकालात्तद्वत् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">praṇatibrahmacaryopasarpaṇāni kṛtvā siddhiḥ bahukālāt tadvat ||</p></div><div class="bv-en" data-show="en"><p>Having performed reverence, the duties of a student, and attendance, one has success after a long time; as in his case.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">4.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न कालनियमो वामदेववत् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na kālaniyamo vāmadevavat ||</p></div><div class="bv-en" data-show="en"><p>There is no determination of the time; as in the case of Vāmadeva.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">4.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अध्यस्तरूपोपासनात्पारम्पर्येण यज्ञोपासकानामिव ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhyastarūpopāsanāt pāramparyeṇa yajñopāsakānāmiva ||</p></div><div class="bv-en" data-show="en"><p>Through devotion to something under a superinduced form, [attainment to, or approach towards, knowledge takes place] by degrees; as in the case of those who devote themselves to sacrifices.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">4.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इतरलाभेऽप्यावृत्तिः पञ्चाग्नियोगतो जन्मश्रुतेः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">itaralābhe 'pyāvṛttiḥ pañcāgniyogato janmaśruteḥ ||</p></div><div class="bv-en" data-show="en"><p>Moreover, after the attainment of what [like the world of Brahmā,] is other [than the state of emancipated soul], there is return [to mundane existence]; because it is written [in the 5th Prapāṭhaka of the Chāndogya Upaniṣad]: ‘From conjunction with the five fires there is birth,’ &amp;c.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">4.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विरक्तस्य हेयहानमुपादेयोपादानं हंसक्षीरवत् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viraktasya heyahānamupādeyopādānaṃ haṃsakṣīravat ||</p></div><div class="bv-en" data-show="en"><p>By him who is free from passion what is to be left is left, and what is to be taken is taken; as in the case of the swan and the milk.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">4.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लब्धातिशययोगाद्वा तद्वत् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">labdhātiśayayogādvā tadvat ||</p></div><div class="bv-en" data-show="en"><p>Or through association with one who has obtained excellence; as in the case thereof.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">4.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न कामचारित्वं रागोपहते शुकवत् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na kāmacāritvaṃ rāgopahate śukavat ||</p></div><div class="bv-en" data-show="en"><p>Not of his own accord should he go near one who is infected with desire; like the parrot.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">4.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुणयोगात्बद्धः शुकवत् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">guṇayogāt baddhaḥ śukavat ||</p></div><div class="bv-en" data-show="en"><p>[Else he may become] bound, by conjunction with the cords; as in the case of the parrot.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">4.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न भोगाद्रागशान्तिः मुनिवत् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na bhogādrāgaśāntiḥ munivat ||</p></div><div class="bv-en" data-show="en"><p>Not by enjoyment is desire appeased; as in the case of the saint.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">4.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दोषदर्शनादुभयोः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">doṣadarśanādubhayoḥ ||</p></div><div class="bv-en" data-show="en"><p>From seeing the fault of both.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">4.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मलिनचेतस्युपदेश बीजप्ररोहोऽजवत् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na malinacetasyupadeśa bījapraroho 'javat ||</p></div><div class="bv-en" data-show="en"><p>Not in the case of him whose mind is disturbed does the seed of instruction sprout; as in the case of Aja.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">4.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभासमात्रमपि मलिनदर्पणवत् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhāsamātramapi malinadarpaṇavat ||</p></div><div class="bv-en" data-show="en"><p>Not even a mere semblance [of this true knowledge arises in him whose mind is disturbed]; as in the case of a foul mirror.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">4.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न तज्जस्यापि तद्रपता पङ्कजवत् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tajjasyāpi tadrapatā paṅkajavat ||</p></div><div class="bv-en" data-show="en"><p>Nor, even though sprung therefrom, is that [knowledge, necessarily,] in accordance therewith; like the lotus.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">4.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न भूतियोगेऽपि कृतकृत्यता उपास्यसिद्धिवतुपास्यसिद्धिवत् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na bhūtiyoge 'pi kṛtakṛtyatā upāsyasiddhivat upāsyasiddhivat ||</p></div><div class="bv-en" data-show="en"><p>Not even on the attainment of glorification has that been done which was to be done; as is the case with the perfection of the objects worshipped, as is the case with the perfection of the objects worshipped.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजपुत्रवत्तत्वोपदेशात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājaputravat tatvopadeśāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3.html">← 3</a><a class="next" rel="next" href="5.html">5 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kapila-sAMkhyasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-samkhya-sutra">About this text</a>.</p>
-<p class="lic">English by James R. Ballantyne, from <a href="https://archive.org/details/snkhyaaphorism00kapiiala">The Sānkhya Aphorisms of Kapila (third edition, London: Trübner, 1885)</a>; in the public domain. <a href="../../attributions.html#text-samkhya-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>As in the case of the king’s son, from instruction as to the truth [comes discrimination between Soul and Nature].</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पिशाचवदन्यार्थोपदेशेऽपि ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">piśācavadanyārthopadeśe ’pi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As in the case of the goblin, even when the instruction was for the sake of another, [the chance hearer may be benefited].</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आवृत्तिरसकृदुपदेशात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āvṛttirasakṛdupadeśāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Repetition [is to be made], if not, from once instructing, [the end be gained].</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितापुत्रवदुभयोर्दृष्टत्वात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitāputravadubhayordṛṣṭatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As in the case of father and son; since both are seen; [the one, to die, and the other, to be born].</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्येनवत्सुखदुःखी त्याग वियोगाभ्यां ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śyenavat sukhaduḥkhī tyāga viyogābhyāṃ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One experiences pleasure or pain [alternatively], from [voluntary] abandonment or [forcible] separation; as in the case of a hawk.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहिनिर्ल्वयिनीवत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ahinirlvayinīvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As in the case of a snake and its skin.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">छिन्नहस्तवद्वा ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">chinnahastavadvā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or as an amputated hand.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असाधनानुचिन्तनं बन्धाय भरतवत् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asādhanānucintanaṃ bandhāya bharatavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>What is not a means [of liberation is] not to be thought about, [as this conduces only] to bondage; as in the case of Bharata.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहुभिर्योगे विरोधः रागादिभिः कुमारी कङ्कण (शङ्ख) वत् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahubhiryoge virodhaḥ rāgādibhiḥ kumārī kaṅkaṇa (śaṅkha) vat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From [association with] many there is obstruction to concentration, through passion, &amp;c.; as in the case of a girl’s shells.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वाभ्यामपि तथैव ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvābhyāmapi tathaiva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Just so, from [the company of] two, also.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निराशः सुखी पिङ्गलावत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirāśaḥ sukhī piṅgalāvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who is without hope is happy.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">(ज्ञाननिष्पत्त्यङ्ग मनोधर्मोः) ।<br>अनारम्भेऽपि परगृहे सुखी सर्पवत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">(jñānaniṣpattyaṅga manodharmoḥ) |<br>anārambhe ’pi paragṛhe sukhī sarpavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>[One may be happy,] even without exertion; like a serpent happy in another’s house.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहुशास्त्र गुरूपासनेऽपि सारादानं षट्पदवत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahuśāstra gurūpāsane ’pi sārādānaṃ ṣaṭpadavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though he devote himself to many Institutes and teachers, a taking of the essence [is to be made]; as is the case with the bee.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इषुकारवन्नैकचित्तस्य समाधिहानिः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iṣukāravannaikacittasya samādhihāniḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Meditation is not interrupted of him whose mind is intent on one object; like the maker of arrows.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृतनियमलङ्घनादानर्थक्यं लोकवत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛtaniyamalaṅghanādānarthakyaṃ lokavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Through transgression of the enjoined rules there is failure in the aim; as in the world.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्विस्मरणेऽपि भेकीवत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadvismaraṇe ’pi bhekīvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, if they be forgotten; as in the case of the female frog.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नोपदेशश्रवणेऽपि कृतकृत्यता परामर्शादृते विरोचनवत् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nopadeśaśravaṇe ’pi kṛtakṛtyatā parāmarśādṛte virocanavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not even though instruction be heard is the end gained, without reflexion; as in the case of Virocana.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृष्टस्तयोरिन्द्रस्य ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭastayorindrasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of those two, it [reflexion,] was seen in the case of Indra [only].</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रणतिब्रह्मचर्योपसर्पणानि कृत्वा सिद्धिः बहुकालात्तद्वत् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">praṇatibrahmacaryopasarpaṇāni kṛtvā siddhiḥ bahukālāt tadvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having performed reverence, the duties of a student, and attendance, one has success after a long time; as in his case.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न कालनियमो वामदेववत् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na kālaniyamo vāmadevavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no determination of the time; as in the case of Vāmadeva.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अध्यस्तरूपोपासनात्पारम्पर्येण यज्ञोपासकानामिव ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhyastarūpopāsanāt pāramparyeṇa yajñopāsakānāmiva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Through devotion to something under a superinduced form, [attainment to, or approach towards, knowledge takes place] by degrees; as in the case of those who devote themselves to sacrifices.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इतरलाभेऽप्यावृत्तिः पञ्चाग्नियोगतो जन्मश्रुतेः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">itaralābhe ’pyāvṛttiḥ pañcāgniyogato janmaśruteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover, after the attainment of what [like the world of Brahmā,] is other [than the state of emancipated soul], there is return [to mundane existence]; because it is written [in the 5th Prapāṭhaka of the Chāndogya Upaniṣad]: ‘From conjunction with the five fires there is birth,’ &amp;c.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विरक्तस्य हेयहानमुपादेयोपादानं हंसक्षीरवत् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viraktasya heyahānamupādeyopādānaṃ haṃsakṣīravat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By him who is free from passion what is to be left is left, and what is to be taken is taken; as in the case of the swan and the milk.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लब्धातिशययोगाद्वा तद्वत् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">labdhātiśayayogādvā tadvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or through association with one who has obtained excellence; as in the case thereof.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न कामचारित्वं रागोपहते शुकवत् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na kāmacāritvaṃ rāgopahate śukavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not of his own accord should he go near one who is infected with desire; like the parrot.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुणयोगात्बद्धः शुकवत् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">guṇayogāt baddhaḥ śukavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>[Else he may become] bound, by conjunction with the cords; as in the case of the parrot.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न भोगाद्रागशान्तिः मुनिवत् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na bhogādrāgaśāntiḥ munivat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not by enjoyment is desire appeased; as in the case of the saint.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दोषदर्शनादुभयोः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">doṣadarśanādubhayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From seeing the fault of both.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मलिनचेतस्युपदेश बीजप्ररोहोऽजवत् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na malinacetasyupadeśa bījapraroho ’javat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not in the case of him whose mind is disturbed does the seed of instruction sprout; as in the case of Aja.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभासमात्रमपि मलिनदर्पणवत् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhāsamātramapi malinadarpaṇavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not even a mere semblance [of this true knowledge arises in him whose mind is disturbed]; as in the case of a foul mirror.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न तज्जस्यापि तद्रपता पङ्कजवत् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tajjasyāpi tadrapatā paṅkajavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor, even though sprung therefrom, is that [knowledge, necessarily,] in accordance therewith; like the lotus.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न भूतियोगेऽपि कृतकृत्यता उपास्यसिद्धिवतुपास्यसिद्धिवत् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na bhūtiyoge ’pi kṛtakṛtyatā upāsyasiddhivat upāsyasiddhivat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not even on the attainment of glorification has that been done which was to be done; as is the case with the perfection of the objects worshipped, as is the case with the perfection of the objects worshipped.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3.html"><span>Before</span> The subtle body and the way to release</a>
+<a rel="next" href="5.html"><span>After</span> Arguments against a creator and rival schools</a>
+</nav>
 </article>
 </main>
 </body>

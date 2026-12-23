@@ -17,7 +17,7 @@
     var LOOK = ['font-style', 'font-weight', 'font-size', 'font-family', 'font-variant-ligatures', 'font-variant-caps', 'font-variant-numeric', 'font-feature-settings', 'letter-spacing', 'text-transform', 'color', 'text-decoration-line', 'text-decoration-color', 'text-decoration-thickness', 'text-underline-offset', 'opacity'];
 
     /** The page as plain data: { w, h, looks, words: [text, look, lang, x, y, w, h], boxes }. */
-    function picture(pg, extra) {
+    function picture(pg) {
         var home = pg.getBoundingClientRect(), pic = { w: home.width, h: home.height, looks: [], words: [], boxes: [] };
         var looks = new Map(), grounds = new Map(), range = document.createRange();
         [].forEach.call(pg.children, function (part) {
@@ -29,7 +29,6 @@
                 [].forEach.call(text.children, function (el) { if (seen(el.getBoundingClientRect(), frame)) read(el, frame); });
             });
         });
-        if (extra && extra.getClientRects().length) read(extra, extra.getBoundingClientRect());
         return pic;
 
         function look(el) {
@@ -65,8 +64,8 @@
             if (el.tagName === 'IMG') return el.complete && el.naturalWidth ? 'background:url("' + el.currentSrc + '") 0 0/100% 100%;box-shadow:' + getComputedStyle(el).boxShadow : '';
             var kind = el.tagName + '.' + el.className;
             if (!grounds.has(kind)) {
-                var s = getComputedStyle(el), bare = /^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor) && s.boxShadow === 'none' && (s.borderStyle === 'none' || !parseFloat(s.borderTopWidth) && !parseFloat(s.borderRightWidth) && !parseFloat(s.borderBottomWidth) && !parseFloat(s.borderLeftWidth));
-                grounds.set(kind, bare ? '' : 'background-color:' + s.backgroundColor + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
+                var s = getComputedStyle(el), bare = /^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor) && s.backgroundImage === 'none' && s.boxShadow === 'none' && (s.borderStyle === 'none' || !parseFloat(s.borderTopWidth) && !parseFloat(s.borderRightWidth) && !parseFloat(s.borderBottomWidth) && !parseFloat(s.borderLeftWidth));
+                grounds.set(kind, bare ? '' : 'background:' + s.backgroundColor + ' ' + s.backgroundImage.replace(/"/g, "'") + ' ' + s.backgroundPosition + '/' + s.backgroundSize + ' ' + s.backgroundRepeat + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
             }
             return grounds.get(kind);
         }
@@ -299,7 +298,7 @@
         };
     }
 
-    var pages = function (book, two) { return { l: two ? picture(book.querySelector('.pg-l')) : null, r: picture(book.querySelector('.pg-r'), book.parentNode.querySelector('.leaf')) }; };
+    var pages = function (book, two) { return { l: two ? picture(book.querySelector('.pg-l')) : null, r: picture(book.querySelector('.pg-r')) }; };
 
     /* ---- From one chapter's file to the next: the page left behind is carried over ------ */
 

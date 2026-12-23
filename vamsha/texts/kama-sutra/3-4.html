@@ -1,117 +1,517 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#7d2440">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kāma Sūtra 3.4 · Indic Library</title>
+<title>Kāma Sūtra 3.4: (3.4) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Kāma Sūtra, Adhikaraṇa 3, adhyāya 4: 56 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: darśiteṅgitākārāṃ kanyām upāyato 'bhiyuñjīta.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Kāma Sūtra, book 3, chapter 4: (3.4). 56 sūtras in Sanskrit and transliteration, with an English translation. “Now when the girl begins to show her love by outward signs and motions, as described in the last chapter, the…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/kama-sutra/3-4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kāma Sūtra 3.4 · Indic Library">
-<meta property="og:description" content="Kāma Sūtra, Adhikaraṇa 3, adhyāya 4: 56 sūtras in Sanskrit and transliteration, with an anvaya and an English translation. It begins: darśiteṅgitākārāṃ kanyām upāyato 'bhiyuñjīta.">
+<meta property="og:title" content="Kāma Sūtra 3.4: (3.4) · Indic Library">
+<meta property="og:description" content="Kāma Sūtra, book 3, chapter 4: (3.4). 56 sūtras in Sanskrit and transliteration, with an English translation. “Now when the girl begins to show her love by outward signs and motions, as described in the last chapter, the…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/kama-sutra/3-4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3-3.html">
+<link rel="next" href="3-5.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Kāma Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Kāma Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-anvaya" checked> Anvaya (word by word)</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-anvaya" checked> Anvaya, word by word</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Kāma Sūtra <span class="ref">3.4</span> <span class="ref-sa" lang="sa">३.४</span></h1>
-<p class="ch-sub">Adhikaraṇa 3, adhyāya 4: 56 sūtras.</p>
-<p class="ch-notes">GRETIL’s text gives the number 48 more than once.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Kāma Sūtra" data-sa="कामसूत्रम्" data-ref="3.4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ३, अध्यायः ४</p>
+<p class="over">Book 3, chapter 4</p>
+<h1>(3.4)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-kama-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-kama-sutra">Richard Burton and others, 1883</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">3.4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दर्शितेङ्गिताकारां कन्यामुपायतोऽभियुञ्जीत ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">darśiteṅgitākārāṃ kanyām upāyato 'bhiyuñjīta ||</p></div><div class="bv-en" data-show="en"><p>Now when the girl begins to show her love by outward signs and motions, as described in the last chapter, the lover should try to gain her over entirely by various ways and means, such as the following:—</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">3.4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्यूते क्रीडनकेषु च विवदमानः साकारमस्याः पाणिमवलम्बेत ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dyūte krīḍanakeṣu ca vivadamānaḥ sākāram asyāḥ pāṇim avalambeta ||</p></div><div class="bv-en" data-show="en"><p>When engaged with her in any game or sport he should intentionally hold her hand.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">3.4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथोक्तं च स्पृष्टकादिकमालिङ्गनविधिं विदध्यात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathoktaṃ ca spṛṣṭakādikam āliṅgana-vidhiṃ vidadhyāt ||</p></div><div class="bv-en" data-show="en"><p>He should practise upon her the various kinds of embraces, such as the touching embrace, and others already described in a preceeding chapter (Part II. Chapter 2).</p></div></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v4">3.4.4–5</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v4" data-n="3.4.4"><p class="sloka" lang="sa" data-show="sa">पत्त्रच्छेद्यक्रियायां च स्वाभिप्रायसूचकं मिथुनमस्या दर्शयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pattra-cchedya-kriyāyāṃ ca svābhiprāya-sūcakaṃ mithunam asyā darśayet ||</p></div><div class="bv-part" id="v5" data-n="3.4.5"><p class="sloka" lang="sa" data-show="sa">एवमन्यद्विरलशो दर्शयेत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam anyad viralaśo darśayet ||</p></div></div><div class="bv-en" data-show="en"><p>He should show her a pair of human beings cut out of the leaf of a tree, and such like things, at intervals.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">3.4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जलक्रीडायां तद्दूरतोऽप्सु निमग्नः समीपमस्या गत्वा स्पृष्ट्वा चैनां तत्रैवोन्मज्जयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jala-krīḍāyāṃ tad-dūrato 'psu nimagnaḥ samīpam asyā gatvā spṛṣṭvā caināṃ tatraivonmajjayet ||</p></div><div class="bv-en" data-show="en"><p>When engaged in water sports, he should dive at a distance from her, and come up close to her.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">3.4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नवपत्त्रिकादिषु च सविशेषभावनिवेदनम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">navapattrikādiṣu ca saviśeṣa-bhāva-nivedanam ||</p></div><div class="bv-en" data-show="en"><p>He should show an increased liking for the new foliage of trees and such like things.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">3.4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मदुःखस्यानिर्वेदेन कथनम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātma-duḥkhasyānirvedena kathanam ||</p></div><div class="bv-en" data-show="en"><p>He should describe to her the pangs he suffers on her account.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">3.4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वप्नस्य च भावयुक्तस्यान्यापदेशेन ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapnasya ca bhāva-yuktasyānyāpadeśena ||</p></div><div class="bv-en" data-show="en"><p>He should relate to her the beautiful dream that he has had with reference to other women.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">3.4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रेक्षणके स्वजनसमाजे वा समीपोपवेशनम् ।<br>तत्रान्यापदिष्टं स्पर्शनम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prekṣaṇake sva-jana-samāje vā samīpopaveśanam |<br>tatrānyāpadiṣṭaṃ sparśanam ||</p></div><div class="bv-en" data-show="en"><p>At parties and assemblies of his caste he should sit near her, and touch her under some pretence or other,</p></div></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v11">3.4.11–13</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v11" data-n="3.4.11"><p class="sloka" lang="sa" data-show="sa">अपाश्रयार्थं च चरणेन चरणस्य पीडनम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apāśrayārthaṃ ca caraṇena caraṇasya pīḍanam ||</p></div><div class="bv-part" id="v12" data-n="3.4.12"><p class="sloka" lang="sa" data-show="sa">ततः शनकैरेकैकामङ्गुलिमभिस्पृशेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ śanakair ekaikām aṅgulim abhispṛśet ||</p></div><div class="bv-part" id="v13" data-n="3.4.13"><p class="sloka" lang="sa" data-show="sa">पादाङुष्ठेन च नखाग्राणि घट्टयेत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pādāṅuṣṭhena ca nakhāgrāṇi ghaṭṭayet ||</p></div></div><div class="bv-en" data-show="en"><p>and having placed his foot upon her’s, he should slowly touch each of her toes, and press the ends of the nails;</p></div></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v14">3.4.14–15</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v14" data-n="3.4.14"><p class="sloka" lang="sa" data-show="sa">तत्र सिद्धः पदात्पदमधिकमाकाङ्क्षेत् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra siddhaḥ padāt padam adhikam ākāṅkṣet ||</p></div><div class="bv-part" id="v15" data-n="3.4.15"><p class="sloka" lang="sa" data-show="sa">क्षान्त्यर्थं च तदेवाभ्यसेत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣānty-arthaṃ ca tad evābhyaset ||</p></div></div><div class="bv-en" data-show="en"><p>if successful in this, he should get hold of her foot with his hand and repeat the same thing.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">3.4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पादशौचे पादाङ्गुलिसंदंशेन तदङ्गुलिपीडनम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāda-śauce pādāṅguli-saṃdaṃśena tad-aṅguli-pīḍanam ||</p></div><div class="bv-en" data-show="en"><p>He should also press a finger of her hand between his toes when she happens to be washing his feet;</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">3.4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्रव्यस्य समर्पणे प्रतिग्रहे वा तद्गतो विकारः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dravyasya samarpaṇe pratigrahe vā tad-gato vikāraḥ ||</p></div><div class="bv-en" data-show="en"><p>and whenever he gives anything to her or takes anything from her, he should show her by his manner and look how much he loves her.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">3.4.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आचमनान्ते चोदकेनासेकः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ācamanānte codakenāsekaḥ ||</p></div><div class="bv-en" data-show="en"><p>He should sprinkle upon her the water brought for rinsing his mouth;</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">3.4.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विजने तमसि च द्वन्द्वमासीनः क्षान्तिं कुर्वीत ।<br>समानदेशशय्यायां च ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vijane tamasi ca dvandvam āsīnaḥ kṣāntiṃ kurvīta |<br>samāna-deśa-śayyāyāṃ ca ||</p></div><div class="bv-en" data-show="en"><p>and when alone with her in a lonely place, or in darkness, he should make love to her,</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">3.4.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र यथार्थमनुद्वेजयतो भावनिवेदनम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra yathārtham anudvejayato bhāva-nivedanam ||</p></div><div class="bv-en" data-show="en"><p>and tell her the true state of his mind without distressing her in any way.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">3.4.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विविक्ते च किं चिदस्ति कथयितव्यमित्युक्त्वा निर्वचनं भावं च तत्रोपलक्षयेत् ।<br>यथा पारदारिके वक्ष्यामः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vivikte ca kiṃ cid asti kathayitavyam ity uktvā nirvacanaṃ bhāvaṃ ca tatropalakṣayet |<br>yathā pāradārike vakṣyāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whenever he sits with her on the same seat or bed he should say to her, “I have something to tell you in private,” and then, when she comes to hear it in a quiet place, he should express his love to her more by manner and signs than by words.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">3.4.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विदितभावस्तु व्याधिमपदिश्यैनां वार्ताग्रहणार्थं स्वमुदवसितमानयेत् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidita-bhāvas tu vyādhim apadiśyaināṃ vārtā-grahaṇārthaṃ svam udavasitam ānayet ||</p></div><div class="bv-en" data-show="en"><p>When he comes to know the state of her feelings towards him he should pretend to be ill, and should make her come to his house to speak to him.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">3.4.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आगतायाश्च शिरःपीडने नियोगः ।<br>पाणिमवलम्ब्य चाश्याः साकारं नयनयोर्ललाटे च निदध्यात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āgatāyāś ca śiraḥ-pīḍane niyogaḥ |<br>pāṇim avalambya cāśyāḥ sākāraṃ nayanayor lalāṭe ca nidadhyāt ||</p></div><div class="bv-en" data-show="en"><p>There he should intentionally hold her hand and place it on his eyes and forehead,</p></div></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v24">3.4.24–25</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v24" data-n="3.4.24"><p class="sloka" lang="sa" data-show="sa">औशाधापदेशार्थं चास्याः कर्म विनिर्दिशेत् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">auśādhāpadeśārthaṃ cāsyāḥ karma vinirdiśet ||</p></div><div class="bv-part" id="v25" data-n="3.4.25"><p class="sloka" lang="sa" data-show="sa">इदं त्वया कर्तव्यम् ।<br>न ह्येतदृते कन्याया अन्येन कार्यमिति गच्छन्तीं पुनरागमनानुबन्धमेनां विसृजेत् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">idaṃ tvayā kartavyam |<br>na hy etad-ṛte kanyāyā anyena kāryam iti gacchantīṃ punar āgamanānubandham enāṃ visṛjet ||</p></div></div><div class="bv-en" data-show="en"><p>and under the pretence of preparing some medicine for him he should ask her to do work for his sake in the following words: “This work must be done by you, and by nobody else.” When she wants to go away he should let her go, with an earnest request to come and see him again.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">3.4.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्य च योगस्य त्रिरात्रं त्रिसंध्यं च प्रयुक्तिः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asya ca yogasya trirātraṃ trisaṃdhyaṃ ca prayuktiḥ ||</p></div><div class="bv-en" data-show="en"><p>This device of illness should be continued for three days and three nights.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">3.4.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभीक्ष्णदर्शनार्थमागतायाश्च गोष्ठीं वर्धयेत् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhīkṣṇa-darśanārtham āgatāyāś ca goṣṭhīṃ vardhayet ||</p></div><div class="bv-en" data-show="en"><p>After this, when she begins coming to see him frequently, he should carry on long conversations with her,</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">3.4.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्याभिरपि सह विश्वासनार्थमधिकमधिकं चाभियुञ्जीत ।<br>न तु वचा निर्वदेत् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyābhir api saha viśvāsanārtham adhikam adhikaṃ cābhiyuñjīta |<br>na tu vacā nirvadet ||</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">3.4.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दूरगतभावोऽपि हि कन्यासु न निर्वेदेन सिध्यातीति घोटकमुखः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dūra-gata-bhāvo 'pi hi kanyāsu na nirvedena sidhyātīti ghoṭakamukhaḥ ||</p></div><div class="bv-en" data-show="en"><p>for, says Ghotakamukha, “though a man loves a girl ever so much, he never succeeds in winning her without a great deal of talking.”</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">3.4.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदा तु बहुसिद्धां मन्येत तदैवोपक्रमेत् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadā tu bahu-siddhāṃ manyeta tadaivopakramet ||</p></div><div class="bv-en" data-show="en"><p>At last, when the man finds the girl completely gained over, he may then begin to enjoy her.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">3.4.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रदोषे निशि तमसि च योषितो मन्दसाध्वसाः सुरतव्यवसायिन्यो रागवत्यश्च भवन्ति ।<br>न तु पुरुषं प्रत्याचक्षते ।<br>तस्मात्तत्कालं प्रयोजयितव्या इति प्रायोवादः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pradoṣe niśi tamasi ca yoṣito manda-sādhvasāḥ surata-vyavasāyinyo rāgavatyaś ca bhavanti |<br>na tu puruṣaṃ pratyācakṣate |<br>tasmāt tat-kālaṃ prayojayitavyā iti prāyovādaḥ ||</p></div><div class="bv-en" data-show="en"><p>As for the saying that women grow less timid than usual during the evening, and in darkness, and are desirous of congress at those times, and do not oppose men then and should only be enjoyed at these hours, it is a matter of talk only.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">3.4.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकपुरुषाभियोगानां त्वसंभवे गृहीतार्थया धात्रेयिकया सख्या वा तस्यामन्तर्भूतया तमर्थमनिर्वदन्त्या सहैनामङ्कमानाययेत् ।<br>ततो यथोक्तमभियुञ्जीत ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eka-puruṣābhiyogānāṃ tv asaṃbhave gṛhītārthayā dhātreyikayā sakhyā vā tasyām antarbhūtayā tam artham anirvadantyā sahainām aṅkam ānāyayet |<br>tato yathoktam abhiyuñjīta ||</p></div><div class="bv-en" data-show="en"><p>When it is impossible for the man to carry on his endeavours alone, he should, by means of the daughter of her nurse, or of a female friend in whom she confides, cause the girl to be brought to him without making known to her his design, and he should then proceed with her in the manner above described.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">3.4.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वां वा परिचारिकामादावेव सखीत्वेनास्याः प्रणिदध्यात् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svāṃ vā paricārikām ādāv eva sakhītvenāsyāḥ praṇidadhyāt ||</p></div><div class="bv-en" data-show="en"><p>Or he should in the beginning send his own female servant to live with the girl as her friend, and should then gain her over by her means.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">3.4.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञे विवाहे यात्रायामुत्सवे व्यसने प्रेक्षणकव्यापृते जने तत्र तत्र च दृष्टेङ्गिताकारां परीक्षितभावामेकाकिनीमुपक्रमेत ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñe vivāhe yātrāyām utsave vyasane prekṣaṇaka-vyāpṛte jane tatra tatra ca dṛṣṭeṅgitākārāṃ parīkṣita-bhāvām ekākinīm upakrameta ||</p></div><div class="bv-en" data-show="en"><p>At last, when he knows the state of her feelings by her outward manner and conduct towards him at religious ceremonies, marriage ceremonies, fairs, festivals, theatres, public assemblies, and such like occasions, he should begin to enjoy her when she is alone,</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">3.4.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न हि दृष्टभावा योषितो देशे काले च प्रयुज्यमाना व्यावर्तन्त इति वात्स्यायनः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na hi dṛṣṭa-bhāvā yoṣito deśe kāle ca prayujyamānā vyāvartanta iti vātsyāyanaḥ ||</p></div><div class="bv-en" data-show="en"><p>for Vatsyayana lays it down, that women, when resorted to at proper times and in proper places, do not turn away from their lovers.</p></div></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v36">3.4.36–37</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v36" data-n="3.4.36"><p class="sloka" lang="sa" data-show="sa">मन्दापदेशा गुणवत्यपि कन्या धनहीना कुलीनापि समानैरयाच्यमाना मातापितृवियुक्ता वा ज्ञातिकुलवर्तिनी वा प्राप्तयौवना पाणिग्रहणं स्वयमभीप्सेत ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mandāpadeśā guṇavaty api kanyā dhana-hīnā kulīnāpi samānair ayācyamānā mātāpitṛ-viyuktā vā jñāti-kula-vartinī vā prāpta-yauvanā pāṇi-grahaṇaṃ svayam abhīpseta ||</p></div><div class="bv-part" id="v37" data-n="3.4.37"><p class="sloka" lang="sa" data-show="sa">सा तु गुणवन्तं शक्तं सुदर्शनं बालप्रीत्याभियोजयेत् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sā tu guṇavantaṃ śaktaṃ sudarśanaṃ bāla-prītyābhiyojayet ||</p></div></div><div class="bv-en" data-show="en"><p>When a girl, possessed of good qualities and well-bred, though born in a humble family, or destitute of wealth, and not therefore desired by her equals, or an orphan girl, or one deprived of her parents, but observing the rules of her family and caste, should wish to bring about her own marriage when she comes of age, such a girl should endeavour to gain over a strong and good looking young man,</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">manda-apadeśā</i>… of slight standing</span>; <span class="aw"><i lang="sa-Latn">guṇavatī api</i>… though virtuous</span>; <span class="aw"><i lang="sa-Latn">kanyā</i>… a girl</span>; <span class="aw"><i lang="sa-Latn">dhana-hīnā</i>… without wealth</span>; <span class="aw"><i lang="sa-Latn">kulīnā api</i>… though of good family</span>; <span class="aw"><i lang="sa-Latn">samānaiḥ</i>… by her equals</span>; <span class="aw"><i lang="sa-Latn">ayācyamānā</i>… not asked for</span>; <span class="aw"><i lang="sa-Latn">mātāpitṛ-viyuktā vā</i>… or bereft of mother and father</span>; <span class="aw"><i lang="sa-Latn">jñāti-kula-vartinī vā</i>… or living in the family of kinsmen</span>; <span class="aw"><i lang="sa-Latn">prāpta-yauvanā</i>… who has come of age</span>; <span class="aw"><i lang="sa-Latn">pāṇi-grahaṇam</i>… marriage (the taking of the hand)</span>; <span class="aw"><i lang="sa-Latn">svayam</i>… for herself</span>; <span class="aw"><i lang="sa-Latn">abhīpseta</i>… should seek to obtain</span>.</p></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">sā tu</i>… and she</span>; <span class="aw"><i lang="sa-Latn">guṇavantam</i>… a virtuous</span>; <span class="aw"><i lang="sa-Latn">śaktam</i>… capable</span>; <span class="aw"><i lang="sa-Latn">sudarśanam</i>… good-looking (man)</span>; <span class="aw"><i lang="sa-Latn">bāla-prītyā</i>… through childhood affection</span>; <span class="aw"><i lang="sa-Latn">abhiyojayet</i>… should win over</span>.</p></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">3.4.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यं वा मन्येत मातापित्रोरसमीक्षया स्वयमप्ययमिन्द्रियदौर्बल्यान्मयि प्रवर्तिष्यत इति प्रियहितोपचारैरभीक्ष्णसंदर्शनेन च तमावर्जयेत् ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaṃ vā manyeta mātāpitror asamīkṣayā svayam apy ayam indriya-daurbalyān mayi pravartiṣyata iti priya-hitopacārair abhīkṣṇa-saṃdarśanena ca tam āvarjayet ||</p></div><div class="bv-en" data-show="en"><p>or a person whom she thinks would marry her on account of the weakness of his mind, and even without the consent of his parents. She should do this by such means as would endear her to the said person, as well as by frequently seeing and meeting him.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yam vā</i>… or him whom</span>; <span class="aw"><i lang="sa-Latn">manyeta</i>… she would think</span>; <span class="aw"><i lang="sa-Latn">ayam</i>… this man</span>; <span class="aw"><i lang="sa-Latn">indriya-daurbalyāt</i>… through weakness of the senses</span>; <span class="aw"><i lang="sa-Latn">mātāpitroḥ</i>… of (his) mother and father</span>; <span class="aw"><i lang="sa-Latn">asamīkṣayā</i>… without regard</span>; <span class="aw"><i lang="sa-Latn">svayam api</i>… of his own accord too</span>; <span class="aw"><i lang="sa-Latn">mayi</i>… towards me</span>; <span class="aw"><i lang="sa-Latn">pravartiṣyate iti</i>… will turn, thus</span>; <span class="aw"><i lang="sa-Latn">tam</i>… him</span>; <span class="aw"><i lang="sa-Latn">priya-hita-upacāraiḥ</i>… by pleasing and helpful attentions</span>; <span class="aw"><i lang="sa-Latn">abhīkṣṇa-saṃdarśanena ca</i>… and by frequent meeting</span>; <span class="aw"><i lang="sa-Latn">āvarjayet</i>… she should win over</span>.</p></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">3.4.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">माता चैनां सखीभिर्धात्रेयिकाभिश्च सह तदभिमुखीं कुर्यात् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mātā caināṃ sakhībhir dhātreyikābhiś ca saha tad-abhimukhīṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>Her mother also should constantly cause them to meet by means of her female friends, and the daughter of her nurse.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">mātā ca</i>… and (her) mother</span>; <span class="aw"><i lang="sa-Latn">sakhībhiḥ</i>… with friends</span>; <span class="aw"><i lang="sa-Latn">dhātreyikābhiḥ ca saha</i>… and with the nurse’s daughters</span>; <span class="aw"><i lang="sa-Latn">enām</i>… her</span>; <span class="aw"><i lang="sa-Latn">tat-abhimukhīm</i>… facing towards him</span>; <span class="aw"><i lang="sa-Latn">kuryāt</i>… should make</span>.</p></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">3.4.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुष्पगन्धताम्बूलहस्ताया विजने विकाले च तदुपस्थानम् ।<br>कलाकौशलप्रकाशने वा संवाहने शिरसः पीडने चौचित्यदर्शनम् ।<br>प्रयोज्यस्य सात्म्ययुक्ताः कथायोगाः बालायामुपक्रमेषु यथोक्तमाचरेत् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">puṣpa-gandha-tāmbūla-hastāyā vijane vikāle ca tad-upasthānam |<br>kalā-kauśala-prakāśane vā saṃvāhane śirasaḥ pīḍane caucitya-darśanam |<br>prayojyasya sātmya-yuktāḥ kathā-yogāḥ bālāyām upakrameṣu yathoktam ācaret ||</p></div><div class="bv-en" data-show="en"><p>The girl herself should try to get alone with her beloved in some quiet place, and at odd times should give him flowers, betel nut, betel leaves and perfumes. She should also show her skill in the practice of the arts, in shampooing, in scratching and in pressing with the nails. She should also talk to him on the subjects he likes best, and discuss with him the ways and means of gaining over and winning the affections of a girl.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">3.4.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चैवान्तरापि पुरुषं स्वयमभियुञ्जीत ।<br>स्वयमभियोगिनी हि युवतिः सौभाग्यं जहातीत्याचार्याः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na caivāntarāpi puruṣaṃ svayam abhiyuñjīta |<br>svayam abhiyoginī hi yuvatiḥ saubhāgyaṃ jahātīty ācāryāḥ ||</p></div><div class="bv-en" data-show="en"><p>But old authors say that although the girl loves the man ever so much, she should not offer herself, or make the first overtures, for a girl who does this loses her dignity, and is liable to be scorned and rejected.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">antarā api</i>… even in the meantime</span>; <span class="aw"><i lang="sa-Latn">puruṣam</i>… a man</span>; <span class="aw"><i lang="sa-Latn">svayam</i>… herself</span>; <span class="aw"><i lang="sa-Latn">na ca eva</i>… and not at all</span>; <span class="aw"><i lang="sa-Latn">abhiyuñjīta</i>… should she court</span>; <span class="aw"><i lang="sa-Latn">svayam</i>… by herself</span>; <span class="aw"><i lang="sa-Latn">abhiyoginī hi</i>… for making advances</span>; <span class="aw"><i lang="sa-Latn">yuvatiḥ</i>… a young woman</span>; <span class="aw"><i lang="sa-Latn">saubhāgyam</i>… her charm (in love)</span>; <span class="aw"><i lang="sa-Latn">jahāti iti</i>… loses, thus</span>; <span class="aw"><i lang="sa-Latn">ācāryāḥ</i>… (say) the teachers</span>.</p></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">3.4.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्प्रयुक्तानां त्वभियोगानामानुलोम्येन ग्रहणम् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tat-prayuktānāṃ tv abhiyogānām ānulomyena grahaṇam ||</p></div><div class="bv-en" data-show="en"><p>But when the man shows his wish to enjoy her, she should be favourable to him</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">3.4.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिष्वक्ता च न विकृतिं भजेत् ।<br>श्लक्ष्णमाकारमजानतीव प्रतिगृहीयात् ।<br>वदनग्रहणे बलात्कारः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pariṣvaktā ca na vikṛtiṃ bhajet |<br>ślakṣṇam ākāram ajānatīva pratigṛhīyāt |<br>vadana-grahaṇe balāt-kāraḥ ||</p></div><div class="bv-en" data-show="en"><p>and should show no change in her demeanour when he embraces her, and should receive all the manifestations of his love as if she were ignorant of the state of his mind. But when he tries to kiss her she should oppose him;</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">3.4.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रतिभावनामभ्यर्थ्यमानायाः कृच्छ्राद्गुह्यसंस्पर्शनम् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rati-bhāvanām abhyarthyamānāyāḥ kṛcchrād guhya-saṃsparśanam ||</p></div><div class="bv-en" data-show="en"><p>when he begs to be allowed to have sexual intercourse with her she should let him touch her private parts only and with considerable difficulty;</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">3.4.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्यर्थितापि नातिविवृता स्वयं स्यात् ।<br>अन्यत्रानिश्चयकालात् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyarthitāpi nātivivṛtā svayaṃ syāt |<br>anyatrāniścaya-kālāt ||</p></div><div class="bv-en" data-show="en"><p>and though importuned by him, she should not yield herself up to him as if of her own accord, but should resists his attempts to have her.</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">3.4.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदा तु मन्येतानुरक्तो मयि न व्यावर्तयिष्यत इति तदैवैनमभियुञ्जानं बालभाव- मोक्षाय त्वरेत् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadā tu manyetānurakto mayi na vyāvartayiṣyata iti tadaivainam abhiyuñjānaṃ bāla-bhāva- mokṣāya tvaret ||</p></div><div class="bv-en" data-show="en"><p>It is only, moreover, when she is certain that she is truly loved, and that her lover is indeed devoted to her, and will not change his mind, that she should then give herself up to him, and persuade him to marry her quickly.</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">3.4.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विमुक्तकन्याभावा च विश्वास्येषु प्रकाशयेत् ।<br>इति प्रयोज्यस्योपावर्तनम् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vimukta-kanyā-bhāvā ca viśvāsyeṣu prakāśayet |<br>iti prayojyasyopāvartanam ||</p></div><div class="bv-en" data-show="en"><p>After losing her virginity she should tell her confidential friends about it. Here ends the efforts of a girl to gain over a man.</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">3.4.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भवन्ति चात्र श्लोकाः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhavanti cātra ślokāḥ ||</p></div><div class="bv-en" data-show="en"><p>There are also some verses on the subject as follows:</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">bhavanti ca</i>… and there are</span>; <span class="aw"><i lang="sa-Latn">atra</i>… on this</span>; <span class="aw"><i lang="sa-Latn">ślokāḥ</i>… verses</span>.</p></div></div>
-<div class="bv prose" id="v48-2"><p class="bv-n"><a href="#v48-2">3.4.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कन्याभियुज्यमाना तु यं मन्येताश्रयं सुखम् ।<br>अनुकूलं च वश्यं च तस्य कुर्यात्परिग्रहम् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kanyābhiyujyamānā tu yaṃ manyetāśrayaṃ sukham |<br>anukūlaṃ ca vaśyaṃ ca tasya kuryāt parigraham ||</p></div><div class="bv-en" data-show="en"><p>A girl who is much sought after should marry the man that she likes, and whom she thinks would be obedient to her, and capable of giving her pleasure.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">abhiyujyamānā tu</i>… but being courted</span>; <span class="aw"><i lang="sa-Latn">kanyā</i>… a girl</span>; <span class="aw"><i lang="sa-Latn">yam</i>… whom</span>; <span class="aw"><i lang="sa-Latn">sukham</i>… a pleasant</span>; <span class="aw"><i lang="sa-Latn">āśrayam</i>… refuge</span>; <span class="aw"><i lang="sa-Latn">anukūlam ca</i>… and agreeable</span>; <span class="aw"><i lang="sa-Latn">vaśyam ca</i>… and compliant</span>; <span class="aw"><i lang="sa-Latn">manyeta</i>… she would think</span>; <span class="aw"><i lang="sa-Latn">tasya</i>… of him</span>; <span class="aw"><i lang="sa-Latn">parigraham</i>… acceptance (as husband)</span>; <span class="aw"><i lang="sa-Latn">kuryāt</i>… she should make</span>.</p></div></div>
-<div class="bv prose"><p class="bv-n"><a href="#v49">3.4.49–50</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v49" data-n="3.4.49"><p class="sloka" lang="sa" data-show="sa">अनपेक्ष्य गुणान्यत्र रूपमौचित्यमेव च ।<br>कुर्वीत धनलोभेन पतिं सापत्नकेष्वपि ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anapekṣya guṇān yatra rūpam aucityam eva ca |<br>kurvīta dhana-lobhena patiṃ sāpatnakeṣv api ||</p></div><div class="bv-part" id="v50" data-n="3.4.50"><p class="sloka" lang="sa" data-show="sa">तत्र युक्तगुणं वश्यं शक्तम्बलवदर्थिनम् ।<br>उपायैरभियुञ्जानं कन्या न प्रतिलोभयेत् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra yukta-guṇaṃ vaśyaṃ śaktam balavad arthinam |<br>upāyair abhiyuñjānaṃ kanyā na pratilobhayet ||</p></div></div><div class="bv-en" data-show="en"><p>But when from the desire of wealth a girl is married by her parents to a rich man without taking into consideration the character or looks of the bridegroom, or when given to a man who has several wives, she never becomes attached to the man, even though he be endowed with good qualities, obedient to her will, active, strong, and healthy, and anxious to please her in every way.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yatra</i>… where</span>; <span class="aw"><i lang="sa-Latn">guṇān</i>… virtues</span>; <span class="aw"><i lang="sa-Latn">rūpam</i>… beauty</span>; <span class="aw"><i lang="sa-Latn">aucityam eva ca</i>… and fitness as well</span>; <span class="aw"><i lang="sa-Latn">anapekṣya</i>… not regarding</span>; <span class="aw"><i lang="sa-Latn">dhana-lobhena</i>… through greed for wealth</span>; <span class="aw"><i lang="sa-Latn">sāpatnakeṣu api</i>… even among rival wives</span>; <span class="aw"><i lang="sa-Latn">patim</i>… a husband</span>; <span class="aw"><i lang="sa-Latn">kurvīta</i>… she would take</span>.</p></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">tatra</i>… in that case</span>; <span class="aw"><i lang="sa-Latn">yukta-guṇam</i>… a man of fitting virtues</span>; <span class="aw"><i lang="sa-Latn">vaśyam</i>… compliant</span>; <span class="aw"><i lang="sa-Latn">śaktam</i>… capable</span>; <span class="aw"><i lang="sa-Latn">balavat</i>… strongly</span>; <span class="aw"><i lang="sa-Latn">arthinam</i>… desirous</span>; <span class="aw"><i lang="sa-Latn">upāyaiḥ</i>… with (various) means</span>; <span class="aw"><i lang="sa-Latn">abhiyuñjānam</i>… courting (her)</span>; <span class="aw"><i lang="sa-Latn">kanyā</i>… the girl</span>; <span class="aw"><i lang="sa-Latn">na pratilobhayet</i>… should not attract</span>.</p></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">3.4.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वरं वश्यो दरिद्रोऽपि निर्गुणोऽप्यात्मधारणः ।<br>गुणैर्युक्तोऽपि न त्वेवं बहुसाधारणः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varaṃ vaśyo daridro 'pi nirguṇo 'py ātma-dhāraṇaḥ |<br>guṇair yukto 'pi na tv evaṃ bahu-sādhāraṇaḥ ||</p></div><div class="bv-en" data-show="en"><p>A husband who is obedient but yet master of himself, though he be poor and not good looking, is better than one who is common to many women, even though he be handsome and attractive.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">vaśyaḥ</i>… a compliant man</span>; <span class="aw"><i lang="sa-Latn">daridraḥ api</i>… though poor</span>; <span class="aw"><i lang="sa-Latn">nirguṇaḥ api</i>… though without virtues</span>; <span class="aw"><i lang="sa-Latn">ātma-dhāraṇaḥ</i>… supporting himself</span>; <span class="aw"><i lang="sa-Latn">varam</i>… (is) better</span>; <span class="aw"><i lang="sa-Latn">na tu evam</i>… but not so</span>; <span class="aw"><i lang="sa-Latn">guṇaiḥ</i>… with virtues</span>; <span class="aw"><i lang="sa-Latn">yuktaḥ api</i>… though endowed</span>; <span class="aw"><i lang="sa-Latn">bahu-sādhāraṇaḥ</i>… one shared by many</span>.</p></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">3.4.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रायेण धनिनां दारा बहवो निरवग्रहाः ।<br>बाह्ये सत्युपभोगेऽपि निर्विस्रम्भा बहिःसुखाः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāyeṇa dhanināṃ dārā bahavo niravagrahāḥ |<br>bāhye saty upabhoge 'pi nirvisrambhā bahiḥ-sukhāḥ ||</p></div><div class="bv-en" data-show="en"><p>The wives of rich men, where there are many wives, are not generally attached to their husbands, and are not confidential with them, and even though they possess all the external enjoyments of life, still have recourse to other men.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">prāyeṇa</i>… for the most part</span>; <span class="aw"><i lang="sa-Latn">dhaninām</i>… of the rich</span>; <span class="aw"><i lang="sa-Latn">dārāḥ</i>… the wives</span>; <span class="aw"><i lang="sa-Latn">bahavaḥ</i>… many</span>; <span class="aw"><i lang="sa-Latn">niravagrahāḥ</i>… (are) without restraint</span>; <span class="aw"><i lang="sa-Latn">bāhye</i>… outward</span>; <span class="aw"><i lang="sa-Latn">upabhoge</i>… enjoyment</span>; <span class="aw"><i lang="sa-Latn">sati api</i>… even when there is</span>; <span class="aw"><i lang="sa-Latn">nirvisrambhāḥ</i>… (they are) without trust</span>; <span class="aw"><i lang="sa-Latn">bahiḥ-sukhāḥ</i>… finding their happiness outside</span>.</p></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">3.4.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नीचो यस्त्वभियुञ्जीत पुरुषः पलितोऽपि वा ।<br>विदेशगतिशीलश्च न स संयोगमर्हति ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nīco yas tv abhiyuñjīta puruṣaḥ palito 'pi vā |<br>videśa-gati-śīlaś ca na sa saṃyogam arhati ||</p></div><div class="bv-en" data-show="en"><p>A man who is of a low mind, who has fallen from his social position, and who is much given to travelling, does not deserve to be married;</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yaḥ tu</i>… but he who</span>; <span class="aw"><i lang="sa-Latn">nīcaḥ</i>… a low</span>; <span class="aw"><i lang="sa-Latn">puruṣaḥ</i>… man</span>; <span class="aw"><i lang="sa-Latn">palitaḥ api vā</i>… or even a grey-haired one</span>; <span class="aw"><i lang="sa-Latn">videśa-gati-śīlaḥ ca</i>… and one given to going to foreign lands</span>; <span class="aw"><i lang="sa-Latn">abhiyuñjīta</i>… should court (her)</span>; <span class="aw"><i lang="sa-Latn">saḥ</i>… he</span>; <span class="aw"><i lang="sa-Latn">saṃyogam</i>… union</span>; <span class="aw"><i lang="sa-Latn">na arhati</i>… does not deserve</span>.</p></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">3.4.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदृच्छयाभियुक्तो यो दम्भद्यूताधिकोऽपि ।<br>सपत्नीकश्च सापत्यो न स संयोगमर्हति ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadṛcchayābhiyukto yo dambha-dyūtādhiko 'pi |<br>sapatnīkaś ca sāpatyo na sa saṃyogam arhati ||</p></div><div class="bv-en" data-show="en"><p>neither does one who has many wives and children, or one who is devoted to sport and gambling, and who comes to his wife only when he likes.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">yaḥ</i>… he who</span>; <span class="aw"><i lang="sa-Latn">yadṛcchayā</i>… at whim</span>; <span class="aw"><i lang="sa-Latn">abhiyuktaḥ</i>… has paid court</span>; <span class="aw"><i lang="sa-Latn">dambha-dyūta-adhikaḥ api</i>… also one much given to deceit and gambling</span>; <span class="aw"><i lang="sa-Latn">sapatnīkaḥ ca</i>… and one who has a wife</span>; <span class="aw"><i lang="sa-Latn">sa-apatyaḥ</i>… with children</span>; <span class="aw"><i lang="sa-Latn">saḥ</i>… he</span>; <span class="aw"><i lang="sa-Latn">saṃyogam</i>… union</span>; <span class="aw"><i lang="sa-Latn">na arhati</i>… does not deserve</span>.</p></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">3.4.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुणसाम्येऽभियोक्तॄणामेको वरयिता वरः ।<br>तत्राभियोक्तरि श्रैष्ठ्यमनुरागात्मको हि सः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">guṇa-sāmye 'bhiyoktṝṇām eko varayitā varaḥ |<br>tatrābhiyoktari śraiṣṭhyam anurāgātmako hi saḥ ||</p></div><div class="bv-en" data-show="en"><p>Of all the lovers of a girl he only is her true husband who possesses the qualities that are liked by her, and such a husband only enjoys real superiority over her, because he is the husband of love.</p></div></div><div class="bv-anvaya" data-show="anvaya"><p class="bh-h">Anvaya</p><p class="anvaya"><span class="aw"><i lang="sa-Latn">abhiyoktṝṇām</i>… of the suitors</span>; <span class="aw"><i lang="sa-Latn">guṇa-sāmye</i>… when the virtues are equal</span>; <span class="aw"><i lang="sa-Latn">ekaḥ</i>… the one</span>; <span class="aw"><i lang="sa-Latn">varayitā</i>… who chooses (her)</span>; <span class="aw"><i lang="sa-Latn">varaḥ</i>… (is) the bridegroom</span>; <span class="aw"><i lang="sa-Latn">tatra</i>… there</span>; <span class="aw"><i lang="sa-Latn">abhiyoktari</i>… in (that) suitor</span>; <span class="aw"><i lang="sa-Latn">śraiṣṭhyam</i>… (lies) superiority</span>; <span class="aw"><i lang="sa-Latn">saḥ hi</i>… for he</span>; <span class="aw"><i lang="sa-Latn">anurāga-ātmakaḥ</i>… (is) one whose nature is love</span>.</p></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दर्शितेङ्गिताकारां कन्यामुपायतोऽभियुञ्जीत ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">darśiteṅgitākārāṃ kanyām upāyato ’bhiyuñjīta ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3-3.html">← 3.3</a><a class="next" rel="next" href="3-5.html">3.5 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_vAtsyAyana-kAmasUtra.xml">GRETIL</a>, data entry by Jean Fezas; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-kama-sutra">About this text</a>.</p>
-<p class="lic">English by Richard Burton, F. F. Arbuthnot, Bhagvanlal Indraji and Shivaram Parashuram Bhide, from <a href="https://www.gutenberg.org/ebooks/27827">The Kama Sutra of Vatsyayana (Kama Shastra Society, 1883)</a>; in the public domain. <a href="../../attributions.html#text-kama-sutra">About the translation</a>.</p>
-<p class="lic">Anvaya (the words in prose order, each with its meaning) made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="../../attributions.html#anvaya">About the anvaya</a>.</p>
-<p class="lic">By choice, 3.4.1 to 3.4.35, 3.4.40 and 3.4.42 to 3.4.47 have none: they describe sexual contact with, or harm to, a child, a young girl or someone unwilling.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Now when the girl begins to show her love by outward signs and motions, as described in the last chapter, the lover should try to gain her over entirely by various ways and means, such as the following:—</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्यूते क्रीडनकेषु च विवदमानः साकारमस्याः पाणिमवलम्बेत ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dyūte krīḍanakeṣu ca vivadamānaḥ sākāram asyāḥ pāṇim avalambeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When engaged with her in any game or sport he should intentionally hold her hand.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथोक्तं च स्पृष्टकादिकमालिङ्गनविधिं विदध्यात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathoktaṃ ca spṛṣṭakādikam āliṅgana-vidhiṃ vidadhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should practise upon her the various kinds of embraces, such as the touching embrace, and others already described in a preceeding chapter (Part II. Chapter 2).</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v4">4–5</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v4" data-n="4">
+<p class="sloka" lang="sa" data-show="sa">पत्त्रच्छेद्यक्रियायां च स्वाभिप्रायसूचकं मिथुनमस्या दर्शयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pattra-cchedya-kriyāyāṃ ca svābhiprāya-sūcakaṃ mithunam asyā darśayet ||</p>
+</div>
+<div class="bv-part" id="v5" data-n="5">
+<p class="sloka" lang="sa" data-show="sa">एवमन्यद्विरलशो दर्शयेत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam anyad viralaśo darśayet ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>He should show her a pair of human beings cut out of the leaf of a tree, and such like things, at intervals.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जलक्रीडायां तद्दूरतोऽप्सु निमग्नः समीपमस्या गत्वा स्पृष्ट्वा चैनां तत्रैवोन्मज्जयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jala-krīḍāyāṃ tad-dūrato ’psu nimagnaḥ samīpam asyā gatvā spṛṣṭvā caināṃ tatraivonmajjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When engaged in water sports, he should dive at a distance from her, and come up close to her.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नवपत्त्रिकादिषु च सविशेषभावनिवेदनम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">navapattrikādiṣu ca saviśeṣa-bhāva-nivedanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should show an increased liking for the new foliage of trees and such like things.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मदुःखस्यानिर्वेदेन कथनम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātma-duḥkhasyānirvedena kathanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should describe to her the pangs he suffers on her account.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वप्नस्य च भावयुक्तस्यान्यापदेशेन ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapnasya ca bhāva-yuktasyānyāpadeśena ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should relate to her the beautiful dream that he has had with reference to other women.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रेक्षणके स्वजनसमाजे वा समीपोपवेशनम् ।<br>तत्रान्यापदिष्टं स्पर्शनम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prekṣaṇake sva-jana-samāje vā samīpopaveśanam |<br>tatrānyāpadiṣṭaṃ sparśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At parties and assemblies of his caste he should sit near her, and touch her under some pretence or other,</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v11">11–13</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v11" data-n="11">
+<p class="sloka" lang="sa" data-show="sa">अपाश्रयार्थं च चरणेन चरणस्य पीडनम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apāśrayārthaṃ ca caraṇena caraṇasya pīḍanam ||</p>
+</div>
+<div class="bv-part" id="v12" data-n="12">
+<p class="sloka" lang="sa" data-show="sa">ततः शनकैरेकैकामङ्गुलिमभिस्पृशेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ śanakair ekaikām aṅgulim abhispṛśet ||</p>
+</div>
+<div class="bv-part" id="v13" data-n="13">
+<p class="sloka" lang="sa" data-show="sa">पादाङुष्ठेन च नखाग्राणि घट्टयेत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pādāṅuṣṭhena ca nakhāgrāṇi ghaṭṭayet ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>and having placed his foot upon her’s, he should slowly touch each of her toes, and press the ends of the nails;</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v14">14–15</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v14" data-n="14">
+<p class="sloka" lang="sa" data-show="sa">तत्र सिद्धः पदात्पदमधिकमाकाङ्क्षेत् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra siddhaḥ padāt padam adhikam ākāṅkṣet ||</p>
+</div>
+<div class="bv-part" id="v15" data-n="15">
+<p class="sloka" lang="sa" data-show="sa">क्षान्त्यर्थं च तदेवाभ्यसेत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣānty-arthaṃ ca tad evābhyaset ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>if successful in this, he should get hold of her foot with his hand and repeat the same thing.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पादशौचे पादाङ्गुलिसंदंशेन तदङ्गुलिपीडनम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāda-śauce pādāṅguli-saṃdaṃśena tad-aṅguli-pīḍanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should also press a finger of her hand between his toes when she happens to be washing his feet;</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्रव्यस्य समर्पणे प्रतिग्रहे वा तद्गतो विकारः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dravyasya samarpaṇe pratigrahe vā tad-gato vikāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and whenever he gives anything to her or takes anything from her, he should show her by his manner and look how much he loves her.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आचमनान्ते चोदकेनासेकः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ācamanānte codakenāsekaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should sprinkle upon her the water brought for rinsing his mouth;</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विजने तमसि च द्वन्द्वमासीनः क्षान्तिं कुर्वीत ।<br>समानदेशशय्यायां च ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vijane tamasi ca dvandvam āsīnaḥ kṣāntiṃ kurvīta |<br>samāna-deśa-śayyāyāṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and when alone with her in a lonely place, or in darkness, he should make love to her,</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र यथार्थमनुद्वेजयतो भावनिवेदनम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra yathārtham anudvejayato bhāva-nivedanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and tell her the true state of his mind without distressing her in any way.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विविक्ते च किं चिदस्ति कथयितव्यमित्युक्त्वा निर्वचनं भावं च तत्रोपलक्षयेत् ।<br>यथा पारदारिके वक्ष्यामः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vivikte ca kiṃ cid asti kathayitavyam ity uktvā nirvacanaṃ bhāvaṃ ca tatropalakṣayet |<br>yathā pāradārike vakṣyāmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whenever he sits with her on the same seat or bed he should say to her, “I have something to tell you in private,” and then, when she comes to hear it in a quiet place, he should express his love to her more by manner and signs than by words.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विदितभावस्तु व्याधिमपदिश्यैनां वार्ताग्रहणार्थं स्वमुदवसितमानयेत् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidita-bhāvas tu vyādhim apadiśyaināṃ vārtā-grahaṇārthaṃ svam udavasitam ānayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When he comes to know the state of her feelings towards him he should pretend to be ill, and should make her come to his house to speak to him.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आगतायाश्च शिरःपीडने नियोगः ।<br>पाणिमवलम्ब्य चाश्याः साकारं नयनयोर्ललाटे च निदध्यात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āgatāyāś ca śiraḥ-pīḍane niyogaḥ |<br>pāṇim avalambya cāśyāḥ sākāraṃ nayanayor lalāṭe ca nidadhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There he should intentionally hold her hand and place it on his eyes and forehead,</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v24">24–25</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v24" data-n="24">
+<p class="sloka" lang="sa" data-show="sa">औशाधापदेशार्थं चास्याः कर्म विनिर्दिशेत् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">auśādhāpadeśārthaṃ cāsyāḥ karma vinirdiśet ||</p>
+</div>
+<div class="bv-part" id="v25" data-n="25">
+<p class="sloka" lang="sa" data-show="sa">इदं त्वया कर्तव्यम् ।<br>न ह्येतदृते कन्याया अन्येन कार्यमिति गच्छन्तीं पुनरागमनानुबन्धमेनां विसृजेत् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">idaṃ tvayā kartavyam |<br>na hy etad-ṛte kanyāyā anyena kāryam iti gacchantīṃ punar āgamanānubandham enāṃ visṛjet ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>and under the pretence of preparing some medicine for him he should ask her to do work for his sake in the following words: “This work must be done by you, and by nobody else.” When she wants to go away he should let her go, with an earnest request to come and see him again.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्य च योगस्य त्रिरात्रं त्रिसंध्यं च प्रयुक्तिः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asya ca yogasya trirātraṃ trisaṃdhyaṃ ca prayuktiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This device of illness should be continued for three days and three nights.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभीक्ष्णदर्शनार्थमागतायाश्च गोष्ठीं वर्धयेत् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhīkṣṇa-darśanārtham āgatāyāś ca goṣṭhīṃ vardhayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After this, when she begins coming to see him frequently, he should carry on long conversations with her,</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्याभिरपि सह विश्वासनार्थमधिकमधिकं चाभियुञ्जीत ।<br>न तु वचा निर्वदेत् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyābhir api saha viśvāsanārtham adhikam adhikaṃ cābhiyuñjīta |<br>na tu vacā nirvadet ||</p>
+</div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दूरगतभावोऽपि हि कन्यासु न निर्वेदेन सिध्यातीति घोटकमुखः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dūra-gata-bhāvo ’pi hi kanyāsu na nirvedena sidhyātīti ghoṭakamukhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for, says Ghotakamukha, “though a man loves a girl ever so much, he never succeeds in winning her without a great deal of talking.”</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदा तु बहुसिद्धां मन्येत तदैवोपक्रमेत् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadā tu bahu-siddhāṃ manyeta tadaivopakramet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At last, when the man finds the girl completely gained over, he may then begin to enjoy her.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रदोषे निशि तमसि च योषितो मन्दसाध्वसाः सुरतव्यवसायिन्यो रागवत्यश्च भवन्ति ।<br>न तु पुरुषं प्रत्याचक्षते ।<br>तस्मात्तत्कालं प्रयोजयितव्या इति प्रायोवादः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pradoṣe niśi tamasi ca yoṣito manda-sādhvasāḥ surata-vyavasāyinyo rāgavatyaś ca bhavanti |<br>na tu puruṣaṃ pratyācakṣate |<br>tasmāt tat-kālaṃ prayojayitavyā iti prāyovādaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As for the saying that women grow less timid than usual during the evening, and in darkness, and are desirous of congress at those times, and do not oppose men then and should only be enjoyed at these hours, it is a matter of talk only.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकपुरुषाभियोगानां त्वसंभवे गृहीतार्थया धात्रेयिकया सख्या वा तस्यामन्तर्भूतया तमर्थमनिर्वदन्त्या सहैनामङ्कमानाययेत् ।<br>ततो यथोक्तमभियुञ्जीत ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eka-puruṣābhiyogānāṃ tv asaṃbhave gṛhītārthayā dhātreyikayā sakhyā vā tasyām antarbhūtayā tam artham anirvadantyā sahainām aṅkam ānāyayet |<br>tato yathoktam abhiyuñjīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When it is impossible for the man to carry on his endeavours alone, he should, by means of the daughter of her nurse, or of a female friend in whom she confides, cause the girl to be brought to him without making known to her his design, and he should then proceed with her in the manner above described.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वां वा परिचारिकामादावेव सखीत्वेनास्याः प्रणिदध्यात् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svāṃ vā paricārikām ādāv eva sakhītvenāsyāḥ praṇidadhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or he should in the beginning send his own female servant to live with the girl as her friend, and should then gain her over by her means.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञे विवाहे यात्रायामुत्सवे व्यसने प्रेक्षणकव्यापृते जने तत्र तत्र च दृष्टेङ्गिताकारां परीक्षितभावामेकाकिनीमुपक्रमेत ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñe vivāhe yātrāyām utsave vyasane prekṣaṇaka-vyāpṛte jane tatra tatra ca dṛṣṭeṅgitākārāṃ parīkṣita-bhāvām ekākinīm upakrameta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At last, when he knows the state of her feelings by her outward manner and conduct towards him at religious ceremonies, marriage ceremonies, fairs, festivals, theatres, public assemblies, and such like occasions, he should begin to enjoy her when she is alone,</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न हि दृष्टभावा योषितो देशे काले च प्रयुज्यमाना व्यावर्तन्त इति वात्स्यायनः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na hi dṛṣṭa-bhāvā yoṣito deśe kāle ca prayujyamānā vyāvartanta iti vātsyāyanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for Vatsyayana lays it down, that women, when resorted to at proper times and in proper places, do not turn away from their lovers.</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v36">36–37</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v36" data-n="36">
+<p class="sloka" lang="sa" data-show="sa">मन्दापदेशा गुणवत्यपि कन्या धनहीना कुलीनापि समानैरयाच्यमाना मातापितृवियुक्ता वा ज्ञातिकुलवर्तिनी वा प्राप्तयौवना पाणिग्रहणं स्वयमभीप्सेत ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mandāpadeśā guṇavaty api kanyā dhana-hīnā kulīnāpi samānair ayācyamānā mātāpitṛ-viyuktā vā jñāti-kula-vartinī vā prāpta-yauvanā pāṇi-grahaṇaṃ svayam abhīpseta ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">manda-apadeśā</i> of slight standing; <i lang="sa-Latn">guṇavatī api</i> though virtuous; <i lang="sa-Latn">kanyā</i> a girl; <i lang="sa-Latn">dhana-hīnā</i> without wealth; <i lang="sa-Latn">kulīnā api</i> though of good family; <i lang="sa-Latn">samānaiḥ</i> by her equals; <i lang="sa-Latn">ayācyamānā</i> not asked for; <i lang="sa-Latn">mātāpitṛ-viyuktā vā</i> or bereft of mother and father; <i lang="sa-Latn">jñāti-kula-vartinī vā</i> or living in the family of kinsmen; <i lang="sa-Latn">prāpta-yauvanā</i> who has come of age; <i lang="sa-Latn">pāṇi-grahaṇam</i> marriage (the taking of the hand); <i lang="sa-Latn">svayam</i> for herself; <i lang="sa-Latn">abhīpseta</i> should seek to obtain.</p>
+</div>
+<div class="bv-part" id="v37" data-n="37">
+<p class="sloka" lang="sa" data-show="sa">सा तु गुणवन्तं शक्तं सुदर्शनं बालप्रीत्याभियोजयेत् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sā tu guṇavantaṃ śaktaṃ sudarśanaṃ bāla-prītyābhiyojayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">sā tu</i> and she; <i lang="sa-Latn">guṇavantam</i> a virtuous; <i lang="sa-Latn">śaktam</i> capable; <i lang="sa-Latn">sudarśanam</i> good-looking (man); <i lang="sa-Latn">bāla-prītyā</i> through childhood affection; <i lang="sa-Latn">abhiyojayet</i> should win over.</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>When a girl, possessed of good qualities and well-bred, though born in a humble family, or destitute of wealth, and not therefore desired by her equals, or an orphan girl, or one deprived of her parents, but observing the rules of her family and caste, should wish to bring about her own marriage when she comes of age, such a girl should endeavour to gain over a strong and good looking young man,</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यं वा मन्येत मातापित्रोरसमीक्षया स्वयमप्ययमिन्द्रियदौर्बल्यान्मयि प्रवर्तिष्यत इति प्रियहितोपचारैरभीक्ष्णसंदर्शनेन च तमावर्जयेत् ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaṃ vā manyeta mātāpitror asamīkṣayā svayam apy ayam indriya-daurbalyān mayi pravartiṣyata iti priya-hitopacārair abhīkṣṇa-saṃdarśanena ca tam āvarjayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yam vā</i> or him whom; <i lang="sa-Latn">manyeta</i> she would think; <i lang="sa-Latn">ayam</i> this man; <i lang="sa-Latn">indriya-daurbalyāt</i> through weakness of the senses; <i lang="sa-Latn">mātāpitroḥ</i> of (his) mother and father; <i lang="sa-Latn">asamīkṣayā</i> without regard; <i lang="sa-Latn">svayam api</i> of his own accord too; <i lang="sa-Latn">mayi</i> towards me; <i lang="sa-Latn">pravartiṣyate iti</i> will turn, thus; <i lang="sa-Latn">tam</i> him; <i lang="sa-Latn">priya-hita-upacāraiḥ</i> by pleasing and helpful attentions; <i lang="sa-Latn">abhīkṣṇa-saṃdarśanena ca</i> and by frequent meeting; <i lang="sa-Latn">āvarjayet</i> she should win over.</p>
+</div>
+<div class="bv-en" data-show="en"><p>or a person whom she thinks would marry her on account of the weakness of his mind, and even without the consent of his parents. She should do this by such means as would endear her to the said person, as well as by frequently seeing and meeting him.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">माता चैनां सखीभिर्धात्रेयिकाभिश्च सह तदभिमुखीं कुर्यात् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mātā caināṃ sakhībhir dhātreyikābhiś ca saha tad-abhimukhīṃ kuryāt ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">mātā ca</i> and (her) mother; <i lang="sa-Latn">sakhībhiḥ</i> with friends; <i lang="sa-Latn">dhātreyikābhiḥ ca saha</i> and with the nurse’s daughters; <i lang="sa-Latn">enām</i> her; <i lang="sa-Latn">tat-abhimukhīm</i> facing towards him; <i lang="sa-Latn">kuryāt</i> should make.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Her mother also should constantly cause them to meet by means of her female friends, and the daughter of her nurse.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुष्पगन्धताम्बूलहस्ताया विजने विकाले च तदुपस्थानम् ।<br>कलाकौशलप्रकाशने वा संवाहने शिरसः पीडने चौचित्यदर्शनम् ।<br>प्रयोज्यस्य सात्म्ययुक्ताः कथायोगाः बालायामुपक्रमेषु यथोक्तमाचरेत् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">puṣpa-gandha-tāmbūla-hastāyā vijane vikāle ca tad-upasthānam |<br>kalā-kauśala-prakāśane vā saṃvāhane śirasaḥ pīḍane caucitya-darśanam |<br>prayojyasya sātmya-yuktāḥ kathā-yogāḥ bālāyām upakrameṣu yathoktam ācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The girl herself should try to get alone with her beloved in some quiet place, and at odd times should give him flowers, betel nut, betel leaves and perfumes. She should also show her skill in the practice of the arts, in shampooing, in scratching and in pressing with the nails. She should also talk to him on the subjects he likes best, and discuss with him the ways and means of gaining over and winning the affections of a girl.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चैवान्तरापि पुरुषं स्वयमभियुञ्जीत ।<br>स्वयमभियोगिनी हि युवतिः सौभाग्यं जहातीत्याचार्याः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na caivāntarāpi puruṣaṃ svayam abhiyuñjīta |<br>svayam abhiyoginī hi yuvatiḥ saubhāgyaṃ jahātīty ācāryāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">antarā api</i> even in the meantime; <i lang="sa-Latn">puruṣam</i> a man; <i lang="sa-Latn">svayam</i> herself; <i lang="sa-Latn">na ca eva</i> and not at all; <i lang="sa-Latn">abhiyuñjīta</i> should she court; <i lang="sa-Latn">svayam</i> by herself; <i lang="sa-Latn">abhiyoginī hi</i> for making advances; <i lang="sa-Latn">yuvatiḥ</i> a young woman; <i lang="sa-Latn">saubhāgyam</i> her charm (in love); <i lang="sa-Latn">jahāti iti</i> loses, thus; <i lang="sa-Latn">ācāryāḥ</i> (say) the teachers.</p>
+</div>
+<div class="bv-en" data-show="en"><p>But old authors say that although the girl loves the man ever so much, she should not offer herself, or make the first overtures, for a girl who does this loses her dignity, and is liable to be scorned and rejected.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्प्रयुक्तानां त्वभियोगानामानुलोम्येन ग्रहणम् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tat-prayuktānāṃ tv abhiyogānām ānulomyena grahaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But when the man shows his wish to enjoy her, she should be favourable to him</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिष्वक्ता च न विकृतिं भजेत् ।<br>श्लक्ष्णमाकारमजानतीव प्रतिगृहीयात् ।<br>वदनग्रहणे बलात्कारः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pariṣvaktā ca na vikṛtiṃ bhajet |<br>ślakṣṇam ākāram ajānatīva pratigṛhīyāt |<br>vadana-grahaṇe balāt-kāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and should show no change in her demeanour when he embraces her, and should receive all the manifestations of his love as if she were ignorant of the state of his mind. But when he tries to kiss her she should oppose him;</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रतिभावनामभ्यर्थ्यमानायाः कृच्छ्राद्गुह्यसंस्पर्शनम् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rati-bhāvanām abhyarthyamānāyāḥ kṛcchrād guhya-saṃsparśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>when he begs to be allowed to have sexual intercourse with her she should let him touch her private parts only and with considerable difficulty;</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्यर्थितापि नातिविवृता स्वयं स्यात् ।<br>अन्यत्रानिश्चयकालात् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyarthitāpi nātivivṛtā svayaṃ syāt |<br>anyatrāniścaya-kālāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and though importuned by him, she should not yield herself up to him as if of her own accord, but should resists his attempts to have her.</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदा तु मन्येतानुरक्तो मयि न व्यावर्तयिष्यत इति तदैवैनमभियुञ्जानं बालभाव- मोक्षाय त्वरेत् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadā tu manyetānurakto mayi na vyāvartayiṣyata iti tadaivainam abhiyuñjānaṃ bāla-bhāva- mokṣāya tvaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is only, moreover, when she is certain that she is truly loved, and that her lover is indeed devoted to her, and will not change his mind, that she should then give herself up to him, and persuade him to marry her quickly.</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विमुक्तकन्याभावा च विश्वास्येषु प्रकाशयेत् ।<br>इति प्रयोज्यस्योपावर्तनम् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vimukta-kanyā-bhāvā ca viśvāsyeṣu prakāśayet |<br>iti prayojyasyopāvartanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After losing her virginity she should tell her confidential friends about it. Here ends the efforts of a girl to gain over a man.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भवन्ति चात्र श्लोकाः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhavanti cātra ślokāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">bhavanti ca</i> and there are; <i lang="sa-Latn">atra</i> on this; <i lang="sa-Latn">ślokāḥ</i> verses.</p>
+</div>
+<div class="bv-en" data-show="en"><p>There are also some verses on the subject as follows:</p></div>
+</div>
+<div class="bv prose" id="v48-2">
+<p class="bv-n"><a href="#v48-2">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कन्याभियुज्यमाना तु यं मन्येताश्रयं सुखम् ।<br>अनुकूलं च वश्यं च तस्य कुर्यात्परिग्रहम् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kanyābhiyujyamānā tu yaṃ manyetāśrayaṃ sukham |<br>anukūlaṃ ca vaśyaṃ ca tasya kuryāt parigraham ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">abhiyujyamānā tu</i> but being courted; <i lang="sa-Latn">kanyā</i> a girl; <i lang="sa-Latn">yam</i> whom; <i lang="sa-Latn">sukham</i> a pleasant; <i lang="sa-Latn">āśrayam</i> refuge; <i lang="sa-Latn">anukūlam ca</i> and agreeable; <i lang="sa-Latn">vaśyam ca</i> and compliant; <i lang="sa-Latn">manyeta</i> she would think; <i lang="sa-Latn">tasya</i> of him; <i lang="sa-Latn">parigraham</i> acceptance (as husband); <i lang="sa-Latn">kuryāt</i> she should make.</p>
+</div>
+<div class="bv-en" data-show="en"><p>A girl who is much sought after should marry the man that she likes, and whom she thinks would be obedient to her, and capable of giving her pleasure.</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v49">49–50</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v49" data-n="49">
+<p class="sloka" lang="sa" data-show="sa">अनपेक्ष्य गुणान्यत्र रूपमौचित्यमेव च ।<br>कुर्वीत धनलोभेन पतिं सापत्नकेष्वपि ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anapekṣya guṇān yatra rūpam aucityam eva ca |<br>kurvīta dhana-lobhena patiṃ sāpatnakeṣv api ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yatra</i> where; <i lang="sa-Latn">guṇān</i> virtues; <i lang="sa-Latn">rūpam</i> beauty; <i lang="sa-Latn">aucityam eva ca</i> and fitness as well; <i lang="sa-Latn">anapekṣya</i> not regarding; <i lang="sa-Latn">dhana-lobhena</i> through greed for wealth; <i lang="sa-Latn">sāpatnakeṣu api</i> even among rival wives; <i lang="sa-Latn">patim</i> a husband; <i lang="sa-Latn">kurvīta</i> she would take.</p>
+</div>
+<div class="bv-part" id="v50" data-n="50">
+<p class="sloka" lang="sa" data-show="sa">तत्र युक्तगुणं वश्यं शक्तम्बलवदर्थिनम् ।<br>उपायैरभियुञ्जानं कन्या न प्रतिलोभयेत् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra yukta-guṇaṃ vaśyaṃ śaktam balavad arthinam |<br>upāyair abhiyuñjānaṃ kanyā na pratilobhayet ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">tatra</i> in that case; <i lang="sa-Latn">yukta-guṇam</i> a man of fitting virtues; <i lang="sa-Latn">vaśyam</i> compliant; <i lang="sa-Latn">śaktam</i> capable; <i lang="sa-Latn">balavat</i> strongly; <i lang="sa-Latn">arthinam</i> desirous; <i lang="sa-Latn">upāyaiḥ</i> with (various) means; <i lang="sa-Latn">abhiyuñjānam</i> courting (her); <i lang="sa-Latn">kanyā</i> the girl; <i lang="sa-Latn">na pratilobhayet</i> should not attract.</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>But when from the desire of wealth a girl is married by her parents to a rich man without taking into consideration the character or looks of the bridegroom, or when given to a man who has several wives, she never becomes attached to the man, even though he be endowed with good qualities, obedient to her will, active, strong, and healthy, and anxious to please her in every way.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वरं वश्यो दरिद्रोऽपि निर्गुणोऽप्यात्मधारणः ।<br>गुणैर्युक्तोऽपि न त्वेवं बहुसाधारणः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varaṃ vaśyo daridro ’pi nirguṇo ’py ātma-dhāraṇaḥ |<br>guṇair yukto ’pi na tv evaṃ bahu-sādhāraṇaḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">vaśyaḥ</i> a compliant man; <i lang="sa-Latn">daridraḥ api</i> though poor; <i lang="sa-Latn">nirguṇaḥ api</i> though without virtues; <i lang="sa-Latn">ātma-dhāraṇaḥ</i> supporting himself; <i lang="sa-Latn">varam</i> (is) better; <i lang="sa-Latn">na tu evam</i> but not so; <i lang="sa-Latn">guṇaiḥ</i> with virtues; <i lang="sa-Latn">yuktaḥ api</i> though endowed; <i lang="sa-Latn">bahu-sādhāraṇaḥ</i> one shared by many.</p>
+</div>
+<div class="bv-en" data-show="en"><p>A husband who is obedient but yet master of himself, though he be poor and not good looking, is better than one who is common to many women, even though he be handsome and attractive.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रायेण धनिनां दारा बहवो निरवग्रहाः ।<br>बाह्ये सत्युपभोगेऽपि निर्विस्रम्भा बहिःसुखाः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāyeṇa dhanināṃ dārā bahavo niravagrahāḥ |<br>bāhye saty upabhoge ’pi nirvisrambhā bahiḥ-sukhāḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">prāyeṇa</i> for the most part; <i lang="sa-Latn">dhaninām</i> of the rich; <i lang="sa-Latn">dārāḥ</i> the wives; <i lang="sa-Latn">bahavaḥ</i> many; <i lang="sa-Latn">niravagrahāḥ</i> (are) without restraint; <i lang="sa-Latn">bāhye</i> outward; <i lang="sa-Latn">upabhoge</i> enjoyment; <i lang="sa-Latn">sati api</i> even when there is; <i lang="sa-Latn">nirvisrambhāḥ</i> (they are) without trust; <i lang="sa-Latn">bahiḥ-sukhāḥ</i> finding their happiness outside.</p>
+</div>
+<div class="bv-en" data-show="en"><p>The wives of rich men, where there are many wives, are not generally attached to their husbands, and are not confidential with them, and even though they possess all the external enjoyments of life, still have recourse to other men.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नीचो यस्त्वभियुञ्जीत पुरुषः पलितोऽपि वा ।<br>विदेशगतिशीलश्च न स संयोगमर्हति ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nīco yas tv abhiyuñjīta puruṣaḥ palito ’pi vā |<br>videśa-gati-śīlaś ca na sa saṃyogam arhati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yaḥ tu</i> but he who; <i lang="sa-Latn">nīcaḥ</i> a low; <i lang="sa-Latn">puruṣaḥ</i> man; <i lang="sa-Latn">palitaḥ api vā</i> or even a grey-haired one; <i lang="sa-Latn">videśa-gati-śīlaḥ ca</i> and one given to going to foreign lands; <i lang="sa-Latn">abhiyuñjīta</i> should court (her); <i lang="sa-Latn">saḥ</i> he; <i lang="sa-Latn">saṃyogam</i> union; <i lang="sa-Latn">na arhati</i> does not deserve.</p>
+</div>
+<div class="bv-en" data-show="en"><p>A man who is of a low mind, who has fallen from his social position, and who is much given to travelling, does not deserve to be married;</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदृच्छयाभियुक्तो यो दम्भद्यूताधिकोऽपि ।<br>सपत्नीकश्च सापत्यो न स संयोगमर्हति ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadṛcchayābhiyukto yo dambha-dyūtādhiko ’pi |<br>sapatnīkaś ca sāpatyo na sa saṃyogam arhati ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">yaḥ</i> he who; <i lang="sa-Latn">yadṛcchayā</i> at whim; <i lang="sa-Latn">abhiyuktaḥ</i> has paid court; <i lang="sa-Latn">dambha-dyūta-adhikaḥ api</i> also one much given to deceit and gambling; <i lang="sa-Latn">sapatnīkaḥ ca</i> and one who has a wife; <i lang="sa-Latn">sa-apatyaḥ</i> with children; <i lang="sa-Latn">saḥ</i> he; <i lang="sa-Latn">saṃyogam</i> union; <i lang="sa-Latn">na arhati</i> does not deserve.</p>
+</div>
+<div class="bv-en" data-show="en"><p>neither does one who has many wives and children, or one who is devoted to sport and gambling, and who comes to his wife only when he likes.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुणसाम्येऽभियोक्तॄणामेको वरयिता वरः ।<br>तत्राभियोक्तरि श्रैष्ठ्यमनुरागात्मको हि सः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">guṇa-sāmye ’bhiyoktṝṇām eko varayitā varaḥ |<br>tatrābhiyoktari śraiṣṭhyam anurāgātmako hi saḥ ||</p>
+<p class="anvaya" data-show="anvaya"><i lang="sa-Latn">abhiyoktṝṇām</i> of the suitors; <i lang="sa-Latn">guṇa-sāmye</i> when the virtues are equal; <i lang="sa-Latn">ekaḥ</i> the one; <i lang="sa-Latn">varayitā</i> who chooses (her); <i lang="sa-Latn">varaḥ</i> (is) the bridegroom; <i lang="sa-Latn">tatra</i> there; <i lang="sa-Latn">abhiyoktari</i> in (that) suitor; <i lang="sa-Latn">śraiṣṭhyam</i> (lies) superiority; <i lang="sa-Latn">saḥ hi</i> for he; <i lang="sa-Latn">anurāga-ātmakaḥ</i> (is) one whose nature is love.</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of all the lovers of a girl he only is her true husband who possesses the qualities that are liked by her, and such a husband only enjoys real superiority over her, because he is the husband of love.</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text gives the number 48 more than once.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3-3.html"><span>Before</span> (3.3)</a>
+<a rel="next" href="3-5.html"><span>After</span> (3.5)</a>
+</nav>
 </article>
 </main>
 </body>

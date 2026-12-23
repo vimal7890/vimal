@@ -1,88 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 6 · Indic Library</title>
+<title>Sūrya Siddhānta 6: (6) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 6: 24 verses in Sanskrit and transliteration, with an English translation. It begins: na chedyakam ṛte yasmād bhedā grahaṇayoḥ sphuṭāḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 6: (6). 24 verses in Sanskrit and transliteration, with an English translation. “Since, without a projection (chedyaka), the precise (sphuṭa) differences of the two eclipses are not…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/6">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 6 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 6: 24 verses in Sanskrit and transliteration, with an English translation. It begins: na chedyakam ṛte yasmād bhedā grahaṇayoḥ sphuṭāḥ.">
+<meta property="og:title" content="Sūrya Siddhānta 6: (6) · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 6: (6). 24 verses in Sanskrit and transliteration, with an English translation. “Since, without a projection (chedyaka), the precise (sphuṭa) differences of the two eclipses are not…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/6">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="5.html">
+<link rel="next" href="7.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">6</span> <span class="ref-sa" lang="sa">६</span></h1>
-<p class="ch-sub">Adhyāya 6: 24 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="6">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ६</p>
+<p class="over">Chapter 6</p>
+<h1>(6)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">6.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न छेद्यकमृते यस्माद्भेदा ग्रहणयोः स्फुटाः ।<br>ज्ञायन्ते तत्प्रवक्ष्यामि छेद्यकज्ञानमुत्तमम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na chedyakam ṛte yasmād bhedā grahaṇayoḥ sphuṭāḥ |<br>jñāyante tat pravakṣyāmi chedyakajñānam uttamam ||</p></div><div class="bv-en" data-show="en"><p>Since, without a projection (chedyaka), the precise (sphuṭa) differences of the two eclipses are not understood, I shall proceed to explain the exalted doctrine of the projection.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">6.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुसाधितायामवनौ बिन्दुं कृत्वा ततो लिखेत् ।<br>सप्तवर्गाङ्गुलेनादौ मण्डलं वलनाश्रितम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">susādhitāyām avanau binduṃ kṛtvā tato likhet |<br>saptavargāṅgulenādau maṇḍalaṃ valanāśritam ||</p></div><div class="bv-en" data-show="en"><p>Having fixed, upon a well prepared surface, a point, describe from it, in the first place, with a radius of forty-nine digits (aṅgula), a circle for the deflection (valana):</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">6.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धसम्मितेन द्वितीयकम् ।<br>मण्डलं तत्समासाख्यं ग्राह्यार्धेन तृतीयकम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhasammitena dvitīyakam |<br>maṇḍalaṃ tat samāsākhyaṃ grāhyārdhena tṛtīyakam ||</p></div><div class="bv-en" data-show="en"><p>Then a second circle, with a radius equal to half the sum of the eclipsed and eclipsing bodies; this is called the aggregate-circle (samāsa); then a third, with a radius equal to half the eclipsed body.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">6.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">याम्योत्तराप्राच्यपरासाधनं पूर्ववद्दिशाम् ।<br>प्रागिन्दोर्ग्रहणं पश्चान्मोक्षोऽर्कस्य विपर्ययात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāmyottarāprācyaparāsādhanaṃ pūrvavad diśām |<br>prāg indor grahaṇaṃ paścān mokṣo 'rkasya viparyayāt ||</p></div><div class="bv-en" data-show="en"><p>The determination of the directions, north, south, east, and west, is as formerly. In a lunar eclipse, contact (grahaṇa) takes place on the east, and separation (moksha) on the west; in a solar eclipse, the contrary.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">6.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथादिशं प्राग्रहणं वलनं हिमदीधितेः ।<br>मौक्षिकं तु विपर्यस्तं विपरीतमिदं रवेः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathādiśaṃ prāgrahaṇaṃ valanaṃ himadīdhiteḥ |<br>maukṣikaṃ tu viparyastaṃ viparītam idaṃ raveḥ ||</p></div><div class="bv-en" data-show="en"><p>In a lunar eclipse, the deflection (valana) for the contact is to be laid off in its own proper direction, but that for the separation in reverse; in an eclipse of the sun, the contrary is the case.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">6.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वलनाग्रान्नयेन्मध्यं सूत्रं यद्यत्र संस्पृशेत् ।<br>तत्समासे ततो देयौ विक्षेपौ ग्रासमौक्षिकौ ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">valanāgrān nayen madhyaṃ sūtraṃ yady atra saṃspṛśet |<br>tatsamāse tato deyau vikṣepau grāsamaukṣikau ||</p></div><div class="bv-en" data-show="en"><p>From the extremity of either deflection draw a line to the centre: from the point where that cuts the aggregate-circle (samāsa) are to be laid off the latitudes of contact and of separation.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">6.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विक्षेपाग्रात्पुनः सूत्रं मध्यबिन्दुं प्रवेशयेत् ।<br>तद्ग्राह्यबिन्दुसंस्पर्शाद्ग्रासमोक्षौ विनिर्दिशेत् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikṣepāgrāt punaḥ sūtraṃ madhyabinduṃ praveśayet |<br>tadgrāhyabindusaṃsparśād grāsamokṣau vinirdiśet ||</p></div><div class="bv-en" data-show="en"><p>From the extremity of the latitude, again, draw a line to the central point: where that, in either case, touches the eclipsed body, there point out the contact and separation.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">6.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यशोऽर्कस्य विक्षेपाः परिलेखे यथादिशम् ।<br>विपरीताः शशाङ्कस्य तद्वशादथ मध्यमम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaśo 'rkasya vikṣepāḥ parilekhe yathādiśam |<br>viparītāḥ śaśāṅkasya tadvaśād atha madhyamam ||</p></div><div class="bv-en" data-show="en"><p>Always, in a solar eclipse, the latitudes are to be drawn in the figure (parilekha) in their proper direction; in a lunar eclipse, in the opposite direction. In accordance with this, then, for the middle of the eclipse,</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">6.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वलनं प्राङ्मुखं देयं तद्विक्षेपैकता यदि ।<br>भेदे पश्चान्मुखं देयमिन्दोर्भानोर्विपर्ययात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">valanaṃ prāṅmukhaṃ deyaṃ tadvikṣepaikatā yadi |<br>bhede paścān mukhaṃ deyam indor bhānor viparyayāt ||</p></div><div class="bv-en" data-show="en"><p>The deflection is to be laid off—eastward, when it and the latitude are of the same direction; when they are of different directions, it is to be laid off westward: this is for a lunar eclipse; in a solar, the contrary is the case.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">6.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वलनाग्रात्पुनः सूत्रं मध्यबिन्दुं प्रवेशयेत् ।<br>मध्यसूत्रेण विक्षेपं वलनाभिमुखं नयेत् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">valanāgrāt punaḥ sūtraṃ madhyabinduṃ praveśayet |<br>madhyasūtreṇa vikṣepaṃ valanābhimukhaṃ nayet ||</p></div><div class="bv-en" data-show="en"><p>From the end of the deflection, again, draw a line to the central point, and upon this line of the middle lay off the latitude, in the direction of the deflection.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">6.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विक्षेपाग्राल्लिखेद्वृत्तं ग्राहकार्धेन तेन यत् ।<br>ग्राह्यवृत्तं समाक्रान्तं तद्ग्रस्तं तमसा भवेत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikṣepāgrāl likhed vṛttaṃ grāhakārdhena tena yat |<br>grāhyavṛttaṃ samākrāntaṃ tadgrastaṃ tamasā bhavet ||</p></div><div class="bv-en" data-show="en"><p>From the extremity of the latitude describe a circle with a radius equal to half the measure of the eclipsing body: whatever of the disk of the eclipsed body is enclosed within that circle, so much is swallowed up by the darkness (tamas).</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">6.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">छेद्यकं लिखता भूमौ फलके वा विपश्चिता ।<br>विपर्ययो दिशां कार्यः पूर्वापरकपालयोः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">chedyakaṃ likhatā bhūmau phalake vā vipaścitā |<br>viparyayo diśāṃ kāryaḥ pūrvāparakapālayoḥ ||</p></div><div class="bv-en" data-show="en"><p>By the wise man who draws the projection (chedyaka), upon the ground or upon a board, a reversal of directions is to be made in the eastern and western hemispheres.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">6.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वच्छत्वाद्द्वादशांशोऽपि ग्रस्तश्चन्द्रस्य दृश्यते ।<br>लिप्तात्रयमपि ग्रस्तं तीक्ष्णत्वान्न विवस्वतः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svacchatvād dvādaśāṃśo 'pi grastaś candrasya dṛśyate |<br>liptātrayam api grastaṃ tīkṣṇatvān na vivasvataḥ ||</p></div><div class="bv-en" data-show="en"><p>Owing to her clearness, even the twelfth part of the moon, when eclipsed (grasta), is observable; but, owing to his piercing brilliancy, even three minutes of the sun, when eclipsed, are not observable.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">6.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वसंज्ञितास्त्रयः कार्या विक्षेपाग्रेषु बिन्दवः ।<br>तत्र प्राङ्मध्ययोर्मध्ये तथा मौक्षिकमध्ययोः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svasaṃjñitās trayaḥ kāryā vikṣepāgreṣu bindavaḥ |<br>tatra prāṅmadhyayor madhye tathā maukṣikamadhyayoḥ ||</p></div><div class="bv-en" data-show="en"><p>At the extremities of the latitudes make three points, of corresponding names; then, between that of the contact and that of the middle, and likewise between that of the separation and that of the middle,</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">6.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लिखेन्मत्स्यौ तयोर्मध्यान्मुखपुच्छविनिःसृतम् ।<br>प्रसार्य सूत्रद्वितयं तयोर्यत्र युतिर्भवेत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">likhen matsyau tayor madhyān mukhapucchaviniḥsṛtam |<br>prasārya sūtradvitayaṃ tayor yatra yutir bhavet ||</p></div><div class="bv-en" data-show="en"><p>Describe two fish-figures (matsya): from the middle of these having drawn out two lines projecting through the mouth and tail, wherever their intersection takes place,</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">6.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र सूत्रेण विलिखेच्चापं बिन्दुत्रयस्पृशा ।<br>स पन्था ग्राहकस्योक्ता येनासौ सम्प्रयास्यति ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra sūtreṇa vilikhec cāpaṃ bindutrayaspṛśā |<br>sa panthā grāhakasyoktā yenāsau samprayāsyati ||</p></div><div class="bv-en" data-show="en"><p>There, with a line touching the three points, describe an arc: that is called the path of the eclipsing body, upon which the latter will move forward.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">6.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धात्प्रोज्झ्येष्टग्रासमागतम् ।<br>अवशिष्टाङ्गुलसमां शलाकां मध्यबिन्दुतः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhāt projjhyeṣṭagrāsam āgatam |<br>avaśiṣṭāṅgulasamāṃ śalākāṃ madhyabindutaḥ ||</p></div><div class="bv-en" data-show="en"><p>From half the sum of the eclipsed and eclipsing bodies subtract the amount of obscuration, as calculated for any given time: take a little stick equal to the remainder, in digits, and, from the central point,</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">6.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोर्मार्गोन्मुखीं दद्याद्ग्रासतः प्राग्ग्रहाश्रिताम् ।<br>विमुञ्चतो मोक्षदिशि ग्राहकाध्वानमेव सा ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayor mārgonmukhīṃ dadyād grāsataḥ prāggrahāśritām |<br>vimuñcato mokṣadiśi grāhakādhvānam eva sā ||</p></div><div class="bv-en" data-show="en"><p>Lay it off toward the path upon either side—when the time is before that of greatest obscuration, toward the side of contact; when the obscuration is decreasing, in the direction of separation—and where the stick and the path of the eclipsing body</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">6.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्पृशेद्यत्र ततो वृत्तं ग्राहकार्धेन संलिखेत् ।<br>तेन ग्राह्यं यदाक्रान्तं तत्तमोग्रस्तमादिशेत् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">spṛśed yatra tato vṛttaṃ grāhakārdhena saṃlikhet |<br>tena grāhyaṃ yadākrāntaṃ tat tamograstam ādiśet ||</p></div><div class="bv-en" data-show="en"><p>Meet one another, from that point describe a circle with a radius equal to half the eclipsing body: whatever of the eclipsed body is included within it, that point out as swallowed up by the darkness (tamas).</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">6.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मानान्तरार्धेन मितां शलाकां ग्रासदिङ्मुखीम् ।<br>निमीलनाख्यां दद्यात्सा तन्मार्गे यत्र संस्पृशेत् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mānāntarārdhena mitāṃ śalākāṃ grāsadiṅmukhīm |<br>nimīlanākhyāṃ dadyāt sā tanmārge yatra saṃspṛśet ||</p></div><div class="bv-en" data-show="en"><p>Take a little stick equal to half the difference of the measures (māna), and lay it off in the direction of contact, calling it the stick of immersion (nimīlana): where it touches the path,</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">6.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततो ग्राहकखण्डेन प्राग्वन्मण्डलमालिखेत् ।<br>तद्ग्राह्यमण्डलयुतिर्यत्र तत्र निमीलनम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tato grāhakakhaṇḍena prāgvan maṇḍalam ālikhet |<br>tadgrāhyamaṇḍalayutir yatra tatra nimīlanam ||</p></div><div class="bv-en" data-show="en"><p>From that point, with a radius equal to half the eclipsing body, draw a circle, as in the former case: where this meets the circle of the eclipsed body, there immersion takes place.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">6.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमुन्मीलने मोक्षदिङ्मुखीं सम्प्रसारयेत् ।<br>विलिखेन्मण्डलं प्राग्वदुन्मीलनमथोक्तवत् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam unmīlane mokṣadiṅmukhīṃ samprasārayet |<br>vilikhen maṇḍalaṃ prāgvad unmīlanam athoktavat ||</p></div><div class="bv-en" data-show="en"><p>So also for the emergence (unmīlana), lay it off in the direction of separation, and describe a circle, as before: it will show the point of emergence in the manner explained.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">6.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्धादूने सधूंरं स्यात्कृष्णमर्धाधिकं भवेत् ।<br>विमुञ्चतः कृष्णतांरं कपिलं सकलग्रहे ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ardhād ūne sadhūṃraṃ syāt kṛṣṇam ardhādhikaṃ bhavet |<br>vimuñcataḥ kṛṣṇatāṃraṃ kapilaṃ sakalagrahe ||</p></div><div class="bv-en" data-show="en"><p>The part obscured, when less than half, will be dusky (sadhūmra); when more than half, it will be black; when emerging, it is dark copper-color (kṛṣṇatāmra); when the obscuration is total, it is tawny (kapila).</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">6.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रहस्यमेतद्देवानां न देयं यस्य कस्यचित् ।<br>सुपरीक्षितशिष्याय देयं वत्सरवासिने ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rahasyam etad devānāṃ na deyaṃ yasya kasyacit |<br>suparīkṣitaśiṣyāya deyaṃ vatsaravāsine ||</p></div><div class="bv-en" data-show="en"><p>This mystery of the gods is not to be imparted indiscriminately: it is to be made known to the well-tried pupil, who remains a year under instruction.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न छेद्यकमृते यस्माद्भेदा ग्रहणयोः स्फुटाः ।<br>ज्ञायन्ते तत्प्रवक्ष्यामि छेद्यकज्ञानमुत्तमम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na chedyakam ṛte yasmād bhedā grahaṇayoḥ sphuṭāḥ |<br>jñāyante tat pravakṣyāmi chedyakajñānam uttamam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="5.html">← 5</a><a class="next" rel="next" href="7.html">7 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Since, without a projection (chedyaka), the precise (sphuṭa) differences of the two eclipses are not understood, I shall proceed to explain the exalted doctrine of the projection.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुसाधितायामवनौ बिन्दुं कृत्वा ततो लिखेत् ।<br>सप्तवर्गाङ्गुलेनादौ मण्डलं वलनाश्रितम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">susādhitāyām avanau binduṃ kṛtvā tato likhet |<br>saptavargāṅgulenādau maṇḍalaṃ valanāśritam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having fixed, upon a well prepared surface, a point, describe from it, in the first place, with a radius of forty-nine digits (aṅgula), a circle for the deflection (valana):</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धसम्मितेन द्वितीयकम् ।<br>मण्डलं तत्समासाख्यं ग्राह्यार्धेन तृतीयकम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhasammitena dvitīyakam |<br>maṇḍalaṃ tat samāsākhyaṃ grāhyārdhena tṛtīyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then a second circle, with a radius equal to half the sum of the eclipsed and eclipsing bodies; this is called the aggregate-circle (samāsa); then a third, with a radius equal to half the eclipsed body.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">याम्योत्तराप्राच्यपरासाधनं पूर्ववद्दिशाम् ।<br>प्रागिन्दोर्ग्रहणं पश्चान्मोक्षोऽर्कस्य विपर्ययात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāmyottarāprācyaparāsādhanaṃ pūrvavad diśām |<br>prāg indor grahaṇaṃ paścān mokṣo ’rkasya viparyayāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The determination of the directions, north, south, east, and west, is as formerly. In a lunar eclipse, contact (grahaṇa) takes place on the east, and separation (moksha) on the west; in a solar eclipse, the contrary.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथादिशं प्राग्रहणं वलनं हिमदीधितेः ।<br>मौक्षिकं तु विपर्यस्तं विपरीतमिदं रवेः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathādiśaṃ prāgrahaṇaṃ valanaṃ himadīdhiteḥ |<br>maukṣikaṃ tu viparyastaṃ viparītam idaṃ raveḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In a lunar eclipse, the deflection (valana) for the contact is to be laid off in its own proper direction, but that for the separation in reverse; in an eclipse of the sun, the contrary is the case.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वलनाग्रान्नयेन्मध्यं सूत्रं यद्यत्र संस्पृशेत् ।<br>तत्समासे ततो देयौ विक्षेपौ ग्रासमौक्षिकौ ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">valanāgrān nayen madhyaṃ sūtraṃ yady atra saṃspṛśet |<br>tatsamāse tato deyau vikṣepau grāsamaukṣikau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the extremity of either deflection draw a line to the centre: from the point where that cuts the aggregate-circle (samāsa) are to be laid off the latitudes of contact and of separation.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विक्षेपाग्रात्पुनः सूत्रं मध्यबिन्दुं प्रवेशयेत् ।<br>तद्ग्राह्यबिन्दुसंस्पर्शाद्ग्रासमोक्षौ विनिर्दिशेत् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikṣepāgrāt punaḥ sūtraṃ madhyabinduṃ praveśayet |<br>tadgrāhyabindusaṃsparśād grāsamokṣau vinirdiśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the extremity of the latitude, again, draw a line to the central point: where that, in either case, touches the eclipsed body, there point out the contact and separation.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यशोऽर्कस्य विक्षेपाः परिलेखे यथादिशम् ।<br>विपरीताः शशाङ्कस्य तद्वशादथ मध्यमम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaśo ’rkasya vikṣepāḥ parilekhe yathādiśam |<br>viparītāḥ śaśāṅkasya tadvaśād atha madhyamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Always, in a solar eclipse, the latitudes are to be drawn in the figure (parilekha) in their proper direction; in a lunar eclipse, in the opposite direction. In accordance with this, then, for the middle of the eclipse,</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वलनं प्राङ्मुखं देयं तद्विक्षेपैकता यदि ।<br>भेदे पश्चान्मुखं देयमिन्दोर्भानोर्विपर्ययात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">valanaṃ prāṅmukhaṃ deyaṃ tadvikṣepaikatā yadi |<br>bhede paścān mukhaṃ deyam indor bhānor viparyayāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The deflection is to be laid off—eastward, when it and the latitude are of the same direction; when they are of different directions, it is to be laid off westward: this is for a lunar eclipse; in a solar, the contrary is the case.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वलनाग्रात्पुनः सूत्रं मध्यबिन्दुं प्रवेशयेत् ।<br>मध्यसूत्रेण विक्षेपं वलनाभिमुखं नयेत् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">valanāgrāt punaḥ sūtraṃ madhyabinduṃ praveśayet |<br>madhyasūtreṇa vikṣepaṃ valanābhimukhaṃ nayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the end of the deflection, again, draw a line to the central point, and upon this line of the middle lay off the latitude, in the direction of the deflection.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विक्षेपाग्राल्लिखेद्वृत्तं ग्राहकार्धेन तेन यत् ।<br>ग्राह्यवृत्तं समाक्रान्तं तद्ग्रस्तं तमसा भवेत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikṣepāgrāl likhed vṛttaṃ grāhakārdhena tena yat |<br>grāhyavṛttaṃ samākrāntaṃ tadgrastaṃ tamasā bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the extremity of the latitude describe a circle with a radius equal to half the measure of the eclipsing body: whatever of the disk of the eclipsed body is enclosed within that circle, so much is swallowed up by the darkness (tamas).</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">छेद्यकं लिखता भूमौ फलके वा विपश्चिता ।<br>विपर्ययो दिशां कार्यः पूर्वापरकपालयोः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">chedyakaṃ likhatā bhūmau phalake vā vipaścitā |<br>viparyayo diśāṃ kāryaḥ pūrvāparakapālayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the wise man who draws the projection (chedyaka), upon the ground or upon a board, a reversal of directions is to be made in the eastern and western hemispheres.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वच्छत्वाद्द्वादशांशोऽपि ग्रस्तश्चन्द्रस्य दृश्यते ।<br>लिप्तात्रयमपि ग्रस्तं तीक्ष्णत्वान्न विवस्वतः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svacchatvād dvādaśāṃśo ’pi grastaś candrasya dṛśyate |<br>liptātrayam api grastaṃ tīkṣṇatvān na vivasvataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Owing to her clearness, even the twelfth part of the moon, when eclipsed (grasta), is observable; but, owing to his piercing brilliancy, even three minutes of the sun, when eclipsed, are not observable.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वसंज्ञितास्त्रयः कार्या विक्षेपाग्रेषु बिन्दवः ।<br>तत्र प्राङ्मध्ययोर्मध्ये तथा मौक्षिकमध्ययोः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svasaṃjñitās trayaḥ kāryā vikṣepāgreṣu bindavaḥ |<br>tatra prāṅmadhyayor madhye tathā maukṣikamadhyayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At the extremities of the latitudes make three points, of corresponding names; then, between that of the contact and that of the middle, and likewise between that of the separation and that of the middle,</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लिखेन्मत्स्यौ तयोर्मध्यान्मुखपुच्छविनिःसृतम् ।<br>प्रसार्य सूत्रद्वितयं तयोर्यत्र युतिर्भवेत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">likhen matsyau tayor madhyān mukhapucchaviniḥsṛtam |<br>prasārya sūtradvitayaṃ tayor yatra yutir bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Describe two fish-figures (matsya): from the middle of these having drawn out two lines projecting through the mouth and tail, wherever their intersection takes place,</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र सूत्रेण विलिखेच्चापं बिन्दुत्रयस्पृशा ।<br>स पन्था ग्राहकस्योक्ता येनासौ सम्प्रयास्यति ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra sūtreṇa vilikhec cāpaṃ bindutrayaspṛśā |<br>sa panthā grāhakasyoktā yenāsau samprayāsyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There, with a line touching the three points, describe an arc: that is called the path of the eclipsing body, upon which the latter will move forward.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धात्प्रोज्झ्येष्टग्रासमागतम् ।<br>अवशिष्टाङ्गुलसमां शलाकां मध्यबिन्दुतः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhāt projjhyeṣṭagrāsam āgatam |<br>avaśiṣṭāṅgulasamāṃ śalākāṃ madhyabindutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From half the sum of the eclipsed and eclipsing bodies subtract the amount of obscuration, as calculated for any given time: take a little stick equal to the remainder, in digits, and, from the central point,</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोर्मार्गोन्मुखीं दद्याद्ग्रासतः प्राग्ग्रहाश्रिताम् ।<br>विमुञ्चतो मोक्षदिशि ग्राहकाध्वानमेव सा ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayor mārgonmukhīṃ dadyād grāsataḥ prāggrahāśritām |<br>vimuñcato mokṣadiśi grāhakādhvānam eva sā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Lay it off toward the path upon either side—when the time is before that of greatest obscuration, toward the side of contact; when the obscuration is decreasing, in the direction of separation—and where the stick and the path of the eclipsing body</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्पृशेद्यत्र ततो वृत्तं ग्राहकार्धेन संलिखेत् ।<br>तेन ग्राह्यं यदाक्रान्तं तत्तमोग्रस्तमादिशेत् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">spṛśed yatra tato vṛttaṃ grāhakārdhena saṃlikhet |<br>tena grāhyaṃ yadākrāntaṃ tat tamograstam ādiśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Meet one another, from that point describe a circle with a radius equal to half the eclipsing body: whatever of the eclipsed body is included within it, that point out as swallowed up by the darkness (tamas).</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मानान्तरार्धेन मितां शलाकां ग्रासदिङ्मुखीम् ।<br>निमीलनाख्यां दद्यात्सा तन्मार्गे यत्र संस्पृशेत् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mānāntarārdhena mitāṃ śalākāṃ grāsadiṅmukhīm |<br>nimīlanākhyāṃ dadyāt sā tanmārge yatra saṃspṛśet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take a little stick equal to half the difference of the measures (māna), and lay it off in the direction of contact, calling it the stick of immersion (nimīlana): where it touches the path,</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततो ग्राहकखण्डेन प्राग्वन्मण्डलमालिखेत् ।<br>तद्ग्राह्यमण्डलयुतिर्यत्र तत्र निमीलनम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tato grāhakakhaṇḍena prāgvan maṇḍalam ālikhet |<br>tadgrāhyamaṇḍalayutir yatra tatra nimīlanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From that point, with a radius equal to half the eclipsing body, draw a circle, as in the former case: where this meets the circle of the eclipsed body, there immersion takes place.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमुन्मीलने मोक्षदिङ्मुखीं सम्प्रसारयेत् ।<br>विलिखेन्मण्डलं प्राग्वदुन्मीलनमथोक्तवत् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam unmīlane mokṣadiṅmukhīṃ samprasārayet |<br>vilikhen maṇḍalaṃ prāgvad unmīlanam athoktavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So also for the emergence (unmīlana), lay it off in the direction of separation, and describe a circle, as before: it will show the point of emergence in the manner explained.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्धादूने सधूंरं स्यात्कृष्णमर्धाधिकं भवेत् ।<br>विमुञ्चतः कृष्णतांरं कपिलं सकलग्रहे ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ardhād ūne sadhūṃraṃ syāt kṛṣṇam ardhādhikaṃ bhavet |<br>vimuñcataḥ kṛṣṇatāṃraṃ kapilaṃ sakalagrahe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The part obscured, when less than half, will be dusky (sadhūmra); when more than half, it will be black; when emerging, it is dark copper-color (kṛṣṇatāmra); when the obscuration is total, it is tawny (kapila).</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रहस्यमेतद्देवानां न देयं यस्य कस्यचित् ।<br>सुपरीक्षितशिष्याय देयं वत्सरवासिने ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rahasyam etad devānāṃ na deyaṃ yasya kasyacit |<br>suparīkṣitaśiṣyāya deyaṃ vatsaravāsine ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This mystery of the gods is not to be imparted indiscriminately: it is to be made known to the well-tried pupil, who remains a year under instruction.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="5.html"><span>Before</span> (5)</a>
+<a rel="next" href="7.html"><span>After</span> (7)</a>
+</nav>
 </article>
 </main>
 </body>

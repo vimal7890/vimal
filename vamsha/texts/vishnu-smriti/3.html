@@ -1,162 +1,849 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1f3a52">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viṣṇu Smṛti 3 · Indic Library</title>
+<title>Viṣṇu Smṛti 3: The duties of a king · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Viṣṇu Smṛti, Adhyāya 3: 98 verses in Sanskrit and transliteration, with an English translation. It begins: atha rājadharmāḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Viṣṇu Smṛti, chapter 3: The duties of a king. 98 verses in Sanskrit and transliteration, with an English translation. “Now the duties of a king are:”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/vishnu-smriti/3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Viṣṇu Smṛti 3 · Indic Library">
-<meta property="og:description" content="Viṣṇu Smṛti, Adhyāya 3: 98 verses in Sanskrit and transliteration, with an English translation. It begins: atha rājadharmāḥ.">
+<meta property="og:title" content="Viṣṇu Smṛti 3: The duties of a king · Indic Library">
+<meta property="og:description" content="Viṣṇu Smṛti, chapter 3: The duties of a king. 98 verses in Sanskrit and transliteration, with an English translation. “Now the duties of a king are:”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/vishnu-smriti/3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2.html">
+<link rel="next" href="4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Viṣṇu Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Viṣṇu Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Viṣṇu Smṛti <span class="ref">3</span> <span class="ref-sa" lang="sa">३</span></h1>
-<p class="ch-sub">Adhyāya 3: 98 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Viṣṇu Smṛti" data-sa="विष्णुस्मृतिः" data-ref="3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ३</p>
+<p class="over">Chapter 3</p>
+<h1>The duties of a king</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-vishnu-smriti">V. Krishnamacharya’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-vishnu-smriti">Julius Jolly, 1880</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथ राजधर्माः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atha rājadharmāḥ ||</p></div><div class="bv-en" data-show="en"><p>Now the duties of a king are:</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रजापरिपालनम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajāparipālanam ||</p></div><div class="bv-en" data-show="en"><p>To protect his people,</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्णाश्रमाणां स्वे स्वे धर्मे व्यवस्थापनम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṇāśramāṇāṃ sve sve dharme vyavasthāpanam ||</p></div><div class="bv-en" data-show="en"><p>And to keep the four castes and the four orders in the practice of their several duties.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजा च जाङ्गलं पशव्यं सस्योपेतं देशमाश्रयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājā ca jāṅgalaṃ paśavyaṃ sasyopetaṃ deśam āśrayet ||</p></div><div class="bv-en" data-show="en"><p>Let the king fix his abode in a district containing open plains, fit for cattle, and abounding in grain;</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैश्यशूद्रप्रायं च ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśyaśūdraprāyaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>And inhabited by many Vaiśyas and Śūdras.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र धन्वनृमहीवारिवृक्षगिरिदुर्गाणामन्यतमं दुर्गमाश्रयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra dhanvanṛmahīvārivṛkṣagiridurgāṇām anyatamaṃ durgam āśrayet ||</p></div><div class="bv-en" data-show="en"><p>There let him reside in a stronghold (the strength of which consists) either in (its being surrounded by) a desert, or in (a throng of) armed men, or in fortifications (of stone, brick, or others), or in water (enclosing it on all sides), or in trees, or in mountains (sheltering it against a foreign invasion).</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्रस्थश्च स्वस्वग्रामाधिपान्कुर्यात् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatrasthaś ca svasvagrāmādhipān kuryāt ||</p></div><div class="bv-en" data-show="en"><p>(While he resides) there, let him appoint chiefs (or governors) in every village;</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दशाध्यक्षान् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daśādhyakṣān ||</p></div><div class="bv-en" data-show="en"><p>Also, lords of every ten villages;</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शताध्यक्षान् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śatādhyakṣān ||</p></div><div class="bv-en" data-show="en"><p>And lords of every hundred villages;</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशाध्यक्षांश्च ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśādhyakṣāṃś ca ||</p></div><div class="bv-en" data-show="en"><p>And lords of a whole district.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्रामदोषाणां ग्रामाध्यक्षः परिहारं कुर्यात् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grāmadoṣāṇāṃ grāmādhyakṣaḥ parihāraṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>If any offence has been committed in a village, let the lord of that village suppress the evil (and give redress to those that have been wronged).</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अशक्तो दशग्रामाध्यक्षाय निवेदयेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśakto daśagrāmādhyakṣāya nivedayet ||</p></div><div class="bv-en" data-show="en"><p>If he is unable to do so, let him announce it to the lord of ten villages;</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोऽप्यशक्तः शताध्यक्षाय ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">so 'py aśaktaḥ śatādhyakṣāya ||</p></div><div class="bv-en" data-show="en"><p>If he too is unable, let him announce it to the lord of a hundred villages;</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोऽप्यशक्तो देशाध्यक्षाय ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">so 'py aśakto deśādhyakṣāya ||</p></div><div class="bv-en" data-show="en"><p>If he too is unable, let him announce it to the lord of the whole district.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशाध्यक्षोऽपि सर्वात्मना दोषमुच्छिन्द्यात् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśādhyakṣo 'pi sarvātmanā doṣam ucchindyāt ||</p></div><div class="bv-en" data-show="en"><p>The lord of the whole district must eradicate the evil to the best of his power.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकरशुल्कतरनागवनेश्वाप्तान्नियुञ्जीत ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākaraśulkataranāgavaneśv āptān niyuñjīta ||</p></div><div class="bv-en" data-show="en"><p>Let the king appoint able officials for the working of his mines, for the levying of taxes and of the fares to be paid at ferries, and for his elephants and forests.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्मिष्ठान्धर्मकार्येषु ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmiṣṭhān dharmakāryeṣu ||</p></div><div class="bv-en" data-show="en"><p>(Let him appoint) pious persons for performing acts of piety (such as bestowing gifts on the indigent, and the like);</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निपुणानर्थकार्येषु ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nipuṇān arthakāryeṣu ||</p></div><div class="bv-en" data-show="en"><p>Skilled men for financial business (such as examining gold and other precious metals);</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूरान्संग्रामकर्मसु ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūrān saṃgrāmakarmasu ||</p></div><div class="bv-en" data-show="en"><p>Brave men for fighting;</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उग्रानुग्रेषु ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ugrān ugreṣu ||</p></div><div class="bv-en" data-show="en"><p>Stern men for acts of rigour (such as beating and killing);</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षण्ढान्स्त्रीषु ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṇḍhān strīṣu ||</p></div><div class="bv-en" data-show="en"><p>Eunuchs for his wives (as their guardians).</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रजाभ्यो बल्यर्थं संवत्सरेण धान्यतः षष्ठमंशमादद्यात् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajābhyo balyarthaṃ saṃvatsareṇa dhānyataḥ ṣaṣṭham aṃśam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>He must take from his subjects as taxes a sixth part every year of the grain;</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वसस्येभ्यश्च ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvasasyebhyaś ca ||</p></div><div class="bv-en" data-show="en"><p>And (a sixth part) of all (other) seeds;</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विकं शतं पशुहिरण्येभ्यो वस्त्रेभ्यश्च ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvikaṃ śataṃ paśuhiraṇyebhyo vastrebhyaś ca ||</p></div><div class="bv-en" data-show="en"><p>Two in the hundred, of cattle, gold, and clothes;</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मांसमधुघृतौषधिगन्धपुष्पमूलफलरसदारुपत्राजिनमृद्भाण्डाश्मभाण्डवैदलेभ्यः षाष्ठभागं राजा ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māṃsamadhughṛtauṣadhigandhapuṣpamūlaphalarasadārupatrājinamṛdbhāṇḍāśmabhāṇḍavaidalebhyaḥ ṣāṣṭhabhāgaṃ rājā ||</p></div><div class="bv-en" data-show="en"><p>A sixth part of flesh, honey, clarified butter, herbs, perfumes, flowers, roots, fruits, liquids and condiments, wood, leaves (of the Palmyra tree and others), skins, earthen pots, stone vessels, and anything made of split bamboo.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यः करादानं न कुर्यात् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaḥ karādānaṃ na kuryāt ||</p></div><div class="bv-en" data-show="en"><p>Let him not levy any tax upon Brāhmaṇas.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ते हि राज्ञो धर्मकराः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">te hi rājño dharmakarāḥ ||</p></div><div class="bv-en" data-show="en"><p>For they pay taxes to him in the shape of their pious acts.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजा च प्रजाभ्यः सुकृतदुष्कृतेभ्यः षष्ठांशभाक् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājā ca prajābhyaḥ sukṛtaduṣkṛtebhyaḥ ṣaṣṭhāṃśabhāk ||</p></div><div class="bv-en" data-show="en"><p>A sixth part both of the virtuous deeds and of the iniquitous acts committed by his subjects goes to the king.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वदेशपण्याच्च शुल्कांशं दशममादद्यात् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadeśapaṇyāc ca śulkāṃśaṃ daśamam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>Let him take a tenth part of (the price of) marketable commodities (sold) in his own country;</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परदेशपण्याच्च विंशतितमम् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paradeśapaṇyāc ca viṃśatitamam ||</p></div><div class="bv-en" data-show="en"><p>And a twentieth part of (the price of) goods (sold) in another country.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुल्कस्थानादपाक्रामन्सर्वापहारमाप्नुयात् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śulkasthānād apākrāman sarvāpahāram āpnuyāt ||</p></div><div class="bv-en" data-show="en"><p>Any (seller or buyer) who (fraudulently) avoids a toll-house (situated on his road), shall lose all his goods.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिल्पिनः कर्मजीविनश्च मासेनैकं राज्ञः कर्म कुर्युः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śilpinaḥ karmajīvinaś ca māsenaikaṃ rājñaḥ karma kuryuḥ ||</p></div><div class="bv-en" data-show="en"><p>Artizans (such as blacksmiths), manual labourers (such as carpenters), and Śūdras shall do work for the king for a day in each month.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वाम्यमात्यदुर्गकोशदण्डराष्ट्रमित्राणि प्रकृतयः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svāmyamātyadurgakośadaṇḍarāṣṭramitrāṇi prakṛtayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The monarch, his council, his fortress, his treasure, his army, his realm, and his ally are the seven constituent elements of a state.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्दूषकांश्च हन्यात् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taddūṣakāṃś ca hanyāt ||</p></div><div class="bv-en" data-show="en"><p>(The king) must punish those who try to subvert any one among them.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वराष्ट्रपरराष्ट्रयोश्च चारचक्षुः स्यात् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svarāṣṭrapararāṣṭrayoś ca cāracakṣuḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>He must explore, by means of spies, both the state of his own kingdom and of his foe's.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">3.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साधूनां पूजनं कुर्यात् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sādhūnāṃ pūjanaṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>Let him show honour to the righteous;</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">3.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुष्टांश्च हन्यात् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">duṣṭāṃś ca hanyāt ||</p></div><div class="bv-en" data-show="en"><p>And let him punish the unrighteous.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">3.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शत्रुमित्रोदासीनमध्यमेषु सामभेददानदण्डान्यथार्हं यथाकालं प्रयुञ्जीत ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śatrumitrodāsīnamadhyameṣu sāmabhedadānadaṇḍān yathārhaṃ yathākālaṃ prayuñjīta ||</p></div><div class="bv-en" data-show="en"><p>Towards his (neighbour and natural) enemy, his ally (or the power next beyond his enemy), a neutral power (situated beyond the latter), and a power situated between (his natural enemy and an aggressive power) let him adopt (alternately), as the occasion and the time require, (the four modes of obtaining success, viz.) negotiation, division, presents, and force of arms.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">3.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संधिविग्रहयानासनसंश्रयद्वैधीभावांश्च यथाकालमाश्रयेत् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃdhivigrahayānāsanasaṃśrayadvaidhībhāvāṃś ca yathākālam āśrayet ||</p></div><div class="bv-en" data-show="en"><p>Let him have resort, as the time demands, to (the six measures of a military monarch, viz.) making alliance and waging war, marching to battle and sitting encamped, seeking the protection (of a more powerful king) and distributing his forces.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">3.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चैत्रे मार्गशीर्षे वा यात्रां यायात् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caitre mārgaśīrṣe vā yātrāṃ yāyāt ||</p></div><div class="bv-en" data-show="en"><p>Let him set out on an expedition in the months of Caitra or Mārgaśīrṣa;</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">3.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परस्य व्यसने वा ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parasya vyasane vā ||</p></div><div class="bv-en" data-show="en"><p>Or when some calamity has befallen his foe.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">3.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परदेशावाप्तौ तद्देशधर्मान्नोच्छिन्द्यात् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paradeśāvāptau taddeśadharmān nocchindyāt ||</p></div><div class="bv-en" data-show="en"><p>Having conquered the country of his foe, let him not abolish (or disregard) the laws of that country.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">3.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परेणाभियुक्तश्च सर्वात्मना स्वराष्ट्रं गोपायेत् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pareṇābhiyuktaś ca sarvātmanā svarāṣṭraṃ gopāyet ||</p></div><div class="bv-en" data-show="en"><p>And when he has been attacked by his foe, let him protect his own realm to the best of his power.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">3.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नास्ति राज्ञां समरे तनुत्यागसदृशो धर्मः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsti rājñāṃ samare tanutyāgasadṛśo dharmaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no higher duty for men of the military caste, than to risk their life in battle.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">3.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोब्राह्मणनृपमित्रधनदारजीवितरक्षणात्ये हतास्ते स्वर्गलोकभाजः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gobrāhmaṇanṛpamitradhanadārajīvitarakṣaṇāt ye hatās te svargalokabhājaḥ ||</p></div><div class="bv-en" data-show="en"><p>Those who have been killed in protecting a cow, or a Brāhmaṇa, or a king, or a friend, or their own property, or their own wedded wife, or their own life, go to heaven.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">3.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्णसंकररक्षणार्थं च ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṇasaṃkararakṣaṇārthaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Likewise, those (who have been killed) in trying to prevent mixture of castes (caused by adulterous connections).</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">3.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजा परपुरावाप्तौ तत्र तत्कुलीनमभिषिञ्चेत् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājā parapurāvāptau tatra tatkulīnam abhiṣiñcet ||</p></div><div class="bv-en" data-show="en"><p>A king having conquered the capital of his foe, should invest there a prince of the royal race of that country with the royal dignity.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">3.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न राजकुलमुच्छिन्द्यात् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na rājakulam ucchindyāt ||</p></div><div class="bv-en" data-show="en"><p>Let him not extirpate the royal race;</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">3.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यत्राकुलीनराजकुलात् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyatrākulīnarājakulāt ||</p></div><div class="bv-en" data-show="en"><p>Unless the royal race be of ignoble descent.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">3.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मृगयाक्षस्त्रीपानाभिरतिं परिहरेत् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mṛgayākṣastrīpānābhiratiṃ pariharet ||</p></div><div class="bv-en" data-show="en"><p>He must not take delight in hunting, dice, women, and drinking;</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">3.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाक्पारुष्यदण्डपारुष्ये च ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vākpāruṣyadaṇḍapāruṣye ca ||</p></div><div class="bv-en" data-show="en"><p>Nor in defamation and battery.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">3.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नार्थदूषणं कुर्यात् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nārthadūṣaṇaṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>And let him not injure his own property (by bootless expenses).</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">3.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आद्यद्वाराणि नोच्छिन्द्यात् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādyadvārāṇi nocchindyāt ||</p></div><div class="bv-en" data-show="en"><p>He must not demolish (whether in his own town, or in the town of his foe conquered by him, or in a fort) doors which had been built there before his time (by a former king).</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">3.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नापात्रवर्षी स्यात् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāpātravarṣī syāt ||</p></div><div class="bv-en" data-show="en"><p>He must not bestow largesses upon unworthy persons (such as dancers, eulogists, bards, and the like).</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">3.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकरेभ्यः सर्वमादद्यात् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākarebhyaḥ sarvam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>Of mines let him take the whole produce.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">3.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निधिं लब्ध्वा तदर्धं ब्राह्मणेभ्यो दद्यात् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nidhiṃ labdhvā tadardhaṃ brāhmaṇebhyo dadyāt ||</p></div><div class="bv-en" data-show="en"><p>Of a treasure-trove he must give one half to the Brāhmaṇas;</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">3.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वितीय्मर्धं कोशे प्रवेशयेत् ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvitīym ardhaṃ kośe praveśayet ||</p></div><div class="bv-en" data-show="en"><p>He may deposit the other half in his own treasury.</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">3.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निधिं ब्राह्मणो लब्ध्वा सर्वमादद्यात् ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nidhiṃ brāhmaṇo labdhvā sarvam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>A Brāhmaṇa who has found a treasure may keep it entire.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">3.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षत्रियश्चतुर्थमंशं राज्ञे दद्यात्, चतुर्थमंशं ब्राह्मणेभ्यः, अर्धमादद्यात् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣatriyaś caturtham aṃśaṃ rājñe dadyāt, caturtham aṃśaṃ brāhmaṇebhyaḥ, ardham ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>A Kṣatriya (who has found a treasure) must give one fourth of it to the king, another fourth to the Brāhmaṇas, and keep half of it to himself.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">3.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैष्यस्तु चतुर्थमंशं राज्ञे दद्यात्, ब्राह्मणेभ्योऽर्धं, चतुर्थमंशमादद्यात् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiṣyas tu caturtham aṃśaṃ rājñe dadyāt, brāhmaṇebhyo 'rdhaṃ, caturtham aṃśam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>A Vaiśya (who has found a treasure) must give a fourth part of it to the king, one half to the Brāhmaṇas, and keep the (remaining fourth) part to himself.</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">3.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूद्रश्चावाप्तं द्वादशधा विभज्य पञ्चांशान्राज्ञे दद्यात्, पञ्चांशान्ब्राह्मणेभ्यः, अंशद्वयमादद्यात् ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūdraś cāvāptaṃ dvādaśadhā vibhajya pañcāṃśān rājñe dadyāt, pañcāṃśān brāhmaṇebhyaḥ, aṃśadvayam ādadyāt ||</p></div><div class="bv-en" data-show="en"><p>A Śūdra who has found a treasure must divide it into twelve parts, and give five parts to the king, five parts to the Brāhmaṇas, and keep two parts to himself.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">3.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनिवेदितविज्ञातस्य सर्वमपहरेत् ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aniveditavijñātasya sarvam apaharet ||</p></div><div class="bv-en" data-show="en"><p>Let the king compel him who (having found a treasure) does not announce it (to the king) and is found out afterwards, to give up the whole.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">3.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वनिहिताद्राज्ञे ब्राह्मणवर्जं द्वादशमंशं दद्युः ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svanihitād rājñe brāhmaṇavarjaṃ dvādaśam aṃśaṃ dadyuḥ ||</p></div><div class="bv-en" data-show="en"><p>Of a treasure anciently hidden by themselves let (members of) all castes, excepting Brāhmaṇas, give a twelfth part to the king.</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">3.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परनिहितं स्वनिहितमिति ब्रुवंस्तत्समं दण्डमावहेत् ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paranihitaṃ svanihitam iti bruvaṃs tatsamaṃ daṇḍam āvahet ||</p></div><div class="bv-en" data-show="en"><p>The man who falsely claims property hidden by another to have been hidden by himself, shall be condemned to pay a fine equal in amount to the property falsely claimed by him.</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">3.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बालानाथस्त्रीधनानि राजा परिपालयेत् ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bālānāthastrīdhanāni rājā paripālayet ||</p></div><div class="bv-en" data-show="en"><p>The king must protect the property of minors, of (blind, lame or other) helpless persons (who have no guide), and of women (without a guardian).</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">3.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चौरहृतं धनमवाप्य सर्वमेव सर्ववर्णेभ्यो दद्यात् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caurahṛtaṃ dhanam avāpya sarvam eva sarvavarṇebhyo dadyāt ||</p></div><div class="bv-en" data-show="en"><p>Having recovered goods stolen by thieves, let him restore them entire to their owners, to whatever caste they may belong.</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">3.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनवाप्य च स्वकोशादेव दद्यात् ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anavāpya ca svakośād eva dadyāt ||</p></div><div class="bv-en" data-show="en"><p>If he has been unable to recover them, he must pay (their value) out of his own treasury.</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">3.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शान्तिस्वस्त्ययनोपायैर्दैवोपघातान्प्रशमयेत् ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāntisvastyayanopāyair daivopaghātān praśamayet ||</p></div><div class="bv-en" data-show="en"><p>Let him appease the onsets of fate by ceremonies averting evil omens and propitiatory ceremonies;</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">3.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परचक्रोपघातांश्च शस्त्रनित्यतया ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paracakropaghātāṃś ca śastranityatayā ||</p></div><div class="bv-en" data-show="en"><p>And the onsets of his foe (let him repel) by force of arms.</p></div></div></div>
-<div class="bv" id="v70"><p class="bv-n"><a href="#v70">3.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेदेतिहासधर्मशास्त्रार्थकुशलं कुलीनमव्यङ्गं तपस्विनं पुरोहितं च वरयेत् ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vedetihāsadharmaśāstrārthakuśalaṃ kulīnam avyaṅgaṃ tapasvinaṃ purohitaṃ ca varayet ||</p></div><div class="bv-en" data-show="en"><p>Let him appoint as Purohita (domestic priest) a man conversant with the Vedas, Epics, the Institutes of Sacred Law, and (the science of) what is useful in life, of a good family, not deficient in limb, and persistent in the practice of austerities.</p></div></div></div>
-<div class="bv" id="v71"><p class="bv-n"><a href="#v71">3.71</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुचीनलुब्धानवहितान्शक्तिसंपन्नान्सर्वार्थेषु च सहायान् ॥ ७१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śucīn alubdhān avahitān śaktisaṃpannān sarvārtheṣu ca sahāyān ||</p></div><div class="bv-en" data-show="en"><p>And (let him appoint) ministers (to help and advise him) in all his affairs, who are pure, free from covetousness, attentive, and able.</p></div></div></div>
-<div class="bv" id="v72"><p class="bv-n"><a href="#v72">3.72</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वयमेव व्यवहारान्पश्येद्विद्वद्भिर्ब्राह्मणैः सार्धम् ॥ ७२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svayam eva vyavahārān paśyed vidvadbhir brāhmaṇaiḥ sārdham ||</p></div><div class="bv-en" data-show="en"><p>Let him try causes himself, accompanied by well-instructed Brāhmaṇas.</p></div></div></div>
-<div class="bv" id="v73"><p class="bv-n"><a href="#v73">3.73</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यवहारदर्शने ब्राह्मणं वा नियुञ्ज्यात् ॥ ७३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyavahāradarśane brāhmaṇaṃ vā niyuñjyāt ||</p></div><div class="bv-en" data-show="en"><p>Or let him entrust a Brāhmaṇa with the judicial business.</p></div></div></div>
-<div class="bv" id="v74"><p class="bv-n"><a href="#v74">3.74</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जन्मकर्मव्रतोपेताश्च राज्ञा सभासदः कार्याः, रिपौ मित्रे च ये समाः, कामक्रोधभयलोभादिभिः कार्यार्थभिरनाहार्याः ॥ ७४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">janmakarmavratopetāś ca rājñā sabhāsadaḥ kāryāḥ, ripau mitre ca ye samāḥ, kāmakrodhabhayalobhādibhiḥ kāryārthabhir anāhāryāḥ ||</p></div><div class="bv-en" data-show="en"><p>Let the king appoint as judges men of good families, for whom the ceremonies (of initiation and so forth) have been performed, and who are eager in keeping religious vows, impartial towards friend and foe, and not likely to be corrupted by litigants either by (ministering to their) lustful desires or by (stimulating them to) wrath or by (exciting their) avarice or by other (such practices).</p></div></div></div>
-<div class="bv" id="v75"><p class="bv-n"><a href="#v75">3.75</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजा च सर्वकार्येषु सांवत्सराधीनः स्यात् ॥ ७५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājā ca sarvakāryeṣu sāṃvatsarādhīnaḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>Let the king in all matters listen to (the advice of) his astrologers.</p></div></div></div>
-<div class="bv" id="v76"><p class="bv-n"><a href="#v76">3.76</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवब्राह्मणान्सततमेव पूजयेत् ॥ ७६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devabrāhmaṇān satatam eva pūjayet ||</p></div><div class="bv-en" data-show="en"><p>Let him constantly show reverence to the gods and to the Brāhmaṇas.</p></div></div></div>
-<div class="bv" id="v77"><p class="bv-n"><a href="#v77">3.77</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वृद्धसेवी भवेत् ॥ ७७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vṛddhasevī bhavet ||</p></div><div class="bv-en" data-show="en"><p>Let him honour the aged;</p></div></div></div>
-<div class="bv" id="v78"><p class="bv-n"><a href="#v78">3.78</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञयाजी च ॥ ७८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñayājī ca ||</p></div><div class="bv-en" data-show="en"><p>And let him offer sacrifices;</p></div></div></div>
-<div class="bv" id="v79"><p class="bv-n"><a href="#v79">3.79</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चास्य विषये ब्राह्मणः क्षुधार्तोऽवसीदेत् ॥ ७९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na cāsya viṣaye brāhmaṇaḥ kṣudhārto 'vasīdet ||</p></div><div class="bv-en" data-show="en"><p>And he must not suffer any Brāhmaṇa in his realm to perish with want;</p></div></div></div>
-<div class="bv" id="v80"><p class="bv-n"><a href="#v80">3.80</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चान्योऽपि सत्कर्मनिरतः ॥ ८० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na cānyo 'pi satkarmanirataḥ ||</p></div><div class="bv-en" data-show="en"><p>Nor any other man leading a pious life.</p></div></div></div>
-<div class="bv" id="v81"><p class="bv-n"><a href="#v81">3.81</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यश्च भुवं प्रतिपादयेत् ॥ ८१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaś ca bhuvaṃ pratipādayet ||</p></div><div class="bv-en" data-show="en"><p>Let him bestow landed property upon Brāhmaṇas.</p></div></div></div>
-<div class="bv" id="v82"><p class="bv-n"><a href="#v82">3.82</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">येषां च प्रतिपादयेत्तेषां स्ववंश्यान्भुवः परिमाणं दानच्छेदोपवर्णनं च पटे ताम्रपट्टे वा लिखितं स्वमुद्राङ्कितं चागामिनृपतिविज्ञापनार्थं दद्यात् ॥ ८२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yeṣāṃ ca pratipādayet teṣāṃ svavaṃśyān bhuvaḥ parimāṇaṃ dānacchedopavarṇanaṃ ca paṭe tāmrapaṭṭe vā likhitaṃ svamudrāṅkitaṃ cāgāminṛpativijñāpanārthaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>To those upon whom he has bestowed (land) he must give a document, destined for the information of a future ruler, which must be written upon a piece of (cotton) cloth, or a copper-plate, and must contain the names of his (three) immediate ancestors, a declaration of the extent of the land, and an imprecation against him who should appropriate the donation to himself, and should be signed with his own seal.</p></div></div></div>
-<div class="bv" id="v83"><p class="bv-n"><a href="#v83">3.83</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परदत्तां च भुवं नापहरेत् ॥ ८३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paradattāṃ ca bhuvaṃ nāpaharet ||</p></div><div class="bv-en" data-show="en"><p>Let him not appropriate to himself landed property bestowed (upon Brāhmaṇas) by other (rulers).</p></div></div></div>
-<div class="bv" id="v84"><p class="bv-n"><a href="#v84">3.84</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यः सर्वदायान्प्रयच्छेत् ॥ ८४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaḥ sarvadāyān prayacchet ||</p></div><div class="bv-en" data-show="en"><p>Let him present the Brāhmaṇas with gifts of every kind.</p></div></div></div>
-<div class="bv" id="v85"><p class="bv-n"><a href="#v85">3.85</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वतस्त्वात्मानं गोपायेत् ॥ ८५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvatas tv ātmānaṃ gopāyet ||</p></div><div class="bv-en" data-show="en"><p>Let him be on his guard, whatever he may be about.</p></div></div></div>
-<div class="bv" id="v86"><p class="bv-n"><a href="#v86">3.86</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुदर्शनश्च स्यात् ॥ ८६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sudarśanaś ca syāt ||</p></div><div class="bv-en" data-show="en"><p>Let him be splendid (in apparel and ornaments).</p></div></div></div>
-<div class="bv" id="v87"><p class="bv-n"><a href="#v87">3.87</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषघ्नागदमन्त्रधारी च ॥ ८७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣaghnāgadamantradhārī ca ||</p></div><div class="bv-en" data-show="en"><p>Let him be conversant with incantations dispelling the effects of poison and sickness.</p></div></div></div>
-<div class="bv" id="v88"><p class="bv-n"><a href="#v88">3.88</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नापरीक्षितमुपयुञ्ज्यात् ॥ ८८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāparīkṣitam upayuñjyāt ||</p></div><div class="bv-en" data-show="en"><p>Let him not test any aliments, that have not been tried before (by his attendants, by certain experiments).</p></div></div></div>
-<div class="bv" id="v89"><p class="bv-n"><a href="#v89">3.89</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्मितपूर्वाभिभाषी स्यात् ॥ ८९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">smitapūrvābhibhāṣī syāt ||</p></div><div class="bv-en" data-show="en"><p>Let him smile before he speaks to any one.</p></div></div></div>
-<div class="bv" id="v90"><p class="bv-n"><a href="#v90">3.90</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वध्येष्वपि न भ्रुंकुटीमाचरेत् ॥ ९० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vadhyeṣv api na bhruṃkuṭīm ācaret ||</p></div><div class="bv-en" data-show="en"><p>Let him not frown even upon (criminals) doomed to capital punishment.</p></div></div></div>
-<div class="bv" id="v91"><p class="bv-n"><a href="#v91">3.91</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपराधानुरूपं च दण्डं दण्ड्येषु दापयेत् ॥ ९१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aparādhānurūpaṃ ca daṇḍaṃ daṇḍyeṣu dāpayet ||</p></div><div class="bv-en" data-show="en"><p>Let him inflict punishments, corresponding to the nature of their offences, upon evil-doers.</p></div></div></div>
-<div class="bv" id="v92"><p class="bv-n"><a href="#v92">3.92</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्यग्दण्डप्रणयनं कुर्यात् ॥ ९२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samyagdaṇḍapraṇayanaṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>Let him inflict punishments according to justice (either personally or through his attendants).</p></div></div></div>
-<div class="bv" id="v93"><p class="bv-n"><a href="#v93">3.93</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वितीयमपराधं न स कस्यचित्क्षमेत ॥ ९३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvitīyam aparādhaṃ na sa kasyacit kṣameta ||</p></div><div class="bv-en" data-show="en"><p>Let him pardon no one for having offended twice.</p></div></div></div>
-<div class="bv" id="v94"><p class="bv-n"><a href="#v94">3.94</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वधर्ममपालयन्नादण्ड्यो नामास्ति राज्ञाम् ॥ ९४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadharmam apālayan nādaṇḍyo nāmāsti rājñām ||</p></div><div class="bv-en" data-show="en"><p>He who deviates from his duty must certainly not be left unpunished by the king.</p></div></div></div>
-<div class="bv" id="v95"><p class="bv-n"><a href="#v95">3.95</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्र श्यामो लोहिताक्षो दण्डश्चरति निर्भयः ।<br>प्रजास्तत्र विवर्धन्ते नेता चेत्साधु पश्यति ॥ ९५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yatra śyāmo lohitākṣo daṇḍaś carati nirbhayaḥ |<br>prajās tatra vivardhante netā cet sādhu paśyati ||</p></div><div class="bv-en" data-show="en"><p>Where punishment with a black hue and a red eye advances with irresistible might, the king-deciding causes justly, there the people will prosper.</p></div></div></div>
-<div class="bv" id="v96"><p class="bv-n"><a href="#v96">3.96</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वराष्ट्रो न्यायदण्डः स्याद्भृशदण्डश्च शत्रुषु ।<br>सुहृत्स्वजिह्मः स्निग्धेषु ब्राह्मणेषु क्षमान्वितः ॥ ९६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svarāṣṭro nyāyadaṇḍaḥ syād bhṛśadaṇḍaś ca śatruṣu |<br>suhṛtsv ajihmaḥ snigdheṣu brāhmaṇeṣu kṣamānvitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Let a king in his own domain inflict punishments according to justice, chastise foreign foes with rigour, behave without duplicity to his affectionate friends, and with lenity to Brāhmaṇas.</p></div></div></div>
-<div class="bv" id="v97"><p class="bv-n"><a href="#v97">3.97</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवंवृत्तस्य नृपतेः शिलोञ्छेनापि जीवतः ।<br>विस्तीर्यते यशो लोके तैलबिन्दुरिवाम्भसि ॥ ९७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃvṛttasya nṛpateḥ śiloñchenāpi jīvataḥ |<br>vistīryate yaśo loke tailabindur ivāmbhasi ||</p></div><div class="bv-en" data-show="en"><p>Of a king thus disposed, even though he subsist by gleaning, the fame is far spread in the world, like a drop of oil in the water.</p></div></div></div>
-<div class="bv" id="v98"><p class="bv-n"><a href="#v98">3.98</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रजासुखे सुखी राजा तद्दुःखे यश्च दुःखितः ।<br>स कीर्तियुक्तो लोकेऽस्मिन्प्रेत्य स्वर्गे महीयते ॥ ९८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajāsukhe sukhī rājā tadduḥkhe yaś ca duḥkhitaḥ |<br>sa kīrtiyukto loke 'smin pretya svarge mahīyate ||</p></div><div class="bv-en" data-show="en"><p>That king who is pleased when his subjects are joyful, and grieved when they are in grief, will obtain fame in this world, and will be raised to a high station in heaven after his death.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथ राजधर्माः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atha rājadharmāḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2.html">← 2</a><a class="next" rel="next" href="4.html">4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_viSNusmRti.xml">GRETIL</a>, from V. Krishnamacharya’s edition (Adyar, 1964); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-vishnu-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/institutesofvish00vishuoft">The Institutes of Vishnu (Sacred Books of the East 7, Oxford, 1880)</a>; in the public domain. <a href="../../attributions.html#text-vishnu-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Now the duties of a king are:</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रजापरिपालनम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajāparipālanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To protect his people,</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्णाश्रमाणां स्वे स्वे धर्मे व्यवस्थापनम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṇāśramāṇāṃ sve sve dharme vyavasthāpanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And to keep the four castes and the four orders in the practice of their several duties.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजा च जाङ्गलं पशव्यं सस्योपेतं देशमाश्रयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājā ca jāṅgalaṃ paśavyaṃ sasyopetaṃ deśam āśrayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king fix his abode in a district containing open plains, fit for cattle, and abounding in grain;</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैश्यशूद्रप्रायं च ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśyaśūdraprāyaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And inhabited by many Vaiśyas and Śūdras.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र धन्वनृमहीवारिवृक्षगिरिदुर्गाणामन्यतमं दुर्गमाश्रयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra dhanvanṛmahīvārivṛkṣagiridurgāṇām anyatamaṃ durgam āśrayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There let him reside in a stronghold (the strength of which consists) either in (its being surrounded by) a desert, or in (a throng of) armed men, or in fortifications (of stone, brick, or others), or in water (enclosing it on all sides), or in trees, or in mountains (sheltering it against a foreign invasion).</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्रस्थश्च स्वस्वग्रामाधिपान्कुर्यात् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatrasthaś ca svasvagrāmādhipān kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(While he resides) there, let him appoint chiefs (or governors) in every village;</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दशाध्यक्षान् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daśādhyakṣān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Also, lords of every ten villages;</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शताध्यक्षान् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śatādhyakṣān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And lords of every hundred villages;</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशाध्यक्षांश्च ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśādhyakṣāṃś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And lords of a whole district.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्रामदोषाणां ग्रामाध्यक्षः परिहारं कुर्यात् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grāmadoṣāṇāṃ grāmādhyakṣaḥ parihāraṃ kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If any offence has been committed in a village, let the lord of that village suppress the evil (and give redress to those that have been wronged).</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अशक्तो दशग्रामाध्यक्षाय निवेदयेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśakto daśagrāmādhyakṣāya nivedayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he is unable to do so, let him announce it to the lord of ten villages;</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोऽप्यशक्तः शताध्यक्षाय ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">so ’py aśaktaḥ śatādhyakṣāya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he too is unable, let him announce it to the lord of a hundred villages;</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोऽप्यशक्तो देशाध्यक्षाय ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">so ’py aśakto deśādhyakṣāya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he too is unable, let him announce it to the lord of the whole district.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशाध्यक्षोऽपि सर्वात्मना दोषमुच्छिन्द्यात् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśādhyakṣo ’pi sarvātmanā doṣam ucchindyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The lord of the whole district must eradicate the evil to the best of his power.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकरशुल्कतरनागवनेश्वाप्तान्नियुञ्जीत ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākaraśulkataranāgavaneśv āptān niyuñjīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king appoint able officials for the working of his mines, for the levying of taxes and of the fares to be paid at ferries, and for his elephants and forests.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्मिष्ठान्धर्मकार्येषु ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmiṣṭhān dharmakāryeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Let him appoint) pious persons for performing acts of piety (such as bestowing gifts on the indigent, and the like);</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निपुणानर्थकार्येषु ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nipuṇān arthakāryeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Skilled men for financial business (such as examining gold and other precious metals);</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूरान्संग्रामकर्मसु ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūrān saṃgrāmakarmasu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Brave men for fighting;</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उग्रानुग्रेषु ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ugrān ugreṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Stern men for acts of rigour (such as beating and killing);</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षण्ढान्स्त्रीषु ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṇḍhān strīṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Eunuchs for his wives (as their guardians).</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रजाभ्यो बल्यर्थं संवत्सरेण धान्यतः षष्ठमंशमादद्यात् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajābhyo balyarthaṃ saṃvatsareṇa dhānyataḥ ṣaṣṭham aṃśam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must take from his subjects as taxes a sixth part every year of the grain;</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वसस्येभ्यश्च ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvasasyebhyaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (a sixth part) of all (other) seeds;</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विकं शतं पशुहिरण्येभ्यो वस्त्रेभ्यश्च ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvikaṃ śataṃ paśuhiraṇyebhyo vastrebhyaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Two in the hundred, of cattle, gold, and clothes;</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मांसमधुघृतौषधिगन्धपुष्पमूलफलरसदारुपत्राजिनमृद्भाण्डाश्मभाण्डवैदलेभ्यः षाष्ठभागं राजा ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māṃsamadhughṛtauṣadhigandhapuṣpamūlaphalarasadārupatrājinamṛdbhāṇḍāśmabhāṇḍavaidalebhyaḥ ṣāṣṭhabhāgaṃ rājā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A sixth part of flesh, honey, clarified butter, herbs, perfumes, flowers, roots, fruits, liquids and condiments, wood, leaves (of the Palmyra tree and others), skins, earthen pots, stone vessels, and anything made of split bamboo.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यः करादानं न कुर्यात् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaḥ karādānaṃ na kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not levy any tax upon Brāhmaṇas.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ते हि राज्ञो धर्मकराः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">te hi rājño dharmakarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For they pay taxes to him in the shape of their pious acts.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजा च प्रजाभ्यः सुकृतदुष्कृतेभ्यः षष्ठांशभाक् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājā ca prajābhyaḥ sukṛtaduṣkṛtebhyaḥ ṣaṣṭhāṃśabhāk ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A sixth part both of the virtuous deeds and of the iniquitous acts committed by his subjects goes to the king.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वदेशपण्याच्च शुल्कांशं दशममादद्यात् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadeśapaṇyāc ca śulkāṃśaṃ daśamam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him take a tenth part of (the price of) marketable commodities (sold) in his own country;</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परदेशपण्याच्च विंशतितमम् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paradeśapaṇyāc ca viṃśatitamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And a twentieth part of (the price of) goods (sold) in another country.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुल्कस्थानादपाक्रामन्सर्वापहारमाप्नुयात् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śulkasthānād apākrāman sarvāpahāram āpnuyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Any (seller or buyer) who (fraudulently) avoids a toll-house (situated on his road), shall lose all his goods.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिल्पिनः कर्मजीविनश्च मासेनैकं राज्ञः कर्म कुर्युः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śilpinaḥ karmajīvinaś ca māsenaikaṃ rājñaḥ karma kuryuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Artizans (such as blacksmiths), manual labourers (such as carpenters), and Śūdras shall do work for the king for a day in each month.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वाम्यमात्यदुर्गकोशदण्डराष्ट्रमित्राणि प्रकृतयः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svāmyamātyadurgakośadaṇḍarāṣṭramitrāṇi prakṛtayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The monarch, his council, his fortress, his treasure, his army, his realm, and his ally are the seven constituent elements of a state.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्दूषकांश्च हन्यात् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taddūṣakāṃś ca hanyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The king) must punish those who try to subvert any one among them.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वराष्ट्रपरराष्ट्रयोश्च चारचक्षुः स्यात् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svarāṣṭrapararāṣṭrayoś ca cāracakṣuḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must explore, by means of spies, both the state of his own kingdom and of his foe’s.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साधूनां पूजनं कुर्यात् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sādhūnāṃ pūjanaṃ kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him show honour to the righteous;</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुष्टांश्च हन्यात् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">duṣṭāṃś ca hanyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And let him punish the unrighteous.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शत्रुमित्रोदासीनमध्यमेषु सामभेददानदण्डान्यथार्हं यथाकालं प्रयुञ्जीत ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śatrumitrodāsīnamadhyameṣu sāmabhedadānadaṇḍān yathārhaṃ yathākālaṃ prayuñjīta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Towards his (neighbour and natural) enemy, his ally (or the power next beyond his enemy), a neutral power (situated beyond the latter), and a power situated between (his natural enemy and an aggressive power) let him adopt (alternately), as the occasion and the time require, (the four modes of obtaining success, viz.) negotiation, division, presents, and force of arms.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संधिविग्रहयानासनसंश्रयद्वैधीभावांश्च यथाकालमाश्रयेत् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃdhivigrahayānāsanasaṃśrayadvaidhībhāvāṃś ca yathākālam āśrayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him have resort, as the time demands, to (the six measures of a military monarch, viz.) making alliance and waging war, marching to battle and sitting encamped, seeking the protection (of a more powerful king) and distributing his forces.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चैत्रे मार्गशीर्षे वा यात्रां यायात् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caitre mārgaśīrṣe vā yātrāṃ yāyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him set out on an expedition in the months of Caitra or Mārgaśīrṣa;</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परस्य व्यसने वा ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parasya vyasane vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or when some calamity has befallen his foe.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परदेशावाप्तौ तद्देशधर्मान्नोच्छिन्द्यात् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paradeśāvāptau taddeśadharmān nocchindyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having conquered the country of his foe, let him not abolish (or disregard) the laws of that country.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परेणाभियुक्तश्च सर्वात्मना स्वराष्ट्रं गोपायेत् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pareṇābhiyuktaś ca sarvātmanā svarāṣṭraṃ gopāyet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And when he has been attacked by his foe, let him protect his own realm to the best of his power.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नास्ति राज्ञां समरे तनुत्यागसदृशो धर्मः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsti rājñāṃ samare tanutyāgasadṛśo dharmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no higher duty for men of the military caste, than to risk their life in battle.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोब्राह्मणनृपमित्रधनदारजीवितरक्षणात्ये हतास्ते स्वर्गलोकभाजः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gobrāhmaṇanṛpamitradhanadārajīvitarakṣaṇāt ye hatās te svargalokabhājaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who have been killed in protecting a cow, or a Brāhmaṇa, or a king, or a friend, or their own property, or their own wedded wife, or their own life, go to heaven.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्णसंकररक्षणार्थं च ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṇasaṃkararakṣaṇārthaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise, those (who have been killed) in trying to prevent mixture of castes (caused by adulterous connections).</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजा परपुरावाप्तौ तत्र तत्कुलीनमभिषिञ्चेत् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājā parapurāvāptau tatra tatkulīnam abhiṣiñcet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A king having conquered the capital of his foe, should invest there a prince of the royal race of that country with the royal dignity.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न राजकुलमुच्छिन्द्यात् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na rājakulam ucchindyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not extirpate the royal race;</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यत्राकुलीनराजकुलात् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyatrākulīnarājakulāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Unless the royal race be of ignoble descent.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मृगयाक्षस्त्रीपानाभिरतिं परिहरेत् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mṛgayākṣastrīpānābhiratiṃ pariharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not take delight in hunting, dice, women, and drinking;</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाक्पारुष्यदण्डपारुष्ये च ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vākpāruṣyadaṇḍapāruṣye ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor in defamation and battery.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नार्थदूषणं कुर्यात् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nārthadūṣaṇaṃ kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And let him not injure his own property (by bootless expenses).</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आद्यद्वाराणि नोच्छिन्द्यात् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādyadvārāṇi nocchindyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not demolish (whether in his own town, or in the town of his foe conquered by him, or in a fort) doors which had been built there before his time (by a former king).</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नापात्रवर्षी स्यात् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāpātravarṣī syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not bestow largesses upon unworthy persons (such as dancers, eulogists, bards, and the like).</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकरेभ्यः सर्वमादद्यात् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākarebhyaḥ sarvam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of mines let him take the whole produce.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निधिं लब्ध्वा तदर्धं ब्राह्मणेभ्यो दद्यात् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nidhiṃ labdhvā tadardhaṃ brāhmaṇebhyo dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of a treasure-trove he must give one half to the Brāhmaṇas;</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वितीय्मर्धं कोशे प्रवेशयेत् ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvitīym ardhaṃ kośe praveśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He may deposit the other half in his own treasury.</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निधिं ब्राह्मणो लब्ध्वा सर्वमादद्यात् ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nidhiṃ brāhmaṇo labdhvā sarvam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Brāhmaṇa who has found a treasure may keep it entire.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षत्रियश्चतुर्थमंशं राज्ञे दद्यात्, चतुर्थमंशं ब्राह्मणेभ्यः, अर्धमादद्यात् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣatriyaś caturtham aṃśaṃ rājñe dadyāt, caturtham aṃśaṃ brāhmaṇebhyaḥ, ardham ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Kṣatriya (who has found a treasure) must give one fourth of it to the king, another fourth to the Brāhmaṇas, and keep half of it to himself.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैष्यस्तु चतुर्थमंशं राज्ञे दद्यात्, ब्राह्मणेभ्योऽर्धं, चतुर्थमंशमादद्यात् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiṣyas tu caturtham aṃśaṃ rājñe dadyāt, brāhmaṇebhyo ’rdhaṃ, caturtham aṃśam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Vaiśya (who has found a treasure) must give a fourth part of it to the king, one half to the Brāhmaṇas, and keep the (remaining fourth) part to himself.</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूद्रश्चावाप्तं द्वादशधा विभज्य पञ्चांशान्राज्ञे दद्यात्, पञ्चांशान्ब्राह्मणेभ्यः, अंशद्वयमादद्यात् ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūdraś cāvāptaṃ dvādaśadhā vibhajya pañcāṃśān rājñe dadyāt, pañcāṃśān brāhmaṇebhyaḥ, aṃśadvayam ādadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Śūdra who has found a treasure must divide it into twelve parts, and give five parts to the king, five parts to the Brāhmaṇas, and keep two parts to himself.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनिवेदितविज्ञातस्य सर्वमपहरेत् ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aniveditavijñātasya sarvam apaharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king compel him who (having found a treasure) does not announce it (to the king) and is found out afterwards, to give up the whole.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वनिहिताद्राज्ञे ब्राह्मणवर्जं द्वादशमंशं दद्युः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svanihitād rājñe brāhmaṇavarjaṃ dvādaśam aṃśaṃ dadyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of a treasure anciently hidden by themselves let (members of) all castes, excepting Brāhmaṇas, give a twelfth part to the king.</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परनिहितं स्वनिहितमिति ब्रुवंस्तत्समं दण्डमावहेत् ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paranihitaṃ svanihitam iti bruvaṃs tatsamaṃ daṇḍam āvahet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The man who falsely claims property hidden by another to have been hidden by himself, shall be condemned to pay a fine equal in amount to the property falsely claimed by him.</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बालानाथस्त्रीधनानि राजा परिपालयेत् ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bālānāthastrīdhanāni rājā paripālayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king must protect the property of minors, of (blind, lame or other) helpless persons (who have no guide), and of women (without a guardian).</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चौरहृतं धनमवाप्य सर्वमेव सर्ववर्णेभ्यो दद्यात् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caurahṛtaṃ dhanam avāpya sarvam eva sarvavarṇebhyo dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having recovered goods stolen by thieves, let him restore them entire to their owners, to whatever caste they may belong.</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनवाप्य च स्वकोशादेव दद्यात् ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anavāpya ca svakośād eva dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he has been unable to recover them, he must pay (their value) out of his own treasury.</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शान्तिस्वस्त्ययनोपायैर्दैवोपघातान्प्रशमयेत् ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāntisvastyayanopāyair daivopaghātān praśamayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him appease the onsets of fate by ceremonies averting evil omens and propitiatory ceremonies;</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परचक्रोपघातांश्च शस्त्रनित्यतया ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paracakropaghātāṃś ca śastranityatayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the onsets of his foe (let him repel) by force of arms.</p></div>
+</div>
+<div class="bv" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेदेतिहासधर्मशास्त्रार्थकुशलं कुलीनमव्यङ्गं तपस्विनं पुरोहितं च वरयेत् ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vedetihāsadharmaśāstrārthakuśalaṃ kulīnam avyaṅgaṃ tapasvinaṃ purohitaṃ ca varayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him appoint as Purohita (domestic priest) a man conversant with the Vedas, Epics, the Institutes of Sacred Law, and (the science of) what is useful in life, of a good family, not deficient in limb, and persistent in the practice of austerities.</p></div>
+</div>
+<div class="bv" id="v71">
+<p class="bv-n"><a href="#v71">71</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुचीनलुब्धानवहितान्शक्तिसंपन्नान्सर्वार्थेषु च सहायान् ॥⁠ ७१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śucīn alubdhān avahitān śaktisaṃpannān sarvārtheṣu ca sahāyān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (let him appoint) ministers (to help and advise him) in all his affairs, who are pure, free from covetousness, attentive, and able.</p></div>
+</div>
+<div class="bv" id="v72">
+<p class="bv-n"><a href="#v72">72</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वयमेव व्यवहारान्पश्येद्विद्वद्भिर्ब्राह्मणैः सार्धम् ॥⁠ ७२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svayam eva vyavahārān paśyed vidvadbhir brāhmaṇaiḥ sārdham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him try causes himself, accompanied by well-instructed Brāhmaṇas.</p></div>
+</div>
+<div class="bv" id="v73">
+<p class="bv-n"><a href="#v73">73</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यवहारदर्शने ब्राह्मणं वा नियुञ्ज्यात् ॥⁠ ७३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyavahāradarśane brāhmaṇaṃ vā niyuñjyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or let him entrust a Brāhmaṇa with the judicial business.</p></div>
+</div>
+<div class="bv" id="v74">
+<p class="bv-n"><a href="#v74">74</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जन्मकर्मव्रतोपेताश्च राज्ञा सभासदः कार्याः, रिपौ मित्रे च ये समाः, कामक्रोधभयलोभादिभिः कार्यार्थभिरनाहार्याः ॥⁠ ७४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">janmakarmavratopetāś ca rājñā sabhāsadaḥ kāryāḥ, ripau mitre ca ye samāḥ, kāmakrodhabhayalobhādibhiḥ kāryārthabhir anāhāryāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king appoint as judges men of good families, for whom the ceremonies (of initiation and so forth) have been performed, and who are eager in keeping religious vows, impartial towards friend and foe, and not likely to be corrupted by litigants either by (ministering to their) lustful desires or by (stimulating them to) wrath or by (exciting their) avarice or by other (such practices).</p></div>
+</div>
+<div class="bv" id="v75">
+<p class="bv-n"><a href="#v75">75</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजा च सर्वकार्येषु सांवत्सराधीनः स्यात् ॥⁠ ७५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājā ca sarvakāryeṣu sāṃvatsarādhīnaḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let the king in all matters listen to (the advice of) his astrologers.</p></div>
+</div>
+<div class="bv" id="v76">
+<p class="bv-n"><a href="#v76">76</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवब्राह्मणान्सततमेव पूजयेत् ॥⁠ ७६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devabrāhmaṇān satatam eva pūjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him constantly show reverence to the gods and to the Brāhmaṇas.</p></div>
+</div>
+<div class="bv" id="v77">
+<p class="bv-n"><a href="#v77">77</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वृद्धसेवी भवेत् ॥⁠ ७७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vṛddhasevī bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him honour the aged;</p></div>
+</div>
+<div class="bv" id="v78">
+<p class="bv-n"><a href="#v78">78</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञयाजी च ॥⁠ ७८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñayājī ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And let him offer sacrifices;</p></div>
+</div>
+<div class="bv" id="v79">
+<p class="bv-n"><a href="#v79">79</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चास्य विषये ब्राह्मणः क्षुधार्तोऽवसीदेत् ॥⁠ ७९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na cāsya viṣaye brāhmaṇaḥ kṣudhārto ’vasīdet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And he must not suffer any Brāhmaṇa in his realm to perish with want;</p></div>
+</div>
+<div class="bv" id="v80">
+<p class="bv-n"><a href="#v80">80</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चान्योऽपि सत्कर्मनिरतः ॥⁠ ८० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na cānyo ’pi satkarmanirataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor any other man leading a pious life.</p></div>
+</div>
+<div class="bv" id="v81">
+<p class="bv-n"><a href="#v81">81</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यश्च भुवं प्रतिपादयेत् ॥⁠ ८१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaś ca bhuvaṃ pratipādayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him bestow landed property upon Brāhmaṇas.</p></div>
+</div>
+<div class="bv" id="v82">
+<p class="bv-n"><a href="#v82">82</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">येषां च प्रतिपादयेत्तेषां स्ववंश्यान्भुवः परिमाणं दानच्छेदोपवर्णनं च पटे ताम्रपट्टे वा लिखितं स्वमुद्राङ्कितं चागामिनृपतिविज्ञापनार्थं दद्यात् ॥⁠ ८२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yeṣāṃ ca pratipādayet teṣāṃ svavaṃśyān bhuvaḥ parimāṇaṃ dānacchedopavarṇanaṃ ca paṭe tāmrapaṭṭe vā likhitaṃ svamudrāṅkitaṃ cāgāminṛpativijñāpanārthaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To those upon whom he has bestowed (land) he must give a document, destined for the information of a future ruler, which must be written upon a piece of (cotton) cloth, or a copper-plate, and must contain the names of his (three) immediate ancestors, a declaration of the extent of the land, and an imprecation against him who should appropriate the donation to himself, and should be signed with his own seal.</p></div>
+</div>
+<div class="bv" id="v83">
+<p class="bv-n"><a href="#v83">83</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परदत्तां च भुवं नापहरेत् ॥⁠ ८३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paradattāṃ ca bhuvaṃ nāpaharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not appropriate to himself landed property bestowed (upon Brāhmaṇas) by other (rulers).</p></div>
+</div>
+<div class="bv" id="v84">
+<p class="bv-n"><a href="#v84">84</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मणेभ्यः सर्वदायान्प्रयच्छेत् ॥⁠ ८४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmaṇebhyaḥ sarvadāyān prayacchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him present the Brāhmaṇas with gifts of every kind.</p></div>
+</div>
+<div class="bv" id="v85">
+<p class="bv-n"><a href="#v85">85</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वतस्त्वात्मानं गोपायेत् ॥⁠ ८५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvatas tv ātmānaṃ gopāyet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him be on his guard, whatever he may be about.</p></div>
+</div>
+<div class="bv" id="v86">
+<p class="bv-n"><a href="#v86">86</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुदर्शनश्च स्यात् ॥⁠ ८६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sudarśanaś ca syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him be splendid (in apparel and ornaments).</p></div>
+</div>
+<div class="bv" id="v87">
+<p class="bv-n"><a href="#v87">87</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषघ्नागदमन्त्रधारी च ॥⁠ ८७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣaghnāgadamantradhārī ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him be conversant with incantations dispelling the effects of poison and sickness.</p></div>
+</div>
+<div class="bv" id="v88">
+<p class="bv-n"><a href="#v88">88</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नापरीक्षितमुपयुञ्ज्यात् ॥⁠ ८८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāparīkṣitam upayuñjyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not test any aliments, that have not been tried before (by his attendants, by certain experiments).</p></div>
+</div>
+<div class="bv" id="v89">
+<p class="bv-n"><a href="#v89">89</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्मितपूर्वाभिभाषी स्यात् ॥⁠ ८९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">smitapūrvābhibhāṣī syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him smile before he speaks to any one.</p></div>
+</div>
+<div class="bv" id="v90">
+<p class="bv-n"><a href="#v90">90</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वध्येष्वपि न भ्रुंकुटीमाचरेत् ॥⁠ ९० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vadhyeṣv api na bhruṃkuṭīm ācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him not frown even upon (criminals) doomed to capital punishment.</p></div>
+</div>
+<div class="bv" id="v91">
+<p class="bv-n"><a href="#v91">91</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपराधानुरूपं च दण्डं दण्ड्येषु दापयेत् ॥⁠ ९१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aparādhānurūpaṃ ca daṇḍaṃ daṇḍyeṣu dāpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him inflict punishments, corresponding to the nature of their offences, upon evil-doers.</p></div>
+</div>
+<div class="bv" id="v92">
+<p class="bv-n"><a href="#v92">92</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्यग्दण्डप्रणयनं कुर्यात् ॥⁠ ९२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samyagdaṇḍapraṇayanaṃ kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him inflict punishments according to justice (either personally or through his attendants).</p></div>
+</div>
+<div class="bv" id="v93">
+<p class="bv-n"><a href="#v93">93</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वितीयमपराधं न स कस्यचित्क्षमेत ॥⁠ ९३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvitīyam aparādhaṃ na sa kasyacit kṣameta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him pardon no one for having offended twice.</p></div>
+</div>
+<div class="bv" id="v94">
+<p class="bv-n"><a href="#v94">94</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वधर्ममपालयन्नादण्ड्यो नामास्ति राज्ञाम् ॥⁠ ९४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadharmam apālayan nādaṇḍyo nāmāsti rājñām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who deviates from his duty must certainly not be left unpunished by the king.</p></div>
+</div>
+<div class="bv" id="v95">
+<p class="bv-n"><a href="#v95">95</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्र श्यामो लोहिताक्षो दण्डश्चरति निर्भयः ।<br>प्रजास्तत्र विवर्धन्ते नेता चेत्साधु पश्यति ॥⁠ ९५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yatra śyāmo lohitākṣo daṇḍaś carati nirbhayaḥ |<br>prajās tatra vivardhante netā cet sādhu paśyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Where punishment with a black hue and a red eye advances with irresistible might, the king-deciding causes justly, there the people will prosper.</p></div>
+</div>
+<div class="bv" id="v96">
+<p class="bv-n"><a href="#v96">96</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वराष्ट्रो न्यायदण्डः स्याद्भृशदण्डश्च शत्रुषु ।<br>सुहृत्स्वजिह्मः स्निग्धेषु ब्राह्मणेषु क्षमान्वितः ॥⁠ ९६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svarāṣṭro nyāyadaṇḍaḥ syād bhṛśadaṇḍaś ca śatruṣu |<br>suhṛtsv ajihmaḥ snigdheṣu brāhmaṇeṣu kṣamānvitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let a king in his own domain inflict punishments according to justice, chastise foreign foes with rigour, behave without duplicity to his affectionate friends, and with lenity to Brāhmaṇas.</p></div>
+</div>
+<div class="bv" id="v97">
+<p class="bv-n"><a href="#v97">97</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवंवृत्तस्य नृपतेः शिलोञ्छेनापि जीवतः ।<br>विस्तीर्यते यशो लोके तैलबिन्दुरिवाम्भसि ॥⁠ ९७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃvṛttasya nṛpateḥ śiloñchenāpi jīvataḥ |<br>vistīryate yaśo loke tailabindur ivāmbhasi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of a king thus disposed, even though he subsist by gleaning, the fame is far spread in the world, like a drop of oil in the water.</p></div>
+</div>
+<div class="bv" id="v98">
+<p class="bv-n"><a href="#v98">98</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रजासुखे सुखी राजा तद्दुःखे यश्च दुःखितः ।<br>स कीर्तियुक्तो लोकेऽस्मिन्प्रेत्य स्वर्गे महीयते ॥⁠ ९८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajāsukhe sukhī rājā tadduḥkhe yaś ca duḥkhitaḥ |<br>sa kīrtiyukto loke ’smin pretya svarge mahīyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That king who is pleased when his subjects are joyful, and grieved when they are in grief, will obtain fame in this world, and will be raised to a high station in heaven after his death.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2.html"><span>Before</span> The four castes, their duties and livelihoods</a>
+<a rel="next" href="4.html"><span>After</span> Weights, coins and the scale of fines</a>
+</nav>
 </article>
 </main>
 </body>

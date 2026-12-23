@@ -1,91 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#4f3a1f">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gautama Dharmasūtra 8 · Indic Library</title>
+<title>Gautama Dharmasūtra 8: The learned brahmin and the forty sacraments · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gautama Dharmasūtra, Adhyāya 8: 26 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvau loke dhṛtavratau rājā brāhmaṇaś ca bahuśrutaḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gautama Dharmasūtra, chapter 8: The learned brahmin and the forty sacraments. 26 sūtras in Sanskrit and transliteration, with an English translation. “A king and a Brāhmaṇa, deeply versed in the Vedas, these two, uphold the moral order in the world.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gautama-dharmasutra/8">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gautama Dharmasūtra 8 · Indic Library">
-<meta property="og:description" content="Gautama Dharmasūtra, Adhyāya 8: 26 sūtras in Sanskrit and transliteration, with an English translation. It begins: dvau loke dhṛtavratau rājā brāhmaṇaś ca bahuśrutaḥ.">
+<meta property="og:title" content="Gautama Dharmasūtra 8: The learned brahmin and the forty sacraments · Indic Library">
+<meta property="og:description" content="Gautama Dharmasūtra, chapter 8: The learned brahmin and the forty sacraments. 26 sūtras in Sanskrit and transliteration, with an English translation. “A king and a Brāhmaṇa, deeply versed in the Vedas, these two, uphold the moral order in the world.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gautama-dharmasutra/8">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="7.html">
+<link rel="next" href="9.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gautama Dharmasūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gautama Dharmasūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gautama Dharmasūtra <span class="ref">8</span> <span class="ref-sa" lang="sa">८</span></h1>
-<p class="ch-sub">Adhyāya 8: 26 sūtras.</p>
-<p class="ch-notes">GRETIL’s text has no verse numbered 16 here.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gautama Dharmasūtra" data-sa="गौतमधर्मसूत्रम्" data-ref="8">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ८</p>
+<p class="over">Chapter 8</p>
+<h1>The learned brahmin and the forty sacraments</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gautama-dharmasutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gautama-dharmasutra">Georg Bühler, 1879</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">8.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वौ लोके धृतव्रतौ राजा ब्राह्मणश्च बहुश्रुतः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvau loke dhṛtavratau rājā brāhmaṇaś ca bahuśrutaḥ ||</p></div><div class="bv-en" data-show="en"><p>A king and a Brāhmaṇa, deeply versed in the Vedas, these two, uphold the moral order in the world.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">8.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोश्चतुर्विधस्य मनुष्यजातस्यान्तःसंज्ञानाम्चलनपतनसर्पणानामायत्तं जीवनम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayoś caturvidhasya manuṣyajātasyāntaḥsaṃjñānāmcalanapatanasarpaṇānām āyattaṃ jīvanam ||</p></div><div class="bv-en" data-show="en"><p>On them depends the existence of the fourfold human race, of internally conscious beings, of those which move on feet and on wings, and of those which creep.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">8.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रसूतिरक्षणमसंकरो धर्मः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prasūtirakṣaṇam asaṃkaro dharmaḥ ||</p></div><div class="bv-en" data-show="en"><p>(As well as) the protection of offspring, the prevention of the confusion (of the castes and) the sacred law.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">8.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स एव बहुश्रुतो भवति ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa eva bahuśruto bhavati ||</p></div><div class="bv-en" data-show="en"><p>He is (called) deeply versed in the Vedas,</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">8.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोकवेदवेदाङ्गवित् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lokavedavedāṅgavit ||</p></div><div class="bv-en" data-show="en"><p>Who is acquainted with the (ways of the) world, the Vedas (and their) Aṅgas (auxiliary sciences),</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">8.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाकोवाक्येतिहासपुराणकुशलः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vākovākyetihāsapurāṇakuśalaḥ ||</p></div><div class="bv-en" data-show="en"><p>Who is skilled in disputations (and), in (reciting) legends and the Purāṇa,</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">8.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदपेक्षस्तद्वृत्तिः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadapekṣas tadvṛttiḥ ||</p></div><div class="bv-en" data-show="en"><p>Who looks to these (alone), and lives according to these,</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">8.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चत्वारिंशत्संस्कारैः संस्कृतः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśat saṃskāraiḥ saṃskṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>Who has been sanctified by the forty sacraments (saṃskāra),</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">8.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिषु कर्मस्वभिरतः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṣu karmasv abhirataḥ ||</p></div><div class="bv-en" data-show="en"><p>Who is constantly engaged in the three occupations (prescribed for all twice-born men),</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">8.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षट्सु वा ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṭsu vā ||</p></div><div class="bv-en" data-show="en"><p>Or in the six (occupations prescribed specially for a Brāhmaṇa),</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">8.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सामयाचारिकेष्वभिविनीतः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāmayācārikeṣv abhivinītaḥ ||</p></div><div class="bv-en" data-show="en"><p>(And) who is well versed in the duties of daily life settled by the agreement (of those who know the law).</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">8.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षड्भिः परिहार्यो राज्ञा ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaḍbhiḥ parihāryo rājñā ||</p></div><div class="bv-en" data-show="en"><p>(Such a Brāhmaṇa) must be allowed by the king immunity from (the following) six (kinds of opprobrious treatment):</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">8.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अवध्यश्चाबन्ध्यश्चादण्ड्यश्चाबहिष्कार्यश्चापरिवाद्यश्चापरिहार्यश्चेति ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avadhyaś cābandhyaś cādaṇḍyaś cābahiṣkāryaścāparivādyaś cāparihāryaś ceti ||</p></div><div class="bv-en" data-show="en"><p>(I.e.) he must not be subjected to corporal punishment, he must not be imprisoned, he must not be fined, he must not be exiled, he must not be reviled, nor be excluded.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">8.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गर्भाधानपुंसवनसीमन्तोन्नयनजातकर्मनामकरणान्नप्राशनचौलोपनयनम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">garbhādhānapuṃsavanasīmantonnayanajātakarmanāmakaraṇānnaprāśanacaulopanayanam ||</p></div><div class="bv-en" data-show="en"><p>The Garbhādhāna (or ceremony to cause conception), the Puṃsavana (or ceremony to cause the birth of a male child), the Sīmantonnayana (or arranging the parting of the pregnant wife's hair), the Jātakarman (or ceremony on the birth of the child), the ceremony of naming the child, the first feeding, the Caula (or tonsure of the head of the child), the initiation,</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">8.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चत्वारि वेदव्रतानि ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catvāri vedavratāni ||</p></div><div class="bv-en" data-show="en"><p>The four vows (undertaken) for the study of the Veda,</p></div></div></div>
-<div class="bv prose" id="v16a"><p class="bv-n"><a href="#v16a">8.16a</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्नानं सहधर्मचारिणीसंयोगः ॥</p><p class="iast" lang="sa-Latn" data-show="iast">snānaṃ sahadharmacāriṇīsaṃyogaḥ ||</p></div><div class="bv-en" data-show="en"><p>The bath (on completion of the studentship), the taking of a help-mate for the fulfilment of the religious duties,</p></div></div></div>
-<div class="bv prose" id="v16b"><p class="bv-n"><a href="#v16b">8.16b</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चानां यज्ञानामनुष्ठानंदेवपितृमनुष्यभूतब्राह्मणाम् ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcānāṃ yajñānām anuṣṭhānaṃdevapitṛmanuṣyabhūtabrāhmaṇām ||</p></div><div class="bv-en" data-show="en"><p>the performance of the five sacrifices to gods, manes, men, goblins, and Brahman,</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">8.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेषां च ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eteṣāṃ ca ||</p></div><div class="bv-en" data-show="en"><p>And (the performance) of the following (sacrifices):</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">8.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टका पार्वणः श्राद्धम्श्रावण्याग्रहायणीचैत्र्याश्वयुजीति सप्त पाकयज्ञसम्स्थाः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭakā pārvaṇaḥ śrāddham śrāvaṇyāgrahāyaṇīcaitryāśvayujīti sapta pākayajñasamsthāḥ ||</p></div><div class="bv-en" data-show="en"><p>The seven kinds of Pākayajñas (or small sacrifices), viz. the Aṣṭakā, the Pārvaṇa (Sthālīpāka, offered on the new and full moon days), the funeral oblations, the Śrāvaṇī, the Āgrahāyaṇī, the Caitrī, and the Āśvayujī;</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">8.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्न्याधेयमग्निहोत्रं दर्शपूर्णमासावाग्रयणं चातुर्मास्यानि निरूढपशुबन्धः सौत्रामणीति सप्तहविर्यज्ञसम्स्थाः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agnyādheyam agnihotraṃ darśapūrṇamāsāvāgrayaṇaṃ cāturmāsyāni nirūḍhapaśubandhaḥ sautrāmaṇīti saptahaviryajñasamsthāḥ ||</p></div><div class="bv-en" data-show="en"><p>The seven kinds of Haviryajñas, viz. the Agnyādheya, the Agnihotra, the Darśapaurṇamāsas, the Āgrayaṇa, the Cāturmāsyas, the Nirūḍhapaśubandha, and the Sautrāmaṇī;</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">8.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्निष्टोमोऽत्यग्निष्टोम उक्थ्यः षोडशीवाजपेयोऽतिरात्रोऽप्तोर्याम इति सप्त सोमसंस्थाः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agniṣṭomo 'tyagniṣṭoma ukthyaḥ ṣoḍaśīvājapeyo 'tirātro 'ptoryāma iti sapta somasaṃsthāḥ ||</p></div><div class="bv-en" data-show="en"><p>The seven kinds of Soma-sacrifices, viz. the Agniṣṭoma, the Atyagniṣṭoma, the Ukthya, the Ṣoḍaśin, the Atirātra, and the Āptoryāma;</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">8.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इत्येते चत्वारिंशत्संस्काराः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ity ete catvāriṃśatsaṃskārāḥ ||</p></div><div class="bv-en" data-show="en"><p>These are the forty sacraments.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">8.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथाष्टावात्मगुणाः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athāṣṭāv ātmaguṇāḥ ||</p></div><div class="bv-en" data-show="en"><p>Now (follow) the eight good qualities of the soul,</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">8.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दया सर्वभूतेषु क्षान्तिरनसूया शौचमनायासोमङ्गलमकार्पण्यमस्पृहेति ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dayā sarvabhūteṣu kṣāntir anasūyā śaucam anāyāsomaṅgalam akārpaṇyam aspṛheti ||</p></div><div class="bv-en" data-show="en"><p>(Viz.) compassion on all creatures, forbearance, freedom from anger, purity, quietism, auspiciousness, freedom from avarice, and freedom from covetousness.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">8.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यस्यैते चत्वारिंशत्संस्कारा न चाष्टावात्मगुणान स ब्रह्मणः सायुज्यं सालोक्यं गच्छति ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yasyaite catvāriṃśatsaṃskārā na cāṣṭāv ātmaguṇāna sa brahmaṇaḥ sāyujyaṃ sālokyaṃ gacchati ||</p></div><div class="bv-en" data-show="en"><p>He who is sanctified by these forty sacraments, but whose soul is destitute of the eight good qualities, will not be united with Brahman, nor does he reach his heaven.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">8.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यस्य तु खलु संस्काराणामेकदेशोऽप्यष्टावात्मगुणा अथ स ब्रह्मणः सायुज्यं सालोक्यं चगच्छति ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yasya tu khalu saṃskārāṇām ekadeśo 'py aṣṭāv ātmaguṇā atha sa brahmaṇaḥ sāyujyaṃ sālokyaṃ cagacchati ||</p></div><div class="bv-en" data-show="en"><p>But he, forsooth, who is sanctified by a few only of these forty sacraments, and whose soul is endowed with the eight excellent qualities, will be united with Brahman, and will dwell in his heaven.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वौ लोके धृतव्रतौ राजा ब्राह्मणश्च बहुश्रुतः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvau loke dhṛtavratau rājā brāhmaṇaś ca bahuśrutaḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="7.html">← 7</a><a class="next" rel="next" href="9.html">9 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-dharmasUtra.xml">GRETIL</a>; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gautama-dharmasutra">About this text</a>.</p>
-<p class="lic">English by Georg Bühler, from <a href="https://archive.org/details/pt1sacredlawsof02bhuoft">The Sacred Laws of the Āryas, part 1 (Sacred Books of the East 2, Oxford, 1879)</a>; in the public domain. <a href="../../attributions.html#text-gautama-dharmasutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>A king and a Brāhmaṇa, deeply versed in the Vedas, these two, uphold the moral order in the world.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोश्चतुर्विधस्य मनुष्यजातस्यान्तःसंज्ञानाम्चलनपतनसर्पणानामायत्तं जीवनम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayoś caturvidhasya manuṣyajātasyāntaḥsaṃjñānāmcalanapatanasarpaṇānām āyattaṃ jīvanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On them depends the existence of the fourfold human race, of internally conscious beings, of those which move on feet and on wings, and of those which creep.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रसूतिरक्षणमसंकरो धर्मः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prasūtirakṣaṇam asaṃkaro dharmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(As well as) the protection of offspring, the prevention of the confusion (of the castes and) the sacred law.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स एव बहुश्रुतो भवति ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa eva bahuśruto bhavati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is (called) deeply versed in the Vedas,</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोकवेदवेदाङ्गवित् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lokavedavedāṅgavit ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who is acquainted with the (ways of the) world, the Vedas (and their) Aṅgas (auxiliary sciences),</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाकोवाक्येतिहासपुराणकुशलः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vākovākyetihāsapurāṇakuśalaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who is skilled in disputations (and), in (reciting) legends and the Purāṇa,</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदपेक्षस्तद्वृत्तिः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadapekṣas tadvṛttiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who looks to these (alone), and lives according to these,</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चत्वारिंशत्संस्कारैः संस्कृतः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśat saṃskāraiḥ saṃskṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who has been sanctified by the forty sacraments (saṃskāra),</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिषु कर्मस्वभिरतः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṣu karmasv abhirataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Who is constantly engaged in the three occupations (prescribed for all twice-born men),</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षट्सु वा ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṭsu vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or in the six (occupations prescribed specially for a Brāhmaṇa),</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सामयाचारिकेष्वभिविनीतः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāmayācārikeṣv abhivinītaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(And) who is well versed in the duties of daily life settled by the agreement (of those who know the law).</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षड्भिः परिहार्यो राज्ञा ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaḍbhiḥ parihāryo rājñā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Such a Brāhmaṇa) must be allowed by the king immunity from (the following) six (kinds of opprobrious treatment):</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अवध्यश्चाबन्ध्यश्चादण्ड्यश्चाबहिष्कार्यश्चापरिवाद्यश्चापरिहार्यश्चेति ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avadhyaś cābandhyaś cādaṇḍyaś cābahiṣkāryaścāparivādyaś cāparihāryaś ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(I.e.) he must not be subjected to corporal punishment, he must not be imprisoned, he must not be fined, he must not be exiled, he must not be reviled, nor be excluded.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गर्भाधानपुंसवनसीमन्तोन्नयनजातकर्मनामकरणान्नप्राशनचौलोपनयनम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">garbhādhānapuṃsavanasīmantonnayanajātakarmanāmakaraṇānnaprāśanacaulopanayanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Garbhādhāna (or ceremony to cause conception), the Puṃsavana (or ceremony to cause the birth of a male child), the Sīmantonnayana (or arranging the parting of the pregnant wife’s hair), the Jātakarman (or ceremony on the birth of the child), the ceremony of naming the child, the first feeding, the Caula (or tonsure of the head of the child), the initiation,</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चत्वारि वेदव्रतानि ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catvāri vedavratāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The four vows (undertaken) for the study of the Veda,</p></div>
+</div>
+<div class="bv prose" id="v16a">
+<p class="bv-n"><a href="#v16a">16a</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्नानं सहधर्मचारिणीसंयोगः ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">snānaṃ sahadharmacāriṇīsaṃyogaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The bath (on completion of the studentship), the taking of a help-mate for the fulfilment of the religious duties,</p></div>
+</div>
+<div class="bv prose" id="v16b">
+<p class="bv-n"><a href="#v16b">16b</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चानां यज्ञानामनुष्ठानंदेवपितृमनुष्यभूतब्राह्मणाम् ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcānāṃ yajñānām anuṣṭhānaṃdevapitṛmanuṣyabhūtabrāhmaṇām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the performance of the five sacrifices to gods, manes, men, goblins, and Brahman,</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेषां च ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eteṣāṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And (the performance) of the following (sacrifices):</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टका पार्वणः श्राद्धम्श्रावण्याग्रहायणीचैत्र्याश्वयुजीति सप्त पाकयज्ञसम्स्थाः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭakā pārvaṇaḥ śrāddham śrāvaṇyāgrahāyaṇīcaitryāśvayujīti sapta pākayajñasamsthāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seven kinds of Pākayajñas (or small sacrifices), viz. the Aṣṭakā, the Pārvaṇa (Sthālīpāka, offered on the new and full moon days), the funeral oblations, the Śrāvaṇī, the Āgrahāyaṇī, the Caitrī, and the Āśvayujī;</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्न्याधेयमग्निहोत्रं दर्शपूर्णमासावाग्रयणं चातुर्मास्यानि निरूढपशुबन्धः सौत्रामणीति सप्तहविर्यज्ञसम्स्थाः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agnyādheyam agnihotraṃ darśapūrṇamāsāvāgrayaṇaṃ cāturmāsyāni nirūḍhapaśubandhaḥ sautrāmaṇīti saptahaviryajñasamsthāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seven kinds of Haviryajñas, viz. the Agnyādheya, the Agnihotra, the Darśapaurṇamāsas, the Āgrayaṇa, the Cāturmāsyas, the Nirūḍhapaśubandha, and the Sautrāmaṇī;</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्निष्टोमोऽत्यग्निष्टोम उक्थ्यः षोडशीवाजपेयोऽतिरात्रोऽप्तोर्याम इति सप्त सोमसंस्थाः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agniṣṭomo ’tyagniṣṭoma ukthyaḥ ṣoḍaśīvājapeyo ’tirātro ’ptoryāma iti sapta somasaṃsthāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seven kinds of Soma-sacrifices, viz. the Agniṣṭoma, the Atyagniṣṭoma, the Ukthya, the Ṣoḍaśin, the Atirātra, and the Āptoryāma;</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इत्येते चत्वारिंशत्संस्काराः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ity ete catvāriṃśatsaṃskārāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These are the forty sacraments.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथाष्टावात्मगुणाः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athāṣṭāv ātmaguṇāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now (follow) the eight good qualities of the soul,</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दया सर्वभूतेषु क्षान्तिरनसूया शौचमनायासोमङ्गलमकार्पण्यमस्पृहेति ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dayā sarvabhūteṣu kṣāntir anasūyā śaucam anāyāsomaṅgalam akārpaṇyam aspṛheti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Viz.) compassion on all creatures, forbearance, freedom from anger, purity, quietism, auspiciousness, freedom from avarice, and freedom from covetousness.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यस्यैते चत्वारिंशत्संस्कारा न चाष्टावात्मगुणान स ब्रह्मणः सायुज्यं सालोक्यं गच्छति ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yasyaite catvāriṃśatsaṃskārā na cāṣṭāv ātmaguṇāna sa brahmaṇaḥ sāyujyaṃ sālokyaṃ gacchati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who is sanctified by these forty sacraments, but whose soul is destitute of the eight good qualities, will not be united with Brahman, nor does he reach his heaven.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यस्य तु खलु संस्काराणामेकदेशोऽप्यष्टावात्मगुणा अथ स ब्रह्मणः सायुज्यं सालोक्यं चगच्छति ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yasya tu khalu saṃskārāṇām ekadeśo ’py aṣṭāv ātmaguṇā atha sa brahmaṇaḥ sāyujyaṃ sālokyaṃ cagacchati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But he, forsooth, who is sanctified by a few only of these forty sacraments, and whose soul is endowed with the eight excellent qualities, will be united with Brahman, and will dwell in his heaven.</p></div>
+</div>
+</div>
+<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+<li>GRETIL’s text has no verse numbered 16 here.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="7.html"><span>Before</span> A brahmin’s livelihood in hard times</a>
+<a rel="next" href="9.html"><span>After</span> A householder’s everyday good conduct</a>
+</nav>
 </article>
 </main>
 </body>

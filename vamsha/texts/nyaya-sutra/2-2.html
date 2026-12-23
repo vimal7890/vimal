@@ -1,135 +1,632 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#2b4753">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nyāya Sūtra 2.2 · Indic Library</title>
+<title>Nyāya Sūtra 2.2: (2.2) · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nyāya Sūtra, Adhyāya 2, āhnika 2: 71 sūtras in Sanskrit and transliteration, with an English translation. It begins: na catuṣṭvam, aitihyārthāpattisambhavābhāvaprāmāṇyāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nyāya Sūtra, book 2, chapter 2: (2.2). 71 sūtras in Sanskrit and transliteration, with an English translation. “Some say that the means of right knowledge are more than four, because rumour, presumption, probability and…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/nyaya-sutra/2-2">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nyāya Sūtra 2.2 · Indic Library">
-<meta property="og:description" content="Nyāya Sūtra, Adhyāya 2, āhnika 2: 71 sūtras in Sanskrit and transliteration, with an English translation. It begins: na catuṣṭvam, aitihyārthāpattisambhavābhāvaprāmāṇyāt.">
+<meta property="og:title" content="Nyāya Sūtra 2.2: (2.2) · Indic Library">
+<meta property="og:description" content="Nyāya Sūtra, book 2, chapter 2: (2.2). 71 sūtras in Sanskrit and transliteration, with an English translation. “Some say that the means of right knowledge are more than four, because rumour, presumption, probability and…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/nyaya-sutra/2-2">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-1.html">
+<link rel="next" href="3-1.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nyāya Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nyāya Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nyāya Sūtra <span class="ref">2.2</span> <span class="ref-sa" lang="sa">२.२</span></h1>
-<p class="ch-sub">Adhyāya 2, āhnika 2: 71 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nyāya Sūtra" data-sa="न्यायसूत्रम्" data-ref="2.2">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २, आह्निकम् २</p>
+<p class="over">Book 2, chapter 2</p>
+<h1>(2.2)</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-nyaya-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-nyaya-sutra">Satīśa Chandra Vidyābhūṣaṇa, 1913</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.2.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चतुष्ट्वम्, ऐतिह्यार्थापत्तिसम्भवाभावप्रामाण्यात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na catuṣṭvam, aitihyārthāpattisambhavābhāvaprāmāṇyāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that the means of right knowledge are more than four, because rumour, presumption, probability and non-existence are also valid.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.2.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शब्दे ऐतिह्यानर्थान्तरभावातनुमाने अर्थापत्तिसम्भवाभावानर्थान्तर भावात्च अप्रतिषेधः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śabde aitihyānarthāntarabhāvāt anumāne arthāpattisambhavābhāvānarthāntara bhāvāt ca apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>This, we reply, is no contradiction since rumour is included in verbal testimony, and presumption, probability and non-existence are included in inference.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.2.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थापत्तिः अप्रमाणमनैकान्तिकत्वात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthāpattiḥ apramāṇam anaikāntikatvāt ||</p></div><div class="bv-en" data-show="en"><p>Presumption, some say, is not valid because it leads to uncertainty.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.2.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनर्थापत्तौ अर्थापत्त्यभिमानात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anarthāpattau arthāpattyabhimānāt ||</p></div><div class="bv-en" data-show="en"><p>We reply: if there is any uncertainty it is due to your supposing that to be a presumption which is not really so.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.2.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिषेधाप्रामाण्यं च अनैकान्तिकत्वात् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiṣedhāprāmāṇyaṃ ca anaikāntikatvāt ||</p></div><div class="bv-en" data-show="en"><p>The objection itself, we say, is invalid because it leads to uncertainty.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.2.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्प्रामाण्ये वा न अर्थापत्त्यप्रामाण्यम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatprāmāṇye vā na arthāpattyaprāmāṇyam ||</p></div><div class="bv-en" data-show="en"><p>Or, if that be valid, then our presumption is not invalid.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.2.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अभावप्रामाण्यं प्रमेयासिद्धेः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na abhāvaprāmāṇyaṃ prameyāsiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that non-existence is not a means of right knowledge because there is no object which is known by it.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.2.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लक्षितेष्वलक्षणलक्षितत्वातलक्षितानां तत्प्रमेयसिद्धेः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lakṣiteṣvalakṣaṇalakṣitatvāt alakṣitānāṃ tatprameyasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>Non-existence, we reply, serves to mark out an object unmarked by the mark which characterises other objects.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.2.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असति अर्थे न अभावः इति चेत्न, अन्यलक्षणोपपत्तेः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asati arthe na abhāvaḥ iti cet na, anyalakṣaṇopapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>If you say that the non-existence (absence) of a mark is impossible where there was no mark at all, it is, we reply, not so, because the non-existence (absence) is possible in reference to a mark elsewhere.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.2.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्सिद्धेः अलक्षितेषु अहेतुः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatsiddheḥ alakṣiteṣu ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>Though a mark may distinguish the object which is marked, the non-existence (absence) of the mark cannot, some say, distinguish the object which is not marked.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.2.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, लक्षणावस्थितापेक्षसिद्धेः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, lakṣaṇāvasthitāpekṣasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>This is not so, because the non-existence (absence) of a mark serves as a mark in relation to the presence of the mark.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.2.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राकुत्पत्तेः अभावोपपत्तेः च ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāk utpatteḥ abhāvopapatteḥ ca ||</p></div><div class="bv-en" data-show="en"><p>Moreover we perceive non-existence as a mark antecedent to the production of a thing.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.2.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदिमत्वातैन्द्रियकत्वात्कृतकवतुपचारात्च ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādimatvāt aindriyakatvāt kṛtakavat upacārāt ca ||</p></div><div class="bv-en" data-show="en"><p>Sound is not eternal because it has a beginning and is cognised by our sense and is spoken of as artificial.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.2.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, घटाभावसामान्यनित्यत्वात्नित्येषु अपि अनित्यवतुपचारात्च ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, ghaṭābhāvasāmānyanityatvāt nityeṣu api anityavat upacārāt ca ||</p></div><div class="bv-en" data-show="en"><p>Some will not accept this argument because the non-existence of a jar and the genus of it are eternal, and eternal things are also spoken of as if they were artificial.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.2.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्त्वभाक्तयोः नानात्वविभागातव्यभिचारः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tattvabhāktayoḥ nānātvavibhāgāt avyabhicāraḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, we reply, no opposition because there is distinction between what is really eternal and what is partially eternal.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.2.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सन्तानानुमानविशेषणात् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">santānānumānaviśeṣaṇāt ||</p></div><div class="bv-en" data-show="en"><p>It is only the things cognised by our sense as belonging to a certain genus that must, we say, be inferred to be non-eternal.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.2.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कारणद्रव्यस्य प्रदेशशब्देनाभिधानात् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāraṇadravyasya pradeśaśabdenābhidhānāt ||</p></div><div class="bv-en" data-show="en"><p>We further say, that only artificial things are designated by the term extension.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.2.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राकुच्चारणातनुपलब्धेः आवरणाद्यनुपलब्धेः च ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāk uccāraṇāt anupalabdheḥ āvaraṇādyanupalabdheḥ ca ||</p></div><div class="bv-en" data-show="en"><p>Sound is non-eternal because neither do we perceive it before pronunciation nor do we notice any veil which covers it.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.2.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदनुपलब्धेः अनुपलम्भातावरणोपपत्तिः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadanupalabdheḥ anupalambhāt āvaraṇopapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>The veil, some say, really exists because we do not perceive the non-perception thereof.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.2.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुपलम्भातनुपलब्धिसद्भावात्न आवरणानुपपत्तिः अनुपलम्भात् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anupalambhāt anupalabdhisadbhāvāt na āvaraṇānupapattiḥ anupalambhāt ||</p></div><div class="bv-en" data-show="en"><p>If you assert non-perception of the veil though the non-perception is not perceived we, continue the objectors, assert the existence of the veil though it is not perceived.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.2.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुपलम्भात्मकत्वातनुपलब्धेः अहेतुः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anupalambhātmakatvāt anupalabdheḥ ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>This, we reply, is no reason, because non-perception consists of absence of perception.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.2.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्पर्शत्वात् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asparśatvāt ||</p></div><div class="bv-en" data-show="en"><p>Some say that sound is eternal because it is intangible.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.2.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, कर्मानित्यत्वात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, karmānityatvāt ||</p></div><div class="bv-en" data-show="en"><p>This we deny, because action is non-eternal.</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.2.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, अणुनित्यत्वात् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, aṇunityatvāt ||</p></div><div class="bv-en" data-show="en"><p>An atom, on the other hand, is eternal though not intangible.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.2.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्प्रदानात् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sampradānāt ||</p></div><div class="bv-en" data-show="en"><p>Sound, some say, is eternal because of the traditionary teaching.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.2.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदन्तरालानुपलब्धेः अहेतुः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadantarālānupalabdheḥ ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>This is, we reply, no reason because sound is not perceived in the interval.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.2.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अध्यापनातप्रतिषेधः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhyāpanāt apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>This, say the objectors, is no argument because there is the teaching.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.2.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उभयोः पक्षयोः अन्यतरस्य अध्यापनातप्रतिषेधः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ubhayoḥ pakṣayoḥ anyatarasya adhyāpanāt apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>In whichever of the two senses it is accepted the teaching does not offer any opposition.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.2.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्यासात् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyāsāt ||</p></div><div class="bv-en" data-show="en"><p>Sound, continue the objectors, is eternal because it is capable of repetition.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.2.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न अन्यत्वे अपि अभ्यासस्य उपचारात् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na anyatve api abhyāsasya upacārāt ||</p></div><div class="bv-en" data-show="en"><p>It is, we reply, not so because even if sounds were “other” (different), repetition could take place.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.2.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यतन्यस्मातनन्यत्वातनन्यतिति अन्यताभावः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyat anyasmāt ananyatvāt ananyat iti anyatābhāvaḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that there is no such thing as otherness because what is called “other” in reference to some other is not other in reference to itself.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.2.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदभावे न अस्ति अनन्यता, तयोः इतरेतरापेक्षसिद्धेः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadabhāve na asti ananyatā, tayoḥ itaretarāpekṣasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>In the absence of otherness there would, we reply, be no sameness because the two exist in reference to each other.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.2.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विनाशकारणानुपलब्धेः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vināśakāraṇānupalabdheḥ ||</p></div><div class="bv-en" data-show="en"><p>Sound, some say, is eternal because we perceive no cause why it should perish.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.2.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्रवणकारणानुपलब्धेः सततश्रवणप्रसङ्गः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśravaṇakāraṇānupalabdheḥ satataśravaṇaprasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>But by the same argument we are afraid that non-perception of the cause of inaudition would mean constant audition.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.2.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपलभ्यमाने च अनुपलब्धेः असत्त्वातनपदेशः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upalabhyamāne ca anupalabdheḥ asattvāt anapadeśaḥ ||</p></div><div class="bv-en" data-show="en"><p>Your position, we further say, is untenable because there is no non-perception, on the contrary there is perception, of the cause of inaudition.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">2.2.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाणिनिमित्तप्रश्लेषात्शब्दाभावे न अनुपलब्धिः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāṇinimittapraśleṣāt śabdābhāve na anupalabdhiḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, we again say, no non-perception because the sound [of a gong] ceases on the contact of our hand [with the gong].</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">2.2.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विनाशकारणानुपलब्धेः च अवस्थाने तन्नित्यत्वप्रसङ्गः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vināśakāraṇānupalabdheḥ ca avasthāne tannityatvaprasaṅgaḥ ||</p></div><div class="bv-en" data-show="en"><p>We call a thing eternal (persistent) if it continues to exist, and if we cannot perceive any cause why it should cease.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">2.2.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्पर्शत्वातप्रतिषेधः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asparśatvāt apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>That the substratum of sound is intangible is no counter-argument.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">2.2.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विभक्त्यन्तरोपपत्तेः च समासे ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vibhaktyantaropapatteḥ ca samāse ||</p></div><div class="bv-en" data-show="en"><p>Sound cannot be supposed to co-abide with other qualities, for there are varieties of it.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">2.2.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकारादेशोपदेशात्संशयः ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikārādeśopadeśāt saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>From the injunction about modification and substitute there arises doubt.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">2.2.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रकृतिविवृद्धौ विकारविवृद्धेः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakṛtivivṛddhau vikāravivṛddheḥ ||</p></div><div class="bv-en" data-show="en"><p>If letters underwent modification an increase of bulk in the original material would be attended by an increase of bulk in the modification.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">2.2.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न्यूनसमाधिकोपलब्धेः विकाराणामहेतुः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nyūnasamādhikopalabdheḥ vikārāṇām ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>The foregoing argument, some say, is futile because we find modifications less than, equal to, and greater than, the original material.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">2.2.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विविधस्य अपि हेतोः अभावातसाधनं दृष्टान्तः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvividhasya api hetoḥ abhāvāt asādhanaṃ dṛṣṭāntaḥ ||</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">2.2.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, अतुल्यप्रकृतीनाम्विकारविकल्पात् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, atulyaprakṛtīnām vikāravikalpāt ||</p></div><div class="bv-en" data-show="en"><p>It is, I reply, not so because I spoke of those modifications which originated from different materials.</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">2.2.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्रव्यविकारवैषम्यवत्वर्णविकारविकलः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dravyavikāravaiṣamyavat varṇavikāravikalaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, says an objector, difference between a letter and its modification as there is between a substance and its modification.</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">2.2.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, विकारधर्मानुपपत्तेः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, vikāradharmānupapatteḥ ||</p></div><div class="bv-en" data-show="en"><p>In reply I say that it is not so because the character of a modification does not exist here.</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">2.2.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकारप्राप्तानामपुनरापत्तेः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikāraprāptānām apunarāpatteḥ ||</p></div><div class="bv-en" data-show="en"><p>A thing which has undergone modification does not again return to its original form.</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">2.2.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुवर्णादीनां पुनरापत्तेः अहेतुः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suvarṇādīnāṃ punarāpatteḥ ahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that this is untenable because golden ornaments may again be converted into their original forms.</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">2.2.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, तद्विकाराणां सुवर्णभावाव्यतिरेकात् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, tadvikārāṇāṃ suvarṇabhāvāvyatirekāt ||</p></div><div class="bv-en" data-show="en"><p>The analogy, we say, is inapt because the modifications of gold (called ornaments) do not relinquish the nature of gold.</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">2.2.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्णत्वाव्यतिरेकात्वर्णविकाराणामप्रतिषेधः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṇatvāvyatirekāt varṇavikārāṇām apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is, according to the objector, no inaptness in the analogy as the modification of a letter does not relinquish the general notion of letters.</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">2.2.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सामान्यवतो धर्मयोगो न सामान्यस्य ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāmānyavato dharmayogo na sāmānyasya ||</p></div><div class="bv-en" data-show="en"><p>A quality belongs, we reply, to a thing possessing a general notion but not to the general notion itself.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">2.2.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यत्वे अविकारातनित्यत्वे च अनवस्थानात् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityatve avikārāt anityatve ca anavasthānāt ||</p></div><div class="bv-en" data-show="en"><p>If the letter were eternal it could not be modified, and if it were impermanent it could not abide long enough to furnish the material for modification.</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">2.2.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यानामतीन्द्रियत्वात्तद्धर्मविकल्पात्च वर्णविकाराणामप्रतिषेधः ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityānām atīndriyatvāt taddharmavikalpāt ca varṇavikārāṇām apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Though the letters be eternal their modification, says an objector, cannot be denied, as some of the eternal things are beyond the grasp of the senses while others possess a different character.</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">2.2.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनवस्थायित्वे च वर्णोपलब्धिवत्तद्विकारोपपत्तिः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anavasthāyitve ca varṇopalabdhivat tadvikāropapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>Even if the letters are impermanent their modification, like their perception, is, according to the objector, possible.</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">2.2.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकारधर्मित्वे नित्यत्वाभावात्कालान्तरे विकारोपपत्तेः च अप्रतिषेधः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikāradharmitve nityatvābhāvāt kālāntare vikāropapatteḥ ca apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>In reply we say that our position is unassailable because there is no eternalness where there is the character of modification and because your so-called modification presents itself at a time subsequent to the destruction of the original material.</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">2.2.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रकृत्यनियमात् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakṛtyaniyamāt ||</p></div><div class="bv-en" data-show="en"><p>Letters are not modified because there is no fixity as to the original material of their modification.</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">2.2.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनियमे नियमात्न अनियमः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aniyame niyamāt na aniyamaḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that there is no lack of fixity because the absence of fixity itself is fixed.</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">2.2.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नियमानियमविरोधातनियमे नियमात्च अप्रतिषेधः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">niyamāniyamavirodhāt aniyame niyamāt ca apratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>By saying that the absence of fixity is fixed you cannot set aside our reason, because the fixity and its absence are contradictory terms.</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">2.2.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुणान्तरापत्त्युपमर्दह्रासवृद्धिश्लेषेभ्यः तु विकारोपपत्तेः वर्णविकाराः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">guṇāntarāpattyupamarda-hrāsa-vṛddhi-śleṣebhyaḥ tu vikāropapatteḥ varṇavikārāḥ ||</p></div><div class="bv-en" data-show="en"><p>There is an apparent modification of letters in the case of their attaining a different quality, taking up substitutes, becoming short or long and undergoing diminution or augmentation.</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">2.2.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ते विभक्त्यन्ताः पदम् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">te vibhaktyantāḥ padam ||</p></div><div class="bv-en" data-show="en"><p>The letters ended with an affix form a word.</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">2.2.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतिजातिसन्निधौ उपचारात्संशयः ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtijātisannidhau upacārāt saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is doubt what a word (noun) really means as it invariably presents to us an individual, form and genus.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">2.2.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">याशब्दसमूहत्यागपरिग्रहसङ्ख्यावृद्ध्यपचयवर्णसमासानुबन्धानाम्व्यक्तौ उपचारात्व्यक्तिः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāśabda-samūha-tyāga-parigraha-saṅkhyā-vṛddhyapacaya-varṇa-samāsānubandhānām vyaktau upacārāt vyaktiḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that the word (noun) denotes individual because it is only in respect of individuals that we can use “that,” “collection,” “giving,” “taking,” “number,” “waxing,” “waning,” “colour,” “compound” and “propagation.”</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">2.2.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, ततनवस्थानात् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, tat anavasthānāt ||</p></div><div class="bv-en" data-show="en"><p>A word (noun) does not denote an individual because there is no fixation of the latter.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">2.2.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सहचरणस्थानतादर्थ्यवृत्तमानधारणसामीप्ययोगसाधनाधिपत्येभ्यः ब्राह्मणमञ्चकटराजसक्तुचन्दनगङ्गाशाटकान्नपुरुषेष्वतद्भावे अपि तदुपचारः ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sahacaraṇa-sthāna-tādarthya-vṛtta-māna-dhāraṇa-sāmīpya-yoga-sādhanādhipatyebhyaḥ brāhmaṇa-mañca-kaṭa-rāja-saktu-candana-gaṅgā-śāṭakānna-puruṣeṣvatadbhāve api tadupacāraḥ ||</p></div><div class="bv-en" data-show="en"><p>Though a word does not literally bear a certain meaning it is used figuratively to convey the same as in the case of Brāhmaṇa, scaffold, mat, king, flour, sandalwood, Ganges, cart, food and man in consideration of association, place, design, function, measure, containing, vicinity, conjunction, sustenance and supremacy.</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">2.2.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकृतिः, तदपेक्षत्वात्सत्त्वव्यवस्थानसिद्धेः ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākṛtiḥ, tadapekṣatvāt sattvavyavasthānasiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>Some say that the word (noun) denotes form by which an entity is recognised.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">2.2.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतियुक्ते अपि अप्रसङ्गात्प्रोक्षणादिनां मृद्गवके जातिः ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtiyukte api aprasaṅgāt prokṣaṇādināṃ mṛdgavake jātiḥ ||</p></div><div class="bv-en" data-show="en"><p>Others say that the word (noun) must denote genus, otherwise why in an earthenware cow possessed of individuality and form do we not find immolation, etc.</p></div></div></div>
-<div class="bv prose" id="v67"><p class="bv-n"><a href="#v67">2.2.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न, आकृतिव्यक्त्यपेक्षत्वात्जात्यभिव्यक्तेः ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na, ākṛtivyaktyapekṣatvāt jātyabhivyakteḥ ||</p></div><div class="bv-en" data-show="en"><p>In reply we say that it is not genus alone that is meant by a word (noun) because the manifestation of genus depends on the form and individuality.</p></div></div></div>
-<div class="bv prose" id="v68"><p class="bv-n"><a href="#v68">2.2.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतिजातयः तु पदार्थः ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtijātayaḥ tu padārthaḥ ||</p></div><div class="bv-en" data-show="en"><p>The meaning of a word (noun) is, according to us, the genus, form and individual.</p></div></div></div>
-<div class="bv prose" id="v69"><p class="bv-n"><a href="#v69">2.2.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यक्तिः गुणविशेषाश्रयः मूर्तिः ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyaktiḥ guṇaviśeṣāśrayaḥ mūrtiḥ ||</p></div><div class="bv-en" data-show="en"><p>An individual is that which has a definite form and is the abode of particular qualities.</p></div></div></div>
-<div class="bv prose" id="v70"><p class="bv-n"><a href="#v70">2.2.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकृतिः जातिलिङ्गाख्या ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākṛtiḥ jātiliṅgākhyā ||</p></div><div class="bv-en" data-show="en"><p>The form is that which is called the token of the genus.</p></div></div></div>
-<div class="bv prose" id="v71"><p class="bv-n"><a href="#v71">2.2.71</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समानप्रसवात्मिका जातिः ॥ ७१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samānaprasavātmikā jātiḥ ||</p></div><div class="bv-en" data-show="en"><p>Genus is that whose nature is to produce the same conception.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चतुष्ट्वम्, ऐतिह्यार्थापत्तिसम्भवाभावप्रामाण्यात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na catuṣṭvam, aitihyārthāpattisambhavābhāvaprāmāṇyāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-1.html">← 2.1</a><a class="next" rel="next" href="3-1.html">3.1 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gautama-nyAyasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-nyaya-sutra">About this text</a>.</p>
-<p class="lic">English by Satīśa Chandra Vidyābhūṣaṇa, from <a href="https://archive.org/details/TheNyayaSutrasOfGotama">The Nyāya Sūtras of Gotama (Sacred Books of the Hindus 8, Allahabad, 1913)</a>; in the public domain. <a href="../../attributions.html#text-nyaya-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Some say that the means of right knowledge are more than four, because rumour, presumption, probability and non-existence are also valid.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शब्दे ऐतिह्यानर्थान्तरभावातनुमाने अर्थापत्तिसम्भवाभावानर्थान्तर भावात्च अप्रतिषेधः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śabde aitihyānarthāntarabhāvāt anumāne arthāpattisambhavābhāvānarthāntara bhāvāt ca apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This, we reply, is no contradiction since rumour is included in verbal testimony, and presumption, probability and non-existence are included in inference.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थापत्तिः अप्रमाणमनैकान्तिकत्वात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthāpattiḥ apramāṇam anaikāntikatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Presumption, some say, is not valid because it leads to uncertainty.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनर्थापत्तौ अर्थापत्त्यभिमानात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anarthāpattau arthāpattyabhimānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We reply: if there is any uncertainty it is due to your supposing that to be a presumption which is not really so.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिषेधाप्रामाण्यं च अनैकान्तिकत्वात् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiṣedhāprāmāṇyaṃ ca anaikāntikatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The objection itself, we say, is invalid because it leads to uncertainty.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्प्रामाण्ये वा न अर्थापत्त्यप्रामाण्यम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatprāmāṇye vā na arthāpattyaprāmāṇyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, if that be valid, then our presumption is not invalid.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अभावप्रामाण्यं प्रमेयासिद्धेः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na abhāvaprāmāṇyaṃ prameyāsiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that non-existence is not a means of right knowledge because there is no object which is known by it.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लक्षितेष्वलक्षणलक्षितत्वातलक्षितानां तत्प्रमेयसिद्धेः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lakṣiteṣvalakṣaṇalakṣitatvāt alakṣitānāṃ tatprameyasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Non-existence, we reply, serves to mark out an object unmarked by the mark which characterises other objects.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असति अर्थे न अभावः इति चेत्न, अन्यलक्षणोपपत्तेः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asati arthe na abhāvaḥ iti cet na, anyalakṣaṇopapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you say that the non-existence (absence) of a mark is impossible where there was no mark at all, it is, we reply, not so, because the non-existence (absence) is possible in reference to a mark elsewhere.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्सिद्धेः अलक्षितेषु अहेतुः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatsiddheḥ alakṣiteṣu ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though a mark may distinguish the object which is marked, the non-existence (absence) of the mark cannot, some say, distinguish the object which is not marked.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, लक्षणावस्थितापेक्षसिद्धेः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, lakṣaṇāvasthitāpekṣasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is not so, because the non-existence (absence) of a mark serves as a mark in relation to the presence of the mark.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राकुत्पत्तेः अभावोपपत्तेः च ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāk utpatteḥ abhāvopapatteḥ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Moreover we perceive non-existence as a mark antecedent to the production of a thing.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदिमत्वातैन्द्रियकत्वात्कृतकवतुपचारात्च ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādimatvāt aindriyakatvāt kṛtakavat upacārāt ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound is not eternal because it has a beginning and is cognised by our sense and is spoken of as artificial.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, घटाभावसामान्यनित्यत्वात्नित्येषु अपि अनित्यवतुपचारात्च ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, ghaṭābhāvasāmānyanityatvāt nityeṣu api anityavat upacārāt ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some will not accept this argument because the non-existence of a jar and the genus of it are eternal, and eternal things are also spoken of as if they were artificial.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्त्वभाक्तयोः नानात्वविभागातव्यभिचारः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tattvabhāktayoḥ nānātvavibhāgāt avyabhicāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, we reply, no opposition because there is distinction between what is really eternal and what is partially eternal.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सन्तानानुमानविशेषणात् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">santānānumānaviśeṣaṇāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is only the things cognised by our sense as belonging to a certain genus that must, we say, be inferred to be non-eternal.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कारणद्रव्यस्य प्रदेशशब्देनाभिधानात् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāraṇadravyasya pradeśaśabdenābhidhānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We further say, that only artificial things are designated by the term extension.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राकुच्चारणातनुपलब्धेः आवरणाद्यनुपलब्धेः च ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāk uccāraṇāt anupalabdheḥ āvaraṇādyanupalabdheḥ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound is non-eternal because neither do we perceive it before pronunciation nor do we notice any veil which covers it.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदनुपलब्धेः अनुपलम्भातावरणोपपत्तिः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadanupalabdheḥ anupalambhāt āvaraṇopapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The veil, some say, really exists because we do not perceive the non-perception thereof.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुपलम्भातनुपलब्धिसद्भावात्न आवरणानुपपत्तिः अनुपलम्भात् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anupalambhāt anupalabdhisadbhāvāt na āvaraṇānupapattiḥ anupalambhāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you assert non-perception of the veil though the non-perception is not perceived we, continue the objectors, assert the existence of the veil though it is not perceived.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुपलम्भात्मकत्वातनुपलब्धेः अहेतुः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anupalambhātmakatvāt anupalabdheḥ ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This, we reply, is no reason, because non-perception consists of absence of perception.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्पर्शत्वात् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asparśatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that sound is eternal because it is intangible.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, कर्मानित्यत्वात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, karmānityatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This we deny, because action is non-eternal.</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, अणुनित्यत्वात् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, aṇunityatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An atom, on the other hand, is eternal though not intangible.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्प्रदानात् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sampradānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound, some say, is eternal because of the traditionary teaching.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदन्तरालानुपलब्धेः अहेतुः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadantarālānupalabdheḥ ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is, we reply, no reason because sound is not perceived in the interval.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अध्यापनातप्रतिषेधः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhyāpanāt apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This, say the objectors, is no argument because there is the teaching.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उभयोः पक्षयोः अन्यतरस्य अध्यापनातप्रतिषेधः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ubhayoḥ pakṣayoḥ anyatarasya adhyāpanāt apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In whichever of the two senses it is accepted the teaching does not offer any opposition.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्यासात् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyāsāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound, continue the objectors, is eternal because it is capable of repetition.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न अन्यत्वे अपि अभ्यासस्य उपचारात् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na anyatve api abhyāsasya upacārāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, we reply, not so because even if sounds were “other” (different), repetition could take place.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यतन्यस्मातनन्यत्वातनन्यतिति अन्यताभावः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyat anyasmāt ananyatvāt ananyat iti anyatābhāvaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that there is no such thing as otherness because what is called “other” in reference to some other is not other in reference to itself.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदभावे न अस्ति अनन्यता, तयोः इतरेतरापेक्षसिद्धेः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadabhāve na asti ananyatā, tayoḥ itaretarāpekṣasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the absence of otherness there would, we reply, be no sameness because the two exist in reference to each other.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विनाशकारणानुपलब्धेः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vināśakāraṇānupalabdheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound, some say, is eternal because we perceive no cause why it should perish.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्रवणकारणानुपलब्धेः सततश्रवणप्रसङ्गः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśravaṇakāraṇānupalabdheḥ satataśravaṇaprasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But by the same argument we are afraid that non-perception of the cause of inaudition would mean constant audition.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपलभ्यमाने च अनुपलब्धेः असत्त्वातनपदेशः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upalabhyamāne ca anupalabdheḥ asattvāt anapadeśaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Your position, we further say, is untenable because there is no non-perception, on the contrary there is perception, of the cause of inaudition.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पाणिनिमित्तप्रश्लेषात्शब्दाभावे न अनुपलब्धिः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāṇinimittapraśleṣāt śabdābhāve na anupalabdhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, we again say, no non-perception because the sound [of a gong] ceases on the contact of our hand [with the gong].</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विनाशकारणानुपलब्धेः च अवस्थाने तन्नित्यत्वप्रसङ्गः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vināśakāraṇānupalabdheḥ ca avasthāne tannityatvaprasaṅgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We call a thing eternal (persistent) if it continues to exist, and if we cannot perceive any cause why it should cease.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्पर्शत्वातप्रतिषेधः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asparśatvāt apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That the substratum of sound is intangible is no counter-argument.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विभक्त्यन्तरोपपत्तेः च समासे ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vibhaktyantaropapatteḥ ca samāse ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sound cannot be supposed to co-abide with other qualities, for there are varieties of it.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकारादेशोपदेशात्संशयः ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikārādeśopadeśāt saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the injunction about modification and substitute there arises doubt.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकृतिविवृद्धौ विकारविवृद्धेः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakṛtivivṛddhau vikāravivṛddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If letters underwent modification an increase of bulk in the original material would be attended by an increase of bulk in the modification.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न्यूनसमाधिकोपलब्धेः विकाराणामहेतुः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nyūnasamādhikopalabdheḥ vikārāṇām ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The foregoing argument, some say, is futile because we find modifications less than, equal to, and greater than, the original material.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विविधस्य अपि हेतोः अभावातसाधनं दृष्टान्तः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvividhasya api hetoḥ abhāvāt asādhanaṃ dṛṣṭāntaḥ ||</p>
+</div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, अतुल्यप्रकृतीनाम्विकारविकल्पात् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, atulyaprakṛtīnām vikāravikalpāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is, I reply, not so because I spoke of those modifications which originated from different materials.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्रव्यविकारवैषम्यवत्वर्णविकारविकलः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dravyavikāravaiṣamyavat varṇavikāravikalaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, says an objector, difference between a letter and its modification as there is between a substance and its modification.</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, विकारधर्मानुपपत्तेः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, vikāradharmānupapatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply I say that it is not so because the character of a modification does not exist here.</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकारप्राप्तानामपुनरापत्तेः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikāraprāptānām apunarāpatteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A thing which has undergone modification does not again return to its original form.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुवर्णादीनां पुनरापत्तेः अहेतुः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suvarṇādīnāṃ punarāpatteḥ ahetuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that this is untenable because golden ornaments may again be converted into their original forms.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, तद्विकाराणां सुवर्णभावाव्यतिरेकात् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, tadvikārāṇāṃ suvarṇabhāvāvyatirekāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The analogy, we say, is inapt because the modifications of gold (called ornaments) do not relinquish the nature of gold.</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्णत्वाव्यतिरेकात्वर्णविकाराणामप्रतिषेधः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṇatvāvyatirekāt varṇavikārāṇām apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is, according to the objector, no inaptness in the analogy as the modification of a letter does not relinquish the general notion of letters.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सामान्यवतो धर्मयोगो न सामान्यस्य ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāmānyavato dharmayogo na sāmānyasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A quality belongs, we reply, to a thing possessing a general notion but not to the general notion itself.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यत्वे अविकारातनित्यत्वे च अनवस्थानात् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityatve avikārāt anityatve ca anavasthānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the letter were eternal it could not be modified, and if it were impermanent it could not abide long enough to furnish the material for modification.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यानामतीन्द्रियत्वात्तद्धर्मविकल्पात्च वर्णविकाराणामप्रतिषेधः ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityānām atīndriyatvāt taddharmavikalpāt ca varṇavikārāṇām apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though the letters be eternal their modification, says an objector, cannot be denied, as some of the eternal things are beyond the grasp of the senses while others possess a different character.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनवस्थायित्वे च वर्णोपलब्धिवत्तद्विकारोपपत्तिः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anavasthāyitve ca varṇopalabdhivat tadvikāropapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even if the letters are impermanent their modification, like their perception, is, according to the objector, possible.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकारधर्मित्वे नित्यत्वाभावात्कालान्तरे विकारोपपत्तेः च अप्रतिषेधः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikāradharmitve nityatvābhāvāt kālāntare vikāropapatteḥ ca apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply we say that our position is unassailable because there is no eternalness where there is the character of modification and because your so-called modification presents itself at a time subsequent to the destruction of the original material.</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकृत्यनियमात् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakṛtyaniyamāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Letters are not modified because there is no fixity as to the original material of their modification.</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनियमे नियमात्न अनियमः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aniyame niyamāt na aniyamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that there is no lack of fixity because the absence of fixity itself is fixed.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नियमानियमविरोधातनियमे नियमात्च अप्रतिषेधः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">niyamāniyamavirodhāt aniyame niyamāt ca apratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By saying that the absence of fixity is fixed you cannot set aside our reason, because the fixity and its absence are contradictory terms.</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुणान्तरापत्त्युपमर्दह्रासवृद्धिश्लेषेभ्यः तु विकारोपपत्तेः वर्णविकाराः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">guṇāntarāpattyupamarda-hrāsa-vṛddhi-śleṣebhyaḥ tu vikāropapatteḥ varṇavikārāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is an apparent modification of letters in the case of their attaining a different quality, taking up substitutes, becoming short or long and undergoing diminution or augmentation.</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ते विभक्त्यन्ताः पदम् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">te vibhaktyantāḥ padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The letters ended with an affix form a word.</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतिजातिसन्निधौ उपचारात्संशयः ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtijātisannidhau upacārāt saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is doubt what a word (noun) really means as it invariably presents to us an individual, form and genus.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">याशब्दसमूहत्यागपरिग्रहसङ्ख्यावृद्ध्यपचयवर्णसमासानुबन्धानाम्व्यक्तौ उपचारात्व्यक्तिः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāśabda-samūha-tyāga-parigraha-saṅkhyā-vṛddhyapacaya-varṇa-samāsānubandhānām vyaktau upacārāt vyaktiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that the word (noun) denotes individual because it is only in respect of individuals that we can use “that,” “collection,” “giving,” “taking,” “number,” “waxing,” “waning,” “colour,” “compound” and “propagation.”</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, ततनवस्थानात् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, tat anavasthānāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A word (noun) does not denote an individual because there is no fixation of the latter.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सहचरणस्थानतादर्थ्यवृत्तमानधारणसामीप्ययोगसाधनाधिपत्येभ्यः ब्राह्मणमञ्चकटराजसक्तुचन्दनगङ्गाशाटकान्नपुरुषेष्वतद्भावे अपि तदुपचारः ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sahacaraṇa-sthāna-tādarthya-vṛtta-māna-dhāraṇa-sāmīpya-yoga-sādhanādhipatyebhyaḥ brāhmaṇa-mañca-kaṭa-rāja-saktu-candana-gaṅgā-śāṭakānna-puruṣeṣvatadbhāve api tadupacāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though a word does not literally bear a certain meaning it is used figuratively to convey the same as in the case of Brāhmaṇa, scaffold, mat, king, flour, sandalwood, Ganges, cart, food and man in consideration of association, place, design, function, measure, containing, vicinity, conjunction, sustenance and supremacy.</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकृतिः, तदपेक्षत्वात्सत्त्वव्यवस्थानसिद्धेः ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākṛtiḥ, tadapekṣatvāt sattvavyavasthānasiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Some say that the word (noun) denotes form by which an entity is recognised.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतियुक्ते अपि अप्रसङ्गात्प्रोक्षणादिनां मृद्गवके जातिः ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtiyukte api aprasaṅgāt prokṣaṇādināṃ mṛdgavake jātiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Others say that the word (noun) must denote genus, otherwise why in an earthenware cow possessed of individuality and form do we not find immolation, etc.</p></div>
+</div>
+<div class="bv prose" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न, आकृतिव्यक्त्यपेक्षत्वात्जात्यभिव्यक्तेः ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na, ākṛtivyaktyapekṣatvāt jātyabhivyakteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In reply we say that it is not genus alone that is meant by a word (noun) because the manifestation of genus depends on the form and individuality.</p></div>
+</div>
+<div class="bv prose" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्त्याकृतिजातयः तु पदार्थः ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktyākṛtijātayaḥ tu padārthaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The meaning of a word (noun) is, according to us, the genus, form and individual.</p></div>
+</div>
+<div class="bv prose" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यक्तिः गुणविशेषाश्रयः मूर्तिः ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyaktiḥ guṇaviśeṣāśrayaḥ mūrtiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An individual is that which has a definite form and is the abode of particular qualities.</p></div>
+</div>
+<div class="bv prose" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकृतिः जातिलिङ्गाख्या ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākṛtiḥ jātiliṅgākhyā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The form is that which is called the token of the genus.</p></div>
+</div>
+<div class="bv prose" id="v71">
+<p class="bv-n"><a href="#v71">71</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समानप्रसवात्मिका जातिः ॥⁠ ७१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samānaprasavātmikā jātiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Genus is that whose nature is to produce the same conception.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-1.html"><span>Before</span> (2.1)</a>
+<a rel="next" href="3-1.html"><span>After</span> (3.1)</a>
+</nav>
 </article>
 </main>
 </body>
