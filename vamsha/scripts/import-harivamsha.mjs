@@ -27,6 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mend, unused } from "./mend.mjs";
 
 const sourceDir = process.argv[2];
 if (!sourceDir) {
@@ -108,9 +109,10 @@ const attr = (attrs, name) => {
     const m = new RegExp(`(?:^|\\s)${escaped}\\s*=\\s*(["'])(.*?)\\1`).exec(attrs);
     return m ? decode(m[2]) : "";
 };
-const plainText = (text) => decode(
+// compounds that the file breaks at a verse's joints ("+ +"), and a few misprints, are mended (mend.mjs)
+const plainText = (text) => mend("harivamsha", decode(
     text.replace(/<note\b[^>]*>[\s\S]*?<\/note\s*>/g, "").replace(/<[^>]*>/g, ""),
-).replace(/\s+/g, " ").trim();
+).replace(/\s+/g, " ").trim());
 const events = [];
 const eventPattern = /<(lg|l|milestone|p)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/\1\s*>)/gs;
 let eventMatch;
@@ -376,6 +378,8 @@ for (let i = 0; i < events.length; i++) {
 
 if (pendingPrologues.length) throw new Error("source prologues were not followed by a chapter");
 if (pendingSpeakers.length) throw new Error("source speaker markers were not followed by text");
+const idle = unused("harivamsha");
+if (idle.length) throw new Error(`scripts/mend.mjs has slips that are no longer in the file: ${idle.join("; ")}`);
 if (invocationCount !== 1) throw new Error(`${invocationCount} opening mantras, expected one`);
 if (chapters[45].prelude.length !== 3) throw new Error(`chapter 46 has ${chapters[45].prelude.length} source prologues, expected three`);
 for (const [ref, gap] of Object.entries(SOURCE_MAIN_GAPS)) {

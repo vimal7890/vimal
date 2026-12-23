@@ -1,11 +1,12 @@
 /* "Notes on the text": where the Sanskrit is doubtful and what the site's English does about
  * it. gita.mjs and bhagavata.mjs show them under the English; the build checks them here.
+ * A plain slip of typing needs no note: the build sets the right word in its place (mended()).
  *
  *   data/bhagavata/notes.json   {"chapters": {"1.2": {"v14": [note, …]}}}
  *   data/gita/notes.json        {"commentaries": {"sankara": {"2.16-16": [note, …]}}}   (keys as in <key>-en.json)
  *
  * A note is {kind, sa, read?, en?, p?, note?}:
- *   kind  slip     a typing slip in the e-text; the English follows "read"
+ *   kind  slip     a typing slip in the e-text; the page has "read" instead, and shows no note
  *         read     a doubtful word; the English follows "read", and "note" says why
  *         written  a doubtful word, translated as it is written; "note" says what is odd
  *         unclear  sound Sanskrit that is obscure or can be taken two ways; "note" says how it was taken
@@ -80,6 +81,13 @@ export function checkNotes({ chapters = {}, commentaries = {} }) {
     return out;
 }
 
+/** The text with the slips of typing among its notes mended, and the notes that are left to show:
+ *  `list` is a verse's lines, or a commentary's paragraphs (whose notes say which one, `p`). */
+export const mended = (list, notes = []) => ({
+    list: list.map((x, i) => notes.filter((n) => n.kind === "slip" && (!n.p || n.p === i + 1)).reduce((s, n) => s.split(n.sa).join(n.read), x)),
+    notes: notes.filter((n) => n.kind !== "slip"),
+});
+
 /** One note as HTML (without its <li>). */
 export function noteHtml(n, esc) {
     const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${esc(n.sa)}</i>)</span>` : "";
@@ -87,7 +95,6 @@ export function noteHtml(n, esc) {
     // its own quotation marks become single ones inside ours
     const en = n.en ? ` (“${esc(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’"))}”)` : "";
     const say = n.note ? ` ${esc(n.note.replace(/"([^"]*)"/g, "“$1”"))}` : "";
-    if (n.kind === "slip") return `${word}: a slip of typing; the English follows ${read}${en}.${say}`;
     if (n.kind === "read") return `${word}: the English follows ${read} instead${en}.${say}`;
     if (n.kind === "written") return `${word}: translated as it is written${en}, though doubtful.${say}`;
     return word ? `${word}${en}:${say}` : say.trim();

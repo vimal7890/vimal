@@ -120,8 +120,10 @@ export const inRuns = (verses, passages, where) => englishRuns(verses.map((v) =>
 /* ---- a verse ------------------------------------------------------------------------------ */
 
 const END = /\s*(?:\|+|\/+|[।॥][।॥\s]*)\s*$/;
+/** The quotation marks of a Sanskrit line, made curly (its apostrophe is the avagraha). */
+const marks = (l) => l.replace(/(^|[\s([—-])"/g, "$1“").replace(/"/g, "”");
 // the editors' brackets inside a word (labdh[v]ā) cannot be set in Devanagari
-const nagari = (l) => toDevanagari(l.replace(/\S*\[[^\]\s]*\]\S*/g, (t) => (/^\[[^\]]*\]$/.test(t) ? t : t.replace(/[[\]]/g, ""))));
+export const nagari = (l) => toDevanagari(marks(l).replace(/\S*\[[^\]\s]*\]\S*/g, (t) => (/^\[[^\]]*\]$/.test(t) ? t : t.replace(/[[\]]/g, ""))));
 const isNagari = (l) => /[\u0900-\u097f]/.test(l);
 
 /** A verse's lines in both scripts. A daṇḍa ends each line and its number closes the last; where the
@@ -132,7 +134,7 @@ export function scripts({ l, n, iast }) {
     const put = (lines, to, one, end) => lines.map((x, i) => to(x.replace(END, "")) + (i === last ? end : !marked || END.test(l[i]) ? one : ""));
     return {
         sa: put(l, isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
-        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : (x) => x, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’")),
+        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : marks, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’")),
     };
 }
 

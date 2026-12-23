@@ -23,7 +23,37 @@
     "url": "https://www.gutenberg.org/ebooks/66208",
     "terms": "in the public domain",
     "notes": "He translated the text printed in his day, after H. H. Wilson, so a sentence may stand a verse early or late, most often in the lists of kings in book 4."
-   }
+   },
+   "fix": [
+    [
+     "śānta(a)śāntaiḥ",
+     "śāntāśāntaiḥ"
+    ],
+    [
+     "ṛṣ.iṇā",
+     "ṛṣiṇā"
+    ],
+    [
+     "rambhāy(a) (u)dyatāṃs",
+     "rambhāyodyatāṃs"
+    ],
+    [
+     "kāṅks.iṇām",
+     "kāṅkṣiṇām"
+    ],
+    [
+     "vijñāna, ,mayam",
+     "vijñānamayam"
+    ],
+    [
+     "tato n.paṃjayas",
+     "tato nṛpaṃjayas"
+    ],
+    [
+     "kiṃnara-d antarikṣas",
+     "kiṃnarād antarikṣas"
+    ]
+   ]
   },
   {
    "key": "markandeya-purana",
@@ -41,6 +71,58 @@
     [
      "æñḥâ >üúßñādādanāgatam",
      "… dādanāgatam"
+    ],
+    [
+     "(bhadrasometi) ",
+     ""
+    ],
+    [
+     "(vindhya) (skandha) pādaprasūtā",
+     "vindhyapādaprasūtā"
+    ],
+    [
+     "(ṛkṣa) (vindhya) pādaprasūtāstā",
+     "vindhyapādaprasūtāstā"
+    ],
+    [
+     "(sahya) (vindhya) pādaviniṣkrāntā",
+     "sahyapādaviniṣkrāntā"
+    ],
+    [
+     "mitvātmano/ṅgulaiḥ",
+     "mitvātmano 'ṅgulaiḥ"
+    ],
+    [
+     "athāgato/ñatithiḥ",
+     "athāgato 'tithiḥ"
+    ],
+    [
+     "(ya eṣāṃ",
+     "ya eṣāṃ"
+    ],
+    [
+     "mahāmuniḥ.",
+     "mahāmuniḥ"
+    ],
+    [
+     "cirakālādupāgataḥ.",
+     "cirakālādupāgataḥ"
+    ],
+    [
+     "tathaivāha---sattva",
+     "tathaivāhaḥ sattva"
+    ],
+    [
+     "palāṇḍaṃ,piṇḍa",
+     "palāṇḍaṃ piṇḍa"
+    ],
+    [
+     "gajagāminīm,",
+     "gajagāminīm"
+    ],
+    [
+     "śiśo natsa ",
+     "śiśo vatsa "
     ]
    ],
    "partial": "The text here ends with chapter 93, after the Devī Māhātmya.",
@@ -50,7 +132,11 @@
     "url": "https://archive.org/details/cu31924022991974",
     "terms": "in the public domain",
     "notes": "He translated the Calcutta edition of 1862, which lacks a few verses of the text here."
-   }
+   },
+   "clean": [
+    "bangs",
+    "duhkha"
+   ]
   },
   {
    "key": "devi-gita",
@@ -86,7 +172,24 @@
     "url": "https://archive.org/details/gyjk_the-scared-book-of-hindus-volume-xxiii-sri-narada-pancharatram-the-jnanamrita-sa",
     "terms": "in the public domain",
     "notes": "The verses without English stood at page edges that are cut off in the scan. A word in square brackets has been supplied for this site."
-   }
+   },
+   "clean": [
+    "asks"
+   ],
+   "fix": [
+    [
+     "vyartaṃ",
+     "vyarthaṃ"
+    ],
+    [
+     "yadi hair yeṣāṃ",
+     "yadi harir yeṣāṃ"
+    ],
+    [
+     "nārādhito hair yena",
+     "nārādhito harir yena"
+    ]
+   ]
   },
   {
    "key": "manusmriti",
@@ -154,7 +257,17 @@
     "url": "https://archive.org/details/institutesparar00pargoog",
     "terms": "in the public domain",
     "notes": "His text divides many verses differently, so an English verse here may begin or end in the middle of a sentence, and it lacks a few."
-   }
+   },
+   "fix": [
+    [
+     "vyasanini.śrānte",
+     "vyasanini śrānte"
+    ],
+    [
+     "tan.mātraṃ",
+     "tanmātraṃ"
+    ]
+   ]
   },
   {
    "key": "narada-smriti",
@@ -187,7 +300,13 @@
     "url": "https://archive.org/details/p1minorlawbooks00jolluoft",
     "terms": "in the public domain",
     "notes": "Words in round brackets are his additions. He translated an Indian version of the text, which often differs from the critical edition; where it does, the English is taken from what he gives in the same book of the Nepalese manuscript and of verses quoted by later writers. Chapter 20, on ordeals, is pieced together in this way."
-   }
+   },
+   "fix": [
+    [
+     "loken(a) ajñātaṃ",
+     "loke nājñātaṃ"
+    ]
+   ]
   },
   {
    "key": "vishnu-smriti",
@@ -205,7 +324,20 @@
     "url": "https://archive.org/details/institutesofvish00vishuoft",
     "terms": "in the public domain",
     "notes": "Words in round brackets are his additions, mostly from Nandapaṇḍita’s commentary."
-   }
+   },
+   "clean": [
+    "square"
+   ],
+   "fix": [
+    [
+     "tatra ...nābhimagna",
+     "tatra nābhimagna"
+    ],
+    [
+     "hṛṣīkeśa (hṛṣīkeśa or hṛṣīkeśa )",
+     "hṛṣīkeśa"
+    ]
+   ]
   },
   {
    "key": "gautama-dharmasutra",
@@ -223,7 +355,164 @@
     "url": "https://archive.org/details/pt1sacredlawsof02bhuoft",
     "terms": "in the public domain",
     "notes": "Words in round brackets are his additions."
-   }
+   },
+   "clean": [
+    "glosses"
+   ],
+   "fix": [
+    [
+     "tatracakṣurmanaḥ",
+     "tatra cakṣurmanaḥ"
+    ],
+    [
+     "varjayenmadhu",
+     "varjayen madhu"
+    ],
+    [
+     "gurudarśanekaṇṭha",
+     "gurudarśane kaṇṭha"
+    ],
+    [
+     "jñātāḥsavarṇā",
+     "jñātāḥ savarṇā"
+    ],
+    [
+     "saṃjñānāmcalana",
+     "saṃjñānāṃ calana"
+    ],
+    [
+     "sphoṭanāninākasmāt",
+     "sphoṭanāni nākasmāt"
+    ],
+    [
+     "prabhṛtīnicātta",
+     "prabhṛtīni cātta"
+    ],
+    [
+     "anyatravyaśva",
+     "anyatra vyaśva"
+    ],
+    [
+     "tṛnendhanānāṃṣaṣṭhaḥ",
+     "tṛṇendhanānāṃ ṣaṣṭhaḥ"
+    ],
+    [
+     "vacanādvedavit",
+     "vacanād vedavit"
+    ],
+    [
+     "sparśanesacailodakopa",
+     "sparśane sacailodakopa"
+    ],
+    [
+     "nivṛttyarthamsvādhyāya",
+     "nivṛttyarthaṃ svādhyāya"
+    ],
+    [
+     "pitaraḥprīṇanti",
+     "pitaraḥ prīṇanti"
+    ],
+    [
+     "māṃsaiḥsaṃvatsarāṇi",
+     "māṃsaiḥ saṃvatsarāṇi"
+    ],
+    [
+     "bhojaneṣvahorātram",
+     "bhojaneṣv ahorātram"
+    ],
+    [
+     "paricārakāḥbhojyānnāḥ",
+     "paricārakāḥ bhojyānnāḥ"
+    ],
+    [
+     "naktacarāabhakṣyāḥ",
+     "naktacarā abhakṣyāḥ"
+    ],
+    [
+     "brahmahatyāṃyo,aśvamedhena",
+     "brahmahatyāṃ yo 'śvamedhena"
+    ],
+    [
+     "śūdrayājakaṃśūdrārtha",
+     "śūdrayājakaṃ śūdrārtha"
+    ],
+    [
+     "cāntyāvasāyibhiḥsaha",
+     "cāntyāvasāyibhiḥ saha"
+    ],
+    [
+     "hiṃsāsuca",
+     "hiṃsāsu ca"
+    ],
+    [
+     "talpeṣuprāṇāyāmais",
+     "talpeṣu prāṇāyāmais"
+    ],
+    [
+     "kāmakāmāyasvāhā",
+     "kāmakāmāya svāhā"
+    ],
+    [
+     "svāhetisamidham",
+     "svāheti samidham"
+    ],
+    [
+     "kṛtvopotthāyasamāsiñcatu",
+     "kṛtvopotthāya samāsiñcatu"
+    ],
+    [
+     "ṣṭhetitisṛbhiḥ",
+     "ṣṭheti tisṛbhiḥ"
+    ],
+    [
+     "etābhyodevatābhyo",
+     "etābhyo devatābhyo"
+    ],
+    [
+     "svāhāgniṣomābhyāmindrāgnibhyām",
+     "svāhāgniṣomābhyām indrāgnibhyām"
+    ],
+    [
+     "phalodakānihavīṃsy",
+     "phalodakāni havīṃsy"
+    ],
+    [
+     "putrāaurasa",
+     "putrā aurasa"
+    ],
+    [
+     "tāpasāyapunarvasave",
+     "tāpasāya punarvasave"
+    ],
+    [
+     "sārvavindāyanamaḥ",
+     "sārvavindāya namaḥ"
+    ],
+    [
+     "namorudrāya",
+     "namo rudrāya"
+    ],
+    [
+     "ādhipatayeharāya",
+     "ādhipataye harāya"
+    ],
+    [
+     "vṛddhāyendrāyaharikeśā",
+     "vṛddhāyendrāya harikeśā"
+    ],
+    [
+     "pāvakavarṇāyakāmāya",
+     "pāvakavarṇāya kāmāya"
+    ],
+    [
+     "namastīkṣṇāya",
+     "namas tīkṣṇāya"
+    ],
+    [
+     "supuruṣāyamahāpuruṣāya",
+     "supuruṣāya mahāpuruṣāya"
+    ]
+   ]
   },
   {
    "key": "baudhayana-dharmasutra",
@@ -235,12 +524,11 @@
    "part": "Praśna",
    "ch": "Adhyāya",
    "unit": "sūtra",
-   "lead": "^Baudh(\\d+\\.\\d+\\.\\d+\\.\\d+)([a-z]*)(?:-\\d+)?/\\s*",
+   "lead": "^Baudh(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)(?:-\\d+)?([a-z]*)(?:-\\d+)?[(/]\\s*",
+   "pre": "baudh",
    "wrap": true,
    "split": "/",
    "clean": [
-    "omits",
-    "square",
     "baudh",
     "joined"
    ],
@@ -253,7 +541,7 @@
     "from": "The Sacred Laws of the Āryas, part 2 (Sacred Books of the East 14, Oxford, 1882)",
     "url": "https://archive.org/details/pt2sacredlawsof14bhuoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. Two of the sūtras without English he left out as too corrupt."
+    "notes": "Words in round brackets are his additions. Five sūtras have no English: he left them out as corrupt, or did not have them."
    }
   },
   {
@@ -319,7 +607,36 @@
     "url": "https://archive.org/details/snkhyaaphorism00kapiiala",
     "terms": "in the public domain",
     "notes": "Words in square brackets are his additions."
-   }
+   },
+   "clean": [
+    "headings"
+   ],
+   "fix": [
+    [
+     "ladhvaidi dharmaiḥ",
+     "laghvādidharmaiḥ"
+    ],
+    [
+     "tadyogastadyogāhate",
+     "tadyogastadyogādṛte"
+    ],
+    [
+     "paramadharmatve",
+     "paradharmatve"
+    ],
+    [
+     "tribhissāmbandhasiddhiḥ",
+     "tribhissambandhasiddhiḥ"
+    ],
+    [
+     "virajya (ma) te",
+     "virajyate"
+    ],
+    [
+     "kumārī kaṅkaṇa (śaṅkha) vat",
+     "kumārīkaṅkaṇavat"
+    ]
+   ]
   },
   {
    "key": "nyaya-sutra",
@@ -342,7 +659,13 @@
     "url": "https://archive.org/details/TheNyayaSutrasOfGotama",
     "terms": "in the public domain",
     "notes": "The sūtras without English are not in his text."
-   }
+   },
+   "fix": [
+    [
+     "pratijñāntara.",
+     "pratijñāntaram"
+    ]
+   ]
   },
   {
    "key": "vaisheshika-sutra",
@@ -427,7 +750,17 @@
     "url": "https://archive.org/details/vivekachudamanio00sankrich",
     "terms": "in the public domain",
     "notes": "Words in round brackets are his. Where he puts two or three verses into one sentence, they share it here."
-   }
+   },
+   "fix": [
+    [
+     "tattvavettā-",
+     "tattvavettā"
+    ],
+    [
+     "(ā)nandātmani",
+     "ānandātmani"
+    ]
+   ]
   },
   {
    "key": "ashtavakra-gita",
@@ -443,7 +776,13 @@
     "from": "The Ashtavakra Gita (second edition, 1997)",
     "url": "https://realization.org/p/ashtavakra-gita/richards.ashtavakra-gita/richards.ashtavakra-gita.html",
     "terms": "he gave his translation to the public domain"
-   }
+   },
+   "fix": [
+    [
+     "śudddha",
+     "śuddha"
+    ]
+   ]
   },
   {
    "key": "gheranda-samhita",
@@ -461,7 +800,25 @@
     "url": "https://archive.org/details/india.history.resource.88861",
     "terms": "in the public domain",
     "notes": "He translated a shorter text, which lacks some of the verses here."
-   }
+   },
+   "fix": [
+    [
+     " [surasaṃ prityā]",
+     ""
+    ],
+    [
+     "[kumbhakenaiva]",
+     "kumbhakenaiva"
+    ],
+    [
+     "[vaṃ bījaṃ śoḍaśenaiva sūryanāḍyā ca pūrayet]",
+     "vaṃ bījaṃ ṣoḍaśenaiva sūryanāḍyā ca pūrayet"
+    ],
+    [
+     "(sarve doṣāḥ praṇaśyanti svasthaś caivopajāyate)",
+     "sarve doṣāḥ praṇaśyanti svasthaś caivopajāyate"
+    ]
+   ]
   },
   {
    "key": "kaushitaki-brahmana",
@@ -490,7 +847,21 @@
     "url": "https://archive.org/details/ryfa-rigveda-brahmanas-the-aitareya-and-kausitaki-trans",
     "terms": "in the public domain",
     "notes": "Words in round brackets are his additions. He followed Lindner’s edition, so some readings differ from the Sanskrit here, and one sentence of his may cover several lines."
-   }
+   },
+   "fix": [
+    [
+     "purar ādāyam",
+     "punar ādāyam"
+    ],
+    [
+     " / ṇṇṇ",
+     ""
+    ],
+    [
+     "(soma: etābhir",
+     "etābhir"
+    ]
+   ]
   },
   {
    "key": "kaivalya-upanishad",
@@ -527,7 +898,13 @@
     "url": "https://archive.org/details/amritabindukaiva00mahauoft",
     "terms": "in the public domain",
     "notes": "He calls it the Amṛtabindu Upaniṣad, another name for the same text. Words in brackets are his additions."
-   }
+   },
+   "fix": [
+    [
+     "paramamadam",
+     "paramaṃ padam"
+    ]
+   ]
   },
   {
    "key": "nadabindu-upanishad",
@@ -566,6 +943,20 @@
    "skip": "[*a-z]$",
    "mends": [
     "The 69 verses that the edition marks as interpolated (with a star or a letter) are left out."
+   ],
+   "fix": [
+    [
+     "priyaṃvadāt prāpam",
+     "priyaṃvadāt prāptam"
+    ],
+    [
+     "dyotiṣpathād",
+     "jyotiṣpathād"
+    ],
+    [
+     "abhivṛṣṭaṃ prajāśrubhiḥ",
+     "abhivṛṣṭāṃ prajāśrubhiḥ"
+    ]
    ]
   },
   {
@@ -618,6 +1009,7 @@
    "clean": [
     "square",
     "round",
+    "runs",
     "joined"
    ],
    "edition": "R. P. Kangle’s edition (Bombay, 1969)",
@@ -631,7 +1023,45 @@
     "url": "https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915",
     "terms": "in the public domain",
     "notes": "The first English translation, made from the Mysore text, so its readings and figures sometimes differ from the edition here. He wrote in prose without numbers and often makes one sentence of several sūtras; a sūtra without English is covered by the one beside it, or is not in his text. The question marks are his."
-   }
+   },
+   "fix": [
+    [
+     "<nīvrāntaram?>",
+     ""
+    ],
+    [
+     "ca<cā> grahaṇād",
+     "cā grahaṇād"
+    ],
+    [
+     "dāyād<am>",
+     "dāyādam"
+    ],
+    [
+     "tajjātebhyaḥ ), ",
+     "tajjātebhyaḥ, "
+    ],
+    [
+     "parabalaghātaprayogah)",
+     ""
+    ],
+    [
+     "āptapuruwādhiṣṭhitaḥ",
+     "āptapuruṣādhiṣṭhitaḥ"
+    ],
+    [
+     "adhyakṣasyac. chādayataḥ",
+     "adhyakṣasyācchādayataḥ"
+    ],
+    [
+     "āvignaṃ. śuṣka",
+     "āvignaṃ, śuṣka"
+    ],
+    [
+     "kalahāyante: iti",
+     "kalahāyante iti"
+    ]
+   ]
   },
   {
    "key": "kama-sutra",
@@ -661,13 +1091,90 @@
     [
      "suptasaya",
      "suptasya"
+    ],
+    [
+     "kīlām usari",
+     "kīlām urasi"
+    ],
+    [
+     "yuvatīnām usari",
+     "yuvatīnām urasi"
+    ],
+    [
+     "ratāvamāne",
+     "ratāvasāne"
+    ],
+    [
+     "tvak-caksur",
+     "tvak-cakṣur"
+    ],
+    [
+     "'niṣṭe sānti",
+     "'niṣṭe śānti"
+    ],
+    [
+     "anuragasyāvacanam",
+     "anurāgasyāvacanam"
+    ],
+    [
+     "siddhāḥ ṇ kāma",
+     "siddhāḥ kāma"
+    ],
+    [
+     "cumbana-vikalpāḥ..",
+     "cumbana-vikalpāḥ "
+    ],
+    [
+     "udakāghātaḥ ()",
+     "udakāghātaḥ"
+    ],
+    [
+     "vidyate.mahā",
+     "vidyate mahā"
+    ],
+    [
+     "vimānitā.tulya",
+     "vimānitā tulya"
+    ],
+    [
+     "pratisaṃdhānam.lābha",
+     "pratisaṃdhānam lābha"
+    ],
+    [
+     "mukhm",
+     "mukhaṃ"
+    ],
+    [
+     "cumabanārtham",
+     "cumbanārtham"
+    ],
+    [
+     "dasyāti",
+     "dāsyati"
+    ],
+    [
+     "sāṅa-bhaṅgaṃ",
+     "sāṅga-bhaṅgaṃ"
+    ],
+    [
+     ",.pānaka",
+     ", pānaka"
+    ],
+    [
+     "vyaktī: karaṇam",
+     "vyaktīkaraṇam"
+    ],
+    [
+     "paṇya-sa: dharmatvāt",
+     "paṇya-sadharmatvāt"
     ]
    ],
    "pre": "kama",
    "clean": [
     "items",
     "notesigns",
-    "numbered"
+    "numbered",
+    "halves"
    ],
    "drop": "leçon|livre|section",
    "mends": [

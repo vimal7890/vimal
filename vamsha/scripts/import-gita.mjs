@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mend, unused } from "./mend.mjs";
 import { toIAST } from "./translit.mjs";
 
 const src = process.argv[2];
@@ -445,8 +446,10 @@ const commentaries = { sankara: sk.map, ramanuja: ra.map, ...four };
 const write = (name, data) => fs.writeFileSync(path.join(out, name), JSON.stringify(data, null, 1) + "\n");
 write("verses.json", { chapters });
 write("besant.json", besant);
-for (const [k, map] of Object.entries(commentaries)) write(`${k}.json`, map);
-write("intros.json", { sankara: sk.intro, ramanuja: ra.intro });
+for (const [k, map] of Object.entries(commentaries)) { for (const v of Object.values(map)) v.text = mend(`gita/${k}`, v.text); write(`${k}.json`, map); }
+write("intros.json", { sankara: mend("gita/sankara", sk.intro), ramanuja: mend("gita/ramanuja", ra.intro) });
+const idle = unused(...Object.keys(commentaries).map((k) => `gita/${k}`));
+if (idle.length) { console.error(`scripts/mend.mjs has slips that are no longer in the files:\n  ${idle.join("\n  ")}`); process.exitCode = 1; }
 
 const total = chapters.reduce((n, c) => n + c.verses.length, 0);
 console.log(`verses: ${total} (${chapters.map((c) => c.verses.length).join(" ")})`);

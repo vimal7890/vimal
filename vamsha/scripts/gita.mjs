@@ -6,10 +6,9 @@
 import fs from "node:fs";
 import { loadAnvaya } from "./anvaya.mjs";
 import { gitaLines } from "./anvaya-texts.mjs";
-import { gitaNotes, noteHtml } from "./notes.mjs";
+import { gitaNotes, mended, noteHtml } from "./notes.mjs";
 import { GRETIL, LICENCE } from "./credits.mjs";
-import { anvaya, chapterHead, curly, devNum, esc, LAYERS, page, pager, readerBar, scripts, short, titleOf } from "./reader.mjs";
-import { toDevanagari } from "./translit.mjs";
+import { anvaya, chapterHead, curly, devNum, esc, LAYERS, nagari, page, pager, readerBar, scripts, short, titleOf } from "./reader.mjs";
 
 const file = (f) => new URL(`../data/gita/${f}`, import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(file(f), "utf8"));
@@ -100,11 +99,11 @@ function introductions() {
         title: "Śaṅkara’s and Rāmānuja’s introductions", layers: ["sa", "iast"],
         credit: { sa: "GRETIL’s text", en: "Claude, an AI model; not checked by a scholar" },
         items: by.flatMap(({ key, name, sa: work }) => {
-            const paras = sa[key].split(/\n\n+/), en = EN[key].intro;
+            const paras = mended(sa[key].split(/\n\n+/), doubts[key]?.intro).list, en = EN[key].intro;
             if (paras.length !== en.length) throw new Error(`data/gita/${key}-en.json: the introduction has ${en.length} paragraphs, not ${paras.length}`);
             return [{ h: `${name}’s introduction`, sa: work, id: key }, ...paras.map((p, i) => ({ id: `${key}-${i + 1}`, n: String(i + 1), l: p.split("\n"), prose: true, en: sentence(en[i]) }))];
         }),
-        doubts: by.filter(({ key }) => doubts[key]?.intro).map(({ key, name }) => ({ id: key, n: name, html: doubts[key].intro.map((n) => noteHtml(n, esc)).join(" ") })),
+        doubts: by.map(({ key, name }) => ({ id: key, n: name, left: mended([], doubts[key]?.intro).notes })).filter((d) => d.left.length).map(({ left, ...d }) => ({ ...d, html: left.map((n) => noteHtml(n, esc)).join(" ") })),
     };
 }
 
@@ -112,8 +111,8 @@ function introductions() {
 export function gitaVerses(site) {
     const { besant, aruna, comm, chapters } = load(), pages = {}, notes = gitaNotes(), up = "../../attributions.html";
     const all = chapters.flatMap((ch) => ch.verses.map((v) => ({ ch, v, file: `gita/${ch.n}/${v.n}.html`, name: `${ch.n}.${v.n}` })));
-    const paras = (text) => text.split(/\n\n+/).map((p) => {
-        const lines = p.split("\n").map((l) => esc(toDevanagari(l.trim()))).filter(Boolean);
+    const paras = (list) => list.map((p) => {
+        const lines = p.split("\n").map((l) => esc(nagari(l.trim()))).filter(Boolean);
         return `<p${lines.length > 1 ? ` class="q"` : ""}>${lines.join("<br>")}</p>`;
     }).join("\n");
     const block = (key, title, by, body) => `<section class="text" data-show="${key}" aria-labelledby="h-${key}">
@@ -128,16 +127,16 @@ ${body}
         for (const cm of COMMENTARIES) {
             const rec = comm[cm.key][name], key = rec && `${c}.${rec.from}-${rec.to}`, en = rec && EN[cm.key][key];
             if (!rec) continue;
+            const { list, notes: said } = mended((rec.deva || rec.text).split(/\n\n+/), (notes[cm.key] || {})[key]);
             // what is said of many verses at once is given at the last of them
             const later = rec.to - rec.from + 1 > 8 && +v.n !== rec.to && `<p class="none">On verses ${c}.${rec.from} to ${c}.${rec.to} together: see <a href="${rec.to}.html">${c}.${rec.to}</a>.</p>`;
             const on = rec.from !== rec.to ? `<p class="range">On verses ${c}.${rec.from}–${rec.to}</p>\n` : "";
             avail.add(cm.key);
-            blocks.push(block(cm.key, `<span lang="sa">${cm.sa}</span>`, null, later || `${on}<div class="comm" lang="sa">\n${rec.deva ? rec.deva.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("\n") : paras(rec.text)}\n</div>`));
+            blocks.push(block(cm.key, `<span lang="sa">${cm.sa}</span>`, null, later || `${on}<div class="comm" lang="sa">\n${rec.deva ? list.map((p) => `<p>${esc(p)}</p>`).join("\n") : paras(list)}\n</div>`));
             if (!en) continue;
             avail.add(`${cm.key}-en`);
             blocks.push(block(`${cm.key}-en`, cm.name, ["claude", "in English by Claude, an AI model"], later || `${on}<div class="comm comm-en">\n${en.map((p) => `<p>${sentence(p)}</p>`).join("\n")}\n</div>`));
-            const said = !later && (notes[cm.key] || {})[key];
-            if (said) doubts.push(`<li id="notes-${cm.key}">${esc(cm.name)}: ${said.map((n) => noteHtml(n, esc)).join(" ")}</li>`);
+            if (!later && said.length) doubts.push(`<li id="notes-${cm.key}">${esc(cm.name)}: ${said.map((n) => noteHtml(n, esc)).join(" ")}</li>`);
         }
         pages[file] = page(site, file, {
             title: `${NAME} ${name}`,

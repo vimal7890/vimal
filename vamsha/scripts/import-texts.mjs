@@ -12,7 +12,8 @@
  * speaker named before the verse ("maitreya uvāca").
  *
  * How a file marks its verses (`mode` in the catalogue):
- *   id     <lg xml:id="ViP_1,1.1"> or <p xml:id="…">; <note>s are left out
+ *   id     <lg xml:id="ViP_1,1.1"> or <p xml:id="…">; <note>s are left out, and of
+ *          several readings of a word the first is taken
  *   mark   the number closes the verse: "… // KūrmP_1,1.3 //", or each line of
  *          it ("… /AP_189.013ab/")
  *   lead   the number opens it: "1.1.2 śāstre prakṛtatvāt", "(PB 1.1.2) devo …"
@@ -82,14 +83,14 @@ function joinVowels(s) {
 const CLEAN = {
     tail: (s) => s.replace(/\s*\/\/\s*[a-zāṭḍṇ]{0,3}$/, "").replace(/\/\//g, " "), // a stray letter after the daṇḍas
     foot: (s) => s.replace(/\s1$/, "").replace(/^([^\d]*)\s1\s([^\d]*)$/, "$1 $2"), // the sign of a footnote
-    items: (s) => s.replace(/\[ ?(?:[ab]?\d+|ā)\]/g, "").replace(/[[\]]/g, "").replace(/^[a-z]\) /, "").replace(/ ,/g, ","), // [a4], b): the editor's count of a list
+    items: (s) => s.replace(/\[ ?(?:[ab]?\d+[a-e]?|ā)\]/g, "").replace(/[[\]]/g, "").replace(/^[a-z]\) /, "").replace(/ ,/g, ","), // [a4], b): the editor's count of a list
     lacuna: (s) => s.replace(/\[lacuna\]/g, "…").replace(/\s*\[\?\]/g, ""),
     garp: (s) => s.replace(/\s*\/\/\s*garp.*$/i, "").replace(/,\d+\.\d+$/, ""),
     durga: (s) => s.replace(/\[?\s*[DḌ]\s*p?\s*\d+[\d\s,:-]*(?:cf \S* - [\d,\s-]*)?/gi, " ").replace(/\b[cC][fF] [kK][bB] [\d ]+|\S*[kK] pt 4,\s?p 4:|\[811:|\S*[kK] 5\b/g, " ").replace(/([a-zāīṃḥ])\d\b/g, "$1").replace(/\s\]\s*$/, ""), // references to Durga's commentary
-    omits: (s) => s.replace(/\[k[^\]]*\]?/g, "").replace(/^oṃ\]/, "oṃ"),
     dhruva: (s) => s.replace(/\|\|\s*dhr\S*\s*$/, "").replace(/\|+/g, " "), // the sign of the refrain
     dots: (s) => s.replace(/(\S)\.(?=\S)/g, "$1 ").replace(/(^|\s)\.|\.(?=\s|$)/g, "$1 "),
     dashes: (s) => s.replace(/\s*[-–]{2,}\s*/g, " – "),
+    runs: (s) => s.replace(/,\s*-+,/g, ",").replace(/(\S),?(?:\s*-)+\s*$/, (m, x) => (/,/.test(m) ? `${x},` : x)).replace(/^\s*-+\s+/, "").replace(/\s+-+\s+/g, " — "), // " -" where a line of the file runs on
     joined: (s) => joinVowels(s),
     brackets: (s) => { for (let p = ""; p !== s;) { p = s; s = s.replace(/\([^()]*\)|\[[^\][]*\]|\{[^{}]*\}/g, " "); } return s; },
     square: (s) => s.replace(/\[[^\][]*\]/g, " "),
@@ -105,6 +106,12 @@ const CLEAN = {
     notes: (s) => s.replace(/:[a-z]\b|\(?\b\d+\)?/g, " "), // the Agni Purāṇa's footnote signs
     baudh: (s) => s.replace(/Baudh[\d.]+(?:-\d+)?[a-z]*\(?\/?/g, "/").replace(/\(/g, "").replace(/\)/g, " "), // "(" before each verb
     quotes: (s) => s.replace(/``|''/g, ""),
+    glosses: (s) => s.replace(/([ḥo])\([^()]*\)(?=[a-zāīūṛ])/g, "$1 ").replace(/\([^()]*\)/g, "").replace(/(\S)\|(?=\S)/g, "$1 | "), // the stem of a word after it: mātuḥ(mātṛ)
+    headings: (s) => s.replace(/^\s*\([^()]*\)\s*$/, ""), // the editor's own, a line each in round brackets
+    bangs: (s) => s.replace(/\s*!/g, ""), // set after every name called on, in this edition alone
+    duhkha: (s) => s.replace(/duḥ kh/g, "duḥkh"), // one word, split in this file at the visarga
+    asks: (s) => s.replace(/\?what\?/g, " "), // the typist's question to himself
+    halves: (s) => s.replace(/(\S)- (?=\S)/g, "$1-"), // a compound broken at the end of a line
     tex: (s) => s.replace(/\\var\{[^}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "),
 };
 
@@ -112,14 +119,22 @@ const CLEAN = {
 function bodyOf(xml) {
     let b = xml.slice(xml.indexOf("<body"), xml.indexOf("</body>")).replace(/<!--[\s\S]*?-->/g, "").replace(/<note\b[^>]*\/>/g, "").replace(/<head\b[\s\S]*?<\/head>/g, "\n");
     for (let prev = ""; prev !== b;) { prev = b; b = b.replace(/<note\b[^>]*>(?:(?!<\/?note\b)[\s\S])*<\/note>/g, ""); }
+    // of the readings of a word the first is the text's own, and of a slip and its correction the correction
+    b = b.replace(/<app>\s*<rdg\b[^>]*>([\s\S]*?)<\/rdg>[\s\S]*?<\/app>/g, "$1").replace(/<choice>\s*<corr\b[^>]*>([\s\S]*?)<\/corr>[\s\S]*?<\/choice>/g, "$1");
     return b;
 }
 /* One file's own debris, taken out before it is read. */
 const PRE = {
     agni: (b) => b.replace(/:n\b[\s\S]*?:p\s*\d+/g, " ").replace(/:e\b/g, " "), // footnotes, from :n to the page number :p
     // Kangle's section codes as mistyped: KAZU2.24.17, KAZO2.22.08, KA01.20.02
-    artha: (b) => b.replace(/KA(?:[ZK])?[OUYu]?(\d\d?\.\d+\.\d+[a-z]*\/)/g, (m, r) => `KAZ${/^\d\./.test(r) ? "0" : ""}${r}`)
+    // an E that closes each chapter, a heading typed as a line, codes run on in one line
+    artha: (b) => b.replace(/\s*\bE(?:EE =[^=<]*=)?\s*(?=<\/p>)/g, "").replace(/ṛegulations for the royal resideñce/, "").replace(/KAZO(2\.22\.12) /, "KAZ0$1/ ").replace(/#(?=KAZ)/g, "").replace(/KAZ12\.4(?=\.51)/g, "KAZ12.5").replace(/ viparyaye jayati, ubhayathā sthāne/, " KAZ10.3.51/$&")
+        .replace(/\/\/ ?(?:KAZ|Kaś)?(?=\d\d?\.\d+\.\d+[a-z]*\/)/g, "//\nKAZ").replace(/Kaś(?=\d)/g, "KAZ")
+        .replace(/ṇ(?=")/g, "").replace(/&lt;iti siddhayah&gt;/g, "").replace(/KA(?:[ZK])?[OUYu]?(\d\d?\.\d+\.\d+[a-z]*\/)/g, (m, r) => `KAZ${/^\d\./.test(r) ? "0" : ""}${r}`)
         .replace(/(^|[\n>/])\s*(?:KAZ)?(0\d|1[0-5])(\d\d)(\d\d)([a-z]{0,2})\//gm, (m, a, x, y, z, e) => `${a}\nKAZ${x}.${+y}.${z}${e}/`),
+    // variants and references in brackets, some over two lines; q and z for ṝ and ś; "(" before each verb, sometimes in place of the space
+    baudh: (b) => b.replace(/\[[^\][<]*\]/g, " ").replace(/\(cf\.[^)<]*\)/g, " ").replace(/q(?=[nṇḥ])/g, "ṝ").replace(/zv(?=ā)/gi, "śv").replace(/([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'])\((?=[a-zāīūṛśṣ])/g, "$1 (").replace(/^\//gm, "")
+        .replace(/atilobhāt pramādād vā \/{1,2}[\s\S]*?caturthaḥ praśnaḥ[^<]*/, ""), // the first words of each chapter, listed backwards at the end
     kama: (b) => b.replace(/(\.)\s*(\d\.\d+\.\d+[vc]?\d?\s)/g, "$1\n$2") // sūtras run on in one line
         .replace(/7\.1\.1 caṇḍa-vegāṃ[\s\S]*$/, (m) => m.replace(/(^|[\n>])7\.1\.(?=\d)/g, (x, a) => `${a}7.2.`)), // the last chapter is numbered as the one before it
 };
@@ -223,6 +238,8 @@ function byMark(xml, w, rep) {
 function byLead(xml, w, rep) {
     const units = [];
     const lead = new RegExp(w.lead);
+    // a chapter's last words, said twice to close it, belong to the verse they repeat
+    const bare = (x) => x.replace(/\biti\b|[^\p{L}\p{M}]|ḥ/gu, "").replace(/(.)\1/gu, "$1").replace(/[aeṃmnrtd]$/, ""), again = (a, b) => b.length > 5 && bare(a.join("")).endsWith(bare(b));
     for (const { t } of linesOf(xml)) {
         const s = t.trim();
         const m = lead.exec(s);
@@ -233,7 +250,7 @@ function byLead(xml, w, rep) {
         }
         const ref = m[1], text = s.slice(m[0].length);
         const prev = units[units.length - 1];
-        if ((m[2] || w.runs) && prev && prev.ref === ref) { prev.l.push(text); continue; }
+        if (prev && prev.ref === ref && (m[2] || w.runs || again(prev.l, text))) { prev.l.push(text); continue; }
         units.push({ ref, l: [text], sp: null });
     }
     return units;
@@ -259,7 +276,7 @@ const MODES = { id: byId, mark: byMark, lead: byLead, bare: byBare };
 
 /* Signs of the files' own bookkeeping, wherever they are left over. */
 const polish = (s) => (/^(?:ka[zś])?\d+[a-z]{0,2}$|^\s*k:\s*$/.test(s) ? "" : s)
-    .replace(/[+*~=`]+/g, "").replace(/^\w>/, "").replace(/\[!+\]/g, "").replace(/\[\s*\]/g, "")
+    .replace(/[+*~=`]+/g, "").replace(/ ([,;])/g, "$1").replace(/^\w>/, "").replace(/\[!+\]/g, "").replace(/\[\s*\]/g, "")
     .replace(/\u0300/g, "").replace(/[,|]\d+\.\d+\s*$/, "").replace(/[|\s]*see [\d.b]+$/, "").replace(/\s*(?:cf ṇir|cf kb|ṣk \d)[^a-z]*$/, "").replace(/@\w+/, "").replace(/^e: /, "").replace(/ḥ:/g, "ḥ").replace(/^([^[]*)\]/, "$1").replace(/\[([^\]]*)$/, "$1");
 
 let failed = false;
@@ -270,11 +287,16 @@ for (const w of works) {
     const rep = { dropped: [], skipped: 0, moved: [], kept: 0, unnumbered: 0, mended: [], gaps: [], repeats: [], empty: [] };
     let xml = fs.readFileSync(file, "utf8");
     if (w.pre) xml = PRE[w.pre](xml);
+    const fixes = path.join(out, "fixes", `${w.key}.json`);
+    const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
+    for (const pair of print?.apart || []) { // two words that the file runs together
+        const re = new RegExp(`(?<![\\p{L}\\p{M}'])${pair.replace(" ", "")}(?![\\p{L}\\p{M}'])`, "gu");
+        if (!re.test(xml)) { console.error(`${w.key}: "${pair}" does not stand as one word in the file`); failed = true; }
+        xml = xml.replace(re, pair);
+    }
     const units = MODES[w.mode](xml, w, rep);
     const fixed = new Set();
     const fix = (s) => { for (const [a, b] of w.fix || []) if (s.includes(a)) { fixed.add(a); s = s.replace(a, b); } return s; }; // single slips, named in the catalogue
-    const fixes = path.join(out, "fixes", `${w.key}.json`);
-    const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
     for (const r of print?.twice || []) { const i = units.findIndex((u) => u.ref === r), k = units.findIndex((u, x) => x > i && u.ref === r); if (k > 0) units.splice(k, 1); else { console.error(`${w.key}: ${r} is not twice in the file`); failed = true; } }
     for (const u of units) {
         const n = nums(u.ref ?? "0");

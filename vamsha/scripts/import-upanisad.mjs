@@ -27,6 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mend, unused } from "./mend.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-upanisad.mjs SOURCE_DIR"); process.exit(1); }
@@ -323,6 +324,10 @@ for (const u of UPANISADS) {
     parts.forEach((p, i) => { if (p.n !== i + 1) throw new Error(`${u.key}: part ${i + 1} is missing`); });
     if (intro.length) parts[0].intro = intro;
     for (const [k, v] of Object.entries(intros)) parts[+k - 1].intro = v;
+    const right = (list) => list.map((x) => mend(`upanisad/${u.key}`, x)).filter(Boolean);
+    for (const p of parts) { if (p.intro) p.intro = right(p.intro); for (const v of p.verses) { v.l = right(v.l); if (v.bh) v.bh = right(v.bh); if (v.bh && !v.bh.length) delete v.bh; } }
+    const idle = unused(`upanisad/${u.key}`);
+    if (idle.length) throw new Error(`scripts/mend.mjs has slips that are no longer in the file: ${idle.join("; ")}`);
     const data = { _about: "Made by scripts/import-upanisad.mjs from GRETIL; see the comment at its top.", key: u.key, source: u.file.replace(/\.xml$/, ""), parts };
     fs.writeFileSync(path.join(out, `${u.key}.json`), JSON.stringify(data, null, 1) + "\n");
     const n = parts.reduce((a, p) => a + p.verses.length, 0);

@@ -28,6 +28,7 @@ import { gita, gitaRows, gitaVerses } from "./gita.mjs";
 import { harivamsha } from "./harivamsha.mjs";
 import { checkLayers } from "./layers.mjs";
 import { bhagavataNotes, checkNotes, gitaNotes } from "./notes.mjs";
+import { strange } from "./translit.mjs";
 import { peopleCount, peopleErrors, peopleRows, treeRows, personPages, treesHTML, whoJSON } from "./people.mjs";
 import { ramayana } from "./ramayana.mjs";
 import { esc, inEnglish, num, workPages, workRow } from "./reader.mjs";
@@ -157,6 +158,8 @@ const made = {
 `])),
     "who.json": whoJSON(),
 };
+// what cannot be set in Devanagari is debris of a file, to be mended where the text is imported
+for (const [sign, where] of strange) fail(`the Sanskrit has the sign “${sign}”, which is no Devanagari, in ${where.length} place(s): ${where.slice(0, 2).join(" / ").slice(0, 200)}`);
 // every text has every layer, or says why not (data/layers.json, ADDING-A-TEXT.md)
 checkLayers(books).forEach(fail);
 

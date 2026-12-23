@@ -4,8 +4,9 @@
  *   toIAST("कर्मण्येवाधिकारस्ते")             → "karmaṇyevādhikāraste"
  *
  * toDevanagari follows the way Devanagari is printed: a word that ends in a
- * consonant joins the next word, compound hyphens disappear, and an avagraha
- * (') joins the word before it. | and / become daṇḍas, || and // double ones. */
+ * consonant joins the next word, compound hyphens disappear (also one that
+ * ends a line, where the compound runs into the next), and an avagraha (')
+ * joins the word before it. | and / become daṇḍas, || and // double ones. */
 
 const VOWELS = [
     ["ai", "ऐ", "ै"], ["au", "औ", "ौ"],
@@ -38,7 +39,8 @@ function tokenize(text) {
             if (s.startsWith(r, i)) { out.push({ t: "C", s: d }); i += r.length; continue outer; }
         }
         const ch = s[i];
-        if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });
+        if (ch === "ï" || ch === "ü") out.push(ch === "ï" ? { t: "V", s: "इ", m: "ि" } : { t: "V", s: "उ", m: "ु" }); // a hiatus: praüga is प्रउग
+        else if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });
         else if (ch === "ḥ") out.push({ t: "X", s: "ः", mark: true });
         else if (ch === "\u030d") out.push({ t: "X", s: "॑", mark: true });
         else if (ch === "\u0331") out.push({ t: "X", s: "॒", mark: true });
@@ -53,7 +55,7 @@ export function toDevanagari(text) {
     // daṇḍas first, so that the slash and bar never reach the tokenizer
     let s = text.replace(/\|\||\/\//g, "॥").replace(/[|/]/g, "।");
     // compound hyphens join; an avagraha joins the word before it
-    s = s.replace(/(\S)-(?=\S)/g, "$1").replace(/\s+'/g, "'");
+    s = s.replace(/([^\s\d])-(?=\S)|(\d)-(?=\D)(?=\S)/g, "$1$2").replace(/(\d)-(?=\d)/g, "$1–").replace(/([^\s-])-(?=\s*$)/, "$1").replace(/\s+'/g, "'");
     const tok = tokenize(s);
     let out = "";
     for (let i = 0; i < tok.length; i++) {
@@ -79,8 +81,14 @@ export function toDevanagari(text) {
     out = out.replace(new RegExp(VIRAMA + "([अआइईउऊऋॠऌॡएऐओऔ])", "g"), (m, v) => signFor[v]);
     // ṃ, ḥ and m̐ come before the Vedic accent: after it they would hang on a dotted circle
     out = out.replace(/([\u0951\u0952])([\u0901-\u0903])/g, "$2$1");
-    return out.replace(/ +([।॥])/g, " $1").replace(/ {2,}/g, " ");
+    out = out.replace(/ +([।॥])/g, " $1").replace(/ {2,}/g, " ");
+    const odd = out.match(/[^\u0900-\u097f\s\u2060.,;:?!'"“”‘’()[\]–—…-]/g);
+    if (odd) for (const c of odd) { const e = strange.get(c) || []; strange.set(c, e); if (e.length < 400) e.push(text); }
+    return out;
 }
+
+/** What toDevanagari was given that is no Sanskrit, by the sign: the build stops if there is any. */
+export const strange = new Map();
 
 const D2I_CONS = Object.fromEntries(CONSONANTS.map(([r, d]) => [d, r]));
 const D2I_IND = Object.fromEntries(VOWELS.map(([r, ind]) => [ind, r]));
