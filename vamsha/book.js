@@ -23,7 +23,7 @@
 
     let stage, store, book, winL, winR, runL, runR, count, says; // the furniture
     let kind, front = null, rows = [];                           // the text
-    let flows = [], copies = [];                                 // what has been made, to be taken away again
+    let flows = [], copies = [], cuts = [];                      // what has been made, to be taken away again
     let openings = [], view = openings, open = null, used = 0;   // the pages being made, and those there are to turn
     let waiting = [], earlier = [], work = null, edge = null;    // what is still to be set
     let cw, ch, size = '', later = 0;                            // a page's text: its width and height
@@ -96,9 +96,11 @@
     // in the page, unseen, in its order
     function undo() {
         clearTimeout(later);
+        for (const [el, twin] of cuts) twin.replaceWith(el);
+        cuts = [];
         for (const r of rows) {
             for (const m of [...(r.moved || [])].reverse()) m.home.insertBefore(m.el, m.next);
-            for (const el of [r.node, r.twin]) if (el) { el.style.minHeight = el.style.breakBefore = ''; el.classList.remove('runs'); }
+            for (const el of [r.node, r.twin]) if (el) { el.style.minHeight = el.style.breakBefore = ''; el.classList.remove('runs', 'spilt'); }
         }
         if (front) {
             front.title.append(...front.words);
@@ -403,7 +405,7 @@
             // leave half of this one empty
             if (open && needs[i] > room && !(r.h > 0.5 * ch && room > 0.3 * ch || bare && room > 0.4 * ch)) { close(); yield; }
             if (r.said && !r.long) { yield* pour(r.said, r); continue; }
-            stand(r);
+            yield* stand(r);
             if (r.said) yield* pour(r.said, r, true);
         }
         L.remove();
@@ -412,7 +414,7 @@
 
     const core = (cls, ...els) => { const c = copy(make('core ' + cls)); c.append(...els); return c; };
 
-    function stand(r) {
+    function* stand(r) {
         if (!open) begin();
         const room = ch - used;
         open.rows.push(r);
@@ -420,7 +422,16 @@
         const pages = r.notes && !open.rows[1] ? [r.twin, r.node] : [r.node, r.twin]; // notes with nothing before them begin on the left
         open.l.append(pages[0]);
         open.r.append(pages[1]);
-        if (r.h > room) { runs(r); level(); return; }
+        if (r.h > room) {
+            runs(r);
+            const rest = spill(r);
+            if (!rest) { level(); return; }
+            close();
+            yield;
+            yield* pour(rest, r, true);
+            rest.remove();
+            return;
+        }
         r.node.style.minHeight = r.twin.style.minHeight = r.h + 'px';
         used += r.h;
     }
@@ -435,6 +446,26 @@
         });
         const col = Math.max(...sides.map((s) => s.text));
         for (const s of sides) if (s.from < col) s.el.style.breakBefore = 'column';
+    }
+
+    // when one side of a long passage has ended, what is left of the other runs over both pages, so
+    // that neither is empty: returns that. What is cut is a copy. (Verses under one passage of
+    // English stay as they are: each of them can be linked to.)
+    function spill(r) {
+        const sides = [r.node, r.twin].map((el) => [el, el.closest('.flow')]), n = Math.min(...sides.map(([, f]) => columns(f)));
+        const [side, f] = sides.find((s) => columns(s[1]) > n) || [], texts = side ? $$(':scope > :is(.bv-sa, .bv-en)', side) : [];
+        if (texts.length !== 1 || $('.bv-part', side)) return null;
+        const [text] = texts, here = copy(text.cloneNode(true));
+        text.replaceWith(here);
+        store.append(text);
+        cuts.push([text, here]);
+        const over = cut(here, f.getBoundingClientRect().left + n * (cw + GAP) - GAP / 2);
+        if (!over) return null;
+        const rest = text.cloneNode(false);
+        rest.classList.add('spill');
+        rest.append(...over.childNodes);
+        side.classList.add('spilt');
+        return rest;
     }
 
     // after a verse that ran on to another page, the shorter of its two sides is filled out, so

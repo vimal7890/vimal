@@ -31,7 +31,7 @@ function chapters(w) {
         const verses = c.verses.map((v) => ({ id: v.id, n: !v.v ? "–" : /^0(\.|$)/.test(v.v) ? "Opening" : v.v, l: v.l, sp: v.sp, words: words?.[v.id] }));
         const html = (t) => t && esc(curly(t)).replace(/\n/g, "<br>");
         const items = englishRuns(c.verses.map((v) => v.id), english[i], `data/texts/en/${w.key}.json: ${c.id}`)
-            .map(({ from, to, en, own }) => (from === to ? { ...verses[from], en: html(en), own } : { verses: verses.slice(from, to + 1), en: html(en) }));
+            .map(({ from, to, en, own }) => (from === to ? { ...verses[from], en: html(en), none: !en, own } : { verses: verses.slice(from, to + 1), en: html(en) }));
         return {
             n: c.ref.split(".").pop(), ref: c.ref, id: c.id, file: `texts/${w.key}/${single ? "index" : c.id}.html`,
             title: single ? "" : titleOf(`texts/${w.key}/${c.id}`), doubts: c.notes, items, ...creditOf(translator(w.english), items, w.unit),

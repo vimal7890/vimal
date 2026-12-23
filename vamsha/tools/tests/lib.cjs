@@ -3,7 +3,8 @@
  *   ok     ok(name, condition, detail): one check; a failed one prints its detail
  *   watch  watch(page or context): keeps requests on this machine and collects script errors
  *   In the page, T.twin(verse) is a verse's part on the right-hand page (its English), or the
- *   verse itself where there is one page.
+ *   verse itself where there is one page. T.read(selector) are the things on the pages of the book in
+ *   the order they are read: what is left of a long passage opens its two pages, the left one first.
  * The process ends with 1 if a check failed or the suite broke off. */
 const { chromium } = require('playwright');
 const { start } = require('./serve.cjs');
@@ -63,6 +64,10 @@ exports.suite = async (run, launch = {}) => {
                 await made.addInitScript(() => {
                     window.T = {
                         twin: (v) => { const n = v.querySelector('.bv-n').textContent; return [...document.querySelectorAll('.bv.twin')].find((t) => t.querySelector('.bv-n')?.textContent === n) || v; },
+                        read: (s) => [...document.querySelectorAll('.flow ' + s)].filter((e) => !e.closest('.double')).map((e, i) => {
+                            const f = e.closest('.flow'), rest = !!e.closest('.spill');
+                            return { e, at: [[...f.parentNode.children].indexOf(f), +!rest, +(rest && !!e.closest('.pg-r')), i] };
+                        }).sort((a, b) => a.at.map((n, k) => n - b.at[k]).find((d) => d) || 0).map((x) => x.e),
                     };
                 });
                 // a long chapter is set piece by piece after it opens: the tests wait for all of it (page.open does not)

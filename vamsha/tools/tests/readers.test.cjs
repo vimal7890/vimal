@@ -16,7 +16,7 @@ suite(async ({ browser, ok, watch, V }) => {
         const file = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
         const two = document.querySelector('.pg-l').getClientRects().length > 0, wrong = [];
         for (const s of ['.sloka', '.iast', '.anvaya', '.bv-en', '.bv-sa .speaker', '.bv-en .speaker', '.ch-head h1', '.toc li']) {
-            const a = text(all('main ' + s, file)), b = text(all('.flow ' + s).filter((e) => !e.closest('.double')));
+            const a = text(all('main ' + s, file)), b = text(T.read(s));
             if (a !== b) wrong.push(`${s}: ${b.length} letters of ${a.length}`);
         }
         const verses = all('.flow .bv:not(.twin)'), twins = all('.flow .bv.twin');

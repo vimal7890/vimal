@@ -182,7 +182,10 @@ html:has(.case) { background: #1c0d05; }
 /* a verse is not cut in two, but a long passage may be, between one verse and the next */
 .flow .bv:not(.long) :is(.sloka, .iast), .flow .bv:not(.long, .runs) .bv-sa, .bv-part { break-inside: avoid; }
 .flow .bv-n, .flow .text h2, .flow .speaker { break-after: avoid; }
-.flow .long :is(.sloka, .iast) { orphans: 3; widows: 3; }
+.flow :is(.long, .spill) :is(.sloka, .iast) { orphans: 3; widows: 3; }
+.flow .spilt { padding-bottom: 0; } /* the rest of it runs over the next two pages */
+.flow .spill { padding: 5px 0 11px 36px; }
+.flow .spill > :first-child { margin-top: 0; }
 
 /* a verse and what is said of it, set round it: the verse large at the inner side, by the spine,
    and the commentary small down the outer margin and under it */

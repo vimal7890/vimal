@@ -187,7 +187,7 @@ function item(x, { prose, href, english }) {
 <p class="bv-n"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
 <div class="bv-sa">
 ${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-n="${esc(v.n)}">\n${sanskrit(v)}\n</div>`).join("\n")}
-</div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en">${x.enSp ? `<p class="speaker">${esc(curly(x.enSp))}</p>` : ""}<p>${x.en}</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
+</div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en">${x.enSp ? `<p class="speaker">${esc(curly(x.enSp))}</p>` : ""}<p>${x.en}</p></div>` : x.none ? `\n<div class="bv-en" data-show="en"><p class="range">Not translated here.</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
 </div>`;
 }
 

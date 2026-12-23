@@ -66,7 +66,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('Śaṅkara on an Upaniṣad is set round its passage', g.beside && g.under, JSON.stringify(g));
     const lost = await p.evaluate(() => {
         const text = (els) => els.map((e) => e.textContent).join('').replace(/\s+/g, '');
-        const set = text([...document.querySelectorAll('.said')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c; })), whole = text([...document.querySelectorAll('.store .bv-bh, .store .intro')]);
+        const set = text([...document.querySelectorAll('.said:not(.spill)')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c; })), whole = text([...document.querySelectorAll('.store .bv-bh, .store .intro')]);
         return [set.length, whole.length];
     });
     ok('…with not a letter of him lost', lost[0] > 5000 && lost[0] === lost[1], lost.join(' of '));
@@ -75,6 +75,33 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('…and he can be put away', (await leaf(p))[1] < many && await p.evaluate(() => !document.querySelector('.said')));
     await choose(p, 'en', false); await choose(p, 'anvaya', false);
     ok('with the Sanskrit alone, it fills both pages', await p.evaluate(() => { window.book.show(document.getElementById('v1')); return document.querySelectorAll('.pg-r .flow.double:not([hidden]) .sloka').length > 0; }));
+    await p.evaluate(() => localStorage.clear());
+
+    // a passage longer than its page: when its English has ended, the rest of it runs over both pages
+    await p.goto(V + 'upanisad/brhadaranyaka/1.html');
+    const long = () => p.evaluate(async () => {
+        const letters = (els) => [...els].map((e) => e.textContent).join('').replace(/\s+/g, '');
+        const file = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+        const wins = [...document.querySelectorAll('.win')], press = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        const empty = (win) => { const b = win.getBoundingClientRect(); return ![...win.querySelectorAll('.flow:not([hidden]) :is(p, h1, h2)')].some((e) => [...e.getClientRects()].some((r) => r.width && r.right > b.left + 9 && r.left < b.right - 9)); };
+        window.book.through();
+        press('Home');
+        let blank = 0;
+        for (let last = ''; ;) {
+            const now = document.querySelector('.fo').textContent, [at, n] = now.split(' / ').map(Number);
+            if (now === last || at === n) break;
+            if (at > 1 && wins.some(empty)) blank++;
+            last = now;
+            press('ArrowRight');
+        }
+        return { spilt: document.querySelectorAll('.flow .spilt').length, blank, same: letters(T.read('.bv-sa')) === letters(file.querySelectorAll('.bv > .bv-sa')) };
+    });
+    let t = await long();
+    ok('a passage longer than a page leaves no page empty, and not a letter is lost', t.spilt > 5 && !t.blank && t.same, JSON.stringify(t));
+    await choose(p, 'anvaya', false);
+    await choose(p, 'anvaya');
+    t = await long();
+    ok('…nor when something else has been shown and it is set again', t.spilt > 5 && !t.blank && t.same, JSON.stringify(t));
     await p.evaluate(() => localStorage.clear());
 
     // a long chapter is set a little at a time, from the place that is asked for; whatever comes
@@ -87,8 +114,9 @@ suite(async ({ browser, ok, watch, V }) => {
             window.book.through();
             const file = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html');
             const text = (list) => [...list].map((e) => e.textContent).join('').replace(/\s+/g, '');
-            return text(file.querySelectorAll('.sloka')) === text(document.querySelectorAll('.flow .sloka')) && text(file.querySelectorAll('.bv-en')).length === text(document.querySelectorAll('.flow .bv-en')).length
-                && (!document.querySelector('.said') || text(file.querySelectorAll('.bv-bh')).length === [...document.querySelectorAll('.said')].reduce((n, e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return n + text([c]).length; }, 0));
+            const same = (what) => text(file.querySelectorAll(what)) === text(T.read(what));
+            return same('.sloka') && same('.bv-sa') && same('.bv-en')
+                && (!document.querySelector('.said') || text(file.querySelectorAll('.bv-bh')).length === [...document.querySelectorAll('.said:not(.spill)')].reduce((n, e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return n + text([c]).length; }, 0));
         });
         // what is open: the number at the head of the page, and some words of it
         const open = () => s.evaluate(() => {

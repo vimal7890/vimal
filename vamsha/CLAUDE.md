@@ -98,6 +98,7 @@ In the browser:
   little at a time, starting from the place that is asked for, so nothing may count on
   all of it being there (`window.book.through()` sets it all, for the tests). A new kind of
   block in `reader.mjs` must be given a place in its `read()`, or it is not in the book.
+  Where one side of a long passage ends before the other, the rest runs over both pages (`spill`).
 - `leaf.js` turns the leaf. What is on a page and is neither text, a ground, a border nor an
   `<img>` must be added to its `picture`, or it is missing from the leaf while it turns.
 - `shelf.js` the bookcase, `search.js` the search, `trees.js` the trees and their panel.
