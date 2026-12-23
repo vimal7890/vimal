@@ -1,14 +1,14 @@
 # Tools
 
-What made the site's own translations and its transcription, and what tests the
-site. Nothing here is part of a page, and the build does not use it.
+What made the site's own translations, its transcription, its pictures and its letters,
+and what tests it. Nothing here is part of a page, and the build does not use it.
 
 ## translation/
 
-The English made for the site by Claude (the Bhāgavata, and the six Gītā
-commentaries) followed these guides:
+The English made for the site by Claude (the Bhāgavata, the nine Upaniṣads and the six
+Gītā commentaries) followed these guides:
 
-- `STYLE-bhagavata.md`, `STYLE-sankara.md`, `STYLE-commentaries.md` (the other five
+- `STYLE-bhagavata.md` (the Upaniṣads too), `STYLE-sankara.md`, `STYLE-commentaries.md` (the other five
   commentators; its rule 12 says what was done with doubtful Sanskrit).
 - `PROMPT-commentaries.txt`: what each translator was asked; `__KEY__` and the like
   stand for the commentary and the passages, `WORK` for a working folder.
@@ -39,18 +39,28 @@ for skipped lines, against the scan's own OCR). To mend a reading, look at the p
 image first, change the transcription or `corrections.json`, then run
 `assemble.mjs --write` and the build.
 
+## library/
+
+The bookcase on the home page, as a 3D scene, and what turns it into pictures. Its own
+`README.md` says how, and how long it takes.
+
+## fonts/
+
+Makes the four font files of the site out of Tiro. See its `README.md`.
+
 ## tests/
 
 Browser tests, run against the working tree:
 
 ```bash
-node vamsha/tools/tests/run.cjs              # all of them, about a minute
+node vamsha/tools/tests/run.cjs              # all of them, under two minutes
 node vamsha/tools/tests/run.cjs gita search  # only these
 ```
 
 They need Playwright and its Chromium (`npm install --no-save playwright`, then
 `npx playwright install chromium`); the site needs neither. `VERBOSE=1` lists the
 checks that passed; `BASE=https://vimal.my` tests the live site. The suites are
-`bhagavata`, `gita`, `upanisad`, `rigveda`, `epics` (the Rāmāyaṇa and Harivaṃśa), `texts`, `people`, `trees`, `search`, `book` (the visual library) and
-`timer` (the Kali Yuga Tracker). They block every other host, so nothing depends on
-the font's CDN.
+`shelf` (the bookcase), `book` (how a chapter is set and read), `leaf` (how a page
+turns), `pages` (every kind of page at every width, with and without scripts), `readers`
+(all the books, one by one), `gita`, `search`, `people`, `trees` and `timer` (the Kali
+Yuga Tracker). They block every other host.

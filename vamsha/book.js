@@ -417,8 +417,9 @@
         const room = ch - used;
         open.rows.push(r);
         if (r.head) open.head = true;
-        open.l.append(r.node);
-        open.r.append(r.twin);
+        const pages = r.notes && !open.rows[1] ? [r.twin, r.node] : [r.node, r.twin]; // notes with nothing before them begin on the left
+        open.l.append(pages[0]);
+        open.r.append(pages[1]);
         if (r.h > room) { runs(r); level(); return; }
         r.node.style.minHeight = r.twin.style.minHeight = r.h + 'px';
         used += r.h;
@@ -476,7 +477,8 @@
             rest = set(room);
             if (!rest) {
                 const foot = (p) => { const range = document.createRange(); range.selectNodeContents(p); return Math.ceil(range.getBoundingClientRect().bottom - p.getBoundingClientRect().top); };
-                let h = Math.min(room, Math.max(least, Math.ceil((foot(parts[0]) + foot(parts[1])) / 2)));
+                const both = foot(parts[0]) + foot(parts[1]); // (a few lines stay together, on the left)
+                let h = Math.min(room, Math.max(least, both < 0.1 * ch ? both : Math.ceil(both / 2)));
                 while (set(h) && h < room) h = Math.min(room, h + 12);
                 h = Math.min(room, Math.max(least, ...parts.map(foot)) + 14);
                 for (const p of parts) p.style.height = h + 'px';
@@ -497,17 +499,15 @@
         while (text.firstElementChild) {
             here.append(text.firstElementChild);
             if (part.scrollWidth <= cw + 2) continue;
-            const range = cut(here, edge);
-            if (!range) continue;
-            const over = range.extractContents();
-            for (const el of $$('*', here).reverse()) if (!el.textContent.trim()) el.remove();
+            const over = cut(here, edge);
+            if (!over) continue;
             text.prepend(over);
             break;
         }
         return text.firstElementChild ? text : null;
     }
 
-    // where the text goes past the edge of its page
+    // takes out of a text what goes past the edge of its page, and returns it
     function cut(text, edge) {
         const walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), range = document.createRange();
         for (let node; (node = walk.nextNode());) {
@@ -526,7 +526,9 @@
             while (lo > 0 && !/\s/.test(node.data[lo - 1])) lo--;
             range.setStart(node, lo);
             range.setEnd(text, text.childNodes.length);
-            return range;
+            const over = range.extractContents();
+            for (const el of $$(':not(br)', text).reverse()) if (!el.textContent.trim()) el.remove();
+            return over;
         }
         return null;
     }
@@ -545,11 +547,27 @@
             return;
         }
         const left = sa.length ? core('core-l', ...sa) : null, right = en.length ? core('core-r', ...en) : null;
+        const text = make('text-of-notes'), row = { node: text, l: left || right, r: left && right, h: 0 };
         if (saNotes.length && enNotes.length) {
-            openings.push({ l: flow(winL, [left, ...saNotes], 'glossed'), r: flow(winR, [right, ...enNotes], 'glossed') });
+            const l = flow(winL, [left, ...saNotes], 'glossed'), r = flow(winR, [right, ...enNotes], 'glossed'), sides = [l, r];
+            openings.push({ l, r });
+            // a few lines too many for the last page are not given one of their own: all is set a little closer
+            const most = Math.max(...sides.map(columns)), low = (f) => { const b = [...f.lastChild.getClientRects()].pop(); return b ? b.bottom - f.getBoundingClientRect().top : 0; };
+            if (most > 1 && Math.max(...sides.filter((f) => columns(f) === most).map(low)) < 0.16 * ch) {
+                for (const f of sides) f.classList.add('snug');
+                if (Math.max(...sides.map(columns)) === most) for (const f of sides) f.classList.remove('snug');
+            }
+            const n = Math.min(...sides.map(columns));
+            const [f, rest] = columns(l) > n ? [l, saNotes] : [r, enNotes];
+            if (columns(f) === n) return;
+            // when the one has ended, the rest of the other runs over both pages; what is cut is a copy
+            store.append(...rest);
+            f.append(...rest.map((el) => el.cloneNode(true)));
+            text.append(cut(f, f.getBoundingClientRect().left + n * (cw + GAP) - GAP / 2) || '');
+            yield* pour(text, row, true);
+            text.remove();
             return;
         }
-        const text = make('text-of-notes'), row = { node: text, l: left || right, r: left && right, h: 0 };
         for (const el of notes) text.append(el.cloneNode(true));
         const L = flow(winL, [row.l], 'measure'), R = flow(winR, [row.r], 'measure');
         row.h = Math.max(...[row.l, row.r].map((el) => (el ? el.offsetHeight : 0)));

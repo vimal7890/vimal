@@ -222,7 +222,7 @@ html:not(.book) :is(.bv-en, .text) { margin-top: 10px; }
 html:not(.no-besant, .no-aruna) .bv-en:is([data-show='besant'], [data-show='aruna']) > :nth-child(1 of p:not(.speaker))::before { content: 'Besant'; margin-right: 0.6em; color: var(--muted); font-size: 0.86em; font-style: italic; } /* both at once: whose is which */
 html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 of p:not(.speaker))::before { content: 'Aruna'; }
 .range { color: var(--muted); font-size: 0.9rem; font-style: italic; }
-.page .sec { padding: 14px 0 6px; font-size: 1.1rem; text-align: center; }
+.page .sec { padding: 14px 0 6px; color: var(--rubric); font-size: 1.1rem; text-align: center; }
 
 @media (min-width: 860px) {
     html:not(.book) .bv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }

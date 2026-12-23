@@ -2,7 +2,7 @@
  *
  *   node vamsha/scripts/import-ramayana-en.mjs SOURCE_DIR
  *
- * SOURCE_DIR must hold ramayanam1.json … ramayanam8.json of https://github.com/sanskritsahitya-org/data,
+ * SOURCE_DIR must hold ramayanam1.json … ramayanam8.json of https://github.com/sanskritsahitya-com/data,
  * whose `es` is one English sentence or so for each of the 18,761 verses of the critical edition, made
  * for https://www.sanskritsahitya.org by Google's Gemini 2.5 Pro. The site says: "All data is
  * available free to use on our GitHub."

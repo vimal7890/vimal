@@ -181,6 +181,10 @@ ${pagesFor.map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`).join("\n")}
 </urlset>
 `;
 
+// these notes for other coding agents
+made["AGENTS.md"] = fs.readFileSync(path.join(root, "CLAUDE.md"), "utf8").replace("# CLAUDE.md", "# AGENTS.md")
+    .replace(/^Guidance for Claude Code.*$/m, "Guidance for Codex and other coding agents working in this repository. The build writes this\nfile from CLAUDE.md: change that one.");
+
 /* ---- The pages written by hand ----------------------------------------------------- */
 
 const generated = {

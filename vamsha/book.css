@@ -200,6 +200,8 @@ html:has(.case) { background: #1c0d05; }
 .flow .verse + .verse { margin-top: 6px; }
 .flow .text { margin: 0; }
 .flow .core .text + .text, .flow .text + .text { margin-top: 12px; }
+.snug .comm { font-size: 0.96rem; line-height: 1.48; }
+.snug .comm-en { font-size: 0.93rem; line-height: 1.4; }
 .flow .text p + p { margin-top: 5px; }
 .bare > .verse { text-align: center; }
 .bare > .text { max-width: 30em; margin: 0 auto; }

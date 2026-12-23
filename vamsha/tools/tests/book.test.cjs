@@ -90,10 +90,11 @@ suite(async ({ browser, ok, watch, V }) => {
             return text(file.querySelectorAll('.sloka')) === text(document.querySelectorAll('.flow .sloka')) && text(file.querySelectorAll('.bv-en')).length === text(document.querySelectorAll('.flow .bv-en')).length
                 && (!document.querySelector('.said') || text(file.querySelectorAll('.bv-bh')).length === [...document.querySelectorAll('.said')].reduce((n, e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return n + text([c]).length; }, 0));
         });
-        // what is open: the number at the head of the page, and the first words on it
+        // what is open: the number at the head of the page, and some words of it
         const open = () => s.evaluate(() => {
-            const w = [...document.querySelectorAll('.win')].find((x) => x.getClientRects().length).getBoundingClientRect(), r = document.caretRangeFromPoint(w.left + w.width / 2, w.top + 24);
-            return { verse: [...document.querySelectorAll('.rh')].pop().textContent.replace(/.* /, ''), words: r.startContainer.textContent.slice(r.startOffset, r.startOffset + 40) };
+            const w = [...document.querySelectorAll('.win')].find((x) => x.getClientRects().length).getBoundingClientRect();
+            const at = (x, y) => { const r = document.caretRangeFromPoint(w.left + w.width * x, w.top + y); return r.startContainer.textContent.slice(r.startOffset, r.startOffset + 30); };
+            return { verse: [...document.querySelectorAll('.rh')].pop().textContent.replace(/.* /, ''), words: [at(0.1, 24), at(0.5, 24), at(0.2, 130)].join(' | ') };
         });
         await s.open(long);
         ok(`at ${width}px a long chapter opens at once`, await s.evaluate(() => !!document.querySelector('.flow:not([hidden]) h1')));

@@ -58,6 +58,20 @@ suite(async ({ browser, ok, watch, V }) => {
         const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'), n = (k) => doc.querySelectorAll(`[data-show="${k}"] .comm p`).length;
         return n('sankara') > 3 && n('sankara') === n('sankara-en');
     }));
+    // when the Sanskrit has ended, the rest of the English runs over both pages
+    const pages = await p.evaluate(async () => {
+        window.book.through();
+        const n = +document.querySelector('.fo').textContent.split(' / ')[1], empty = [];
+        const text = (els) => [...[...els].map((e) => e.textContent).join('').replace(/\s+/g, '')].sort().join(''); // (all left pages come before the right ones)
+        for (let i = 1; i <= n; i++) {
+            const sides = [...document.querySelectorAll('.win')].map((w) => [...w.querySelectorAll('.flow:not([hidden]) :is(p, h2)')].some((e) => [...e.getClientRects()].some((b) => b.left >= w.getBoundingClientRect().left - 2 && b.right <= w.getBoundingClientRect().right + 2 && b.height)));
+            if (sides.includes(false)) empty.push(i);
+            if (i < n) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await new Promise((r) => setTimeout(r, 30)); }
+        }
+        const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+        return { n, empty, all: ['sankara', 'sankara-en'].every((k) => text(doc.querySelectorAll(`[data-show="${k}"]`)) === text(document.querySelectorAll(`.flow [data-show="${k}"]`))) };
+    });
+    ok('no page of a long commentary is empty, and no word of it is lost', pages.n > 5 && !pages.empty.length && pages.all, JSON.stringify(pages));
     await p.goto(B + 'introductions.html');
     ok('Śaṅkara’s and Rāmānuja’s introductions are there with their English', await p.evaluate(() => { const v = [...document.querySelectorAll('.flow .bv:not(.twin)')]; return v.length > 8 && v.every((x) => T.twin(x).querySelector('.bv-en').textContent.trim()); }));
 

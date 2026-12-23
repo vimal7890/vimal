@@ -1,8 +1,16 @@
 # Adding a text
 
-**Vimal's standing instruction (21 December 2026).** When he asks for a text to be added,
-he is asking for all of it: every layer below, wherever it can be done, without his having
-to name them. "Add the Yoga Sūtras" means the whole list. Do not stop after the text to ask
+**First, is it readable in English?** (Vimal, 23 December 2026.) A text comes in only if there is an
+English translation of it that may be used here and that gives a direct translation of at least
+95 in a hundred of its verses: one that can be set against that verse, or against the two or
+three it is run together with. A summary, a selection, a free retelling or a translation of another
+recension will not do. If there is none, say so and stop: he took fifty texts off the site that
+day for want of one, and "fewer is better". Do not translate a whole text to get it in unless he asks
+for that. The build stops for a text below 95%.
+
+**Then, all of it.** (Vimal's standing instruction, 21 December 2026.) When he asks for a text to be
+added, he is asking for every layer below, wherever it can be done, without his having to name
+them. "Add the Yoga Sūtras" means the whole list. Do not stop after the text to ask
 whether he also wants the rest, and do not offer layers one by one. This holds for a new
 work, for more of a work that is here in part, and for a text in any language.
 
@@ -37,22 +45,24 @@ unaccounted for, a new work in `data/texts/catalogue.json` included. Never mark 
 
 ## Rights
 
-Settle the licence of each source before importing it, and record it in
-`attributions.html`, with what was left out and why.
+Settle the licence of each source before importing it, and record it: in the catalogue or the
+reader's script, from which the build writes the entry in `attributions.html`, and at more length in
+`SOURCES.md`, with what was left out and why.
 
 - **The text**: an e-text with an open licence (GRETIL's CC BY-NC-SA) or a
   public-domain edition. The age of the work does not free a modern e-text or edition.
-- **English and commentaries in English**: a good public-domain or CC0 translation set
-  against the same numbering if there is one (Besant, Griffith). Otherwise translate it for
-  the site from the original, without consulting published translations, and label it as made by
-  Claude and not checked by a scholar, as the other readers do.
+- **English**: a translation in the public domain in the United States and the United Kingdom
+  (`english-plan.md` says how that is counted), or under a licence that allows it here. The few verses
+  that it leaves out are translated for the site from the original, without consulting other
+  published translations, in `data/ours.json`, which has them labelled as Claude's.
+- **Commentaries in English**: the same, or else translated for the site from the original, and
+  labelled as made by Claude and not checked by a scholar.
 - **Anvaya**: always written for the site. A published word-by-word translation is its
   author's work: do not copy one in copyright.
 
 ## What the word-by-word is called
 
-Use the tradition's own name in the reader's heading and in "Choose what to show", with
-"(word by word)" after it:
+Use the tradition's own name under "Show", with "word by word" after it:
 
 - Sanskrit: **Anvaya**.
 - Prakrit: **Anvaya**, and give the Sanskrit **chāyā** (the same words in Sanskrit) with it
@@ -64,41 +74,46 @@ Use the tradition's own name in the reader's heading and in "Choose what to show
 ## The order of work
 
 1. **Find the sources**: text, commentaries, translations. Look for all of them
-   at the start, since the choice of edition fixes the numbering that everything else follows.
-2. **Import the text.** From GRETIL: add the work to `data/texts/catalogue.json` and run
-   `scripts/import-texts.mjs` for its key with `REPORT=file` (see `CLAUDE.md`). From
-   elsewhere, or for a text the shared reader does not suit: a `scripts/import-<text>.mjs` of its own
-   that stops on a gap, a repeat or an unexpected count, with the data in `data/<text>/`.
-3. **The reader.** A work in the catalogue is shown by the shared reader,
-   `scripts/texts.mjs`, which has the text, the transliteration, the anvaya and the English.
-   The first work there with a commentary adds it, as `upanisad.mjs` does. A text with a reader of its own follows `upanisad.mjs` (a page per chapter) or
-   `gita.mjs` (a page per verse), with `readerBar` and `reader.js`; wire it into
-   `build.mjs`, the All Texts menu, the home page's cards, `OWN` in `scripts/texts.mjs`
-   and the link check in `.github/workflows/site-quality.yml`. Either way: a box in "Choose
-   what to show" for each layer, and search rows.
-4. **English**: to `tools/translation/STYLE-bhagavata.md`, or a guide of its own; checked
-   with `check.mjs` and added with a merge script that refuses verses that do not match. For
-   a work in the catalogue it goes in `data/texts/en/<key>.json`.
+   at the start, since the choice of edition fixes the numbering that everything else follows, and
+   count how many verses the translation really covers before importing anything.
+2. **Import the text.** From GRETIL: add the work to `data/texts/catalogue.json` (its `_about` and the
+   comment at the top of `scripts/import-texts.mjs` explain the fields) and run that script for its
+   key with `REPORT=file` to see what was left out; then read some of it against the source.
+   From elsewhere, or for a text that does not fit there: a `scripts/import-<text>.mjs` of its own that
+   stops on a gap, a repeat or an unexpected count, with the data in `data/<text>/`. Slips of typing
+   go in `data/slips.json`.
+3. **The English** in `data/texts/en/<key>.json`, by verse,
+   `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`, or, where the translator runs verses
+   together, a chapter as `[{"v": ["<first id>", "<last id>"], "en": "text"}]`. Check it against the
+   Sanskrit verse by verse, not only by count: the numbering of old translations often differs.
+4. **Make it a book.** A line in `BOOKS` in `scripts/book.mjs`, a title for every chapter in
+   `data/titles.json`, a picture for it to open on in `data/frontispieces.json`, and a place on the
+   bookcase (`tools/library/README.md`; the pictures are rendered again, which takes a while).
+   A work in the catalogue needs nothing more: `texts.mjs` and `reader.mjs` make its pages. A text
+   with a script of its own hands `reader.mjs` the same kind of description, as `ramayana.mjs` does,
+   and is added to `works` in `build.mjs` and to the link check in
+   `.github/workflows/site-quality.yml`.
 5. **Anvaya**: written to `tools/translation/STYLE-anvaya.md`, a file per chapter:
    `data/texts/anvaya/<key>/<chapter id>.txt` for a work in the catalogue, otherwise
    `data/<text>/anvaya/<part>.txt`, with the text added to `scripts/anvaya-texts.mjs`.
    Check each part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit;
    for another language extend its sound classes first, and try them on verses with a
    word taken out.
-6. **Commentaries**: in the original, then in English to `STYLE-commentaries.md`. Notes on
-   doubtful places to `STYLE-notes.md`.
-7. **Register, credit, test**: `data/layers.json`, `attributions.html`, `CLAUDE.md` and
-   `AGENTS.md`, `README.md`, a suite in `tools/tests/`. Then the build, `--check`, the tests,
-   and a look at the pages on a wide screen and a phone.
+6. **Commentaries**: in the original (a verse's `gloss`, for `reader.mjs`, as in `upanisad.mjs`), then
+   in English to `STYLE-commentaries.md`. Notes on doubtful places to `STYLE-notes.md`.
+7. **Register, credit, test**: `data/layers.json`, `SOURCES.md`, `CLAUDE.md` and `README.md` (which say
+   how many books there are), and a check in `tools/tests/` for anything the book has that others have
+   not. Then the build, `--check`, the tests, and a look at its pages on a wide screen and a phone.
+   Make the fonts again if it brings new letters (`tools/fonts/README.md`).
 8. **Publish** as the root `CLAUDE.md` says, and tell Vimal what each layer has, and which
    is missing and why.
 
-Steps 4 to 6 are independent of one another once the numbering is fixed, and their parts
+Steps 3, 5 and 6 are independent of one another once the numbering is fixed, and their parts
 independent of each other: give them to several agents at once, each with the style guide and
 its own parts (`PROMPT-anvaya.txt` and `PROMPT-commentaries.txt` are the briefs). Read a
 sample of what comes back yourself: the checks find what is missing, not what is wrong.
 
-**A very large text** (the Mahābhārata, a whole Nikāya) will not be finished in one
-session. Say so at the start with the size of it, then go book by book with every layer done
-for each before the next. Publish finished books, mark the layer in `layers.json` with `part`
-and how far it has got, and carry on from there next time without being asked again.
+**A very large text** (the Mahābhārata) will not be finished in one session. Say so at the start with
+the size of it, then go book by book with every layer done for each before the next. Publish
+finished books, mark the layer in `layers.json` with `part` and how far it has got, and carry on from
+there next time without being asked again.

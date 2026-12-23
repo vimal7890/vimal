@@ -53,33 +53,15 @@ for him.
   foot links back. Dutch by default with an English switch; its styles and its
   own paper-and-ink tokens are inline in the page
 - `vamsha/` — Indic Library (Vaṃśa in these notes; Indology 101 until
-  21 December 2026, then Hindu Library until 22 December 2026), the texts and family trees of Hinduism, with the
-  Bhāgavata Purāṇa reader (`vamsha/bhagavata/`, generated: GRETIL's Sanskrit,
-  an English translation made for the site by Claude and labelled as such), the
-  Bhagavad Gītā reader (`vamsha/gita/`, generated: every verse with Besant's
-  and A. K. Aruna's translations and six Sanskrit commentaries under CC BY-NC-SA 4.0, so the site
-  stays non-commercial), the Harivaṃśa reader (`vamsha/harivamsha/`, generated:
-  118 chapters and 6,072 numbered verses from GRETIL's Poona critical edition,
-  with star passages, in Sanskrit in IAST and Devanagari and in M. N. Dutt's
-  English), the Rāmāyaṇa reader
-  (`vamsha/ramayana/`, generated:
-  all seven kāṇḍas, 606 sargas and 18,761 verses from GRETIL's critical
-  edition, in Sanskrit and transliteration, with M. N. Dutt's English), the Upaniṣads reader (`vamsha/upanisad/`, generated:
-  nine Upaniṣads from GRETIL with Śaṅkara's commentary and an English
-  translation made for the site by Claude), All Texts (`vamsha/texts/`,
-  generated: 81 other works from GRETIL in one shared reader, among them
-  sixteen Purāṇa texts, the law-books, the sūtras of the six schools, Tantras,
-  hymns, the court poems, the Arthaśāstra and the Kāma Sūtra; Sanskrit and
-  transliteration, forty-three works in English so far, the rest planned in
-  `vamsha/english-plan.md`), the Ṛgveda reader
-  (`vamsha/rigveda/`, generated: all 10,552 verses in Sanskrit with Vedic
-  accents and transliteration from GRETIL, and in Griffith's English), and the Kali Yuga Tracker (`vamsha/kali-yuga.html`). Its home page is a shelf of fourteen books which
-  open and are read page by page (the visual library, 22 December 2026; one switch in
-  `vamsha/scripts/book.mjs` turns it off). A site of its own, served at /vamsha/: it
-  has its own build (`node vamsha/scripts/build.mjs`, which reads
-  `vamsha/data/*.json`), styles, header and sitemap, and the root build does
-  not touch it (it only stamps pages in the root). Its My Work card opens it in
-  a new tab. See `vamsha/CLAUDE.md`
+  21 December 2026, then Hindu Library until the next day): the scriptures and
+  classics of Hinduism as 45 books on one bookcase, each opened and read page by
+  page, the Sanskrit on the left and the English on the right, with the family
+  trees and the Kali Yuga Tracker (`vamsha/kali-yuga.html`). A site of its own,
+  served at /vamsha/: it has its own build (`node vamsha/scripts/build.mjs`,
+  which reads `vamsha/data/`), styles, header and sitemap, and the root build
+  does not touch it (it only stamps pages in the root). Parts of it are under
+  CC BY-NC-SA 4.0, so the site stays non-commercial. Its My Work card opens it
+  in a new tab. Everything else about it is in `vamsha/CLAUDE.md`
 - `kali-yuga-timer.html` — only redirects old links to `vamsha/kali-yuga.html`
   (keeping `?lang=` and any fragment); `standalone` and `noindex` in `PAGES`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
@@ -115,9 +97,10 @@ for him.
 
 ## Adding a text to Vaṃśa
 
-When Vimal asks to add a text to the readers, he wants every layer of it (original script,
-transliteration, anvaya, English, commentaries and those in
-English) without having to list them. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
+When Vimal asks to add a text to the library, he wants every layer of it (original script,
+transliteration, anvaya, English, commentaries and those in English) without having to list
+them; and only a text with an English translation that may be used and that covers at least 95%
+of its verses directly comes in at all. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
 enforces it.
 
 ## Conventions
