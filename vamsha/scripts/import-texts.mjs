@@ -379,7 +379,11 @@ for (const w of works) {
         delete c.was;
         if (notes.length) c.notes = notes;
     }
-    for (const c of chapters) for (const v of c.verses) v.l = right(`texts/${w.key}`, c.id, v.id, v.l);
+    for (const c of chapters) for (const v of c.verses) { // the speaker's line has slips, too
+        const l = right(`texts/${w.key}`, c.id, v.id, [...(v.sp ? [v.sp] : []), ...v.l]);
+        if (v.sp) v.sp = l.shift();
+        v.l = l;
+    }
     if (left(`texts/${w.key}`).length) { console.error(`${w.key}: data/slips.json has verses that are not in the file: ${left(`texts/${w.key}`).join("; ")}`); failed = true; continue; }
     const verses = chapters.reduce((a, c) => a + c.verses.length, 0);
     if (w.count && (w.count[0] !== chapters.length || w.count[1] !== verses)) { console.error(`${w.key}: ${chapters.length} chapters and ${verses} verses, expected ${w.count.join(" and ")}`); failed = true; continue; }

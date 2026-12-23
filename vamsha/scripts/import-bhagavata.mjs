@@ -14,7 +14,12 @@
  *   - a verse split in two (5.17.17_1 and _2) is joined;
  *   - a half-line typed twice in a row is kept once;
  *   - a long ṝ lost from a noun like pitṛ, leaving a hyphen (pit-n, n-ṇāṃ,
- *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back.
+ *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back;
+ *   - seven slips in the lines that say who speaks (SPEAKERS below) are put right.
+ *
+ * Six of the books have their words run together, as Devanagari does
+ * (manurāsīditi); divide.mjs sets them apart by the words of the anvaya, so
+ * that the transliteration reads alike in all twelve. No letter changes.
  *
  * Otherwise the numbers are GRETIL's: where it skips a number, so does the
  * reader, and where it gives two verses one number, both are kept, the second
@@ -25,6 +30,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAnvaya } from "./anvaya.mjs";
+import { divide } from "./divide.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR"); process.exit(1); }
@@ -60,6 +67,10 @@ const clean = (s) => s
     .replace(/\s+/g, " ")
     .trim();
 
+const RUN_ON = [1, 2, 6, 7, 8, 9]; // the books whose words are run together
+const SPEAKERS = [["śṛī-", "śrī-"], ["śrī-bhagavan uvāca", "śrī-bhagavān uvāca"], ["śrī-gopa ūcuḥ", "śrī-gopā ūcuḥ"], [/^śrī (?=\S)/, "śrī-"], [/-{2,}$/, "—"]];
+const whose = (s) => SPEAKERS.reduce((x, [a, b]) => x.replace(a, b), clean(s));
+
 const books = CHAPTERS.map((n, i) => ({ n: i + 1, chapters: [] }));
 let speaker = "", lines = [], chapter = null, mended = 0, nextIsSpeaker = false;
 const log = [];
@@ -67,10 +78,10 @@ const log = [];
 for (const raw of plain.split("\n")) {
     const line = raw.trim();
     if (!line) continue;
-    if (nextIsSpeaker) { speaker = clean(line); nextIsSpeaker = false; continue; }
+    if (nextIsSpeaker) { speaker = whose(line); nextIsSpeaker = false; continue; }
     if (BARE_SPEAKER.test(line)) { nextIsSpeaker = true; continue; }
     let m = SPEAKER.exec(line);
-    if (m) { speaker = clean(m[4]); continue; }
+    if (m) { speaker = whose(m[4]); continue; }
     m = TAG.exec(line);
     if (!m) { lines.push(clean(line)); continue; }
     const head = clean(line.slice(0, m.index));
@@ -147,6 +158,11 @@ for (const book of books) {
         const missing = [];
         for (let n = 1; n <= top; n++) if (!seen.has(String(n))) missing.push(n);
         if (missing.length) ch.notes.push(`GRETIL's text has no verse numbered ${missing.join(", ")} here.`);
+        const file = path.join(out, "anvaya", `${book.n}.${ch.n}.txt`), words = RUN_ON.includes(book.n) && fs.existsSync(file) ? parseAnvaya(fs.readFileSync(file, "utf8")) : {};
+        for (const vs of ch.verses) if (words[vs.id]) {
+            vs.l = vs.l.map((l) => divide(l, words[vs.id]));
+            if (vs.sp) vs.sp = divide(vs.sp, words[vs.id]);
+        }
         verses += ch.verses.length;
         delete ch.s; delete ch.c;
         if (!ch.notes.length) delete ch.notes;

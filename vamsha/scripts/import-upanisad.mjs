@@ -27,6 +27,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAnvaya } from "./anvaya.mjs";
+import { divide } from "./divide.mjs";
 import { mend, unused } from "./mend.mjs";
 
 const src = process.argv[2];
@@ -328,6 +330,11 @@ for (const u of UPANISADS) {
     for (const p of parts) { if (p.intro) p.intro = right(p.intro); for (const v of p.verses) { v.l = right(v.l); if (v.bh) v.bh = right(v.bh); if (v.bh && !v.bh.length) delete v.bh; } }
     const idle = unused(`upanisad/${u.key}`);
     if (idle.length) throw new Error(`scripts/mend.mjs has slips that are no longer in the file: ${idle.join("; ")}`);
+    // the Taittirīya's file runs its words together, and the others a few: the anvaya's words set them apart
+    for (const p of parts) {
+        const file = path.join(out, "anvaya", `${u.key}-${p.n}.txt`), words = fs.existsSync(file) ? parseAnvaya(fs.readFileSync(file, "utf8")) : {};
+        for (const v of p.verses) if (words[v.id]) v.l = v.l.map((l) => divide(l, words[v.id]));
+    }
     const data = { _about: "Made by scripts/import-upanisad.mjs from GRETIL; see the comment at its top.", key: u.key, source: u.file.replace(/\.xml$/, ""), parts };
     fs.writeFileSync(path.join(out, `${u.key}.json`), JSON.stringify(data, null, 1) + "\n");
     const n = parts.reduce((a, p) => a + p.verses.length, 0);

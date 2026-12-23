@@ -435,6 +435,7 @@ for (const chapter of chapters) {
         if (item.type === "verse") {
             const lines = item.parts.filter((part) => part.type === "line"); // its slips of typing (data/slips.json)
             right("harivamsha", chapter.chapter, item.id, lines.map((part) => part.text)).forEach((text, i) => { lines[i].text = text; });
+            for (const part of item.parts) if (part.type !== "star") part.text = part.text.replace(/vaiśa(?:mpāyan|ṃpāyaṇ)(?=a)/g, "vaiśaṃpāyan"); // eight times spelt another way
             for (const part of item.parts) if (part.type === "star") {
                 delete part.key;
                 delete part.lineNumbers;

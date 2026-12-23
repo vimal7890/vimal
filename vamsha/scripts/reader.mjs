@@ -36,6 +36,7 @@
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { BOOKS } from "./book.mjs";
+import { speaks } from "./divide.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
 
 /* ---- words and numbers ------------------------------------------------------------------ */
@@ -135,12 +136,12 @@ export function scripts({ l, n, iast }) {
     const put = (lines, to, one, end) => lines.map((x, i) => to(x.replace(END, "")) + (i === last ? end : !marked || END.test(l[i]) ? one : ""));
     return {
         sa: put(l, isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
-        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : marks, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’")),
+        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : marks, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’").replace(/ṁ/g, "ṃ")),
     };
 }
 
 const speaker = (sp) => `<p class="speaker" lang="sa" data-show="sa">${esc(isNagari(sp) ? sp : nagari(sp))}</p>
-<p class="speaker" lang="sa-Latn" data-show="iast">${esc(isNagari(sp) ? toIAST(sp) : sp)}</p>\n`;
+<p class="speaker" lang="sa-Latn" data-show="iast">${esc(speaks(isNagari(sp) ? toIAST(sp) : sp))}</p>\n`;
 
 /** A verse's words in prose order, each with its meaning. */
 export const anvaya = (words) => `<p class="anvaya" data-show="anvaya">${words.map(([w, m]) => `<i lang="sa-Latn">${esc(w.replace(/'/g, "’"))}</i> ${esc(curly(m))}`).join("; ")}.</p>`;

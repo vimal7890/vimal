@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import { loadAnvaya } from "./anvaya.mjs";
 import { gitaLines } from "./anvaya-texts.mjs";
+import { speaks } from "./divide.mjs";
 import { gitaNotes, mended, noteHtml } from "./notes.mjs";
 import { GRETIL, LICENCE } from "./credits.mjs";
 import { anvaya, chapterHead, curly, devNum, esc, LAYERS, nagari, page, pager, readerBar, scripts, short, titleOf } from "./reader.mjs";
@@ -154,7 +155,7 @@ ${chapterHead({ sa: `अध्यायः ${devNum(c)}, श्लोकः ${de
 ${v.sp ? `<p class="speaker">${esc(v.sp)}</p>\n` : ""}<p class="sloka">${t.sa.map(esc).join("<br>")}</p>
 </section>
 <section class="verse verse-iast" data-show="iast" lang="sa-Latn" aria-label="Transliteration">
-${v.sp ? `<p class="speaker">${esc(scripts({ l: [v.sp], n: "" }).iast[0].replace(/\s*\|+$/, ""))}</p>\n` : ""}<p class="iast">${t.iast.map(esc).join("<br>")}</p>
+${v.sp ? `<p class="speaker">${esc(speaks(scripts({ l: [v.sp], n: "" }).iast[0].replace(/\s*\|+$/, "")))}</p>\n` : ""}<p class="iast">${t.iast.map(esc).join("<br>")}</p>
 </section>
 <section class="verse verse-anvaya" data-show="anvaya" aria-label="Anvaya, word by word">
 ${anvaya(v.words)}
