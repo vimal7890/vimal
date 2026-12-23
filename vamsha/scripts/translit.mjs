@@ -25,19 +25,17 @@ const CONSONANTS = [
 const DIGITS = "०१२३४५६७८९";
 const VIRAMA = "्";
 
+const LETTER = new Map([...VOWELS.map(([r, s, m]) => [r, { t: "V", s, m }]), ...CONSONANTS.map(([r, s]) => [r, { t: "C", s }])]);
+
 /** Split IAST into tokens: {t: "C"|"V"|"X", s: devanagari, m: mātrā}. */
 function tokenize(text) {
     const s = text.normalize("NFC").toLowerCase().replace(/ṁ/g, "ṃ").replace(/[’‘]/g, "'");
     const out = [];
     let i = 0;
-    outer: while (i < s.length) {
-        if (s.startsWith("m̐", i)) { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; } // before m alone is read
-        for (const [r, ind, mat] of VOWELS) {
-            if (s.startsWith(r, i)) { out.push({ t: "V", s: ind, m: mat }); i += r.length; continue outer; }
-        }
-        for (const [r, d] of CONSONANTS) {
-            if (s.startsWith(r, i)) { out.push({ t: "C", s: d }); i += r.length; continue outer; }
-        }
+    while (i < s.length) {
+        if (s[i + 1] === "\u0310" && s[i] === "m") { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; } // m̐, before m alone is read
+        const two = LETTER.get(s.slice(i, i + 2)), known = two || LETTER.get(s[i]); // kh before k, ai before a
+        if (known) { out.push(known); i += two ? 2 : 1; continue; }
         const ch = s[i];
         if (ch === "ï" || ch === "ü") out.push(ch === "ï" ? { t: "V", s: "इ", m: "ि" } : { t: "V", s: "उ", m: "ु" }); // a hiatus: praüga is प्रउग
         else if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });

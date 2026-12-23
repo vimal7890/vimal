@@ -93,22 +93,33 @@ const near = (a, b) => { const A = CLASS[a], B = CLASS[b]; if (A && B) for (cons
 /* A change counts little at a word's edges, where sandhi works, and fully inside it. */
 const swap = (a, b, edge) => (a === b ? 0 : near(a, b) ? (edge ? 0.15 : 0.5) : VOWEL.has(a) && VOWEL.has(b) ? (edge ? 0.4 : 0.9) : 1);
 
-/** Where `w` fits best in `v`: {cost, from, to}. A sound another word stands on costs `fee` more. */
+/* The build looks for half a million words in their verses, so the sounds are numbered (`coded`) and the
+ * cost of every pair is worked out once. */
+const NUMBER = new Map(), EDGE = [], INSIDE = [], MOST = 128;
+function number(x) {
+    let n = NUMBER.get(x);
+    if (n !== undefined) return n;
+    NUMBER.set(x, n = NUMBER.size);
+    if (n >= MOST) throw new Error("anvaya.mjs: more different sounds than there is room for");
+    for (const [y, m] of NUMBER) for (const [table, edge] of [[EDGE, true], [INSIDE, false]]) { table[n * MOST + m] = swap(x, y, edge); table[m * MOST + n] = swap(y, x, edge); }
+    return n;
+}
+const coded = (list) => Uint8Array.from(list, number);
+let prev = new Float64Array(512), cur = new Float64Array(512), from = new Int32Array(512), f = new Int32Array(512);
+
+/** Where `w` fits best in `v` (both `coded`): {cost, from, to}. A sound another word stands on costs `fee` more. */
 function place(w, v, used, fee) {
     const n = w.length, m = v.length;
-    let prev = new Array(m + 1).fill(0), from = Array.from({ length: m + 1 }, (_, j) => j);
+    if (m >= prev.length) [prev, cur, from, f] = [new Float64Array(2 * m), new Float64Array(2 * m), new Int32Array(2 * m), new Int32Array(2 * m)];
+    for (let j = 0; j <= m; j++) { prev[j] = 0; from[j] = j; }
     for (let i = 1; i <= n; i++) {
-        const edge = i <= 1 || i >= n - 1;
-        const cur = [prev[0] + (edge ? 0.45 : 1)], f = [0];
+        const edge = i <= 1 || i >= n - 1, out = edge ? 0.45 : 1, table = edge ? EDGE : INSIDE, row = w[i - 1] * MOST;
+        cur[0] = prev[0] + out; f[0] = 0;
         for (let j = 1; j <= m; j++) {
-            const a = prev[j - 1] + swap(w[i - 1], v[j - 1], edge) + (used[j - 1] ? fee : 0);
-            const b = prev[j] + (edge ? 0.45 : 1);
-            const c = cur[j - 1] + 0.9;
-            const best = Math.min(a, b, c);
-            cur.push(best);
-            f.push(best === a ? from[j - 1] : best === b ? from[j] : f[j - 1]);
+            const a = prev[j - 1] + table[row + v[j - 1]] + (used[j - 1] ? fee : 0), b = prev[j] + out, c = cur[j - 1] + 0.9;
+            if (a <= b && a <= c) { cur[j] = a; f[j] = from[j - 1]; } else if (b <= c) { cur[j] = b; f[j] = from[j]; } else { cur[j] = c; f[j] = f[j - 1]; }
         }
-        prev = cur; from = f;
+        [prev, cur, from, f] = [cur, prev, f, from];
     }
     let to = 0;
     for (let j = 1; j <= m; j++) if (prev[j] < prev[to]) to = j;
@@ -146,8 +157,8 @@ export function problems(words, lines) {
 }
 
 function attempt(words, lines, join) {
-    const verse = sounds(lines.join(" "));
-    const pieces = words.flatMap(([w]) => w.replace(/\([^)]*\)/g, " ").split(/\s+/)).map((w) => [w, sounds(w), join && joined(w)]).filter(([, s]) => s.length);
+    const verse = sounds(lines.join(" ")), heard = coded(verse);
+    const pieces = words.flatMap(([w]) => w.replace(/\([^)]*\)/g, " ").split(/\s+/)).map((w) => { const run = join && joined(w); return [w, coded(sounds(w)), run && coded(run)]; }).filter(([, s]) => s.length);
     // The longest words first, since they can stand in one place only; then every word again
     // with the others in place, a shared sound costing more each time, until each has its own.
     // Long passages say the same thing over and over, and one round does not sort them out.
@@ -161,8 +172,8 @@ function attempt(words, lines, join) {
     for (const [round, fee] of [0.3, 0.3, 0.3, 0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8].entries()) {
         pieces.forEach(([, s, run], i) => {
             mark(at[i], -1);
-            let p = place(s, verse, used, fee);
-            const q = run && place(run, verse, used, fee);
+            let p = place(s, heard, used, fee);
+            const q = run && place(run, heard, used, fee);
             if (q && q.cost < p.cost) p = q;
             const full = p.cost;
             p.cost -= shared(p) * fee;
