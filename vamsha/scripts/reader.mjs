@@ -124,10 +124,29 @@ export const inRuns = (verses, passages, where) => englishRuns(verses.map((v) =>
 /* ---- a verse ------------------------------------------------------------------------------ */
 
 const END = /\s*(?:\|+|\/+|[।॥][।॥\s]*)\s*$/;
-/** The quotation marks of a Sanskrit line, made curly (its apostrophe is the avagraha). */
-const marks = (l) => l.replace(/(^|[\s([—-])"/g, "$1“").replace(/"/g, "”");
+/** The quotation marks of a Sanskrit passage, made curly: its lines or paragraphs, in a list, since a
+ *  quotation may end in another than it begins in. (A Sanskrit apostrophe is the avagraha.) The files
+ *  often set a mark close to the words on both sides, or a space on the wrong one; whether a
+ *  quotation is open then says which way the mark looks, and the space is put where it belongs. */
+export function quoted(list) {
+    const [first, ...rest] = list.join("\u2029").split("\"");
+    const before = (t) => /(?:^|[\s([—-])$/.test(t), after = (t) => /^(?:$|[\s,.;:?!|/।॥)\]])/.test(t);
+    const says = (t) => /^\s*(?:it[iy]|इत|\()/.test(t); // “…” iti, “…” (its source)
+    let out = first, open = false;
+    rest.forEach((next, i) => {
+        const apart = before(out), ends = after(next), said = says(next);
+        const shuts = i + 1 < rest.length && !before(next) && (after(rest[i + 1]) || says(rest[i + 1])); // the mark that comes next
+        const closes = apart && !ends ? open && (said || (/[|/।॥]\s*$/.test(out) && !shuts)) : open || said || (!apart && ends);
+        if (closes) {
+            const gap = /\s*$/.exec(out)[0].replace(/ /g, "");
+            out = `${out.trimEnd()}”${gap || (/^[\p{L}(]/u.test(next) ? " " : "")}${gap ? next.trimStart() : next}`;
+        } else out += `${apart ? "" : " "}“${next.replace(/^ +/, "")}`;
+        open = !closes;
+    });
+    return out.split("\u2029");
+}
 // the editors' brackets inside a word (labdh[v]ā) cannot be set in Devanagari
-export const nagari = (l) => toDevanagari(marks(l).replace(/\S*\[[^\]\s]*\]\S*/g, (t) => (/^\[[^\]]*\]$/.test(t) ? t : t.replace(/[[\]]/g, ""))));
+export const nagari = (l) => toDevanagari(l.replace(/\S*\[[^\]\s]*\]\S*/g, (t) => (/^\[[^\]]*\]$/.test(t) ? t : t.replace(/[[\]]/g, ""))));
 const isNagari = (l) => /[\u0900-\u097f]/.test(l);
 
 /** A verse's lines in both scripts. A daṇḍa ends each line and its number closes the last; where the
@@ -137,8 +156,8 @@ export function scripts({ l, n, iast }) {
     const no = String(n).replace(/ \((\d+)\)$/, ".$1"), close = /^[1-9][\d.]*$/.test(no) ? `\u00a0॥\u2060\u00a0${devNum(no)}\u00a0॥` : "\u00a0॥";
     const put = (lines, to, one, end) => lines.map((x, i) => to(x.replace(END, "")) + (i === last ? end : !marked || END.test(l[i]) ? one : ""));
     return {
-        sa: put(l, isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
-        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : marks, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’").replace(/ṁ/g, "ṃ")),
+        sa: put(quoted(l), isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
+        iast: put(quoted(iast || l), isNagari((iast || l)[0]) ? toIAST : (x) => x, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’").replace(/ṁ/g, "ṃ")),
     };
 }
 
@@ -155,7 +174,7 @@ function sanskrit(v) {
 }
 
 export const gloss = (paras, name = "") => `<div class="bv-bh comm" data-show="bh">
-${name ? `<p class="bh-h">${name}</p>\n` : ""}${paras.map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
+${name ? `<p class="bh-h">${name}</p>\n` : ""}${quoted(paras).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </div>`;
 
 /** A verse, a passage of several, or a heading. A work may give a verse's number somewhere else to
@@ -274,7 +293,7 @@ export function workPages(w, site) {
 <article class="reader-main" data-book="${esc(book.en)}" data-sa="${book.sa}"${single ? "" : ` data-ref="${esc(c.ref)}"`}>
 ${single ? front(file, c) : chapterHead({ sa, over, title: c.title, by: by(file, c) })}
 ${c.intro?.length ? `<section class="intro comm" data-show="bh" aria-label="Śaṅkara’s introduction">
-${c.intro.map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
+${quoted(c.intro).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </section>
 ` : ""}<div class="bverses">
 ${c.items.map((x) => item(x, w)).join("\n")}

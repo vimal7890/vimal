@@ -2,6 +2,7 @@
  "_about": "Slips of typing in GRETIL's files of the Sanskrit, put right for this site: letters doubled, dropped or changed places so that they make no word or break the sentence (kālalsya for kālasya), and in the Rāmāyaṇa a few words typed for others that look like them. Readings that could be the edition's own are left as they stand. By work, chapter and verse, as on the pages: [as in the file, as it should be]. scripts/slips.mjs puts them in when a text is imported, and stops the import if a word here does not stand exactly once in its verse.",
  "harivamsha": {
   "2": {
+   "v18": [["ūror'janayat", "ūror ajanayat"]],
    "v47": [["palścād", "paścād"], ["darmāya", "dharmāya"]]
   },
   "3": {
@@ -502,6 +503,7 @@
    "v16": [["saṃhṛiyate", "saṃhriyate"]]
   },
   "4.30": {
+   "v9": [["so' grajen", "so 'grajen"]],
    "v17": [["kalṣmaṇaḥ", "lakṣmaṇaḥ"]]
   },
   "4.34": {
@@ -1009,15 +1011,29 @@
   "2-2": {
    "v26": [["śītaambhaś", "śītāmbhaś"]]
   },
+  "3-14": {
+   "v11": [["yad'ilāya", "yad ailāya"]]
+  },
   "4-4": {
-   "v56": [["evamādiatulabalaparākramair", "evamādyatulabalaparākramair"]]
+   "v47": [["'py 'cyuta", "'py acyuta"]],
+   "v56": [["evamādiatulabalaparākramair", "evamādyatulabalaparākramair"], ["nibarhaṇair 'śeṣasyāsya", "nibarhaṇair aśeṣasyāsya"]]
+  },
+  "4-6": {
+   "v34": [["kenāpy'pahriyate", "kenāpy apahriyate"], ["upayāmīty v iti ākarṇya", "upayāmīty ākarṇya"], ["apahriyamāṇasyaśabdam ākarṇya'kāśe", "apahriyamāṇasya śabdam ākarṇyākāśe"]]
+  },
+  "4-8": {
+   "v7": [["vatso sāv 'bhavat", "vatso 'sāv abhavat"]]
   },
   "4-13": {
+   "v13": [["karṇākarṇy'kathayat", "karṇākarṇy akathayat"]],
    "v39": [["durbhikṣamarakānāvṛṣtyādikaṃ", "durbhikṣamarakānāvṛṣṭyādikaṃ"]],
    "v56": [["tvadsthaṃ", "tvatsthaṃ"]]
   },
   "4-14": {
    "v12": [["bhagavatāeva", "bhagavataiva"]]
+  },
+  "4-24": {
+   "v7": [["tasyāpy'nu", "tasyāpy anu"]]
   },
   "5-1": {
    "v10": [["asyāudarodbhavān", "asyā udarodbhavān"]]
@@ -1140,6 +1156,7 @@
    "v20": [["agradarśanamatyugraiḥ", "ugradarśanamatyugraiḥ"]]
   },
   "84": {
+   "v17": [["dāridrayaduḥkha", "dāridryaduḥkha"], ["sadār''dracittā", "sadā''rdracittā"]],
    "v28": [["ṛṣīruvāca", "ṛṣiruvāca"]]
   },
   "85": {
@@ -1517,7 +1534,8 @@
  },
  "texts/samkhya-sutra": {
   "1": {
-   "v36": [["śrutinyāyavirośrvacca", "śrutinyāyavirodhācca"]]
+   "v36": [["śrutinyāyavirośrvacca", "śrutinyāyavirodhācca"]],
+   "v68": [["pārampayai'pi", "pāramparye 'pi"]]
   },
   "3": {
    "v52": [["āvṛttisttatrāpyuttarottarayogāddheyaḥ", "āvṛttistatrāpyuttarottarayogāddheyaḥ"]]
@@ -2068,6 +2086,11 @@
   "6": {
    "v24": [["ākampayankusumitāḥ", "ākampayan kusumitāḥ"]],
    "v31": [["smitadaśanamayūkhānkundapuṣpaprabhābhiḥ", "smitadaśanamayūkhān kundapuṣpaprabhābhiḥ"]]
+  }
+ },
+ "texts/vaisheshika-sutra": {
+  "6-2": {
+   "v8": [["vār'thāntaratvād", "vā 'rthāntaratvād"]]
   }
  }
 }

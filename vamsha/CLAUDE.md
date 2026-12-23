@@ -115,7 +115,8 @@ mended is written down where the import finds it.
 - **Sanskrit** comes from GRETIL (the Gītā's verses from Besant's book) by `scripts/import-*.mjs SOURCE_DIR`,
   run by hand; the comment at the top of each says which files it wants and what it
   mends. The mends are in `data/slips.json` (slips of typing, a word at a time:
-  `slips.mjs`), `data/texts/fixes/<key>.json` (lines put right from a printed edition, and
+  `slips.mjs`), `data/slips-upanisad.json` (the same for Śaṅkara's commentary on the Upaniṣads),
+  `data/texts/fixes/<key>.json` (lines put right from a printed edition, and
   `apart`, words run together), `fix` in the catalogue (what must be mended before the verses can
   be told apart) and `mend.mjs` (the commentaries). An import stops if a mend no longer fits.
   Mend only what is plainly a slip; a reading that may be the edition's own stays.

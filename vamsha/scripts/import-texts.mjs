@@ -34,6 +34,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { avagraha } from "./mend.mjs";
 import { count, left, right } from "./slips.mjs";
 
 const [src, ...only] = process.argv.slice(2);
@@ -57,7 +58,7 @@ const mend = (s, w) => {
     s = s.replace(/\(\s*\d+\s*\)/g, "").replace(/\((?:RV|ṚV|ŚB|TS|AV)[^()]*\)/g, "").replace(/\(\?\)/g, "").replace(/[#\\_]/g, "").replace(/^\d+\.\d+\s+/, "").replace(/\s+\d+\.\d+$/, "");
     if (!w.pluti) s = s.replace(/([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'])\d+(?=[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'\s,.-]|$)/gi, "$1").replace(/(^|\s)\d+(?=[a-zāīū])/g, "$1");
     if (!w.numerals) s = s.replace(/^\s*\d+\s+/, "").replace(/[\s|/.]*\s\d+[.*)\]\s]*$/, "");
-    return s.replace(/([|/])\s*\d+[\d,\s]*\*?\)?$/, "$1").replace(/\s*\/[.ṭ]$/, "").toLowerCase();
+    return avagraha(s).replace(/([|/])\s*\d+[\d,\s]*\*?\)?$/, "$1").replace(/\s*\/[.ṭ]$/, "").toLowerCase();
 };
 const SPEAKER = /^(?:[^/|]{0,28}(?:[uo]vāca|uvācaḥ|[uū]cuḥ|ūcuś ca|ūcatuḥ|prāha)\s*[!:.|/-]*|\S{3,20}ḥ\s*-{2,})$/;
 /* What stands between verses and is not text: colophons, headings, the editors' marks. */

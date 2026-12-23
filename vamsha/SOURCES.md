@@ -10,7 +10,7 @@ off that day; they and what was known of their sources are in git at `10c3dcd18`
 What holds for all of them:
 
 - **Slips of typing in the Sanskrit** are put right where a word is plainly not a word, or not the word
-  that the sentence needs, and nothing else is touched: `data/slips.json` lists 943 of them by verse,
+  that the sentence needs, and nothing else is touched: `data/slips.json` lists 958 of them by verse,
   as the file has them and as they should be, for the Rāmāyaṇa, the Harivaṃśa and the works under
   All Texts; `data/gita/notes.json` 168 in the Gītā's commentaries and `data/bhagavata/notes.json` 327 in
   the Bhāgavata (`"kind": "slip"`). A doubtful word that may be the edition's own reading stays, and
@@ -176,7 +176,7 @@ GRETIL's numbering is kept, written as the Upaniṣads are usually cited (Kaṭh
 
 - **Taittirīya:** Śaṅkara's comment that begins 1.6 stands before its text in the file, and his comment on the end of 2.1 is numbered 2.1.5; both are shown with the passage they explain.
 
-The commentary is GRETIL's, shown in Devanagari as it stands, with its own numbering taken out. It is the one tradition ascribes to Śaṅkara; whether he wrote every part of it is not settled here.
+The commentary is GRETIL's, shown in Devanagari, with its own numbering taken out. The Bṛhadāraṇyaka's was typed from a poor copy, with letters taken for others that look like them in the script, and in several files one sign stands for both the avagraha and quotation marks. What the sentence settles is put right when the text is imported: 336 single places, listed in `data/slips-upanisad.json` as the file has them and as they should be (310 of them in the Bṛhadāraṇyaka), and the letters that file confuses throughout (`scripts/mend.mjs`: *ttk* for *kt*, *dv* for *ddh*). They were found by looking for sequences of letters that are rare in the rest of the library's Sanskrit, and each was read in its sentence; more are surely left. One stood in an Upaniṣad's own text: Īśa 8 has *yāthātathyato 'rthān*, where the file sets the avagraha after the *r*. It is the commentary tradition ascribes to Śaṅkara; whether he wrote every part of it is not settled here.
 
 ### The English translation
 

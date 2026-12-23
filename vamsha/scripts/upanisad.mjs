@@ -23,7 +23,8 @@ const UPANISADS = [
     { key: "aitareya", comm: true, chapter: ["chapter", "Adhyāya"], section: ["section", "Khaṇḍa"], file: "sa_aitareyopaniSad-comm", input: SANSKNET },
     { key: "chandogya", comm: true, chapter: ["chapter", "Prapāṭhaka"], section: ["section", "Khaṇḍa"], file: "sa_chAndogyopaniSad-comm", input: SANSKNET,
       mends: ["Five passages (3.15.5, 4.7.1, 4.7.2, 6.2.4 and 8.3.5) stand only in a second typing at the end of the file, and are taken from it."] },
-    { key: "brhadaranyaka", comm: true, chapter: ["chapter", "Adhyāya"], section: ["section", "Brāhmaṇa"], file: "sa_bRhadAraNyakopaniSadkANva-recension-comm", input: SANSKNET },
+    { key: "brhadaranyaka", comm: true, chapter: ["chapter", "Adhyāya"], section: ["section", "Brāhmaṇa"], file: "sa_bRhadAraNyakopaniSadkANva-recension-comm", input: SANSKNET,
+      mends: ["Some three hundred slips of typing in Śaṅkara’s commentary are put right, and more are surely left."] },
     { key: "svetasvatara", chapter: ["chapter", "Adhyāya"], file: "sa_zvetAzvataropaniSad", input: "S. H., proofread by John Manetta" },
 ];
 

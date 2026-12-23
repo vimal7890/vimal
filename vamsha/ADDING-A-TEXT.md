@@ -84,7 +84,7 @@ Use the tradition's own name under "Show", with "word by word" after it:
    among them. Whether the file marks who speaks is worth a look too.
    From elsewhere, or for a text that does not fit there: a `scripts/import-<text>.mjs` of its own that
    stops on a gap, a repeat or an unexpected count, with the data in `data/<text>/`. Slips of typing
-   go in `data/slips.json`.
+   go in `data/slips.json` (those of a commentary in `scripts/mend.mjs`).
 3. **The English** in `data/texts/en/<key>.json`, by verse,
    `{"chapters": {"<chapter id>": {"<verse id>": "text"}}}`, or, where the translator runs verses
    together, a chapter as `[{"v": ["<first id>", "<last id>"], "en": "text"}]`. Check it against the

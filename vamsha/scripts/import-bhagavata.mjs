@@ -32,6 +32,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnvaya } from "./anvaya.mjs";
 import { divide } from "./divide.mjs";
+import { avagraha } from "./mend.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR"); process.exit(1); }
@@ -59,7 +60,7 @@ const TAG = /\s*(?:\/\/|\/\d\/)\s*BhP_(\d\d)\.(\d\d)\.(\d\d\d)(?:_(\d))?\*?\s*\/
    \ at the end of a half) and the daṇḍas go, since the page sets its own. */
 /* pit-n -> pitṝn: GRETIL lost the ṝ of these ṛ-stems in places, leaving a hyphen before the ending. */
 const LOST_RR = /(?:(?<![a-zāīūṛḷṃḥṅñṭḍṇśṣ])n|pit|bhrāt|duhit|napt|svas)-(?=ṇā|ṃs|ḥ|[nr](?![a-zāīūṛḷṝṃḥṅñṭḍṇśṣ]))/g;
-const clean = (s) => s
+const clean = (s) => avagraha(s)
     .replace(/[$%#]/g, " ")
     .replace(/[&\\]\s*$/, "")
     .replace(/\s*\/+\s*$/, "")

@@ -9,7 +9,7 @@ import { gitaLines } from "./anvaya-texts.mjs";
 import { speaks } from "./divide.mjs";
 import { gitaNotes, mended, noteHtml } from "./notes.mjs";
 import { GRETIL, LICENCE } from "./credits.mjs";
-import { anvaya, chapterHead, curly, devNum, esc, LAYERS, nagari, page, pager, readerBar, scripts, short, titleOf } from "./reader.mjs";
+import { anvaya, chapterHead, curly, devNum, esc, LAYERS, nagari, page, pager, quoted, readerBar, scripts, short, titleOf } from "./reader.mjs";
 
 const file = (f) => new URL(`../data/gita/${f}`, import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(file(f), "utf8"));
@@ -113,7 +113,7 @@ function introductions() {
 export function gitaVerses(site) {
     const { besant, aruna, comm, chapters } = load(), pages = {}, notes = gitaNotes(), up = "../../attributions.html";
     const all = chapters.flatMap((ch) => ch.verses.map((v) => ({ ch, v, file: `gita/${ch.n}/${v.n}.html`, name: `${ch.n}.${v.n}` })));
-    const paras = (list) => list.map((p) => {
+    const paras = (list) => quoted(list).map((p) => {
         const lines = p.split("\n").map((l) => esc(nagari(l.trim()))).filter(Boolean);
         return `<p${lines.length > 1 ? ` class="q"` : ""}>${lines.join("<br>")}</p>`;
     }).join("\n");
