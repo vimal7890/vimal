@@ -39,6 +39,11 @@ for skipped lines, against the scan's own OCR). To mend a reading, look at the p
 image first, change the transcription or `corrections.json`, then run
 `assemble.mjs --write` and the build.
 
+## lost-lines.py
+
+Prints the lines of GRETIL's files that are nowhere in the data made from them. Run it after
+an import; its first lines say how.
+
 ## library/
 
 The bookcase on the home page, as a 3D scene, and what turns it into pictures. Its own

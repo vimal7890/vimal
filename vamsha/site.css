@@ -136,12 +136,12 @@ input[type='checkbox'] { width: 17px; height: 17px; accent-color: var(--rubric);
 .page > * + *, .family > * + * { margin-top: 12px; }
 
 h1 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.2; text-align: center; text-wrap: balance; }
-.page h2 { color: var(--rubric); font-size: 1.25rem; line-height: 1.3; }
+.page h2 { color: var(--rubric); font-size: 1.25rem; line-height: 1.3; text-align: center; }
 .page h3 { color: var(--rubric); font-size: 1.05rem; line-height: 1.4; }
 .page > h2, .page > section { margin-top: 34px; }
 .page section > h2 + * { margin-top: 8px; }
 .page > h3 { margin-top: 22px; }
-.lede { font-size: 1.08rem; text-align: center; text-wrap: pretty; }
+.lede { font-size: 1.08rem; text-align: center; text-wrap: balance; }
 
 /* where there is room, a sheet of paper on the table */
 @media (min-width: 760px) {
@@ -258,7 +258,6 @@ sup { font-size: 0.7em; line-height: 0; }
 
 .family { margin-top: 52px !important; scroll-margin-top: 12px; }
 .wide > .family { max-width: none; }
-.family h2 { font-size: 1.45rem; text-align: center; }
 .family .src { color: var(--muted); font-size: 0.9rem; }
 .family .scroll { max-width: none; overflow-x: auto; }
 
@@ -351,7 +350,7 @@ dl.facts dt { color: var(--rubric); }
 .search .close { top: 14px; right: 14px; }
 .found { margin-top: 10px; }
 .search-page:has(.found h2) .lede { display: none; }
-.found h2 { margin-top: 16px; padding-left: 8px; color: var(--rubric); font-size: 1rem; line-height: 1.4; }
+.found h2 { margin-top: 16px; padding-left: 8px; color: var(--rubric); font-size: 1rem; line-height: 1.4; text-align: start; }
 .found ul { list-style: none; }
 .found a { display: block; padding: 7px 8px 8px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .found a:hover, .found .on { background: var(--tint); color: inherit; }

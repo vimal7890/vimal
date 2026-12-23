@@ -79,6 +79,9 @@ Use the tradition's own name under "Show", with "word by word" after it:
 2. **Import the text.** From GRETIL: add the work to `data/texts/catalogue.json` (its `_about` and the
    comment at the top of `scripts/import-texts.mjs` explain the fields) and run that script for its
    key with `REPORT=file` to see what was left out; then read some of it against the source.
+   `python3 -I vamsha/tools/lost-lines.py SOURCE_DIR <key>` prints every line of the file that is
+   nowhere in the data: only headings, colophons and what the edition sets outside its text may be
+   among them. Whether the file marks who speaks is worth a look too.
    From elsewhere, or for a text that does not fit there: a `scripts/import-<text>.mjs` of its own that
    stops on a gap, a repeat or an unexpected count, with the data in `data/<text>/`. Slips of typing
    go in `data/slips.json`.

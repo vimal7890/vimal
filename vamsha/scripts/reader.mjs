@@ -2,7 +2,7 @@
  * credit looks and works the same in all of them. A reader's script (ramayana.mjs, texts.mjs …)
  * only says what its text is, as one or more works:
  *
- *   { at, key, layers, division, chapter, unit, credit, source, note, divisions }
+ *   { at, key, layers, division, chapter, unit, credit, source, note, hint, divisions }
  *
  *   at         the folder of its pages: "ramayana", "texts/yoga-sutra". Its names and the one line
  *              about it are those of the bookcase (BOOKS in book.mjs)
@@ -14,6 +14,7 @@
  *   credit     { sa, en }: whose each text is, in a few words
  *   source     the text's entry in attributions.html
  *   note       a sentence the title page needs, where the text is not whole
+ *   hint       what a reader should know of how the book works, said after the facts on its title page
  *   divisions  [{ n, title, sa, about, dir, chapters }]: one, without a title, for a text that is not
  *              divided. With `dir` ("1") a division has a page of its own, which lists its chapters;
  *              without, its chapters are listed under its name in the book's contents
