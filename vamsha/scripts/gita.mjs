@@ -122,7 +122,7 @@ export function gitaVerses(site) {
 ${body}
 </section>`;
     all.forEach(({ ch, v, file, name }, i) => {
-        const c = ch.n, b = besant[name], a = aruna[name], t = scripts({ ...v, n: name }), avail = new Set(["sa", "iast", "anvaya", "besant", "aruna"]), blocks = [], doubts = [];
+        const c = ch.n, b = besant[name], a = aruna[name], t = scripts({ ...v, n: name }), avail = new Set(["sa", "iast", "anvaya", "besant", "aruna"]), blocks = [];
         const footnotes = (s) => s.replace(/\[(\d+)\]/g, (m, n) => `<sup><a href="#n${n}" id="r${n}">${n}</a></sup>`);
         blocks.push(block("besant", BESANT.label, null, `${b.speaker ? `<p class="speaker">${sentence(b.speaker)}</p>\n` : ""}${b.text.split(/\n\n+/).map((p) => `<p>${footnotes(sentence(p))}</p>`).join("\n")}${b.notes.length ? `\n<ol class="notes">${b.notes.map((n, k) => `<li id="n${k + 1}">${sentence(n)}</li>`).join("")}</ol>` : ""}`));
         blocks.push(block("aruna", ARUNA.label, null, together(c, a) + arunaText(a)));
@@ -137,8 +137,8 @@ ${body}
             blocks.push(block(cm.key, `<span lang="sa">${cm.sa}</span>`, null, later || `${on}<div class="comm" lang="sa">\n${rec.deva ? list.map((p) => `<p>${esc(p)}</p>`).join("\n") : paras(list)}\n</div>`));
             if (!en) continue;
             avail.add(`${cm.key}-en`);
-            blocks.push(block(`${cm.key}-en`, cm.name, ["claude", "in English by Claude, an AI model"], later || `${on}<div class="comm comm-en">\n${en.map((p) => `<p>${sentence(p)}</p>`).join("\n")}\n</div>`));
-            if (!later && said.length) doubts.push(`<li id="notes-${cm.key}">${esc(cm.name)}: ${said.map((n) => noteHtml(n, esc)).join(" ")}</li>`);
+            const doubts = said.length ? `\n<p class="tnote" id="notes-${cm.key}">On the text: ${said.map((n) => noteHtml(n, esc)).join(" ")}</p>` : "";
+            blocks.push(block(`${cm.key}-en`, cm.name, ["claude", "in English by Claude, an AI model"], later || `${on}<div class="comm comm-en">\n${en.map((p) => `<p>${sentence(p)}</p>`).join("\n")}\n</div>${doubts}`));
         }
         pages[file] = page(site, file, {
             title: `${NAME} ${name}`,
@@ -164,13 +164,7 @@ ${anvaya(v.words)}
 </section>
 ${blocks.join("\n")}
 </div>
-${doubts.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
-<h2 id="h-notes">Notes on the text</h2>
-<ul>
-${doubts.join("\n")}
-</ul>
-</section>
-` : ""}${pager(file, all[i - 1], all[i + 1])}</article>
+${pager(file, all[i - 1], all[i + 1])}</article>
 </main>`,
         });
     });

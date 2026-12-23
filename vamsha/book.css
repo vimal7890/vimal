@@ -180,7 +180,7 @@ html:has(.case) { background: #1c0d05; }
 .ring { outline: 2px solid var(--rubric); outline-offset: -2px; border-radius: 2px; }
 
 /* a verse is not cut in two, but a long passage may be, between one verse and the next */
-.flow .bv:not(.long) :is(.sloka, .iast), .flow .bv:not(.long) .bv-sa, .bv-part { break-inside: avoid; }
+.flow .bv:not(.long) :is(.sloka, .iast), .flow .bv:not(.long, .runs) .bv-sa, .bv-part { break-inside: avoid; }
 .flow .bv-n, .flow .text h2, .flow .speaker { break-after: avoid; }
 .flow .long :is(.sloka, .iast) { orphans: 3; widows: 3; }
 

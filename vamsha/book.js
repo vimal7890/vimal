@@ -17,7 +17,7 @@
     const make = (cls, tag = 'div') => { const el = document.createElement(tag); el.className = cls; return el; };
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), two = matchMedia('(min-width: 760px)');
     const GAP = 40;       // between two columns of a flow
-    const PIECE = 24000;  // letters of a long chapter that are set at a time
+    const PIECE = [24000, 6000]; // letters of a long chapter that are set at a time, on one page and on two
     const main = $('main'), article = $('.reader-main'), menu = $('.jump select');
     const before = $('head link[rel="prev"]') || $('.pager a[rel="prev"]'), after = $('head link[rel="next"]') || $('.pager a[rel="next"]');
 
@@ -94,7 +94,7 @@
         clearTimeout(later);
         for (const r of rows) {
             for (const m of [...(r.moved || [])].reverse()) m.home.insertBefore(m.el, m.next);
-            for (const el of [r.node, r.twin]) if (el) el.style.minHeight = '';
+            for (const el of [r.node, r.twin]) if (el) { el.style.minHeight = el.style.breakBefore = ''; el.classList.remove('runs'); }
         }
         if (front) {
             front.title.append(...front.words);
@@ -121,7 +121,7 @@
         let length = 0;
         for (const r of rows) {
             const last = all[all.length - 1], heading = last.length && !last[last.length - 1].node.matches('.bv');
-            if (length > PIECE && !heading) { all.push([]); length = 0; }
+            if (length > PIECE[+two.matches] && !heading) { all.push([]); length = 0; }
             all[all.length - 1].push(r);
             length += r.alone && !bh ? 0 : r.node.textContent.length - (r.gloss && !bh ? r.gloss.textContent.length : 0);
         }
@@ -131,6 +131,7 @@
     // sets the next piece, and says how many pages each of its openings has
     function next() {
         const from = Math.max(0, openings.length - (open ? 1 : 0)), piece = waiting.shift();
+        if (open) for (const f of [open.l, open.r]) f.hidden = false; // it is filled further, and what is hidden has no size
         const opens = front && !openings.length ? title() : [];
         if (!two.matches) single(piece, opens);
         else if (kind === 'gloss') glossed(piece[0]);
@@ -138,6 +139,7 @@
         else facing(piece);
         if (!waiting.length) close();
         for (const o of openings.slice(from)) {
+            o.cols = null;
             o.n = o.f ? Math.ceil(columns(o.f) / (o.run ? 2 : 1)) : Math.max(columns(o.l), columns(o.r));
             if (o.run && !o.r) twice(o);
             [o.f, o.l, o.r].forEach(hide);
@@ -157,7 +159,8 @@
     }
 
     function layout() {
-        const keep = spot;
+        const keep = spot, from = at;
+        let past = keep && show(keep, true) ? from - at : 0; // pages into a long passage
         undo();
         waiting = pieces();
         const win = two.matches ? winL : winR, pad = parseFloat(getComputedStyle(win).paddingLeft);
@@ -167,7 +170,11 @@
         stage.style.setProperty('--ch', ch + 'px');
         size = innerWidth + 'x' + innerHeight;
         next();
-        if (!keep || !show(keep, true)) at = Math.min(at, total() - 1);
+        if (!keep || !show(keep, true)) at = Math.min(from, total() - 1);
+        else for (; past > 0 && at < total() - 1; past--, at++) {
+            const { o, page } = place(at + 1);
+            if (!verses(o, page).some((r) => r.node.contains(keep))) break;
+        }
         paint();
         if (waiting.length) later = setTimeout(rest, 60);
     }
@@ -336,9 +343,21 @@
         if (r.head) open.head = true;
         open.l.append(r.node);
         open.r.append(r.twin);
-        if (r.h > room) { level(); return; } // it runs on
+        if (r.h > room) { runs(r); level(); return; }
         r.node.style.minHeight = r.twin.style.minHeight = r.h + 'px';
         used += r.h;
+    }
+
+    // a verse that runs on to another page begins on the same one as its English
+    function runs(r) {
+        r.node.classList.add('runs');
+        const sides = [[r.node, open.l], [r.twin, open.r]].map(([el, f]) => {
+            const home = f.getBoundingClientRect().left, col = (x) => Math.round((x.getClientRects()[0].left - home) / (cw + GAP));
+            const text = $$('p:not(.bv-n), h1, li', el).find(shown);
+            return { el, from: shown(el) ? col(el) : 0, text: text ? col(text) : 0 };
+        });
+        const col = Math.max(...sides.map((s) => s.text));
+        for (const s of sides) if (s.from < col) s.el.style.breakBefore = 'column';
     }
 
     // after a verse that ran on to another page, the shorter of its two sides is filled out, so
@@ -763,5 +782,5 @@
     addEventListener('pageshow', (event) => { if (event.persisted) delete root.dataset.turn; });
     // the letters themselves, once they have loaded, move the lines
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(layout);
-    window.book = { show, through };
+    window.book = { show, through: () => { through(); paint(); } }; // for the tests
 })();
