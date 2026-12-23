@@ -252,7 +252,7 @@ export function workPages(w, site) {
         return credits(`Sanskrit: <a href="${to}">${esc(sa)}</a>`, `English: <a href="${to}">${esc(en)}</a>`);
     };
     const facts = `${[divided && w.division ? count(w.divisions.length, w.division[0]) : "", single ? "" : count(all.filter(({ c }) => !c.extra).length, w.chapter[0]), count(sum(all, ({ c }) => versesOf(c)), unit)].filter(Boolean).join(", ")}.${w.note ? ` ${esc(w.note)}` : ""}`;
-    const front = (file, c) => titlePage({ sa: book.sa, en: book.en, about: book.about, facts, by: by(file, c) });
+    const front = (file, c) => titlePage({ sa: book.sa, en: book.en, about: book.about, facts: w.hint ? `${facts}<br>${w.hint}` : facts, by: by(file, c) });
     const partFile = (d) => `${w.at}/${d.dir}/index.html`;
 
     /* ---- the chapters ---- */

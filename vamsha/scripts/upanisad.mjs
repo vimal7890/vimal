@@ -18,6 +18,7 @@ const UPANISADS = [
     { key: "prasna", comm: true, chapter: ["question", "Praśna"], file: "sa_praznopaniSad-comm", input: SANSKNET },
     { key: "mandukya", comm: true, file: "sa_mANDUkyopaniSad-comm", input: SANSKNET },
     { key: "taittiriya", comm: true, chapter: ["chapter", "Vallī"], section: ["section", "Anuvāka"], edition: "the Motilal Banarsidass edition of 1964", file: "sa_taittirIyopaniSad-zaMkarabhASya", input: "Ivan Andrijanić",
+      mends: ["The file runs its words together, as Devanagari does; in the transliteration they are set apart here by the anvaya."],
       names: ["शिक्षावल्ली", "ब्रह्मानन्दवल्ली", "भृगुवल्ली"] },
     { key: "aitareya", comm: true, chapter: ["chapter", "Adhyāya"], section: ["section", "Khaṇḍa"], file: "sa_aitareyopaniSad-comm", input: SANSKNET },
     { key: "chandogya", comm: true, chapter: ["chapter", "Prapāṭhaka"], section: ["section", "Khaṇḍa"], file: "sa_chAndogyopaniSad-comm", input: SANSKNET,

@@ -15,7 +15,8 @@
  *     1.28–29 are one passage;
  *   - he divides Sanskrit words with hyphens ("Dhṛta-rāṣṭra", "kṣetra-jña"): a name or a
  *     single word is written whole, as everywhere here, and only karma-yoga and the like
- *     keep theirs. "Draupatī" and "Iśvara" are misprints, put right.
+ *     keep theirs. "Draupatī" and "Iśvara" are misprints, put right;
+ *   - his dashes ( – ) are set as everywhere here (—).
  * Sanskrit words he sets in italics are kept so, as <i>…</i>. */
 import fs from "node:fs";
 import path from "node:path";
@@ -42,7 +43,7 @@ const whole = (t) => t.replace(/<i>\[/g, "[<i>").replace(/<i>([^<]*)<\/i>/g, (m,
 function paragraphs(h) {
     const kept = h.replace(/<span class="Sm Gray">BhG-T\.[\d.–]+<\/span>/g, "")
         .replace(/<br>|<\/?p>/g, "\n").replace(/<i class="MLg(?: Gray)?">/g, "[[").replace(/<\/i>/g, "]]");
-    return refs(strip(kept)).split("\n").map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean)
+    return refs(strip(kept)).split("\n").map((p) => p.replace(/\s+/g, " ").trim().replace(/ – ?(?!$)/g, "—").replace(/\(– /g, "(").replace(/ –$/, "—")).filter(Boolean)
         .map((p) => whole(p.replace(/\[\[/g, "<i>").replace(/\]\]/g, "</i>")));
 }
 

@@ -19,7 +19,7 @@ export function bhagavata() {
         credit: { sa: "GRETIL’s text; anvaya by Claude, an AI model", en: "Claude, an AI model; not checked by a scholar" },
         from: {
             file: "sa_bhAgavatapurANa", input: "Ulrich Stiehl", english: { own: true },
-            mends: ["Verses given a wrong chapter number, or split in two, are put right; half-lines typed twice are given once; a long ṝ that had dropped out of 17 words is put back; and 327 slips of typing are corrected."],
+            mends: ["Verses given a wrong chapter number, or split in two, are put right; half-lines typed twice are given once; a long ṝ that had dropped out of 17 words is put back; and 327 slips of typing are corrected.", "Books 1, 2 and 6 to 9 run their words together in the file, as Devanagari does; in the transliteration they are set apart here by the anvaya."],
         },
         divisions: BOOKS_SA.map((sa, i) => {
             const b = i + 1, file = `${String(b).padStart(2, "0")}.json`, en = read(`en-${file}`).chapters;
