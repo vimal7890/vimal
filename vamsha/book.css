@@ -123,7 +123,7 @@ html:has(.case) { background: #1c0d05; }
 /* two pages in their boards, bound in leather. A page is never wider than is comfortable to read,
    nor squatter or taller than a page */
 .boards {
-    --w: min(100vw - 2 * var(--side), 1300px, (var(--stage) - 26px) * 1.72);
+    --w: min(100vw - 2 * var(--side), 1300px, (var(--stage) - 26px) * var(--broad, 1.72));
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -205,12 +205,12 @@ html:has(.case) { background: #1c0d05; }
 .bare > .text { max-width: 30em; margin: 0 auto; }
 
 /* a title, and the picture that a book opens on: beside it, or over it where there is one page.
-   The picture (--r wide to 1 high) is as large as the page has room for; --under is what stands
-   beneath it */
-.title-page { display: flex; flex-direction: column; align-items: center; justify-content: center; height: var(--ch); break-after: column; text-align: center; --under: 70px; }
+   The picture (--r wide to 1 high) is as large as the page has room for; --under is the height of
+   the words beneath it (book.js) */
+.title-page { display: flex; flex-direction: column; align-items: center; justify-content: safe center; height: var(--ch); break-after: column; text-align: center; }
 .title-page .title { max-width: 30em; }
 .frontis { width: 100%; margin: 0; text-align: center; }
-.frontis img { width: min(100% - 14px, (var(--ch) - var(--under)) * var(--r)); height: auto; vertical-align: top; box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
+.frontis img { width: min(100% - 14px, (var(--ch) - var(--under, 100px)) * var(--r)); height: auto; margin-top: 6px; vertical-align: top; box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
 .frontis figcaption { max-width: 36em; margin: 16px auto 0; color: var(--muted); font-size: 0.82rem; line-height: 1.4; text-wrap: balance; }
 
 .contents .toc-h, .contents .toc-part { margin: 0; padding: 2px 0 10px; font-size: 1.2rem; text-align: center; break-after: avoid; }
@@ -254,12 +254,39 @@ html:has(.case) { background: #1c0d05; }
     .flow .verse { text-align: center; }
     .flow .text { margin-top: 14px; }
     .flow .ch-head { padding-bottom: 14px; }
-    .title-page { --under: 150px; }
     .title-page .title { margin-top: 18px; }
     .flow.single > .title { padding: 6px 0 22px; }
 }
 
-/* a small phone on its side */
+/* the smallest phones: the way back up still fits */
+@media (max-width: 379.98px) {
+    .book .brand { padding: 0 4px 0 2px; font-size: 1rem; }
+    .book .brand::after { margin: 0 0 0 7px !important; }
+    .book .crumbs a { padding: 0 4px; }
+    .book .crumbs { font-size: 0.88rem; }
+}
+
+/* a tablet held upright: narrow pages */
+@media (min-width: 760px) and (max-width: 1000px) {
+    .flow .sloka { font-size: 1.08rem; }
+    .flow .iast { font-size: 0.92rem; }
+    .flow .bv { padding-left: 30px; }
+}
+
+/* a phone on its side: two pages broader than they are high, and everything a little smaller */
+@media (max-height: 520px) {
+    .book { --side: 34px; --broad: 2.7; }
+    .book .pg { padding-block: 6px 6px; }
+    .rh, .fo { margin-bottom: 4px; font-size: 0.8rem; }
+    .flow { font-size: 0.94rem; }
+    .flow .sloka { font-size: 1.05rem; }
+    .flow .iast { font-size: 0.9rem; }
+    .title-page h1 { padding-bottom: 36px; background-size: 38px 24px; font-size: 1.45rem; }
+    .title-page .title-sa { font-size: 1.3rem; }
+    .title-page .lede, .title-page .facts, .title-page .by-sa { margin-top: 6px; font-size: 0.92rem; }
+    .title-page .by { font-size: 0.8rem; }
+    .frontis figcaption { margin-top: 10px; font-size: 0.76rem; }
+}
 @media (max-width: 759.98px) and (max-height: 440px) {
-    .title-page { --under: 30px; display: grid; grid-template-columns: 1fr 1fr; }
+    .title-page { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 }

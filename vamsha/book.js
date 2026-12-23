@@ -178,14 +178,27 @@
     function title() {
         const { picture, title: whole, words } = front, page = (...parts) => { const el = copy(make('title-page')); el.append(...parts); return el; };
         if (!picture) return [two.matches ? page(whole) : whole];
+        // the picture has the height that the words under it leave
+        const fit = (p) => {
+            const img = $('img', p);
+            img.style.display = 'none';
+            p.style.height = 'auto';
+            const under = p.getBoundingClientRect().height;
+            img.style.display = p.style.height = '';
+            p.style.setProperty('--under', Math.ceil(under) + 14 + 'px');
+        };
         if (two.matches) {
-            openings.push({ l: flow(winL, [page(picture)]), r: flow(winR, [page(whole)]), head: true });
+            const left = page(picture);
+            openings.push({ l: flow(winL, [left]), r: flow(winR, [page(whole)]), head: true });
+            fit(left);
             return [];
         }
         const names = copy(make('title')), more = copy(make('title')), name = (el) => el.matches('.title-sa, .over, h1');
         names.append(...words.filter(name));
         more.append(...words.filter((el) => !name(el)));
-        openings.push({ f: flow(winR, [page(picture, names)]), head: true });
+        const all = page(picture, names);
+        openings.push({ f: flow(winR, [all]), head: true });
+        fit(all);
         return [more];
     }
 
@@ -502,7 +515,8 @@
 
     const idOf = (node) => node.id || ($('.bv-part', node) || node).id;
     const nagari = (s) => s.replace(/\d/g, (d) => String.fromCharCode(0x966 + +d));
-    let lit = null, link = '';
+    let lit = null, link = '', begun = false;
+    let named = ''; // the verse in the address, once it has been turned to
 
     function paint() {
         let { o, page } = place(at);
@@ -514,9 +528,10 @@
         if (o.r) set(o.r, o.run ? page * 2 + 1 : page);
 
         const list = verses(o, page), marked = list.find((r) => $('.here', r.node) || r.node.matches('.here'));
-        spot = marked ? marked.node : list.length ? (list.find((r) => !o.cols || o.cols.get(r)[0] >= (o.run ? 2 * page : page)) || list[0]).node : at ? first(o, page) : null;
+        const verse = marked || list.find((r) => !o.cols || o.cols.get(r)[0] >= (o.run ? 2 * page : page)) || list[0];
+        spot = marked ? marked.node : !at ? null : verse ? verse.node : first(o, page);
         heads(o, page, list);
-        tally(list);
+        tally(verse);
         remember(marked);
         if (at >= total() - 2) ahead(after);
         if (!at) ahead(before);
@@ -542,22 +557,24 @@
     }
 
     // how far through, once it is known how many pages there are; and the menu goes along
-    function tally(list) {
+    function tally(verse) {
         const n = total(), whole = !waiting.length;
         count.textContent = whole ? `${at + 1} / ${n}` : at + 1;
         stage.style.setProperty('--read', whole && n > 1 ? at / (n - 1) : whole ? 0.5 : 0);
         $('.turn.prev', stage).disabled = !at && !before;
         $('.turn.next', stage).disabled = whole && at === n - 1 && !after;
-        if (menu && list.length && spot && document.activeElement !== menu) menu.value = '#' + idOf($('.here', spot) || spot);
+        if (menu && verse && document.activeElement !== menu) menu.value = '#' + idOf($('.here', verse.node) || verse.node);
     }
 
     // the verse at the head of the page is kept for a refresh, or for coming back; the address
     // names a verse only while it is on the page
     function remember(marked) {
-        const id = spot && kind === 'verses' ? idOf(spot) : '', address = location.hash && !marked && article ? location.pathname + location.search : '';
-        if (id === link && !address) return;
+        if (!begun) return;
+        const verses = kind === 'verses', id = spot && verses ? idOf(spot) : '', gone = verses && !marked && named && location.hash === named;
+        if (id === link && !gone) return;
         link = id;
-        try { history.replaceState({ spot: id }, '', address || undefined); } catch (e) { /* too many turns at once */ }
+        if (gone) { named = ''; for (const el of $$('.here', main)) el.classList.remove('here'); }
+        try { history.replaceState({ spot: id }, '', gone ? location.pathname + location.search : undefined); } catch (e) { /* too many turns at once */ }
     }
 
     const asked = {};
@@ -694,7 +711,7 @@
             win.addEventListener('scroll', () => {
                 const by = Math.round(win.scrollLeft / (cw + GAP));
                 win.scrollLeft = 0;
-                if (!by) return;
+                if (!by || location.hash && location.hash !== named) return; // (goTo comes next)
                 at = Math.max(0, Math.min(total() - 1, at + (place(at).o.run ? Math.floor((by + (win === winR ? 1 : 0)) / 2) : by)));
                 paint();
             });
@@ -717,6 +734,7 @@
     // the verse named in the address, marked on both pages
     function goTo(move) {
         for (const el of $$('.here', main)) el.classList.remove('here');
+        named = location.hash;
         const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!el || !main.contains(el)) return;
         through(el);
@@ -729,11 +747,13 @@
 
     furnish();
     read();
-    layout();
     const kept = history.state && history.state.spot && document.getElementById(history.state.spot);
-    if (root.dataset.turn === 'prev' && !location.hash) { through(); at = total() - 1; paint(); }
-    else if (location.hash) goTo(false);
-    else if (kept && show(kept, true)) paint();
+    layout();
+    begun = true;
+    if (location.hash) goTo(false);
+    else if (root.dataset.turn === 'prev') { through(); at = total() - 1; }
+    else if (kept) show(kept, true);
+    paint();
     listen();
     root.classList.add('set');
     // turned to from another chapter, whose last page comes with it

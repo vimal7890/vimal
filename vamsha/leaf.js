@@ -65,7 +65,7 @@
             var kind = el.tagName + '.' + el.className;
             if (!grounds.has(kind)) {
                 var s = getComputedStyle(el), bare = /^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor) && s.backgroundImage === 'none' && s.boxShadow === 'none' && (s.borderStyle === 'none' || !parseFloat(s.borderTopWidth) && !parseFloat(s.borderRightWidth) && !parseFloat(s.borderBottomWidth) && !parseFloat(s.borderLeftWidth));
-                grounds.set(kind, bare ? '' : 'background:' + s.backgroundColor + ' ' + s.backgroundImage.replace(/"/g, "'") + ' ' + s.backgroundPosition + '/' + s.backgroundSize + ' ' + s.backgroundRepeat + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
+                grounds.set(kind, bare ? '' : 'background:' + s.backgroundColor + ' ' + s.backgroundImage + ' ' + s.backgroundPosition + '/' + s.backgroundSize + ' ' + s.backgroundRepeat + ';box-shadow:' + s.boxShadow + ';border-radius:' + s.borderRadius + ';border-style:' + s.borderStyle + ';border-width:' + s.borderWidth + ';border-color:' + s.borderColor);
             }
             return grounds.get(kind);
         }

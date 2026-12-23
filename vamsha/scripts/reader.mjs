@@ -31,7 +31,7 @@
  *                                                            and whether it is prose
  *              { verses: [verse, …], en }                    verses that share one passage of English
  *
- * workPages() makes the pages, and workRows() the rows of the site's search. */
+ * workPages() makes the pages, and workRow() its row for the site's search. */
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { BOOKS } from "./book.mjs";
@@ -314,15 +314,29 @@ ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
     return pages;
 }
 
-/** A work's rows for the site's search, [kind, name, Devanagari, other names, about, page, more words]:
- *  the book itself ("b"), and each of its chapters ("c") with its title, how it begins in
- *  English, and its first line in Sanskrit. A book on one page is marked "one", so that
- *  "samkhya karika 5" can find its verse. */
-export function workRows(w) {
-    const book = bookOf(w), all = w.divisions.flatMap((d) => d.chapters);
-    const line = (c, k) => { const x = c.items.find((i) => !i.h), v = x.verses ? x.verses[0] : x; return scripts({ l: [v.l[0].replace(END, "")], n: "" })[k][0].replace(/\s*[|॥]+$/, ""); };
-    return [
-        ["b", book.en, book.sa, "", book.about, `${w.at}/index.html`, all.length === 1 ? "one" : ""],
-        ...(all.length === 1 ? [] : all.map((c) => ["c", c.extra ? `${book.en}: ${c.title}` : `${book.en} ${c.ref}`, line(c, "sa"), c.title, opening(c, 120), c.file, line(c, "iast")])),
-    ];
+/** What else a book is called by those who look for it. */
+const ALSO = {
+    rigveda: ["Rig Veda", "Rik Veda", "RV"], ramayana: ["Valmiki Ramayana", "Ramayan", "VR"], gita: ["Gītā", "Srimad Bhagavad Gita", "BG"], harivamsha: ["HV"],
+    bhagavata: ["Śrīmad Bhāgavatam", "Bhagavatam", "Srimad Bhagavata Purana", "SB", "BhP"], "texts/vishnu-purana": ["VP"], "texts/devi-gita": ["Devi Bhagavata"],
+    "texts/manusmriti": ["Manu Smriti", "Laws of Manu", "Manava Dharmashastra"], "texts/yajnavalkya-smriti": ["Yagyavalkya Smriti"], "texts/brahma-sutra": ["Vedanta Sutra"],
+    "texts/yoga-sutra": ["Yoga Sutras of Patanjali", "Patanjali", "YS"], "texts/gaudapada-karika": ["Mandukya Karika", "Agama Shastra"], "texts/vivekachudamani": ["Viveka Chudamani", "Crest Jewel of Discrimination"],
+    "texts/meghaduta": ["Cloud Messenger", "Meghdoot"], "texts/raghuvamsha": ["Raghuvansh"], "texts/narada-pancharatra": ["Narada Pancharatra"], "texts/arthashastra": ["Kautilya", "Chanakya"],
+    "texts/kama-sutra": ["Kamasutra"], "texts/ashtavakra-gita": ["Ashtavakra Samhita"],
+};
+/** How far a chapter's verses go: 47, or where they are numbered in sections, [13, 4, …]. */
+function last(c) {
+    const ids = c.items.filter((x) => !x.h).flatMap((x) => x.verses || [x]).map((v) => /^v(\d+)(?:-(\d+))?$/.exec(v.id)).filter(Boolean).map(([, a, b]) => [+a, +b]);
+    if (ids.filter(([, b]) => b).length < ids.length / 2) return Math.max(0, ...ids.map(([a]) => a));
+    const out = [];
+    for (const [a, b] of ids) if (b) out[a - 1] = Math.max(out[a - 1] || 0, b);
+    return Array.from(out, (x) => x || 0);
+}
+/** A work's row for the site's search (search.js): the book, by all its names; its chapters, each with its
+ *  number, title, page, first line and last verse; and those of its parts which have a page of their own. */
+export function workRow(w) {
+    const book = bookOf(w), all = w.divisions.flatMap((d) => d.chapters), single = all.length === 1, at = (file) => relative(`${w.at}/index.html`, file);
+    const line = (c) => { const x = c.items.find((i) => !i.h), v = x.verses ? x.verses[0] : x; return short(scripts({ l: [v.l[0].replace(END, "")], n: "" }).iast[0].replace(/\s*\|+$/, "").normalize("NFD").replace(/[\u030d\u0331]/g, "").normalize("NFC"), 60).replace("…", ""); };
+    return [book.en, book.sa, ALSO[w.at] || [], book.about, w.at,
+        all.map((c) => (single ? ["", "", "index.html", "", last(c)] : [c.extra ? "" : String(c.ref), c.title, at(c.file), line(c), c.extra ? 0 : last(c)])),
+        w.divisions.filter((d) => d.dir).map((d) => [String(d.n), d.title, `${d.dir}/index.html`])];
 }

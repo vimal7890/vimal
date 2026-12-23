@@ -131,7 +131,8 @@ body:has(#show-baladeva-en:not(:checked)) [data-show='baladeva-en'] { display: n
 h1 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.2; text-align: center; text-wrap: balance; }
 .page h2 { color: var(--rubric); font-size: 1.25rem; line-height: 1.3; }
 .page h3 { color: var(--rubric); font-size: 1.05rem; line-height: 1.4; }
-.page > h2 { margin-top: 34px; }
+.page > h2, .page > section { margin-top: 34px; }
+.page section > h2 + * { margin-top: 8px; }
 .page > h3 { margin-top: 22px; }
 .lede { font-size: 1.08rem; text-align: center; text-wrap: pretty; }
 
@@ -253,9 +254,9 @@ sup { font-size: 0.7em; line-height: 0; }
 .tree li li::before { content: ''; position: absolute; top: 0; left: 0; width: 10px; height: 20px; border: solid var(--line); border-width: 0 0 1px 1px; border-radius: 0 0 0 6px; }
 .tree li li:not(:last-child)::after { content: ''; position: absolute; top: 14px; bottom: 0; left: 0; border-left: 1px solid var(--line); }
 
-.card { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; max-width: 100%; padding: 3px 9px 4px; border: 1px solid #c4ad78; border-radius: 3px; background: #fffdf6; line-height: 1.35; text-decoration: none; }
+.card { display: inline-block; max-width: 100%; padding: 3px 9px 4px; border: 1px solid #c4ad78; border-radius: 3px; background: #fffdf6; line-height: 1.35; text-decoration: none; }
 .card [lang] { color: var(--muted); font-size: 0.95rem; }
-.card i { flex-basis: 100%; color: var(--muted); font-size: 0.85rem; font-style: normal; }
+.card i { display: block; color: var(--muted); font-size: 0.85rem; font-style: normal; }
 .card.god { background: var(--tint); }
 .chip { display: inline-block; max-width: 100%; padding: 2px 0; color: var(--muted); font-size: 0.88rem; font-style: italic; line-height: 1.4; text-decoration: none; }
 .chip.dot { display: none; }
@@ -271,7 +272,7 @@ a.chip:hover, .card:hover { border-color: var(--rubric); color: var(--rubric); }
 .chart .tree li { display: flex; flex-direction: column; align-items: center; padding: 20px 5px 0; text-align: center; }
 .chart .tree > li { padding-top: 0; }
 .chart .tree ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 20px; border-left: 1px solid var(--line); }
-.chart .tree li li::before, .chart .tree li li::after { content: ''; top: 0; right: 50%; bottom: auto; left: auto; width: 50%; height: 20px; border: 0 solid var(--line); border-top-width: 1px; border-radius: 0; }
+.chart .tree li li::before, .chart .tree li li::after { content: ''; position: absolute; top: 0; right: 50%; bottom: auto; left: auto; width: 50%; height: 20px; border: 0 solid var(--line); border-top-width: 1px; border-radius: 0; }
 .chart .tree li li::after { right: auto; left: 50%; border-left-width: 1px; }
 .chart .tree li li:first-child::before, .chart .tree li li:last-child::after { border-width: 0; }
 .chart .tree li li:last-child::before { border-right-width: 1px; border-radius: 0 8px 0 0; }
@@ -279,13 +280,15 @@ a.chip:hover, .card:hover { border-color: var(--rubric); color: var(--rubric); }
 .chart .tree li li:only-child { padding-top: 0; }
 .chart .tree li li:only-child::before, .chart .tree li li:only-child::after { display: none; }
 .chart .tree .before::after, .chart .tree .pupil::after { border-style: dashed; }
-.chart .card { flex-direction: column; align-items: center; min-width: 84px; max-width: 150px; padding: 5px 9px 6px; }
-.chart .card i { flex-basis: auto; line-height: 1.25; }
+.chart .card { min-width: 84px; max-width: 150px; padding: 5px 9px 6px; }
+.chart .card [lang] { display: block; }
+.chart .card i { line-height: 1.25; }
 .chart .chip { max-width: 150px; }
 .chart .chip.dot { display: block; width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--line); }
 
 /* who someone is, beside the trees */
 .panel { position: fixed; inset: 0 0 0 auto; z-index: 10; width: min(25rem, 100%); padding: 22px 24px 32px; overflow-y: auto; background: var(--paper); box-shadow: -1px 0 0 var(--edge), -14px 0 40px rgba(20, 8, 2, 0.45); }
+.panel.left { right: auto; left: 0; box-shadow: 1px 0 0 var(--edge), 14px 0 40px rgba(20, 8, 2, 0.45); }
 .panel h2 { padding-right: 40px; font-size: 1.45rem; }
 .panel h2 [lang] { display: block; }
 .panel .who-body > * + * { margin-top: 10px; }
@@ -293,13 +296,15 @@ a.chip:hover, .card:hover { border-color: var(--rubric); color: var(--rubric); }
 .close:hover { color: var(--rubric); }
 
 @media (max-width: 640px) {
-    .panel { top: auto; max-height: 62dvh; box-shadow: 0 -1px 0 var(--edge), 0 -14px 40px rgba(20, 8, 2, 0.45); }
+    .panel, .panel.left { top: auto; right: 0; max-height: 62dvh; box-shadow: 0 -1px 0 var(--edge), 0 -14px 40px rgba(20, 8, 2, 0.45); }
 }
 
 /* ---- A person ------------------------------------------------------------------------------- */
 
 .aka { color: var(--muted); }
+.title .aka { margin-top: 12px; }
 .person .title-sa { font-size: 1.5rem; }
+.page > .portrait { margin-top: 26px; }
 .portrait { text-align: center; }
 .portrait img { width: auto; max-width: 100%; height: auto; max-height: min(26rem, 60dvh); box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
 .portrait figcaption { margin-top: 12px; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
@@ -323,7 +328,8 @@ dl.facts dt { color: var(--rubric); }
 .search .field { padding-right: 48px; }
 .search .close { top: 14px; right: 14px; }
 .found { margin-top: 10px; }
-.found h2 { margin-top: 16px; color: var(--rubric); font-size: 1rem; line-height: 1.4; }
+.search-page:has(.found h2) .lede { display: none; }
+.found h2 { margin-top: 16px; padding-left: 8px; color: var(--rubric); font-size: 1rem; line-height: 1.4; }
 .found ul { list-style: none; }
 .found a { display: block; padding: 7px 8px 8px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .found a:hover, .found .on { background: var(--tint); color: inherit; }
@@ -335,6 +341,7 @@ dl.facts dt { color: var(--rubric); }
 @media (max-width: 640px) {
     .search { height: 100dvh; max-height: none; margin: 0; padding: 8px 14px; }
     .search .close { top: 9px; right: 6px; }
+    .found .s:not([lang]) { display: block; margin: 0; font-size: 0.92rem; line-height: 1.4; }
 }
 
 /* ---- Attributions ---------------------------------------------------------------------------- */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Site build. Everything but the five pages in PAGES is generated:
+ * Site build. Everything but the pages in PAGES is generated:
  *
  *   the books        each work of the readers (rigveda.mjs, texts.mjs …), made into pages by
  *                    reader.mjs and into a book by book.mjs, and texts/index.html, the list of them
@@ -28,9 +28,9 @@ import { gita, gitaRows, gitaVerses } from "./gita.mjs";
 import { harivamsha } from "./harivamsha.mjs";
 import { checkLayers } from "./layers.mjs";
 import { bhagavataNotes, checkNotes, gitaNotes } from "./notes.mjs";
-import { peopleCount, peopleErrors, peopleRows, personPages, treesHTML, whoJSON } from "./people.mjs";
+import { peopleCount, peopleErrors, peopleRows, treeRows, personPages, treesHTML, whoJSON } from "./people.mjs";
 import { ramayana } from "./ramayana.mjs";
-import { esc, inEnglish, num, workPages, workRows } from "./reader.mjs";
+import { esc, inEnglish, num, workPages, workRow } from "./reader.mjs";
 import { rigveda } from "./rigveda.mjs";
 import { allTexts, booksList, texts } from "./texts.mjs";
 import { upanisads } from "./upanisad.mjs";
@@ -45,7 +45,7 @@ const SITE_NAME = "Indic Library";
 const SITE_URL = "https://vimal.my/vamsha";
 const THEME = "#2a170c"; // the wood of the bar at the top of every page (--wood in site.css)
 
-/* The pages written by hand, and what a search engine is told of them. */
+/* The pages written by hand, and what a search engine is told of them (`noindex`: to leave it out). */
 const PAGES = {
     "index.html": {
         title: SITE_NAME,
@@ -67,6 +67,12 @@ const PAGES = {
         title: "Attributions",
         description: "Where everything in the Indic Library comes from: the texts, the translations and who made them, and the pictures.",
     },
+    // where the site's own 404.html sends whoever asks for something under /vamsha/ that is not here
+    "404.html": {
+        title: "Not in the Library",
+        description: "This page is not in the Indic Library.",
+        noindex: true,
+    },
 };
 const NAV = [["texts/index.html", "All Texts"], ["family-trees.html", "Family Trees"], ["kali-yuga.html", "Kali Yuga"]];
 /* A page that was, and where it went. */
@@ -83,7 +89,7 @@ const canonicalFor = (file) => `${SITE_URL}/${file.replace(/(^|\/)index\.html$/,
 const upFrom = (file) => "../".repeat(file.split("/").length - 1);
 const fullTitle = (title) => (title === SITE_NAME ? title : `${title} · ${SITE_NAME}`);
 
-function seoLines(file, title, description) {
+function seoLines(file, title, description, noindex) {
     const canonical = canonicalFor(file);
     return [
         `<link rel="preload" href="${upFrom(file)}fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>`,
@@ -96,6 +102,7 @@ function seoLines(file, title, description) {
         `<meta property="og:url" content="${canonical}">`,
         `<meta name="twitter:card" content="summary">`,
         `<meta name="theme-color" content="${THEME}">`,
+        ...(noindex ? [`<meta name="robots" content="noindex">`] : []),
     ];
 }
 
@@ -155,15 +162,16 @@ checkLayers(books).forEach(fail);
 
 /* ---- The search's index: a row for everything that can be found ------------------- */
 
-const rows = [
-    ...works.flatMap(workRows),
-    ...gitaRows(),
-    ...peopleRows(),
-    ...NAV.concat([["attributions.html", "Attributions"]]).map(([file, name]) => ["g", name, "", "", (PAGES[file] || {}).description || "Every book in the library, in one list.", file, ""]),
-];
-made["search.json"] = `${JSON.stringify({ about: "The Indic Library's search index, written by scripts/build.mjs.", rows })}\n`;
+made["search.json"] = `${JSON.stringify({
+    about: "The Indic Library's search index, written by scripts/build.mjs and read by search.js.",
+    books: works.map(workRow),
+    verses: gitaRows(),
+    people: peopleRows(),
+    trees: treeRows(),
+    pages: [...NAV, ["attributions.html", "Attributions"]].map(([file, name]) => [name, (PAGES[file] || {}).description || "Every book in the library, in one list.", file]),
+})}\n`;
 
-const pagesFor = [...Object.keys(PAGES).filter((f) => f !== "search.html"), ...Object.keys(made).filter((f) => f.endsWith(".html") && !MOVED[f])];
+const pagesFor = [...Object.keys(PAGES).filter((f) => f !== "search.html" && !PAGES[f].noindex), ...Object.keys(made).filter((f) => f.endsWith(".html") && !MOVED[f])];
 made["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pagesFor.map((f) => `  <url><loc>${canonicalFor(f)}</loc></url>`).join("\n")}
@@ -177,10 +185,10 @@ const generated = {
     "family-trees.html": { trees: treesHTML() },
     "attributions.html": { books: booksCredits(works), pictures: picturesCredits() },
 };
-for (const [file, { title, description }] of Object.entries(PAGES)) {
+for (const [file, { title, description, noindex }] of Object.entries(PAGES)) {
     if (!fs.existsSync(path.join(root, file))) { fail(`${file} is listed in PAGES but missing`); continue; }
     let html = fs.readFileSync(path.join(root, file), "utf8");
-    html = stamp(html, "seo", seoLines(file, fullTitle(title), description), file);
+    html = stamp(html, "seo", seoLines(file, fullTitle(title), description, noindex), file);
     html = stamp(html, "header", headerLines(file), file);
     for (const [marker, lines] of Object.entries(generated[file] || {})) html = stamp(html, marker, lines, file);
     made[file] = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle(title))}</title>`);

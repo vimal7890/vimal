@@ -149,7 +149,7 @@ function card(node, tree) {
     const cls = ["card", p.g === "f" ? "f" : "", p.kind === "god" ? "god" : ""].filter(Boolean).join(" ");
     if (node.tag) notes.push(say(node.tag));
     if (node.by) notes.push(`by ${say(node.byText || people[node.by].en)}${node.before ? ", before the marriage" : ""}`);
-    return `<a class="${cls}" id="t-${tree.id}-${node.p}" href="${hrefOf(node.p)}" data-p="${node.p}"><b>${esc(p.en)}</b>${p.kind === "group" ? "" : `<span lang="sa">${esc(p.sa)}</span>`}${notes.map((n) => `<i>${n}</i>`).join("")}</a>`;
+    return `<a class="${cls}" id="t-${tree.id}-${node.p}" href="${hrefOf(node.p)}" data-p="${node.p}"><b>${esc(p.en)}</b>${p.kind === "group" ? "" : ` <span lang="sa">${esc(p.sa)}</span>`}${notes.map((n) => `<i>${n}</i>`).join("")}</a>`;
 }
 function chip(u, tree, seen) {
     if (u.w === null) return `<span class="chip dot" aria-hidden="true"></span>`;
@@ -250,8 +250,6 @@ ${life.life?.length ? `<div class="life">\n${life.life.map((x) => `<p>${say(x.te
 }));
 
 /** The search's rows: the people, by all their names, and the trees. */
-export const peopleRows = () => [
-    ...Object.entries(people).map(([id, p]) => ["p", p.en, p.sa, (p.aka || []).join("; "), curly(p.note || ""), hrefOf(id, "../").slice(3), ""]),
-    ...trees.map((t) => ["t", t.title, "", "", curly(t.sub), `family-trees.html#tree-${t.id}`, ""]),
-];
+export const peopleRows = () => Object.entries(people).map(([id, p]) => [p.en, p.sa, p.aka || [], curly(p.note || ""), hrefOf(id, "../").slice(3)]);
+export const treeRows = () => trees.map((t) => [t.title, curly(t.sub), `family-trees.html#tree-${t.id}`]);
 export const peopleCount = { people: Object.keys(people).length, trees: trees.length };

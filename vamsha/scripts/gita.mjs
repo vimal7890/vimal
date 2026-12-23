@@ -176,11 +176,8 @@ ${doubts.join("\n")}
     return pages;
 }
 
-/** The search's rows for the verses, ("v"): their first line in both scripts, and Besant's English. */
+/** The search's rows for the verses: the number, the Sanskrit and Besant's English. */
 export function gitaRows() {
     const { besant, chapters } = load();
-    return chapters.flatMap((ch) => ch.verses.map((v) => {
-        const t = scripts({ ...v, n: "" }), bare = (l) => l.replace(/\s*[|।॥]+\s*$/, "");
-        return ["v", `${NAME} ${ch.n}.${v.n}`, bare(t.sa[0]), "", short(curly(plainBesant(besant[`${ch.n}.${v.n}`])), 200), `gita/${ch.n}/${v.n}.html`, t.iast.map(bare).join(" ")];
-    }));
+    return chapters.flatMap((ch) => ch.verses.map((v) => [`${ch.n}.${v.n}`, scripts({ ...v, n: "" }).iast.map((l) => l.replace(/\s*\|+\s*$/, "")).join(" "), short(curly(plainBesant(besant[`${ch.n}.${v.n}`])), 200)]));
 }
