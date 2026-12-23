@@ -1,51 +1,13 @@
 {
- "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display: key (its folder), en, sa, shelf, about, work (its id in works.json), part and ch (what its divisions are called), parts and chapters (their names), unit, partial (what GRETIL lacks), english (whose the English is, if not the site's own: by, from, url, terms, notes), noAnvaya (the verses left without an anvaya by choice: {chapter id: [[first verse id, last], …]}) and noAnvayaWhy (why; the pages say it). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
- "shelves": [
-  {
-   "id": "shruti",
-   "en": "Śruti and Vedāṅga"
-  },
-  {
-   "id": "purana",
-   "en": "Purāṇa"
-  },
-  {
-   "id": "dharma",
-   "en": "Dharmaśāstra"
-  },
-  {
-   "id": "darshana",
-   "en": "Darśana"
-  },
-  {
-   "id": "agama",
-   "en": "Āgama and Tantra"
-  },
-  {
-   "id": "stotra",
-   "en": "Stotra"
-  },
-  {
-   "id": "kavya",
-   "en": "Kāvya"
-  },
-  {
-   "id": "shastra",
-   "en": "Śāstra"
-  }
- ],
+ "_about": "The works read with the shared reader (scripts/texts.mjs), and how scripts/import-texts.mjs takes each from GRETIL. Display (its names and the line about it are in scripts/book.mjs): key (its folder), en, part and ch (what its divisions are called; chs, where they are told apart by a letter), unit, partial (what the text here lacks), english (whose the English is: by, short, from, url, terms, notes), noAnvaya (the verses left without an anvaya by choice: {chapter id: [[first verse id, last], …]}) and noAnvayaWhy (why). Source: file, input, edition, terms (the contributor's own), mends (what was changed). Import: mode, prefix, lead, depth (how many numbers make a chapter), clean, skip, split, runs, wrap, loose, restart, prose, count (expected chapters and verses).",
  "works": [
   {
    "key": "vishnu-purana",
    "en": "Viṣṇu Purāṇa",
-   "sa": "विष्णुपुराणम्",
-   "shelf": "purana",
    "file": "sa_viSNupurANa-crit",
    "mode": "id",
    "prefix": "ViP",
    "input": "Peter Schreiner",
-   "about": "Parāśara tells his pupil Maitreya of the creation, the earth and its ages, the Manus, the lines of the kings, the life of Kṛṣṇa and the end of the world, in six books.",
-   "work": "vishnu-purana",
    "depth": 2,
    "part": "Aṃśa",
    "ch": "Adhyāya",
@@ -57,23 +19,19 @@
    ],
    "english": {
     "by": "Manmatha Nath Dutt",
-    "from": "A Prose English Translation of Vishnupuranam (Calcutta, 1896), based on H. H. Wilson’s",
+    "from": "A Prose English Translation of Vishnupuranam (Calcutta, 1896)",
     "url": "https://www.gutenberg.org/ebooks/66208",
     "terms": "in the public domain",
-    "notes": "From Project Gutenberg. He translated the text printed in his day, in prose and without verse numbers. His English was matched to the critical edition for this site, so a sentence may stand a verse early or late, most often in the genealogies of book 4, and the few passages the edition does not have are left out. One verse, 2.14.26, has no English. The spelling of names is his; his footnotes are left out and plain misprints corrected."
+    "notes": "He translated the text printed in his day, after H. H. Wilson, so a sentence may stand a verse early or late, most often in the lists of kings in book 4."
    }
   },
   {
    "key": "markandeya-purana",
    "en": "Mārkaṇḍeya Purāṇa",
-   "sa": "मार्कण्डेयपुराणम्",
-   "shelf": "purana",
    "file": "sa_mArkaNDeyapurANa1-93",
    "mode": "mark",
    "prefix": "MarkP",
    "input": "members of the SANSKNET project",
-   "about": "Four wise birds and the sage Mārkaṇḍeya tell of Hariścandra, Madālasā and the ages of the Manus. Chapters 81 to 93 are the Devī Māhātmya, the goddess’s victories over the asuras.",
-   "work": "markandeya-purana",
    "depth": 1,
    "ch": "Adhyāya",
    "mends": [
@@ -85,25 +43,22 @@
      "… dādanāgatam"
     ]
    ],
-   "partial": "GRETIL has chapters 1–93, through the Devī Māhātmya.",
+   "partial": "The text here ends with chapter 93, after the Devī Māhātmya.",
    "english": {
     "by": "F. Eden Pargiter",
     "from": "The Mārkaṇḍeya Purāṇa (Bibliotheca Indica, Calcutta: Asiatic Society, 1904)",
     "url": "https://archive.org/details/cu31924022991974",
     "terms": "in the public domain",
-    "notes": "He translated the Calcutta edition of 1862. Thirteen verses here are not in it and have no English: 52.32, 74.61, 75.77, 76.58, 82.19, 83.20, 83.41, 83.42, 85.27, 85.31, 85.33, 87.20 and 91.11. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "He translated the Calcutta edition of 1862, which lacks a few verses of the text here."
    }
   },
   {
    "key": "devi-gita",
    "en": "Devī Gītā",
-   "sa": "देवीगीता",
-   "shelf": "purana",
    "file": "sa_devIgItA",
    "mode": "mark",
    "prefix": "Dg",
    "input": "",
-   "about": "The goddess teaches her father Himālaya of her own nature, of yoga and of devotion: ten chapters from the seventh book of the Devī Bhāgavata.",
    "depth": 1,
    "ch": "Adhyāya",
    "english": {
@@ -111,43 +66,35 @@
     "from": "The Srimad Devi Bhagawatam (Sacred Books of the Hindus 26, Allahabad, 1921–22)",
     "url": "https://archive.org/details/SrimadDeviBhagavatamEnglish",
     "terms": "in the public domain",
-    "notes": "The e-text is by sacred-texts.com. This is chapters 31 to 40 of book 7. His translation is free and expanded, with explanations of his own worked into it, so it often says more than the Sanskrit. His separate notes are left out. Matched to the verses here for this site."
+    "notes": "Chapters 31 to 40 of book 7 of the Devībhāgavata. The translation is free, with explanations worked into it, so it often says more than the Sanskrit."
    }
   },
   {
    "key": "narada-pancharatra",
    "en": "Nāradapañcarātra",
-   "sa": "नारदपञ्चरात्रम्",
-   "shelf": "agama",
    "file": "sa_jJAnAmRtasArasaMhitA",
    "mode": "mark",
    "prefix": "Jss",
    "input": "",
-   "about": "Also called the Jñānāmṛtasāra: a Vaiṣṇava Saṃhitā of devotion to Kṛṣṇa.",
-   "work": "vaishnava-agamas",
    "depth": 2,
    "part": "Rātra",
    "ch": "Adhyāya",
-   "partial": "GRETIL has the first of its five nights (rātras).",
+   "partial": "The text here is the first of its five books.",
    "english": {
     "by": "Swami Vijnanananda",
     "from": "Śrī Nārada Pañcharātram: The Jñānāmṛita Sāra Saṃhitā (Sacred Books of the Hindus 23, Allahabad, 1920)",
     "url": "https://archive.org/details/gyjk_the-scared-book-of-hindus-volume-xxiii-sri-narada-pancharatram-the-jnanamrita-sa",
     "terms": "in the public domain",
-    "notes": "Twenty-six verses have no English: twenty stood at page edges cut off in the scan, and six are covered by the verse before. A word in square brackets has been supplied for this site. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "The verses without English stood at page edges that are cut off in the scan. A word in square brackets has been supplied for this site."
    }
   },
   {
    "key": "manusmriti",
    "en": "Manusmṛti",
-   "sa": "मनुस्मृतिः",
-   "shelf": "dharma",
    "file": "sa_manusmRti",
    "mode": "id",
    "prefix": "Manu",
    "input": "Michio Yano and Yasuke Ikari",
-   "about": "Manu’s teaching on the creation, the stages and classes of life, the duties of a king, law, penance and the fruits of action.",
-   "work": "manusmriti",
    "fix": [
     [
      " (m: ālambhāav",
@@ -165,20 +112,16 @@
     "from": "The Laws of Manu (Sacred Books of the East 25, Oxford, 1886)",
     "url": "https://archive.org/details/lawsofmanu00manuuoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. Four extra verses here, 7.87, 7.207, 7.208 and 7.209 marked m, are not in his text and have no English. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions. The verses marked m are not in his text."
    }
   },
   {
    "key": "yajnavalkya-smriti",
    "en": "Yājñavalkya Smṛti",
-   "sa": "याज्ञवल्क्यस्मृतिः",
-   "shelf": "dharma",
    "file": "sa_yAjJavalkyasmRti",
    "mode": "id",
    "prefix": "YajñS",
    "input": "Muneo Tokunaga",
-   "about": "Law in three books: conduct (ācāra), legal procedure (vyavahāra) and penance (prāyaścitta).",
-   "work": "yajnavalkya-smriti",
    "depth": 1,
    "ch": "Adhyāya",
    "chapters": {
@@ -192,20 +135,16 @@
     "from": "Vyavahāra Mayūkha, or Hindu Law, with the Smṛiti of Yājñavalkya (1880)",
     "url": "https://archive.org/details/in.ernet.dli.2015.93083",
     "terms": "in the public domain",
-    "notes": "Words in square brackets are his additions. From 1.234 to 1.368 his verses run half a verse apart from those here, so some of the English there begins or ends in the middle of a sentence. 1.308A is not in his text. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in square brackets are his additions. From 1.234 to 1.368 his verses run half a verse apart from those here, so some of the English there begins or ends in the middle of a sentence."
    }
   },
   {
    "key": "parashara-smriti",
    "en": "Parāśara Smṛti",
-   "sa": "पराशरस्मृतिः",
-   "shelf": "dharma",
    "file": "sa_parAzarasmRti-AcAra-prAyazcitta",
    "mode": "id",
    "prefix": "ParS",
    "input": "Muneo Tokunaga",
-   "about": "The law-book that names itself the one for the Kali age (1.24): conduct in its first chapters, penance in the rest.",
-   "work": "parashara-smriti",
    "depth": 1,
    "ch": "Adhyāya",
    "edition": "V. S. Islāmpurkar’s edition (Bombay, 1893–1906)",
@@ -214,25 +153,32 @@
     "from": "The Institutes of Parāśara (Bibliotheca Indica, Calcutta: Asiatic Society, 1887)",
     "url": "https://archive.org/details/institutesparar00pargoog",
     "terms": "in the public domain",
-    "notes": "His text divides many verses differently, so an English verse here may begin or end in the middle of a sentence. Eleven verses are not in his text and have no English: 1.62, 3.12, 3.13, 3.25 to 3.28, 3.32, 4.7, 4.8 and 12.20; 1.9 is covered by the verse before. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "His text divides many verses differently, so an English verse here may begin or end in the middle of a sentence, and it lacks a few."
    }
   },
   {
    "key": "narada-smriti",
    "en": "Nārada Smṛti",
-   "sa": "नारदस्मृतिः",
-   "shelf": "dharma",
    "file": "sa_nAradasmRti",
    "mode": "id",
    "prefix": "NarS",
    "input": "Yasuke Ikari",
-   "about": "A law-book on procedure alone: a preface on courts and evidence, then the eighteen titles of dispute.",
    "depth": 1,
-   "ch": "Title",
+   "ch": "Adhyāya",
    "chs": {
-    "m": "Mātṛkā",
-    "v": "Title",
-    "p": "Pariśiṣṭa"
+    "m": {
+     "en": "Introduction",
+     "sa": "मातृका"
+    },
+    "v": {
+     "en": "The titles of law",
+     "sa": "व्यवहारपदानि",
+     "one": "title"
+    },
+    "p": {
+     "en": "Appendix",
+     "sa": "परिशिष्टम्"
+    }
    },
    "edition": "Richard W. Lariviere’s critical edition (Philadelphia, 1989)",
    "english": {
@@ -240,19 +186,16 @@
     "from": "The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)",
     "url": "https://archive.org/details/p1minorlawbooks00jolluoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. The Sanskrit here is the critical edition, and he translated an Indian version of the text which often differs. Where it does, the English is taken from what he gives in the same book of the Nepalese manuscript and of verses quoted by later writers. Chapter 20, on ordeals, is pieced together in this way, and some of its verses are only partly in English. His figures differ in two places: 132 branches of law, not 108, and seven circles in the ordeal by fire, not eight. Six verses have no English: 1.71, 12.86, 19.7, 19.8, 20.22 and 20.38. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions. He translated an Indian version of the text, which often differs from the critical edition; where it does, the English is taken from what he gives in the same book of the Nepalese manuscript and of verses quoted by later writers. Chapter 20, on ordeals, is pieced together in this way."
    }
   },
   {
    "key": "vishnu-smriti",
    "en": "Viṣṇu Smṛti",
-   "sa": "विष्णुस्मृतिः",
-   "shelf": "dharma",
    "file": "sa_viSNusmRti",
    "mode": "id",
    "prefix": "ViS",
    "input": "",
-   "about": "A hundred chapters of law in prose and verse, spoken by Viṣṇu to the Earth.",
    "depth": 1,
    "ch": "Adhyāya",
    "edition": "V. Krishnamacharya’s edition (Adyar, 1964)",
@@ -261,19 +204,16 @@
     "from": "The Institutes of Vishnu (Sacred Books of the East 7, Oxford, 1880)",
     "url": "https://archive.org/details/institutesofvish00vishuoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions, mostly from Nandapaṇḍita’s commentary. 81.18 is not in his text, and 5.137 is covered by the verse before. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions, mostly from Nandapaṇḍita’s commentary."
    }
   },
   {
    "key": "gautama-dharmasutra",
    "en": "Gautama Dharmasūtra",
-   "sa": "गौतमधर्मसूत्रम्",
-   "shelf": "dharma",
    "file": "sa_gautama-dharmasUtra",
    "mode": "id",
    "prefix": "GautSt",
    "input": "",
-   "about": "Rules of conduct in prose, usually held to be the oldest of the Dharmasūtras.",
    "depth": 1,
    "ch": "Adhyāya",
    "unit": "sūtra",
@@ -282,18 +222,15 @@
     "from": "The Sacred Laws of the Āryas, part 1 (Sacred Books of the East 2, Oxford, 1879)",
     "url": "https://archive.org/details/pt1sacredlawsof02bhuoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. Where he joins or divides the sūtras differently, his English is set against them as they stand here. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions."
    }
   },
   {
    "key": "baudhayana-dharmasutra",
    "en": "Baudhāyana Dharmasūtra",
-   "sa": "बौधायनधर्मसूत्रम्",
-   "shelf": "dharma",
    "file": "sa_baudhAyanadharmasUtra",
    "mode": "lead",
    "input": "Masato Fujii and Mieko Kajihara",
-   "about": "Rules of conduct of the Baudhāyana school of the Black Yajurveda, in four questions (praśnas).",
    "depth": 2,
    "part": "Praśna",
    "ch": "Adhyāya",
@@ -316,20 +253,16 @@
     "from": "The Sacred Laws of the Āryas, part 2 (Sacred Books of the East 14, Oxford, 1882)",
     "url": "https://archive.org/details/pt2sacredlawsof14bhuoft",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. Where he joins or divides the sūtras differently, his English is set against them as they stand here. Ten sūtras have no English of their own: six are covered by the sūtra before, one is a mantra he did not translate, two he left out as too corrupt, and one is cut off in the scan. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions. Two of the sūtras without English he left out as too corrupt."
    }
   },
   {
    "key": "yoga-sutra",
    "en": "Yoga Sūtra",
-   "sa": "योगसूत्रम्",
-   "shelf": "darshana",
    "file": "sa_pataJjali-yogasUtra",
    "mode": "mark",
    "prefix": "YS",
    "input": "Philipp A. Maas",
-   "about": "Patañjali on the stilling of the mind’s turnings, the practice that leads to it, the powers it brings, and freedom.",
-   "work": "yoga",
    "depth": 1,
    "ch": "Pāda",
    "chapters": {
@@ -349,20 +282,16 @@
     "from": "The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
     "url": "https://archive.org/details/yogasystemofpata00wooduoft",
     "terms": "in the public domain",
-    "notes": "The sūtras are given as he set them together at the front of the book, taken from a scan and proofread for this site; words in square brackets are his additions. His Içvara is written Īśvara."
+    "notes": "The sūtras as he set them together at the front of his book; words in square brackets are his additions."
    }
   },
   {
    "key": "samkhya-karika",
    "en": "Sāṃkhya Kārikā",
-   "sa": "सांख्यकारिका",
-   "shelf": "darshana",
    "file": "sa_IzvarakRSNa-sAMkhyakArikA-alt",
    "mode": "mark",
    "prefix": "ISk",
    "input": "the Young Buddhist Association of the University of Tokyo",
-   "about": "Īśvarakṛṣṇa’s verses on Sāṃkhya: matter (prakṛti) and its unfolding, the person (puruṣa) who watches, and release by telling them apart.",
-   "work": "samkhya",
    "depth": 0,
    "edition": "V. P. Sarma’s edition with the Māṭharavṛtti (Varanasi, 1970)",
    "english": {
@@ -370,20 +299,16 @@
     "from": "Hindu Philosophy: The Sānkhya Kārikā of Īswara Krishna (London: Trübner, 1881)",
     "url": "https://archive.org/details/hinduphilosophys00davi",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his. The last verse here, the seventy-third, is not in his book. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his. The last verse here, the seventy-third, is not in his book."
    }
   },
   {
    "key": "samkhya-sutra",
    "en": "Sāṃkhya Sūtra",
-   "sa": "सांख्यसूत्रम्",
-   "shelf": "darshana",
    "file": "sa_kapila-sAMkhyasUtra",
    "mode": "mark",
    "prefix": "KapSs",
    "input": "members of the SANSKNET project",
-   "about": "Sūtras ascribed to Kapila, the founder of Sāṃkhya, though later than the Kārikā.",
-   "work": "samkhya",
    "depth": 1,
    "ch": "Adhyāya",
    "unit": "sūtra",
@@ -393,19 +318,15 @@
     "from": "The Sānkhya Aphorisms of Kapila (third edition, London: Trübner, 1885)",
     "url": "https://archive.org/details/snkhyaaphorism00kapiiala",
     "terms": "in the public domain",
-    "notes": "Words in square brackets are his additions, and a number after § is a cross-reference to his own numbering. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in square brackets are his additions."
    }
   },
   {
    "key": "nyaya-sutra",
    "en": "Nyāya Sūtra",
-   "sa": "न्यायसूत्रम्",
-   "shelf": "darshana",
    "file": "sa_gautama-nyAyasUtra",
    "mode": "lead",
    "input": "members of the SANSKNET project",
-   "about": "Gautama on the means of knowledge, debate, doubt, proof and fallacy.",
-   "work": "nyaya",
    "depth": 2,
    "part": "Adhyāya",
    "ch": "Āhnika",
@@ -420,20 +341,16 @@
     "from": "The Nyāya Sūtras of Gotama (Sacred Books of the Hindus 8, Allahabad, 1913)",
     "url": "https://archive.org/details/TheNyayaSutrasOfGotama",
     "terms": "in the public domain",
-    "notes": "Seven sūtras here are not in his text and have no English: 2.1.20, 2.2.43, 3.1.28 to 3.1.30, 4.1.62 and 4.2.51. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "The sūtras without English are not in his text."
    }
   },
   {
    "key": "vaisheshika-sutra",
    "en": "Vaiśeṣika Sūtra",
-   "sa": "वैशेषिकसूत्रम्",
-   "shelf": "darshana",
    "file": "sa_kaNAda-vaizeSikasUtra-alt",
    "mode": "mark",
    "prefix": "KVs",
    "input": "members of the SANSKNET project",
-   "about": "Kaṇāda on what there is: substance, quality, action, the universal, the particular and inherence, with matter made of atoms.",
-   "work": "vaisheshika",
    "depth": 2,
    "part": "Adhyāya",
    "ch": "Āhnika",
@@ -443,20 +360,16 @@
     "from": "The Vaiśeshika Aphorisms of Kaṇāda (Benares: Lazarus, 1873)",
     "url": "https://archive.org/details/vaiseshikaaphori00kanaiala",
     "terms": "in the public domain",
-    "notes": "Words in brackets are his additions. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in brackets are his additions."
    }
   },
   {
    "key": "brahma-sutra",
    "en": "Brahma Sūtra",
-   "sa": "ब्रह्मसूत्रम्",
-   "shelf": "darshana",
    "file": "sa_bAdarAyaNa-brahmasUtra",
    "mode": "mark",
    "prefix": "BBs",
    "input": "members of the SANSKNET project",
-   "about": "Bādarāyaṇa’s threads through the teaching of the Upaniṣads: Brahman, the objections answered, the means and the fruit.",
-   "work": "vedanta",
    "depth": 2,
    "part": "Adhyāya",
    "ch": "Pāda",
@@ -467,23 +380,19 @@
    ],
    "english": {
     "by": "George Thibaut",
-    "from": "The Vedânta-Sûtras with the Commentary by Râmânuja (Sacred Books of the East 48, 1904), Project Gutenberg’s edition",
+    "from": "The Vedânta-Sûtras with the Commentary by Râmânuja (Sacred Books of the East 48, Oxford, 1904)",
     "url": "https://www.gutenberg.org/ebooks/7297",
     "terms": "in the public domain",
-    "notes": "Only his English for the sūtras is given here, which follows Rāmānuja’s reading of them; his edition passes over the number 2.2.32, so its later sūtras in that pāda stand one lower here."
+    "notes": "Only his English for the sūtras is given here; it follows Rāmānuja’s reading of them."
    }
   },
   {
    "key": "gaudapada-karika",
    "en": "Gauḍapāda Kārikā",
-   "sa": "गौडपादकारिका",
-   "shelf": "darshana",
    "file": "sa_mANDUkyopaniSatkArikA",
    "mode": "mark",
    "prefix": "MandUpK",
    "input": "members of the SANSKNET project",
-   "about": "Gauḍapāda’s verses on the Māṇḍūkya Upaniṣad: waking and dream are alike unreal, and nothing is ever born.",
-   "work": "vedanta",
    "depth": 1,
    "ch": "Prakaraṇa",
    "chapters": {
@@ -501,19 +410,15 @@
     "from": "The Māṇḍūkyopaniṣad with Gauḍapāda’s Kārikās and the Bhāṣya of Śaṅkara (Bombay, 1894)",
     "url": "https://archive.org/details/mandukyopanisha00agoog",
     "terms": "in the public domain",
-    "notes": "Where he puts two verses into one sentence, it is divided between them. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Where he puts two verses into one sentence, it is divided between them."
    }
   },
   {
    "key": "vivekachudamani",
    "en": "Vivekacūḍāmaṇi",
-   "sa": "विवेकचूडामणिः",
-   "shelf": "darshana",
    "file": "sa_zaMkara-vivekacuDAmaNi",
    "mode": "bare",
    "input": "",
-   "about": "The ‘Crest-Jewel of Discernment’, ascribed to Śaṅkara: a teacher shows his pupil the self apart from the body, the breath and the mind.",
-   "work": "vedanta",
    "depth": 0,
    "prose": true,
    "english": {
@@ -521,20 +426,16 @@
     "from": "Vivekachudamani of Sri Sankaracharya (Mayavati: Advaita Ashrama, 1921)",
     "url": "https://archive.org/details/vivekachudamanio00sankrich",
     "terms": "in the public domain",
-    "notes": "From the first edition. Words in round brackets are his. Where he puts two or three verses into one sentence, they share one passage here. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his. Where he puts two or three verses into one sentence, they share it here."
    }
   },
   {
    "key": "ashtavakra-gita",
    "en": "Aṣṭāvakra Gītā",
-   "sa": "अष्टावक्रगीता",
-   "shelf": "darshana",
    "file": "sa_aSTAvakragItA",
    "mode": "id",
    "prefix": "Avg",
    "input": "",
-   "about": "The sage Aṣṭāvakra and King Janaka on the self that is already free.",
-   "work": "vedanta",
    "depth": 1,
    "ch": "Adhyāya",
    "english": {
@@ -547,14 +448,10 @@
   {
    "key": "gheranda-samhita",
    "en": "Gheraṇḍa Saṃhitā",
-   "sa": "घेरण्डसंहिता",
-   "shelf": "darshana",
    "file": "sa_gheraNDasaMhitA",
    "mode": "id",
    "prefix": "GhS",
    "input": "Peter Thomi",
-   "about": "Gheraṇḍa teaches Caṇḍakāpāli a yoga of seven means, from the cleansings to samādhi.",
-   "work": "yoga",
    "depth": 1,
    "ch": "Upadeśa",
    "edition": "Peter Thomi’s edition (Wichtrach, 1993)",
@@ -563,20 +460,16 @@
     "from": "The Gheranda Samhita (Sacred Books of the Hindus 15, Allahabad, 1914–15)",
     "url": "https://archive.org/details/india.history.resource.88861",
     "terms": "in the public domain",
-    "notes": "He translated a shorter text: 4.3, 4.5, 4.8 to 4.18 and 6.17 have no English. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "He translated a shorter text, which lacks some of the verses here."
    }
   },
   {
    "key": "kaushitaki-brahmana",
    "en": "Kauṣītaki Brāhmaṇa",
-   "sa": "कौषीतकिब्राह्मणम्",
-   "shelf": "shruti",
    "file": "sa_kauSItakibrAhmaNa",
    "mode": "id",
    "prefix": "KB",
    "input": "Muneo Tokunaga",
-   "about": "A Brāhmaṇa of the Ṛgveda, also called the Śāṅkhāyana, on the fire offerings and the Soma sacrifice.",
-   "work": "rigveda",
    "depth": 1,
    "ch": "Adhyāya",
    "sec": "Khaṇḍa",
@@ -596,18 +489,15 @@
     "from": "Rigveda Brahmanas (Harvard Oriental Series 25, Cambridge, Mass., 1920)",
     "url": "https://archive.org/details/ryfa-rigveda-brahmanas-the-aitareya-and-kausitaki-trans",
     "terms": "in the public domain",
-    "notes": "Words in round brackets are his additions. He followed Lindner’s edition, so his section numbers and some readings differ from the Sanskrit here, and one sentence of his may cover several lines. A sentence may stand a line early or late. 37 lines have no English of their own. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Words in round brackets are his additions. He followed Lindner’s edition, so some readings differ from the Sanskrit here, and one sentence of his may cover several lines."
    }
   },
   {
    "key": "kaivalya-upanishad",
    "en": "Kaivalya Upaniṣad",
-   "sa": "कैवल्योपनिषद्",
-   "shelf": "shruti",
    "file": "sa_kaivalyopaniSad",
    "mode": "bare",
    "input": "Jost Gippert, from a text by Anshuman Pandey",
-   "about": "Brahmā teaches Āśvalāyana the way to the aloneness (kaivalya) of the self, with Śiva as its form.",
    "depth": 0,
    "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)",
    "clean": [
@@ -619,19 +509,16 @@
     "from": "Minor Upanishads, vol. 1: Amritabindu and Kaivalya (Madras: Thompson, 1898)",
     "url": "https://archive.org/details/amritabindukaiva00mahauoft",
     "terms": "in the public domain",
-    "notes": "Words in brackets are his additions. In verse 11 his text has “bond” where the Sanskrit here has “sin”, and his verse 24 is shorter. Taken from a scan and matched to the verses here for this site; his notes are left out."
+    "notes": "Words in brackets are his additions. In verse 11 his text has “bond” where the Sanskrit here has “sin”."
    }
   },
   {
    "key": "brahmabindu-upanishad",
    "en": "Brahmabindu Upaniṣad",
-   "sa": "ब्रह्मबिन्दूपनिषद्",
-   "shelf": "shruti",
    "file": "sa_brahmabindUpaniSad",
    "mode": "mark",
    "prefix": "BrbUp",
    "input": "Oliver Hellwig",
-   "about": "Twenty-two verses on the mind, which binds when it clings and frees when it lets go.",
    "depth": 0,
    "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)",
    "english": {
@@ -639,19 +526,16 @@
     "from": "Minor Upanishads, vol. 1: Amritabindu and Kaivalya (Madras: Thompson, 1898)",
     "url": "https://archive.org/details/amritabindukaiva00mahauoft",
     "terms": "in the public domain",
-    "notes": "He calls it the Amṛtabindu Upaniṣad, another name for the same text. Words in brackets are his additions. Taken from a scan and matched to the verses here for this site; his notes are left out."
+    "notes": "He calls it the Amṛtabindu Upaniṣad, another name for the same text. Words in brackets are his additions."
    }
   },
   {
    "key": "nadabindu-upanishad",
    "en": "Nādabindu Upaniṣad",
-   "sa": "नादबिन्दूपनिषद्",
-   "shelf": "shruti",
    "file": "sa_nAdabindUpaniSad",
    "mode": "mark",
    "prefix": "NbiUp",
    "input": "Oliver Hellwig",
-   "about": "On the syllable Om as a bird, and the worlds reached by dying on each of its measures.",
    "depth": 0,
    "edition": "Ramamaya Tarkaratna’s edition (Calcutta, 1872)",
    "english": {
@@ -659,19 +543,16 @@
     "from": "Thirty Minor Upanishads (Madras, 1914)",
     "url": "https://archive.org/details/thirtyminorupani00xxxxuoft",
     "terms": "in the public domain",
-    "notes": "Words in brackets are his additions. He translated a longer version, and what follows the twenty verses here is left out. Taken from a scan and matched to the verses here for this site; his notes are left out."
+    "notes": "Words in brackets are his additions. He translated a longer version, and what follows the twenty verses here is left out."
    }
   },
   {
    "key": "raghuvamsha",
    "en": "Raghuvaṃśa",
-   "sa": "रघुवंशम्",
-   "shelf": "kavya",
    "file": "sa_kAlidAsa-raghuvaMza",
    "mode": "id",
    "prefix": "Ragh",
    "input": "",
-   "about": "Kālidāsa’s poem of the kings of Rāma’s line, from Dilīpa to Agnivarṇa.",
    "depth": 1,
    "ch": "Sarga",
    "edition": "A. Scharpé’s Kālidāsa Lexicon (Bruges, 1964)",
@@ -680,7 +561,7 @@
     "from": "The Raghuvaṁśa of Kālidāsa (Bombay, 1922–30)",
     "url": "https://archive.org/details/raghuvamsaofkali00kliduoft",
     "terms": "in the public domain",
-    "notes": "A literal prose translation, made for students; words in brackets are his. Some verses of sargas 11, 12, 13 and 15 have no English, because pages are missing or cannot be read in the only copy found. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "A literal translation, made for students; words in brackets are his. The verses without English, in cantos 11, 12, 13 and 15, are on pages that are missing or cannot be read in the only copy found."
    },
    "skip": "[*a-z]$",
    "mends": [
@@ -690,32 +571,26 @@
   {
    "key": "meghaduta",
    "en": "Meghadūta",
-   "sa": "मेघदूतम्",
-   "shelf": "kavya",
    "file": "sa_kAlidAsa-meghadUta",
    "mode": "id",
    "prefix": "KMgD",
    "input": "",
-   "about": "An exiled yakṣa asks a cloud to carry a message to his wife in Alakā.",
    "depth": 0,
    "english": {
     "by": "Arthur W. Ryder",
     "from": "Kalidasa: Translations of Shakuntala and Other Works (London, 1912)",
     "url": "https://archive.org/details/kalidasatranslat00kali",
     "terms": "in the public domain",
-    "notes": "A translation in rhymed verse, so it is free in places. His headings are left out, as are four stanzas (his Latter Cloud 4, 8, 11 and 50) whose Sanskrit is not in the text here; three others stand in the order of the Sanskrit. After Project Gutenberg’s copy, with five lines it lacks added from the printed book."
+    "notes": "A translation in rhymed verse, so it is free in places. Four of his stanzas, whose Sanskrit is not in the text here, are left out."
    }
   },
   {
    "key": "ritusamhara",
    "en": "Ṛtusaṃhāra",
-   "sa": "ऋतुसंहारम्",
-   "shelf": "kavya",
    "file": "sa_kAlidAsa-RtusaMhAra",
    "mode": "id",
    "prefix": "KalRs",
    "input": "",
-   "about": "The six seasons in six cantos, ascribed to Kālidāsa.",
    "depth": 1,
    "ch": "Sarga",
    "english": {
@@ -723,22 +598,18 @@
     "from": "The Ṛitusaṁhāra of Kālidāsa (Bombay: Vaman Yashwant, 1916)",
     "url": "https://archive.org/details/gss.102.ritusamharaofkal0000mrka",
     "terms": "in the public domain",
-    "notes": "A literal prose translation, made for students; words in brackets are his. Fourteen verses here are ones he printed in an appendix as later additions: 2.19, 3.23, 3.24, 4.10, 6.3, 6.11 and 6.30 to 6.37. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "A literal translation, made for students; words in brackets are his. Fourteen verses here are ones he printed in an appendix as later additions: 2.19, 3.23, 3.24, 4.10, 6.3, 6.11 and 6.30 to 6.37."
    }
   },
   {
    "key": "arthashastra",
    "en": "Arthaśāstra",
-   "sa": "अर्थशास्त्रम्",
-   "shelf": "shastra",
    "file": "sa_kauTilya-arthazAstra",
    "mode": "lead",
    "input": "Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society",
-   "about": "Kauṭilya on the king and his ministers, revenue, law, spies, foreign policy and war, in fifteen books.",
-   "work": "arthashastra",
    "depth": 2,
-   "part": "Book",
-   "ch": "Chapter",
+   "part": "Adhikaraṇa",
+   "ch": "Adhyāya",
    "unit": "sūtra",
    "lead": "^KAZ(\\d\\d\\.\\d+\\.\\d+)([a-z]*)/\\.?\\s*",
    "wrap": true,
@@ -759,19 +630,15 @@
     "from": "Kautilya’s Arthashastra (Bangalore: Government Press, 1915)",
     "url": "https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915",
     "terms": "in the public domain",
-    "notes": "The first English translation, made from the Mysore text, so its readings, figures and order sometimes differ from the edition here. He wrote in prose without numbers, and often makes one sentence of several sūtras; 89 sūtras are covered by the one beside them, or are not in his text, and have no English of their own. The names of plants, and the question marks, are his. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "The first English translation, made from the Mysore text, so its readings and figures sometimes differ from the edition here. He wrote in prose without numbers and often makes one sentence of several sūtras; a sūtra without English is covered by the one beside it, or is not in his text. The question marks are his."
    }
   },
   {
    "key": "kama-sutra",
    "en": "Kāma Sūtra",
-   "sa": "कामसूत्रम्",
-   "shelf": "shastra",
    "file": "sa_vAtsyAyana-kAmasUtra",
    "mode": "lead",
    "input": "Jean Fezas",
-   "about": "Vātsyāyana on pleasure as one of the aims of life, with virtue and wealth: the life of a man of the town, courtship, love, marriage, wives and courtesans, in seven books.",
-   "work": "kama-sutra",
    "depth": 2,
    "part": "Adhikaraṇa",
    "ch": "Adhyāya",
@@ -935,19 +802,16 @@
     "from": "The Kama Sutra of Vatsyayana (Kama Shastra Society, 1883)",
     "url": "https://www.gutenberg.org/ebooks/27827",
     "terms": "in the public domain",
-    "notes": "A free version, which often paraphrases, adds explanations and runs sūtras together; names are spelt as the book has them. Sūtras he leaves out have no English; nor, by choice, have 2.4.13, 2.8.11, 2.8.12, 2.8.14, 3.2.10 and 3.2.22 to 3.2.28, which describe sexual contact with a very young or unwilling bride. Text from Project Gutenberg, matched to the sūtras here for this site; the footnotes, preface and concluding remarks are left out."
+    "notes": "A free version, which often paraphrases, adds explanations and runs sūtras together. Some sūtras without English he leaves out. By choice the others have none here: 2.4.13, 2.8.11, 2.8.12, 2.8.14, 3.2.10 and 3.2.22 to 3.2.28 describe sexual contact with a very young or unwilling bride.",
+    "short": "Richard Burton and others"
    }
   },
   {
    "key": "surya-siddhanta",
    "en": "Sūrya Siddhānta",
-   "sa": "सूर्यसिद्धान्तः",
-   "shelf": "shastra",
    "file": "sa_sUryasiddhAnta",
    "mode": "lead",
    "input": "Michio Yano",
-   "about": "Astronomy taught by the Sun to the asura Maya: the ages of the world, the motions of the planets, eclipses and the making of instruments. The Kali Yuga Tracker counts by it.",
-   "work": "jyotisha",
    "depth": 1,
    "ch": "Adhyāya",
    "lead": "^(\\d+\\.\\d+)([a-z]):\\s*",
@@ -960,7 +824,7 @@
     "from": "Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)",
     "url": "https://archive.org/details/surya-siddhanta-burgess-translation",
     "terms": "in the public domain",
-    "notes": "Made with the help of the Society’s Committee of Publication. His sentences often run on from one verse to the next. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site."
+    "notes": "Made with the help of the American Oriental Society’s Committee of Publication. His sentences often run on from one verse to the next."
    }
   }
  ]

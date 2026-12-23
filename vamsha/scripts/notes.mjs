@@ -92,22 +92,3 @@ export function noteHtml(n, esc) {
     if (n.kind === "written") return `${word}: translated as it is written${en}, though doubtful.${say}`;
     return word ? `${word}${en}:${say}` : say.trim();
 }
-
-/** Where the notes are, for attributions.html: a fold per text, with a link to each page that has some. */
-export function notesIndex(esc, commentaries) {
-    const fold = (title, n, links) => `<details class="notes-index"><summary>${title}: ${n} note${n === 1 ? "" : "s"}</summary><p>${links.join(", ")}</p></details>`;
-    const out = [];
-    const bhp = Object.entries(bhagavataNotes());
-    if (bhp.length) out.push(fold("Bhāgavata Purāṇa", bhp.flatMap(([, vs]) => Object.values(vs)).flat().length,
-        bhp.map(([ch]) => `<a href="bhagavata/${ch.replace(".", "/")}.html#notes">${ch}</a>`)));
-    const gita = gitaNotes();
-    for (const { key, name } of commentaries) {
-        const ps = Object.entries(gita[key] || {});
-        if (ps.length) out.push(fold(`${esc(name)} on the Gītā`, ps.flatMap(([, l]) => l).length, ps.map(([k]) => {
-            if (k === "intro") return `<a href="gita/index.html#notes-${key}">introduction</a>`;
-            const [c, r] = k.split("."), [a, z] = r.split("-");
-            return `<a href="gita/${c}/${z}.html#notes-${key}">${c}.${a === z ? a : `${a}–${z}`}</a>`;
-        })));
-    }
-    return out;
-}

@@ -1,5 +1,5 @@
 """The library, as a scene: python scene.py <desk|tablet|phone> <what> <px wide> <samples>
-what: scene | hover:<book or all> | front:<book or all>, joined with commas. Run by Blender's Python (see README.md). Writes out/*.png and, with scene, out/<layout>.json (where each book is)."""
+what: scene | hover:<books> | front:<books>, joined with commas; <books> is all, or their ids joined with +. Run by Blender's Python (see README.md). Writes out/*.png and, with scene, out/<layout>.json (where each book is)."""
 import bpy, sys, json, math, random, os
 from mathutils import Vector, noise, Matrix
 from bpy_extras.object_utils import world_to_camera_view as proj
@@ -165,6 +165,7 @@ def place(name, height, loc, rot=0, pick=None, by='z'):
 def light(kind, loc, energy, color, size=.1, rot=None):
     d = bpy.data.lights.new('l', kind); d.energy = energy; d.color = color
     if kind == 'AREA': d.size = size
+    elif kind == 'SUN': d.angle = size
     else: d.shadow_soft_size = size
     o = bpy.data.objects.new('l', d); S.collection.objects.link(o); o.location = loc
     if rot: o.rotation_euler = (Vector(rot) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
@@ -180,38 +181,51 @@ def row(items, x0, x1, z, props):
             if len(i) > 2: props[i[2]] = (x + i[1] / 2, z)
             x += i[1]; continue
         rnd = random.Random(i + 'p'); w = B[i]['w']; e = book(B[i]); e.location = (x + w / 2, .035 + rnd.uniform(-.006, .012), z); e.rotation_euler = (0, 0, math.radians(rnd.uniform(-1.1, 1.1))); x += w + .0012
-U = 'upanisad-'; ups = [U + k for k in 'isa katha prasna mandukya taittiriya aitareya chandogya brhadaranyaka svetasvatara'.split()]
-at = {}
+G = {g: [b['id'] for b in BOOKS if b['group'] == g] for g in ('veda', 'epics', 'poetry', 'philosophy', 'law')}; V, E, P_, F, D = G.values()
+# what stands on each shelf, from the top: books, and what is between them. `P` is how far the
+# shelves are apart, `T` how thick, `B0` and `B1` how much of the case shows below and above them
 if layout == 'desk':
-    W, top = 1.38, .435; z0 = 0
-    row([('gap', .105, 'vase'), 'rigveda'] + ups + [('gap', .15, 'lamp'), 'gita', 'ramayana', 'harivamsha', 'bhagavata', ('gap', .20, 'elephant')], -W / 2, W / 2, 0, at)
-    shelves = [(-.05, 0), (top, top + .06)]; H0, H1 = -.215, top + .05; PLATE = (.66, .1, -.133)
+    W, P, T, B0, B1, side = 1.38, .465, .06, .085, .05, .05
+    ROWS = [[('gap', .125, 'vase')] + V[:10] + [('gap', .17, 'lamp')] + V[10:] + [('gap', .22, 'elephant')],
+            [('gap', .175, 'pot')] + E + [('gap', .125, 'carved')] + P_ + [('gap', .085)],
+            [('gap', .03)] + F + [('gap', .175, 'leaves')] + D + [('gap', .15, 'bowl')]]
 elif layout == 'tablet':
-    W = .77
-    row([('gap', .11, 'vase'), 'rigveda'] + ups, -W / 2, W / 2, .435, at)
-    row([('gap', .16, 'lamp'), 'gita', 'ramayana', 'harivamsha', 'bhagavata', ('gap', .20, 'elephant')], -W / 2, W / 2, 0, at)
-    shelves = [(-.035, 0), (.40, .435), (.80, .85)]; H0, H1 = -.18, .84; PLATE = (.6, .098, -.106)
+    W, P, T, B0, B1, side = .77, .44, .046, .07, .045, .02
+    ROWS = [[('gap', .11, 'vase')] + V[:10], V[10:] + [('gap', .17, 'lamp')] + E[:3], [('gap', .175, 'pot')] + E[3:], P_ + [('gap', .06), ('gap', .22, 'elephant')], [('gap', .14, 'carved')] + F, D + [('gap', .17, 'bowl')]]
 else:
-    W = .43; at = {}
-    row([('gap', .068, 'vase'), 'rigveda'] + ups[:5], -W / 2, W / 2, .70, at)
-    row(ups[5:9] + ['gita', ('gap', .095, 'lamp')], -W / 2, W / 2, .355, at)
-    row([('gap', .092, 'elephant'), 'ramayana', 'harivamsha', 'bhagavata'], -W / 2, W / 2, 0, at)
-    shelves = [(-.03, 0), (.325, .355), (.67, .70), (1.035, 1.075)]; H0, H1 = -.155, 1.065; PLATE = (.39, .074, -.096)
+    W, P, T, B0, B1, side = .43, .372, .043, .055, .04, .02
+    ROWS = [V[:7], V[7:], [('gap', .118, 'lamp')] + E[:3], E[3:], P_ + [('gap', .115, 'elephant')], [('gap', .066, 'vase')] + F[:7], F[7:] + [('gap', .06, 'carved')] + D[:3], D[3:] + [('gap', .088, 'bowl')]]
+at, plates = {}, []
+for n_, items in enumerate(ROWS):
+    z_ = (len(ROWS) - 1 - n_) * P; row(items, -W / 2, W / 2, z_, at)
+    for g in G:  # a plate under the books of each group
+        on = [bpy.data.objects[i] for i in items if isinstance(i, str) and B[i]['group'] == g]
+        if on: lo, hi = min(o.location.x - B[o.name]['w'] / 2 for o in on), max(o.location.x + B[o.name]['w'] / 2 for o in on); plates.append((g, (lo + hi) / 2, z_, hi - lo))
+shelves = [(z * P - T, z * P) for z in range(len(ROWS) + 1)]; H0, H1 = -T - B0, len(ROWS) * P - T + B1
 for i, (a, b_) in enumerate(shelves): box(f'plank{i}', (-W / 2 - .2, -.012, a), (W / 2 + .2, DEPTH, b_), PLANK, .004, .0035)
 box('back', (-W / 2 - .3, DEPTH, H0 - .3), (W / 2 + .3, DEPTH + .02, H1 + .3), BACK, 0)
-side = .05 if layout == 'desk' else .02
 for s in (-1, 1): box(f'post{s}', tuple(sorted((s * W / 2, s * (W / 2 + side + .1))))[:1] + (-.022, H0 - .2), tuple(sorted((s * W / 2, s * (W / 2 + side + .1))))[1:] + (DEPTH, H1 + .2), POST, .004, .003)
-
-# below the shelf, a rail with a brass plate for the name of the book
-box('apron', (-W / 2 - .2, .004, H0 - .1), (W / 2 + .2, .05, shelves[0][0]), PLANK, .003, .002)
-for z_ in (shelves[0][0] - .006, H0 + .012): box(f'bead{z_}', (-W / 2 - .2, -.004, z_ - .006), (W / 2 + .2, .01, z_ + .006), POST, .005)
-def brass(name, k=1.0):
-    n = N(name); w = n.coords(1); a = n.noise(w, 16, 6, .65); c = n.mix(n.ramp(a, .32, .66), (.42, .25, .085, 1), (.83, .60, .27, 1)); c = n.mix(1.0, c, n.ramp(n.noise(n.coords((5, 5, 240)), 1.0, 3), .3, .7, (.86, .84, .8, 1), (1, 1, 1, 1)), 'MULTIPLY')
-    n.l(c, n.b.inputs['Base Color']); n.b.inputs['Metallic'].default_value = .82; n.l(n.math('ADD', n.math('MULTIPLY', a, .3), .36), n.b.inputs['Roughness']); return n.m
-BR = brass('brass'); pw, ph, pz = PLATE
-box('plate', (-pw / 2, -.0035, pz - ph / 2), (pw / 2, .006, pz + ph / 2), BR, .003)
-for sx in (-1, 1):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.0048, location=(sx * (pw / 2 - .012), -.0035, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
+# the foot of the case, under the lowest shelf
+box('apron', (-W / 2 - .2, .004, H0 - .1), (W / 2 + .2, .05, -T), PLANK, .003, .002)
+box('bead', (-W / 2 - .2, -.004, -T - .012), (W / 2 + .2, .01, -T), POST, .005)
+PW, PH = {'desk': (.40, .043), 'tablet': (.32, .033), 'phone': (.255, .031)}[layout]
+def brass(name):
+    """Rubbed brass, with a line engraved round it: darker in the line and out at the edges."""
+    n = N(name); w = n.coords(1); a = n.noise(w, 34, 5, .6); c = n.mix(n.ramp(a, .3, .75), (.60, .43, .17, 1), (.83, .64, .31, 1))
+    sep = n.add('ShaderNodeSeparateXYZ'); g = n.add('ShaderNodeTexCoord'); n.l(g.outputs['Generated'], sep.inputs[0])
+    near = lambda v, size: n.math('MULTIPLY', n.math('MINIMUM', v, n.math('SUBTRACT', 1.0, v)), size)
+    d = n.math('MINIMUM', near(sep.outputs[0], PW), near(sep.outputs[2], PH)); line = n.math('COMPARE', d, PH * .115); line.node.inputs[2].default_value = .00042
+    worn = n.ramp(n.math('MULTIPLY', d, 100), .02, .5, (.30, .24, .17, 1), (1, 1, 1, 1)); c = n.mix(1.0, c, worn, 'MULTIPLY'); c = n.mix(line, c, (.10, .055, .02, 1))
+    n.l(c, n.b.inputs['Base Color']); n.b.inputs['Metallic'].default_value = 1.0; n.l(n.math('ADD', n.math('MULTIPLY', n.noise(n.coords((6, 6, 900)), 1.0, 3), .08), .27), n.b.inputs['Roughness']); return n.m
+BR = brass('brass'); PLATES = []
+def dome(name, x, z, y, m):  # the face of a plate, a little proud in the middle, so that it catches the light in a band
+    NX, NZ = 48, 14; vs = [(x - PW / 2 + PW * i / NX, y - .0011 * (1 - (2 * j / NZ - 1) ** 2) * min(1, 9 * min(i, NX - i) / NX) - .0002, z - PH / 2 + PH * j / NZ) for j in range(NZ + 1) for i in range(NX + 1)]
+    o = mesh(name, vs, [(j * (NX + 1) + i, j * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i) for j in range(NZ) for i in range(NX)], m)
+    for f in o.data.polygons: f.use_smooth = True
+for g, x, z, span in plates:
+    pz = z - T / 2; PLATES.append((g, x, pz, PW)); box(f'plate-{g}-{pz:.2f}', (x - PW / 2, -.0165, pz - PH / 2), (x + PW / 2, -.008, pz + PH / 2), BR, .0012); dome(f'face-{g}-{pz:.2f}', x, pz, -.0165, BR)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.0026, location=(x + sx * (PW / 2 - .0095), -.0172, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
 def pothi(x, z, L_, h):  # a palm-leaf manuscript between its boards, tied with cord
     n = N('leaf'); q = n.noise(n.coords((3, 3, 1500)), 1.0, 3); c = n.mix(n.ramp(q, .3, .7), (.20, .11, .045, 1), (.40, .25, .11, 1)); n.l(c, n.b.inputs['Base Color']); n.b.inputs['Roughness'].default_value = .8
     bp = n.add('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .0008; n.l(q, bp.inputs['Height']); n.l(bp.outputs[0], n.b.inputs['Normal'])
@@ -224,8 +238,16 @@ def pothi(x, z, L_, h):  # a palm-leaf manuscript between its boards, tied with 
         o = bpy.data.objects.new('cord', cu); S.collection.objects.link(o); cu.materials.append(k.m)
 
 # ---- what else is on it
-x, z = at['vase']; place('brass_vase_01', .2 if layout == 'phone' else .27, (x, .11, z), 20)
-x, z = at['elephant']; EH, EL = (.024, .088) if layout == 'phone' else (.036, .186); pothi(x, z, EL, EH); z += EH; place('carved_wooden_elephant', .083 if layout == 'phone' else .135, (x, .09, z), 0)
+small = layout == 'phone'
+def on(name): return at.get(name)
+if on('vase'): x, z = at['vase']; place('brass_vase_01', .2 if small else .27, (x, .11, z), 20)
+if on('pot'): x, z = at['pot']; place('brass_pot_01', .118, (x, .12, z), 25)
+if on('carved'): x, z = at['carved']; place('brass_vase_03', .11 if small else .215, (x, .10, z), 30)
+if on('bowl'): x, z = at['bowl']; place('brass_pot_02', .045 if small else .072, (x, .115, z), 14)
+if on('elephant'): x, z = at['elephant']; EH, EL = (.024, .104) if small else (.036, .186); pothi(x, z, EL, EH); z += EH; place('carved_wooden_elephant', .09 if small else .135, (x, .09, z), 0)
+if on('leaves'):
+    x, z = at['leaves']
+    for L_, h_, dx in ((.160, .034, 0), (.150, .030, .004), (.138, .026, -.004)): pothi(x + dx, z, L_, h_); z += h_ + .0004
 x, z = at['lamp']
 ms, k = place('brass_diya_lantern', {'desk': .62, 'tablet': .62, 'phone': .5}[layout], (x, .10, z + (.05 if layout != 'phone' else .004)), 15)
 # the chain ends at the shelf that it hangs from
@@ -259,13 +281,14 @@ flame((x, .098, z + (.112 if layout != 'phone' else .052)), .034 if layout != 'p
 # ---- light: a low sun through a window on the left, a warm room behind you
 wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = img('ph/fireplace.hdr'); nt.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 cz = (H0 + H1) / 2
-light('AREA', (-1.15, -2.2, cz + 1.05) if layout != 'phone' else (-.7, -2.4, cz + .75), 64 if layout != 'phone' else 62, (1, .81, .60), .7, (0, .05, cz))
-light('AREA', (1.7, -1.8, cz + .5) if layout != 'phone' else (1.1, -2.2, cz - .2), 20 if layout != 'phone' else 26, (1, .84, .66), 1.2, (.3, .05, cz))
+# (parallel, so that it falls alike on every shelf)
+light('SUN', (-1.15, -2.2, cz + 1.05) if layout != 'phone' else (-.7, -2.4, cz + .75), 2.9, (1, .81, .60), math.radians(15), (0, .05, cz))
+light('SUN', (1.7, -1.8, cz + .5) if layout != 'phone' else (1.1, -2.2, cz - .2), 1.0 if layout != 'phone' else 1.35, (1, .84, .66), math.radians(27), (.3, .05, cz))
 
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); S.collection.objects.link(cam); S.camera = cam
-VW = W + 2 * side - .01; VH = H1 - H0; dist = 3.4 if layout != 'phone' else 4.2
+VW = W + 2 * side - .01; VH = H1 - H0; dist = {'desk': 4.4, 'tablet': 6.5, 'phone': 8.5}[layout]
 cam.location = (0, -dist, cz + (.10 if layout != 'phone' else .12)); cam.rotation_euler = (Vector((0, 0, cz)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36; cam.data.lens = 36 * dist / VW
+cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36; cam.data.lens = 36 * dist / VW; cam.data.clip_end = 60
 S.render.resolution_x = PX; S.render.resolution_y = round(PX * VH / VW); S.render.resolution_percentage = 100
 bpy.context.view_layer.update()
 
@@ -280,8 +303,8 @@ def render(path):
 info = {'w': S.render.resolution_x, 'h': S.render.resolution_y, 'books': {b['id']: front(bpy.data.objects[b['id']]) for b in BOOKS}, 'hover': {}}
 def flat(x0, x1, za, zb, y): a = proj(S, cam, Vector((x0, y, zb))); b_ = proj(S, cam, Vector((x1, y, za))); return [a.x, 1 - a.y, b_.x, 1 - b_.y]
 info['flame'] = flat(at['lamp'][0], at['lamp'][0], at['lamp'][1] + (.13 if layout != 'phone' else .066), at['lamp'][1] + .13, .098)[:2]
-info['plate'] = flat(-pw / 2, pw / 2, pz - ph / 2, pz + ph / 2, -.0035)
-info['planks'] = [1 - proj(S, cam, Vector((0, -.012, (a + b_) / 2))).y for a, b_ in shelves]
+info['plates'] = [[g] + flat(x - pw / 2, x + pw / 2, pz - PH / 2, pz + PH / 2, -.0165) for g, x, pz, pw in PLATES]
+info['under'] = [1 - proj(S, cam, Vector((0, -.012, a))).y for a, b_ in shelves][::-1]  # the under side of each shelf, from the top: where the picture may be cut
 if 'scene' in whats: json.dump(info, open(R + f'out/{layout}.json', 'w')); 
 if 'scene' in whats: render(R + f'out/{layout}.png')
 for w_ in whats:
@@ -289,9 +312,10 @@ for w_ in whats:
         a = [float(q) for q in w_[5:].split(':')]; S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = a; render(R + f'out/{layout}-crop.png'); S.render.use_border = False
 for w_ in whats:
     if w_.startswith('hover:'):
-        for id in (B if w_ == 'hover:all' else [w_[6:]]):
+        for id in (B if w_ == 'hover:all' else w_[6:].split('+')):
+            if os.environ.get('LIBRARY_KEEP') and os.path.exists(R + f'out/{layout}-{id}.json'): continue
             e = bpy.data.objects[id]; keep = e.location.copy(), e.rotation_euler.copy()
-            e.location = (keep[0].x, -.155, keep[0].z + .006); e.rotation_euler = (math.radians(1.5), 0, math.radians(-19)); bpy.context.view_layer.update()
+            e.location = (keep[0].x, -.105, keep[0].z + .004); e.rotation_euler = (math.radians(1.5), 0, math.radians(-19)); bpy.context.view_layer.update()
             r = rect(e); m = .012; r = [max(0, r[0] - m), max(0, r[1] - m * 2), min(1, r[2] + m * 1.6), min(1, r[3] + m * 3)]
             S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = r[0], r[2], 1 - r[3], 1 - r[1]
             render(R + f'out/{layout}-{id}.png'); json.dump(r, open(R + f'out/{layout}-{id}.json', 'w'))
@@ -301,7 +325,8 @@ for w_ in whats:
         for o in bpy.data.objects: o.hide_render = True
         for l_ in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(l_)
         bg.inputs[1].default_value = .35; S.render.use_border = False
-        for id in (B if w_ == 'front:all' else [w_[6:]]):
+        for id in (B if w_ == 'front:all' else w_[6:].split('+')):
+            if os.environ.get('LIBRARY_KEEP') and os.path.exists(R + f'out/front-{id}.png'): continue
             e = bpy.data.objects[id]; e.location = (0, 0, 0); e.rotation_euler = (0, 0, 0); b = B[id]; bpy.context.view_layer.update()
             for o in e.children: o.hide_render = False
             X = b['w'] / 2; L1 = light('AREA', (X + .75, -.15, b['h'] + .55), 17, (1, .93, .82), .3, (X, .1, b['h'] * .55))

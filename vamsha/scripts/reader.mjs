@@ -1,39 +1,102 @@
-/* The line of controls every reader's page of text shares, above the title: the
- * way back up on the left; the verse menu and "Choose what to show" on the right.
- * reader.js runs it, site.css lays it out. */
+/* Every page of every text is made here, so that a title, a verse, a list of contents or a
+ * credit looks and works the same in all of them. A reader's script (ramayana.mjs, texts.mjs …)
+ * only says what its text is, as one or more works:
+ *
+ *   { at, key, layers, division, chapter, unit, credit, source, note, divisions }
+ *
+ *   at         the folder of its pages: "ramayana", "texts/yoga-sutra". Its names and the one line
+ *              about it are those of the bookcase (BOOKS in book.mjs)
+ *   key        where the reader's choice of what to show is remembered
+ *   layers     what there is to show, in order: the names of LAYERS below, or layers of its own
+ *   division   what its largest parts are called, in English and by its own word: ["book", "Kāṇḍa"];
+ *   chapter    its chapters likewise, ["chapter", "Sarga"], and
+ *   unit       its verses, in English: "verse" when nothing is said
+ *   credit     { sa, en }: whose each text is, in a few words
+ *   source     the text's entry in attributions.html
+ *   note       a sentence the title page needs, where the text is not whole
+ *   divisions  [{ n, title, sa, about, dir, chapters }]: one, without a title, for a text that is not
+ *              divided. With `dir` ("1") a division has a page of its own, which lists its chapters;
+ *              without, its chapters are listed under its name in the book's contents
+ *   chapters   [{ n, ref, file, over, title, sa, name, items, intro, doubts, after, credit, layers, extra }]:
+ *              `ref` is how it is cited ("1.2"), `over` and `sa` the lines over its title, English and
+ *              Sanskrit, where its number does not make them, `name` its Sanskrit name for the contents,
+ *              and `extra` a chapter that is not part of the text and is not counted with it
+ *   items      in the order they are read:
+ *              { h, sa, id }                                 a heading within the chapter
+ *              { id, n, l, sp, iast, words, en, enSp, gloss, prose }
+ *                                                            a verse: its number, its lines in IAST (or
+ *                                                            Devanagari), who speaks (in both languages),
+ *                                                            its anvaya ([[word, meaning], …]), its
+ *                                                            English (HTML), its commentary (paragraphs),
+ *                                                            and whether it is prose
+ *              { verses: [verse, …], en }                    verses that share one passage of English
+ *
+ * workPages() makes the pages, and workRows() the rows of the site's search. */
+import { readFileSync } from "node:fs";
+import { posix } from "node:path";
+import { BOOKS } from "./book.mjs";
+import { toDevanagari, toIAST } from "./translit.mjs";
 
-/** The way up, ending at the page's parent: the title below names the page itself.
- *  `links` is [[href, HTML label], …], outermost first. */
-export const crumbs = (links) =>
-    `<nav class="crumbs" aria-label="Breadcrumb">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" › ")}</nav>`;
+/* ---- words and numbers ------------------------------------------------------------------ */
 
-/** "Choose what to show". `key` names the reader's choice in localStorage; `groups` is
- *  [[legend, [{ key, label, on, na }]], …], `na` marking a text this page does not have. */
-const showPanel = (key, groups) => [
-    `<details class="show">`,
-    `    <summary>Choose what to show</summary>`,
-    `    <div class="show-form" role="group" aria-label="What to show" data-key="${key}">`,
-    ...groups.flatMap(([legend, items]) => [
-        `        <fieldset>`,
-        `            <legend>${legend}</legend>`,
-        ...items.map((s) => s.na
-            ? `            <label class="na" title="Not available for this verse"><input type="checkbox" id="show-${s.key}" disabled> ${s.label}</label>`
-            : `            <label><input type="checkbox" id="show-${s.key}"${s.on ? " checked" : ""}> ${s.label}</label>`),
-        `        </fieldset>`,
-    ]),
-    `    </div>`,
-    `</details>`,
-].join("\n");
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const num = (n) => n.toLocaleString("en-GB");
+export const devNum = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[+d]);
+export const count = (n, one) => `${num(n)} ${one}${n === 1 ? "" : "s"}`;
+/** The first `n` letters or so, to the end of a word. */
+export const short = (s, n) => (s.length <= n ? s : `${s.slice(0, n + 1).replace(/[\s,;:.–—-]*\s\S*$/, "")}…`);
+/** Straight quotation marks and apostrophes made curly, and two hyphens a dash. */
+export const curly = (s) => s.replace(/\s*--+\s*/g, "—")
+    .replace(/(^|[\s([{—–‘-])"(?=\S)/g, "$1“").replace(/"/g, "”")
+    .replace(/(^|[\s([{—–“-])'(?=(?:tis|twas|twere|twill|neath|gainst|tween|mid|mongst)\b)/gi, "$1’")
+    .replace(/(^|[\s([{—–“-])'(?=\S)/g, "$1‘").replace(/'/g, "’");
 
-/** The whole line. `jump` is the verse menu's data attributes: data-verses for verses on
- *  this page, or data-count and data-verse where each verse has a page of its own. */
-export const readerBar = ({ up, key, groups, jump, label = "Verse" }) => `<div class="reader-bar">
+/** The texts' own words for their parts. In English they are books, chapters and verses,
+ *  whatever the text calls them; its own word stands on the Sanskrit side. */
+const TERMS = {
+    Aṃśa: "अंशः", Skandha: "स्कन्धः", Kāṇḍa: "काण्डम्", Maṇḍala: "मण्डलम्", Rātra: "रात्रम्", Praśna: "प्रश्नः", Adhikaraṇa: "अधिकरणम्",
+    Adhyāya: "अध्यायः", Pāda: "पादः", Āhnika: "आह्निकम्", Prakaraṇa: "प्रकरणम्", Upadeśa: "उपदेशः", Prapāṭhaka: "प्रपाठकः",
+    Vallī: "वल्ली", Sarga: "सर्गः", Sūkta: "सूक्तम्", Khaṇḍa: "खण्डः", Brāhmaṇa: "ब्राह्मणम्", Anuvāka: "अनुवाकः",
+};
+export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** ["book", "Kāṇḍa"], 2 → "book 2", "काण्डम् २". */
+export const named = (what, n) => (what ? `${what[0]} ${n}` : "");
+export const namedSa = (what, n) => (what ? `${TERMS[what[1]] || fail(`no Sanskrit for ${what[1]}: see TERMS in reader.mjs`)} ${devNum(n)}` : "");
+
+const TITLES = JSON.parse(readFileSync(new URL("../data/titles.json", import.meta.url), "utf8"));
+/** The title of a chapter ("ramayana/1/1") or of a book of a text ("ramayana/1"), from data/titles.json. */
+export const titleOf = (id) => TITLES[id] || fail(`data/titles.json has no title for ${id}`);
+function fail(m) { throw new Error(m); }
+
+/* ---- what can be shown -------------------------------------------------------------------- */
+
+export const LAYERS = {
+    sa: { key: "sa", label: "Sanskrit", on: true },
+    iast: { key: "iast", label: "Transliteration", on: true },
+    anvaya: { key: "anvaya", label: "Anvaya, word by word", on: true },
+    en: { key: "en", label: "English", on: true },
+    bh: { key: "bh", label: "Śaṅkara’s commentary", on: true },
+};
+
+/** The line of controls: the way back up on the left; the verse menu and what to show on the right.
+ *  reader.js runs them. `up` is [[href, name], …], outermost first; `groups` [[legend, [{ key,
+ *  label, on, na }]], …], `na` for a text this page has not got; `jump` the menu's data where every
+ *  verse has a page of its own. */
+export const readerBar = ({ up, key, groups, jump, unit = "Verse" }) => `<div class="reader-bar">
 ${crumbs(up)}
 <div class="reader-tools">
-<div class="jump" ${jump} hidden><label>${label} <select></select></label></div>
-${showPanel(key, groups)}
+<select class="jump" aria-label="Go to" data-unit="${unit}"${jump ? ` ${jump}` : ""} hidden></select>
+<details class="show">
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="${key}">
+${groups.map(([legend, items]) => `<fieldset>
+${legend ? `<legend>${legend}</legend>\n` : ""}${items.map((s) => `<label${s.na ? ` class="na"` : ""}><input type="checkbox" id="show-${s.key}"${s.na ? " disabled" : s.on ? " checked" : ""}> ${s.label}</label>`).join("\n")}
+</fieldset>`).join("\n")}
+</div>
+</details>
 </div>
 </div>`;
+export const crumbs = (up) => `<nav class="crumbs" aria-label="Breadcrumb">${up.map(([href, name]) => `<a href="${href}">${name}</a>`).join(" › ")}</nav>`;
 
 /** Prose English that does not divide verse by verse: `passages` ([{v: [first, last], en}],
  *  numbers as strings) laid over a chapter's verse numbers. Returns runs in order, each
@@ -51,4 +114,214 @@ export function englishRuns(numbers, passages, where) {
     }
     while (at < numbers.length) runs.push({ from: at, to: at++ });
     return runs;
+}
+/** A chapter's verses and its passages of English as items. */
+export const inRuns = (verses, passages, where) => englishRuns(verses.map((v) => v.at ?? v.n), passages, where)
+    .map(({ from, to, en }) => (from === to ? { ...verses[from], en: en && esc(curly(en)) } : { verses: verses.slice(from, to + 1), en: esc(curly(en)) }));
+
+/* ---- a verse ------------------------------------------------------------------------------ */
+
+const END = /\s*(?:\|+|\/+|[।॥][।॥\s]*)\s*$/;
+// the editors' brackets inside a word (labdh[v]ā) cannot be set in Devanagari
+const nagari = (l) => toDevanagari(l.replace(/\S*\[[^\]\s]*\]\S*/g, (t) => (/^\[[^\]]*\]$/.test(t) ? t : t.replace(/[[\]]/g, ""))));
+const isNagari = (l) => /[\u0900-\u097f]/.test(l);
+
+/** A verse's lines in both scripts. A daṇḍa ends each line and its number closes the last; where the
+ *  source marks its own (a long metre printed in four lines has only two), they are kept. */
+export function scripts({ l, n, iast }) {
+    const marked = l.slice(0, -1).some((x) => END.test(x)), last = l.length - 1;
+    const no = String(n).replace(/ \((\d+)\)$/, ".$1"), close = /^[1-9][\d.]*$/.test(no) ? `\u00a0॥\u00a0${devNum(no)}\u00a0॥` : "\u00a0॥";
+    const put = (lines, to, one, end) => lines.map((x, i) => to(x.replace(END, "")) + (i === last ? end : !marked || END.test(l[i]) ? one : ""));
+    return {
+        sa: put(l, isNagari(l[0]) ? (x) => x : nagari, "\u00a0।", close),
+        iast: put(iast || l, isNagari((iast || l)[0]) ? toIAST : (x) => x, "\u00a0|", "\u00a0||").map((x) => x.replace(/'/g, "’")),
+    };
+}
+
+const speaker = (sp) => `<p class="speaker" lang="sa" data-show="sa">${esc(isNagari(sp) ? sp : nagari(sp))}</p>
+<p class="speaker" lang="sa-Latn" data-show="iast">${esc(isNagari(sp) ? toIAST(sp) : sp)}</p>\n`;
+
+/** A verse's words in prose order, each with its meaning. */
+export const anvaya = (words) => `<p class="anvaya" data-show="anvaya">${words.map(([w, m]) => `<i lang="sa-Latn">${esc(w.replace(/'/g, "’"))}</i> ${esc(curly(m))}`).join("; ")}.</p>`;
+
+function sanskrit(v) {
+    const t = scripts(v);
+    return `${v.sp ? speaker(v.sp) : ""}<p class="sloka" lang="sa" data-show="sa">${t.sa.map(esc).join("<br>")}</p>
+<p class="iast" lang="sa-Latn" data-show="iast">${t.iast.map(esc).join("<br>")}</p>${v.words ? `\n${anvaya(v.words)}` : ""}`;
+}
+
+export const gloss = (paras, name = "") => `<div class="bv-bh comm" data-show="bh">
+${name ? `<p class="bh-h">${name}</p>\n` : ""}${paras.map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
+</div>`;
+
+/** A verse, a passage of several, or a heading. A work may give a verse's number somewhere else to
+ *  lead than to itself (`href`), and write its English its own way where it has more than one (`english`). */
+function item(x, { prose, href, english }) {
+    if (x.h) return `<h2 class="sec" id="${x.id}">${x.sa ? `<span class="sec-sa" lang="sa">${x.sa}</span> ` : ""}<span class="sec-en">${esc(x.h)}</span></h2>`;
+    const verses = x.verses || [x], [a] = verses, z = verses[verses.length - 1], one = verses.length === 1;
+    const n = one ? a.n : `${a.n}–${z.n.split(".").pop()}`, to = href?.(a);
+    return `<div class="bv${prose || a.prose ? " prose" : ""}"${one ? ` id="${a.id}"` : ""}>
+<p class="bv-n"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
+<div class="bv-sa">
+${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-n="${esc(v.n)}">\n${sanskrit(v)}\n</div>`).join("\n")}
+</div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en">${x.enSp ? `<p class="speaker">${esc(curly(x.enSp))}</p>` : ""}<p>${x.en}</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
+</div>`;
+}
+
+/* ---- pages -------------------------------------------------------------------------------- */
+
+/** A whole page. `site` has what build.mjs stamps on every page: { seoLines, headerLines }. */
+export function page(site, file, { title, description, body, current = "texts/index.html", script = "reader.js" }) {
+    const up = "../".repeat(file.split("/").length - 1), name = title === "Indic Library" ? title : `${title} · Indic Library`;
+    return [
+        `<!DOCTYPE html>`,
+        `<html lang="en">`,
+        `<head>`,
+        `<meta charset="UTF-8">`,
+        `<meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+        `<title>${esc(name)}</title>`,
+        `<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">`,
+        `<link rel="stylesheet" href="${up}site.css">`,
+        ...site.seoLines(file, name, description),
+        ...(script ? [`<script src="${up}${script}" defer></script>`] : []),
+        `</head>`,
+        `<body>`,
+        ...site.headerLines(file, current).map((l) => l.trim()),
+        body,
+        `</body>`,
+        `</html>`,
+        ``,
+    ].join("\n");
+}
+
+export const relative = (from, to) => posix.relative(posix.dirname(from), to);
+/** The pages before and after, by their names; the arrow keys go to them too (reader.js). */
+export const pager = (from, prev, next) => (prev || next ? `<nav class="pager" aria-label="Before and after">
+${[[prev, "prev", "Before"], [next, "next", "After"]].filter(([x]) => x).map(([x, rel, word]) => `<a rel="${rel}" href="${relative(from, x.file)}"><span>${word}</span> ${esc(x.name)}</a>`).join("\n")}
+</nav>
+` : "");
+
+/** Whose the texts of a page are: a line for each side of the book. */
+export const credits = (sa, en) => `<p class="by by-sa" data-show="sa">${sa}</p>
+<p class="by by-en" data-show="en">${en}</p>`;
+
+/** The head of a chapter: its Sanskrit side, then the English. */
+export const chapterHead = ({ sa, over, title, by }) => `<header class="ch-head">
+${sa ? `<p class="ch-sa" lang="sa">${sa}</p>\n` : ""}${over ? `<p class="over">${esc(over)}</p>\n` : ""}<h1>${esc(title)}</h1>
+${by}
+</header>`;
+
+/** The title of a book, or of a part of one, for its first page. */
+export const titlePage = ({ sa, over, en, about, facts, by }) => `<header class="title">
+<p class="title-sa" lang="sa">${sa}</p>
+${over ? `<p class="over">${esc(over)}</p>\n` : ""}<h1>${esc(en)}</h1>
+${about ? `<p class="lede">${esc(about)}</p>\n` : ""}<p class="facts">${facts}</p>
+${by ? `${by}\n` : ""}</header>`;
+
+/** A list of contents: a row's number, its title, its own name in Sanskrit or a line about it. */
+export const contents = (from, rows) => `<ol class="toc">
+${rows.map(({ n, file, title, sa, about }) => `<li><a href="${relative(from, file)}">${n ? `<span class="n">${esc(n)}</span> ` : ""}<span class="t">${esc(title)}</span>${sa ? ` <span class="s" lang="sa">${sa}</span>` : ""}${about ? ` <span class="d">${esc(about)}</span>` : ""}</a></li>`).join("\n")}
+</ol>`;
+
+const bookOf = (w) => BOOKS.find((b) => b.at === w.at) || fail(`${w.at} is not on the bookcase: see GROUPS in book.mjs`);
+const versesIn = (x) => (x.h ? 0 : x.verses ? x.verses.length : 1);
+const versesOf = (c) => (c.extra ? 0 : sum(c.items, versesIn));
+export const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
+/** What part of a work's verses have English: 0.996. The build asks for 95 in a hundred. */
+export function inEnglish(w) {
+    const items = w.divisions.flatMap((d) => d.chapters).filter((c) => !c.extra).flatMap((c) => c.items);
+    return sum(items.filter((x) => x.en), versesIn) / sum(items, versesIn);
+}
+/** The words of a piece of HTML. */
+const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>|<a class="nref"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+/** How a chapter begins, in English. */
+const opening = (c, n) => { const x = c.items.find((i) => i.en); return x ? short(plain(x.en), n) : ""; };
+
+/** Every page of a work: {file: html}. */
+export function workPages(w, site) {
+    const book = bookOf(w), pages = {}, index = `${w.at}/index.html`, unit = w.unit || "verse";
+    const all = w.divisions.flatMap((d) => d.chapters.map((c) => ({ d, c, file: c.file, name: c.title })));
+    const single = all.length === 1, divided = w.divisions.length > 1;
+    const by = (file, c) => {
+        const { sa, en } = { ...w.credit, ...(c?.credit || {}) }, to = `${relative(file, "attributions.html")}#${w.source}`;
+        return credits(`Sanskrit: <a href="${to}">${esc(sa)}</a>`, `English: <a href="${to}">${esc(en)}</a>`);
+    };
+    const facts = `${[divided && w.division ? count(w.divisions.length, w.division[0]) : "", single ? "" : count(all.filter(({ c }) => !c.extra).length, w.chapter[0]), count(sum(all, ({ c }) => versesOf(c)), unit)].filter(Boolean).join(", ")}.${w.note ? ` ${esc(w.note)}` : ""}`;
+    const front = (file, c) => titlePage({ sa: book.sa, en: book.en, about: book.about, facts, by: by(file, c) });
+    const partFile = (d) => `${w.at}/${d.dir}/index.html`;
+
+    /* ---- the chapters ---- */
+    all.forEach(({ d, c, file }, i) => {
+        const over = c.over ?? cap([named(w.division, d.n), named(w.chapter, c.n)].filter(Boolean).join(", "));
+        const sa = c.sa ?? [d.sa || namedSa(w.division, d.n), namedSa(w.chapter, c.n)].filter(Boolean).join(", ");
+        const words = c.items.some((x) => x.words || x.verses?.some((v) => v.words)), glossed = c.intro || c.items.some((x) => x.gloss);
+        const layers = (c.layers || w.layers).filter((k) => (k !== "anvaya" || words) && (k !== "bh" || glossed)).map((k) => (typeof k === "string" ? LAYERS[k] : k));
+        pages[file] = page(site, file, {
+            title: single ? book.en : `${book.en}${c.extra ? "" : ` ${c.ref}`}: ${c.title}`,
+            description: `${single ? `${book.en}. ${book.about}` : `${book.en}, ${over.charAt(0).toLowerCase() + over.slice(1)}: ${c.title}.`} ${c.extra ? "In" : `${count(versesOf(c), unit)} in`} Sanskrit and transliteration, with an English translation.${single ? "" : ` “${opening(c, 110)}”`}`,
+            body: `<main class="page reader">
+${readerBar({
+                up: single ? [] : [[relative(file, index), esc(book.en)], ...(d.dir ? [[relative(file, partFile(d)), cap(named(w.division, d.n))]] : [])],
+                key: w.key, groups: [["", layers]], unit: cap(unit),
+            })}
+<article class="reader-main" data-book="${esc(book.en)}" data-sa="${book.sa}"${single ? "" : ` data-ref="${esc(c.ref)}"`}>
+${single ? front(file, c) : chapterHead({ sa, over, title: c.title, by: by(file, c) })}
+${c.intro?.length ? `<section class="intro comm" data-show="bh" aria-label="Śaṅkara’s introduction">
+${c.intro.map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
+</section>
+` : ""}<div class="bverses">
+${c.items.map((x) => item(x, w)).join("\n")}
+</div>
+${c.after || ""}${c.doubts?.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Notes on the text</h2>
+<ul>
+${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(x)}</li>` : `<li id="note-${x.id}"><a href="#${x.id}">${esc(x.n)}</a> ${x.html}</li>`)).join("\n")}
+</ul>
+</section>
+` : ""}${pager(file, all[i - 1], all[i + 1])}</article>
+</main>`,
+        });
+    });
+    if (single) return pages;
+
+    /* ---- the contents of the book, and of each part of it that has a page of its own ---- */
+    const rows = (d) => d.chapters.map((c) => ({ n: c.extra ? "" : String(c.n), file: c.file, title: c.title, sa: c.name }));
+    const dirs = w.divisions.filter((d) => d.dir);
+    pages[index] = page(site, index, {
+        title: book.en,
+        description: `${book.en} (${book.sa}). ${book.about} ${facts} In Sanskrit and transliteration, with an English translation.`,
+        body: `<main class="page front">
+${front(index)}
+<h2 class="toc-h" id="contents">Contents</h2>
+${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFile(d), title: d.title, about: d.about })))
+        : w.divisions.map((d) => `${divided ? `<h3 class="toc-part">${esc(d.over ?? cap(named(w.division, d.n)))}${d.title ? `<span>${esc(d.title)}</span>` : ""}</h3>\n` : ""}${contents(index, rows(d))}`).join("\n")}
+</main>`,
+    });
+    dirs.forEach((d, i) => {
+        const file = partFile(d), beside = (x) => x && { file: partFile(x), name: x.title };
+        const facts = `${count(d.chapters.length, w.chapter[0])}, ${count(sum(d.chapters, versesOf), unit)}.`;
+        pages[file] = page(site, file, {
+            title: `${book.en}, ${named(w.division, d.n)}: ${d.title}`,
+            description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${d.about ? `${d.about} ` : ""}${facts} In Sanskrit and transliteration, with an English translation.`,
+            body: `<main class="page part">
+${crumbs([["../index.html", esc(book.en)]])}
+${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, about: d.about, facts })}
+${contents(file, rows(d))}
+${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
+        });
+    });
+    return pages;
+}
+
+/** A work's rows for the site's search, [kind, name, Devanagari, other names, about, page, more words]:
+ *  the book itself ("b"), and each of its chapters ("c") with its title, how it begins in
+ *  English, and its first line in Sanskrit. A book on one page is marked "one", so that
+ *  "samkhya karika 5" can find its verse. */
+export function workRows(w) {
+    const book = bookOf(w), all = w.divisions.flatMap((d) => d.chapters);
+    const line = (c, k) => { const x = c.items.find((i) => !i.h), v = x.verses ? x.verses[0] : x; return scripts({ l: [v.l[0].replace(END, "")], n: "" })[k][0].replace(/\s*[|॥]+$/, ""); };
+    return [
+        ["b", book.en, book.sa, "", book.about, `${w.at}/index.html`, all.length === 1 ? "one" : ""],
+        ...(all.length === 1 ? [] : all.map((c) => ["c", c.extra ? `${book.en}: ${c.title}` : `${book.en} ${c.ref}`, line(c, "sa"), c.title, opening(c, 120), c.file, line(c, "iast")])),
+    ];
 }
