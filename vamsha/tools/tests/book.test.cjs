@@ -77,28 +77,43 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('with the Sanskrit alone, it fills both pages', await p.evaluate(() => { window.book.show(document.getElementById('v1')); return document.querySelectorAll('.pg-r .flow.double:not([hidden]) .sloka').length > 0; }));
     await p.evaluate(() => localStorage.clear());
 
-    // a long chapter can be read before all of it is set, and nothing of it is missed
-    for (const width of [390, 1280]) {
+    // a long chapter is set a little at a time, from the place that is asked for; whatever comes
+    // first, nothing of it is missed
+    await Promise.all([390, 1280].map(async (width) => {
         const s = await browser.newPage({ viewport: { width, height: 700 } });
-        await watch(s);
-        const long = V + 'upanisad/chandogya/6.html', ids = () => s.evaluate(() => [...document.querySelectorAll('.flow .bv[id]')].map((v) => v.id).join());
-        await s.goto(long);
-        await s.keyboard.press('End');
-        const whole = [(await leaf(s))[1], await ids()];
-        await s.open(long + '?again');
+        const more = await watch(s), long = V + 'upanisad/chandogya/6.html';
+        // is all that is in the file on the pages, once it is all set, and in its order?
+        const complete = () => s.evaluate(async () => {
+            window.book.through();
+            const file = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html');
+            const text = (list) => [...list].map((e) => e.textContent).join('').replace(/\s+/g, '');
+            return text(file.querySelectorAll('.sloka')) === text(document.querySelectorAll('.flow .sloka')) && text(file.querySelectorAll('.bv-en')).length === text(document.querySelectorAll('.flow .bv-en')).length
+                && (!document.querySelector('.said') || text(file.querySelectorAll('.bv-bh')).length === [...document.querySelectorAll('.said')].reduce((n, e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return n + text([c]).length; }, 0));
+        });
+        // what is open: the number at the head of the page, and the first words on it
+        const open = () => s.evaluate(() => {
+            const w = [...document.querySelectorAll('.win')].find((x) => x.getClientRects().length).getBoundingClientRect(), r = document.caretRangeFromPoint(w.left + w.width / 2, w.top + 24);
+            return { verse: [...document.querySelectorAll('.rh')].pop().textContent.replace(/.* /, ''), words: r.startContainer.textContent.slice(r.startOffset, r.startOffset + 40) };
+        });
+        await s.open(long);
         ok(`at ${width}px a long chapter opens at once`, await s.evaluate(() => !!document.querySelector('.flow:not([hidden]) h1')));
-        await s.keyboard.press('ArrowRight');
-        await s.waitForFunction(() => / \/ /.test(document.querySelector('.fo').textContent), null, { timeout: 9000 });
-        const later = [(await leaf(s))[1], await ids()];
-        ok('…and the rest follows, every passage in its order', later.join() === whole.join(), `${whole[0]} / ${later[0]} pages`);
+        ok('…and the rest follows', await complete());
         await s.open(long + '?end');
         await s.keyboard.press('End');
-        ok('…its last page can be had at once', await s.waitForFunction(() => { const [a, b] = document.querySelector('.fo').textContent.split(' / '); return a === b; }, null, { timeout: 4000 }).then(() => true, () => false));
-        const last = whole[1].split(',').pop();
-        await s.open(`${long}?to#${last}`);
-        ok('…or a verse near its end', await s.evaluate((id) => { const v = document.getElementById(id); return v.classList.contains('here') && !v.closest('.flow').hidden; }, last), last);
+        let now = await open();
+        ok('…its last page can be had at once', now.verse === '6.16.3', JSON.stringify(now));
+        const seen = [now];
+        for (let i = 0; i < 9; i++) { await s.keyboard.press('ArrowLeft'); seen.push(await open()); }
+        const last = seen.map((x) => +x.verse.split(/[.–]/).slice(1, 3).join('').padEnd(3, 0));
+        ok('…and the pages before it, one by one', new Set(seen.map((x) => x.words)).size === seen.length && last.every((n, i) => !i || n <= last[i - 1]), JSON.stringify(seen));
+        ok('…with nothing missed', await complete());
+        await s.open(long + '?to#v14-2');
+        ok('…or a verse in the middle of it', await s.evaluate(() => { const v = document.getElementById('v14-2'); return v.classList.contains('here') && !v.closest('.flow').hidden; }), JSON.stringify(await open()));
+        const words = (await open()).words;
+        ok('…with nothing missed, and the page stays', await complete() && (await open()).words === words);
+        ok('…without script errors', !more.length, more.join(' / '));
         await s.close();
-    }
+    }));
 
     // if book.js cannot be had, or there are no scripts at all, the page is the plain one, whole
     for (const javaScriptEnabled of [true, false]) {

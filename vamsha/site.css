@@ -110,17 +110,24 @@ button, input, select { color: inherit; font: inherit; }
 .show-form :focus-visible { outline-color: var(--rubric); outline-offset: 2px; }
 input[type='checkbox'] { width: 17px; height: 17px; accent-color: var(--rubric); }
 
-/* what the panel "Show" leaves out, script or no script */
-body:has(#show-sa:not(:checked)) [data-show='sa'], body:has(#show-iast:not(:checked)) [data-show='iast'],
-body:has(#show-anvaya:not(:checked)) [data-show='anvaya'], body:has(#show-en:not(:checked)) [data-show='en'],
-body:has(#show-bh:not(:checked)) [data-show='bh'], body:has(#show-besant:not(:checked)) [data-show='besant'],
-body:has(#show-aruna:not(:checked)) [data-show='aruna'], body:has(#show-sankara:not(:checked)) [data-show='sankara'],
-body:has(#show-ramanuja:not(:checked)) [data-show='ramanuja'], body:has(#show-sridhara:not(:checked)) [data-show='sridhara'],
-body:has(#show-madhusudana:not(:checked)) [data-show='madhusudana'], body:has(#show-visvanatha:not(:checked)) [data-show='visvanatha'],
-body:has(#show-baladeva:not(:checked)) [data-show='baladeva'], body:has(#show-sankara-en:not(:checked)) [data-show='sankara-en'],
-body:has(#show-ramanuja-en:not(:checked)) [data-show='ramanuja-en'], body:has(#show-sridhara-en:not(:checked)) [data-show='sridhara-en'],
-body:has(#show-madhusudana-en:not(:checked)) [data-show='madhusudana-en'], body:has(#show-visvanatha-en:not(:checked)) [data-show='visvanatha-en'],
-body:has(#show-baladeva-en:not(:checked)) [data-show='baladeva-en'] { display: none; }
+/* what the panel "Show" leaves out: reader.js marks the page with it, and without scripts the boxes do it
+   themselves (:has() with :not() in it is slow where much is moved, as in a book) */
+.no-sa [data-show='sa'], .no-iast [data-show='iast'], .no-anvaya [data-show='anvaya'], .no-en [data-show='en'], .no-bh [data-show='bh'],
+.no-besant [data-show='besant'], .no-aruna [data-show='aruna'], .no-sankara [data-show='sankara'], .no-ramanuja [data-show='ramanuja'], .no-sridhara [data-show='sridhara'],
+.no-madhusudana [data-show='madhusudana'], .no-visvanatha [data-show='visvanatha'], .no-baladeva [data-show='baladeva'], .no-sankara-en [data-show='sankara-en'], .no-ramanuja-en [data-show='ramanuja-en'],
+.no-sridhara-en [data-show='sridhara-en'], .no-madhusudana-en [data-show='madhusudana-en'], .no-visvanatha-en [data-show='visvanatha-en'], .no-baladeva-en [data-show='baladeva-en'] { display: none; }
+@media (scripting: none) {
+    body:has(#show-sa:not(:checked)) [data-show='sa'], body:has(#show-iast:not(:checked)) [data-show='iast'],
+    body:has(#show-anvaya:not(:checked)) [data-show='anvaya'], body:has(#show-en:not(:checked)) [data-show='en'],
+    body:has(#show-bh:not(:checked)) [data-show='bh'], body:has(#show-besant:not(:checked)) [data-show='besant'],
+    body:has(#show-aruna:not(:checked)) [data-show='aruna'], body:has(#show-sankara:not(:checked)) [data-show='sankara'],
+    body:has(#show-ramanuja:not(:checked)) [data-show='ramanuja'], body:has(#show-sridhara:not(:checked)) [data-show='sridhara'],
+    body:has(#show-madhusudana:not(:checked)) [data-show='madhusudana'], body:has(#show-visvanatha:not(:checked)) [data-show='visvanatha'],
+    body:has(#show-baladeva:not(:checked)) [data-show='baladeva'], body:has(#show-sankara-en:not(:checked)) [data-show='sankara-en'],
+    body:has(#show-ramanuja-en:not(:checked)) [data-show='ramanuja-en'], body:has(#show-sridhara-en:not(:checked)) [data-show='sridhara-en'],
+    body:has(#show-madhusudana-en:not(:checked)) [data-show='madhusudana-en'], body:has(#show-visvanatha-en:not(:checked)) [data-show='visvanatha-en'],
+    body:has(#show-baladeva-en:not(:checked)) [data-show='baladeva-en'] { display: none; }
+}
 
 /* ---- A page --------------------------------------------------------------------------- */
 
@@ -184,7 +191,7 @@ a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines st
 .ch-sa { color: var(--rubric); font-size: 1.25rem; line-height: 1.5; }
 .ch-head h1 { font-size: 1.55rem; }
 .ch-head .by { margin-top: 6px; }
-.reader:not(:has(.stage)) { width: min(100% - 48px, 72rem); }
+html:not(.book) .reader { width: min(100% - 48px, 72rem); }
 .reader-main > * + * { margin-top: 18px; }
 
 /* a verse: its number, the Sanskrit, and the English beside it or under it */
@@ -204,14 +211,14 @@ a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines st
 .bv-en p + p { margin-top: 4px; }
 .ln { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .aruna { margin-top: 8px; }
-body:has(#show-besant:checked):has(#show-aruna:checked) .bv-en[data-show] > :nth-child(1 of p:not(.speaker))::before { content: 'Besant'; margin-right: 0.6em; color: var(--muted); font-size: 0.86em; font-style: italic; } /* both at once: whose is which */
-body:has(#show-besant:checked):has(#show-aruna:checked) .bv-en.aruna > :nth-child(1 of p:not(.speaker))::before { content: 'Aruna'; }
+html:not(.no-besant, .no-aruna) .bv-en:is([data-show='besant'], [data-show='aruna']) > :nth-child(1 of p:not(.speaker))::before { content: 'Besant'; margin-right: 0.6em; color: var(--muted); font-size: 0.86em; font-style: italic; } /* both at once: whose is which */
+html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 of p:not(.speaker))::before { content: 'Aruna'; }
 .range { color: var(--muted); font-size: 0.9rem; font-style: italic; }
 .page .sec { padding: 14px 0 6px; font-size: 1.1rem; text-align: center; }
 
 @media (min-width: 860px) {
-    .reader:not(:has(.stage)) .bv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
-    .reader:not(:has(.stage)) .bv-bh { grid-column: 1 / -1; }
+    html:not(.book) .bv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+    html:not(.book) .bv-bh { grid-column: 1 / -1; }
 }
 
 /* a commentary, in smaller letters */
@@ -256,6 +263,7 @@ sup { font-size: 0.7em; line-height: 0; }
 .tree { width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px 0; --line: rgba(90, 65, 20, 0.55); }
 .tree li { position: relative; padding: 6px 0 0 14px; }
 .tree > li { padding: 0; }
+@media (max-width: 360px) { .tree li li { padding-left: 11px; } }
 .tree li li::before { content: ''; position: absolute; top: 0; left: 0; width: 10px; height: 20px; border: solid var(--line); border-width: 0 0 1px 1px; border-radius: 0 0 0 6px; }
 .tree li li:not(:last-child)::after { content: ''; position: absolute; top: 14px; bottom: 0; left: 0; border-left: 1px solid var(--line); }
 

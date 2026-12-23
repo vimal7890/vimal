@@ -14,7 +14,11 @@
         var boxes = [].slice.call(form.querySelectorAll('input:not(:disabled)'));
         var saved = read();
         boxes.forEach(function (b) { if (b.id in saved) b.checked = !!saved[b.id]; });
+        // no-iast, no-en…: site.css leaves them out
+        var mark = function () { boxes.forEach(function (b) { document.documentElement.classList.toggle('no-' + b.id.slice(5), !b.checked); }); };
+        mark();
         form.addEventListener('change', function () {
+            mark();
             var state = read();
             boxes.forEach(function (b) { state[b.id] = b.checked; });
             try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: not remembered */ }
@@ -24,7 +28,7 @@
             var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
             var text = target && target.closest('[data-show]');
             var box = text && document.getElementById('show-' + text.dataset.show);
-            if (box && !box.checked && !box.disabled) { box.checked = true; target.scrollIntoView(); }
+            if (box && !box.checked && !box.disabled) { box.checked = true; mark(); target.scrollIntoView(); }
         };
         window.addEventListener('hashchange', reveal);
         reveal();

@@ -23,7 +23,10 @@
     }
     draw();
     addEventListener('resize', draw);
-    if (document.fonts) document.fonts.ready.then(() => { width = 0; draw(); });
+    // the letters themselves, once they have loaded, move the names: back to the one that was asked for
+    let moved = false;
+    for (const e of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+    if (document.fonts) document.fonts.ready.then(() => { width = 0; draw(); if (!moved) fromHash(); });
 
     /* ---- Lighting up a name ---- */
     function light(el) {
@@ -33,7 +36,7 @@
         return name;
     }
     function fromHash() {
-        const el = /^#[tl]-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const el = /^#[tlc]-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!el) return;
         const fold = el.closest('details');
         if (fold) fold.open = true;

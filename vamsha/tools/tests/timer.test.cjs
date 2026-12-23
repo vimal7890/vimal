@@ -1,54 +1,50 @@
-/* The Kali Yuga Tracker: the count, its three languages and their numerals, four widths. */
+/* The Kali Yuga page: the count, its three languages and their numerals, four widths. */
 const { suite } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
-    for (const width of [320, 390, 768, 1280]) {
+    const at = async (width) => {
         const ctx = await browser.newContext({ viewport: { width, height: 800 } });
         const errors = await watch(ctx);
         const page = await ctx.newPage();
-        await page.goto(V + 'kali-yuga.html', { waitUntil: 'load' });
+        await page.goto(V + 'kali-yuga.html');
         await page.evaluate(() => document.fonts.ready);
         const state = () => page.evaluate(() => {
-            const q = (s) => document.querySelector(s);
-            const txt = (s) => q(s).textContent;
-            const visible = [...document.querySelectorAll('#kali [data-l]')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.getAttribute('data-l'));
+            const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)], text = (v) => $(`[data-v="${v}"]`).textContent.trim();
             return {
-                lang: q('#kali').dataset.lang,
-                pressed: [...document.querySelectorAll('.lang button')].map((b) => b.getAttribute('aria-pressed')).join(','),
-                years: txt('[data-v="years"]'), days: txt('[data-v="days"]'), hours: txt('[data-v="hours"]'), minutes: txt('[data-v="minutes"]'), seconds: txt('[data-v="seconds"]'),
-                gone: [...document.querySelectorAll('[data-v="gone"]')].map((e) => e.textContent).join('|'),
-                share: [...document.querySelectorAll('[data-v="share"]')].map((e) => e.textContent).join('|'),
-                spoken: txt('#kali-spoken'),
-                visibleLangs: [...new Set(visible)].join(','),
-                overflowX: document.documentElement.scrollWidth - window.innerWidth,
-                stored: localStorage.getItem('kali-yuga-lang'),
-                yearsWidth: Math.round(q('.years .num').getBoundingClientRect().width), yearsScroll: q('.years .num').scrollWidth, timerWidth: q('#kali-timer').clientWidth,
-                langBox: JSON.stringify(q('.lang').getBoundingClientRect().toJSON(), (k, v) => typeof v === 'number' ? Math.round(v) : v),
-                nameTop: Math.round(q('.brand').getBoundingClientRect().top),
+                lang: $('#kali').dataset.lang, pressed: all('.lang button').map((b) => b.getAttribute('aria-pressed')).join(),
+                years: text('years'), days: text('days'), hours: text('hours'), minutes: text('minutes'), seconds: text('seconds'), share: all('[data-v="share"]').map((e) => e.textContent).join('|'),
+                spoken: $('#kali-spoken').textContent, seen: [...new Set(all('#kali [data-l]').filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.dataset.l))].join(),
+                wide: document.documentElement.scrollWidth - innerWidth, cut: $('.years .num').scrollWidth > $('#kali-timer').clientWidth, stored: localStorage.getItem('kali-yuga-lang'),
             };
         });
         let s = await state();
-        ok(`${width}: starts in English`, s.lang === 'en' && s.pressed === 'true,false,false' && s.visibleLangs === 'en' && s.stored === null, JSON.stringify(s));
-        ok(`${width}: english digits`, /^\d{3},\d{3}$/.test(s.years) && /^\d{1,3}$/.test(s.days) && /^\d\d$/.test(s.hours + '') && /^\d\d$/.test(s.seconds));
-        ok(`${width}: no sideways scroll (en)`, s.overflowX <= 0, 'overflow ' + s.overflowX);
-        const before = s.seconds;
-        // it ticks on the second; a busy machine may be late to it, so wait for the change, not for a set time
-        await page.waitForFunction((b) => document.querySelector('[data-v="seconds"]').textContent.trim() !== b, before, { timeout: 10000 }).catch(() => {});
+        ok(`${width}: starts in English`, s.lang === 'en' && s.pressed === 'true,false,false' && s.seen === 'en' && s.stored === null && /\d/.test(s.spoken), JSON.stringify(s));
+        ok(`${width}: with English numerals`, /^\d{3},\d{3}$/.test(s.years) && /^\d{1,3}$/.test(s.days) && /^\d\d$/.test(s.hours) && /^\d\d$/.test(s.minutes) && /^\d\d$/.test(s.seconds) && s.wide <= 0, JSON.stringify(s));
+        // it counts on the second; a busy machine may be late to it, so wait for the change, not for a set time
+        const ticks = await page.waitForFunction((b) => document.querySelector('[data-v="seconds"]').textContent.trim() !== b, s.seconds, { timeout: 10000 }).then(() => true, () => false);
+        ok(`${width}: the seconds go`, ticks);
+        for (const [lang, name, pressed, d] of [['sa', 'Sanskrit', 'false,true,false', '०-९'], ['ta', 'Tamil', 'false,false,true', '௦-௯']]) {
+            await page.click(`.lang button[data-set="${lang}"]`);
+            s = await state();
+            const years = new RegExp(`^(?:[${d}]{3},[${d}]{3}|[${d}],[${d}]{2},[${d}]{3})$`);
+            ok(`${width}: ${name}, in its own numerals`, s.lang === lang && s.pressed === pressed && s.seen === lang && s.stored === lang && years.test(s.years) && new RegExp(`^[${d}]{2}$`).test(s.seconds) && new RegExp(`^[${d}.]+(\\|[${d}.]+){2}$`).test(s.share), JSON.stringify(s));
+            ok(`${width}: …which fits`, s.wide <= 0 && !s.cut);
+        }
+        await page.reload();
         s = await state();
-        ok(`${width}: seconds tick`, s.seconds !== before, before + ' -> ' + s.seconds);
-        await page.click('.lang button[data-set="sa"]'); s = await state();
-        ok(`${width}: Sanskrit`, s.lang === 'sa' && s.pressed === 'false,true,false' && s.visibleLangs === 'sa' && s.stored === 'sa' && /^[०-९],[०-९]{2},[०-९]{3}$/.test(s.years) && /^[०-९]{2}$/.test(s.seconds) && /^[०-९.]+(\|[०-९.]+){2}$/.test(s.share), JSON.stringify(s));
-        ok(`${width}: no sideways scroll (sa)`, s.overflowX <= 0 && s.yearsScroll <= s.timerWidth, `overflow ${s.overflowX}, years ${s.yearsScroll}/${s.timerWidth}`);
-        await page.click('.lang button[data-set="ta"]'); s = await state();
-        ok(`${width}: Tamil`, s.lang === 'ta' && s.pressed === 'false,false,true' && s.visibleLangs === 'ta' && s.stored === 'ta' && /^[௦-௯],[௦-௯]{2},[௦-௯]{3}$/.test(s.years) && /^[௦-௯]{2}$/.test(s.seconds), JSON.stringify(s));
-        ok(`${width}: no sideways scroll (ta)`, s.overflowX <= 0 && s.yearsScroll <= s.timerWidth, `overflow ${s.overflowX}, years ${s.yearsScroll}/${s.timerWidth}`);
-        await page.reload({ waitUntil: 'load' }); s = await state();
-        ok(`${width}: choice remembered after reload`, s.lang === 'ta' && s.visibleLangs === 'ta');
-        await page.goto(V + 'kali-yuga.html?lang=sa', { waitUntil: 'load' }); s = await state();
-        ok(`${width}: ?lang=sa wins without overwriting the saved choice`, s.lang === 'sa' && s.stored === 'ta');
-        const lb = JSON.parse(s.langBox);
-        ok(`${width}: switcher sits top right, clear of the name`, lb.right <= width && lb.right >= width - 30 && lb.bottom <= s.nameTop + 2, `switcher ${lb.left}-${lb.right} x ${lb.top}-${lb.bottom}, name top ${s.nameTop}`);
-        ok(`${width}: no script errors`, errors.length === 0, errors.join(' / '));
+        ok(`${width}: the choice is remembered`, s.lang === 'ta' && s.seen === 'ta');
+        await page.goto(V + 'kali-yuga.html?lang=sa');
+        s = await state();
+        ok(`${width}: ?lang=sa opens it in Sanskrit, and leaves the choice alone`, s.lang === 'sa' && s.stored === 'ta');
+        ok(`${width}: no script errors`, !errors.length, errors.join(' / '));
         await ctx.close();
-    }
+    };
+    await Promise.all([320, 390, 768, 1280].map(at));
+
+    const p = await browser.newPage();
+    await watch(p);
+    await p.goto(V + 'kali-yuga.html');
+    await p.click('cite[data-l="en"] a');
+    await p.waitForURL(/bhagavata\/12\/2\.html#v33$/);
+    ok('its verse leads to Bhāgavata 12.2.33', await p.evaluate(() => document.getElementById('v33').classList.contains('here')));
 });

@@ -23,7 +23,9 @@
 
     let stage, store, book, winL, winR, runL, runR, count, says; // the furniture
     let kind, front = null, rows = [];                           // the text
-    let flows = [], openings = [], waiting = [], copies = [], open = null, used = 0;
+    let flows = [], copies = [];                                 // what has been made, to be taken away again
+    let openings = [], view = openings, open = null, used = 0;   // the pages being made, and those there are to turn
+    let waiting = [], earlier = [], work = null, edge = null;    // what is still to be set
     let cw, ch, size = '', later = 0;                            // a page's text: its width and height
     let at = 0, spot = null;                                     // where we are: the page, and the verse at its head
 
@@ -79,11 +81,13 @@
     const hide = (f) => f && f.setAttribute('hidden', 'until-found');
     const columns = (f) => Math.max(1, Math.round((f.scrollWidth + GAP) / (cw + GAP)));
     const copy = (el) => { copies.push(el); return el; };
+    // what comes before the pages there are is put before them
+    const put = (win, f) => win.insertBefore(f, edge && edge[+(win === winR)]);
 
     function flow(win, parts, cls = '') {
         const f = make('flow ' + cls);
         f.append(...parts.filter(Boolean));
-        win.append(f);
+        put(win, f);
         flows.push(f);
         return f;
     }
@@ -108,13 +112,21 @@
         [...flows, ...copies].forEach((el) => el.remove());
         flows = [];
         copies = [];
-        openings = [];
+        openings = view = [];
         waiting = [];
+        earlier = [];
+        work = edge = null;
         close();
     }
 
-    // A long chapter is set a piece at a time, so that its first pages can be read while the rest
-    // is set.
+    /* A long chapter is set a little at a time, so that its first pages can be read while the rest
+       is set. It begins with the piece that is asked for, which may be far into it, or its last.
+       What follows comes next, and then what comes before, which is put before it when all of it
+       is there. */
+    const onward = () => openings === view && !!(work || waiting.length); // is there more after the last page there is?
+    const prior = () => openings !== view || earlier.length > 0;          // …or before the first?
+    const whole = () => !onward() && !prior();
+
     function pieces() {
         if (kind !== 'verses') return [rows];
         const all = [[]], bh = on('bh');
@@ -128,55 +140,119 @@
         return all;
     }
 
-    // sets the next piece, and says how many pages each of its openings has
-    function next() {
-        const from = Math.max(0, openings.length - (open ? 1 : 0)), piece = waiting.shift();
-        if (open) for (const f of [open.l, open.r]) f.hidden = false; // it is filled further, and what is hidden has no size
-        const opens = front && !openings.length ? title() : [];
-        if (!two.matches) single(piece, opens);
-        else if (kind === 'gloss') glossed(piece[0]);
-        else if (kind === 'contents') contents(piece.map((r) => r.node), opens);
-        else facing(piece);
-        if (!waiting.length) close();
-        for (const o of openings.slice(from)) {
-            o.cols = null;
-            o.n = o.f ? Math.ceil(columns(o.f) / (o.run ? 2 : 1)) : Math.max(columns(o.l), columns(o.r));
-            if (o.run && !o.r) twice(o);
-            [o.f, o.l, o.r].forEach(hide);
-        }
-    }
-
-    function rest() {
-        if (!waiting.length) return;
-        next();
-        paint();
-        later = setTimeout(rest, 20);
-    }
-
-    // all of it, or as far as something that is asked for
-    function through(el) {
-        while (waiting.length && !(el && el.closest('.flow'))) next();
-    }
-
-    function layout() {
-        const keep = spot, from = at;
-        let past = keep && show(keep, true) ? from - at : 0; // pages into a long passage
+    // `goal` is something in the text, or 'end'
+    function start(goal) {
         undo();
-        waiting = pieces();
         const win = two.matches ? winL : winR, pad = parseFloat(getComputedStyle(win).paddingLeft);
         cw = Math.floor(win.clientWidth - 2 * pad); // whole pixels, or the columns drift
         ch = Math.floor(win.clientHeight);
         stage.style.setProperty('--cw', cw + 'px');
         stage.style.setProperty('--ch', ch + 'px');
         size = innerWidth + 'x' + innerHeight;
-        next();
-        if (!keep || !show(keep, true)) at = Math.min(from, total() - 1);
-        else for (; past > 0 && at < total() - 1; past--, at++) {
-            const { o, page } = place(at + 1);
-            if (!verses(o, page).some((r) => r.node.contains(keep))) break;
+        const all = pieces(), has = (piece) => piece.some((r) => r.node && r.node.contains(goal));
+        const k = goal === 'end' ? all.length - 1 : goal ? Math.max(0, all.findIndex(has)) : 0;
+        earlier = all.slice(0, k);
+        waiting = all.slice(k);
+        at = 0;
+        later = setTimeout(rest, 60);
+    }
+
+    function* setting(piece) {
+        const opens = front && piece[0] === rows[0] ? title() : [];
+        if (!two.matches) single(piece, opens);
+        else if (kind === 'gloss') yield* glossed(piece[0]);
+        else if (kind === 'contents') contents(piece.map((r) => r.node), opens);
+        else yield* facing(piece);
+    }
+
+    // sets what comes next, as far as the end of an opening, and says how many pages each one has
+    function step() {
+        const from = Math.max(0, openings.length - (open ? 1 : 0));
+        if (open) for (const f of [open.l, open.r]) f.hidden = false; // it is filled further, and what is hidden has no size
+        work = work || setting(waiting.shift());
+        if (work.next().done) work = null;
+        const more = work || waiting.length;
+        if (!more) close();
+        for (const o of openings.slice(from)) {
+            o.cols = null;
+            o.n = o.f ? Math.ceil(columns(o.f) / (o.run ? 2 : 1)) : Math.max(columns(o.l), columns(o.r));
+            if (o.run && !o.r) twice(o);
+            [o.f, o.l, o.r].forEach(hide);
+        }
+        if (more) return;
+        if (openings !== view) {
+            at += openings.reduce((n, o) => n + o.n, 0);
+            openings = view = [...openings, ...view];
+            edge = null;
+        } else if (earlier.length) {
+            edge = [winL.firstChild, winR.firstChild];
+            openings = [];
+            waiting = earlier;
+            earlier = [];
+        }
+    }
+
+    function rest() {
+        if (whole()) return;
+        if (!root.dataset.turn) step(); // a leaf that is turning is not held up
+        if (whole()) paint(); else later = setTimeout(rest, 20);
+    }
+
+    const holds = (o, f) => !!f && (o.f === f || o.l === f || o.r === f);
+    const there = (el) => { const f = el.closest('.flow'); return view.some((o) => holds(o, f)); };
+
+    // what is asked for and is not set yet: the text is set again, from there
+    function bring(el) {
+        if (there(el)) return;
+        start(el);
+        const n = waiting.length; // (the end of a piece may go over to the next)
+        while (onward() && !there(el) && waiting.length > n - 3) step();
+    }
+
+    function toStart() {
+        if (prior()) start();
+        at = 0;
+    }
+
+    function toEnd() {
+        if (onward()) start('end');
+        while (onward()) step();
+        at = total() - 1;
+    }
+
+    // to the page before the first there is, while what comes before is not set
+    function back() {
+        const next = view.flatMap((o) => o.rows || [])[0], last = rows[rows.indexOf(next) - 1];
+        if (!next || !last) { toStart(); return; }
+        bring(last.node);
+        while (onward() && !there(next.node)) step();
+        show(next.node, true);
+        const { o, page } = place(at);
+        if (at && onPage(o, page)[0] === next) at--;
+    }
+
+    function layout() {
+        const keep = spot, from = at, last = !onward() && at === total() - 1;
+        let past = keep && show(keep, true) ? from - at : 0; // pages into a long passage
+        undo();
+        const kept = keep && main.contains(keep); // it may have been a copy
+        if (last && from && (past > 0 || !kept)) {
+            start();
+            toEnd();
+        } else if (kept) {
+            show(keep, true);
+            for (; past > 0; past--, at++) {
+                while (onward() && at >= total() - 1) step();
+                if (at >= total() - 1) break;
+                const { o, page } = place(at + 1);
+                if (!onPage(o, page).some((r) => r.node.contains(keep))) break;
+            }
+        } else {
+            start();
+            while (onward() && total() <= from) step();
+            at = Math.min(from, total() - 1);
         }
         paint();
-        if (waiting.length) later = setTimeout(rest, 60);
     }
 
     /* The picture on the left and the title on the right; where there is one page, the picture with
@@ -269,19 +345,19 @@
         o.r.setAttribute('aria-hidden', 'true');
         for (const el of $$('[id]', o.r)) el.removeAttribute('id');
         for (const el of $$('a', o.r)) el.tabIndex = -1;
-        winR.append(o.r);
+        put(winR, o.r);
     }
 
     /* ---- Two pages: verses side by side, as many as fit, then the next opening --------------- */
 
     function begin() {
-        open = { l: flow(winL, []), r: flow(winR, []), rows: [] };
+        open = { l: flow(winL, []), r: flow(winR, []), rows: [], parts: [] };
         openings.push(open);
         used = 0;
     }
     function close() { open = null; used = 0; }
 
-    function facing(piece) {
+    function* facing(piece) {
         // with only one language chosen there is nothing to set side by side: it fills both pages
         const english = piece.some((r) => r.moved && r.moved.some((m) => m.el.matches('.bv-en') && on(m.el.dataset.show)));
         if (!english || !(on('sa') || on('iast') || $('#show-anvaya:checked'))) {
@@ -290,7 +366,7 @@
             return;
         }
         // how tall each is, in the place it will have
-        const L = make('flow measure'), R = make('flow measure');
+        const L = copy(make('flow measure')), R = copy(make('flow measure'));
         for (const r of piece) {
             if (r.gloss) r.gloss.remove();
             for (const m of r.moved || []) r.twin.append(m.el);
@@ -320,16 +396,16 @@
             return r.node.matches('.bv') || !under ? r.h : r.h + Math.min(0.4 * ch, least(i + 1));
         };
         const needs = piece.map((r, i) => least(i));
-        piece.forEach((r, i) => {
-            if (r.alone ? !on('bh') : !r.h) { store.append(r.node); return; } // nothing of it is to be seen
+        for (const [i, r] of piece.entries()) {
+            if (r.alone ? !on('bh') : !r.h) { store.append(r.node); continue; } // nothing of it is to be seen
             const room = ch - used, bare = open && open.rows.every((x) => !x.node.matches('.bv, .intro'));
             // what is taller than the room there is goes on to the next opening, unless that would
             // leave half of this one empty
-            if (open && needs[i] > room && !(r.h > 0.5 * ch && room > 0.3 * ch || bare && room > 0.4 * ch)) close();
-            if (r.said && !r.long) { pour(r.said, r); return; }
+            if (open && needs[i] > room && !(r.h > 0.5 * ch && room > 0.3 * ch || bare && room > 0.4 * ch)) { close(); yield; }
+            if (r.said && !r.long) { yield* pour(r.said, r); continue; }
             stand(r);
-            if (r.said) pour(r.said, r, true);
-        });
+            if (r.said) yield* pour(r.said, r, true);
+        }
         L.remove();
         R.remove();
     }
@@ -379,13 +455,14 @@
     /* A commentary: round its verse on the left page, then round the English on the right, and on
        to the next opening until it ends, there as low on the one page as on the other. Copies of it
        are set, cut where each page ends; `text` itself waits in the store. */
-    function pour(text, r, bare) {
+    function* pour(text, r, bare) {
         let rest = text.cloneNode(true), l = !bare && r.l, rr = !bare && r.r, least = bare || !r.h ? 0 : r.h;
         while (rest) {
             if (!open) begin();
             if (!open.rows.includes(r)) open.rows.push(r);
             const room = ch - used, from = rest;
             const parts = [[open.l, l], [open.r, rr]].map(([f, verse]) => { const p = copy(make('part')); if (verse) p.append(verse); f.append(p); return p; });
+            open.parts.push(...parts.map((el) => ({ r, el })));
             // sets what goes on both pages when they are this tall, and returns what does not
             const set = (h) => {
                 let over = from.cloneNode(true);
@@ -407,6 +484,7 @@
             } else close();
             l = rr = null;
             least = 0;
+            if (rest) yield;
         }
         store.append(text);
     }
@@ -455,7 +533,7 @@
 
     // The Gītā's verse with its commentaries: Sanskrit round the Sanskrit, English round the
     // English. Whatever is chosen, both pages are used, and the left is never the empty one.
-    function glossed(r) {
+    function* glossed(r) {
         const of = (key) => r[key].filter((el) => on(el.dataset.show)), [sa, en, saNotes, enNotes] = ['sa', 'en', 'saNotes', 'enNotes'].map(of);
         const texts = [...sa, ...en], notes = [...saNotes, ...enNotes];
         if (!notes.length) { // text by itself stands in the middle, both pages from the same line
@@ -475,7 +553,7 @@
         for (const el of notes) text.append(el.cloneNode(true));
         const L = flow(winL, [row.l], 'measure'), R = flow(winR, [row.r], 'measure');
         row.h = Math.max(...[row.l, row.r].map((el) => (el ? el.offsetHeight : 0)));
-        pour(text, row);
+        yield* pour(text, row);
         text.remove();
         L.remove();
         R.remove();
@@ -483,14 +561,14 @@
 
     /* ---- Where we are ------------------------------------------------------------------------- */
 
-    const total = () => openings.reduce((sum, o) => sum + o.n, 0);
+    const total = () => view.reduce((sum, o) => sum + o.n, 0);
 
     function place(i) {
-        for (const o of openings) {
+        for (const o of view) {
             if (i < o.n) return { o, page: i };
             i -= o.n;
         }
-        const last = openings[openings.length - 1];
+        const last = view[view.length - 1];
         return { o: last, page: last.n - 1 };
     }
 
@@ -505,14 +583,17 @@
 
     /** Turns to the page a thing is on. Returns whether it is in the book. */
     function show(el, still) {
-        if (el && main.contains(el)) through(el);
-        const f = el && el.closest('.flow');
+        if (!el || !main.contains(el)) return false;
+        const far = !there(el); // then there is no page to turn from
+        if (far) bring(el);
+        const f = el.closest('.flow');
         let i = 0;
-        for (const o of f ? openings : []) {
-            if (o.f === f || o.l === f || o.r === f) {
+        for (const o of view) {
+            if (holds(o, f)) {
                 const [col] = reach(el, f);
                 i += Math.min(o.n - 1, o.run ? col >> 1 : col);
-                if (still) at = i; else if (i !== at) go(i);
+                if (still || far) at = i; else if (i !== at) go(i);
+                if (far && !still) paint();
                 return true;
             }
             i += o.n;
@@ -520,26 +601,29 @@
         return false;
     }
 
-    // the verses that are on the open pages, whole or in part
-    function verses(o, page) {
-        const list = (o.rows || []).filter((r) => r.node.matches('.bv'));
+    // the rows that are on the open pages, whole or in part
+    function onPage(o, page) {
+        const list = o.rows || [];
         if (o.n === 1 && !o.f) return list;
         o.cols = o.cols || new Map(list.map((r) => {
-            const a = reach(r.node, o.f || o.l), b = o.l && r.twin ? reach(r.twin, o.r) : a;
-            return [r, [Math.min(a[0], b[0]), Math.max(a[1], b[1])]];
+            // the verse, its English, and what there is here of its commentary
+            const all = [r.node, r.twin, ...(o.parts || []).filter((p) => p.r === r).map((p) => p.el)].filter(Boolean);
+            const cols = all.map((el) => [el, el.closest('.flow')]).filter(([, f]) => holds(o, f)).flatMap(([el, f]) => reach(el, f));
+            return [r, cols.length ? [Math.min(...cols), Math.max(...cols)] : [0, 0]];
         }));
         const from = o.run ? 2 * page : page, to = o.run ? from + 1 : page;
         return list.filter((r) => { const c = o.cols.get(r); return c && c[0] <= to && c[1] >= from; });
     }
 
+    const verses = (o, page) => onPage(o, page).filter((r) => r.node.matches('.bv'));
     const idOf = (node) => node.id || ($('.bv-part', node) || node).id;
     const nagari = (s) => s.replace(/\d/g, (d) => String.fromCharCode(0x966 + +d));
     let lit = null, link = '', begun = false;
     let named = ''; // the verse in the address, once it has been turned to
 
     function paint() {
-        let { o, page } = place(at);
-        if (waiting.length && at >= total() - 1) { through(); ({ o, page } = place(at)); }
+        while (onward() && at >= total() - 1) step(); // the last opening there is may not be full yet
+        const { o, page } = place(at);
         if (lit && lit !== o) [lit.f, lit.l, lit.r].forEach(hide);
         lit = o;
         const set = (f, col) => { if (f) { f.hidden = false; f.style.transform = col ? `translateX(${-col * (cw + GAP)}px)` : ''; } };
@@ -548,12 +632,12 @@
 
         const list = verses(o, page), marked = list.find((r) => $('.here', r.node) || r.node.matches('.here'));
         const verse = marked || list.find((r) => !o.cols || o.cols.get(r)[0] >= (o.run ? 2 * page : page)) || list[0];
-        spot = marked ? marked.node : !at ? null : verse ? verse.node : first(o, page);
+        spot = marked ? marked.node : !at && !prior() ? null : verse ? verse.node : first(o, page);
         heads(o, page, list);
         tally(verse);
         remember(marked);
-        if (at >= total() - 2) ahead(after);
-        if (!at) ahead(before);
+        if (at >= total() - 2 && !onward()) ahead(after);
+        if (!at && !prior()) ahead(before);
     }
 
     // on a page with no verses, the first thing that begins there
@@ -572,16 +656,16 @@
         runR.textContent = name ? `${name.book} ${where}`.trim() : '';
         runL.textContent = name ? `${name.sa} ${/^[\d.–]+$/.test(where) ? nagari(where) : ''}`.trim() : '';
         const unit = menu ? menu.closest('.jump').textContent.trim().split(/\s/)[0] : '';
-        says.textContent = [span && unit && !menu.dataset.count ? unit + (span.includes('–') ? 's ' : ' ') + span.replace('–', ' to ') : '', waiting.length ? `page ${at + 1}` : `page ${at + 1} of ${total()}`].filter(Boolean).join(', ');
+        says.textContent = [span && unit && !menu.dataset.count ? unit + (span.includes('–') ? 's ' : ' ') + span.replace('–', ' to ') : '', whole() && `page ${at + 1} of ${total()}`].filter(Boolean).join(', ');
     }
 
     // how far through, once it is known how many pages there are; and the menu goes along
     function tally(verse) {
-        const n = total(), whole = !waiting.length;
-        count.textContent = whole ? `${at + 1} / ${n}` : at + 1;
-        stage.style.setProperty('--read', whole && n > 1 ? at / (n - 1) : whole ? 0.5 : 0);
-        $('.turn.prev', stage).disabled = !at && !before;
-        $('.turn.next', stage).disabled = whole && at === n - 1 && !after;
+        const n = total(), read = whole() ? at / (n - 1) : rows.indexOf(verse) / (rows.length - 1); // (till then by the verse)
+        count.textContent = whole() ? `${at + 1} / ${n}` : prior() ? '' : at + 1;
+        stage.style.setProperty('--read', n < 2 ? 0.5 : Math.max(0, read) || 0);
+        $('.turn.prev', stage).disabled = !at && !prior() && !before;
+        $('.turn.next', stage).disabled = at === n - 1 && !onward() && !after;
         if (menu && verse && document.activeElement !== menu) menu.value = '#' + idOf($('.here', verse.node) || verse.node);
     }
 
@@ -614,8 +698,8 @@
         if (laying) leaf.clear();
         const to = at + by, way = by > 0 ? 'next' : 'prev';
         dispatchEvent(new CustomEvent('bookturn'));
-        if (to >= total()) through();
         if (to >= 0 && to < total()) { go(to); return; }
+        if (to < 0 && prior()) { go(back, 'prev'); return; }
         const file = by > 0 ? after : before;
         if (!file) return;
         root.dataset.turn = way;
@@ -624,10 +708,11 @@
         location.href = file.href;
     }
 
-    /** Turns to a page of this chapter. With `held` it returns the leaf, to be moved by hand. */
-    function go(to, held) {
-        const way = to > at ? 'next' : 'prev', was = window.leaf && !calm.matches ? leaf.picture(book, two.matches) : null;
-        at = to; // at once, so that a second press goes on from there
+    /** Turns to a page of this chapter: its number, or a function that goes there. With `held` it
+        returns the leaf, to be moved by hand. */
+    function go(to, way = to > at ? 'next' : 'prev', held = false) {
+        const was = window.leaf && !calm.matches ? leaf.picture(book, two.matches) : null;
+        if (to.call) to(); else at = to; // at once, so that a second press goes on from there
         paint();
         return was ? lift(way, was, held) : null;
     }
@@ -658,13 +743,12 @@
             const t = event.target;
             if (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.closest && t.closest('dialog, .show-form')) return;
             const k = event.key, press = /^(BUTTON|A|SUMMARY)$/.test(t.tagName);
-            let by = k === 'ArrowRight' || k === 'PageDown' || k === ' ' && !press && !event.shiftKey ? 1 : k === 'ArrowLeft' || k === 'PageUp' || k === ' ' && !press ? -1 : 0;
-            if (k === 'Home') by = -at;
-            if (k === 'End') { through(); by = total() - 1 - at; }
-            if (!by) return;
+            const by = k === 'ArrowRight' || k === 'PageDown' || k === ' ' && !press && !event.shiftKey ? 1 : k === 'ArrowLeft' || k === 'PageUp' || k === ' ' && !press ? -1 : 0;
+            const first = k === 'Home' && (at || prior()), last = k === 'End' && (at < total() - 1 || onward());
+            if (!by && !first && !last) return;
             event.preventDefault();
             event.stopImmediatePropagation();
-            turn(by);
+            if (by) turn(by); else go(first ? toStart : toEnd, first ? 'prev' : 'next');
         }, true);
 
         // a swipe, or a press on the outer edge of a page; under a finger the leaf goes where the
@@ -678,10 +762,9 @@
             if (!held) {
                 if (Math.abs(dx) < 12 || Math.abs(dx) < 1.6 * Math.abs(dy) || String(getSelection())) return;
                 const by = dx < 0 ? 1 : -1;
-                if (at + by >= total()) through();
                 if (at + by < 0 || at + by >= total()) return; // another chapter: when it is let go
                 dispatchEvent(new CustomEvent('bookturn'));
-                held = { by, x: e.clientX, now: e.clientX, last: 0, far: 0, when: 0, leaf: go(at + by, true) };
+                held = { by, x: e.clientX, now: e.clientX, last: 0, far: 0, when: 0, leaf: go(at + by, undefined, true) };
             }
             held.last = e.clientX - held.now;
             held.now = e.clientX;
@@ -756,7 +839,6 @@
         named = location.hash;
         const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!el || !main.contains(el)) return;
-        through(el);
         const r = rows.find((x) => x.node && x.node.contains(el));
         if (r && r.node.matches('.bv')) for (const x of [el, r.node === el && r.twin]) if (x) x.classList.add('here');
         winL.scrollLeft = winR.scrollLeft = 0; // the browser has moved the text to it already
@@ -767,10 +849,10 @@
     furnish();
     read();
     const kept = history.state && history.state.spot && document.getElementById(history.state.spot);
-    layout();
+    start();
     begun = true;
     if (location.hash) goTo(false);
-    else if (root.dataset.turn === 'prev') { through(); at = total() - 1; }
+    else if (root.dataset.turn === 'prev') toEnd();
     else if (kept) show(kept, true);
     paint();
     listen();
@@ -782,5 +864,5 @@
     addEventListener('pageshow', (event) => { if (event.persisted) delete root.dataset.turn; });
     // the letters themselves, once they have loaded, move the lines
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(layout);
-    window.book = { show, through: () => { through(); paint(); } }; // for the tests
+    window.book = { show, through: () => { while (!whole()) step(); paint(); } }; // for the tests
 })();
