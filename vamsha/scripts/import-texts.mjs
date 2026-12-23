@@ -281,7 +281,7 @@ for (const w of works) {
         const depth = w.deep?.[n[0]] ?? w.depth ?? 1;
         u.mang = /Ma[nṅ]g/i.test(u.ref);
         u.ch = u.mang ? null : n.slice(0, depth).join(".");
-        for (let k = 0; k < n.length; k++) n[k] = n[k].replace(/[:|]+$/, "").replace(/\*+\d?$/, "*").replace(/@/g, ".");
+        for (let k = 0; k < n.length; k++) n[k] = n[k].replace(/[:|/]+$/, "").replace(/\[\d\]$/, "").replace(/\*+\d?$/, "*").replace(/@/g, ".");
         while (n.length > depth + 1 && n[n.length - 1] === "") n.pop();
         u.v = depth === 0 ? n.join(".") : u.mang ? `0.${n[n.length - 1].replace(/\D/g, "") || 1}` : n.slice(depth).join(".");
         u.l = u.l.map((s) => line(mend(line((w.clean || []).reduce((x, c) => CLEAN[c](x), s)), w))).filter((s) => s && !/^[\s|/.,:*-]+$/.test(s));
@@ -337,7 +337,8 @@ for (const w of works) {
         if (l.length > 2 && /^(?!oṃ)\S+$/.test(l[0]) && l[1].length > 24) c.title = l.shift();
     }
     for (const c of chapters) {
-        const seen = c.verses.filter((x) => /^\d+$/.test(x.v) && x.v !== "0").map((x) => +x.v);
+        const seen = [];
+        for (const [, n, half] of c.verses.map((x) => /^(\d+)([a-f]{0,2})$/.exec(x.v)).filter((m) => m && m[1] !== "0")) if (!half || !seen.includes(+n)) seen.push(+n); // 133ab and 133cd are 133
         if (seen.length < c.verses.filter((x) => x.v && !x.v.includes("*")).length * 0.9) { delete c.was; continue; } // numbered in more than one level
         const missing = [], twice = [...new Set(seen.filter((n, i) => seen.indexOf(n) !== i))];
         for (let n = 1; n <= Math.max(...seen); n++) if (!seen.includes(n)) missing.push(n);
