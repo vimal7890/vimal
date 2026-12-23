@@ -27,9 +27,10 @@
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
  * so in `notes`, which the page shows. Slips of typing are put right one word at a time
  * (data/slips.json), or line by line from a printed edition (data/texts/fixes/<key>.json),
- * with what the file has; what must be mended before the verses can be told apart is in the
- * catalogue (`fix`). What the file sets outside its verses (headings, colophons, variants)
- * is left out, and counted in the report. */
+ * with what the file has. In the catalogue stand `fix`, a slip in one line, and `first`, what must
+ * be mended in the file before its verses can be told apart, or a verse that it lacks. What the
+ * file sets outside its verses (headings, colophons, variants) is left out, and counted in the
+ * report: run with REPORT=<file> to read all of it. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,9 +59,9 @@ const mend = (s, w) => {
     if (!w.numerals) s = s.replace(/^\s*\d+\s+/, "").replace(/[\s|/.]*\s\d+[.*)\]\s]*$/, "");
     return s.replace(/([|/])\s*\d+[\d,\s]*\*?\)?$/, "$1").replace(/\s*\/[.ṭ]$/, "").toLowerCase();
 };
-const SPEAKER = /^(?:[^/|]{0,28}(?:[uo]vāca|uvācaḥ|[uū]cuḥ|ūcatuḥ|prāha)\s*[!:.|/-]*|\S{3,20}ḥ\s*-{2,})$/;
+const SPEAKER = /^(?:[^/|]{0,28}(?:[uo]vāca|uvācaḥ|[uū]cuḥ|ūcuś ca|ūcatuḥ|prāha)\s*[!:.|/-]*|\S{3,20}ḥ\s*-{2,})$/;
 /* What stands between verses and is not text: colophons, headings, the editors' marks. */
-const JUNK = /^\s*Chapter\s|adhyāy|dhyāyaḥ|^\s*(?:iti|ity)\s.*(?:purāṇ|khaṇḍ|tantre|saṃhitā|nāma|samāpt)|samāpt|prārabhyate|purāṇam?\s*-|^\s*\S*gar[uū]ḍamahāpurāṇam|paṭalaḥ|stotram\s*$|laharī\s*$|prakaraṇam|niḥṣyandaḥ|sargaḥ\s*$|sarga\s*\d|prabandhaḥ|NOTE:|ZEICHEN|r̥̄|^[\s#*|/.\d()[\]:%-]*$|^\s*(?:RK[SV]|%|#|:)|vivekacuḍāmaṇi\s*$|skandhaḥ\s*$|^\s*(?:oṃ|śrī\S*)?\s*(?:\S+\s+)?namaḥ\s*[|/]*\s*$|vibhāgaḥ\s*$|^\s*\S{0,14}\s*$/;
+const JUNK = /^\s*Chapter\s|(?<!m)adhyāy|dhyāyaḥ|^\s*(?:iti|ity)\s.*(?:purāṇ|khaṇḍ|tantre|saṃhitā|nāma|samāpt)|samāpt(?!iś)|prārabhyate|purāṇam?\s*-|^\s*\S*gar[uū]ḍamahāpurāṇam|paṭalaḥ|stotram\s*$|laharī\s*$|prakaraṇam|niḥṣyandaḥ|sargaḥ\s*$|sarga\s*\d|prabandhaḥ|NOTE:|ZEICHEN|r̥̄|^[\s#*|/.\d()[\]:%-]*$|^\s*(?:RK[SV]|%|#|:)|vivekacuḍāmaṇi\s*$|skandhaḥ\s*$|^\s*(?:oṃ|śrī\S*)?\s*(?:\S+\s+)?namaḥ\s*[|/]*\s*$|vibhāgaḥ\s*$|^\s*\S{0,14}\s*$/;
 const speaker = (s) => tidy(s).replace(/[\s:.|/-]+$/, "");
 
 /* Vowels meeting at a compound's or a word's edge, for the files that keep the
@@ -191,7 +192,7 @@ function byId(xml, w, rep) {
         if (m[1] === "l") m[2] = m[2].replace(/(\d)[a-z]$/, "$1");
         const ls = /<l\b/.test(inner) ? [...inner.matchAll(/<l\b[^>]*>([\s\S]*?)<\/l>/g)].map((x) => x[1].replace(/<lb\s*\/>/g, " ")) : inner.split(/\n|<lb\s*\/>/);
         const lines = ls.map((x) => decode(x.replace(/<[^>]+>/g, "")));
-        if (w.skip && new RegExp(w.skip).test(m[2])) { rep.skipped++; continue; }
+        if (w.skip && new RegExp(w.skip).test(m[2])) { rep.skipped++; sp = null; continue; }
         while (lines.length > 1 && SPEAKER.test(lines[0].trim())) sp = speaker(lines.shift());
         units.push({ ref: m[2], l: [...pend, ...lines], sp });
         sp = null; pend = [];
@@ -290,6 +291,7 @@ for (const w of works) {
     const rep = { dropped: [], skipped: 0, moved: [], kept: 0, unnumbered: 0, mended: [], gaps: [], repeats: [], empty: [] };
     let xml = fs.readFileSync(file, "utf8");
     if (w.pre) xml = PRE[w.pre](xml);
+    for (const [a, b] of w.first || []) { if (!xml.includes(a)) { console.error(`${w.key}: "${a}" does not stand in the file`); failed = true; } xml = xml.split(a).join(b); }
     const fixes = path.join(out, "fixes", `${w.key}.json`);
     const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
     for (const pair of print?.apart || []) { // two words that the file runs together
@@ -297,6 +299,7 @@ for (const w of works) {
         if (!re.test(xml)) { console.error(`${w.key}: "${pair}" does not stand as one word in the file`); failed = true; }
         xml = xml.replace(re, pair);
     }
+    xml = xml.replace(/<milestone unit="speaker" n="([^"]*)"\/>/g, "<p>$1</p>"); // who speaks, said beside the text and not in it
     const units = MODES[w.mode](xml, w, rep);
     const fixed = new Set();
     const fix = (s) => { for (const [a, b] of w.fix || []) if (s.includes(a)) { fixed.add(a); s = s.replace(a, b); } return s; }; // single slips, named in the catalogue
@@ -363,7 +366,7 @@ for (const w of works) {
     }
     for (const c of chapters) {
         const seen = [];
-        for (const [, n, half] of c.verses.map((x) => /^(\d+)([a-f]{0,2})$/.exec(x.v)).filter((m) => m && m[1] !== "0")) if (!half || !seen.includes(+n)) seen.push(+n); // 133ab and 133cd are 133
+        for (const [, n, half] of c.verses.map((x) => /^(\d+)([a-f]{0,2}|\.\d)$/.exec(x.v)).filter((m) => m && m[1] !== "0")) if (!half || !seen.includes(+n)) seen.push(+n); // 133ab and 133cd are 133, and so are 133.1 and 133.2
         if (seen.length < c.verses.filter((x) => x.v && !x.v.includes("*")).length * 0.9) { delete c.was; continue; } // numbered in more than one level
         const missing = [], twice = [...new Set(seen.filter((n, i) => seen.indexOf(n) !== i))];
         for (let n = 1; n <= Math.max(...seen); n++) if (!seen.includes(n)) missing.push(n);
@@ -372,10 +375,10 @@ for (const w of works) {
             const r = []; for (const n of a) { const q = r[r.length - 1]; if (q && q[1] === n - 1) q[1] = n; else r.push([n, n]); }
             return r.map(([x, y]) => (x === y ? `${x}` : `${x}–${y}`)).join(", ");
         };
-        const notes = [];
-        if (missing.length) notes.push(`GRETIL’s text has no ${missing.length === 1 ? "verse" : "verses"} numbered ${list(missing)} here.`);
+        const notes = [], unit = w.unit || "verse";
+        if (missing.length) notes.push(`GRETIL’s text has no ${unit}${missing.length === 1 ? "" : "s"} numbered ${list(missing)} here.`);
         if (twice.length) notes.push(`${missing.length ? "It" : "GRETIL’s text"} gives the ${twice.length === 1 ? "number" : "numbers"} ${list(twice)} more than once.`);
-        for (const [now, was] of c.was || []) notes.push(`Verse ${now} is misnumbered ${was} in GRETIL’s file.`);
+        for (const [now, was] of c.was || []) notes.push(`${unit[0].toUpperCase()}${unit.slice(1)} ${now} is misnumbered ${was} in GRETIL’s file.`);
         delete c.was;
         if (notes.length) c.notes = notes;
     }
