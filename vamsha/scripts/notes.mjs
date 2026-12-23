@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { curly, esc } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
@@ -89,12 +90,12 @@ export const mended = (list, notes = []) => ({
 });
 
 /** One note as HTML (without its <li>). */
-export function noteHtml(n, esc) {
+export function noteHtml(n) {
     const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${esc(n.sa)}</i>)</span>` : "";
     const read = n.read ? `<i lang="sa-Latn">${esc(n.read)}</i>` : "";
     // its own quotation marks become single ones inside ours
-    const en = n.en ? ` (“${esc(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’"))}”)` : "";
-    const say = n.note ? ` ${esc(n.note.replace(/"([^"]*)"/g, "“$1”"))}` : "";
+    const en = n.en ? ` (“${esc(curly(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’")))}”)` : "";
+    const say = n.note ? ` ${esc(curly(n.note))}` : "";
     if (n.kind === "read") return `${word}: the English follows ${read} instead${en}.${say}`;
     if (n.kind === "written") return `${word}: translated as it is written${en}, though doubtful.${say}`;
     return word ? `${word}${en}:${say}` : say.trim();

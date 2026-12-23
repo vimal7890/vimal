@@ -34,7 +34,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; font-synthesis: none; }
-body { min-height: 100dvh; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--font); }
+body { min-height: 100dvh; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--font); overflow-wrap: break-word; } /* (some compounds are longer than a line) */
 img, svg { max-width: 100%; }
 h1, h2, h3, b, strong { font-weight: 400; }
 [lang='sa'], [lang='ta'] { font-style: normal; hyphens: none; }
@@ -150,9 +150,16 @@ h1 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.2; text-al
     .page.wide { width: min(100% - 48px, 82rem); }
 }
 
-@media (max-width: 640px) {
-    body:not(:has(.reader-main)) > .top:has(~ .page:not(.part)) { flex-wrap: wrap; height: auto; }
+/* a text that is not set as a book has the menu too, so its own tools go under it */
+@media (max-width: 900px) {
+    html:not(.book) .top:has(.reader-tools) { flex-wrap: wrap; height: auto; }
+    html:not(.book) .crumbs { order: 2; flex-basis: calc(100% - 200px); }
+    html:not(.book) .reader-tools { order: 3; height: var(--bar); }
     .brand { height: var(--bar); }
+}
+
+@media (max-width: 640px) {
+    html:not(.book) .top { flex-wrap: wrap; height: auto; }
     .menu { order: 1; width: 100%; margin: 0; }
     .menu ul { justify-content: space-between; height: 44px; font-size: min(1em, 4.4vw); white-space: nowrap; }
     .glass { margin-left: auto; }
@@ -208,6 +215,7 @@ html:not(.book) .reader { width: min(100% - 48px, 72rem); }
 .anvaya { margin-top: 5px; color: #42392b; font-size: 0.9rem; line-height: 1.45; }
 .speaker { color: var(--muted); }
 .bv-en { font-size: 1.05rem; line-height: 1.5; }
+html:not(.book) :is(.bv-en, .text) { margin-top: 10px; }
 .bv-en p + p { margin-top: 4px; }
 .ln { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .aruna { margin-top: 8px; }
@@ -217,7 +225,8 @@ html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 o
 .page .sec { padding: 14px 0 6px; font-size: 1.1rem; text-align: center; }
 
 @media (min-width: 860px) {
-    html:not(.book) .bv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+    html:not(.book) .bv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+    html:not(.book) .bv-en { margin-top: 0; }
     html:not(.book) .bv-bh { grid-column: 1 / -1; }
 }
 

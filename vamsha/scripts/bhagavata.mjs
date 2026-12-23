@@ -35,7 +35,7 @@ export function bhagavata() {
                             const t = en[ch.n]?.[v.id];
                             return { id: v.id, n: String(v.v), l: text.get(v.id).list, sp: v.sp, prose: v.prose, words: words[v.id], enSp: t?.sp, en: t && esc(curly(t.en)) + note(v) };
                         }),
-                        doubts: [...(ch.notes || []), ...ch.verses.filter((v) => text.get(v.id).notes.length).map((v) => ({ id: v.id, n: v.v, html: text.get(v.id).notes.map((n) => noteHtml(n, esc)).join(" ") }))],
+                        doubts: [...(ch.notes || []), ...ch.verses.filter((v) => text.get(v.id).notes.length).map((v) => ({ id: v.id, n: v.v, html: text.get(v.id).notes.map((n) => noteHtml(n)).join(" ") }))],
                     };
                 }),
             };

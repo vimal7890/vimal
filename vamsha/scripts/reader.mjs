@@ -35,7 +35,7 @@
  * workPages() makes the pages, and workRow() its row for the site's search. */
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
-import { BOOKS } from "./book.mjs";
+import { BOOKS, LIBRARY } from "./book.mjs";
 import { speaks } from "./divide.mjs";
 import { toDevanagari, toIAST } from "./translit.mjs";
 
@@ -47,8 +47,9 @@ export const devNum = (n) => String(n).replace(/\d/g, (d) => "०१२३४५
 export const count = (n, one) => `${num(n)} ${one}${n === 1 ? "" : "s"}`;
 /** The first `n` letters or so, to the end of a word. */
 export const short = (s, n) => (s.length <= n ? s : `${s.slice(0, n + 1).replace(/[\s,;:.–—-]*\s\S*$/, "")}…`);
-/** Straight quotation marks and apostrophes made curly, and two hyphens a dash. */
-export const curly = (s) => s.replace(/\s*--+\s*/g, "—")
+/** One typography for every translation: straight quotation marks and apostrophes are made curly,
+ *  two hyphens a dash, with no space about it (but where a line ends), and three stops an ellipsis. */
+export const curly = (s) => s.replace(/\s*--+\s*/g, "—").replace(/(?<=\S)[^\S\n]*—[^\S\n]*(?=\S)/g, "—").replace(/\.{3,}/g, "…")
     .replace(/(^|[\s([{—–‘-])"(?=\S)/g, "$1“").replace(/"/g, "”")
     .replace(/(^|[\s([{—–“-])'(?=(?:tis|twas|twere|twill|twixt|neath|gainst|tween|mid|mongst)\b)/gi, "$1’")
     .replace(/(^|[\s([{—–“-])'(?=\S)/g, "$1‘").replace(/'/g, "’");
@@ -77,7 +78,7 @@ export const LAYERS = {
     iast: { key: "iast", label: "Transliteration", on: true },
     anvaya: { key: "anvaya", label: "Anvaya, word by word", on: true },
     en: { key: "en", label: "English", on: true },
-    bh: { key: "bh", label: "Śaṅkara’s commentary", on: true },
+    bh: { key: "bh", label: "Śaṅkara’s commentary", on: LIBRARY }, // (it needs the page of a book)
 };
 
 /** What a page of a text has in the bar at the top: the way back up; the verse menu and what to show.

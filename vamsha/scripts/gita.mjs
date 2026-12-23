@@ -105,7 +105,7 @@ function introductions() {
             if (paras.length !== en.length) throw new Error(`data/gita/${key}-en.json: the introduction has ${en.length} paragraphs, not ${paras.length}`);
             return [{ h: `${name}’s introduction`, sa: work, id: key }, ...paras.map((p, i) => ({ id: `${key}-${i + 1}`, n: String(i + 1), l: p.split("\n"), prose: true, en: sentence(en[i]) }))];
         }),
-        doubts: by.map(({ key, name }) => ({ id: key, n: name, left: mended([], doubts[key]?.intro).notes })).filter((d) => d.left.length).map(({ left, ...d }) => ({ ...d, html: left.map((n) => noteHtml(n, esc)).join(" ") })),
+        doubts: by.map(({ key, name }) => ({ id: key, n: name, left: mended([], doubts[key]?.intro).notes })).filter((d) => d.left.length).map(({ left, ...d }) => ({ ...d, html: left.map((n) => noteHtml(n)).join(" ") })),
     };
 }
 
@@ -137,7 +137,7 @@ ${body}
             blocks.push(block(cm.key, `<span lang="sa">${cm.sa}</span>`, null, later || `${on}<div class="comm" lang="sa">\n${rec.deva ? list.map((p) => `<p>${esc(p)}</p>`).join("\n") : paras(list)}\n</div>`));
             if (!en) continue;
             avail.add(`${cm.key}-en`);
-            const doubts = said.length ? `\n<p class="tnote" id="notes-${cm.key}">On the text: ${said.map((n) => noteHtml(n, esc)).join(" ")}</p>` : "";
+            const doubts = said.length ? `\n<p class="tnote" id="notes-${cm.key}">On the text: ${said.map((n) => noteHtml(n)).join(" ")}</p>` : "";
             blocks.push(block(`${cm.key}-en`, cm.name, ["claude", "in English by Claude, an AI model"], later || `${on}<div class="comm comm-en">\n${en.map((p) => `<p>${sentence(p)}</p>`).join("\n")}\n</div>${doubts}`));
         }
         pages[file] = page(site, file, {
