@@ -220,7 +220,7 @@ html:not(.book) .reader > * { max-width: none; }
 html:not(.book) :is(.bv-en, .text) { margin-top: 10px; }
 .bv-en p + p { margin-top: 4px; }
 .ln { display: block; padding-left: 1.2em; text-indent: -1.2em; }
-.aruna { margin-top: 8px; }
+:where(html:not(.no-besant)) .aruna { margin-top: 8px; } /* under Besant's; alone, it begins level with its verse */
 html:not(.no-besant, .no-aruna) .bv-en:is([data-show='besant'], [data-show='aruna']) > :nth-child(1 of p:not(.speaker))::before { content: 'Besant'; margin-right: 0.6em; color: var(--muted); font-size: 0.86em; font-style: italic; } /* both at once: whose is which */
 html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 of p:not(.speaker))::before { content: 'Aruna'; }
 .range { color: var(--muted); font-size: 0.9rem; font-style: italic; }
@@ -229,6 +229,8 @@ html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 o
 @media (min-width: 860px) {
     html:not(.book) .bv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
     html:not(.book) .bv-en { margin-top: 0; }
+    html:not(.book) .aruna { grid-column: 2; }
+    html:not(.book) .bv:has(> .aruna) > .bv-sa { grid-row: span 2; }
     html:not(.book) .bv-bh { grid-column: 1 / -1; }
 }
 
