@@ -15,9 +15,15 @@
  *     1.28–29 are one passage;
  *   - he divides Sanskrit words with hyphens ("Dhṛta-rāṣṭra", "kṣetra-jña"): a name or a
  *     single word is written whole, as everywhere here, and only karma-yoga and the like
- *     keep theirs. "Draupatī", "Iśvara" and "the pairs the opposites" (5.3) are misprints, put right;
+ *     keep theirs. "Draupatī", "Iśvara", "the pairs the opposites" (5.3) and those in MISPRINTS
+ *     below are misprints, put right;
  *   - his dashes ( – ) are set as everywhere here (—).
- * Sanskrit words he sets in italics are kept so, as <i>…</i>. */
+ * Sanskrit words he sets in italics are kept so, as <i>…</i>.
+ *
+ * He takes 84 verses in 37 sentences of two to four verses each. In 32 of them his words follow
+ * the verses, and DIVIDED sets them beside each verse, so that none stands empty (Vimal took the
+ * empty ones for missing verses, 24 December 2026); in the other five (2.42–43, 5.8–9, 8.8–9,
+ * 10.4–5 and 10.12–13) the sentence crosses its two verses, and it stays whole at the first. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,6 +90,91 @@ for (const { c, from, to, sa, en } of passages) {
 }
 if (left.size) stop(`no translation of ${[...left].join(", ")}`);
 
+/* The words with which his English of each later verse of a passage begins. */
+const DIVIDED = {
+    "1.4": ["<i>Dhṛṣṭaketu</i>", "the powerful <i>Yudhāmanyu</i>"],
+    "1.17": ["<i>Drupada</i>, the five sons"],
+    "1.20": ["and then said these words", "so that I can examine"],
+    "1.24": ["right in front of"],
+    "1.26": ["fathers-in-law, and friends", "and being overwhelmed", "my limbs are limp"],
+    "1.33": ["teachers, fathers"],
+    "1.38": ["how can we"],
+    "2.62": ["from anger is delusion"],
+    "5.27": ["the one who is contemplative"],
+    "6.11": ["Then sitting upon that seat"],
+    "6.13": ["being of clear mind"],
+    "6.21": ["having gained that which", "know that disassociation"],
+    "6.24": ["one should slowly"],
+    "8.1": ["Here, in this body"],
+    "8.12": ["chanting the single syllable"],
+    "11.41": ["and if—while walking"],
+    "12.3": ["and those who completely master"],
+    "12.6": ["for them whose mind"],
+    "12.13": ["always contented"],
+    "12.18": ["for whom censure"],
+    "13.1": ["The Lord said:"],
+    "13.6": ["desire, aversion, pleasure"],
+    "13.8": ["dispassion toward sense objects"],
+    "13.10": ["unswerving devotion", "being always centered"],
+    "14.22": ["who, remaining seemingly", "who is the same in pleasure", "who is the same in respect"],
+    "15.3": ["Then that attainment"],
+    "16.1": ["harmlessness, truthfulness", "brilliance (expressed"],
+    "16.11": ["bound by hundreds"],
+    "16.18": ["those hateful, cruel"],
+    "17.5": ["who emaciate"],
+    "18.36": ["that which in the beginning"],
+    "18.51": ["having the disposition", "who is free from a notional"],
+};
+for (const [id, begins] of Object.entries(DIVIDED)) {
+    const [c, from] = id.split(".").map(Number), { to, en } = out[id];
+    if (begins.length !== to - from) stop(`${id}: ${begins.length + 1} parts for ${to - from + 1} verses`);
+    const parts = [[]];
+    let next = 0;
+    for (let p of en) {
+        for (let at; next < begins.length && (at = p.indexOf(begins[next])) >= 0; next++) {
+            if (at) parts.at(-1).push(p.slice(0, at).trimEnd());
+            parts.push([]);
+            p = p.slice(at);
+        }
+        parts.at(-1).push(p);
+    }
+    const all = (list) => list.join(" ").replace(/\s+/g, "");
+    if (parts.length !== to - from + 1 || parts.some((p) => !p.length) || all(parts.flat()) !== all(en)) stop(`${id}: cannot be divided as DIVIDED says`);
+    parts.forEach((p, i) => (out[`${c}.${from + i}`] = { to: from + i, en: p }));
+}
+
+/* Plain misprints of his page, by verse: what it has, and what it means. */
+const MISPRINTS = {
+    "2.24": [["uncutable", "uncuttable"], ["unwetable", "unwettable"]],
+    "2.48": [["whatever they are is", "whatever they are—is"]],
+    "3.18": [["any-thing", "anything"]],
+    "3.20": [["approriately", "appropriately"]],
+    "4.11": [["which-ever", "whichever"]],
+    "5.4": [["knowlege", "knowledge"]],
+    "6.1": [["in terms of a having a", "in terms of having a"]],
+    "8.10": [["eye-brows", "eyebrows"]],
+    "8.13": [["thus freed.", "thus freed)."]],
+    "9.23": [["</i>) .", "</i>)."]],
+    "10.25": [["Bṛgu", "Bhṛgu"]],
+    "12.14": [["resolve,with", "resolve, with"]],
+    "13.6": [["intension", "intention"]],
+    "13.19": [["<i>kṣetrajña</i>, the <i>jñāna</i>", "<i>kṣetra</i>, the <i>jñāna</i>"]], // the field, not its knower
+    "13.26": [["pūjyā", "pūjā"]],
+    "14.23": [["does not waiver", "does not waver"]],
+    "15.12": [["world. Which is", "world, which is"]],
+    "16.2": [["agitation,;", "agitation,"]],
+    "17.23": [["Om tad sat", "Om tat sat"]], // as he has it in 17.25
+};
+for (const [id, list] of Object.entries(MISPRINTS)) for (const [has, means] of list) {
+    const i = out[id].en.findIndex((p) => p.includes(has));
+    if (i < 0 || out[id].en.join("¶").split(has).length !== 2) stop(`${id}: “${has}” is not there once to correct`);
+    out[id].en[i] = out[id].en[i].replace(has, means);
+}
+// of the sixty lines that name a speaker, the one that his page has only in Sanskrit
+if (out["4.1"].en.length !== 1) stop("4.1: it has its speaker now");
+out["4.1"].en.unshift("The Lord said:");
+
 const about = "A. K. Aruna's English of the Gītā (https://upasanayoga.org/BhG-T.htm, version 4.1, 2019), CC BY-NC-SA 4.0. Made by scripts/import-gita-aruna.mjs; do not edit. Keyed by a passage's first verse; `to` is its last, `en` its paragraphs.";
-fs.writeFileSync(path.join(data, "aruna.json"), `{\n"_about": ${JSON.stringify(about)},\n"passages": {\n${Object.entries(out).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
-console.log(`${passages.length} passages, ${ours.size} verses`);
+fs.writeFileSync(path.join(data, "aruna.json"), `{\n"_about": ${JSON.stringify(about)},\n"passages": {\n${[...ours.keys()].filter((k) => out[k]).map((k) => `${JSON.stringify(k)}: ${JSON.stringify(out[k])}`).join(",\n")}\n}\n}\n`);
+const joint = Object.entries(out).filter(([k, v]) => v.to !== +k.split(".")[1]).map(([k, v]) => `${k}–${v.to}`);
+console.log(`${ours.size} verses, all with his English; translated together: ${joint.join(", ")}`);

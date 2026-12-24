@@ -46,7 +46,7 @@ suite(async ({ browser, ok, watch, V }) => {
     const s132 = await words('sankara'), a132 = await words('aruna');
     await p.goto(B + '13/1.html');
     ok('chapter 13 is numbered with its extra verse: Śaṅkara on “idaṃ śarīram” is at 13.2, and nobody is made to comment on 13.1', /इदमिति/.test(s132) && await p.evaluate(() => { const i = document.querySelector('#show-sankara'); return i.disabled && !document.querySelector('.flow [data-show="sankara"]'); }), s132.slice(0, 80));
-    ok('…Aruna’s numbers with it', /13\.1–2/.test(a132), a132.slice(0, 120));
+    ok('…Aruna’s numbers with it', /The Lord said.*this body/.test(a132) && !/Arjuna said/.test(a132), a132.slice(0, 120));
     await p.goto(B + '1/4.html');
     ok('a comment on several verses says so', /On verses 1\.4–6/.test(await words('sridhara')));
     await p.goto(B + '2/5.html');
@@ -104,6 +104,23 @@ suite(async ({ browser, ok, watch, V }) => {
         const t = T.twin(document.getElementById('v47')), en = [...t.querySelectorAll('.bv-en')].map(says);
         return en.join() === 'Besant,Aruna';
     }));
+    // Aruna's sentences may run over several verses: his words stand beside each, or the verse says where they are
+    const his = await p.evaluate(async (B) => {
+        const bare = [], led = []; let n = 0;
+        for (let c = 1; c <= 18; c++) for (const v of new DOMParser().parseFromString(await (await fetch(`${B}${c}/index.html`)).text(), 'text/html').querySelectorAll('.bv')) {
+            const en = v.querySelector('[data-show="aruna"]'), to = en?.querySelector('.range')?.textContent || '', id = `${c}.${v.id.slice(1)}`; n++;
+            if (!en?.textContent.trim()) bare.push(id);
+            else if (/^With/.test(to)) led.push(`${id} ${to}`);
+        }
+        return { n, bare, led };
+    }, B);
+    ok('Aruna translates all 701 verses, and none stands without its English', his.n === 701 && !his.bare.length && his.led.join() === '2.43 With 2.42,5.9 With 5.8,8.9 With 8.8,10.5 With 10.4,10.13 With 10.12', JSON.stringify(his));
+    await choose(p, 'besant', false);
+    ok('…and alone he begins level with the verse', await p.evaluate(() => {
+        const t = T.twin(document.getElementById('v3')), top = (e) => e.getBoundingClientRect().top;
+        return top(t) > 0 && Math.abs(top(t.querySelector('.aruna p')) - top(t.querySelector('.bv-n'))) < 3;
+    }));
+    await choose(p, 'besant');
     await choose(p, 'aruna', false);
 
     // the notes on the text of a commentary go with it
