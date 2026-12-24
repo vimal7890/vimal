@@ -22,11 +22,14 @@
  * *HV_113.44cd*1512 around other star passages; its unsuffixed lead and its
  * :1 and :2 continuation are kept in source order. Single-line prose
  * delimiters are removed for display; editorial notes are not imported.
+ * Slips of typing in the verses are put right from data/slips.json.
  * All other chapter, verse, star-passage and line counts are checked against
  * this source version. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mend, unused } from "./mend.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const sourceDir = process.argv[2];
 if (!sourceDir) {
@@ -108,9 +111,10 @@ const attr = (attrs, name) => {
     const m = new RegExp(`(?:^|\\s)${escaped}\\s*=\\s*(["'])(.*?)\\1`).exec(attrs);
     return m ? decode(m[2]) : "";
 };
-const plainText = (text) => decode(
+// compounds that the file breaks at a verse's joints ("+ +"), and a few misprints, are mended (mend.mjs)
+const plainText = (text) => mend("harivamsha", decode(
     text.replace(/<note\b[^>]*>[\s\S]*?<\/note\s*>/g, "").replace(/<[^>]*>/g, ""),
-).replace(/\s+/g, " ").trim();
+).replace(/\s+/g, " ").trim());
 const events = [];
 const eventPattern = /<(lg|l|milestone|p)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/\1\s*>)/gs;
 let eventMatch;
@@ -376,6 +380,8 @@ for (let i = 0; i < events.length; i++) {
 
 if (pendingPrologues.length) throw new Error("source prologues were not followed by a chapter");
 if (pendingSpeakers.length) throw new Error("source speaker markers were not followed by text");
+const idle = unused("harivamsha");
+if (idle.length) throw new Error(`scripts/mend.mjs has slips that are no longer in the file: ${idle.join("; ")}`);
 if (invocationCount !== 1) throw new Error(`${invocationCount} opening mantras, expected one`);
 if (chapters[45].prelude.length !== 3) throw new Error(`chapter 46 has ${chapters[45].prelude.length} source prologues, expected three`);
 for (const [ref, gap] of Object.entries(SOURCE_MAIN_GAPS)) {
@@ -426,7 +432,12 @@ if (errors.length) {
 for (const chapter of chapters) {
     for (const item of chapter.items) {
         delete item.key;
+        for (const part of (item.parts ?? []).flatMap((p) => [p, ...(p.parts ?? [])])) { // speakers spelt another way in eleven places
+            if (part.text) part.text = part.text.replace(/vaiśa(?:mpāyan|ṃpāyaṇ)(?=a)/g, "vaiśaṃpāyan").replace("yudhiśṭhira", "yudhiṣṭhira");
+        }
         if (item.type === "verse") {
+            const lines = item.parts.filter((part) => part.type === "line"); // its slips of typing (data/slips.json)
+            level(right("harivamsha", chapter.chapter, item.id, lines.map((part) => part.text))).forEach((text, i) => { lines[i].text = text; });
             for (const part of item.parts) if (part.type === "star") {
                 delete part.key;
                 delete part.lineNumbers;
@@ -436,6 +447,8 @@ for (const chapter of chapters) {
         }
     }
 }
+
+if (left("harivamsha").length) throw new Error(`data/slips.json has verses that are not in the file: ${left("harivamsha").join("; ")}`);
 
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "harivamsha");
 fs.mkdirSync(out, { recursive: true });
@@ -448,4 +461,4 @@ for (const chapter of chapters) {
         items: chapter.items,
     }, null, 1) + "\n");
 }
-console.log(`118 chapters, 6,072 verses, 1,633 star passages, 4,650 star lines; 7 reference mends.`);
+console.log(`118 chapters, 6,072 verses, 1,633 star passages, 4,650 star lines; 7 reference mends, ${count("harivamsha")} slips of typing put right.`);

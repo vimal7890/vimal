@@ -1,87 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3f2a3c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nārada Smṛti Title 6 · Indic Library</title>
+<title>Nārada Smṛti 6: Wages of hired workers and herdsmen · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nārada Smṛti, Title 6: 23 verses in Sanskrit and transliteration, with an English translation. It begins: bhṛtānāṃ vetanasyokto dānādānavidhikramaḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nārada Smṛti, title 6: Wages of hired workers and herdsmen. 23 verses in Sanskrit and transliteration, with an English translation. “A series of rules will be stated (next) for the payment and non-payment of labourers’ wages. It is termed…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/narada-smriti/v6">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nārada Smṛti Title 6 · Indic Library">
-<meta property="og:description" content="Nārada Smṛti, Title 6: 23 verses in Sanskrit and transliteration, with an English translation. It begins: bhṛtānāṃ vetanasyokto dānādānavidhikramaḥ.">
+<meta property="og:title" content="Nārada Smṛti 6: Wages of hired workers and herdsmen · Indic Library">
+<meta property="og:description" content="Nārada Smṛti, title 6: Wages of hired workers and herdsmen. 23 verses in Sanskrit and transliteration, with an English translation. “A series of rules will be stated (next) for the payment and non-payment of labourers’ wages. It is termed…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/narada-smriti/v6">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="v5.html">
+<link rel="next" href="v7.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nārada Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nārada Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nārada Smṛti <span class="ref">Title 6</span> <span class="ref-sa" lang="sa"></span></h1>
-<p class="ch-sub">Title 6: 23 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nārada Smṛti" data-sa="नारदस्मृतिः" data-ref="6">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">व्यवहारपदानि ६</p>
+<p class="over">Title 6</p>
+<h1>Wages of hired workers and herdsmen</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-narada-smriti">Richard W. Lariviere’s critical edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-narada-smriti">Julius Jolly, 1889</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">6.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भृतानां वेतनस्योक्तो दानादानविधिक्रमः ।<br>वेतनस्यानपाकर्म तद्विवादपदं स्मृतम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhṛtānāṃ vetanasyokto dānādānavidhikramaḥ |<br>vetanasyānapākarma tad vivādapadaṃ smṛtam ||</p></div><div class="bv-en" data-show="en"><p>A series of rules will be stated (next) for the payment and non-payment of labourers’ wages. It is termed ‘Non-payment of Wages,’ a title of law.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">6.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भृताय वेतनं दद्यात्कर्मस्वामी यथाक्रमम् ।<br>आदौ मध्येऽवसाने वा कर्मणो यद्विनिश्चितम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhṛtāya vetanaṃ dadyāt karmasvāmī yathākramam |<br>ādau madhye 'vasāne vā karmaṇo yad viniścitam ||</p></div><div class="bv-en" data-show="en"><p>A master shall regularly pay wages to the servant hired by him, whether it be at the commencement, at the middle, or at the end of his work, just as he had agreed to do.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">6.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भृतावनिश्चितायां तु दशभागं समाप्नुयुः ।<br>लाभगोबीजसस्यानां वणिग्गोपकृषीबलाः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhṛtāvaniścitāyāṃ tu daśabhāgaṃ samāpnuyuḥ |<br>lābhagobījasasyānāṃ vaṇiggopakṛṣībalāḥ ||</p></div><div class="bv-en" data-show="en"><p>Where the amount of the wages has not been fixed, (the servant of) a trader, a herdsman, and an agricultural servant shall respectively take a tenth part of the profit (derived from the sale of merchandise), of the seed of cows, and of the grain.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">6.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्मोपकरणं चैषां क्रियां प्रति यदाहृतम् ।<br>आप्तभावेन कुर्वीत न जिह्मेन समाचरेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karmopakaraṇaṃ caiṣāṃ kriyāṃ prati yad āhṛtam |<br>āptabhāvena kurvīta na jihmena samācaret ||</p></div><div class="bv-en" data-show="en"><p>Their implements of work, and whatever else may have been entrusted to them for their business, they shall employ with due care and not neglect them wantonly.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">6.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्माकुर्वन्प्रतिश्रुत्य कार्यो दत्त्वा भृतिं बलात् ।<br>भृतिं गृहीत्वाकुर्वाणो द्विगुणां भृतिमावहेत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karmākurvan pratiśrutya kāryo dattvā bhṛtiṃ balāt |<br>bhṛtiṃ gṛhītvākurvāṇo dviguṇāṃ bhṛtim āvahet ||</p></div><div class="bv-en" data-show="en"><p>If one fails to perform such work as he had promised to do, he shall be compelled to perform it, first paying him his wages. If he does not perform it after having taken wages, he must pay back twice the amount of his wages.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">6.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कालेऽपूर्णे त्यजेत्कर्म भृतिनाशोऽस्य चार्हति ।<br>स्वामिदोषादपाक्रामन्यावत्कृतमवाप्नुयात् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāle 'pūrṇe tyajet karma bhṛtināśo 'sya cārhati |<br>svāmidoṣād apākrāman yāvat kṛtam avāpnuyāt ||</p></div><div class="bv-en" data-show="en"><p>One who abandons his work before the expiration of the term, forfeits his wages. If it is through the fault of his employer that he strikes work, he shall be rewarded for as much as has been finished by him.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">6.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भृतिषड्भागमाभाष्य पथि युग्यकृतं त्यजन् ।<br>अददत्कारयित्वा तु कर्मैवं सोदयां भृतिम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhṛtiṣaḍbhāgam ābhāṣya pathi yugyakṛtaṃ tyajan |<br>adadat kārayitvā tu karmaivaṃ sodayāṃ bhṛtim ||</p></div><div class="bv-en" data-show="en"><p>He who leaves on the road that which he had undertaken to transport, shall give a sixth part of the (stipulated) wages. An employer who does not pay (wages) after having set the workman to work, (shall be compelled to pay) the wages together with interest.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">6.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनयन्भाटयित्वा तु भाण्डवान्यानवाहने ।<br>दाप्यो भृतिचतुर्भागं सममर्धपथे त्यजन् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anayan bhāṭayitvā tu bhāṇḍavān yānavāhane |<br>dāpyo bhṛticaturbhāgaṃ samam ardhapathe tyajan ||</p></div><div class="bv-en" data-show="en"><p>A merchant who does not take a conveyance or beasts for draught or burden, after having hired them, shall be made to pay a fourth part of the hire; and the whole, if he leaves them half-way.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">6.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनयन्वाहकोऽप्येवं भृतिहानिमवाप्नुयात् ।<br>द्विगुणां तु भृतिं दाप्यः प्रस्थाने विघ्नमाचरन् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anayan vāhako 'py evaṃ bhṛtihānim avāpnuyāt |<br>dviguṇāṃ tu bhṛtiṃ dāpyaḥ prasthāne vighnam ācaran ||</p></div><div class="bv-en" data-show="en"><p>And so shall a carrier who fails to transport (the goods entrusted to him) forfeit his wages. He shall be compelled to pay twice the amount of his wages. if he raises difficulties at the time of starting.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">6.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भाण्डं व्यसनमागच्छेद्यदि वाहकदोषतः ।<br>दाप्यो यत्तत्र नष्टं स्याद्दैवराजकृतादृते ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāṇḍaṃ vyasanam āgacched yadi vāhakadoṣataḥ |<br>dāpyo yat tatra naṣṭaṃ syād daivarājakṛtād ṛte ||</p></div><div class="bv-en" data-show="en"><p>When the merchandise has been damaged by the carrier’s fault, he shall have to make good every loss, not including such losses as may have been caused by fate or by the king.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">6.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गवां शताद्वत्सतरी धेनुः स्याद्द्विशताद्भृतिः ।<br>प्रति सम्वत्सरं गोपे सदोहश्चाष्टमेऽहनि ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gavāṃ śatād vatsatarī dhenuḥ syād dviśatād bhṛtiḥ |<br>prati samvatsaraṃ gope sadohaś cāṣṭame 'hani ||</p></div><div class="bv-en" data-show="en"><p>For (tending) a hundred cows, (a heifer shall be given to the herdsman) as wages every year; for (tending) two hundred (cows), a milch cow (shall be given to him annually), and he shall be allowed to milk (all the cows) every eighth day.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">6.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपानयेत्गा गोपाय प्रत्यहं रजनीक्षये ।<br>चीऋणाः पीताश्च ता गोपः सायाह्ने प्रत्युपानयेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upānayet gā gopāya pratyahaṃ rajanīkṣaye |<br>cīṛṇāḥ pītāś ca tā gopaḥ sāyāhne pratyupānayet ||</p></div><div class="bv-en" data-show="en"><p>Those (cows) which a cowherd takes to pasture every day when the night is over, he shall take back again in the evening, after they have eaten (grass) and drunk (water).</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">6.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्याच्चेद्गोव्यसनं गोपो व्यायच्छेत्तत्र शक्तितः ।<br>अशक्तस्तूर्णमागम्य स्वामिने तन्निवेदयेत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">syāc ced govyasanaṃ gopo vyāyacchet tatra śaktitaḥ |<br>aśaktas tūrṇam āgamya svāmine tan nivedayet ||</p></div><div class="bv-en" data-show="en"><p>If such a cow meets with an accident, he shall struggle to protect her as best he may. If he is unable (to rescue her) he shall go in haste to announce it to his master.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">6.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अव्यायच्छन्नविक्रोशन्स्वामिने चानिवेदयन् ।<br>वोढुमर्हति गोपस्तां विनयं चापि राजनि ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avyāyac channavikrośan svāmine cānivedayan |<br>voḍhum arhati gopas tāṃ vinayaṃ cāpi rājani ||</p></div><div class="bv-en" data-show="en"><p>Should he neither struggle to protect (the cow), nor raise a cry, nor announce it to his master, the herdsman must make good the value of the cow (to the owner), and (must pay) a fine to the king.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">6.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नष्टविनष्टं कृमिभिः श्वहतं विषमे मृतम् ।<br>हीनं पुरुषकारेण गोपायैव निपातयेत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">naṣṭavinaṣṭaṃ kṛmibhiḥ śvahataṃ viṣame mṛtam |<br>hīnaṃ puruṣakāreṇa gopāyaiva nipātayet ||</p></div><div class="bv-en" data-show="en"><p>But the herdsman alone shall make good (the loss of an animal) which has strayed, or been destroyed by worms, or slain by dogs, or met its death (by tumbling) into a pit, if he did not duly exert himself (to prevent such accidents).</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">6.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अजाविके तथारुद्धे वृकैः पाले त्वनायति ।<br>यत्प्रसह्य वृको हन्यात्पाले तत्किल्बिषम्भवेत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajāvike tathāruddhe vṛkaiḥ pāle tv anāyati |<br>yat prasahya vṛko hanyāt pāle tatkilbiṣam bhavet ||</p></div><div class="bv-en" data-show="en"><p>So if goats or sheep are surrounded by wolves, and the herdsman does not come (to their assistance), he shall be responsible for any (animal) which a wolf may attack and kill.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">6.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तासां चैवानिरुद्धानां चरन्तीनां मिथो वने ।<br>यामुत्पत्य वृको हन्यान्न पालस्तत्र किल्बिषी ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāsāṃ caivāniruddhānāṃ carantīnāṃ mitho vane |<br>yām utpatya vṛko hanyān na pālas tatra kilbiṣī ||</p></div><div class="bv-en" data-show="en"><p>If they graze together in the forest, without being kept in order, and a wolf, suddenly jumping on one of them, kills it, the herdsman shall be free from blame in that case.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">6.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विघुष्य तु हृतं चौरैर्न पालो दातुमर्हति ।<br>यदि देशे च काले च स्वामिनः स्वस्य शंसति ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vighuṣya tu hṛtaṃ caurair na pālo dātum arhati |<br>yadi deśe ca kāle ca svāminaḥ svasya śaṃsati ||</p></div><div class="bv-en" data-show="en"><p>But for (an animal) seized by robbers, though he raised a cry, the herdsman shall not be bound to pay, provided he gives notice to his master at the proper place and time.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">6.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेन सर्वपालानां विवादः समुदाहृतः ।<br>मृतेषु च विशुद्धिः स्यात्पालस्याङ्कादिदर्शनात् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etena sarvapālānāṃ vivādaḥ samudāhṛtaḥ |<br>mṛteṣu ca viśuddhiḥ syāt pālasyāṅkādidarśanāt ||</p></div><div class="bv-en" data-show="en"><p>It is according to these principles that all disputes arising with herdsmen have to be settled. In case of the (natural) death (of an animal entrusted to his care the herdsman) is free from blame, if he can produce the tail, the horns, and the rest.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">6.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुल्कं गृहीत्वा पण्यस्त्री नेच्छन्ती द्विस्तदावहेत् ।<br>अप्रयच्छंस्तदा शुल्कमनुभूय पुमान्स्त्रियम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śulkaṃ gṛhītvā paṇyastrī necchantī dvis tad āvahet |<br>aprayacchaṃs tadā śulkam anubhūya pumān striyam ||</p></div><div class="bv-en" data-show="en"><p>If a public woman declines to receive a man after having received her fee, she shall pay twice the amount (of the fee). The same (fine shall be imposed) on a man who does not pay the (stipulated) fee, after having had connexion with a woman (of this description).</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">6.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अयोनौ क्रमते यस्तु बहुभिर्वापि वासयेत् ।<br>शुल्कमष्टगुणं दाप्यो विनयस्तावदेव च ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ayonau kramate yas tu bahubhir vāpi vāsayet |<br>śulkam aṣṭaguṇaṃ dāpyo vinayas tāvad eva ca ||</p></div><div class="bv-en" data-show="en"><p>Should a man unnaturally abuse the person (of a public woman) or cause her to be approached by many, he must pay eight times the amount (of the stipulated fee), and a fine to the same amount.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">6.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पराजिरे गृहं कृत्वा स्तोमं दत्त्वा वसेत्तु यः ।<br>स तद्गृहीत्वा निर्गच्छेत्तृणकाष्ठेष्टकादिकम् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parājire gṛhaṃ kṛtvā stomaṃ dattvā vaset tu yaḥ |<br>sa tad gṛhītvā nirgacchet tṛṇakāṣṭheṣṭakādikam ||</p></div><div class="bv-en" data-show="en"><p>If a man has built a house on the ground of a stranger and lives in it, paying rent for it, he may take with him, when he leaves the house, the thatch, the timber, the bricks, and other (building materials).</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">6.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्तोमवाहीनि भाण्डानि पूर्णकालान्युपानयेत् ।<br>ग्रहीतुराभवेद्भग्नं नष्टं चान्यत्र संप्लवात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">stomavāhīni bhāṇḍāni pūrṇakālāny upānayet |<br>grahītur ābhaved bhagnaṃ naṣṭaṃ cānyatra saṃplavāt ||</p></div><div class="bv-en" data-show="en"><p>But if he has been residing on the ground of a stranger, without paying rent and against that man’s wish, he shall by no means take with him, on leaving it, the thatch and the timber.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भृतानां वेतनस्योक्तो दानादानविधिक्रमः ।<br>वेतनस्यानपाकर्म तद्विवादपदं स्मृतम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhṛtānāṃ vetanasyokto dānādānavidhikramaḥ |<br>vetanasyānapākarma tad vivādapadaṃ smṛtam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="v5.html">← Title 5</a><a class="next" rel="next" href="v7.html">Title 7 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAradasmRti.xml">GRETIL</a>, data entry by Yasuke Ikari, from Richard W. Lariviere’s critical edition (Philadelphia, 1989); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-narada-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/p1minorlawbooks00jolluoft">The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)</a>; in the public domain. <a href="../../attributions.html#text-narada-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>A series of rules will be stated (next) for the payment and non-payment of labourers’ wages. It is termed “Non-payment of Wages,” a title of law.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भृताय वेतनं दद्यात्कर्मस्वामी यथाक्रमम् ।<br>आदौ मध्येऽवसाने वा कर्मणो यद्विनिश्चितम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhṛtāya vetanaṃ dadyāt karmasvāmī yathākramam |<br>ādau madhye ’vasāne vā karmaṇo yad viniścitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A master shall regularly pay wages to the servant hired by him, whether it be at the commencement, at the middle, or at the end of his work, just as he had agreed to do.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भृतावनिश्चितायां तु दशभागं समाप्नुयुः ।<br>लाभगोबीजसस्यानां वणिग्गोपकृषीबलाः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhṛtāvaniścitāyāṃ tu daśabhāgaṃ samāpnuyuḥ |<br>lābhagobījasasyānāṃ vaṇiggopakṛṣībalāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Where the amount of the wages has not been fixed, (the servant of) a trader, a herdsman, and an agricultural servant shall respectively take a tenth part of the profit (derived from the sale of merchandise), of the seed of cows, and of the grain.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्मोपकरणं चैषां क्रियां प्रति यदाहृतम् ।<br>आप्तभावेन कुर्वीत न जिह्मेन समाचरेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karmopakaraṇaṃ caiṣāṃ kriyāṃ prati yad āhṛtam |<br>āptabhāvena kurvīta na jihmena samācaret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Their implements of work, and whatever else may have been entrusted to them for their business, they shall employ with due care and not neglect them wantonly.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्माकुर्वन्प्रतिश्रुत्य कार्यो दत्त्वा भृतिं बलात् ।<br>भृतिं गृहीत्वाकुर्वाणो द्विगुणां भृतिमावहेत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karmākurvan pratiśrutya kāryo dattvā bhṛtiṃ balāt |<br>bhṛtiṃ gṛhītvākurvāṇo dviguṇāṃ bhṛtim āvahet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If one fails to perform such work as he had promised to do, he shall be compelled to perform it, first paying him his wages. If he does not perform it after having taken wages, he must pay back twice the amount of his wages.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कालेऽपूर्णे त्यजेत्कर्म भृतिनाशोऽस्य चार्हति ।<br>स्वामिदोषादपाक्रामन्यावत्कृतमवाप्नुयात् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāle ’pūrṇe tyajet karma bhṛtināśo ’sya cārhati |<br>svāmidoṣād apākrāman yāvat kṛtam avāpnuyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One who abandons his work before the expiration of the term, forfeits his wages. If it is through the fault of his employer that he strikes work, he shall be rewarded for as much as has been finished by him.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भृतिषड्भागमाभाष्य पथि युग्यकृतं त्यजन् ।<br>अददत्कारयित्वा तु कर्मैवं सोदयां भृतिम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhṛtiṣaḍbhāgam ābhāṣya pathi yugyakṛtaṃ tyajan |<br>adadat kārayitvā tu karmaivaṃ sodayāṃ bhṛtim ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who leaves on the road that which he had undertaken to transport, shall give a sixth part of the (stipulated) wages. An employer who does not pay (wages) after having set the workman to work, (shall be compelled to pay) the wages together with interest.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनयन्भाटयित्वा तु भाण्डवान्यानवाहने ।<br>दाप्यो भृतिचतुर्भागं सममर्धपथे त्यजन् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anayan bhāṭayitvā tu bhāṇḍavān yānavāhane |<br>dāpyo bhṛticaturbhāgaṃ samam ardhapathe tyajan ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A merchant who does not take a conveyance or beasts for draught or burden, after having hired them, shall be made to pay a fourth part of the hire; and the whole, if he leaves them half-way.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनयन्वाहकोऽप्येवं भृतिहानिमवाप्नुयात् ।<br>द्विगुणां तु भृतिं दाप्यः प्रस्थाने विघ्नमाचरन् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anayan vāhako ’py evaṃ bhṛtihānim avāpnuyāt |<br>dviguṇāṃ tu bhṛtiṃ dāpyaḥ prasthāne vighnam ācaran ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And so shall a carrier who fails to transport (the goods entrusted to him) forfeit his wages. He shall be compelled to pay twice the amount of his wages. if he raises difficulties at the time of starting.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भाण्डं व्यसनमागच्छेद्यदि वाहकदोषतः ।<br>दाप्यो यत्तत्र नष्टं स्याद्दैवराजकृतादृते ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāṇḍaṃ vyasanam āgacched yadi vāhakadoṣataḥ |<br>dāpyo yat tatra naṣṭaṃ syād daivarājakṛtād ṛte ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the merchandise has been damaged by the carrier’s fault, he shall have to make good every loss, not including such losses as may have been caused by fate or by the king.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गवां शताद्वत्सतरी धेनुः स्याद्द्विशताद्भृतिः ।<br>प्रति सम्वत्सरं गोपे सदोहश्चाष्टमेऽहनि ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gavāṃ śatād vatsatarī dhenuḥ syād dviśatād bhṛtiḥ |<br>prati samvatsaraṃ gope sadohaś cāṣṭame ’hani ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For (tending) a hundred cows, (a heifer shall be given to the herdsman) as wages every year; for (tending) two hundred (cows), a milch cow (shall be given to him annually), and he shall be allowed to milk (all the cows) every eighth day.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपानयेत्गा गोपाय प्रत्यहं रजनीक्षये ।<br>चीर्णाः पीताश्च ता गोपः सायाह्ने प्रत्युपानयेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upānayet gā gopāya pratyahaṃ rajanīkṣaye |<br>cīrṇāḥ pītāś ca tā gopaḥ sāyāhne pratyupānayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those (cows) which a cowherd takes to pasture every day when the night is over, he shall take back again in the evening, after they have eaten (grass) and drunk (water).</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्याच्चेद्गोव्यसनं गोपो व्यायच्छेत्तत्र शक्तितः ।<br>अशक्तस्तूर्णमागम्य स्वामिने तन्निवेदयेत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">syāc ced govyasanaṃ gopo vyāyacchet tatra śaktitaḥ |<br>aśaktas tūrṇam āgamya svāmine tan nivedayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If such a cow meets with an accident, he shall struggle to protect her as best he may. If he is unable (to rescue her) he shall go in haste to announce it to his master.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अव्यायच्छन्नविक्रोशन्स्वामिने चानिवेदयन् ।<br>वोढुमर्हति गोपस्तां विनयं चापि राजनि ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avyāyac channavikrośan svāmine cānivedayan |<br>voḍhum arhati gopas tāṃ vinayaṃ cāpi rājani ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Should he neither struggle to protect (the cow), nor raise a cry, nor announce it to his master, the herdsman must make good the value of the cow (to the owner), and (must pay) a fine to the king.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नष्टविनष्टं कृमिभिः श्वहतं विषमे मृतम् ।<br>हीनं पुरुषकारेण गोपायैव निपातयेत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">naṣṭavinaṣṭaṃ kṛmibhiḥ śvahataṃ viṣame mṛtam |<br>hīnaṃ puruṣakāreṇa gopāyaiva nipātayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But the herdsman alone shall make good (the loss of an animal) which has strayed, or been destroyed by worms, or slain by dogs, or met its death (by tumbling) into a pit, if he did not duly exert himself (to prevent such accidents).</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अजाविके तथारुद्धे वृकैः पाले त्वनायति ।<br>यत्प्रसह्य वृको हन्यात्पाले तत्किल्बिषं भवेत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajāvike tathāruddhe vṛkaiḥ pāle tv anāyati |<br>yat prasahya vṛko hanyāt pāle tatkilbiṣaṃ bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So if goats or sheep are surrounded by wolves, and the herdsman does not come (to their assistance), he shall be responsible for any (animal) which a wolf may attack and kill.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तासां चैवानिरुद्धानां चरन्तीनां मिथो वने ।<br>यामुत्पत्य वृको हन्यान्न पालस्तत्र किल्बिषी ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāsāṃ caivāniruddhānāṃ carantīnāṃ mitho vane |<br>yām utpatya vṛko hanyān na pālas tatra kilbiṣī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If they graze together in the forest, without being kept in order, and a wolf, suddenly jumping on one of them, kills it, the herdsman shall be free from blame in that case.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विघुष्य तु हृतं चौरैर्न पालो दातुमर्हति ।<br>यदि देशे च काले च स्वामिनः स्वस्य शंसति ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vighuṣya tu hṛtaṃ caurair na pālo dātum arhati |<br>yadi deśe ca kāle ca svāminaḥ svasya śaṃsati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But for (an animal) seized by robbers, though he raised a cry, the herdsman shall not be bound to pay, provided he gives notice to his master at the proper place and time.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेन सर्वपालानां विवादः समुदाहृतः ।<br>मृतेषु च विशुद्धिः स्यात्पालस्याङ्कादिदर्शनात् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etena sarvapālānāṃ vivādaḥ samudāhṛtaḥ |<br>mṛteṣu ca viśuddhiḥ syāt pālasyāṅkādidarśanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is according to these principles that all disputes arising with herdsmen have to be settled. In case of the (natural) death (of an animal entrusted to his care the herdsman) is free from blame, if he can produce the tail, the horns, and the rest.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुल्कं गृहीत्वा पण्यस्त्री नेच्छन्ती द्विस्तदावहेत् ।<br>अप्रयच्छंस्तदा शुल्कमनुभूय पुमान्स्त्रियम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śulkaṃ gṛhītvā paṇyastrī necchantī dvis tad āvahet |<br>aprayacchaṃs tadā śulkam anubhūya pumān striyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a public woman declines to receive a man after having received her fee, she shall pay twice the amount (of the fee). The same (fine shall be imposed) on a man who does not pay the (stipulated) fee, after having had connexion with a woman (of this description).</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अयोनौ क्रमते यस्तु बहुभिर्वापि वासयेत् ।<br>शुल्कमष्टगुणं दाप्यो विनयस्तावदेव च ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ayonau kramate yas tu bahubhir vāpi vāsayet |<br>śulkam aṣṭaguṇaṃ dāpyo vinayas tāvad eva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Should a man unnaturally abuse the person (of a public woman) or cause her to be approached by many, he must pay eight times the amount (of the stipulated fee), and a fine to the same amount.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पराजिरे गृहं कृत्वा स्तोमं दत्त्वा वसेत्तु यः ।<br>स तद्गृहीत्वा निर्गच्छेत्तृणकाष्ठेष्टकादिकम् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parājire gṛhaṃ kṛtvā stomaṃ dattvā vaset tu yaḥ |<br>sa tad gṛhītvā nirgacchet tṛṇakāṣṭheṣṭakādikam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a man has built a house on the ground of a stranger and lives in it, paying rent for it, he may take with him, when he leaves the house, the thatch, the timber, the bricks, and other (building materials).</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्तोमवाहीनि भाण्डानि पूर्णकालान्युपानयेत् ।<br>ग्रहीतुराभवेद्भग्नं नष्टं चान्यत्र संप्लवात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">stomavāhīni bhāṇḍāni pūrṇakālāny upānayet |<br>grahītur ābhaved bhagnaṃ naṣṭaṃ cānyatra saṃplavāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But if he has been residing on the ground of a stranger, without paying rent and against that man’s wish, he shall by no means take with him, on leaving it, the thatch and the timber.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="v5.html"><span>Before</span> Apprentices, hired servants and slaves</a>
+<a rel="next" href="v7.html"><span>After</span> Selling what belongs to someone else</a>
+</nav>
 </article>
 </main>
 </body>

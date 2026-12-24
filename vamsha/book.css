@@ -1,6 +1,6 @@
-/* The visual library: the bookcase on the home page, and the books that open from it.
-   Laid over site.css by scripts/book.mjs. The pictures are in library/; the pages wait for
-   none of them. book.js does the paging, and leaf.js the turning. */
+/* The visual library: the bookcase on the home page, and the books that open from it. Laid over
+   site.css by scripts/book.mjs. The pictures are in library/; the pages wait for none of them.
+   book.js does the paging, and leaf.js the turning. */
 
 /* ---- Turning a leaf (leaf.js) ------------------------------------------------
    Over the book while a leaf is in the air: each page as it was, the shadow on it, and the
@@ -19,7 +19,6 @@
 .turning .sheet { top: 0; height: 100%; }
 .turning .sheet.blank { left: 0; width: 100%; }
 .turning span { white-space: nowrap; }
-.turning i { box-sizing: border-box; }
 .turning .dark { inset: 0; opacity: 0; background: #2a1a08; will-change: opacity; }
 .turning .slope { background: linear-gradient(to left, #2a1a08, transparent); }
 .turning .shadow { inset: 0; opacity: 0; will-change: transform, opacity; }
@@ -31,232 +30,72 @@
 }
 
 /* ---- The bookcase, on the home page ---------------------------------------------
-   A picture (tools/library/ makes it), with a link over each book. Everything is placed by
-   an inset for each of the three bookcases: --desk, --tablet and --phone. */
+   It is the whole page: a picture in three strips (tools/library/ makes it), with a link over each
+   book and a name on each brass plate. There are three of them, for a wide window, a tablet and a
+   phone; whatever lies on one is placed by an inset for each, --desk, --tablet and --phone. */
 
-/* It is the whole page. The picture (--ar wide to 1 high) is as wide as the window, or up to a
-   tenth wider where that is what it takes to fill the height; the name and the menu lie over
-   its top, and what is left of a tall window is more of the same wood. --least is how much of
-   that there always is above, where the books stand too near the top of the picture. */
 html:has(.case) { background: #1c0d05; }
+.page:has(> .case) { width: auto; min-height: 0; margin: 0; padding: 0; overflow: hidden; background: none; box-shadow: none; }
+.page > .case { position: relative; max-width: none; margin: -3.1vw 0 0; aspect-ratio: var(--desk); background: #2a1509; }
+.strip, .shelf li, .flame, .plate { position: absolute; inset: var(--desk); }
+.strip img { display: block; width: 100%; max-width: none; height: 100%; }
+.shelf { list-style: none; }
 
-.page:has(> .case) {
-    --ar: 2.1001;
-    --least: 0px;
-    --foot: 38px;
-    --w: max(100vw, min((100svh - var(--foot)) * var(--ar), 110vw));
-    display: flex;
-    flex-direction: column;
-    max-width: none;
-    min-height: 100svh;
-    padding: 0;
-    overflow: hidden;
-}
-
-.page:has(> .case)::before,
-.page:has(> .case) .home-note { background: linear-gradient(rgba(20, 8, 2, 0.5), rgba(20, 8, 2, 0.35)), #3a1c0b url(library/plank.webp) center / 100% 100%; }
-
-.page:has(> .case)::before {
-    content: '';
-    flex: none;
-    height: clamp(var(--least), 100svh - var(--foot) - var(--w) / var(--ar), max(var(--least), 58px));
-}
-
-.page:has(> .case) .home-note {
-    display: grid;
-    flex: 1 0 var(--foot);
-    place-items: center;
-    max-width: none;
-    margin: 0;
-    box-shadow: inset 0 6px 8px -4px rgba(0, 0, 0, 0.7);
-    font-size: 0.9rem;
-}
-
-.page:has(> .case) .home-note a { padding: 6px 12px; }
-
-body:has(.case) .top {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px clamp(14px, 2.6vw, 40px) 26px;
-    background: linear-gradient(rgba(18, 7, 1, 0.86), rgba(18, 7, 1, 0.6) 60%, transparent);
-    pointer-events: none;
-}
-
-.top:has(~ .page > .case) :is(a, .menu-submenu) { pointer-events: auto; }
-.top:has(~ .page > .case) :is(.brand, .menu > ul > li > a), .page:has(> .case) .home-note a { color: #f6e7c8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
-.top:has(~ .page > .case) .brand-en { font-size: 1.75rem; }
-.top:has(~ .page > .case) .menu > ul { margin: 0; }
-
-.case {
-    position: relative;
-    flex: none;
-    width: var(--w);
-    margin-left: calc(50% - var(--w) / 2);
-    overflow: hidden;
-    background: #2a1509;
-}
-
-.scene {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.shelf { margin: 0; padding: 0; list-style: none; }
-
-.shelf li, .label, .flame {
-    position: absolute;
-    inset: var(--desk);
-}
-
-.spine {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: 3px;
-    color: transparent;
-    font-size: 1px;
-    overflow: hidden;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* the lamplight falls on the book that you point at; where there is a pointer it also
-   comes forward (shelf.js), in a picture of its own laid over this one */
-.spine::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent, rgba(255, 205, 130, 0.42) 45%, transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
+.spine { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 3px; color: transparent; font-size: 1px; -webkit-tap-highlight-color: transparent; }
+/* the lamplight falls on the book that you point at; where there is a pointer it also comes
+   forward (shelf.js), in a picture of its own laid over this one */
+.spine::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent, rgba(255, 205, 130, 0.42) 45%, transparent); opacity: 0; transition: opacity 0.2s; }
 .spine:hover::before, .spine:active::before { opacity: 1; }
-.spine:focus-visible { outline: 3px solid #ffd98a; outline-offset: 2px; }
-
-.out {
-    position: absolute;
-    z-index: 2;
-    max-width: none;
-    opacity: 0;
-    transition: opacity 0.18s ease;
-    pointer-events: none;
-}
-
+.spine:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.out { position: absolute; z-index: 2; max-width: none; opacity: 0; transition: opacity 0.18s ease; pointer-events: none; }
 .out.on { opacity: 1; }
 
 /* the lamp's flame is not quite still */
-.flame::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: clamp(260px, 34vw, 640px);
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, rgba(255, 176, 80, 0.4), rgba(255, 140, 50, 0.13) 45%, transparent);
-    transform: translate(-50%, -50%);
-    animation: flicker 5.3s ease-in-out infinite;
-    pointer-events: none;
-}
-
+.flame::before { content: ''; position: absolute; top: 0; left: 0; width: clamp(260px, 34vw, 640px); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 176, 80, 0.4), rgba(255, 140, 50, 0.13) 45%, transparent); transform: translate(-50%, -50%); animation: flicker 5.3s ease-in-out infinite; pointer-events: none; }
 @keyframes flicker {
     0%, 100% { opacity: 0.5; } 13% { opacity: 0.85; } 21% { opacity: 0.55; } 38% { opacity: 1; }
     52% { opacity: 0.62; } 60% { opacity: 0.9; } 77% { opacity: 0.45; } 88% { opacity: 0.8; }
 }
 
 /* engraved on the brass */
-.label {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0 4.5%;
-    background: radial-gradient(closest-side, rgba(255, 216, 150, 0.42), rgba(255, 216, 150, 0.3) 60%, transparent); /* polished where it is read */
-    color: #1f0e02;
-    font-family: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', Georgia, serif;
-    font-size: clamp(0.8rem, 1.18vw, 1.35rem);
-    line-height: 1.3;
-    text-align: center;
-    text-shadow: 0 1px 0 rgba(255, 232, 180, 0.45);
-}
+.plate { z-index: 3; display: none; place-items: center; margin: 0; padding: 0 5%; background: radial-gradient(closest-side, rgba(255, 216, 150, 0.35), rgba(255, 216, 150, 0.15) 70%, transparent); color: #1f0e02; font-size: 1.28vw; line-height: 1.15; text-align: center; text-shadow: 0 1px 0 rgba(255, 232, 180, 0.5); pointer-events: none; }
+.plate.on-desk { display: grid; }
+.plate.says { font-size: clamp(11.5px, 0.96vw, 18px); }
 
-.label b { font-weight: 600; font-size: 1.25em; }
+/* the way to the credits lies on the foot of the case */
+.page > .home-note { position: relative; display: grid; place-items: center; max-width: none; height: 5.8vw; margin-top: -5.8vw; }
+.home-note a { padding: 6px 14px; color: var(--cream); text-decoration: none; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+.home-note a:hover { color: var(--gold); }
+.home-note a:focus-visible { outline-color: var(--gold); }
 
 @media (max-width: 1080px) {
-    .page:has(> .case) { --ar: 0.7843; }
-    .shelf li, .label, .flame { inset: var(--tablet); }
-    .label { font-size: clamp(0.8rem, 1.9vw, 1.15rem); }
+    .page > .case { margin-top: -4.8vw; aspect-ratio: var(--tablet); }
+    .strip, .shelf li, .flame { inset: var(--tablet); }
+    .plate.on-desk { display: none; }
+    .plate.on-tablet { display: grid; font-size: clamp(12px, 2.1vw, 22px); }
+    .page > .home-note { height: 9vw; margin-top: -9vw; }
 }
 
 @media (max-width: 600px) {
-    .page:has(> .case) { --ar: 0.37706; --least: 42px; --w: 100vw; }
-    .shelf li, .label, .flame { inset: var(--phone); }
-    .label { font-size: clamp(0.8rem, 3.7vw, 1.1rem); }
-}
-
-@media (max-width: 640px) {
-    body:has(.case) .top { flex-direction: column; gap: 0; padding: 8px 14px 14px; background: linear-gradient(rgba(18, 7, 1, 0.8), rgba(18, 7, 1, 0.74) 82%, transparent); }
-    .top:has(~ .page > .case) .brand-en { font-size: 1.6rem; }
-    .top:has(~ .page > .case) .menu-search { top: 0; }
-    .top:has(~ .page > .case) .menu .search-open { padding: 8px 10px; }
+    .page > .case { margin-top: -7.5vw; aspect-ratio: var(--phone); }
+    .strip, .shelf li, .flame { inset: var(--phone); }
+    .plate.on-tablet { display: none; }
+    .plate.on-phone { display: grid; font-size: 4vw; }
+    .page > .home-note { height: 12.3vw; margin-top: -12.3vw; }
 }
 
 /* the book that has been taken down, opening on the table */
-.taken {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: grid;
-    place-items: center;
-    background: #3a2012 url(library/table.webp) center / 1024px;
-    perspective: 1800px;
-    animation: dim 0.25s ease both;
-}
-
-.taken-book {
-    position: relative;
-    width: min(38vw, 420px, 56vh);
-    aspect-ratio: var(--ar, 0.7);
-    border-radius: 2px 5px 5px 2px;
-    background: linear-gradient(90deg, rgba(90, 65, 20, 0.25), transparent 40px), #fdf9ee;
-    box-shadow: 6px 0 0 -1px #d8ccb0, 9px 3px 0 1px var(--cloth), 0 24px 44px -8px rgba(0, 0, 0, 0.75);
-    transform-style: preserve-3d;
-    animation: open-book 0.75s ease-in-out both;
-}
-
-.taken-cover {
-    position: absolute;
-    inset: -3px -10px -3px 0;
-    border-radius: 2px 6px 6px 2px;
-    background: var(--cloth) center / 100% 100%;
-    transform-origin: left;
-    transform-style: preserve-3d;
-    animation: open-cover 0.75s ease-in-out both;
-}
-
+.taken { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #3a2012 url(library/table.webp) center / 1024px; perspective: 1800px; animation: dim 0.25s ease both; }
+.taken-book { position: relative; width: min(38vw, 420px, 56vh); aspect-ratio: var(--ar, 0.7); border-radius: 2px 5px 5px 2px; background: linear-gradient(90deg, rgba(90, 65, 20, 0.25), transparent 40px), var(--paper); box-shadow: 6px 0 0 -1px var(--edge), 9px 3px 0 1px var(--cloth), 0 24px 44px -8px rgba(0, 0, 0, 0.75); transform-style: preserve-3d; animation: open-book 0.75s ease-in-out both; }
+.taken-cover { position: absolute; inset: -3px -10px -3px 0; border-radius: 2px 6px 6px 2px; background: var(--cloth) center / 100% 100%; transform-origin: left; transform-style: preserve-3d; animation: open-cover 0.75s ease-in-out both; }
 /* its lining, seen as it opens */
-.taken-cover::after {
-    content: '';
-    position: absolute;
-    inset: 5px;
-    border-radius: 5px 2px 2px 5px;
-    background: linear-gradient(to left, rgba(90, 65, 20, 0.25), transparent 40px), #fdf9ee;
-    transform: rotateY(180deg) translateZ(1px);
-    backface-visibility: hidden;
-}
+.taken-cover::after { content: ''; position: absolute; inset: 5px; border-radius: 5px 2px 2px 5px; background: linear-gradient(to left, rgba(90, 65, 20, 0.25), transparent 40px), var(--paper); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; }
 
 @keyframes dim { from { opacity: 0; } }
 @keyframes open-book { from { transform: translateX(0) scale(0.72); } to { transform: translateX(50%) scale(1); } }
 @keyframes open-cover { 0%, 22% { transform: rotateY(0); } 100% { transform: rotateY(-176deg); } }
 
-@media (max-width: 700px) {
+@media (max-width: 759.98px) {
     .taken-book { width: min(74vw, 50vh); animation-name: open-near; }
     @keyframes open-near { from { transform: scale(0.72); } to { transform: scale(1.12); } }
 }
@@ -266,388 +105,209 @@ body:has(.case) .top {
     .flame::before { animation: none; opacity: 0.6; }
 }
 
-/* ---- A page of a book -------------------------------------------------------- */
+/* ---- A book, open on the table ------------------------------------------------------- */
 
-.book {
-    /* the reader's own serif: at once, and with every letter the transliteration needs */
-    --font: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', Georgia, serif;
-    --bg: #e9e2d2;
-    --paper: #fdf9ee;
-    --edge: #d8ccb0;
-    --rubric: #8f1f17;        /* the red of the scribes' headings and verse numbers */
-    --muted: #665c4b;
-    --bar: 46px;
-    --foot: 0px;
-    --side: 52px;
-    --stage: calc(100dvh - var(--bar) - var(--foot));
-    background: var(--bg);
-}
+.book { --side: clamp(28px, 4vw, 56px); --foot: 0px; --stage: calc(100dvh - var(--bar) - var(--foot)); }
+.book body { height: 100dvh; min-height: 0; overflow: hidden; background: #3a2012; }
+.book .page { width: auto; max-width: none; min-height: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+.book .page > * { max-width: none; margin: 0; }
+.book .menu { display: none; }
+.book .top:not(:has(.crumbs)) .glass { margin-left: auto; }
+.book .brand:not(:has(+ .menu + :is(.crumbs:empty, .glass)))::after { content: '›'; margin: 0 -7px 0 12px; opacity: 0.7; }
+.book .crumbs a + a::before { content: '›'; margin: 0 12px 0 -2px; opacity: 0.7; }
+/* until the text is set there is only the table; it comes with the first paint after */
+.book:not(.set) .page > :not(.stage), .book .page > .reader-main { display: none; }
 
-.book body {
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-}
+.stage { position: absolute; inset: var(--bar) 0 var(--foot); display: grid; place-items: center; background: radial-gradient(ellipse at 38% 20%, rgba(255, 190, 110, 0.2), transparent 60%), #3a2012 url(library/table.webp) center top / 1024px; touch-action: pan-y pinch-zoom; }
 
-.book .page {
-    padding: 0;
-}
-
-/* One line above the book: whose library, which book, what to show. */
-.book .top {
-    position: absolute;
-    inset: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: var(--bar);
-    margin: 0;
-    padding: 0 16px;
-    border: 0;
-}
-
-.book .top .brand,
-.book .top .brand-en {
-    margin: 0;
-    padding: 0;
-    font-size: 0.95rem;
-    text-decoration: none;
-}
-
-.book .top .brand { text-decoration: underline; }
-.book .top .menu { margin: 0; padding: 0; border: 0; }
-.book .top .menu > ul { display: block; margin: 0; }
-.book .top .menu > ul > li:not(.menu-search) { display: none; }
-.book .top .menu-search { position: static; margin: 0; }
-
-.book .reader-bar {
-    position: absolute;
-    top: 0;
-    right: 52px;
-    left: 118px;
-    z-index: 5;
-    flex-wrap: nowrap;
-    align-items: center;
-    height: var(--bar);
-}
-
-.book .crumbs { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.book .crumbs::before { content: '› '; }
-.book .reader-tools { align-items: center; gap: 22px; font-size: 0.95rem; }
-.book .jump label, .book .jump select { font-size: 0.95rem; }
-
-.book .show-form { max-height: calc(var(--stage) - 10px); overflow: auto; font-size: 0.95rem; }
-
-/* The stage, and the book on it: two pages in their boards. */
-.book .stage {
-    position: absolute;
-    inset: var(--bar) 0 var(--foot);
-    display: grid;
-    place-items: center;
-    touch-action: pan-y pinch-zoom;
-}
-
-/* where there is room about the book it lies on a table, bound in leather */
-@media (min-width: 860px) and (min-height: 440px) {
-    .book .stage {
-        background: radial-gradient(ellipse at 38% 20%, rgba(255, 190, 110, 0.2), transparent 60%), linear-gradient(rgba(0, 0, 0, 0.45), transparent 14px), #3a2012 url(library/table.webp) center top / 1024px;
-        --muted: #d9c4a0;
-    }
-    .boards { --muted: #665c4b; background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 12px calc(100% - 12px), rgba(0, 0, 0, 0.3)), url(library/leather.webp) 0 0 / 256px, var(--cloth, #6f2418); background-blend-mode: normal, multiply, normal; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 3px 5px rgba(0, 0, 0, 0.5), 0 22px 40px -6px rgba(0, 0, 0, 0.75); }
-    .book .turn:hover::before { border-color: #ffd98a; }
-}
-
-.book .reader-main { display: none; }
-.book .stage .flow .reader-main { display: block; }
-
+/* two pages in their boards, bound in leather. A page is never wider than is comfortable to read,
+   nor squatter or taller than a page */
 .boards {
+    --w: min(100vw - 2 * var(--side), 1300px, (var(--stage) - 26px) * var(--broad, 1.72));
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    /* a page is never wider than is comfortable to read, nor squatter than a page */
-    width: min(100vw - 2 * var(--side), 1300px, (var(--stage) - 26px) * 1.72);
-    height: min(var(--stage) - 26px, 980px);
+    width: var(--w);
+    height: min(var(--stage) - 26px, 980px, var(--w) * 1.1);
     padding: 7px 9px;
     border-radius: 7px;
-    background: var(--cloth, #6f2418);
-    box-shadow: 0 1px 2px rgba(60, 40, 10, 0.5), 0 14px 34px -10px rgba(60, 40, 10, 0.55);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 12px calc(100% - 12px), rgba(0, 0, 0, 0.3)), url(library/leather.webp) 0 0 / 256px, var(--cloth, #6f2418);
+    background-blend-mode: normal, multiply, normal;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 3px 5px rgba(0, 0, 0, 0.5), 0 22px 40px -6px rgba(0, 0, 0, 0.75);
 }
 
-.pg {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    min-width: 0;
-    padding: 14px 30px 10px;
-    background: var(--paper);
-    color: var(--ink);
-}
-
+.pg { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; padding: 14px clamp(16px, 2.4vw, 32px) 20px; }
 /* the paper, darker where it goes down to the spine: a page, and its picture as it turns */
 .pg-l, .sheet-l { background: linear-gradient(to left, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper); }
 .pg-r, .sheet-r { background: linear-gradient(to right, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 26px, transparent 64px), var(--paper); }
-
 /* the leaves under each page: more on the left the further you have read */
-.pg-l {
-    padding-left: 26px;
-    border-radius: 3px 0 0 3px;
-    box-shadow: calc(var(--read, 0.5) * -6px - 1px) 0 0 var(--edge), inset 1px 0 0 rgba(90, 65, 20, 0.12);
-}
+.pg-l { border-radius: 3px 0 0 3px; box-shadow: calc(var(--read, 0.5) * -6px - 1px) 0 0 var(--edge), inset 1px 0 0 rgba(90, 65, 20, 0.12); }
+.pg-r { border-radius: 0 3px 3px 0; box-shadow: calc((1 - var(--read, 0.5)) * 6px + 1px) 0 0 var(--edge), inset -1px 0 0 rgba(90, 65, 20, 0.12); }
 
-.pg-r {
-    padding-right: 26px;
-    border-radius: 0 3px 3px 0;
-    box-shadow: calc((1 - var(--read, 0.5)) * 6px + 1px) 0 0 var(--edge), inset -1px 0 0 rgba(90, 65, 20, 0.12);
-}
+.rh, .fo { min-height: 1.5em; margin-bottom: 8px; overflow: hidden; color: var(--muted); font-size: 0.86rem; line-height: 1.5; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.fo { display: none; }
 
-.rh, .fo {
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    text-align: center;
-}
+/* the window a page is, a little wider than its text, and the text that moves behind it */
+.win { position: relative; min-width: 0; margin: 0 -6px; padding: 0 6px; overflow: hidden; }
+.flow { width: var(--cw); height: var(--ch); column-width: var(--cw); column-gap: 40px; column-fill: auto; orphans: 2; widows: 2; }
+.flow[hidden] { display: block !important; position: absolute; top: 0; left: 6px; pointer-events: none; }
+.flow.measure { position: absolute; height: auto; column-width: auto; visibility: hidden; }
+.flow .part { column-width: var(--cw); column-gap: 40px; column-fill: auto; break-inside: avoid; overflow: hidden; }
+.flow .pager { display: none; }
 
-.rh { min-height: 1.4em; margin-bottom: 10px; overflow: hidden; font-style: italic; text-overflow: ellipsis; white-space: nowrap; }
-.fo { min-height: 1.4em; margin-top: 6px; }
-
-/* the window a page is, and the text that moves behind it */
-.win {
-    position: relative;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.flow {
-    width: var(--cw);
-    height: var(--ch);
-    column-width: var(--cw);
-    column-gap: 40px;
-    column-fill: auto;
-    orphans: 2;
-    widows: 2;
-}
-
-.flow[hidden] { position: absolute; top: 0; left: 0; pointer-events: none; }
-.pager { display: none; }
-.flow.measure { height: auto; column-width: auto; columns: auto; }
-
-.turn {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: var(--side);
-    border: 0;
-    background: none;
-    cursor: pointer;
-}
-
-.turn::before {
-    content: '';
-    display: block;
-    width: 13px;
-    height: 13px;
-    margin: auto;
-    border: solid var(--muted);
-    border-width: 0 0 1.5px 1.5px;
-    transform: rotate(45deg);
-}
-
+.turn { position: absolute; top: 0; bottom: 0; width: var(--side); border: 0; background: none; color: var(--cream); cursor: pointer; }
+.turn::before { content: ''; display: block; width: 13px; height: 13px; margin: auto; border: solid; border-width: 0 0 2px 2px; opacity: 0.75; transform: rotate(45deg); }
 .turn.next::before { transform: rotate(-135deg); }
 .turn.prev { left: 0; }
 .turn.next { right: 0; }
-.turn:hover::before { border-color: var(--rubric); }
+.turn:hover { color: var(--gold); }
+.turn:hover::before { opacity: 1; }
+.turn:focus-visible { outline-color: var(--gold); outline-offset: -4px; }
 .turn:disabled { visibility: hidden; }
-.stage .leaf { display: none; }
 
-/* until the text is set, blank paper; it comes with the first paint after */
-.book:not(.set) main > :not(.stage):not(.reader-bar) { visibility: hidden; }
+/* ---- The text on a page ------------------------------------------------------------------ */
 
-/* ---- The text ------------------------------------------------------------------ */
+.flow > * { max-width: none; margin: 0; }
+.flow .bv { padding: 5px 0 11px 36px; }
+.flow .bv-n { top: 4px; }
+.flow .bv:target, .flow .bv-part:target { background: none; box-shadow: none; }
+.flow .here { background: var(--tint) !important; box-shadow: 0 0 0 5px var(--tint) !important; }
+.flow .twin.ch-head { padding-bottom: 18px; }
+.flow .ch-head { padding: 2px 0 18px; }
+.flow .sec { margin: 0; padding: 12px 0 8px; break-after: avoid; }
+.flow .tnotes { padding-top: 20px; }
+.flow .intro { margin: 0; }
+.ring { outline: 2px solid var(--rubric); outline-offset: -2px; border-radius: 2px; }
 
-.flow { font-size: 1.06rem; line-height: 1.55; overflow-wrap: anywhere; }
-.flow h1 { font-size: 1.7rem; }
-.flow .ref-sa, .flow .name-sa { margin: 0; color: var(--muted); }
+/* a verse is not cut in two, but a long passage may be, between one verse and the next */
+.flow .bv:not(.long) :is(.sloka, .iast), .flow .bv:not(.long, .runs) .bv-sa, .bv-part { break-inside: avoid; }
+.flow .bv-n, .flow .text h2, .flow .speaker { break-after: avoid; }
+.flow :is(.long, .spill) :is(.sloka, .iast) { orphans: 3; widows: 3; }
+.flow .spilt { padding-bottom: 0; } /* the rest of it runs over the next two pages */
+.flow .spill { padding: 5px 0 11px 36px; }
+.flow .spill > :first-child { margin-top: 0; }
 
-.ch-head { padding: 4px 0 16px; text-align: center; }
-.flow .ch-head h1 { font-size: 1.5rem; }
-.flow .ch-sub, .flow .ch-notes { margin: 0; font-size: 0.92rem; font-style: italic; }
-.flow .ch-notes { margin-top: 6px; }
-
-.flow .bv {
-    display: block;
-    position: relative;
-    margin: 0;
-    padding: 5px 0 11px 34px;
-    border-radius: 0;
-    transition: none;
-}
-
-.flow .bv-n { position: absolute; top: 5px; left: 0; width: 30px; padding: 0.2em 0 0; color: var(--rubric); font-size: 0.8rem; }
-.flow .bv-n a { color: inherit; }
-.flow .bv:target .bv-n a { color: inherit; }
-.flow .bv-body { display: block; }
-.flow .sloka, .flow .bv .sloka { color: var(--ink-strong); font-size: 1.2rem; line-height: 1.6; }
-.flow .bv .iast { margin-top: 1px; font-size: 1rem; line-height: 1.45; }
-.flow .bv-en { text-align: left; }
-.flow .bv-en p { font-size: 1.1rem; line-height: 1.5; }
-.flow .bv-part + .bv-part { margin-top: 8px; }
-.flow .bv-anvaya { margin: 5px 0 0; padding: 0; }
-.flow .anvaya { color: #3d3629; font-size: 0.9rem; line-height: 1.45; }
-.flow .bh-h { display: inline; margin-right: 6px; color: var(--rubric); font-size: 0.85rem; font-style: italic; }
-.flow .bv-anvaya .anvaya { display: inline; }
-.flow .bv-anvaya { font-size: 0.9rem; line-height: 1.45; }
-.flow .up-sec { margin: 0; padding: 12px 0 6px; border: 0; color: var(--rubric); font-size: 1rem; text-align: center; break-after: avoid; }
-.flow .hv-star, .flow .hv-star .bv { border-color: var(--edge); }
-
-.flow .bv:target, .flow .bv-part:target { background: none; }
-.flow .here, .flow .bv.here { background: #f8eed2; box-shadow: 0 0 0 4px #f8eed2; }
-
-.flow .bhp-credits, .flow .tnotes { margin: 0; padding-top: 16px; }
-.flow .bhp-credits .lic, .flow .lic { margin-top: 5px; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
-.flow .tnotes { font-size: 0.86rem; line-height: 1.45; }
-
-/* a verse and what is said of it, set round it: the verse large at the inner side, by the
-   spine, and the commentary small down the outer margin and under it */
-.core { width: 60%; padding-bottom: 8px; }
-.core-l { float: right; margin-left: 18px; }
-.core-r { float: left; margin-right: 18px; text-align: left; text-indent: 0; }
-.core-r { break-inside: avoid; } /* it starts at the head of its page, not at the foot of the one before */
-.core-r.brk { break-before: column; float: none; width: auto; margin: 0; }
-.glossed { font-size: 0.93rem; line-height: 1.45; text-align: justify; hyphens: auto; }
-.core .bv { min-height: 0; padding: 0; }
-.core .bv-n { position: static; width: auto; margin-bottom: 2px; padding: 0; text-align: center; }
-.core .bv-side { padding: 0; }
-.core .sloka, .core .bv .sloka { font-size: 1.28rem; text-align: center; }
-.core .iast { text-align: center; }
-.core .bv-en p { font-size: 1.14rem; }
-.glossed .comm, .prose.flow .comm { font-size: 0.95rem; line-height: 1.5; }
-.glossed .comm-en { font-size: 0.93rem; line-height: 1.42; }
-.glossed [lang="sa"], .glossed .comm[lang="sa"] { line-height: 1.55; }
-.glossed .ch-head, .prose .ch-head { text-align: center; }
-.prose .ch-head { padding-bottom: 4px; }
-.prose .ch-head-r { padding-bottom: 14px; }
-.flow .bv-bh { margin: 6px 0 0; padding: 0; border: 0; }
-.glossed .bv-bh { margin: 0; }
-/* one language on both pages: a verse is not cut in two, nor a heading left at the foot */
-.spread .bv:not(.long):not(:has(.bv-bh)), .spread .bv:not(.long) :is(.bv-body, .bv-anvaya) { break-inside: avoid; }
-.spread .bv-anvaya, .spread .bv-bh { break-before: avoid; }
-.flow .bv-bh > .bh-h, .flow .up-intro > .bh-h { display: block; break-after: avoid; }
-.flow .bv:not(.long) :is(.sloka, .iast) { break-inside: avoid; }
-.flow .long :is(.sloka, .iast) { orphans: 3; widows: 3; }
-.glossed .text h2 { text-align: left; }
-.glossed .bv-bh .bh-h, .glossed .text h2 { color: var(--rubric); }
-
-.flow .up-intro { margin: 0; padding: 0; border: 0; text-align: justify; }
+/* a verse and what is said of it, set round it: the verse large at the inner side, by the spine,
+   and the commentary small down the outer margin and under it */
+.core { width: 62%; padding-bottom: 8px; }
+.core-l { float: right; margin-left: 20px; }
+.core-r { float: left; margin-right: 20px; }
+.flow .core .bv { padding: 0 0 4px; }
+.flow .core .bv-n { position: static; text-align: center; }
+.core .bv-n a { min-width: 0; padding: 0 14px; }
+.core .sloka { font-size: 1.18rem; text-align: center; }
+.core .iast { font-size: 0.95rem; text-align: center; }
+.core .bv-en, .flow .text:is([data-show='besant'], [data-show='aruna']) p { font-size: 1.12rem; }
 
 /* the Gītā's verse pages */
-.flow .verse, .flow .text { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
-.flow .verse .sloka { font-size: 1.36rem; }
-.flow .verse-iast { margin-top: 6px; }
-.flow .verse-iast .sloka { font-size: 1.05rem; }
-.flow .text h2 { font-size: 0.86rem; font-style: italic; color: var(--rubric); break-after: avoid; }
-.flow .text p { margin-top: 4px; }
-.flow .text + .text { margin-top: 12px; }
-.flow .text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic) { font-size: 1.14rem; line-height: 1.5; text-align: left; }
-.flow .text:is([data-show="besant"], [data-show="aruna"]) .speaker { text-align: left; }
-.flow .comm p + p { margin-top: 5px; text-indent: 1.2em; }
-.bare .core, .core.whole { float: none; width: auto; margin: 0; }
-.bare { box-sizing: border-box; }
-.bare .text h2 { text-align: center; }
+.flow .verse + .verse { margin-top: 6px; }
+.flow .text { margin: 0; }
+.flow .core .text + .text, .flow .text + .text { margin-top: 12px; }
+.snug .comm { font-size: 0.96rem; line-height: 1.48; }
+.snug .comm-en { font-size: 0.93rem; line-height: 1.4; }
+.flow .text p + p { margin-top: 5px; }
+.bare > .verse { text-align: center; }
+.bare > .text { max-width: 30em; margin: 0 auto; }
 
-/* a title page, and the contents after it */
-.title-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    height: var(--ch);
-    padding: 0 6%;
-    break-after: column;
-    text-align: center;
-}
+/* a title, and the picture that a book opens on: beside it, or over it where there is one page.
+   The picture (--r wide to 1 high) is as large as the page has room for; --under is the height of
+   the words beneath it (book.js) */
+.title-page { display: flex; flex-direction: column; align-items: center; justify-content: safe center; height: var(--ch); break-after: column; text-align: center; }
+.title-page .title { max-width: 30em; }
+.frontis { width: 100%; margin: 0; text-align: center; }
+.frontis img { width: min(100% - 14px, (var(--ch) - var(--under, 100px)) * var(--r)); height: auto; margin-top: 6px; vertical-align: top; box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
+.frontis figcaption { max-width: 36em; margin: 16px auto 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; text-wrap: balance; }
 
-.title-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
-.title-page h1 .name-sa { margin-bottom: 14px; color: var(--rubric); font-size: 0.95em; line-height: 1.5; }
-.title-page h1 { display: flex; flex-direction: column-reverse; }
-.title-page h1::before { content: '❦'; order: -1; margin-top: 16px; color: var(--rubric); font-size: 1.2rem; }
-.title-page .lede, .title-page .up-facts, .title-page .rm-facts { display: block; margin: 0; font-size: 1rem; }
+.contents .toc-h, .contents .toc-part { margin: 0; padding: 2px 0 10px; font-size: 1.2rem; text-align: center; break-inside: avoid; break-after: avoid; }
+.contents .toc-part { padding: 18px 0 6px; }
+.contents .toc-h + .toc-part { padding-top: 0; }
+.title-page .contents { width: 100%; margin-top: 26px; text-align: left; }
+.title-page .contents .toc-h { display: none; }
 
-/* the picture a book opens on, and its title: beside it, or under it where there is one page.
-   The picture (--r wide to 1 high) is as large as the page has room for; --under is what
-   stands beneath it */
-.front:has(.frontis) { --under: 84px; padding: 0; }
-.front:has(h1) h1 .ref-sa { margin-bottom: 14px; color: var(--rubric); font-size: 0.95em; line-height: 1.5; }
-.frontis { margin: 0; padding-top: 7px; break-inside: avoid; }
-.frontis img { max-width: 100%; height: auto; }
-.front .frontis { width: 100%; }
-.front .frontis img { width: min(100% - 14px, (var(--ch) - var(--under)) * var(--r)); box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
-.front .frontis figcaption { max-width: 34em; margin: 14px auto 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; text-align: center; text-wrap: balance; }
-.flow .contents-h { margin: 0; padding: 4px 0 10px; color: var(--rubric); font-size: 1.2rem; text-align: center; break-after: avoid; }
-.flow .contents-h.here { background: none; box-shadow: none; }
+/* ---- One page at a time: phones ------------------------------------------------------------ */
 
-.flow .verse-list, .flow .chapter-list { display: block; margin: 0; }
-.flow .verse-list li, .flow .chapter-list li { break-inside: avoid; }
-.flow .verse-list a, .flow .chapter-list a { position: relative; height: auto; padding: 5px 0 6px 46px; border: 0; border-bottom: 1px solid rgba(90, 65, 20, 0.14); border-radius: 0; background: none; }
-.flow .verse-list a:hover, .flow .chapter-list a:hover { background: rgba(201, 165, 74, 0.16); }
-.flow .verse-list .n, .flow .chapter-list .n { position: absolute; left: 0; margin: 0; color: var(--rubric); font-size: 0.92rem; }
-.flow .bhp-books .n, .flow .rm-books .n, .flow .up-list .n { position: static; }
-.flow .bhp-books a, .flow .rm-books a { padding-left: 0; }
-.flow .verse-list .first, .flow .chapter-list .name-sa { font-size: 1.05rem; line-height: 1.45; }
-.flow .verse-list .en, .flow .verse-list .count, .flow .chapter-list .en, .flow .chapter-list .count { margin: 0; font-size: 0.88rem; line-height: 1.4; }
-.flow .intros { margin-top: 18px; }
-.flow .intros > h2 { font-size: 1.05rem; color: var(--rubric); break-after: avoid; }
-.flow .intros > p { font-size: 0.92rem; line-height: 1.5; }
-.flow .colophon { margin-top: 16px; font-size: 0.95rem; }
-
-/* ---- One page at a time: phones, and windows too narrow for two ------------------- */
-
-@media (max-width: 859.98px), (max-height: 439.98px) {
-    .book { --bar: 40px; --foot: calc(50px + env(safe-area-inset-bottom)); --side: 0px; }
-    .boards { grid-template-columns: 1fr; width: 100vw; height: 100%; padding: 0 0 3px; border-radius: 0; box-shadow: none; }
+@media (max-width: 759.98px) {
+    .book { --foot: calc(48px + env(safe-area-inset-bottom)); }
+    .boards { grid-template-columns: 1fr; width: 100vw; height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
     .pg-l { display: none; }
-    .pg-r { padding: 8px clamp(16px, 5vw, 48px) 4px; border-radius: 0; box-shadow: inset -2px 0 0 var(--edge); }
+    .pg-r { padding: 8px clamp(18px, 5vw, 44px) 8px; border-radius: 0; box-shadow: none; }
     .pg-r, .sheet-r { background: linear-gradient(to right, rgba(90, 65, 20, 0.14), transparent 22px), var(--paper); }
-    .pg-r .rh { margin-bottom: 4px; }
-    .pg-r .fo { display: none; }
-    .turn { top: auto; bottom: calc(-1 * var(--foot)); width: 52px; height: 50px; z-index: 6; }
-    .stage .leaf { position: absolute; bottom: -34px; left: 50%; display: block; color: var(--muted); font-size: 0.85rem; line-height: 1; transform: translateX(-50%); }
-    .book .top { padding: 0 12px; }
-    .book .top .brand-en { font-size: 0; }
-    .book .top .brand-en::after { content: 'Library'; font-size: 0.92rem; }
-    .book .reader-bar { left: 68px; right: 44px; }
-    .book .crumbs { font-size: 0.88rem; }
-    /* what the page offers sits by the thumb, between the two arrows */
-    .book .reader-tools { position: fixed; right: 52px; bottom: env(safe-area-inset-bottom); left: 52px; z-index: 6; justify-content: center; gap: 16px; height: 50px; font-size: 0.9rem; }
-    .book .reader-tools:empty { display: none; }
-    .book .jump label, .book .jump select { font-size: 1rem; }
-    .book .jump label { font-size: 0; gap: 0; }
-    .book .show summary { font-size: 0; }
-    .book .show summary::before { content: 'Show'; font-size: 0.95rem; }
-    .book .show-form { position: fixed; top: auto; right: 10px; bottom: calc(var(--foot) + 6px); left: 10px; width: auto; max-width: none; gap: 14px; }
-    .book .show-form label { padding: 3px 0; font-size: 1rem; }
-    .book:has(.reader-tools > *) .stage .leaf { bottom: auto; top: 9px; right: 14px; left: auto; font-size: 0.78rem; transform: none; }
-    .pg-r .rh { padding-right: 48px; padding-left: 48px; }
+    .pg-r .rh { margin: 0 3.4em 6px; }
+    .pg-r .fo { position: absolute; top: 8px; right: clamp(18px, 5vw, 44px); display: block; }
 
-    .front:has(.frontis) { --under: 224px; gap: 14px; }
-    .front:has(.frontis) h1::before { display: none; }
-    .ch-head { padding: 2px 0; }
-    .ch-head-r { padding-bottom: 12px; }
-    .flow .bv { padding: 4px 0 14px; }
-    .flow .bv-n { position: static; float: left; width: auto; margin-right: 10px; padding-top: 0.35em; }
-    .flow .bv-body { text-align: left; }
-    .flow .sloka, .flow .bv .sloka { font-size: 1.24rem; line-height: 1.6; }
-    .flow .bv .iast { font-size: 1.04rem; }
-    .flow .bv-en { margin-top: 5px; }
-    .flow .bv-en p { font-size: 1.12rem; line-height: 1.5; }
-    .flow .bv:not(.long) .bv-sa { break-inside: avoid; }
+    .book .brand { padding: 0 8px; font-size: min(1.08rem, 4.6vw); }
+    .book .brand::after { margin: 0 -6px 0 9px !important; }
+    .book .crumbs { font-size: min(0.95rem, 4.1vw); }
+    .book .crumbs a + a::before { margin-right: 9px; }
+
+    /* what the page offers sits by the thumb, between the two arrows */
+    .book body::after { content: ''; position: fixed; inset: auto 0 0; height: var(--foot); background: linear-gradient(rgba(20, 8, 2, 0.5), rgba(20, 8, 2, 0.62)), var(--wood) url(library/plank.webp) center / max(100%, 900px) 100%; box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
+    .turn { top: auto; bottom: calc(-1 * var(--foot)); z-index: 6; width: 56px; height: 48px; }
+    .turn::before { opacity: 1; }
+    .book .reader-tools { position: fixed; right: 56px; bottom: env(safe-area-inset-bottom); left: 56px; z-index: 6; justify-content: center; gap: 10px; height: 48px; }
+    .book .show-form { position: fixed; inset: auto 10px calc(var(--foot) + 6px); width: auto; max-width: none; max-height: calc(var(--stage) - 12px); gap: 14px; }
+    .turning { clip-path: inset(0); } /* the bar at the foot stays clear of the leaf */
+
+    /* the number on a line of its own, so that every line begins at the same edge */
+    .flow .bv { padding: 3px 0 14px; }
+    .flow .bv-n { position: static; line-height: 1.3; }
+    .flow .bv-n a { min-width: 44px; margin-block: -9px; padding-block: 12px 10px; }
+    .flow .iast { font-size: 0.95rem; }
+    .flow .bv-en { margin-top: 9px; font-size: 1.1rem; }
     .flow .anvaya { font-size: 0.96rem; }
-    .flow .comm, .flow .comm-en { font-size: 1.03rem; line-height: 1.5; }
-    .flow .lic, .flow .bhp-credits .lic { font-size: 0.8rem; }
+    .flow .comm { margin-top: 8px; font-size: 1.03rem; line-height: 1.5; }
+    .flow .ch-head + .bv:not(.long, .runs) .bv-sa { break-inside: auto; } /* or the title may stand alone */
     .flow .verse { text-align: center; }
+    .flow .verse-anvaya { text-align: left; }
+    .flow .text { margin-top: 14px; }
+    .flow .ch-head { padding-bottom: 14px; }
+    .title-page .title { margin-top: 18px; }
+    .flow.single > .title { padding: 6px 0 22px; }
 }
 
-/* a phone on its side */
-@media (max-height: 439.98px) {
-    .front:has(.frontis) { --under: 84px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+/* the smallest phones: the way back up still fits */
+@media (max-width: 379.98px) {
+    .book .brand { padding: 0 4px 0 2px; font-size: 1rem; }
+    .book .brand::after { margin: 0 0 0 7px !important; }
+    .book .crumbs a { padding: 0 4px; }
+    .book .crumbs { font-size: 0.88rem; }
+}
+
+/* a tablet held upright: narrow pages */
+@media (min-width: 760px) and (max-width: 1000px) {
+    .flow .sloka { font-size: 1.08rem; }
+    .flow .iast { font-size: 0.92rem; }
+    .flow .bv { padding-left: 30px; }
+}
+
+/* a phone on its side: two pages broader than they are high, and everything a little smaller */
+@media (max-height: 520px) {
+    .book { --side: 34px; --broad: 2.7; }
+    .book .pg { padding-block: 6px 6px; }
+    .rh, .fo { margin-bottom: 4px; font-size: 0.85rem; }
+    .flow { font-size: 0.94rem; }
+    .flow .sloka { font-size: 1.05rem; }
+    .flow .iast { font-size: 0.9rem; }
+    .title-page h1 { padding-bottom: 36px; background-size: 38px 24px; font-size: 1.45rem; }
+    .title-page .title-sa { font-size: 1.3rem; }
+    .title-page .lede, .title-page .facts, .title-page .by-sa { margin-top: 6px; font-size: 0.92rem; }
+    .title-page .by { font-size: 0.85rem; }
+    .frontis figcaption { margin-top: 10px; font-size: 0.85rem; }
+}
+@media (max-width: 759.98px) and (max-height: 440px) {
+    .title-page { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (max-width: 759.98px) and (max-height: 300px) {
+    .title-page { display: flex; }
+    .title-page .frontis { display: none; }
+}
+
+/* under a finger the choices are taller, however the phone is held */
+@media (pointer: coarse) {
+    .book .show-form label { min-height: 44px; }
+}
+
+/* where the system sets the colours, the pictures of wood under the letters go */
+@media (forced-colors: active) {
+    .top, .stage, .book body::after { background: Canvas; }
 }

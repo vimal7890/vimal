@@ -1,127 +1,569 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 2.10 · Indic Library</title>
+<title>Arthaśāstra 2.10: How to write royal letters and decrees · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 2, chapter 10: 62 sūtras in Sanskrit and transliteration, with an English translation. It begins: śāsanapradhānā hi rājānaḥ, tanmūlatvāt saṃdhivigrahayoḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 2, chapter 10: How to write royal letters and decrees. 63 sūtras in Sanskrit and transliteration, with an English translation. “(Teachers) say that (the word) śāsana, command, (is applicable only to) royal writs (śāsana).”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/2-10">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 2.10 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 2, chapter 10: 62 sūtras in Sanskrit and transliteration, with an English translation. It begins: śāsanapradhānā hi rājānaḥ, tanmūlatvāt saṃdhivigrahayoḥ.">
+<meta property="og:title" content="Arthaśāstra 2.10: How to write royal letters and decrees · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 2, chapter 10: How to write royal letters and decrees. 63 sūtras in Sanskrit and transliteration, with an English translation. “(Teachers) say that (the word) śāsana, command, (is applicable only to) royal writs (śāsana).”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/2-10">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-9.html">
+<link rel="next" href="2-11.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">2.10</span> <span class="ref-sa" lang="sa">२.१०</span></h1>
-<p class="ch-sub">Book 2, chapter 10: 62 sūtras.</p>
-<p class="ch-notes">GRETIL’s text has no verse numbered 1 here.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="2.10">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् २, अध्यायः १०</p>
+<p class="over">Book 2, chapter 10</p>
+<h1>How to write royal letters and decrees</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.10.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शासनप्रधाना हि राजानः, तन्मूलत्वात्संधिविग्रहयोः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śāsanapradhānā hi rājānaḥ, tanmūlatvāt saṃdhivigrahayoḥ ||</p></div><div class="bv-en" data-show="en"><p>(Teachers) say that (the word) śāsana, command, (is applicable only to) royal writs (śāsana). Writs are of great importance to kings inasmuch as treaties and ultimate leading to war depend upon writs.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.10.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मादमात्यसम्पदोपेतः सर्वसमयविदाशुग्रन्थश्चार्वक्षरो लेखनवाचनसमर्थो लेखकः स्यात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmād amātyasampadopetaḥ sarvasamayavid āśugranthaś cārvakṣaro lekhanavācanasamartho lekhakaḥ syāt ||</p></div><div class="bv-en" data-show="en"><p>Hence one who is possessed of ministerial qualifications, acquainted with all kinds of customs, smart in composition, good in legible writing, and sharp in reading shall be appointed as a writer (lekhaka).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.10.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सो अव्यग्रमना राज्ञः संदेशं श्रुत्वा निश्चितार्थं लेखं विदध्यात्देशैश्वर्यवंशनामधेयोपचारमीश्वरस्य, देशनामधेयोपचारमनीश्वरस्य ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">so avyagramanā rājñaḥ saṃdeśaṃ śrutvā niścitārthaṃ lekhaṃ vidadhyāt deśaiśvaryavaṃśanāmadheyopacāram īśvarasya, deśanāmadheyopacāram anīśvarasya ||</p></div><div class="bv-en" data-show="en"><p>Such a writer, having attentively listened to the king’s order and having well thought out the matter under consideration, shall reduce the order to writing. As to a writ addressed to a lord (īśvara), it shall contain a polite mention of his country, his possessions, his family and his name, and as to that addressed to a common man (anīśvara), it shall make a polite mention of his country and name.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.10.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जातिं कुलं स्थानवयःश्रुतानि कर्मर्द्धिशीलान्यथ देशकालौ ।<br>यौनानुबन्धं च समीक्ष्य कार्ये लेखं विदध्यात्पुरुषानुरूपम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jātiṃ kulaṃ sthānavayaḥśrutāni karmarddhiśīlāny atha deśakālau |<br>yaunānubandhaṃ ca samīkṣya kārye lekhaṃ vidadhyāt puruṣānurūpam ||</p></div><div class="bv-en" data-show="en"><p>Having paid sufficient attention to the caste, family, social rank, age, learning (śruta), occupation, property, character (śīla), blood-relationship (yaunānubandha) of the addressee, as well as to the place and time (of writing), the writer shall form a writ befitting the position of the person addressed.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.10.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थक्रमः सम्बन्धः परिपूर्णता माधुर्यमौदार्यं स्पष्टत्वमिति लेखसम्पत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthakramaḥ sambandhaḥ paripūrṇatā mādhuryam audāryaṃ spaṣṭatvam iti lekhasampat ||</p></div><div class="bv-en" data-show="en"><p>Arrangement of subject-matter (arthakrama), relevancy (sambandha), completeness, sweetness, dignity, and lucidity are the necessary qualities of a writ.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.10.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र यथावदनुपूर्वक्रिया प्रधानस्यार्थस्य पूर्वमभिनिवेश इत्यर्थक्रमः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra yathāvad anupūrvakriyā pradhānasyārthasya pūrvam abhiniveśa ity arthakramaḥ ||</p></div><div class="bv-en" data-show="en"><p>The act of mentioning facts in the order of their importance is arrangement.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.10.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रस्तुतस्यार्थस्यानुपरोधादुत्तरस्य विधानमासमाप्तेरिति सम्बन्धः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prastutasyārthasyānuparodhād uttarasya vidhānam āsamāpter iti sambandhaḥ ||</p></div><div class="bv-en" data-show="en"><p>When subsequent facts are not contradictory to facts just or previously mentioned, and so on till the completion of the letter, it is termed relevancy.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.10.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थपदाक्षराणामन्यूनातिरिक्तता हेतूदाहरणदृष्टान्तैरर्थोपवर्णनाश्रान्तपदतेति परिपूर्णता ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthapadākṣarāṇām anyūnātiriktatā hetūdāharaṇadṛṣṭāntair arthopavarṇanāśrāntapadateti paripūrṇatā ||</p></div><div class="bv-en" data-show="en"><p>Avoidance of redundancy or deficiency in words or letters; impressive description of subject matter by citing reasons, examples, and illustrations; and the use of appropriate and suitably strong words (āśrāntapada) is completeness.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.10.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुखोपनीतचार्वर्थशब्दाभिधानं माधुर्यम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukhopanītacārvarthaśabdābhidhānaṃ mādhuryam ||</p></div><div class="bv-en" data-show="en"><p>The description in exquisite style of a good purport with a pleasing effect is sweetness.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.10.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्राम्यशब्दाभिधानमौदार्यम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agrāmyaśabdābhidhānam audāryam ||</p></div><div class="bv-en" data-show="en"><p>The use of words other than colloquial (agrāmya) is dignity.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.10.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतीतशब्दप्रयोगः स्पष्टत्वमिति ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratītaśabdaprayogaḥ spaṣṭatvam iti ||</p></div><div class="bv-en" data-show="en"><p>The use of well-known words is lucidity.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.10.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकारादयो वर्णास्त्रिषष्टिः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akārādayo varṇās triṣaṣṭiḥ ||</p></div><div class="bv-en" data-show="en"><p>The alphabetical letters beginning with Akāra are sixty-three.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.10.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्णसंघातः पदम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṇasaṃghātaḥ padam ||</p></div><div class="bv-en" data-show="en"><p>The combination of letters is a word (pada).</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.10.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तच्चतुर्विधं नामाख्यातोपसर्गनिपाताश्चेति ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tac caturvidhaṃ nāmākhyātopasarganipātāś ceti ||</p></div><div class="bv-en" data-show="en"><p>The word is of four kinds—nouns, verbs, prefixes of verbs, and particles (nipāta).</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.10.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र नाम सत्त्वाभिधायि ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra nāma sattvābhidhāyi ||</p></div><div class="bv-en" data-show="en"><p>A noun is that which signifies an essence (sattva).</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.10.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविशिष्टलिङ्गमाख्यातं क्रियावाचि ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aviśiṣṭaliṅgam ākhyātaṃ kriyāvāci ||</p></div><div class="bv-en" data-show="en"><p>A verb is that which has no definite gender and signifies an action.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.10.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रियाविशेषकाः प्रादय उपसर्गाः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kriyāviśeṣakāḥ prādaya upasargāḥ ||</p></div><div class="bv-en" data-show="en"><p>‘Pra’ and other words are the prefixes of verbs.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.10.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अव्ययाश्चादयो निपाताः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avyayāś cādayo nipātāḥ ||</p></div><div class="bv-en" data-show="en"><p>‘Ca’ and other indeclinable words are particles.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.10.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पदसमूहो वाक्यमर्थपरिसमाप्तौ ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">padasamūho vākyam arthaparisamāptau ||</p></div><div class="bv-en" data-show="en"><p>A group of words conveying a complete sense is a sentence (vākya).</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.10.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकपदावरस्त्रिपदपरः परपदार्थानुपरोधेन वर्गः कार्यः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekapadāvaras tripadaparaḥ parapadārthānuparodhena vargaḥ kāryaḥ ||</p></div><div class="bv-en" data-show="en"><p>Combination of words (varga) consisting of not more than three words and not less than one word shall be so formed as to harmonise with the meaning of immediately following words.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.10.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लेखपरिसंहरणार्थ इतिशब्दो वाचिकमस्येति च ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lekhaparisaṃharaṇārtha itiśabdo vācikam asyeti ca ||</p></div><div class="bv-en" data-show="en"><p>The word, ‘iti,’ is used to indicate the completion of a writ; and also to indicate an oral message as in the phrase ‘vācikam asyeti,’ an oral message along with this (writ).</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.10.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निन्दा प्रशंसा पृच्छा च तथाख्यानमथार्थना ।<br>प्रत्याख्यानमुपालम्भः प्रतिषेधो अथ चोदना ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nindā praśaṃsā pṛcchā ca tathākhyānam athārthanā |<br>pratyākhyānam upālambhaḥ pratiṣedho atha codanā ||</p></div><div class="bv-en" data-show="en"><p>Calumniation (nindā), commendation, inquiry, narration request, refusal, censure, prohibition, command,</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.10.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सान्त्वमभ्युपपत्तिश्च भर्त्सनानुनयौ तथा ।<br>एतेष्वर्थाः प्रवर्तन्ते त्रयोदशसु लेखजाः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāntvam abhyupapattiś ca bhartsanānunayau tathā |<br>eteṣv arthāḥ pravartante trayodaśasu lekhajāḥ ||</p></div><div class="bv-en" data-show="en"><p>conciliation, promise of help, threat, and persuasion are the thirteen purposes for which writs are issued.</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.10.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्राभिजनशरीरकर्मणां दोषवचनं निन्दा ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatrābhijanaśarīrakarmaṇāṃ doṣavacanaṃ nindā ||</p></div><div class="bv-en" data-show="en"><p>Calumniation (nindā) consists in speaking ill of one’s family, body and acts.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.10.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गुणवचनमेतेषामेव प्रशंसा ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">guṇavacanam eteṣām eva praśaṃsā ||</p></div><div class="bv-en" data-show="en"><p>Commendation (praśaṃsā) consists in praising one’s family, person, and acts.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.10.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;कथमेतद्&quot; इति पृच्छा ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;katham etad&quot; iti pṛcchā ||</p></div><div class="bv-en" data-show="en"><p>To inquire ‘how is this?’ is inquiry.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.10.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;एवम्&quot; इत्याख्यानम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;evam&quot; ity ākhyānam ||</p></div><div class="bv-en" data-show="en"><p>To point out the way as ‘thus,’ is narration (ākhyāna).</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.10.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;देहि&quot; इत्यर्थना ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;dehi&quot; ity arthanā ||</p></div><div class="bv-en" data-show="en"><p>To entreat as ‘give,’ is request.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.10.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;न प्रयच्छामि&quot; इति प्रत्याख्यानम् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;na prayacchāmi&quot; iti pratyākhyānam ||</p></div><div class="bv-en" data-show="en"><p>To say that ‘I do not give,’ is refusal.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.10.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;अननुरूपं भवतः&quot; इत्युपालम्भः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;ananurūpaṃ bhavataḥ&quot; ity upālambhaḥ ||</p></div><div class="bv-en" data-show="en"><p>To say that ‘it is not worthy of thee,’ is censure (upālambhaḥ).</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.10.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;मा कार्षीः&quot; इति प्रतिषेधः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;mā kārṣīḥ&quot; iti pratiṣedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>To say as ‘do not do so,’ is prohibition (pratiṣedha).</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.10.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;इदं क्रियताम्&quot; इति चोदना ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;idaṃ kriyatām&quot; iti codanā ||</p></div><div class="bv-en" data-show="en"><p>To say that ‘this should be done,’ is command (codanā).</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.10.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;यो अहं स भवान्, यन्मम द्रव्यं तद्भवतः&quot; इत्युपग्रहः सान्त्वम् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;yo ahaṃ sa bhavān, yan mama dravyaṃ tad bhavataḥ&quot; ity upagrahaḥ sāntvam ||</p></div><div class="bv-en" data-show="en"><p>To say ‘what I am, thou art that; whichever article is mine is thine also, is conciliation (sāntvam).</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.10.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यसनसाहाय्यमभ्युपपत्तिः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyasanasāhāyyam abhyupapattiḥ ||</p></div><div class="bv-en" data-show="en"><p>To hold out help in trouble is promise of help (abhyavapattiḥ).</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">2.10.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सदोषमायतिप्रदर्शनमभिभर्त्सनम् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sadoṣam āyatipradarśanam abhibhartsanam ||</p></div><div class="bv-en" data-show="en"><p>Pointing out the evil consequences that may occur in future is threat (abhibhartsanam).</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">2.10.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुनयस्त्रिविधो अर्थकृतावतिक्रमे पुरुषादिव्यसने चेति ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anunayas trividho arthakṛtāv atikrame puruṣādivyasane ceti ||</p></div><div class="bv-en" data-show="en"><p>Persuasion is of three kinds: that made for the purpose of money, that made in case of one’s failure to fulfill a promise, and that made on occasion of any trouble.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">2.10.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रज्ञापनाज्ञापरिदानलेखास्तथा परीहारनिसृष्टिलेखौ ।<br>प्रावृत्तिकश्च प्रतिलेख एव सर्वत्रगश्चेति हि शासनानि ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prajñāpanājñāparidānalekhās tathā parīhāranisṛṣṭilekhau |<br>prāvṛttikaś ca pratilekha eva sarvatragaś ceti hi śāsanāni ||</p></div><div class="bv-en" data-show="en"><p>Also writs of information, of command, and of gift; likewise writs of remission, of licence, of guidance, of reply, and of general proclamation are other varieties.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">2.10.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनेन विज्ञापितमेवमाह तद्दीयतां चेद्यदि तत्त्वमस्ति ।<br>राज्ञः समीपे वरकारमाह प्रज्ञापनैषा विविधोपदिष्टा ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anena vijñāpitam evam āha tad dīyatāṃ ced yadi tattvam asti |<br>rājñaḥ samīpe varakāram āha prajñāpanaiṣā vividhopadiṣṭā ||</p></div><div class="bv-en" data-show="en"><p>Thus says (the messenger); so says (the king); if there is any truth in this (statement of the messenger), then the thing (agreed to) should at once be surrendered; (the messenger) has informed the king of all the deeds of the enemy. (Parakāra);—this is the writ of information which is held to be of various forms.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">2.10.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भर्तुराज्ञा भवेद्यत्र निग्रहानुग्रहौ प्रति ।<br>विशेषेण तु भृत्येषु तदाज्ञालेखलक्षणम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhartur ājñā bhaved yatra nigrahānugrahau prati |<br>viśeṣeṇa tu bhṛtyeṣu tadājñālekhalakṣaṇam ||</p></div><div class="bv-en" data-show="en"><p>Wherever and especially regarding Government servants the king’s order either for punishment or for rewards is issued, it is called writ of command (ājñālekha).</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">2.10.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथार्हगुणसम्युक्ता पूजा यत्रोपलक्ष्यते ।<br>अप्याधौ परिदाने वा भवतस्तावुपग्रहौ ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathārhaguṇasamyuktā pūjā yatropalakṣyate |<br>apy ādhau paridāne vā bhavatas tāv upagrahau ||</p></div><div class="bv-en" data-show="en"><p>Where the bestowal of honour for deserving merit is contemplated either as help to alleviate affliction (ādhi) or as gift (paridāna), there are issued writs of gift (upagrahalekha).</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">2.10.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जातेर्विशेषेषु परेषु चैव ग्रामेषु देशेषु च तेषु तेषु ।<br>अनुग्रहो यो नृप्तेर्निदेशात्तज्ज्ञः परीहार इति व्यवस्येत् ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jāter viśeṣeṣu pareṣu caiva grāmeṣu deśeṣu ca teṣu teṣu |<br>anugraho yo nṛpter nideśāt tajjñaḥ parīhāra iti vyavasyet ||</p></div><div class="bv-en" data-show="en"><p>Whatever favour (anugraha) to special castes, cities, villages, or countries of various description is announced in obedience to the king’s order, it is called writ of remission (parihāralekha) by those who know it.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">2.10.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निसृष्टिस्थापना कार्यकरणे वचने तथा ।<br>एष वाचिकलेखः स्याद्भवेन्नैसृष्टिको अपि वा ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nisṛṣṭisthāpanā kāryakaraṇe vacane tathā |<br>eṣa vācikalekhaḥ syād bhaven naisṛṣṭiko api vā ||</p></div><div class="bv-en" data-show="en"><p>Likewise licence or permission (nisṛṣṭi) shall be enjoined either in word or deed; accordingly it is styled verbal order or writ of licence.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">2.10.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विविधां दैवसम्युक्तां तत्त्वजां चैव मानुषीम् ।<br>द्विविधां तां व्यवस्यन्ति प्रवृत्तिं शासनं प्रति ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vividhāṃ daivasamyuktāṃ tattvajāṃ caiva mānuṣīm |<br>dvividhāṃ tāṃ vyavasyanti pravṛttiṃ śāsanaṃ prati ||</p></div><div class="bv-en" data-show="en"><p>Various kinds of providential visitations or well ascertained evils of human make are believed to be the cause for issuing writs of guidance (pravṛttilekha) to attempt remedies against them.</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">2.10.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृष्ट्वा लेखं यथातत्त्वं ततः प्रत्यनुभाष्य च ।<br>प्रतिलेखो भवेत्कार्यो यथा राजवचस्तथा ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭvā lekhaṃ yathātattvaṃ tataḥ pratyanubhāṣya ca |<br>pratilekho bhavet kāryo yathā rājavacas tathā ||</p></div><div class="bv-en" data-show="en"><p>When having read a letter and discussed as to the form of reply thereto, a reply in accordance with the king’s order is made, it is called a writ of reply (pratilekha).</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">2.10.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्रेश्वरांश्चाधिकृतांश्च राजा रक्षोपकारौ पथिकार्थमाह ।<br>सर्वत्रगो नाम भवेत्स मार्गे देशे च सर्वत्र च वेदितव्यः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yatreśvarāṃś cādhikṛtāṃś ca rājā rakṣopakārau pathikārtham āha |<br>sarvatrago nāma bhavet sa mārge deśe ca sarvatra ca veditavyaḥ ||</p></div><div class="bv-en" data-show="en"><p>When the king directs his viceroys (īśvara) and other officers to protect and give material help to travellers either on roads or in the interior of the country, it is termed writ of general proclamation (sarvatraga lekha)</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">2.10.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपायाः सामोपप्रदानभेददण्डाः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upāyāḥ sāmopapradānabhedadaṇḍāḥ ||</p></div><div class="bv-en" data-show="en"><p>Negotiation, bribery, causing dissension, and open attack are forms of stratagem (upāya).</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">2.10.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र साम पञ्चविधं - गुणसंकीर्तनम्, सम्बन्धोपाख्यानम्, परस्परोपकारसंदर्शनम्, आयतिप्रदर्शनम्, आत्मोपनिधानमिति ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra sāma pañcavidhaṃ - guṇasaṃkīrtanam, sambandhopākhyānam, parasparopakārasaṃdarśanam, āyatipradarśanam, ātmopanidhānam iti ||</p></div><div class="bv-en" data-show="en"><p>Negotiation is of five kinds:—Praising the qualities (of an enemy), narrating the mutual relationship, pointing out mutual benefit, showing vast future prospects, and identity of interests.</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">2.10.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्राभिजनशरीरकर्मप्रकृतिश्रुतद्रव्यादीनां गुणग्रहणं प्रशंसा स्तुतिर्गुणसंकीर्तनम् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatrābhijanaśarīrakarmaprakṛtiśrutadravyādīnāṃ guṇagrahaṇaṃ praśaṃsā stutir guṇasaṃkīrtanam ||</p></div><div class="bv-en" data-show="en"><p>When the family, person, occupation, conduct, learning, properties, etc. (of an enemy) are commended with due attention to their worth, it is termed praising the qualities (guṇasaṅkīrtana).</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">2.10.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्ञातियौनमौखस्रौवकुलहृदयमित्रसंकीर्तनं सम्बन्धोपाख्यानम् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jñātiyaunamaukhasrauvakulahṛdayamitrasaṃkīrtanaṃ sambandhopākhyānam ||</p></div><div class="bv-en" data-show="en"><p>When the fact of having agnates, blood-relations, teachers (maukha), priestly hierarchy (srauva), family, and friends in common is pointed out, it is known as narration of mutual relationship (sambandhopākhyāna).</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">2.10.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वपक्षपरपक्षयोरन्योन्योपकारसंकीर्तनं परस्परोपकारसंदर्शनम् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svapakṣaparapakṣayor anyonyopakārasaṃkīrtanaṃ parasparopakārasaṃdarśanam ||</p></div><div class="bv-en" data-show="en"><p>When both parties, the party of a king and that of his enemy are shown to be helpful to each other, it is known as pointing out mutual benefit (parasparopakārasaṃdarśanam).</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">2.10.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;अस्मिन्नेवं कृत इदमावयोर्भवति&quot; इत्याशाजननमायतिप्रदर्शनम् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;asminn evaṃ kṛta idam āvayor bhavati&quot; ity āśājananam āyatipradarśanam ||</p></div><div class="bv-en" data-show="en"><p>Inducement such as ‘this being done thus, such result will accrue to both of us, is showing vast future prospects (Āyatipradarśanam).</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">2.10.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;यो अहं स भवान्, यन्मम द्रव्यं तद्भवता स्वकृत्येषु प्रयोज्यताम्&quot; इत्यात्मोपनिधानम् ।<br>इति ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;yo ahaṃ sa bhavān, yan mama dravyaṃ tad bhavatā svakṛtyeṣu prayojyatām&quot; ity ātmopanidhānam |<br>iti ||</p></div><div class="bv-en" data-show="en"><p>To say ‘what I am, that thou art; thou mayest utilize in thy works whatever is mine,’ is identity of interests (ātmopanidhānam).</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">2.10.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपप्रदानमर्थोपकारः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upapradānam arthopakāraḥ ||</p></div><div class="bv-en" data-show="en"><p>Offering money is bribery (upapradāna).</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">2.10.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शङ्काजननं निर्भर्त्सनं च भेदः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṅkājananaṃ nirbhartsanaṃ ca bhedaḥ ||</p></div><div class="bv-en" data-show="en"><p>Causing fears and suspicion as well as threatening is known as Sowing dissension.</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">2.10.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वधः परिक्लेशो अर्थहरणं दण्डः ।<br>इति ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vadhaḥ parikleśo arthaharaṇaṃ daṇḍaḥ |<br>iti ||</p></div><div class="bv-en" data-show="en"><p>Killing, harassing, and plundering is attack (daṇḍa).</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">2.10.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अकान्तिर्व्याघातः पुनरुक्तमपशब्दः सम्प्लव इति लेखदोषः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">akāntir vyāghātaḥ punaruktam apaśabdaḥ samplava iti lekhadoṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Clumsiness, contradiction, repetition, bad grammar, and misarrangement are the faults of a writ.</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">2.10.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र कालपत्त्रकमचारुविषमविरागाक्षरत्वमकान्तिः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra kālapattrakam acāruviṣam avirāgākṣaratvam akāntiḥ ||</p></div><div class="bv-en" data-show="en"><p>Black and ugly leaf, (kālapattrakam acāru) and uneven and uncoloured (virāgā) writing cause clumsiness (akānti).</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">2.10.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वेण पश्चिमस्यानुपपत्तिर्व्याघातः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrveṇa paścimasyānupapattir vyāghātaḥ ||</p></div><div class="bv-en" data-show="en"><p>Subsequent portion disagreeing with previous portion of a letter, causes contradiction (vyāghāta).</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">2.10.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उक्तस्याविशेषेण द्वितीयमुच्चारणं पुनरुक्तम् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">uktasyāviśeṣeṇa dvitīyam uccāraṇaṃ punaruktam ||</p></div><div class="bv-en" data-show="en"><p>Stating for a second time what has already been said above is repetition.</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">2.10.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लिङ्गवचनकालकारकाणामन्यथाप्रयोगो अपशब्दः ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">liṅgavacanakālakārakāṇām anyathāprayogo apaśabdaḥ ||</p></div><div class="bv-en" data-show="en"><p>Wrong use of words in gender, number, time and case is bad grammar (apaśabda).</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">2.10.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अवर्गे वर्गकरणं चावर्गक्रिया गुणविपर्यासः सम्प्लवः ।<br>इति ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avarge vargakaraṇaṃ cāvargakriyā guṇaviparyāsaḥ samplavaḥ |<br>iti ||</p></div><div class="bv-en" data-show="en"><p>Division of paragraphs (varga) in unsuitable places, omission of necessary division of paragraphs, and violation of any other necessary qualities of a writ constitute misarrangement (samplava).</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">2.10.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वशास्त्राण्यनुक्रम्य प्रयोगमुपलभ्य च ।<br>कौटिल्येन नरेन्द्रार्थे शासनस्य विधिः कृतः ।<br>ए ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvaśāstrāṇy anukramya prayogam upalabhya ca |<br>kauṭilyena narendrārthe śāsanasya vidhiḥ kṛtaḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Having followed all sciences and having fully observed forms of writing in vogue, these rules of writing royal writs have been laid down by Kauṭilya in the interest of kings.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासने शासनमित्याचक्षते ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsane śāsanam ity ācakṣate ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-9.html">← 2.9</a><a class="next" rel="next" href="2-11.html">2.11 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>(Teachers) say that (the word) śāsana, command, (is applicable only to) royal writs (śāsana).</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शासनप्रधाना हि राजानः, तन्मूलत्वात्संधिविग्रहयोः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śāsanapradhānā hi rājānaḥ, tanmūlatvāt saṃdhivigrahayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Writs are of great importance to kings inasmuch as treaties and ultimate leading to war depend upon writs.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मादमात्यसम्पदोपेतः सर्वसमयविदाशुग्रन्थश्चार्वक्षरो लेखनवाचनसमर्थो लेखकः स्यात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmād amātyasampadopetaḥ sarvasamayavid āśugranthaś cārvakṣaro lekhanavācanasamartho lekhakaḥ syāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence one who is possessed of ministerial qualifications, acquainted with all kinds of customs, smart in composition, good in legible writing, and sharp in reading shall be appointed as a writer (lekhaka).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सो अव्यग्रमना राज्ञः संदेशं श्रुत्वा निश्चितार्थं लेखं विदध्यात्देशैश्वर्यवंशनामधेयोपचारमीश्वरस्य, देशनामधेयोपचारमनीश्वरस्य ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">so avyagramanā rājñaḥ saṃdeśaṃ śrutvā niścitārthaṃ lekhaṃ vidadhyāt deśaiśvaryavaṃśanāmadheyopacāram īśvarasya, deśanāmadheyopacāram anīśvarasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Such a writer, having attentively listened to the king’s order and having well thought out the matter under consideration, shall reduce the order to writing. As to a writ addressed to a lord (īśvara), it shall contain a polite mention of his country, his possessions, his family and his name, and as to that addressed to a common man (anīśvara), it shall make a polite mention of his country and name.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जातिं कुलं स्थानवयःश्रुतानि कर्मर्द्धिशीलान्यथ देशकालौ ।<br>यौनानुबन्धं च समीक्ष्य कार्ये लेखं विदध्यात्पुरुषानुरूपम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jātiṃ kulaṃ sthānavayaḥśrutāni karmarddhiśīlāny atha deśakālau |<br>yaunānubandhaṃ ca samīkṣya kārye lekhaṃ vidadhyāt puruṣānurūpam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having paid sufficient attention to the caste, family, social rank, age, learning (śruta), occupation, property, character (śīla), blood-relationship (yaunānubandha) of the addressee, as well as to the place and time (of writing), the writer shall form a writ befitting the position of the person addressed.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थक्रमः सम्बन्धः परिपूर्णता माधुर्यमौदार्यं स्पष्टत्वमिति लेखसम्पत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthakramaḥ sambandhaḥ paripūrṇatā mādhuryam audāryaṃ spaṣṭatvam iti lekhasampat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Arrangement of subject-matter (arthakrama), relevancy (sambandha), completeness, sweetness, dignity, and lucidity are the necessary qualities of a writ.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र यथावदनुपूर्वक्रिया प्रधानस्यार्थस्य पूर्वमभिनिवेश इत्यर्थक्रमः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra yathāvad anupūrvakriyā pradhānasyārthasya pūrvam abhiniveśa ity arthakramaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The act of mentioning facts in the order of their importance is arrangement.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रस्तुतस्यार्थस्यानुपरोधादुत्तरस्य विधानमासमाप्तेरिति सम्बन्धः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prastutasyārthasyānuparodhād uttarasya vidhānam āsamāpter iti sambandhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When subsequent facts are not contradictory to facts just or previously mentioned, and so on till the completion of the letter, it is termed relevancy.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थपदाक्षराणामन्यूनातिरिक्तता हेतूदाहरणदृष्टान्तैरर्थोपवर्णनाश्रान्तपदतेति परिपूर्णता ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthapadākṣarāṇām anyūnātiriktatā hetūdāharaṇadṛṣṭāntair arthopavarṇanāśrāntapadateti paripūrṇatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Avoidance of redundancy or deficiency in words or letters; impressive description of subject matter by citing reasons, examples, and illustrations; and the use of appropriate and suitably strong words (āśrāntapada) is completeness.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुखोपनीतचार्वर्थशब्दाभिधानं माधुर्यम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukhopanītacārvarthaśabdābhidhānaṃ mādhuryam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The description in exquisite style of a good purport with a pleasing effect is sweetness.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अग्राम्यशब्दाभिधानमौदार्यम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agrāmyaśabdābhidhānam audāryam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The use of words other than colloquial (agrāmya) is dignity.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतीतशब्दप्रयोगः स्पष्टत्वमिति ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratītaśabdaprayogaḥ spaṣṭatvam iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The use of well-known words is lucidity.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकारादयो वर्णास्त्रिषष्टिः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akārādayo varṇās triṣaṣṭiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The alphabetical letters beginning with Akāra are sixty-three.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्णसंघातः पदम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṇasaṃghātaḥ padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The combination of letters is a word (pada).</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तच्चतुर्विधं नामाख्यातोपसर्गनिपाताश्चेति ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tac caturvidhaṃ nāmākhyātopasarganipātāś ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The word is of four kinds—nouns, verbs, prefixes of verbs, and particles (nipāta).</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र नाम सत्त्वाभिधायि ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra nāma sattvābhidhāyi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A noun is that which signifies an essence (sattva).</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविशिष्टलिङ्गमाख्यातं क्रियावाचि ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aviśiṣṭaliṅgam ākhyātaṃ kriyāvāci ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A verb is that which has no definite gender and signifies an action.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रियाविशेषकाः प्रादय उपसर्गाः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kriyāviśeṣakāḥ prādaya upasargāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Pra” and other words are the prefixes of verbs.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अव्ययाश्चादयो निपाताः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avyayāś cādayo nipātāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Ca” and other indeclinable words are particles.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पदसमूहो वाक्यमर्थपरिसमाप्तौ ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">padasamūho vākyam arthaparisamāptau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A group of words conveying a complete sense is a sentence (vākya).</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकपदावरस्त्रिपदपरः परपदार्थानुपरोधेन वर्गः कार्यः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekapadāvaras tripadaparaḥ parapadārthānuparodhena vargaḥ kāryaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Combination of words (varga) consisting of not more than three words and not less than one word shall be so formed as to harmonise with the meaning of immediately following words.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लेखपरिसंहरणार्थ इतिशब्दो वाचिकमस्येति च ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lekhaparisaṃharaṇārtha itiśabdo vācikam asyeti ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The word, “iti,” is used to indicate the completion of a writ; and also to indicate an oral message as in the phrase “vācikam asyeti,” an oral message along with this (writ).</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निन्दा प्रशंसा पृच्छा च तथाख्यानमथार्थना ।<br>प्रत्याख्यानमुपालम्भः प्रतिषेधो अथ चोदना ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nindā praśaṃsā pṛcchā ca tathākhyānam athārthanā |<br>pratyākhyānam upālambhaḥ pratiṣedho atha codanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Calumniation (nindā), commendation, inquiry, narration request, refusal, censure, prohibition, command,</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सान्त्वमभ्युपपत्तिश्च भर्त्सनानुनयौ तथा ।<br>एतेष्वर्थाः प्रवर्तन्ते त्रयोदशसु लेखजाः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāntvam abhyupapattiś ca bhartsanānunayau tathā |<br>eteṣv arthāḥ pravartante trayodaśasu lekhajāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>conciliation, promise of help, threat, and persuasion are the thirteen purposes for which writs are issued.</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्राभिजनशरीरकर्मणां दोषवचनं निन्दा ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatrābhijanaśarīrakarmaṇāṃ doṣavacanaṃ nindā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Calumniation (nindā) consists in speaking ill of one’s family, body and acts.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गुणवचनमेतेषामेव प्रशंसा ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">guṇavacanam eteṣām eva praśaṃsā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Commendation (praśaṃsā) consists in praising one’s family, person, and acts.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“कथमेतद्” इति पृच्छा ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“katham etad” iti pṛcchā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To inquire “how is this?” is inquiry.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“एवम्” इत्याख्यानम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“evam” ity ākhyānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To point out the way as “thus,” is narration (ākhyāna).</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“देहि” इत्यर्थना ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“dehi” ity arthanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To entreat as “give,” is request.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“न प्रयच्छामि” इति प्रत्याख्यानम् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“na prayacchāmi” iti pratyākhyānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say that “I do not give,” is refusal.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“अननुरूपं भवतः” इत्युपालम्भः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“ananurūpaṃ bhavataḥ” ity upālambhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say that “it is not worthy of thee,” is censure (upālambhaḥ).</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“मा कार्षीः” इति प्रतिषेधः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“mā kārṣīḥ” iti pratiṣedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say as “do not do so,” is prohibition (pratiṣedha).</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“इदं क्रियताम्” इति चोदना ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“idaṃ kriyatām” iti codanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say that “this should be done,” is command (codanā).</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“यो अहं स भवान्, यन्मम द्रव्यं तद्भवतः” इत्युपग्रहः सान्त्वम् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“yo ahaṃ sa bhavān, yan mama dravyaṃ tad bhavataḥ” ity upagrahaḥ sāntvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say “what I am, thou art that; whichever article is mine is thine also,” is conciliation (sāntvam).</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यसनसाहाय्यमभ्युपपत्तिः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyasanasāhāyyam abhyupapattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To hold out help in trouble is promise of help (abhyavapattiḥ).</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सदोषमायतिप्रदर्शनमभिभर्त्सनम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sadoṣam āyatipradarśanam abhibhartsanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Pointing out the evil consequences that may occur in future is threat (abhibhartsanam).</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुनयस्त्रिविधो अर्थकृतावतिक्रमे पुरुषादिव्यसने चेति ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anunayas trividho arthakṛtāv atikrame puruṣādivyasane ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Persuasion is of three kinds: that made for the purpose of money, that made in case of one’s failure to fulfill a promise, and that made on occasion of any trouble.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रज्ञापनाज्ञापरिदानलेखास्तथा परीहारनिसृष्टिलेखौ ।<br>प्रावृत्तिकश्च प्रतिलेख एव सर्वत्रगश्चेति हि शासनानि ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prajñāpanājñāparidānalekhās tathā parīhāranisṛṣṭilekhau |<br>prāvṛttikaś ca pratilekha eva sarvatragaś ceti hi śāsanāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Also writs of information, of command, and of gift; likewise writs of remission, of licence, of guidance, of reply, and of general proclamation are other varieties.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनेन विज्ञापितमेवमाह तद्दीयतां चेद्यदि तत्त्वमस्ति ।<br>राज्ञः समीपे वरकारमाह प्रज्ञापनैषा विविधोपदिष्टा ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anena vijñāpitam evam āha tad dīyatāṃ ced yadi tattvam asti |<br>rājñaḥ samīpe varakāram āha prajñāpanaiṣā vividhopadiṣṭā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus says (the messenger); so says (the king); if there is any truth in this (statement of the messenger), then the thing (agreed to) should at once be surrendered; (the messenger) has informed the king of all the deeds of the enemy. (Parakāra);—this is the writ of information which is held to be of various forms.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भर्तुराज्ञा भवेद्यत्र निग्रहानुग्रहौ प्रति ।<br>विशेषेण तु भृत्येषु तदाज्ञालेखलक्षणम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhartur ājñā bhaved yatra nigrahānugrahau prati |<br>viśeṣeṇa tu bhṛtyeṣu tadājñālekhalakṣaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Wherever and especially regarding Government servants the king’s order either for punishment or for rewards is issued, it is called writ of command (ājñālekha).</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथार्हगुणसम्युक्ता पूजा यत्रोपलक्ष्यते ।<br>अप्याधौ परिदाने वा भवतस्तावुपग्रहौ ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathārhaguṇasamyuktā pūjā yatropalakṣyate |<br>apy ādhau paridāne vā bhavatas tāv upagrahau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Where the bestowal of honour for deserving merit is contemplated either as help to alleviate affliction (ādhi) or as gift (paridāna), there are issued writs of gift (upagrahalekha).</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जातेर्विशेषेषु परेषु चैव ग्रामेषु देशेषु च तेषु तेषु ।<br>अनुग्रहो यो नृपतेर्निदेशात्तज्ज्ञः परीहार इति व्यवस्येत् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jāter viśeṣeṣu pareṣu caiva grāmeṣu deśeṣu ca teṣu teṣu |<br>anugraho yo nṛpater nideśāt tajjñaḥ parīhāra iti vyavasyet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whatever favour (anugraha) to special castes, cities, villages, or countries of various description is announced in obedience to the king’s order, it is called writ of remission (parihāralekha) by those who know it.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निसृष्टिस्थापना कार्यकरणे वचने तथा ।<br>एष वाचिकलेखः स्याद्भवेन्नैसृष्टिको अपि वा ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nisṛṣṭisthāpanā kāryakaraṇe vacane tathā |<br>eṣa vācikalekhaḥ syād bhaven naisṛṣṭiko api vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise licence or permission (nisṛṣṭi) shall be enjoined either in word or deed; accordingly it is styled verbal order or writ of licence.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विविधां दैवसम्युक्तां तत्त्वजां चैव मानुषीम् ।<br>द्विविधां तां व्यवस्यन्ति प्रवृत्तिं शासनं प्रति ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vividhāṃ daivasamyuktāṃ tattvajāṃ caiva mānuṣīm |<br>dvividhāṃ tāṃ vyavasyanti pravṛttiṃ śāsanaṃ prati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Various kinds of providential visitations or well ascertained evils of human make are believed to be the cause for issuing writs of guidance (pravṛttilekha) to attempt remedies against them.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृष्ट्वा लेखं यथातत्त्वं ततः प्रत्यनुभाष्य च ।<br>प्रतिलेखो भवेत्कार्यो यथा राजवचस्तथा ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭvā lekhaṃ yathātattvaṃ tataḥ pratyanubhāṣya ca |<br>pratilekho bhavet kāryo yathā rājavacas tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When having read a letter and discussed as to the form of reply thereto, a reply in accordance with the king’s order is made, it is called a writ of reply (pratilekha).</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्रेश्वरांश्चाधिकृतांश्च राजा रक्षोपकारौ पथिकार्थमाह ।<br>सर्वत्रगो नाम भवेत्स मार्गे देशे च सर्वत्र च वेदितव्यः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yatreśvarāṃś cādhikṛtāṃś ca rājā rakṣopakārau pathikārtham āha |<br>sarvatrago nāma bhavet sa mārge deśe ca sarvatra ca veditavyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the king directs his viceroys (īśvara) and other officers to protect and give material help to travellers either on roads or in the interior of the country, it is termed writ of general proclamation (sarvatraga lekha)</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपायाः सामोपप्रदानभेददण्डाः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upāyāḥ sāmopapradānabhedadaṇḍāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Negotiation, bribery, causing dissension, and open attack are forms of stratagem (upāya).</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र साम पञ्चविधं — गुणसंकीर्तनम्, सम्बन्धोपाख्यानम्, परस्परोपकारसंदर्शनम्, आयतिप्रदर्शनम्, आत्मोपनिधानमिति ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra sāma pañcavidhaṃ — guṇasaṃkīrtanam, sambandhopākhyānam, parasparopakārasaṃdarśanam, āyatipradarśanam, ātmopanidhānam iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Negotiation is of five kinds: Praising the qualities (of an enemy), narrating the mutual relationship, pointing out mutual benefit, showing vast future prospects, and identity of interests.</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्राभिजनशरीरकर्मप्रकृतिश्रुतद्रव्यादीनां गुणग्रहणं प्रशंसा स्तुतिर्गुणसंकीर्तनम् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatrābhijanaśarīrakarmaprakṛtiśrutadravyādīnāṃ guṇagrahaṇaṃ praśaṃsā stutir guṇasaṃkīrtanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the family, person, occupation, conduct, learning, properties, etc. (of an enemy) are commended with due attention to their worth, it is termed praising the qualities (guṇasaṅkīrtana).</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्ञातियौनमौखस्रौवकुलहृदयमित्रसंकीर्तनं सम्बन्धोपाख्यानम् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jñātiyaunamaukhasrauvakulahṛdayamitrasaṃkīrtanaṃ sambandhopākhyānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the fact of having agnates, blood-relations, teachers (maukha), priestly hierarchy (srauva), family, and friends in common is pointed out, it is known as narration of mutual relationship (sambandhopākhyāna).</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वपक्षपरपक्षयोरन्योन्योपकारसंकीर्तनं परस्परोपकारसंदर्शनम् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svapakṣaparapakṣayor anyonyopakārasaṃkīrtanaṃ parasparopakārasaṃdarśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When both parties, the party of a king and that of his enemy are shown to be helpful to each other, it is known as pointing out mutual benefit (parasparopakārasaṃdarśanam).</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“अस्मिन्नेवं कृत इदमावयोर्भवति” इत्याशाजननमायतिप्रदर्शनम् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“asminn evaṃ kṛta idam āvayor bhavati” ity āśājananam āyatipradarśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Inducement such as “this being done thus, such result will accrue to both of us,” is showing vast future prospects (Āyatipradarśanam).</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“यो अहं स भवान्, यन्मम द्रव्यं तद्भवता स्वकृत्येषु प्रयोज्यताम्” इत्यात्मोपनिधानम् ।<br>इति ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“yo ahaṃ sa bhavān, yan mama dravyaṃ tad bhavatā svakṛtyeṣu prayojyatām” ity ātmopanidhānam |<br>iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To say “what I am, that thou art; thou mayest utilize in thy works whatever is mine,” is identity of interests (ātmopanidhānam).</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपप्रदानमर्थोपकारः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upapradānam arthopakāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Offering money is bribery (upapradāna).</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शङ्काजननं निर्भर्त्सनं च भेदः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṅkājananaṃ nirbhartsanaṃ ca bhedaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Causing fears and suspicion as well as threatening is known as Sowing dissension.</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वधः परिक्लेशो अर्थहरणं दण्डः ।<br>इति ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vadhaḥ parikleśo arthaharaṇaṃ daṇḍaḥ |<br>iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Killing, harassing, and plundering is attack (daṇḍa).</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अकान्तिर्व्याघातः पुनरुक्तमपशब्दः सम्प्लव इति लेखदोषः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">akāntir vyāghātaḥ punaruktam apaśabdaḥ samplava iti lekhadoṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Clumsiness, contradiction, repetition, bad grammar, and misarrangement are the faults of a writ.</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र कालपत्त्रकमचारुविषमविरागाक्षरत्वमकान्तिः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra kālapattrakam acāruviṣam avirāgākṣaratvam akāntiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Black and ugly leaf, (kālapattrakam acāru) and uneven and uncoloured (virāgā) writing cause clumsiness (akānti).</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वेण पश्चिमस्यानुपपत्तिर्व्याघातः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrveṇa paścimasyānupapattir vyāghātaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Subsequent portion disagreeing with previous portion of a letter, causes contradiction (vyāghāta).</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उक्तस्याविशेषेण द्वितीयमुच्चारणं पुनरुक्तम् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">uktasyāviśeṣeṇa dvitīyam uccāraṇaṃ punaruktam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Stating for a second time what has already been said above is repetition.</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लिङ्गवचनकालकारकाणामन्यथाप्रयोगो अपशब्दः ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">liṅgavacanakālakārakāṇām anyathāprayogo apaśabdaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Wrong use of words in gender, number, time and case is bad grammar (apaśabda).</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अवर्गे वर्गकरणं चावर्गक्रिया गुणविपर्यासः सम्प्लवः ।<br>इति ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avarge vargakaraṇaṃ cāvargakriyā guṇaviparyāsaḥ samplavaḥ |<br>iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Division of paragraphs (varga) in unsuitable places, omission of necessary division of paragraphs, and violation of any other necessary qualities of a writ constitute misarrangement (samplava).</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वशास्त्राण्यनुक्रम्य प्रयोगमुपलभ्य च ।<br>कौटिल्येन नरेन्द्रार्थे शासनस्य विधिः कृतः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvaśāstrāṇy anukramya prayogam upalabhya ca |<br>kauṭilyena narendrārthe śāsanasya vidhiḥ kṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having followed all sciences and having fully observed forms of writing in vogue, these rules of writing royal writs have been laid down by Kauṭilya in the interest of kings.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-9.html"><span>Before</span> Checking the work and honesty of officials</a>
+<a rel="next" href="2-11.html"><span>After</span> Judging pearls, gems, sandalwood, skins and cloth</a>
+</nav>
 </article>
 </main>
 </body>

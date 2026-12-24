@@ -1,24 +1,38 @@
 /* What every suite here shares. A suite is suite(async ({ browser, ok, watch, V }) => …):
- *   V      the address of /vamsha/ (from BASE, which run.cjs sets)
+ *   V      the address of /vamsha/ (from BASE, or a server of its own)
  *   ok     ok(name, condition, detail): one check; a failed one prints its detail
- *   In a book (book.js) with two pages a verse's English is on the right-hand
- *   page, in the verse's `twin`: (v.twin || v).querySelector('.bv-en').
  *   watch  watch(page or context): keeps requests on this machine and collects script errors
+ *   In the page, T.twin(verse) is a verse's part on the right-hand page (its English), or the
+ *   verse itself where there is one page. T.read(selector) are the things on the pages of the book in
+ *   the order they are read: what is left of a long passage opens its two pages, the left one first.
  * The process ends with 1 if a check failed or the suite broke off. */
 const { chromium } = require('playwright');
 const { start } = require('./serve.cjs');
 
-/** Ticks (or unticks) a text in a reader's "Choose what to show", which is closed until pressed. */
+/** Ticks (or unticks) a text under "Show", which is closed until pressed. */
 exports.choose = async (page, id, on = true) => {
     if (!await page.evaluate(() => document.querySelector('details.show').open)) await page.click('.show summary');
     await page.setChecked(`#show-${id}`, on);
     await page.keyboard.press('Escape');
 };
 
-/** In a book (book.js), turns to the page something is on, as choosing it in the verse menu does. */
+/** In a book, turns to the page something is on, as choosing it in the verse menu does. */
 exports.turnTo = (page, selector) => page.evaluate((s) => window.book.show(document.querySelector(s)), selector);
 
+/** Which page is open, and of how many: [2, 15]. */
+exports.leaf = (page) => page.evaluate(() => { window.book.through(); return document.querySelector('.fo').textContent.split(' / ').map(Number); });
+
 exports.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Does `work(item)` for every item, a few at a time, each worker with a page of its own. */
+exports.share = async (context, items, work, workers = 3) => {
+    const list = [...items];
+    await Promise.all(Array.from({ length: workers }, async () => {
+        const page = await context.newPage();
+        for (let item; (item = list.shift()) !== undefined;) await work(page, item);
+        await page.close();
+    }));
+};
 
 exports.suite = async (run, launch = {}) => {
     const server = process.env.BASE ? null : await start();
@@ -31,11 +45,10 @@ exports.suite = async (run, launch = {}) => {
     };
     const watch = async (target) => {
         const errors = [];
-        // the font's CDN is left out: the tests must not hang on it
         await target.route((url) => url.origin !== new URL(BASE).origin, (r) => r.abort());
         const listen = (page) => {
             page.on('pageerror', (e) => errors.push(e.message));
-            page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
+            page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(`${m.text()} ${m.location().url}`); });
         };
         if (target.pages) target.on('page', listen); else listen(target);
         return errors;
@@ -48,6 +61,15 @@ exports.suite = async (run, launch = {}) => {
             const real = browser[make].bind(browser);
             browser[make] = async (options) => {
                 const made = await real({ reducedMotion: 'reduce', ...options });
+                await made.addInitScript(() => {
+                    window.T = {
+                        twin: (v) => { const n = v.querySelector('.bv-n').textContent; return [...document.querySelectorAll('.bv.twin')].find((t) => t.querySelector('.bv-n')?.textContent === n) || v; },
+                        read: (s) => [...document.querySelectorAll('.flow ' + s)].filter((e) => !e.closest('.double')).map((e, i) => {
+                            const f = e.closest('.flow'), rest = !!e.closest('.spill');
+                            return { e, at: [[...f.parentNode.children].indexOf(f), +!rest, +(rest && !!e.closest('.pg-r')), i] };
+                        }).sort((a, b) => a.at.map((n, k) => n - b.at[k]).find((d) => d) || 0).map((x) => x.e),
+                    };
+                });
                 // a long chapter is set piece by piece after it opens: the tests wait for all of it (page.open does not)
                 const whole = (page) => {
                     if (page.open) return page; // newPage goes by newContext

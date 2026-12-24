@@ -5,11 +5,14 @@
  *
  * It joins transcription/part*.txt (GUIDE.md says how the pages were transcribed, and what the
  * marks mean), applies corrections.json to the words marked {sic}, sorts the comments under
- * their verses, and checks the verses' numbers and letters against data/gita/verses.json.
+ * their verses, sets the marks and a final m as in the other commentaries (scripts/mend.mjs and
+ * slips.mjs), and checks the verses' numbers and letters against data/gita/verses.json.
  * A passage's "src" (which printed edition it is from) is kept as the data has it. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spaced } from "../../scripts/mend.mjs";
+import { beforeVowel } from "../../scripts/slips.mjs";
 import { toIAST } from "../../scripts/translit.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url)), data = path.join(here, "..", "..", "data", "gita");
 const D = here + "/";
@@ -57,7 +60,7 @@ for (const x of verses) {
     if (d > 0) console.log(`  verse ${x.v}: ${d} letter(s) differ from the site's verse\n     scan: ${x.lines.join(" ")}\n     site: ${s.sa.join(" ")}`);
 }
 console.log(`[?] marks: ${marks.unread}; {sic}: ${marks.sic}`);
-const clean = (p) => p.replace(/\{sic\}/g, "").replace(/\[\?([^\]]+)\]/g, "$1").replace(/\s+/g, " ").trim();
+const clean = (p) => p.replace(/\{sic\}/g, "").replace(/\[\?([^\]]+)\]/g, "$1").replace(/‘/g, "“").replace(/’/g, "”").replace(/\.{2,}/g, "…").replace(/\s+/g, " ").trim();
 // group verses that have no comment of their own with the next one that has
 const out = {}; let group = [];
 for (const x of verses) {
@@ -66,7 +69,7 @@ for (const x of verses) {
     const from = group[0].v, to = x.v;
     let body = x.body;
     if (from === 1 && pre.length) body = [...pre, ...body];
-    out[`18.${from}`] = { from, to, text: body.map((p) => toIAST(clean(p).replace(/‘/g, "“").replace(/’/g, "”"))).join("\n\n"), deva: body.map((p) => clean(p)).join("\n\n") };
+    out[`18.${from}`] = { from, to, text: body.map((p) => beforeVowel(spaced(toIAST(clean(p))))).join("\n\n"), deva: body.map((p) => spaced(clean(p))).join("\n\n") };
     group = [];
 }
 if (group.length) console.log(`  verses ${group.map((x) => x.v).join(", ")} at the end have no comment`);

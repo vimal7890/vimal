@@ -1,12 +1,12 @@
 {
-  "_about": "The family trees. Each tree has an optional 'line' (the ancestors above its root, shown as a list) and a 'root' person. A person is {p: id} and may have: by (the father when he is not the person the child is drawn under: a god, or Vyāsa standing in for a dead husband), byText (how to name him on the card, if not by his name), before (born before the mother's marriage to that person), go (id of the tree where this person's own family is drawn), tag (a short label), link ({href, text}), u (unions) and t (pupils). A union is {w: the spouse's id, or '~text' when the text gives no name, or null when no mother is named; c: the children; k: 'niyoga' when it was not a marriage, as when Vyāsa fathered sons for his dead half-brother, or 'found' for a child who was found, not born}. In a line, w lists wives (ids or '~text') and also lists other children not drawn. A {gap: '~text'} entry stands for generations the sources do not agree on.",
+  "_about": "The family trees. Each tree has an optional 'line' (the ancestors above its root, shown as a list) and a 'root' person. A person is {p: id} and may have: by (the father when he is not the person the child is drawn under: a god, or Vyāsa standing in for a dead husband), byText (how to name him on the card, if not by his name), before (born before the mother's marriage to that person), go (id of the tree where this person's own family is drawn), tag (a short label), u (unions) and t (pupils). A union is {w: the spouse's id, or '~text' when the text gives no name, or null when no mother is named; c: the children; k: 'niyoga' when it was not a marriage, as when Vyāsa fathered sons for his dead half-brother, or 'found' for a child who was found, not born}. In a line, w lists wives (ids or '~text') and also lists other children not drawn. A {gap: '~text'} entry stands for generations the sources do not agree on.",
   "trees": [
     {
       "id": "beginnings",
       "title": "Sun and Moon",
       "sub": "How the two royal lines begin",
       "intro": "Every king in these trees descends from Manu, son of Vivasvat, the Sun. Manu's son Ikṣvāku begins the line of the Sun, which leads to Rāma. His child Ilā begins the line called the Moon's, which divides at Yayāti: Yadu's descendants are the Yādavas, Kṛṣṇa's people; Pūru's are the Kurus of the Mahābhārata.",
-      "sources": ["VR 1.70", "MBh 1.95"],
+      "sources": ["VR 1.69", "MBh 1.95"],
       "root": {"p": "brahma", "u": [{"w": null, "c": [
         {"p": "marici", "u": [{"w": null, "c": [
           {"p": "kashyapa", "u": [{"w": "aditi", "c": [
@@ -44,7 +44,7 @@
       "id": "kurus",
       "title": "The Kurus",
       "sub": "The family of the Mahābhārata",
-      "intro": "From Śantanu, king at Hastināpura, to the great-grandsons of Arjuna. Nearly all of it, and the whole line of kings above Śantanu, is given in a single chapter of the epic (Ādi Parva 95), recited to Janamejaya, who appears at the foot of the tree.",
+      "intro": "From Śantanu, king at Hastināpura, to the hundred sons of Dhṛtarāṣṭra. Nearly all of it, and the whole line of kings above Śantanu, is given in a single chapter of the epic (Ādi Parva 95). Pāṇḍu’s sons have a tree of their own.",
       "sources": ["MBh 1.95", "MBh 1.67", "MBh 1.63"],
       "line": [
         {"p": "brahma"},
@@ -109,56 +109,65 @@
                   {"p": "kauravas"},
                   {"p": "duhshala"}
                 ]},
-                {"w": "~a Vaiśya woman", "c": [{"p": "yuyutsu"}]}
+                {"w": "~a vaiśya woman", "c": [{"p": "yuyutsu"}]}
               ]}
             ]},
             {"w": "ambalika", "c": [
-              {"p": "pandu", "by": "vyasa", "u": [
-                {"w": "kunti", "c": [
-                  {"p": "karna", "by": "vivasvat", "byText": "the Sun", "before": true},
-                  {"p": "yudhishthira", "by": "dharma", "u": [
-                    {"w": "draupadi", "c": [{"p": "prativindhya"}]},
-                    {"w": "devika", "c": [{"p": "yaudheya"}]}
-                  ]},
-                  {"p": "bhima", "by": "vayu", "u": [
-                    {"w": "draupadi", "c": [{"p": "sutasoma"}]},
-                    {"w": "hidimba", "c": [{"p": "ghatotkacha"}]},
-                    {"w": "balandhara", "c": [{"p": "sarvaga"}]}
-                  ]},
-                  {"p": "arjuna", "by": "indra", "u": [
-                    {"w": "draupadi", "c": [{"p": "shrutakirti-a"}]},
-                    {"w": "subhadra", "c": [
-                      {"p": "abhimanyu", "u": [
-                        {"w": "uttara", "c": [
-                          {"p": "parikshit", "link": {"href": "kali-yuga.html", "text": "Kali Yuga"}, "u": [
-                            {"w": "madravati", "c": [
-                              {"p": "janamejaya", "u": [
-                                {"w": "vapushtama", "c": [
-                                  {"p": "shatanika-j", "u": [
-                                    {"w": "~a princess of Videha", "c": [{"p": "ashvamedhadatta"}]}
-                                  ]},
-                                  {"p": "shankukarna"}
-                                ]}
-                              ]}
-                            ]}
-                          ]}
+              {"p": "pandu", "by": "vyasa", "go": "pandavas"}
+            ]}
+          ]}
+        ]}
+      ]}
+    },
+
+    {
+      "id": "pandavas",
+      "title": "The Pāṇḍavas",
+      "sub": "Pāṇḍu’s five sons, and their line",
+      "intro": "Pāṇḍu was cursed to die if he lay with a wife, so gods fathered his sons: three of them Kuntī’s, and two Mādrī’s. All five married Draupadī. The line runs on through Arjuna to Janamejaya, to whom the epic was recited.",
+      "sources": ["MBh 1.95", "MBh 1.67", "MBh 1.63"],
+      "root": {"p": "pandu", "u": [
+        {"w": "kunti", "c": [
+          {"p": "karna", "by": "vivasvat", "byText": "the Sun", "before": true},
+          {"p": "yudhishthira", "by": "dharma", "u": [
+            {"w": "draupadi", "c": [{"p": "prativindhya"}]},
+            {"w": "devika", "c": [{"p": "yaudheya"}]}
+          ]},
+          {"p": "bhima", "by": "vayu", "u": [
+            {"w": "draupadi", "c": [{"p": "sutasoma"}]},
+            {"w": "hidimba", "c": [{"p": "ghatotkacha"}]},
+            {"w": "balandhara", "c": [{"p": "sarvaga"}]}
+          ]},
+          {"p": "arjuna", "by": "indra", "u": [
+            {"w": "draupadi", "c": [{"p": "shrutakirti-a"}]},
+            {"w": "subhadra", "c": [
+              {"p": "abhimanyu", "u": [
+                {"w": "uttara", "c": [
+                  {"p": "parikshit", "u": [
+                    {"w": "madravati", "c": [
+                      {"p": "janamejaya", "u": [
+                        {"w": "vapushtama", "c": [
+                          {"p": "shatanika-j", "u": [
+                            {"w": "~a princess of Videha", "c": [{"p": "ashvamedhadatta"}]}
+                          ]},
+                          {"p": "shankukarna"}
                         ]}
                       ]}
                     ]}
                   ]}
-                ]},
-                {"w": "madri", "c": [
-                  {"p": "nakula", "by": "ashvins", "u": [
-                    {"w": "draupadi", "c": [{"p": "shatanika-n"}]},
-                    {"w": "karenumati", "c": [{"p": "niramitra"}]}
-                  ]},
-                  {"p": "sahadeva", "by": "ashvins", "u": [
-                    {"w": "draupadi", "c": [{"p": "shrutakarman"}]},
-                    {"w": "vijaya", "c": [{"p": "suhotra"}]}
-                  ]}
                 ]}
               ]}
             ]}
+          ]}
+        ]},
+        {"w": "madri", "c": [
+          {"p": "nakula", "by": "ashvins", "u": [
+            {"w": "draupadi", "c": [{"p": "shatanika-n"}]},
+            {"w": "karenumati", "c": [{"p": "niramitra"}]}
+          ]},
+          {"p": "sahadeva", "by": "ashvins", "u": [
+            {"w": "draupadi", "c": [{"p": "shrutakarman"}]},
+            {"w": "vijaya", "c": [{"p": "suhotra"}]}
           ]}
         ]}
       ]}
@@ -187,7 +196,7 @@
       "root": {"p": "shura", "u": [{"w": null, "c": [
         {"p": "vasudeva", "u": [
           {"w": "devaki", "c": [
-            {"p": "krishna", "link": {"href": "kali-yuga.html", "text": "Kali Yuga"}, "u": [
+            {"p": "krishna", "u": [
               {"w": "rukmini", "c": [
                 {"p": "pradyumna", "u": [{"w": null, "c": [
                   {"p": "aniruddha", "u": [{"w": null, "c": [{"p": "vajra"}]}]}
@@ -197,10 +206,10 @@
           ]},
           {"w": "rohini", "c": [
             {"p": "balarama"},
-            {"p": "subhadra", "go": "kurus"}
+            {"p": "subhadra", "go": "pandavas"}
           ]}
         ]},
-        {"p": "kunti", "go": "kurus"}
+        {"p": "kunti", "go": "pandavas"}
       ]}]}
     },
 
@@ -209,7 +218,7 @@
       "title": "The Ikṣvākus",
       "sub": "The family of the Rāmāyaṇa",
       "intro": "The line of the Sun, as Vasiṣṭha recites it at the wedding of Daśaratha's four sons to the daughters of Janaka and his brother Kuśadhvaja: from Brahmā to Daśaratha, king of Ayodhyā.",
-      "sources": ["VR 1.70", "VR 1.19", "VR 1.73"],
+      "sources": ["VR 1.69", "VR 1.17", "VR 1.72"],
       "line": [
         {"p": "brahma"},
         {"p": "marici"},
@@ -269,7 +278,7 @@
       "title": "The kings of Videha",
       "sub": "The family of Sītā",
       "intro": "Janaka gives his own line to Vasiṣṭha before the wedding, from Nimi, the first king of Videha. Its four daughters married the four sons of Daśaratha.",
-      "sources": ["VR 1.71", "VR 1.66", "VR 1.73"],
+      "sources": ["VR 1.70", "VR 1.65", "VR 1.72"],
       "line": [
         {"p": "nimi"},
         {"p": "mithi"},

@@ -14,7 +14,14 @@
  *   - a verse split in two (5.17.17_1 and _2) is joined;
  *   - a half-line typed twice in a row is kept once;
  *   - a long ṝ lost from a noun like pitṛ, leaving a hyphen (pit-n, n-ṇāṃ,
- *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back.
+ *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back;
+ *   - seven slips in the lines that say who speaks (SPEAKERS below) are put right, and
+ *     slips of typing in the verses from data/slips.json;
+ *   - four passages that the file lacks (LOST below) are put in from other copies.
+ *
+ * Six of the books have their words run together, as Devanagari does
+ * (manurāsīditi); divide.mjs sets them apart by the words of the anvaya, so
+ * that the transliteration reads alike in all twelve. No letter changes.
  *
  * Otherwise the numbers are GRETIL's: where it skips a number, so does the
  * reader, and where it gives two verses one number, both are kept, the second
@@ -25,6 +32,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAnvaya } from "./anvaya.mjs";
+import { divide } from "./divide.mjs";
+import { avagraha } from "./mend.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR"); process.exit(1); }
@@ -52,7 +63,7 @@ const TAG = /\s*(?:\/\/|\/\d\/)\s*BhP_(\d\d)\.(\d\d)\.(\d\d\d)(?:_(\d))?\*?\s*\/
    \ at the end of a half) and the daṇḍas go, since the page sets its own. */
 /* pit-n -> pitṝn: GRETIL lost the ṝ of these ṛ-stems in places, leaving a hyphen before the ending. */
 const LOST_RR = /(?:(?<![a-zāīūṛḷṃḥṅñṭḍṇśṣ])n|pit|bhrāt|duhit|napt|svas)-(?=ṇā|ṃs|ḥ|[nr](?![a-zāīūṛḷṝṃḥṅñṭḍṇśṣ]))/g;
-const clean = (s) => s
+const clean = (s) => avagraha(s)
     .replace(/[$%#]/g, " ")
     .replace(/[&\\]\s*$/, "")
     .replace(/\s*\/+\s*$/, "")
@@ -60,17 +71,33 @@ const clean = (s) => s
     .replace(/\s+/g, " ")
     .trim();
 
+const RUN_ON = [1, 2, 6, 7, 8, 9]; // the books whose words are run together
+const SPEAKERS = [["śṛī-", "śrī-"], ["śrī-bhagavan uvāca", "śrī-bhagavān uvāca"], ["śrī-gopa ūcuḥ", "śrī-gopā ūcuḥ"], [/^śrī ?(?=[^\s-])/, "śrī-"], [/-{2,}$/, "—"]];
+const whose = (s) => SPEAKERS.reduce((x, [a, b]) => x.replace(a, b), clean(s));
+/* A speaker typed into the line of the verse (10.59.1, 11.19.28), or on to the end of the verse before (11.19.32). */
+const IN_LINE = /^(śrī-(?:rājovāca|uddhava uvāca)) (?=\S)/, AT_END = / (śrī-bhagavān uvāca)$/;
+
+/* What GRETIL's file has lost, as the other copies of the text have it: [chapter, the verse it
+ * follows, its number here, its lines]. The three passages of book 5 are 5.1.33, 5.3.20 and
+ * 5.21.19 elsewhere; where 10.89.56 should be, the file has verse 55 a second time. */
+const LOST = [
+    ["5.1", "32", "32", ["kṣārodekṣu-rasoda-suroda-ghṛtoda-kṣīroda-dadhi-maṇḍoda-śuddhodāḥ sapta jaladhayaḥ sapta dvīpa-parikhā ivābhyantara-dvīpa-samānā ekaikaśyena yathānupūrvaṃ saptasv api bahir dvīpeṣu pṛthak parita upakalpitās teṣu jambv-ādiṣu barhiṣmatī-patir anuvratān ātmajān āgnīdhredhmajihva-yajñabāhu-hiraṇyareto-ghṛtapṛṣṭha-medhātithi-vītihotra-saṃjñān yathā-saṅkhyenaikaikasminn ekam evādhipatiṃ vidadhe"]],
+    ["5.3", "18", "19", ["barhiṣi tasminn eva viṣṇudatta bhagavān paramarṣibhiḥ prasādito nābheḥ priya-cikīrṣayā tad-avarodhāyane merudevyāṃ dharmān darśayitu-kāmo vāta-raśanānāṃ śramaṇānām ṛṣīṇām ūrdhva-manthināṃ śuklayā tanuvāvatatāra"]],
+    ["5.21", "18", "19", ["lakṣottaraṃ sārdha-nava-koṭi-yojana-parimaṇḍalaṃ bhū-valayasya kṣaṇena sagavyūty-uttaraṃ dvi-sahasra-yojanāni sa bhuṅkte"]],
+    ["10.89", "55", "56", ["sunanda-nanda-pramukhaiḥ sva-pārṣadaiś cakrādibhir mūrti-dharair nijāyudhaiḥ", "puṣṭyā śriyā kīrty-ajayākhilardhibhir niṣevyamāṇaṃ parameṣṭhināṃ patim"]],
+];
+
 const books = CHAPTERS.map((n, i) => ({ n: i + 1, chapters: [] }));
-let speaker = "", lines = [], chapter = null, mended = 0, nextIsSpeaker = false;
+let speaker = "", next = "", lines = [], chapter = null, mended = 0, nextIsSpeaker = false;
 const log = [];
 
 for (const raw of plain.split("\n")) {
     const line = raw.trim();
     if (!line) continue;
-    if (nextIsSpeaker) { speaker = clean(line); nextIsSpeaker = false; continue; }
+    if (nextIsSpeaker) { speaker = whose(line); nextIsSpeaker = false; continue; }
     if (BARE_SPEAKER.test(line)) { nextIsSpeaker = true; continue; }
     let m = SPEAKER.exec(line);
-    if (m) { speaker = clean(m[4]); continue; }
+    if (m) { speaker = whose(m[4]); continue; }
     m = TAG.exec(line);
     if (!m) { lines.push(clean(line)); continue; }
     const head = clean(line.slice(0, m.index));
@@ -106,11 +133,16 @@ for (const raw of plain.split("\n")) {
         mended++;
     } else {
         const verse = { v: String(v), l: kept };
+        const inLine = IN_LINE.exec(kept[0]), atEnd = AT_END.exec(kept.at(-1));
+        if (inLine) { speaker = inLine[1]; kept[0] = kept[0].slice(inLine[0].length); }
+        if (atEnd) kept.push(kept.pop().slice(0, atEnd.index));
+        if (inLine || atEnd) { log.push(`took the speaker out of the line in ${s}.${c}.${v}`); mended++; }
         if (speaker) verse.sp = speaker;
+        next = atEnd?.[1] || "";
         if (kept.length === 1 && kept[0].length > 120) verse.prose = true;
         chapter.verses.push(verse);
     }
-    speaker = ""; lines = [];
+    speaker = next; next = ""; lines = [];
 }
 if (lines.filter(Boolean).length) throw new Error(`text after the last verse: ${lines.join(" | ").slice(0, 200)}`);
 
@@ -121,12 +153,19 @@ for (const book of books) {
     book.chapters.forEach((ch, i) => {
         if (ch.n !== i + 1) throw new Error(`book ${book.n}: chapter ${ch.n} where ${i + 1} was expected`);
         if (ch.verses[0].v !== "1") throw new Error(`${book.n}.${ch.n} begins at verse ${ch.verses[0].v}`);
+        for (const [, after, v, l] of LOST.filter(([c]) => c === `${book.n}.${ch.n}`)) {
+            const at = ch.verses.findIndex((x) => x.v === after) + 1, instead = ch.verses[at]?.v === v;
+            if (!at || (instead && ch.verses[at].l.join("|") !== ch.verses[at - 1].l.join("|"))) throw new Error(`${book.n}.${ch.n}.${v} is not lost after all`);
+            ch.verses.splice(at, instead ? 1 : 0, { v, l, ...(l.length === 1 && l[0].length > 120 && { prose: true }), lost: true });
+            ch.notes.push(`GRETIL's file ${instead ? `repeats verse ${after} in place of` : "lacks"} ${v === after ? `the second passage numbered ${v}` : `verse ${v}`}; it is given here as other copies of the text have it.`);
+        }
         const seen = new Map();
         for (const vs of ch.verses) {
             const k = (seen.get(vs.v) || 0) + 1;
             seen.set(vs.v, k);
             vs.id = k === 1 ? `v${vs.v}` : `v${vs.v}-${k}`;
-            if (k === 2) ch.notes.push(`GRETIL numbers two verses ${vs.v}; both are shown, in its order.`);
+            if (k === 2 && !vs.lost) ch.notes.push(`GRETIL numbers two verses ${vs.v}; both are shown, in its order.`);
+            delete vs.lost;
             if (!vs.l.length) throw new Error(`${book.n}.${ch.n}.${vs.v} is empty`);
         }
         if (ch.moved) {
@@ -137,21 +176,27 @@ for (const book of books) {
             ch.notes.unshift(`GRETIL numbers ${range} as if in ${tag}; ${vs.length > 1 ? "they stand" : "it stands"} in this chapter and ${vs.length > 1 ? "are" : "is"} shown here.`);
             delete ch.moved;
         }
-        // a verse that only repeats the one before it (10.89.56) is kept, and said so
         ch.verses.forEach((vs, k) => {
-            const before = ch.verses[k - 1];
-            if (before && vs.l.join("|") === before.l.join("|")) ch.notes.push(`GRETIL's verse ${vs.v} repeats verse ${before.v} word for word; the verse usually numbered ${vs.v} is missing from its text.`);
+            if (k && vs.l.join("|") === ch.verses[k - 1].l.join("|")) throw new Error(`${book.n}.${ch.n}.${vs.v} only repeats the verse before it: see LOST`);
         });
         const nums = ch.verses.map((x) => +x.v);
         const top = Math.max(...nums);
         const missing = [];
         for (let n = 1; n <= top; n++) if (!seen.has(String(n))) missing.push(n);
         if (missing.length) ch.notes.push(`GRETIL's text has no verse numbered ${missing.join(", ")} here.`);
+        const file = path.join(out, "anvaya", `${book.n}.${ch.n}.txt`), words = RUN_ON.includes(book.n) && fs.existsSync(file) ? parseAnvaya(fs.readFileSync(file, "utf8")) : {};
+        for (const vs of ch.verses) if (words[vs.id]) {
+            vs.l = vs.l.map((l) => divide(l, words[vs.id]));
+            if (vs.sp) vs.sp = divide(vs.sp, words[vs.id]);
+        }
+        for (const vs of ch.verses) vs.l = level(right("bhagavata", `${book.n}.${ch.n}`, vs.id, vs.l));
         verses += ch.verses.length;
         delete ch.s; delete ch.c;
         if (!ch.notes.length) delete ch.notes;
     });
 }
+
+if (left("bhagavata").length) throw new Error(`data/slips.json has verses that the file does not: ${left("bhagavata").join("; ")}`);
 
 for (const book of books) {
     const file = path.join(out, `text-${String(book.n).padStart(2, "0")}.json`);
@@ -161,5 +206,5 @@ for (const book of books) {
         chapters: book.chapters,
     }, null, 1) + "\n");
 }
-console.log(`${books.reduce((a, b) => a + b.chapters.length, 0)} chapters, ${verses} verses; ${mended} mended:`);
+console.log(`${books.reduce((a, b) => a + b.chapters.length, 0)} chapters, ${verses} verses; ${count("bhagavata")} slips of typing put right; ${mended} mended:`);
 for (const l of log) console.log("  " + l);

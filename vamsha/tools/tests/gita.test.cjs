@@ -1,4 +1,4 @@
-/* The Bhagavad Gītā reader: what is shown, what is remembered, the commentaries and their English. */
+/* The Bhagavad Gītā: a chapter with its two translations, and a page for each verse with its commentaries. */
 const { suite, choose } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
@@ -6,91 +6,122 @@ suite(async ({ browser, ok, watch, V }) => {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
     const errs = await watch(ctx);
     const p = await ctx.newPage();
-    const vis = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-show]')].map((e) => [e.dataset.show, getComputedStyle(e).display !== 'none'])));
+    const shown = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.flow [data-show]')].map((e) => [e.dataset.show, getComputedStyle(e).display !== 'none'])));
+    const words = (key) => p.evaluate((k) => [...document.querySelectorAll(`[data-show="${k}"]`)].map((e) => e.textContent).join(' ').replace(/\s+/g, ' '), key);
+
+    // a verse with its commentaries
     await p.goto(B + '2/47.html');
-    let v = await vis();
-    ok('default: the verse, its transliteration, anvaya and Besant shown, with Śaṅkara in Sanskrit and English; Aruna and the other commentaries hidden', v.sa && v.iast && v.anvaya && v.besant && Object.entries(v).every(([k, on]) => on === ['sa', 'iast', 'anvaya', 'besant', 'sankara', 'sankara-en'].includes(k)), JSON.stringify(v));
-    ok('the anvaya of 2.47 stands with the Sanskrit and gives its words their meanings', await p.evaluate(() => { const a = document.querySelector('[data-show="anvaya"]'); const w = [...a.querySelectorAll('.aw')].map((x) => x.textContent); return w.length > 8 && w.every((x) => /^\S.*… \S/.test(x)) && w.some((x) => /^karmaṇi/.test(x)) && a.previousElementSibling.matches('.verse, .verse-iast') && !!a.closest('.pg-l'); }));
-    ok('the choices are closed until pressed, on a wide screen too', await p.evaluate(() => !document.querySelector('details.show').open));
-    await p.click('.show summary'); await p.click('.pg-l .rh');
-    ok('a press elsewhere closes them', await p.evaluate(() => !document.querySelector('details.show').open));
-    await choose(p, 'ramanuja'); await choose(p, 'besant', false);
-    v = await vis();
-    ok('ticking and unticking shows and hides', v.ramanuja && !v.besant);
-    await p.keyboard.press('End'); await p.click('.turn.next'); await p.waitForURL(/2\/48\.html$/);
-    v = await vis();
-    ok('the choice is remembered on the next verse', v.ramanuja && !v.besant, p.url());
-    await choose(p, 'aruna'); await choose(p, 'besant');
-    const ar = await p.evaluate(() => { const e = document.querySelector('[data-show="aruna"]'); return { shown: getComputedStyle(e).display !== 'none', after: e.previousElementSibling.dataset.show, licence: !!e.querySelector('.lic a[href*="by-nc-sa"]') }; });
-    ok('Aruna\'s translation can be ticked, stands after Besant\'s and carries its licence', ar.shown && ar.after === 'besant' && ar.licence, JSON.stringify(ar));
+    let v = await shown();
+    const first = ['sa', 'iast', 'anvaya', 'besant', 'sankara', 'sankara-en'];
+    ok('at first: the verse, its transliteration and anvaya, Besant, and Śaṅkara in both languages', first.every((k) => v[k]) && Object.keys(v).every((k) => !v[k] || first.includes(k)), JSON.stringify(v));
+    ok('the anvaya stands with the Sanskrit and gives its words their meanings', await p.evaluate(() => { const a = document.querySelector('.flow [data-show="anvaya"]'); return !!a.closest('.pg-l') && a.querySelectorAll('i').length > 8 && /karmaṇi/.test(a.textContent); }));
+    await choose(p, 'ramanuja');
+    await choose(p, 'besant', false);
+    v = await shown();
+    ok('ticking shows a commentary, unticking puts a translation away', v.ramanuja && !v.besant, JSON.stringify(v));
+    await p.keyboard.press('End');
+    await p.click('.turn.next');
+    await p.waitForURL(/2\/48\.html$/);
+    v = await shown();
+    ok('…and the next verse remembers', v.ramanuja && !v.besant, JSON.stringify(v));
+    await choose(p, 'besant');
+    await choose(p, 'aruna');
+    ok('Aruna follows Besant, and each is named', await p.evaluate(() => {
+        const at = (k) => [...document.querySelectorAll('.flow h2')].findIndex((h) => h.id === 'h-' + k && getComputedStyle(h.closest('[data-show]')).display !== 'none');
+        return at('besant') >= 0 && at('aruna') > at('besant');
+    }));
     await choose(p, 'aruna', false);
-    await p.keyboard.press('End'); await p.keyboard.press('ArrowRight'); await p.waitForURL(/2\/49\.html$/);
-    await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft'); await p.waitForURL(/2\/48\.html$/);
-    ok('arrow keys step through the verses', /2\/48\.html$/.test(p.url()));
-    await p.selectOption('.jump select', '10'); await p.waitForURL(/2\/10\.html$/);
-    ok('the verse menu goes where it says', /2\/10\.html$/.test(p.url()));
-    await p.click('.crumbs a:last-child'); await p.waitForURL(/2\/index\.html$/);
-    ok('the way up opens the chapter', /2\/index\.html$/.test(p.url()));
-    await p.goto(B + '3/10.html');
-    await choose(p, 'sridhara');
-    // chapter 13: Besant counts the extra verse as 13.1
-    await p.goto(B + '13/2.html');
-    const s132 = await p.evaluate(() => document.querySelector('[data-show="sankara"] .comm')?.textContent.slice(0, 40));
-    await p.goto(B + '13/1.html');
-    const s131 = await p.evaluate(() => document.querySelector('[data-show="sankara"]').textContent);
-    ok('13.2 carries Śaṅkara on “idaṃ śarīram”; the extra 13.1 has no comment from him', s132 && /^\s*इदम/.test(s132) && /No comment/.test(s131), s132);
-    const aruna = async (u) => { await p.goto(B + u); return p.evaluate(() => document.querySelector('[data-show="aruna"]').textContent.replace(/\s+/g, ' ')); };
-    ok('Aruna\'s numbers in chapter 13 are moved to ours, and a passage says what it covers', /Verses 13\.1–2, translated together/.test(await aruna('13/2.html')) && /I taught this unchanging/.test(await aruna('4/1.html')) && /see 13\.3 and 13\.8–12/.test(await aruna('13/18.html')));
-    await p.goto(B + '1/4.html');
-    ok('a passage on several verses says so', /On verses 1\.4–6/.test(await p.evaluate(() => document.querySelector('[data-show="sridhara"]').textContent)));
-    await p.goto(B + '2/1.html');
-    const s21 = await p.evaluate(() => document.querySelector('[data-show="sankara"]').textContent);
-    ok('Śaṅkara on 2.1–10 points to 2.10, where his comment is', /see 2\.10/.test(s21), s21.replace(/\s+/g, ' ').slice(0, 120));
-    await p.goto(B + '18/66.html');
-    ok('Śaṅkara on 18.66 is there, credited to the 1910 edition it was transcribed from', await p.evaluate(() => { const e = document.querySelector('[data-show="sankara"]'); return e.querySelectorAll('.comm p').length > 0 && /Srirangam, 1910/.test(e.textContent); }));
-    await p.goto(B + '2/index.html');
-    const a = await p.evaluate(() => ({ items: document.querySelectorAll('.bv[id]').length, en: [...document.querySelectorAll('.bv[id]')].every((v) => v.twin.querySelector('[data-show="besant"]').textContent.trim() && v.querySelector('.anvaya') && v.querySelector('.bv-n a').getAttribute('href') === v.id.slice(1) + '.html') }));
-    ok('chapter 2 has its 72 verses whole, each number leading to the verse with its commentaries', a.items === 72 && a.en, JSON.stringify(a));
+    await choose(p, 'ramanuja', false);
+    await p.selectOption('.jump select', '10.html');
+    await p.waitForURL(/2\/10\.html$/);
+    ok('the menu opens the verse that is chosen', true);
+    await p.click('.crumbs a:last-of-type');
+    await p.waitForURL(/2\/index\.html/);
+    ok('the way up is the chapter', true);
     await p.goto(B + '18/78.html');
-    ok('the last verse has no next link', await p.evaluate(() => !document.querySelector('a[rel="next"]')));
-    const small = await browser.newContext({ viewport: { width: 390, height: 800 } });
-    await watch(small);
-    const q = await small.newPage();
-    await q.goto(B + '2/47.html');
-    ok('on a phone the choices start folded', await q.evaluate(() => !document.querySelector('details.show').open));
-    ok('no sideways scroll on a phone', await q.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
-    await p.goto(B + '2/11.html');
-    await choose(p, 'sankara-en');
-    const s = await p.evaluate(() => { const e = document.querySelector('[data-show="sankara-en"]'); return e && { shown: getComputedStyle(e).display !== 'none', paras: e.querySelectorAll('.comm-en p').length, facing: !!e.closest('.pg-r') && !!document.querySelector('[data-show="sankara"]').closest('.pg-l') }; });
-    ok('Śaṅkara in English stands on the page facing his Sanskrit, a paragraph for each', s && s.shown && s.paras === 2 && s.facing, JSON.stringify(s));
-    await choose(p, 'sankara-en', false);
-    ok('unticking hides it', await p.evaluate(() => getComputedStyle(document.querySelector('[data-show="sankara-en"]')).display === 'none'));
-    await choose(p, 'sankara-en');
-    await p.goto(B + '2/5.html');
-    ok('on 2.5 the long passage on 2.1–10 points to 2.10', await p.evaluate(() => /see 2\.10/.test(document.querySelector('[data-show="sankara-en"]').textContent)));
-    await p.goto(B + '2/10.html');
-    ok('on 2.10 it is given in full', await p.evaluate(() => document.querySelectorAll('[data-show="sankara-en"] .comm-en p').length >= 3));
-    await p.goto(B + '18/66.html');
-    ok('…and on 18.66, a paragraph for each of his', await p.evaluate(() => { const n = (k) => document.querySelectorAll(`[data-show="${k}"] .comm p`).length; return n('sankara') > 0 && n('sankara-en') === n('sankara'); }));
+    ok('after the last verse there is nothing', await p.evaluate(() => { const end = !document.querySelector('.pager a[rel="next"]'); window.book.show(document.querySelector('.flow:last-child')); return end; }));
+
+    // what each page says of its verse
+    await p.goto(B + '13/2.html');
+    const s132 = await words('sankara'), a132 = await words('aruna');
     await p.goto(B + '13/1.html');
-    ok('a commentary with nothing on the verse cannot be ticked, and says why', await p.evaluate(() => { const i = document.querySelector('#show-sankara'); return i.disabled && i.closest('label').title === 'Not available for this verse'; }));
-    await p.goto(B + 'index.html');
-    ok('his introduction has its English', await p.evaluate(() => document.querySelectorAll('.intro:not(.double *) .comm-en p').length >= 3));
-    // Notes on the text (data/gita/notes.json)
-    const c2 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
-    errs.push(...await watch(c2));
-    const n = await c2.newPage();
-    await n.goto(B + '2/24.html');
-    await choose(n, 'sankara-en', false);
-    ok('notes on the text stay hidden with the commentary they belong to', await n.evaluate(() => { const e = document.querySelector('#notes-sankara'); return e && !e.offsetParent; }));
-    await choose(n, 'sankara-en');
-    ok('…and stand under its English when it is shown', await n.evaluate(() => { const e = document.querySelector('#notes-sankara'); return !!e.offsetParent && /comm-en/.test(e.parentElement.innerHTML) && e.previousElementSibling.compareDocumentPosition(e) === 4 && /ślokena/.test(e.textContent) && e.closest('[data-show]').dataset.show === 'sankara-en'; }));
-    await choose(n, 'sankara-en', false);
-    await n.goto(V + 'attributions.html#notes');
-    const href = await n.evaluate(() => { const d = [...document.querySelectorAll('.notes-index')].find((x) => /Rāmānuja/.test(x.textContent)); d.open = true; return d.querySelector('a').getAttribute('href'); });
-    await n.click(`.notes-index a[href="${href}"]`); await n.waitForURL(/#notes-ramanuja$/);
-    ok('a link from Attributions shows the commentary the notes are in', await n.evaluate(() => !!document.querySelector('#notes-ramanuja').offsetParent), href);
-    await n.goto(B + '2/47.html');
-    ok('…without adding it to the remembered choice', await n.evaluate(() => !document.querySelector('#show-ramanuja-en').checked));
-    ok('no script errors', errs.length === 0, errs.join(' / '));
+    ok('chapter 13 is numbered with its extra verse: Śaṅkara on “idaṃ śarīram” is at 13.2, and nobody is made to comment on 13.1', /इदमिति/.test(s132) && await p.evaluate(() => { const i = document.querySelector('#show-sankara'); return i.disabled && !document.querySelector('.flow [data-show="sankara"]'); }), s132.slice(0, 80));
+    ok('…Aruna’s numbers with it', /13\.1–2/.test(a132), a132.slice(0, 120));
+    await p.goto(B + '1/4.html');
+    ok('a comment on several verses says so', /On verses 1\.4–6/.test(await words('sridhara')));
+    await p.goto(B + '2/5.html');
+    const s25 = await words('sankara-en');
+    await p.goto(B + '2/10.html');
+    ok('one on many verses is given at the last of them, and the others point there', /see 2\.10/.test(s25) && await p.evaluate(() => document.querySelectorAll('.flow [data-show="sankara-en"] .comm-en p').length >= 3), s25.slice(0, 100));
+    await p.goto(B + '18/66.html');
+    ok('Śaṅkara has as many paragraphs in English as in Sanskrit', await p.evaluate(async () => {
+        const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'), n = (k) => doc.querySelectorAll(`[data-show="${k}"] .comm p`).length;
+        return n('sankara') > 3 && n('sankara') === n('sankara-en');
+    }));
+    // when the Sanskrit has ended, the rest of the English runs over both pages
+    const pages = await p.evaluate(async () => {
+        window.book.through();
+        const n = +document.querySelector('.fo').textContent.split(' / ')[1], empty = [];
+        const text = (els) => [...[...els].map((e) => e.textContent).join('').replace(/\s+/g, '')].sort().join(''); // (all left pages come before the right ones)
+        for (let i = 1; i <= n; i++) {
+            const sides = [...document.querySelectorAll('.win')].map((w) => [...w.querySelectorAll('.flow:not([hidden]) :is(p, h2)')].some((e) => [...e.getClientRects()].some((b) => b.left >= w.getBoundingClientRect().left - 2 && b.right <= w.getBoundingClientRect().right + 2 && b.height)));
+            if (sides.includes(false)) empty.push(i);
+            if (i < n) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await new Promise((r) => setTimeout(r, 30)); }
+        }
+        const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+        return { n, empty, all: ['sankara', 'sankara-en'].every((k) => text(doc.querySelectorAll(`[data-show="${k}"]`)) === text(document.querySelectorAll(`.flow [data-show="${k}"]`))) };
+    });
+    ok('no page of a long commentary is empty, and no word of it is lost', pages.n > 5 && !pages.empty.length && pages.all, JSON.stringify(pages));
+    // both translations are long here: none of either is lost when the window changes
+    await p.goto(B + '14/25.html');
+    await choose(p, 'aruna');
+    const both = [];
+    for (const width of [1400, 1180, 1300]) {
+        await p.setViewportSize({ width, height: 900 });
+        await p.waitForTimeout(400);
+        both.push(await p.evaluate(async () => {
+            window.book.through();
+            const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'), text = (els) => [...[...els].map((e) => e.textContent).join('').replace(/\s+/g, '')].sort().join('');
+            return ['besant', 'aruna'].every((k) => { const a = text(doc.querySelectorAll(`[data-show="${k}"]`)); return a.length > 100 && a === text(document.querySelectorAll(`.flow [data-show="${k}"]`)); });
+        }));
+    }
+    await p.setViewportSize({ width: 1400, height: 900 });
+    await choose(p, 'aruna', false);
+    ok('no word of a translation is lost when the window changes', both.every(Boolean), both.join());
+    await p.goto(B + 'introductions.html');
+    ok('Śaṅkara’s and Rāmānuja’s introductions are there with their English', await p.evaluate(() => { const v = [...document.querySelectorAll('.flow .bv:not(.twin)')]; return v.length > 8 && v.every((x) => T.twin(x).querySelector('.bv-en').textContent.trim()); }));
+
+    // the chapter
+    await p.goto(B + '2/index.html');
+    const c = await p.evaluate(() => {
+        const v = [...document.querySelectorAll('.flow .bv:not(.twin)')];
+        return { verses: v.length, whole: v.every((x) => x.querySelector('.sloka') && x.querySelector('.anvaya') && T.twin(x).querySelector('.bv-en').textContent.trim()), to: v.every((x) => x.querySelector('.bv-n a').getAttribute('href') === x.id.slice(1) + '.html') };
+    });
+    ok('chapter 2 has its 72 verses, and each number leads to the verse with its commentaries', c.verses === 72 && c.whole && c.to, JSON.stringify(c));
+    await choose(p, 'aruna');
+    ok('with both translations shown, each verse says whose is whose', await p.evaluate(() => {
+        const says = (el) => getComputedStyle([...el.children].find((x) => !x.matches('.speaker') && getComputedStyle(x).display !== 'none'), '::before').content.replace(/"/g, '');
+        const t = T.twin(document.getElementById('v47')), en = [...t.querySelectorAll('.bv-en')].map(says);
+        return en.join() === 'Besant,Aruna';
+    }));
+    await choose(p, 'aruna', false);
+
+    // the notes on the text of a commentary go with it
+    await p.goto(B + '12/12.html');
+    ok('a note on the text stands under the commentary it is about', await p.evaluate(() => { const n = document.querySelector('.flow #notes-sankara'); return !!n && n.closest('[data-show]').dataset.show === 'sankara-en' && /ranked below knowledge/.test(n.textContent); }));
+    await p.goto(B + '8/28.html#notes-sridhara');
+    ok('a link to one shows its commentary, this once', await p.evaluate(() => { const n = document.querySelector('.flow #notes-sridhara'); return !!n && getComputedStyle(n.closest('[data-show]')).display !== 'none' && !n.closest('.flow').hidden; }));
+    await p.goto(B + '8/27.html');
+    ok('…and does not change what is remembered', await p.evaluate(() => !document.querySelector('#show-sridhara-en').checked));
+    ok('no script errors', !errs.length, [...new Set(errs)].join(' / '));
+
+    // on a phone the verse, its English and the commentary follow each other
+    const small = await browser.newContext({ viewport: { width: 390, height: 844 } }), q = await small.newPage();
+    const more = await watch(small);
+    await q.goto(B + '2/47.html');
+    ok('on a phone the verse comes first, then its English, then Śaṅkara, in English and in Sanskrit, with nothing to scroll sideways', await q.evaluate(() => {
+        const all = [...document.querySelectorAll('.flow [data-show]')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.dataset.show), at = (k) => all.indexOf(k);
+        return at('sa') === 0 && at('besant') > at('sa') && at('sankara-en') > at('besant') && at('sankara') > at('sankara-en') && document.documentElement.scrollWidth <= innerWidth;
+    }));
+    ok('…and no script errors', !more.length, more.join(' / '));
 });

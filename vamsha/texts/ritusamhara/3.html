@@ -1,92 +1,289 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#6a3a52">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ṛtusaṃhāra 3 · Indic Library</title>
+<title>Ṛtusaṃhāra 3: Autumn comes like a new bride · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Ṛtusaṃhāra, Sarga 3: 28 verses in Sanskrit and transliteration, with an English translation. It begins: kāśāṃśukā vikacapadmamanojñavaktrā sonmādahaṃsaravanūpuranādaramyā.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Ṛtusaṃhāra, canto 3: Autumn comes like a new bride. 28 verses in Sanskrit and transliteration, with an English translation. “Autumn comes, beautiful in appearance like a new(ly wedded) bride, having the kāśa flowers as raiment (having…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/ritusamhara/3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ṛtusaṃhāra 3 · Indic Library">
-<meta property="og:description" content="Ṛtusaṃhāra, Sarga 3: 28 verses in Sanskrit and transliteration, with an English translation. It begins: kāśāṃśukā vikacapadmamanojñavaktrā sonmādahaṃsaravanūpuranādaramyā.">
+<meta property="og:title" content="Ṛtusaṃhāra 3: Autumn comes like a new bride · Indic Library">
+<meta property="og:description" content="Ṛtusaṃhāra, canto 3: Autumn comes like a new bride. 28 verses in Sanskrit and transliteration, with an English translation. “Autumn comes, beautiful in appearance like a new(ly wedded) bride, having the kāśa flowers as raiment (having…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/ritusamhara/3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2.html">
+<link rel="next" href="4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Ṛtusaṃhāra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Ṛtusaṃhāra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Ṛtusaṃhāra <span class="ref">3</span> <span class="ref-sa" lang="sa">३</span></h1>
-<p class="ch-sub">Sarga 3: 28 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Ṛtusaṃhāra" data-sa="ऋतुसंहारम्" data-ref="3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">सर्गः ३</p>
+<p class="over">Canto 3</p>
+<h1>Autumn comes like a new bride</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-ritusamhara">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-ritusamhara">M. R. Kale, 1916</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काशांशुका विकचपद्ममनोज्ञवक्त्रा सोन्मादहंसरवनूपुरनादरम्या ।<br>आपक्वशालिरुचिरानतगात्रयष्टिः प्राप्ता शरन्नववधूरिव रूपरम्या ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāśāṃśukā vikacapadmamanojñavaktrā sonmādahaṃsaravanūpuranādaramyā |<br>āpakvaśālirucirānatagātrayaṣṭiḥ prāptā śarannavavadhūriva rūparamyā ||</p></div><div class="bv-en" data-show="en"><p>Autumn comes, beautiful in appearance like a new(ly wedded) bride, having the kāśa flowers as raiment (having raiment white like the kāśa flower) (and) the fullblown lotus as the lovely face (a lovely face like a full-blown lotus), charming with the cries of infatuated swans serving as the tinkling of anklets (charming with the tinkling of anklets resembling the cries of infatuated swans) (and) having the ripening rice as the lovely, stooping, slender body (having a lovely, stooping, slender body like the ripening rice).</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काशैर्मही शिशिरदीधितिना रजन्यो हंसैर्जलानि सरितां कुमुदैः सरांसि ।<br>सप्तच्छदैः कुसुमभारनतैर्वनान्ताः शुक्लीकृतान्युपवनानि च मालतीभिः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāśair mahī śiśiradīdhitinā rajanyo haṃsairjalāni saritāṃ kumudaiḥ sarāṃsi |<br>saptacchadaiḥ kusumabhāranatairvanāntāḥ śuklīkṛtānyupavanāni ca mālatībhiḥ ||</p></div><div class="bv-en" data-show="en"><p>The earth is whitened by the kāśa flowers; the nights by the moon, the waters of the rivers by swans, the lakes by lotuses, the forest-regions by the saptacchada trees bent with the burden of flowers, and the grounds by the mālatīs.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चञ्चन्मनोज्ञशफरीरसनाकलापाः पर्यन्तसंस्थितसिताण्डजपङ्क्तिहाराः ।<br>नद्यो विशालपुलिनान्तनितम्बबिम्बा मन्दं प्रयान्ति समदाः प्रमदा इवाद्य ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cañcanmanojñaśapharīrasanākalāpāḥ paryantasaṃsthitasitāṇḍajapaṅktihārāḥ |<br>nadyo viśālapulināntanitambabimbā mandaṃ prayānti samadāḥ pramadā ivādya ||</p></div><div class="bv-en" data-show="en"><p>To-day rivers are moving slowly, like women under the influence of passion, with the beautiful, leaping śapharī fish for girdle-bands (with girdle-bands like the beautiful, leaping śapharī fish), with the rows of white birds stationed on the margins for garlands (with garlands like the rows, etc.), (and) with the broad, sandy regions (on the banks) for round hips (with round hips resembling the broad, sandy regions).</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्योम क्वचिद्रजतशङ्खमृणालगौरैस्त्यक्ताम्बुभिर्लघुतया शतशः प्रयातैः ।<br>संलक्ष्यते पवनवेगचलैः पयोदै राजेव चामरशतैरुपवीज्यमानः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyoma kvacidrajataśaṅkhamṛṇālagaurais tyaktāmbubhirlaghutayā śataśaḥ prayātaiḥ |<br>saṃlakṣyate pavanavegacalaiḥ payodai rājeva cāmaraśatair upavījyamānaḥ ||</p></div><div class="bv-en" data-show="en"><p>With the clouds, white like silver, conch-shells and lotus-roots, which are moving in hundreds, being set in motion by the speed of the wind as they are lightened by the pouring of water, the sky in some places appears like a king being fanned by hundreds of chowrīs.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भिन्नाञ्जनप्रचयकान्ति नभो मनोज्ञं बन्धूकपुष्परजसारुणिता च भूमिः ।<br>वप्राश्च पक्वकलमावृतभूमिभागाः प्रोत्कण्ठयन्ति न मनो भुवि कस्य यूनः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhinnāñjanapracayakānti nabho manojñaṃ bandhūkapuṣparajasāruṇitā ca bhūmiḥ |<br>vaprāśca pakvakalamāvṛtabhūmibhāgāḥ protkaṇṭhayanti na mano bhuvi kasya yūnaḥ ||</p></div><div class="bv-en" data-show="en"><p>The beautiful sky, appearing (grey-blue) like a heap of powdered collyrium, and the earth reddened by the pollen of bandhūka flowers, and the fields with the grounds covered with ripened kalama rice,—in the mind of which young man do these not create a longing, in this world?</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मन्दानिलाकुलितचारुतराग्रशाखः पुष्पोद्गमप्रचयकोमलपल्लवाग्रः ।<br>मत्तद्विरेफपरिपीतमधुप्रसेकश्चित्तं विदारयति कस्य न कोविदारः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mandānilākulitacārutarāgraśākhaḥ puṣpodgamapracayakomalapallavāgraḥ |<br>mattadvirephaparipītamadhuprasekaś cittaṃ vidārayati kasya na kovidāraḥ ||</p></div><div class="bv-en" data-show="en"><p>Its branches having their very beautiful ends waving in the gentle breeze, with innumerable flowers blooming (on it), with its delicate ends of foliage, its flow of honey being sipped by intoxicated bees,—whose heart is not broken by the kovidāra tree?</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तारागणप्रवरभूषणमुद्वहन्ती मेघावरोधपरिमुक्तशशाङ्कवक्त्रा ।<br>ज्योत्स्नादुकूलममलं रजनी दधाना वृद्धिं प्रयात्यनुदिनं प्रमदेव बाला ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tārāgaṇapravarabhūṣaṇamudvahantī meghāvarodhaparimuktaśaśāṅkavaktrā |<br>jyotsnādukūlamamalaṃ rajanī dadhānā vṛddhiṃ prayātyanudinaṃ pramadeva bālā ||</p></div><div class="bv-en" data-show="en"><p>Having the innumerable stars as fine ornaments (having fine ornaments like the innumerable stars), having the moon, free from the obscuring clouds, for the face (having a face like the moon free from the obscuring clouds), (and) moonshine for the clean (i.e. bright) cloth (clean cloth like moonshine), night becomes longer (i.e. grows) daily, like a girl under the influence of passion.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कारण्डवाननविघट्टितवीचिमालाः कादम्बसारसकुलाकुलतीरदेशाः ।<br>कुर्वन्ति हंसविरुतैः परितो जनस्य प्रीतिं सरोरुहरजोऽरुणितास्तटिन्यः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāraṇḍavānanavighaṭṭitavīcimālāḥ kādambasārasakulākulatīradeśāḥ |<br>kurvanti haṃsavirutaiḥ parito janasya prītiṃ saroruharajo 'ruṇitās taṭinyaḥ ||</p></div><div class="bv-en" data-show="en"><p>Reddened by the pollen of lotuses, rivers everywhere gladden the people, with cries of swans, with (their) lines of waves touched by the beaks of kārandavas, (and) with the regions on (their) banks full of flocks of kādamba and sārasa birds.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेत्रोत्सवो हृदयहारिमरीचिमालः प्रह्लादकः शिशिरसीकरवारिवर्षी ।<br>पत्युर्वियोगविषदग्धशरक्षतानां चन्द्रो दहत्यतितरां तनुमङ्गनानाम् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">netrotsavo hṛdayahārimarīcimālaḥ prahlādakaḥ śiśirasīkaravārivarṣī |<br>patyurviyogaviṣadagdhaśarakṣatānāṃ candro dahatyatitarāṃ tanumaṅganānām ||</p></div><div class="bv-en" data-show="en"><p>The moon, the Joy of the eyes, whose pencil of rays captivates the heart, the great Delighter, showering water whose spray is cool, excessively parches the body of women, wounded by the poison-coated arrow of the separation from their husbands.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकम्पयन्फलभरानतशालिजालान्यानर्तयंस्तरुवरान्कुसुमावनम्रान् ।<br>उत्फुल्लपङ्कजवनां नलिनीं विधुन्वन्न्यूनां मनश्चलयति प्रसभं नभस्वान् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākampayan phalabharānataśālijālān yānartayaṃs taruvarān kusumāvanamrān |<br>utphullapaṅkajavanāṃ nalinīṃ vidhunvan nyūnāṃ manaścalayati prasabhaṃ nabhasvān ||</p></div><div class="bv-en" data-show="en"><p>The breeze is forcibly unsettling the minds of young men, as it is shaking the rows of śāli corn bent with a heavy crop, is tossing fine trees hanging down with flowers, (and) is waving the lotus-plant with a number of lotuses blooming on it.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोन्मादहंसमिथुनैरुपशोभितानि स्वच्छप्रफुल्लकमलोत्पलभूषितानि ।<br>मन्दप्रभातपवनोद्गतवीचिमालान्युत्कण्ठयन्ति सहसा हृदयं सरांसि ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sonmādahaṃsamithunairupaśobhitāni svacchapraphullakamalotpalabhūṣitāni |<br>mandaprabhātapavanodgatavīcimālāny utkaṇṭhayanti sahasā hṛdayaṃ sarāṃsi ||</p></div><div class="bv-en" data-show="en"><p>The lakes all at once make the heart yearn, looking lovely with infatuated pairs of swans, (and) adorned with bright, blooming white and blue lotuses, (and) with lines of waves produced (in them) by the soft morning breezes.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नष्टं धनुर्बलभिदो जलदोदरेषु सौदामिनी स्फुरति नाद्य वियत्पताका ।<br>धुन्वन्ति पक्षपवनैर्न नभो बलाकाः पश्यन्ति नोन्नतमुखा गगनं मयूराः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">naṣṭaṃ dhanurbalabhido jaladodareṣu saudāminī sphurati nādya viyatpatākā |<br>dhunvanti pakṣapavanairna nabho balākāḥ paśyanti nonnatamukhā gaganaṃ mayūrāḥ ||</p></div><div class="bv-en" data-show="en"><p>To-day the bow of Indra is lost in the interiors of clouds; the banner in the heavens, viz. lightning, does not shine; cranes do not stir the sky with the wind of their wings; (and) peacocks do not look at the sky with uplifted necks.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नृत्यप्रयोगरहिताञ्शिखिनो विहाय हंसानुपैति मदनो मधुरप्रगीतान् ।<br>मुक्त्वा कदम्बकुटजार्जुनसर्जनीपान्सप्तच्छदानुपगता कुसुमोद्गमश्रीः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nṛtyaprayogarahitāñśikhino vihāya haṃsānupaiti madano madhurapragītān |<br>muktvā kadambakuṭajārjunasarjanīpān saptacchadānupagatā kusumodgamaśrīḥ ||</p></div><div class="bv-en" data-show="en"><p>The god of love leaves peacocks, who have abandoned the exhibition of dancing, and betakes (himself) to swans who are warbling sweetly; the beauty of the blooming of flowers leaves the kadamba, kutaja, arjuna, sarja and nīpa trees, and goes to saptacchadas.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेफालिकाकुसुमगन्धमनोहराणि स्वस्थस्थिताण्डजकुलप्रतिनादितानि ।<br>पर्यन्तसंस्थितमृगीनयनोत्पलानि प्रोत्कण्ठयन्त्युपवनानि मनांसि पुंसाम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śephālikākusumagandhamanoharāṇi svasthasthitāṇḍajakulapratināditāni |<br>paryantasaṃsthitamṛgīnayanotpalāni protkaṇṭhayantyupavanāni manāṃsi puṃsām ||</p></div><div class="bv-en" data-show="en"><p>The minds of people are caused to yearn by groves charming with the fragrance of śephālikā flowers, resonant with the cries of flocks of birds sitting in peace, (and) having the lotus-like eyes of female deer seated on the margins.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कह्लारपद्मकुमुदानि मुहुर्विधुन्वंस्तत्संगमादधिकशीतलतामुपेतः ।<br>उत्कण्ठयत्यतितरां पवनः प्रभाते पत्त्रान्तलग्नतुहिनाम्बुविधूयमानः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kahlārapadmakumudāni muhurvidhunvaṃs tatsaṃgamādadhikaśītalatāmupetaḥ |<br>utkaṇṭhayatyatitarāṃ pavanaḥ prabhāte pattrāntalagnatuhināmbuvidhūyamānaḥ ||</p></div><div class="bv-en" data-show="en"><p>Shaking frequently the kahlāras, padmas and kumudas (and) becoming cooler at their contact, the morning breeze makes one long exceedingly, wafting the watery dew (-drops) lying on the ends of leaves.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्पन्नशालिनिचयावृतभूतलानि स्वस्थस्थितप्रचुरगोकुलशोभितानि ।<br>हंसैः ससारसकुलैः प्रतिनादितानि सीमान्तराणि जनयन्ति नृणां प्रमोदम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sampannaśālinicayāvṛtabhūtalāni svasthasthitapracuragokulaśobhitāni |<br>haṃsaiḥ sasārasakulaiḥ pratināditāni sīmāntarāṇi janayanti nṛṇāṃ pramodam ||</p></div><div class="bv-en" data-show="en"><p>Men are delighted by the numerous fields, wherein the ground is covered by lines of rich rice (-crops), which are charming with many herds of cows lying undisturbed, (and) which are resonant with swans and flocks of cranes.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हंसैर्जिता सुललिता गतिरङ्गनानामम्भोरुहैर्विकसितैर्मुखचन्द्रकान्तिः ।<br>नीलोत्पलैर्मदकलानि विलोचनानि भ्रूविभ्रमाश्च रुचिरास्तनुभिस्तरंगैः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">haṃsairjitā sulalitā gatiraṅganānām ambhoruhair vikasitairmukhacandrakāntiḥ |<br>nīlotpalairmadakalāni vilocanāni bhrūvibhramāśca rucirās tanubhis taraṃgaiḥ ||</p></div><div class="bv-en" data-show="en"><p>The swans have conquered the very beautiful gait of women; the lilies in bloom have surpassed the beauty of (their) moonlike faces; the blue lotuses have put to shame (their) impassioned, lovely glances; and the small wavelets have excelled the charming movements of (their) eye-brows.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्यामा लताः कुसुमभारनतप्रवालाः स्त्रीणां हरन्ति धृतभूषणबाहुकान्तिम् ।<br>दन्तावभासविशदस्मितचन्द्रकान्तिं कङ्केलिपुष्परुचिरा नवमालती च ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śyāmā latāḥ kusumabhāranatapravālāḥ strīṇāṃ haranti dhṛtabhūṣaṇabāhukāntim |<br>dantāvabhāsaviśadasmitacandrakāntiṃ kaṅkelipuṣparucirā navamālatī ca ||</p></div><div class="bv-en" data-show="en"><p>The śyāmā creepers, whose shoots are bent with (their) flowery burden, excel the beauty of a woman’s arm decked with ornaments; and the new mālatī flower, beautiful (in company) with that of the kankeli tree, surpasses the moonlight in the form of the smiles, bright on account of the lustre of the teeth.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">केशान्नितान्तघननीलविकुञ्चिताग्रानापूरयन्ति वनिता नवमालतीभिः ।<br>कर्णेषु च प्रवरकाञ्चनकुण्डलेषु नीलोत्पलानि विविधानि निवेशयन्ति ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">keśānnitāntaghananīlavikuñcitāgrān āpūrayanti vanitā navamālatībhiḥ |<br>karṇeṣu ca pravarakāñcanakuṇḍaleṣu nīlotpalāni vividhāni niveśayanti ||</p></div><div class="bv-en" data-show="en"><p>Women fill with fresh mālatī flowers (their) hair, very thick and dark (and) with curly ends, and (they) place various (kinds of) blue lotuses in (their) ears having excellent golden ear-rings.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हारैः सचन्दनरसैः स्तनमण्डलानि श्रोणीतटं सुविपुलं रसनाकलापैः ।<br>पादाम्बुजानि कलनूपुरशेखरैश्च नार्यः प्रहृष्टमनसोऽद्य विभूषयन्ति ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hāraiḥ sacandanarasaiḥ stanamaṇḍalāni śroṇītaṭaṃ suvipulaṃ rasanākalāpaiḥ |<br>pādāmbujāni kalanūpuraśekharaiśca nāryaḥ prahṛṣṭamanaso 'dya vibhūṣayanti ||</p></div><div class="bv-en" data-show="en"><p>To-day glad-hearted ladies decorate their round breasts with pearl-necklaces and with sandal-paste, (their) broad and ample hips with girdle-bands, (and their) lotus-like feet with excellent, sweet-sounding anklets.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्फुटकुमुदचितानां राजहंसाश्रितानां मरकतमणिभासा वारिणा भूषितानाम् ।<br>श्रियमतिशयरूपां व्योम तोयाशयानां वहति विगतमेघं चन्द्रतारावकीर्णम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sphuṭakumudacitānāṃ rājahaṃsāśritānāṃ marakatamaṇibhāsā vāriṇā bhūṣitānām |<br>śriyamatiśayarūpāṃ vyoma toyāśayānāṃ vahati vigatameghaṃ candratārāvakīrṇam ||</p></div><div class="bv-en" data-show="en"><p>The sky, from which clouds have disappeared and which is strewn with the moon and stars, has the magnificent beauty of lakes, full of blooming lotuses, where the royal swans are sitting, (and) which are adorned with water having the sheen of marakata gems (emeralds).</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शरदि कुमुदसङ्गाद्वायवो वान्ति शीता विगतजलदवृन्दा दिग्विभागा मनोज्ञाः ।<br>विगतकलुषमम्भः श्यानपङ्का धरित्री विमलकिरणचन्द्रं व्योम ताराविचित्रम् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaradi kumudasaṅgādvāyavo vānti śītā vigatajaladavṛndā digvibhāgā manojñāḥ |<br>vigatakaluṣamambhaḥ śyānapaṅkā dharitrī vimalakiraṇacandraṃ vyoma tārāvicitram ||</p></div><div class="bv-en" data-show="en"><p>In the autumn the breezes blow cool, owing to the contact with lotuses; the quarters are beautiful since the masses of clouds have disappeared; the water has lost its turbidity; the earth has the mud dried up; the sky has the clear-rayed moon, and is beautiful with the stars.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">करकमलमनोज्ञाः कान्तसंसक्तहस्ता वदनविजितचन्द्राः काश्चिदन्यास्तरुण्यः ।<br>रचितकुसुमगन्धि प्रायशो यान्ति वेश्म प्रबलमदनहेतोस्त्यक्तसंगीतरागाः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karakamalamanojñāḥ kāntasaṃsaktahastā vadanavijitacandrāḥ kāścidanyāstaruṇyaḥ |<br>racitakusumagandhi prāyaśo yānti veśma prabalamadanahetostyaktasaṃgītarāgāḥ ||</p></div><div class="bv-en" data-show="en"><p>Beautiful with (their) lotus-like hands, (their) hands resting on (their) lovers, (their) faces excelling the moon, some other young ladies mostly go to the (bed-) chamber perfumed with flowers placed (there), forgetting on account of strong passion (their) love of music.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुरतरसविलासाः सत्सखीभिः समेता असमशरविनोदं सूचयन्ति प्रकामम् ।<br>अनुपममुखरागा रात्रिमध्ये विनोदं शरदि तरुणकान्ताः सूचयन्ति प्रमोदान् ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suratarasavilāsāḥ satsakhībhiḥ sametā asamaśaravinodaṃ sūcayanti prakāmam |<br>anupamamukharāgā rātrimadhye vinodaṃ śaradi taruṇakāntāḥ sūcayanti pramodān ||</p></div><div class="bv-en" data-show="en"><p>In the Śarad season young ladies, with gestures (indicative) of (their) love of sexual sports, (when) in company with (their) beloved (female) friends, fully reveal their love-pleasures: with faces incomparably flushed, (they) gladly reveal (their) pleasures in the middle of the night.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिवसकरमयूखैर्बाध्यमानं प्रभाते वरयुवतिमुखाभं पङ्कजं जृम्भतेऽद्य ।<br>कुमुदमपि गतेऽस्तं लीयते चन्द्रबिम्बे हसितमिव वधूनां प्रोषितेषु प्रियेषु ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">divasakaramayūkhair bādhyamānaṃ prabhāte varayuvatimukhābhaṃ paṅkajaṃ jṛmbhate 'dya |<br>kumudamapi gate 'staṃ līyate candrabimbe hasitamiva vadhūnāṃ proṣiteṣu priyeṣu ||</p></div><div class="bv-en" data-show="en"><p>Being opened in the morning by the rays of the sun, the pankaja lotus is to-day expanding, looking like the face of a charming woman; also, the kumuda lotus is shut when the lunar orb sets, as the smiles of women vanish when their lovers are away.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असितनयनलक्ष्मीं लक्षयित्वोत्पलेषु क्वणितकनककाञ्चीं मत्तहंसस्वनेषु ।<br>अधररुचिरशोभां बन्धुजीवे प्रियाणां पथिकजन इदानीं रोदिति भ्रान्तचित्तः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asitanayanalakṣmīṃ lakṣayitvotpaleṣu kvaṇitakanakakāñcīṃ mattahaṃsasvaneṣu |<br>adhararuciraśobhāṃ bandhujīve priyāṇāṃ pathikajana idānīṃ roditi bhrāntacittaḥ ||</p></div><div class="bv-en" data-show="en"><p>Now travellers are crying, their minds bewildered by seeing in (blue) lotuses the beauty of the dark eyes of their beloveds, (their) jingling golden girdle in the sounds of infatuated swans, (and) the bright loveliness of (their) lower lip in the bandhujīva flowers.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीणां विहाय वदनेषु शशाङ्कलक्ष्मीं काम्यं च हंसवचनं मणिनूपुरेषु ।<br>बन्धूककान्तिमधरेषु मनोहरेषु क्वापि प्रयाति सुभगा शरदागमश्रीः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīṇāṃ vihāya vadaneṣu śaśāṅkalakṣmīṃ kāmyaṃ ca haṃsavacanaṃ maṇinūpureṣu |<br>bandhūkakāntimadhareṣu manohareṣu kvāpi prayāti subhagā śaradāgamaśrīḥ ||</p></div><div class="bv-en" data-show="en"><p>The lovely beauty of the advent of autumn is departing somewhere, leaving the splendour of the moon in the faces of women and the attractive cry of the swan in (their) jewelled anklets, (and) the lustre of the bandhūka flowers in their graceful lower lips.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विकचकमलवक्त्रा फुल्लनीलोत्पलाक्षी विकसितनवकाशश्वेतवासो वसाना ।<br>कुमुदरुचिरकान्तिः कामिनीवोन्मदेयं प्रतिदिशतु शरद्वश्चेतसः प्रीतिमग्र्याम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vikacakamalavaktrā phullanīlotpalākṣī vikasitanavakāśaśvetavāso vasānā |<br>kumudarucirakāntiḥ kāminīvonmadeyaṃ pratidiśatu śaradvaścetasaḥ prītimagryām ||</p></div><div class="bv-en" data-show="en"><p>May this autumn grant your heart the highest pleasure!—the autumn which, like a lady, is full of delights (is impassioned), has the blooming lily for the face (has a face like a blooming lily), has expanded blue lotuses for the eyes (has eyes like expanded blue lotuses), wears the opened new kāśa flowers for the white garment (wears a garment white like the opened new kāśa flowers), (and) has a beauty made attractive by kumudas (has a beauty attractive like kumudas).</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काशांशुका विकचपद्ममनोज्ञवक्त्रा सोन्मादहंसरवनूपुरनादरम्या ।<br>आपक्वशालिरुचिरानतगात्रयष्टिः प्राप्ता शरन्नववधूरिव रूपरम्या ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāśāṃśukā vikacapadmamanojñavaktrā sonmādahaṃsaravanūpuranādaramyā |<br>āpakvaśālirucirānatagātrayaṣṭiḥ prāptā śarannavavadhūr iva rūparamyā ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2.html">← 2</a><a class="next" rel="next" href="4.html">4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-RtusaMhAra.xml">GRETIL</a>; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-ritusamhara">About this text</a>.</p>
-<p class="lic">English by M. R. Kale, from <a href="https://archive.org/details/gss.102.ritusamharaofkal0000mrka">The Ṛitusaṁhāra of Kālidāsa (Bombay: Vaman Yashwant, 1916)</a>; in the public domain. <a href="../../attributions.html#text-ritusamhara">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Autumn comes, beautiful in appearance like a new(ly wedded) bride, having the kāśa flowers as raiment (having raiment white like the kāśa flower) (and) the fullblown lotus as the lovely face (a lovely face like a full-blown lotus), charming with the cries of infatuated swans serving as the tinkling of anklets (charming with the tinkling of anklets resembling the cries of infatuated swans) (and) having the ripening rice as the lovely, stooping, slender body (having a lovely, stooping, slender body like the ripening rice).</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काशैर्मही शिशिरदीधितिना रजन्यो हंसैर्जलानि सरितां कुमुदैः सरांसि ।<br>सप्तच्छदैः कुसुमभारनतैर्वनान्ताः शुक्लीकृतान्युपवनानि च मालतीभिः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāśair mahī śiśiradīdhitinā rajanyo haṃsair jalāni saritāṃ kumudaiḥ sarāṃsi |<br>saptacchadaiḥ kusumabhāranatair vanāntāḥ śuklīkṛtāny upavanāni ca mālatībhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The earth is whitened by the kāśa flowers; the nights by the moon, the waters of the rivers by swans, the lakes by lotuses, the forest-regions by the saptacchada trees bent with the burden of flowers, and the grounds by the mālatīs.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चञ्चन्मनोज्ञशफरीरसनाकलापाः पर्यन्तसंस्थितसिताण्डजपङ्क्तिहाराः ।<br>नद्यो विशालपुलिनान्तनितम्बबिम्बा मन्दं प्रयान्ति समदाः प्रमदा इवाद्य ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cañcanmanojñaśapharīrasanākalāpāḥ paryantasaṃsthitasitāṇḍajapaṅktihārāḥ |<br>nadyo viśālapulināntanitambabimbā mandaṃ prayānti samadāḥ pramadā ivādya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To-day rivers are moving slowly, like women under the influence of passion, with the beautiful, leaping śapharī fish for girdle-bands (with girdle-bands like the beautiful, leaping śapharī fish), with the rows of white birds stationed on the margins for garlands (with garlands like the rows, etc.), (and) with the broad, sandy regions (on the banks) for round hips (with round hips resembling the broad, sandy regions).</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्योम क्वचिद्रजतशङ्खमृणालगौरैस्त्यक्ताम्बुभिर्लघुतया शतशः प्रयातैः ।<br>संलक्ष्यते पवनवेगचलैः पयोदै राजेव चामरशतैरुपवीज्यमानः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyoma kvacid rajataśaṅkhamṛṇālagaurais tyaktāmbubhir laghutayā śataśaḥ prayātaiḥ |<br>saṃlakṣyate pavanavegacalaiḥ payodai rājeva cāmaraśatair upavījyamānaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With the clouds, white like silver, conch-shells and lotus-roots, which are moving in hundreds, being set in motion by the speed of the wind as they are lightened by the pouring of water, the sky in some places appears like a king being fanned by hundreds of chowrīs.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भिन्नाञ्जनप्रचयकान्ति नभो मनोज्ञं बन्धूकपुष्परजसारुणिता च भूमिः ।<br>वप्राश्च पक्वकलमावृतभूमिभागाः प्रोत्कण्ठयन्ति न मनो भुवि कस्य यूनः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhinnāñjanapracayakānti nabho manojñaṃ bandhūkapuṣparajasāruṇitā ca bhūmiḥ |<br>vaprāś ca pakvakalamāvṛtabhūmibhāgāḥ protkaṇṭhayanti na mano bhuvi kasya yūnaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The beautiful sky, appearing (grey-blue) like a heap of powdered collyrium, and the earth reddened by the pollen of bandhūka flowers, and the fields with the grounds covered with ripened kalama rice,—in the mind of which young man do these not create a longing, in this world?</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मन्दानिलाकुलितचारुतराग्रशाखः पुष्पोद्गमप्रचयकोमलपल्लवाग्रः ।<br>मत्तद्विरेफपरिपीतमधुप्रसेकश्चित्तं विदारयति कस्य न कोविदारः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mandānilākulitacārutarāgraśākhaḥ puṣpodgamapracayakomalapallavāgraḥ |<br>mattadvirephaparipītamadhuprasekaś cittaṃ vidārayati kasya na kovidāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Its branches having their very beautiful ends waving in the gentle breeze, with innumerable flowers blooming (on it), with its delicate ends of foliage, its flow of honey being sipped by intoxicated bees,—whose heart is not broken by the kovidāra tree?</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तारागणप्रवरभूषणमुद्वहन्ती मेघावरोधपरिमुक्तशशाङ्कवक्त्रा ।<br>ज्योत्स्नादुकूलममलं रजनी दधाना वृद्धिं प्रयात्यनुदिनं प्रमदेव बाला ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tārāgaṇapravarabhūṣaṇam udvahantī meghāvarodhaparimuktaśaśāṅkavaktrā |<br>jyotsnādukūlam amalaṃ rajanī dadhānā vṛddhiṃ prayāty anudinaṃ pramadeva bālā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having the innumerable stars as fine ornaments (having fine ornaments like the innumerable stars), having the moon, free from the obscuring clouds, for the face (having a face like the moon free from the obscuring clouds), (and) moonshine for the clean (i.e. bright) cloth (clean cloth like moonshine), night becomes longer (i.e. grows) daily, like a girl under the influence of passion.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कारण्डवाननविघट्टितवीचिमालाः कादम्बसारसकुलाकुलतीरदेशाः ।<br>कुर्वन्ति हंसविरुतैः परितो जनस्य प्रीतिं सरोरुहरजोऽरुणितास्तटिन्यः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāraṇḍavānanavighaṭṭitavīcimālāḥ kādambasārasakulākulatīradeśāḥ |<br>kurvanti haṃsavirutaiḥ parito janasya prītiṃ saroruharajo ’ruṇitās taṭinyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Reddened by the pollen of lotuses, rivers everywhere gladden the people, with cries of swans, with (their) lines of waves touched by the beaks of kāraṇḍavas, (and) with the regions on (their) banks full of flocks of kādamba and sārasa birds.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेत्रोत्सवो हृदयहारिमरीचिमालः प्रह्लादकः शिशिरसीकरवारिवर्षी ।<br>पत्युर्वियोगविषदग्धशरक्षतानां चन्द्रो दहत्यतितरां तनुमङ्गनानाम् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">netrotsavo hṛdayahārimarīcimālaḥ prahlādakaḥ śiśirasīkaravārivarṣī |<br>patyur viyogaviṣadagdhaśarakṣatānāṃ candro dahaty atitarāṃ tanum aṅganānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The moon, the Joy of the eyes, whose pencil of rays captivates the heart, the great Delighter, showering water whose spray is cool, excessively parches the body of women, wounded by the poison-coated arrow of the separation from their husbands.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकम्पयन्फलभरानतशालिजालान्यानर्तयंस्तरुवरान्कुसुमावनम्रान् ।<br>उत्फुल्लपङ्कजवनां नलिनीं विधुन्वन्यूनां मनश्चलयति प्रसभं नभस्वान् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākampayan phalabharānataśālijālāny ānartayaṃs taruvarān kusumāvanamrān |<br>utphullapaṅkajavanāṃ nalinīṃ vidhunvan yūnāṃ manaś calayati prasabhaṃ nabhasvān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The breeze is forcibly unsettling the minds of young men, as it is shaking the rows of śāli corn bent with a heavy crop, is tossing fine trees hanging down with flowers, (and) is waving the lotus-plant with a number of lotuses blooming on it.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोन्मादहंसमिथुनैरुपशोभितानि स्वच्छप्रफुल्लकमलोत्पलभूषितानि ।<br>मन्दप्रभातपवनोद्गतवीचिमालान्युत्कण्ठयन्ति सहसा हृदयं सरांसि ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sonmādahaṃsamithunair upaśobhitāni svacchapraphullakamalotpalabhūṣitāni |<br>mandaprabhātapavanodgatavīcimālāny utkaṇṭhayanti sahasā hṛdayaṃ sarāṃsi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The lakes all at once make the heart yearn, looking lovely with infatuated pairs of swans, (and) adorned with bright, blooming white and blue lotuses, (and) with lines of waves produced (in them) by the soft morning breezes.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नष्टं धनुर्बलभिदो जलदोदरेषु सौदामिनी स्फुरति नाद्य वियत्पताका ।<br>धुन्वन्ति पक्षपवनैर्न नभो बलाकाः पश्यन्ति नोन्नतमुखा गगनं मयूराः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">naṣṭaṃ dhanur balabhido jaladodareṣu saudāminī sphurati nādya viyatpatākā |<br>dhunvanti pakṣapavanair na nabho balākāḥ paśyanti nonnatamukhā gaganaṃ mayūrāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To-day the bow of Indra is lost in the interiors of clouds; the banner in the heavens, viz. lightning, does not shine; cranes do not stir the sky with the wind of their wings; (and) peacocks do not look at the sky with uplifted necks.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नृत्यप्रयोगरहिताञ्शिखिनो विहाय हंसानुपैति मदनो मधुरप्रगीतान् ।<br>मुक्त्वा कदम्बकुटजार्जुनसर्जनीपान्सप्तच्छदानुपगता कुसुमोद्गमश्रीः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nṛtyaprayogarahitāñ śikhino vihāya haṃsān upaiti madano madhurapragītān |<br>muktvā kadambakuṭajārjunasarjanīpān saptacchadān upagatā kusumodgamaśrīḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The god of love leaves peacocks, who have abandoned the exhibition of dancing, and betakes (himself) to swans who are warbling sweetly; the beauty of the blooming of flowers leaves the kadamba, kuṭaja, arjuna, sarja and nīpa trees, and goes to saptacchadas.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेफालिकाकुसुमगन्धमनोहराणि स्वस्थस्थिताण्डजकुलप्रतिनादितानि ।<br>पर्यन्तसंस्थितमृगीनयनोत्पलानि प्रोत्कण्ठयन्त्युपवनानि मनांसि पुंसाम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śephālikākusumagandhamanoharāṇi svasthasthitāṇḍajakulapratināditāni |<br>paryantasaṃsthitamṛgīnayanotpalāni protkaṇṭhayanty upavanāni manāṃsi puṃsām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The minds of people are caused to yearn by groves charming with the fragrance of śephālikā flowers, resonant with the cries of flocks of birds sitting in peace, (and) having the lotus-like eyes of female deer seated on the margins.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कह्लारपद्मकुमुदानि मुहुर्विधुन्वंस्तत्संगमादधिकशीतलतामुपेतः ।<br>उत्कण्ठयत्यतितरां पवनः प्रभाते पत्त्रान्तलग्नतुहिनाम्बुविधूयमानः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kahlārapadmakumudāni muhur vidhunvaṃs tatsaṃgamād adhikaśītalatām upetaḥ |<br>utkaṇṭhayaty atitarāṃ pavanaḥ prabhāte pattrāntalagnatuhināmbuvidhūyamānaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Shaking frequently the kahlāras, padmas and kumudas (and) becoming cooler at their contact, the morning breeze makes one long exceedingly, wafting the watery dew (-drops) lying on the ends of leaves.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्पन्नशालिनिचयावृतभूतलानि स्वस्थस्थितप्रचुरगोकुलशोभितानि ।<br>हंसैः ससारसकुलैः प्रतिनादितानि सीमान्तराणि जनयन्ति नृणां प्रमोदम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sampannaśālinicayāvṛtabhūtalāni svasthasthitapracuragokulaśobhitāni |<br>haṃsaiḥ sasārasakulaiḥ pratināditāni sīmāntarāṇi janayanti nṛṇāṃ pramodam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Men are delighted by the numerous fields, wherein the ground is covered by lines of rich rice (-crops), which are charming with many herds of cows lying undisturbed, (and) which are resonant with swans and flocks of cranes.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हंसैर्जिता सुललिता गतिरङ्गनानामम्भोरुहैर्विकसितैर्मुखचन्द्रकान्तिः ।<br>नीलोत्पलैर्मदकलानि विलोचनानि भ्रूविभ्रमाश्च रुचिरास्तनुभिस्तरंगैः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">haṃsair jitā sulalitā gatir aṅganānām ambhoruhair vikasitair mukhacandrakāntiḥ |<br>nīlotpalair madakalāni vilocanāni bhrūvibhramāś ca rucirās tanubhis taraṃgaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The swans have conquered the very beautiful gait of women; the lilies in bloom have surpassed the beauty of (their) moonlike faces; the blue lotuses have put to shame (their) impassioned, lovely glances; and the small wavelets have excelled the charming movements of (their) eye-brows.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्यामा लताः कुसुमभारनतप्रवालाः स्त्रीणां हरन्ति धृतभूषणबाहुकान्तिम् ।<br>दन्तावभासविशदस्मितचन्द्रकान्तिं कङ्केलिपुष्परुचिरा नवमालती च ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śyāmā latāḥ kusumabhāranatapravālāḥ strīṇāṃ haranti dhṛtabhūṣaṇabāhukāntim |<br>dantāvabhāsaviśadasmitacandrakāntiṃ kaṅkelipuṣparucirā navamālatī ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The śyāmā creepers, whose shoots are bent with (their) flowery burden, excel the beauty of a woman’s arm decked with ornaments; and the new mālatī flower, beautiful (in company) with that of the kaṅkeli tree, surpasses the moonlight in the form of the smiles, bright on account of the lustre of the teeth.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">केशान्नितान्तघननीलविकुञ्चिताग्रानापूरयन्ति वनिता नवमालतीभिः ।<br>कर्णेषु च प्रवरकाञ्चनकुण्डलेषु नीलोत्पलानि विविधानि निवेशयन्ति ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">keśān nitāntaghananīlavikuñcitāgrān āpūrayanti vanitā navamālatībhiḥ |<br>karṇeṣu ca pravarakāñcanakuṇḍaleṣu nīlotpalāni vividhāni niveśayanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Women fill with fresh mālatī flowers (their) hair, very thick and dark (and) with curly ends, and (they) place various (kinds of) blue lotuses in (their) ears having excellent golden ear-rings.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हारैः सचन्दनरसैः स्तनमण्डलानि श्रोणीतटं सुविपुलं रसनाकलापैः ।<br>पादाम्बुजानि कलनूपुरशेखरैश्च नार्यः प्रहृष्टमनसोऽद्य विभूषयन्ति ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hāraiḥ sacandanarasaiḥ stanamaṇḍalāni śroṇītaṭaṃ suvipulaṃ rasanākalāpaiḥ |<br>pādāmbujāni kalanūpuraśekharaiś ca nāryaḥ prahṛṣṭamanaso ’dya vibhūṣayanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To-day glad-hearted ladies decorate their round breasts with pearl-necklaces and with sandal-paste, (their) broad and ample hips with girdle-bands, (and their) lotus-like feet with excellent, sweet-sounding anklets.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्फुटकुमुदचितानां राजहंसाश्रितानां मरकतमणिभासा वारिणा भूषितानाम् ।<br>श्रियमतिशयरूपां व्योम तोयाशयानां वहति विगतमेघं चन्द्रतारावकीर्णम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sphuṭakumudacitānāṃ rājahaṃsāśritānāṃ marakatamaṇibhāsā vāriṇā bhūṣitānām |<br>śriyam atiśayarūpāṃ vyoma toyāśayānāṃ vahati vigatameghaṃ candratārāvakīrṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sky, from which clouds have disappeared and which is strewn with the moon and stars, has the magnificent beauty of lakes, full of blooming lotuses, where the royal swans are sitting, (and) which are adorned with water having the sheen of marakata gems (emeralds).</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शरदि कुमुदसङ्गाद्वायवो वान्ति शीता विगतजलदवृन्दा दिग्विभागा मनोज्ञाः ।<br>विगतकलुषमम्भः श्यानपङ्का धरित्री विमलकिरणचन्द्रं व्योम ताराविचित्रम् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaradi kumudasaṅgād vāyavo vānti śītā vigatajaladavṛndā digvibhāgā manojñāḥ |<br>vigatakaluṣam ambhaḥ śyānapaṅkā dharitrī vimalakiraṇacandraṃ vyoma tārāvicitram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the autumn the breezes blow cool, owing to the contact with lotuses; the quarters are beautiful since the masses of clouds have disappeared; the water has lost its turbidity; the earth has the mud dried up; the sky has the clear-rayed moon, and is beautiful with the stars.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">करकमलमनोज्ञाः कान्तसंसक्तहस्ता वदनविजितचन्द्राः काश्चिदन्यास्तरुण्यः ।<br>रचितकुसुमगन्धि प्रायशो यान्ति वेश्म प्रबलमदनहेतोस्त्यक्तसंगीतरागाः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karakamalamanojñāḥ kāntasaṃsaktahastā vadanavijitacandrāḥ kāścid anyās taruṇyaḥ |<br>racitakusumagandhi prāyaśo yānti veśma prabalamadanahetos tyaktasaṃgītarāgāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Beautiful with (their) lotus-like hands, (their) hands resting on (their) lovers, (their) faces excelling the moon, some other young ladies mostly go to the (bed-) chamber perfumed with flowers placed (there), forgetting on account of strong passion (their) love of music.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुरतरसविलासाः सत्सखीभिः समेता असमशरविनोदं सूचयन्ति प्रकामम् ।<br>अनुपममुखरागा रात्रिमध्ये विनोदं शरदि तरुणकान्ताः सूचयन्ति प्रमोदान् ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suratarasavilāsāḥ satsakhībhiḥ sametā asamaśaravinodaṃ sūcayanti prakāmam |<br>anupamamukharāgā rātrimadhye vinodaṃ śaradi taruṇakāntāḥ sūcayanti pramodān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the Śarad season young ladies, with gestures (indicative) of (their) love of sexual sports, (when) in company with (their) beloved (female) friends, fully reveal their love-pleasures: with faces incomparably flushed, (they) gladly reveal (their) pleasures in the middle of the night.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिवसकरमयूखैर्बाध्यमानं प्रभाते वरयुवतिमुखाभं पङ्कजं जृम्भतेऽद्य ।<br>कुमुदमपि गतेऽस्तं लीयते चन्द्रबिम्बे हसितमिव वधूनां प्रोषितेषु प्रियेषु ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">divasakaramayūkhair bādhyamānaṃ prabhāte varayuvatimukhābhaṃ paṅkajaṃ jṛmbhate ’dya |<br>kumudam api gate ’staṃ līyate candrabimbe hasitam iva vadhūnāṃ proṣiteṣu priyeṣu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Being opened in the morning by the rays of the sun, the paṅkaja lotus is to-day expanding, looking like the face of a charming woman; also, the kumuda lotus is shut when the lunar orb sets, as the smiles of women vanish when their lovers are away.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असितनयनलक्ष्मीं लक्षयित्वोत्पलेषु क्वणितकनककाञ्चीं मत्तहंसस्वनेषु ।<br>अधररुचिरशोभां बन्धुजीवे प्रियाणां पथिकजन इदानीं रोदिति भ्रान्तचित्तः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asitanayanalakṣmīṃ lakṣayitvotpaleṣu kvaṇitakanakakāñcīṃ mattahaṃsasvaneṣu |<br>adhararuciraśobhāṃ bandhujīve priyāṇāṃ pathikajana idānīṃ roditi bhrāntacittaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now travellers are crying, their minds bewildered by seeing in (blue) lotuses the beauty of the dark eyes of their beloveds, (their) jingling golden girdle in the sounds of infatuated swans, (and) the bright loveliness of (their) lower lip in the bandhujīva flowers.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीणां विहाय वदनेषु शशाङ्कलक्ष्मीं काम्यं च हंसवचनं मणिनूपुरेषु ।<br>बन्धूककान्तिमधरेषु मनोहरेषु क्वापि प्रयाति सुभगा शरदागमश्रीः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīṇāṃ vihāya vadaneṣu śaśāṅkalakṣmīṃ kāmyaṃ ca haṃsavacanaṃ maṇinūpureṣu |<br>bandhūkakāntim adhareṣu manohareṣu kvāpi prayāti subhagā śaradāgamaśrīḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The lovely beauty of the advent of autumn is departing somewhere, leaving the splendour of the moon in the faces of women and the attractive cry of the swan in (their) jewelled anklets, (and) the lustre of the bandhūka flowers in their graceful lower lips.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विकचकमलवक्त्रा फुल्लनीलोत्पलाक्षी विकसितनवकाशश्वेतवासो वसाना ।<br>कुमुदरुचिरकान्तिः कामिनीवोन्मदेयं प्रतिदिशतु शरद्वश्चेतसः प्रीतिमग्र्याम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vikacakamalavaktrā phullanīlotpalākṣī vikasitanavakāśaśvetavāso vasānā |<br>kumudarucirakāntiḥ kāminīvonmadeyaṃ pratidiśatu śarad vaś cetasaḥ prītim agryām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>May this autumn grant your heart the highest pleasure!—the autumn which, like a lady, is full of delights (is impassioned), has the blooming lily for the face (has a face like a blooming lily), has expanded blue lotuses for the eyes (has eyes like expanded blue lotuses), wears the opened new kāśa flowers for the white garment (wears a garment white like the opened new kāśa flowers), (and) has a beauty made attractive by kumudas (has a beauty attractive like kumudas).</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2.html"><span>Before</span> The rains arrive like a king</a>
+<a rel="next" href="4.html"><span>After</span> Early winter, when rice ripens and snow falls</a>
+</nav>
 </article>
 </main>
 </body>

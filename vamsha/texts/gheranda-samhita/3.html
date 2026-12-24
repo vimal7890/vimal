@@ -1,164 +1,867 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#46502b">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gheraṇḍa Saṃhitā 3 · Indic Library</title>
+<title>Gheraṇḍa Saṃhitā 3: Twenty-five mudrās and what they do · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Gheraṇḍa Saṃhitā, Upadeśa 3: 100 verses in Sanskrit and transliteration, with an English translation. It begins: mahāmudrā nabhomudrā uḍḍīyānaṃ jalaṃdharam.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Gheraṇḍa Saṃhitā, chapter 3: Twenty-five mudrās and what they do. 100 verses in Sanskrit and transliteration, with an English translation. “Gheraṇḍa said: There are twenty-five mudrās, the practice of which gives success to the Yogīs. They are: (1)…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/gheranda-samhita/3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gheraṇḍa Saṃhitā 3 · Indic Library">
-<meta property="og:description" content="Gheraṇḍa Saṃhitā, Upadeśa 3: 100 verses in Sanskrit and transliteration, with an English translation. It begins: mahāmudrā nabhomudrā uḍḍīyānaṃ jalaṃdharam.">
+<meta property="og:title" content="Gheraṇḍa Saṃhitā 3: Twenty-five mudrās and what they do · Indic Library">
+<meta property="og:description" content="Gheraṇḍa Saṃhitā, chapter 3: Twenty-five mudrās and what they do. 100 verses in Sanskrit and transliteration, with an English translation. “Gheraṇḍa said: There are twenty-five mudrās, the practice of which gives success to the Yogīs. They are: (1)…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/gheranda-samhita/3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2.html">
+<link rel="next" href="4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Gheraṇḍa Saṃhitā</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Gheraṇḍa Saṃhitā</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Gheraṇḍa Saṃhitā <span class="ref">3</span> <span class="ref-sa" lang="sa">३</span></h1>
-<p class="ch-sub">Upadeśa 3: 100 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Gheraṇḍa Saṃhitā" data-sa="घेरण्डसंहिता" data-ref="3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">उपदेशः ३</p>
+<p class="over">Chapter 3</p>
+<h1>Twenty-five mudrās and what they do</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-gheranda-samhita">Peter Thomi’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-gheranda-samhita">Śrīś Chandra Vasu, 1914–15</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महामुद्रा नभोमुद्रा उड्डीयानं जलंधरम् ।<br>मूलबन्धं महाबन्धं महावेधश्च खेचरी ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahāmudrā nabhomudrā uḍḍīyānaṃ jalaṃdharam |<br>mūlabandhaṃ mahābandhaṃ mahāvedhaś ca khecarī ||</p></div><div class="bv-en" data-show="en"><p>There are twenty-five mudrās, the practice of which gives success to the Yogis. They are:—(1) Mahā-mudrā, (2) Nabho-mudrā, (3) Uḍḍīyāna, (4) Jālaṃdhara, (5) Mūlabandha, (6) Mahābandha, (7) Mahāvedha, (8) Khecarī,</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विपरीतकरणी योनिर्वज्रोली शक्तिचालनी ।<br>तडागी माण्डुकी मुद्रा शांभवी पञ्चधारणा ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viparītakaraṇī yonir vajrolī śakticālanī |<br>taḍāgī māṇḍukī mudrā śāṃbhavī pañcadhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>(9) Viparītakarī, (10) Yoni, (11) Vajroṇi, (12) Śakticālanī, (13) Taḍāgī, (14) Māṇḍavī, (15) Śāmbhavī, (16) Pañcadhāraṇā (five dhāraṇās),</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्विनी पाशिनी काकी मातङ्गी च भुजंगिनी ।<br>पञ्चविंशतिमुद्राश्च सिद्धिदा इह योगिनाम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśvinī pāśinī kākī mātaṅgī ca bhujaṃginī |<br>pañcaviṃśatimudrāś ca siddhidā iha yoginām ||</p></div><div class="bv-en" data-show="en"><p>(21) Aśvinī, (22) Pāśinī, (23) Kākī, (24) Mātaṅgī and (25) Bhujaṃginī.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुद्राणां पटलं देवि कथितं तव संनिधौ ।<br>येन विज्ञातमात्रेण सर्वसिद्धिः प्रजायते ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mudrāṇāṃ paṭalaṃ devi kathitaṃ tava saṃnidhau |<br>yena vijñātamātreṇa sarvasiddhiḥ prajāyate ||</p></div><div class="bv-en" data-show="en"><p>Maheśvara, when addressing his consort, has recited the advantages of Mudrās in these words: “O Devī! I have told you all the Mudrās; their knowledge leads to adeptship.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोपनीयं प्रयत्नेन न देयं यस्य कस्यचित् ।<br>प्रीतिदं योगिनां चैव दुर्लभं मरुतामपि ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gopanīyaṃ prayatnena na deyaṃ yasya kasyacit |<br>prītidaṃ yogināṃ caiva durlabhaṃ marutām api ||</p></div><div class="bv-en" data-show="en"><p>It should be kept secret with great care, and should not be taught indiscriminately to every one. This gives happiness to the Yogis, and is not to be easily attained by the maruts (gods of air) even.”</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पायुमूलं वामगुल्फे संपीड्य दृढयत्नतः ।<br>याम्यपादं प्रसार्याथ कराभ्यां धृतपदाङ्गुलिः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāyumūlaṃ vāmagulphe saṃpīḍya dṛḍhayatnataḥ |<br>yāmyapādaṃ prasāryātha karābhyāṃ dhṛtapadāṅguliḥ ||</p></div><div class="bv-en" data-show="en"><p>Pressing carefully the anus by the left heel, stretch the right leg, and take hold of the great toe by the hand;</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कण्ठसंकोचनं कृत्वा भ्रुवोर्मध्ये निरीक्षयेत् ।<br>पूरकैर्वायुं संपूर्य महामुद्रा निगद्यते ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhasaṃkocanaṃ kṛtvā bhruvor madhye nirīkṣayet |<br>pūrakair vāyuṃ saṃpūrya mahāmudrā nigadyate ||</p></div><div class="bv-en" data-show="en"><p>contract the throat (not expelling the breath), and fix the gaze between the eye-brows. This is called Mahā-mudrā by the wise.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वलितं पलितं चैव जरां मृत्युं निवारयेत् ।<br>क्षयकासं गुदावर्तं प्लीहाजीर्णं ज्वरं तथा ।<br>नाशयेत्सर्वरोगांश्च महामुद्राभिसेवनात् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">valitaṃ palitaṃ caiva jarāṃ mṛtyuṃ nivārayet |<br>kṣayakāsaṃ gudāvartaṃ plīhājīrṇaṃ jvaraṃ tathā |<br>nāśayet sarvarogāṃś ca mahāmudrābhisevanāt ||</p></div><div class="bv-en" data-show="en"><p>The practice of Mahā-mudrā cures consumption, the obstruction of the bowels, the enlargement of the spleen, indigestion and fever—in fact it cures all diseases.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्र यत्र स्थितो योगी सर्वकार्येषु सर्वदा ।<br>ऊर्ध्वजिह्वः स्थिरो भूत्वा धारयेत्पवनं सदा ।<br>नभोमुद्रा भवेदेषा योगिनां रोगनाशिनी ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yatra yatra sthito yogī sarvakāryeṣu sarvadā |<br>ūrdhvajihvaḥ sthiro bhūtvā dhārayet pavanaṃ sadā |<br>nabhomudrā bhaved eṣā yogināṃ roganāśinī ||</p></div><div class="bv-en" data-show="en"><p>In whatever business a Yogi may be engaged, wherever he may be, let him always keep his tongue turned upwards (towards the soft palate), and restrain the breath. This is called Nabho-Mudrā; it destroys all the diseases of the Yogi.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उदरे पश्चिमं तानं नाभेरूर्ध्वं तु कारयेत् ।<br>उड्डीनं कुरुते यस्मादविश्रान्तं महाखगः ।<br>उड्डीयानं त्वसौ बन्धो मृत्युमातंगकेसरी ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">udare paścimaṃ tānaṃ nābher ūrdhvaṃ tu kārayet |<br>uḍḍīnaṃ kurute yasmād aviśrāntaṃ mahākhagaḥ |<br>uḍḍīyānaṃ tv asau bandho mṛtyumātaṃgakesarī ||</p></div><div class="bv-en" data-show="en"><p>Contract the bowels equably above and below the navel towards the back, so that the abdominal viscera may touch the back. He who practises this Uḍḍīyāna (Flying up), without ceasing, conquers death. The Great Bird (Breath), by this process, is instantly forced up into the Suṣumṇā, and flies (moves) constantly therein only.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समग्राद्बन्धनाद्ध्येतदुड्डीयानं विशिष्यते ।<br>उड्डीयाने समभ्यस्ते मुक्तिः स्वाभाविकी भवेत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samagrād bandhanād dhy etad uḍḍīyānaṃ viśiṣyate |<br>uḍḍīyāne samabhyaste muktiḥ svābhāvikī bhavet ||</p></div><div class="bv-en" data-show="en"><p>Of all Bandhanas, this is the best. The complete practice of this makes emancipation easy.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कण्ठसंकोचनं कृत्वा चिबुकं हृदये न्यसेत् ।<br>जालंधरे कृते बन्धे षोडशाधारबन्धनम् ।<br>जालंधरमहामुद्रा मृत्योश्च क्षयकारिणी ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhasaṃkocanaṃ kṛtvā cibukaṃ hṛdaye nyaset |<br>jālaṃdhare kṛte bandhe ṣoḍaśādhārabandhanam |<br>jālaṃdharamahāmudrā mṛtyoś ca kṣayakāriṇī ||</p></div><div class="bv-en" data-show="en"><p>Contracting the throat, place the chin on the chest. This is called Jālaṃdhara. By this Bandha the sixteen Ādhāras are closed. This and the Mahā-mudrā destroy death.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सिद्धं जालंधरं बन्धं योगिनां सिद्धिदायकम् ।<br>षण्मासमभ्यसेद्यो हि स सिद्धो नात्र संशयः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">siddhaṃ jālaṃdharaṃ bandhaṃ yogināṃ siddhidāyakam |<br>ṣaṇmāsam abhyased yo hi sa siddho nātra saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The Jālaṃdhara is a success-giving and well-tried Bandha; he who practises it for six months, becomes an adept without doubt.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पार्ष्णिना वामपादस्य योनिमाकुञ्चयेत्ततः ।<br>नाभिग्रन्थिं मेरुदण्डे संपीड्य यत्नतः सुधीः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pārṣṇinā vāmapādasya yonim ākuñcayet tataḥ |<br>nābhigranthiṃ merudaṇḍe saṃpīḍya yatnataḥ sudhīḥ ||</p></div><div class="bv-en" data-show="en"><p>Press with the heel of the left foot the region between the anus and the scrotum, and contract the rectum; carefully press the intestines near the navel on the spine;</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मेढ्रं दक्षिणगुल्फेन दृढबन्धं समाचरेत् ।<br>नाभेरूर्ध्वमधश्चापि तानं कुर्यात्प्रयत्नतः ।<br>जराविनाशिनी मुद्रा मूलबन्धो निगद्यते ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">meḍhraṃ dakṣiṇagulphena dṛḍhabandhaṃ samācaret |<br>nābher ūrdhvam adhaś cāpi tānaṃ kuryāt prayatnataḥ |<br>jarāvināśinī mudrā mūlabandho nigadyate ||</p></div><div class="bv-en" data-show="en"><p>and put the right heel on the organ of generation or pubes. This is called Mūlabandha, destroyer of decay.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संसारसागरं तर्तुमभिलषति यः पुमान् ।<br>विरले सुगुप्तो भूत्वा मुद्रामेतां समभ्यसेत् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃsārasāgaraṃ tartum abhilaṣati yaḥ pumān |<br>virale sugupto bhūtvā mudrām etāṃ samabhyaset ||</p></div><div class="bv-en" data-show="en"><p>The person who desires to cross the ocean of Existence, let him go to a retired place, and practise in secrecy this Mudrā.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभ्यासाद्बन्धनस्यास्य मरुत्सिद्धिर्भवेद्ध्रुवम् ।<br>साधयेद्यत्नतस्तर्हि मौनी तु विजितालसः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhyāsād bandhanasyāsya marutsiddhir bhaved dhruvam |<br>sādhayed yatnatas tarhi maunī tu vijitālasaḥ ||</p></div><div class="bv-en" data-show="en"><p>By the practice of it, the Vāyu (Prāṇa) is controlled undoubtedly; let one silently practise this, without laziness and with care.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वामपादस्य गुल्फेन पायुमूलं निरोधयेत् ।<br>दक्षपादेन तद्गुल्फं संपीड्य यत्नतः सुधीः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vāmapādasya gulphena pāyumūlaṃ nirodhayet |<br>dakṣapādena tad gulphaṃ saṃpīḍya yatnataḥ sudhīḥ ||</p></div><div class="bv-en" data-show="en"><p>Close the anal orifice by the heel of the left foot, press that heel with the right foot carefully,</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शनैः शनैश्चालयेत्पार्ष्णिं योनिमाकुञ्चयेच्छनैः ।<br>जालंधरे धारयेत्प्राणं महाबन्धो निगद्यते ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śanaiḥ śanaiś cālayet pārṣṇiṃ yonim ākuñcayec chanaiḥ |<br>jālaṃdhare dhārayet prāṇaṃ mahābandho nigadyate ||</p></div><div class="bv-en" data-show="en"><p>move slowly and slowly the muscles of the rectum, and slowly contract the muscles of the yoni or perineum (space between anus and organ): restrain the breath by Jālaṃdhara. This is called Mahābandha.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महाबन्धः परो बन्धो जरामरणनाशनः ।<br>प्रसादादस्य बन्धस्य साधयेत्सर्ववाञ्छितम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahābandhaḥ paro bandho jarāmaraṇanāśanaḥ |<br>prasādād asya bandhasya sādhayet sarvavāñchitam ||</p></div><div class="bv-en" data-show="en"><p>The Mahābandha is the Greatest Bandha; it destroys decay and death: by virtue of this Bandha a man accomplishes all his desires.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रूपयौवनलावण्यं नारीणां पुरुषं विना ।<br>मूलबन्धमहाबन्धौ महावेधं विना तथा ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rūpayauvanalāvaṇyaṃ nārīṇāṃ puruṣaṃ vinā |<br>mūlabandhamahābandhau mahāvedhaṃ vinā tathā ||</p></div><div class="bv-en" data-show="en"><p>As the beauty, youth and charms of women are in vain without men, so are Mūlabandha and Mahābandha without Mahāvedha.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महाबन्धं समासाद्य उड्डानकुम्भकं चरेत् ।<br>महावेधः समाख्यातो योगिनां सिद्धिदायकः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahābandhaṃ samāsādya uḍḍānakumbhakaṃ caret |<br>mahāvedhaḥ samākhyāto yogināṃ siddhidāyakaḥ ||</p></div><div class="bv-en" data-show="en"><p>Sit first in Mahābandha posture, then restrain breath by Uḍḍāna Kumbhaka. This is called Mahāvedha—the giver of success to the Yogis.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महाबन्धमूलबन्धौ महावेधसमन्वितौ ।<br>प्रत्यहं कुरुते यस्तु स योगी योगवित्तमः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahābandhamūlabandhau mahāvedhasamanvitau |<br>pratyahaṃ kurute yas tu sa yogī yogavittamaḥ ||</p></div><div class="bv-en" data-show="en"><p>The Yogi who daily practises Mahābandha and Mūlabandha, accompanied with Mahāvedha, is the best of the Yogis.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मृत्युतो भयं तस्य न जरा तस्य विद्यते ।<br>गोपनीयः प्रयत्नेन वेधो यं योगिपुंगवैः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na mṛtyuto bhayaṃ tasya na jarā tasya vidyate |<br>gopanīyaḥ prayatnena vedho yaṃ yogipuṃgavaiḥ ||</p></div><div class="bv-en" data-show="en"><p>For him there is no fear of death, and decay does not approach him: this Vedha should be kept carefully secret by the Yogis.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जिह्वाधो नाडीं संछित्य रसनां चालयेत्सदा ।<br>दोहयेन्नवनीतेन लौहयन्त्रेण कर्षयेत् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jihvādho nāḍīṃ saṃchitya rasanāṃ cālayet sadā |<br>dohayen navanītena lauhayantreṇa karṣayet ||</p></div><div class="bv-en" data-show="en"><p>Cut down the lower tendon of the tongue, (frenulum linguae) and move the tongue constantly: rub it with fresh butter, and draw it out (to lengthen it) with an iron instrument.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं नित्यं समभ्यासाल्लम्बिका दीर्घतां व्रजेत् ।<br>यावद्गच्छेद्भ्रुवोर्मध्ये तदा सिध्यति खेचरी ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ nityaṃ samabhyāsāl lambikā dīrghatāṃ vrajet |<br>yāvad gacched bhruvor madhye tadā sidhyati khecarī ||</p></div><div class="bv-en" data-show="en"><p>By practising this always, the tongue becomes long, and when it reaches the space between the two eyebrows, then the Khecarī is accomplished.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रसनां तालुमध्ये तु शनैः शनैः प्रवेशयेत् ।<br>कपालकुहरे जिह्वा प्रविष्टा विपरीतगा ।<br>भ्रुवोर्मध्ये गता दृष्टिर्मुद्रा भवति खेचरी ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rasanāṃ tālumadhye tu śanaiḥ śanaiḥ praveśayet |<br>kapālakuhare jihvā praviṣṭā viparītagā |<br>bhruvor madhye gatā dṛṣṭir mudrā bhavati khecarī ||</p></div><div class="bv-en" data-show="en"><p>Then (the tongue being lengthened) practise, turning it upwards and backwards so as to touch the palate, till at length it reaches the holes of the nostrils opening into the mouth. Close those holes with the tongue (thus stopping inspiration), and fix the gaze on the space between the two eyebrows. This is called Khecarī.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न च मूर्च्छा क्षुधा तृष्णा नैवालस्यं प्रजायते ।<br>न च रोगो जरा मृत्युर्देवदेहं प्रपद्यते ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na ca mūrcchā kṣudhā tṛṣṇā naivālasyaṃ prajāyate |<br>na ca rogo jarā mṛtyur devadehaṃ prapadyate ||</p></div><div class="bv-en" data-show="en"><p>By this practice there is neither fainting, nor hunger, nor thirst, nor laziness. There comes neither disease, nor decay, nor death. The body becomes divine.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न चाग्निर्दहते गात्रं न शोषयति मारुतः ।<br>न देहं क्लेदयन्त्यापो दंशयेन्न भुजंगमः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na cāgnir dahate gātraṃ na śoṣayati mārutaḥ |<br>na dehaṃ kledayanty āpo daṃśayen na bhujaṃgamaḥ ||</p></div><div class="bv-en" data-show="en"><p>The body cannot be burned by fire, nor dried up by the air, nor wetted by water, nor bitten by snakes.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लावण्यं च भवेद्गात्रे समाधिर्जायते ध्रुवम् ।<br>कपालवक्त्रसंयोगे रसना रसमाप्नुयात् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lāvaṇyaṃ ca bhaved gātre samādhir jāyate dhruvam |<br>kapālavaktrasaṃyoge rasanā rasam āpnuyāt ||</p></div><div class="bv-en" data-show="en"><p>The body becomes beautiful; Samādhi is verily attained, and the tongue touching the holes obtains various juices (it drinks nectar).</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नानाविधिसमुद्भूतमानन्दं च दिने दिने ।<br>आदौ लवणक्षारं च ततस्तिक्तकषायकम् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nānāvidhisamudbhūtam ānandaṃ ca dine dine |<br>ādau lavaṇakṣāraṃ ca tatas tiktakaṣāyakam ||</p></div><div class="bv-en" data-show="en"><p>Various juices being produced, day by day the man experiences new sensations; first, he experiences a saltish taste, then alkaline, then bitter, then astringent,</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नवनीतं घृतं क्षीरं दधितक्रमधूनि च ।<br>द्राक्षारसं च पीयूषं जायते रसनोदकम् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">navanītaṃ ghṛtaṃ kṣīraṃ dadhitakramadhūni ca |<br>drākṣārasaṃ ca pīyūṣaṃ jāyate rasanodakam ||</p></div><div class="bv-en" data-show="en"><p>then he feels the taste of butter, then of ghee, then of milk, then of curd, then of whey, then of honey, then of palm juice, and, lastly, arises the taste of nectar.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभिमूले वसेत्सूर्यस्तालुमूले च चन्द्रमाः ।<br>अमृतं ग्रसते सूर्यस्ततो मृत्युवशो नरः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhimūle vaset sūryas tālumūle ca candramāḥ |<br>amṛtaṃ grasate sūryas tato mṛtyuvaśo naraḥ ||</p></div><div class="bv-en" data-show="en"><p>The sun (the solar Nāḍī or plexus) dwells at the root of the navel, and the moon at the root of the palate;</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऊर्ध्वं च योजयेत्सूर्यं चन्द्रं च अध आनयेत् ।<br>विपरीतकरी मुद्रा सर्वतन्त्रेषु गोपिता ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ūrdhvaṃ ca yojayet sūryaṃ candraṃ ca adha ānayet |<br>viparītakarī mudrā sarvatantreṣu gopitā ||</p></div><div class="bv-en" data-show="en"><p>the process by which the sun is brought upward and the moon carried downward is called Viparītakaraṇī. It is a secret Mudrā in all the Tantras.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भूमौ शिरश्च संस्थाप्य करयुग्मं समाहितः ।<br>ऊर्ध्वपादः स्थिरो भूत्वा विपरीतकरी मता ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhūmau śiraś ca saṃsthāpya karayugmaṃ samāhitaḥ |<br>ūrdhvapādaḥ sthiro bhūtvā viparītakarī matā ||</p></div><div class="bv-en" data-show="en"><p>Place the head on the ground, with hands spread, raise the legs up, and thus remain steady. This is called Viparītakaraṇī.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">3.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुद्रेयं साधयेन्नित्यं जरां मृत्युं च नाशयेत् ।<br>स सिद्धः सर्वलोकेषु प्रलयेऽपि न सीदति ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mudreyaṃ sādhayen nityaṃ jarāṃ mṛtyuṃ ca nāśayet |<br>sa siddhaḥ sarvalokeṣu pralaye 'pi na sīdati ||</p></div><div class="bv-en" data-show="en"><p>By the constant practice of this Mudrā, decay and death are destroyed. He becomes an adept, and does not perish even at Pralaya.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">3.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सिद्धासनं समासाद्य कर्णाक्षिनासिकामुखम् ।<br>अङ्गुष्ठतर्जनीमध्यानामादिभिश्च धारयेत् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">siddhāsanaṃ samāsādya karṇākṣināsikāmukham |<br>aṅguṣṭhatarjanīmadhyānāmādibhiś ca dhārayet ||</p></div><div class="bv-en" data-show="en"><p>Sitting in Siddhāsana, close the two ears with the two thumbs, the eyes with the index fingers, the nostrils with the middle fingers, the upper lip with the fore fingers, and the lower lip with the little fingers.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">3.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकीभिः प्राणं संकृष्य अपाने योजयेत्ततः ।<br>षट्चक्राणि क्रमाद्धृत्वा हुंहंसमनुना सुधीः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākībhiḥ prāṇaṃ saṃkṛṣya apāne yojayet tataḥ |<br>ṣaṭ cakrāṇi kramād dhṛtvā huṃhaṃsamanunā sudhīḥ ||</p></div><div class="bv-en" data-show="en"><p>Draw in the Prāṇa-Vāyu by Kākī-mudrā, (as in verse 86) and join it with the Apāna-Vāyu; contemplating the six cakras in their order,</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">3.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चैतन्यमानयेद्देवीं निद्रिता या भुजंगिनी ।<br>जीवेन सहितां शक्तिं समुत्थाप्य पराम्बुजे ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caitanyam ānayed devīṃ nidritā yā bhujaṃginī |<br>jīvena sahitāṃ śaktiṃ samutthāpya parāmbuje ||</p></div><div class="bv-en" data-show="en"><p>let the wise one awaken the sleeping serpent-Goddess Kuṇḍalinī, by repeating the mantra Huṃ, and Haṃsa, and raising the Śakti (Force-kuṇḍalī) with the jīva, place them at the thousand-petalled lotus.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">3.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शक्तिमयं स्वयं भूत्वा परं शिवेन संगमम् ।<br>नानासुखं विहारं च चिन्तयेत्परमं सुखम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaktimayaṃ svayaṃ bhūtvā paraṃ śivena saṃgamam |<br>nānāsukhaṃ vihāraṃ ca cintayet paramaṃ sukham ||</p></div><div class="bv-en" data-show="en"><p>Being himself full of Śakti, being joined with the great Śiva, let him think of the various pleasures and enjoyments.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">3.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिवशक्तिसमायोगादेकान्तं भुवि भावयेत् ।<br>आनन्दमानसो भूत्वा अहं ब्रह्मेति संभवेत् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śivaśaktisamāyogād ekāntaṃ bhuvi bhāvayet |<br>ānandamānaso bhūtvā ahaṃ brahmeti saṃbhavet ||</p></div><div class="bv-en" data-show="en"><p>Let him contemplate on the union of Śiva (spirit) and Śakti (Force or energy) in this world. Being himself all bliss, let him realise that he is the Brahma.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">3.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">योनिमुद्रा परा गोप्या देवानामपि दुर्लभा ।<br>सकृत्तद्भावसंसिद्धः समाधिस्थः स एव हि ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yonimudrā parā gopyā devānām api durlabhā |<br>sakṛttadbhāvasaṃsiddhaḥ samādhisthaḥ sa eva hi ||</p></div><div class="bv-en" data-show="en"><p>This Yoni-mudrā is a great secret, difficult to be obtained even by the Devas. By once obtaining perfection in its practice, one enters verily into Samādhi.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">3.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्महा भ्रूणहा चैव सुरापो गुरुतल्पगः ।<br>एतैः पापैर्न लिप्यते योनिमुद्रानिबन्धनात् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmahā bhrūṇahā caiva surāpo gurutalpagaḥ |<br>etaiḥ pāpair na lipyate yonimudrānibandhanāt ||</p></div><div class="bv-en" data-show="en"><p>By the practice of this Mudrā, one is never polluted by the sins of killing a Brāhmaṇa, killing a foetus, drinking liquor, or polluting the bed of the Preceptor.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">3.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यानि पापानि घोराणि उपपापानि यानि च ।<br>तानि सर्वाणि नश्यन्ति योनिमुद्रानिबन्धनात् ।<br>तस्मादभ्यसनं कुर्याद्यदि मुक्तिं समिच्छति ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāni pāpāni ghorāṇi upapāpāni yāni ca |<br>tāni sarvāṇi naśyanti yonimudrānibandhanāt |<br>tasmād abhyasanaṃ kuryād yadi muktiṃ samicchati ||</p></div><div class="bv-en" data-show="en"><p>All the mortal sins and the venal sins are completely destroyed by the practice of this Mudrā. Let him therefore practise it, if he wishes for emancipation.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">3.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धरामवष्टभ्य करद्वयाभ्याम् ।<br>ऊर्ध्वं क्षिपेत्पादयुगं शिरः खे ।<br>शक्तिप्रबोधाय चिरजीवनाय ।<br>वज्रोलिमुद्रां मुनयो वदन्ति ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharām avaṣṭabhya karadvayābhyām |<br>ūrdhvaṃ kṣipet pādayugaṃ śiraḥ khe |<br>śaktiprabodhāya cirajīvanāya |<br>vajrolimudrāṃ munayo vadanti ||</p></div><div class="bv-en" data-show="en"><p>Place the two palms on the ground, raise the legs in the air upward, the head not touching the earth. This awakens the Śakti, causes long life, and is called Vajroṇi by the sages.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">3.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अयं योगो योगश्रेष्ठो योगिनां मुक्तिकारणम् ।<br>अयं हितप्रदो योगो योगिनां सिद्धिदायकः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ayaṃ yogo yogaśreṣṭho yogināṃ muktikāraṇam |<br>ayaṃ hitaprado yogo yogināṃ siddhidāyakaḥ ||</p></div><div class="bv-en" data-show="en"><p>This practice is the highest of Yogas; it causes emancipation, and this beneficial Yoga gives perfection to the Yogis.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">3.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतद्योगप्रसादेन बिन्दुसिद्धिर्भवेद्ध्रुवम् ।<br>सिद्धे बिन्दौ महायत्ने किं न सिध्यति भूतले ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etad yogaprasādena bindusiddhir bhaved dhruvam |<br>siddhe bindau mahāyatne kiṃ na sidhyati bhūtale ||</p></div><div class="bv-en" data-show="en"><p>By virtue of this Yoga, the Bindu-Siddhi (retention of seed) is obtained, and when that Siddhi is obtained what else can he not attain in this world.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">3.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोगेन महता युक्तो यदि मुद्रां समाचरेत् ।<br>तथापि सकला सिद्धिस्तस्य भवति निश्चितम् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhogena mahatā yukto yadi mudrāṃ samācaret |<br>tathāpi sakalā siddhis tasya bhavati niścitam ||</p></div><div class="bv-en" data-show="en"><p>Though immersed in manifold pleasures, if he practises this Mudrā, he attains verily all perfections.</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">3.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मूलाधारे आत्मशक्तिः कुण्डली परदेवता ।<br>शयिता भुजगाकारा सार्धत्रिवलयान्विता ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mūlādhāre ātmaśaktiḥ kuṇḍalī paradevatā |<br>śayitā bhujagākārā sārdhatrivalayānvitā ||</p></div><div class="bv-en" data-show="en"><p>The great goddess Kuṇḍalinī, the energy of Self, Ātma-śakti (spiritual force), sleeps in the Mūlādhāra (rectum); she has the form of a serpent having three coils and a half.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">3.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यावत्सा निद्रिता देहे तावज्जीवः पशुर्यथा ।<br>ज्ञानं न जायते तावत्कोटियोगं समभ्यसेत् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāvat sā nidritā dehe tāvaj jīvaḥ paśur yathā |<br>jñānaṃ na jāyate tāvat koṭiyogaṃ samabhyaset ||</p></div><div class="bv-en" data-show="en"><p>So long as she is asleep in the body, the Jīva is a mere animal, and true knowledge does not arise, though he may practise ten millions of Yoga.</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">3.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उद्घाटयेत्कवाटं च यथा कुञ्चिकया हठात् ।<br>कुण्डलिन्याः प्रबोधेन ब्रह्मद्वारं विभेदयेत् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">udghāṭayet kavāṭaṃ ca yathā kuñcikayā haṭhāt |<br>kuṇḍalinyāḥ prabodhena brahmadvāraṃ vibhedayet ||</p></div><div class="bv-en" data-show="en"><p>As by a key a door is opened, so by awakening the Kuṇḍalinī by Haṭha Yoga, the door of Brahma is unlocked.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">3.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाभिं बृहद्वेष्टनं च न च नग्नं बहिः स्थितम् ।<br>गोपनीयगृहे स्थित्वा शक्तिचालनमभ्यसेत् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nābhiṃ bṛhadveṣṭanaṃ ca na ca nagnaṃ bahiḥ sthitam |<br>gopanīyagṛhe sthitvā śakticālanam abhyaset ||</p></div><div class="bv-en" data-show="en"><p>Encircling the loins with a piece of cloth, seated in a secret room, not naked in an outer room, let him practise the Śakticālana.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">3.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वितस्तिप्रमितं दीर्घं विस्तारे चतुरङ्गुलम् ।<br>मृदुलं धवलं सूक्ष्मवेष्टनाम्बरलक्षणम् ।<br>एवमम्बरमुक्तं च कटिसूत्रेण योजयेत् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vitastipramitaṃ dīrghaṃ vistāre caturaṅgulam |<br>mṛdulaṃ dhavalaṃ sūkṣmaveṣṭanāmbaralakṣaṇam |<br>evam ambaram uktaṃ ca kaṭisūtreṇa yojayet ||</p></div><div class="bv-en" data-show="en"><p>One cubit long, and four fingers (3 inches) wide, should be the encircling cloth, soft, white and of fine texture. Join this cloth with the Kaṭi-Sūtra (a string worn round the loins).</p></div></div></div>
-<div class="bv" id="v54"><p class="bv-n"><a href="#v54">3.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भास्मना गात्रसंलिप्तं सिद्धासनं समाचरेत् ।<br>नासाभ्यां प्राणमाकृष्य अपाने योजयेद्बलात् ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhāsmanā gātrasaṃliptaṃ siddhāsanaṃ samācaret |<br>nāsābhyāṃ prāṇam ākṛṣya apāne yojayed balāt ||</p></div><div class="bv-en" data-show="en"><p>Rub the body with ashes, sit in Siddhāsana-posture, drawing the Prāṇa-Vāyu with the nostrils, forcibly join it with the Apāna.</p></div></div></div>
-<div class="bv" id="v55"><p class="bv-n"><a href="#v55">3.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावदाकुञ्चयेद्गुह्यं शनैरश्विनिमुद्रया ।<br>यावद्गच्छेत्सुषुम्णायां वायुः प्रकाशयेद्धठात् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvad ākuñcayed guhyaṃ śanair aśvinimudrayā |<br>yāvad gacchet suṣumṇāyāṃ vāyuḥ prakāśayed dhaṭhāt ||</p></div><div class="bv-en" data-show="en"><p>Contract the rectum slowly by the Aśvinī Mudrā, so long as the Vāyu does not enter the Suṣumṇā, and manifests its presence.</p></div></div></div>
-<div class="bv" id="v56"><p class="bv-n"><a href="#v56">3.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावद्वायुप्रभेदेन कुम्भिका च भुजंगिनी ।<br>बद्धश्वासस्ततो भूत्वा च ऊर्ध्वमात्रं प्रपद्यते ।<br>शब्दद्वयं फलैकं तु योनिमुद्रां च चालयेत् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvad vāyuprabhedena kumbhikā ca bhujaṃginī |<br>baddhaśvāsas tato bhūtvā ca ūrdhvamātraṃ prapadyate |<br>śabdadvayaṃ phalaikaṃ tu yonimudrāṃ ca cālayet ||</p></div><div class="bv-en" data-show="en"><p>By restraining the breath by Kumbhaka in this way, the Serpent Kuṇḍalinī, feeling suffocated awakes and rises upwards to the Brahmarandhra.</p></div></div></div>
-<div class="bv" id="v57"><p class="bv-n"><a href="#v57">3.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विना शक्तिचालनेन योनिमुद्रा न सिध्यति ।<br>आदौ चालनमभ्यस्य योनिमुद्रां समभ्यसेत् ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vinā śakticālanena yonimudrā na sidhyati |<br>ādau cālanam abhyasya yonimudrāṃ samabhyaset ||</p></div><div class="bv-en" data-show="en"><p>Without the Śakticālana, the Yoni-Mudrā is not complete or perfected; first the Cālana should be practised, and then the Yoni-Mudrā should be learnt.</p></div></div></div>
-<div class="bv" id="v58"><p class="bv-n"><a href="#v58">3.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इति ते कथितं चण्ड प्रकारं शक्तिचालनम् ।<br>गोपनीयं प्रयत्नेन दिने दिने समभ्यसेत् ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iti te kathitaṃ caṇḍa prakāraṃ śakticālanam |<br>gopanīyaṃ prayatnena dine dine samabhyaset ||</p></div><div class="bv-en" data-show="en"><p>O Chaṇḍa-Kāpāli! thus have I taught thee the Śakticālana. Preserve it with care: and practise it daily.</p></div></div></div>
-<div class="bv" id="v59"><p class="bv-n"><a href="#v59">3.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुद्रेयं परमा गोप्या जरामरणनाशिनी ।<br>तस्मादभ्यसनं कार्यं योगिभिः सिद्धिकाङ्क्षिभिः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mudreyaṃ paramā gopyā jarāmaraṇanāśinī |<br>tasmād abhyasanaṃ kāryaṃ yogibhiḥ siddhikāṅkṣibhiḥ ||</p></div><div class="bv-en" data-show="en"><p>This mudrā should be kept carefully concealed. It destroys decay and death. Therefore the Yogi, desirous of perfection, should practise it.</p></div></div></div>
-<div class="bv" id="v60"><p class="bv-n"><a href="#v60">3.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यं योऽभ्यसते योगी सिद्धिस्तस्य करे स्थिता ।<br>तस्य विग्रहसिद्धिः स्याद्रोगाणां संक्षयो भवेत् ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaṃ yo 'bhyasate yogī siddhis tasya kare sthitā |<br>tasya vigrahasiddhiḥ syād rogāṇāṃ saṃkṣayo bhavet ||</p></div><div class="bv-en" data-show="en"><p>The Yogi who practises this daily, acquires adeptship, attains Vigraha-siddhi and all his diseases are cured.</p></div></div></div>
-<div class="bv" id="v61"><p class="bv-n"><a href="#v61">3.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उदरे पश्चिमं तानं कृत्वा च तडागाकृति ।<br>तडागी सा परा मुद्रा जरामृत्युविनाशिनी ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">udare paścimaṃ tānaṃ kṛtvā ca taḍāgākṛti |<br>taḍāgī sā parā mudrā jarāmṛtyuvināśinī ||</p></div><div class="bv-en" data-show="en"><p>Sitting in Paścimottāna-posture, make the stomach like a tank (hollow). This is Taḍāgī (Tank) Mudrā, destroyer of decay and death.</p></div></div></div>
-<div class="bv" id="v62"><p class="bv-n"><a href="#v62">3.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुखं संमुद्रितं कृत्वा जिह्वामूलं प्रचालयेत् ।<br>शनैर्ग्रसेदमृतं तन्माण्डुकीं मुद्रिकां विदुः ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mukhaṃ saṃmudritaṃ kṛtvā jihvāmūlaṃ pracālayet |<br>śanair grased amṛtaṃ tan māṇḍukīṃ mudrikāṃ viduḥ ||</p></div><div class="bv-en" data-show="en"><p>Closing the mouth, move the tip of the tongue towards the palate, and taste slowly the nectar (flowing from the Thousand-petalled Lotus). This is Frog-mudrā.</p></div></div></div>
-<div class="bv" id="v63"><p class="bv-n"><a href="#v63">3.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वलितं पलितं नैव जायते नित्ययौवनम् ।<br>न केशे जायते पाको यः कुर्यान्नित्य माण्डुकीम् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">valitaṃ palitaṃ naiva jāyate nityayauvanam |<br>na keśe jāyate pāko yaḥ kuryān nitya māṇḍukīm ||</p></div><div class="bv-en" data-show="en"><p>The body never sickens or becomes old, and it retains perpetual youth; the hair of him who practises this never grows white.</p></div></div></div>
-<div class="bv" id="v64"><p class="bv-n"><a href="#v64">3.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेत्राञ्जनं समालोक्य आत्मारामं निरीक्षयेत् ।<br>सा भवेच्छांभवी मुद्रा सर्वतन्त्रेषु गोपिता ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">netrāñjanaṃ samālokya ātmārāmaṃ nirīkṣayet |<br>sā bhavec chāṃbhavī mudrā sarvatantreṣu gopitā ||</p></div><div class="bv-en" data-show="en"><p>Fixing the gaze between the two eye-brows, behold the Self-existent. This is Śāmbhavī, secret in all the Tantras.</p></div></div></div>
-<div class="bv" id="v65"><p class="bv-n"><a href="#v65">3.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वेदशास्त्रपुराणानि सामान्यगणिका इव ।<br>इयं तु शांभवी मुद्रा गुप्ता कुलवधूरिव ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vedaśāstrapurāṇāni sāmānyagaṇikā iva |<br>iyaṃ tu śāṃbhavī mudrā guptā kulavadhūr iva ||</p></div><div class="bv-en" data-show="en"><p>The Vedas, the scriptures, the Purāṇas are like public women, but this Śāmbhavī should be guarded as if it were a lady of a respectable family.</p></div></div></div>
-<div class="bv" id="v66"><p class="bv-n"><a href="#v66">3.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स एव आदिनाथश्च स च नारायणः स्वयम् ।<br>स च ब्रह्मा सृष्टिकारी यो मुद्रां वेत्ति शांभवीम् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa eva ādināthaś ca sa ca nārāyaṇaḥ svayam |<br>sa ca brahmā sṛṣṭikārī yo mudrāṃ vetti śāṃbhavīm ||</p></div><div class="bv-en" data-show="en"><p>He, who knows this Śāmbhavī, is like the Ādinātha, he is a Nārāyaṇa, he is Brahmā the Creator.</p></div></div></div>
-<div class="bv" id="v67"><p class="bv-n"><a href="#v67">3.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सत्यं सत्यं पुनः सत्यं सत्यमुक्तं महेश्वर ।<br>शांभवीं यो विजानीयात्स च ब्रह्म न चान्यथा ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">satyaṃ satyaṃ punaḥ satyaṃ satyam uktaṃ maheśvara |<br>śāṃbhavīṃ yo vijānīyāt sa ca brahma na cānyathā ||</p></div><div class="bv-en" data-show="en"><p>Maheśvara has said, “Truly, truly, and again truly, he who knows the Śāmbhavī, is Brahma. There is no doubt of this.”</p></div></div></div>
-<div class="bv" id="v68"><p class="bv-n"><a href="#v68">3.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कथिता शांभवी मुद्रा शृणुष्व पञ्चधारणाम् ।<br>धारणानि समासाद्य किं न सिध्यति भूतले ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kathitā śāṃbhavī mudrā śṛṇuṣva pañcadhāraṇām |<br>dhāraṇāni samāsādya kiṃ na sidhyati bhūtale ||</p></div><div class="bv-en" data-show="en"><p>The Śāmbhavī has been explained; hear now the five Dhāraṇās. Learning these five Dhāraṇās, what cannot be accomplished in this world?</p></div></div></div>
-<div class="bv" id="v69"><p class="bv-n"><a href="#v69">3.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनेन नरदेहेन स्वर्गेषु गमनागमम् ।<br>मनोगतिर्भवेत्तस्य खेचरत्वं न चान्यथा ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anena naradehena svargeṣu gamanāgamam |<br>manogatir bhavet tasya khecaratvaṃ na cānyathā ||</p></div><div class="bv-en" data-show="en"><p>By this, with the human body one can visit and revisit Svarga-loka, he can go wherever he likes, as swiftly as mind, he acquires the faculty of walking in the sky. These five Dhāraṇās are:—Pārthivī (earthy), Āmbhasī (Watery), Vāyavī (aerial), Āgneyī (Fiery), and Ākāśī (Ethereal).</p></div></div></div>
-<div class="bv" id="v70"><p class="bv-n"><a href="#v70">3.70</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्तत्त्वं हरितालदेशरचितं भौमं लकारान्वितं ।<br>वेदास्रं कमलासनेन सहितं कृत्वा हृदि स्थायिनम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा स्तम्भकरी सदा क्षितिजयं कुर्यादधोधारणा ॥ ७० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yat tattvaṃ haritāladeśaracitaṃ bhaumaṃ lakārānvitaṃ |<br>vedāsraṃ kamalāsanena sahitaṃ kṛtvā hṛdi sthāyinam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā stambhakarī sadā kṣitijayaṃ kuryād adhodhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>The Pṛthivī-Tattva has the colour of orpiment (yellow), the letter (la) is its secret symbol or seed, its form is four-sided, and Brahmā, its presiding deity. Place this Tattva in the heart, and fix by Kumbhaka the Prāṇa-Vāyus and the Citta there for the period of five ghaṭikās (2½ hours). This is called Adhodhāraṇā. By this, one conquers the Earth, and no earthy-elements can injure him: and it causes steadiness.</p></div></div></div>
-<div class="bv" id="v71"><p class="bv-n"><a href="#v71">3.71</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पार्थिवीधारणामुद्रां यः करोति च नित्यशः ।<br>मृत्युंजयः स्वयं सोऽपि स सिद्धो विचरेद्भुवि ॥ ७१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pārthivīdhāraṇāmudrāṃ yaḥ karoti ca nityaśaḥ |<br>mṛtyuṃjayaḥ svayaṃ so 'pi sa siddho vicared bhuvi ||</p></div><div class="bv-en" data-show="en"><p>He who practises this dhāraṇā, becomes like the conqueror of Death; as an Adept he walks over this earth.</p></div></div></div>
-<div class="bv" id="v72"><p class="bv-n"><a href="#v72">3.72</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शङ्खेन्दुप्रतिमं च कुन्दधवलं तत्त्वं किलालं शुभं ।<br>तत्पीयूषवकारबीजसहितं युक्तं सदा विष्णुना ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा दुःसहतापपापहरिणी स्यादाम्भसी धारणा ॥ ७२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṅkhendupratimaṃ ca kundadhavalaṃ tattvaṃ kilālaṃ śubhaṃ |<br>tat pīyūṣavakārabījasahitaṃ yuktaṃ sadā viṣṇunā |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā duḥsahatāpapāpahariṇī syād āmbhasī dhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>The Water-Tattva is white like the Kunda-flower or a conch or the moon, its form is circular like the moon, the letter (va) is the seed of this ambrosial element, and Viṣṇu is its presiding deity. By Yoga, produce the water-tattva in the heart, and fix there the Prāṇa with the Citta (consciousness), for five ghaṭikās, practising Kumbhaka. This is Watery Dhāraṇā; it is the destroyer of all sorrows. Water cannot injure him who practises this.</p></div></div></div>
-<div class="bv" id="v73"><p class="bv-n"><a href="#v73">3.73</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आम्भसीं परमां मुद्रां यो जानाति स योगवित् ।<br>जले च गभीरे घोरे मरणं तस्य नो भवेत् ॥ ७३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āmbhasīṃ paramāṃ mudrāṃ yo jānāti sa yogavit |<br>jale ca gabhīre ghore maraṇaṃ tasya no bhavet ||</p></div><div class="bv-en" data-show="en"><p>The Āmbhasī is a great mudrā; the Yogi who knows it, never meets death even in the deepest water.</p></div></div></div>
-<div class="bv" id="v74"><p class="bv-n"><a href="#v74">3.74</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इयं तु परमा मुद्रा गोपनीया प्रयत्नतः ।<br>प्रकाशात्सिद्धिहानिः स्यात्सत्यं वच्मि च तत्त्वतः ॥ ७४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iyaṃ tu paramā mudrā gopanīyā prayatnataḥ |<br>prakāśāt siddhihāniḥ syāt satyaṃ vacmi ca tattvataḥ ||</p></div><div class="bv-en" data-show="en"><p>This should be kept carefully concealed. By revealing it success is lost, verily I tell you the truth.</p></div></div></div>
-<div class="bv" id="v75"><p class="bv-n"><a href="#v75">3.75</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यन्नाभिस्थितमिन्द्रगोपसदृशं बीजत्रिकोणान्वितं ।<br>तत्त्वं तेजमयं प्रदीप्तमरुणं रुद्रेण यत्सिद्धिदम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा कालगभीरभीतिहरणी वैश्वानरी धारणा ॥ ७५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yan nābhisthitam indragopasadṛśaṃ bījatrikoṇānvitaṃ |<br>tattvaṃ tejamayaṃ pradīptam aruṇaṃ rudreṇa yat siddhidam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā kālagabhīrabhītiharaṇī vaiśvānarī dhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>The Fire-Tattva is situated at the navel, its colour is red like the Indra-gopa insect, its form is triangular, its seed is (ra), its presiding deity is Rudra. It is refulgent like the sun, and the giver of success. Fix the Prāṇa along with the Citta in this Tattva for five ghaṭikās. This is called Fire-Dhāraṇā, destroyer of the fear of dreadful death, and fire cannot injure him.</p></div></div></div>
-<div class="bv" id="v76"><p class="bv-n"><a href="#v76">3.76</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रदीप्ते ज्वलिते वह्नौ यदि पतति साधकः ।<br>एतन्मुद्राप्रसादेन स जीवति न मृत्युभाक् ॥ ७६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pradīpte jvalite vahnau yadi patati sādhakaḥ |<br>etanmudrāprasādena sa jīvati na mṛtyubhāk ||</p></div><div class="bv-en" data-show="en"><p>If the practitioner is thrown into burning fire, by virtue of this Mudrā he remains alive, without fear of death.</p></div></div></div>
-<div class="bv" id="v77"><p class="bv-n"><a href="#v77">3.77</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यद्भिन्नाञ्जनपुञ्जसंनिभमिदं धूम्रावभासं परं ।<br>तत्त्वं सत्त्वमयं यकारसहितं यत्रेश्वरो देवता ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा खे गमनं करोति यमिनां स्याद्वायवी धारणा ॥ ७७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yad bhinnāñjanapuñjasaṃnibham idaṃ dhūmrāvabhāsaṃ paraṃ |<br>tattvaṃ sattvamayaṃ yakārasahitaṃ yatreśvaro devatā |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā khe gamanaṃ karoti yamināṃ syād vāyavī dhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>The Air-tattva is black as unguent for the eyes (collyrium), the letter (ya) is its seed, and Īśvara its presiding deity. This Tattva is full of Sattva quality. Fix the Prāṇa and the Citta for five ghaṭikās in this Tattva. This is Vāyavī-Dhāraṇā. By this, the practitioner walks in the air.</p></div></div></div>
-<div class="bv" id="v78"><p class="bv-n"><a href="#v78">3.78</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इयं तु परमा मुद्रा जरामृत्युविनाशिनी ।<br>वायुना म्रियते नापि खे च गतिप्रदायिनी ॥ ७८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iyaṃ tu paramā mudrā jarāmṛtyuvināśinī |<br>vāyunā mriyate nāpi khe ca gatipradāyinī ||</p></div><div class="bv-en" data-show="en"><p>This great Mudrā destroys decay and death. Its practitioner is never killed by any aerial disturbances; by its virtue one walks in the air.</p></div></div></div>
-<div class="bv" id="v79"><p class="bv-n"><a href="#v79">3.79</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शठाय भक्तिहीनाय न देया यस्य कस्यचित् ।<br>दत्ते च सिद्धिहानिः स्यात्सत्यं वच्मि च चण्ड ते ॥ ७९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṭhāya bhaktihīnāya na deyā yasya kasyacit |<br>datte ca siddhihāniḥ syāt satyaṃ vacmi ca caṇḍa te ||</p></div><div class="bv-en" data-show="en"><p>This should not be taught to the wicked or to those devoid of faith. By so doing success is lost; O Chaṇḍa! this is verily the truth.</p></div></div></div>
-<div class="bv" id="v80"><p class="bv-n"><a href="#v80">3.80</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्सिन्धौ वरशुद्धवारिसदृशं व्योमं परं भासितं ।<br>तत्त्वं देवसदाशिवेन सहितं बीजं हकारान्वितम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा मोक्षकवाटभेदनकरी तु स्यान्नभोधारणा ॥ ८० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yat sindhau varaśuddhavārisadṛśaṃ vyomaṃ paraṃ bhāsitaṃ |<br>tattvaṃ devasadāśivena sahitaṃ bījaṃ hakārānvitam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā mokṣakavāṭabhedanakarī tu syān nabhodhāraṇā ||</p></div><div class="bv-en" data-show="en"><p>The Ether-Tattva has the colour of pure sea-water, (ha) is its seed, its presiding deity is Sadāśiva. Fix the Prāṇa along with Citta for five ghaṭikās in this Tattva. This is Ether-Dhāraṇā. It opens the gates of emancipation.</p></div></div></div>
-<div class="bv" id="v81"><p class="bv-n"><a href="#v81">3.81</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकाशीधारणां मुद्रां यो वेत्ति स च योगवित् ।<br>न मृत्युर्जायते तस्य प्रलये नावसीदति ॥ ८१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākāśīdhāraṇāṃ mudrāṃ yo vetti sa ca yogavit |<br>na mṛtyur jāyate tasya pralaye nāvasīdati ||</p></div><div class="bv-en" data-show="en"><p>He who knows this Dhāraṇā is the real Yogi. Death does not approach him, nor does he perish at the Pralaya.</p></div></div></div>
-<div class="bv" id="v82"><p class="bv-n"><a href="#v82">3.82</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आकुञ्चयेद्गुदद्वारं प्रकाशयेत्पुनः पुनः ।<br>सा भवेदश्विनी मुद्रा शक्तिप्रबोधकारिणी ॥ ८२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākuñcayed gudadvāraṃ prakāśayet punaḥ punaḥ |<br>sā bhaved aśvinī mudrā śaktiprabodhakāriṇī ||</p></div><div class="bv-en" data-show="en"><p>Contract and dilate the anal aperture again and again, this is called Aśvinī-mudrā. It awakens the Śakti (Kuṇḍalinī).</p></div></div></div>
-<div class="bv" id="v83"><p class="bv-n"><a href="#v83">3.83</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अश्विनी परमा मुद्रा गुह्यरोगविनाशिनी ।<br>बलपुष्टिकरी चैव अकालमरणं हरेत् ॥ ८३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśvinī paramā mudrā guhyarogavināśinī |<br>balapuṣṭikarī caiva akālamaraṇaṃ haret ||</p></div><div class="bv-en" data-show="en"><p>This Aśvinī is a great Mudrā; it destroys all diseases of the rectum; it gives strength and vigour, and prevents premature death.</p></div></div></div>
-<div class="bv" id="v84"><p class="bv-n"><a href="#v84">3.84</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कण्ठपृष्टे क्षिपेत्पादौ पाशवद्दृढबन्धनम् ।<br>सा एव पाशिनी मुद्रा शक्तिप्रबोधकारिणी ॥ ८४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhapṛṣṭe kṣipet pādau pāśavad dṛḍhabandhanam |<br>sā eva pāśinī mudrā śaktiprabodhakāriṇī ||</p></div><div class="bv-en" data-show="en"><p>Throw the two legs on the neck towards the back, holding them strongly together like a Pāśa (a noose). This is called Pāśinī-mudrā; it awakens the Śakti (Kuṇḍalinī).</p></div></div></div>
-<div class="bv" id="v85"><p class="bv-n"><a href="#v85">3.85</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाशिनी महती मुद्रा बलपुष्टिविधायिनी ।<br>साधनीया प्रयत्नेन साधकैः सिद्धिकाङ्क्षिभिः ॥ ८५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāśinī mahatī mudrā balapuṣṭividhāyinī |<br>sādhanīyā prayatnena sādhakaiḥ siddhikāṅkṣibhiḥ ||</p></div><div class="bv-en" data-show="en"><p>This grand Mudrā gives strength and nourishment. It should be practised with care by those who desire success.</p></div></div></div>
-<div class="bv" id="v86"><p class="bv-n"><a href="#v86">3.86</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकचञ्चुवदास्येन पिबेद्वायुं शनैः शनैः ।<br>काकी मुद्रा भवेदेषा सर्वरोगविनाशिनी ॥ ८६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākacañcuvad āsyena pibed vāyuṃ śanaiḥ śanaiḥ |<br>kākī mudrā bhaved eṣā sarvarogavināśinī ||</p></div><div class="bv-en" data-show="en"><p>Contract the lips, like the beak of a crow, and drink (draw in) the air slowly and slowly. This is Kākī (crow) mudrā, destroyer of all diseases.</p></div></div></div>
-<div class="bv" id="v87"><p class="bv-n"><a href="#v87">3.87</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">काकीमुद्रा परा मुद्रा सर्वतन्त्रेषु गोपिता ।<br>अस्याः प्रसादमात्रेण न रोगी काकवद्भवेत् ॥ ८७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kākīmudrā parā mudrā sarvatantreṣu gopitā |<br>asyāḥ prasādamātreṇa na rogī kākavad bhavet ||</p></div><div class="bv-en" data-show="en"><p>The Kākī Mudrā is a great Mudrā, kept secret in all Tantras. By virtue of this, one becomes free from disease like a crow.</p></div></div></div>
-<div class="bv" id="v88"><p class="bv-n"><a href="#v88">3.88</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कण्ठमग्नजले स्थित्वा नासाभ्यां जलमाहरेत् ।<br>मुखान्निर्गमयेत्पश्चात्पुनर्वक्त्रेण चाहरेत् ॥ ८८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhamagnajale sthitvā nāsābhyāṃ jalam āharet |<br>mukhān nirgamayet paścāt punar vaktreṇa cāharet ||</p></div><div class="bv-en" data-show="en"><p>Stand in neck-deep water, draw in the water through the nostrils, and throw it out by the mouth.</p></div></div></div>
-<div class="bv" id="v89"><p class="bv-n"><a href="#v89">3.89</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नासाभ्यां रेचयेत्पश्चात्कुर्यादेवं पुनः पुनः ।<br>मातङ्गिनी परा मुद्रा जरामृत्युविनाशिनी ॥ ८९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāsābhyāṃ recayet paścāt kuryād evaṃ punaḥ punaḥ |<br>mātaṅginī parā mudrā jarāmṛtyuvināśinī ||</p></div><div class="bv-en" data-show="en"><p>Then draw in the water through [the mouth and expel it through] the nostrils. Let one repeat this again and again. This is called Elephant-mudrā, destroyer of decay and death.</p></div></div></div>
-<div class="bv" id="v90"><p class="bv-n"><a href="#v90">3.90</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विरले निर्जने देशे स्थित्वा चैकाग्रमानसः ।<br>कुर्यान्मातङ्गिनीं मुद्रां मातङ्ग इव जायते ॥ ९० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">virale nirjane deśe sthitvā caikāgramānasaḥ |<br>kuryān mātaṅginīṃ mudrāṃ mātaṅga iva jāyate ||</p></div><div class="bv-en" data-show="en"><p>In a solitary place, free from human intrusion, one should practise with fixed attention this Elephant mudrā: by so doing, he becomes strong like Elephant.</p></div></div></div>
-<div class="bv" id="v91"><p class="bv-n"><a href="#v91">3.91</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यत्र यत्र स्थितो योगी सुखमत्यन्तमश्नुते ।<br>तस्मात्सर्वप्रयत्नेन साधयेन्मुद्रिकां पराम् ॥ ९१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yatra yatra sthito yogī sukham atyantam aśnute |<br>tasmāt sarvaprayatnena sādhayen mudrikāṃ parām ||</p></div><div class="bv-en" data-show="en"><p>Wherever he may be, by this process the Yogi enjoys great pleasure; therefore this mudrā should be practised with great care.</p></div></div></div>
-<div class="bv" id="v92"><p class="bv-n"><a href="#v92">3.92</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वक्त्रं किंचित्सुप्रसार्य चालिनं गलया पिबेत् ।<br>सा भवेद्भुजगी मुद्रा जरामृत्युविनाशिनी ॥ ९२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaktraṃ kiṃcitsuprasārya cālinaṃ galayā pibet |<br>sā bhaved bhujagī mudrā jarāmṛtyuvināśinī ||</p></div><div class="bv-en" data-show="en"><p>Extending the neck a little forward, let him drink (draw in) air through the œsophagus; this is called Serpent-mudrā, destroyer of decay and death.</p></div></div></div>
-<div class="bv" id="v93"><p class="bv-n"><a href="#v93">3.93</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यावच्च उदरे रोगमजीर्णादि विशेषतः ।<br>तत्सर्वं नाशयेदाशु यत्र मुद्रा भुजंगिनी ॥ ९३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāvac ca udare rogam ajīrṇādi viśeṣataḥ |<br>tat sarvaṃ nāśayed āśu yatra mudrā bhujaṃginī ||</p></div><div class="bv-en" data-show="en"><p>This Serpent-mudrā quickly destroys all stomach diseases, especially indigestion, dyspepsia, &amp;c.</p></div></div></div>
-<div class="bv" id="v94"><p class="bv-n"><a href="#v94">3.94</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इदं तु मुद्रापटलं कथितं चण्ड ते शुभम् ।<br>वल्लभं सर्वसिद्धानां जरामरणनाशनम् ॥ ९४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">idaṃ tu mudrāpaṭalaṃ kathitaṃ caṇḍa te śubham |<br>vallabhaṃ sarvasiddhānāṃ jarāmaraṇanāśanam ||</p></div><div class="bv-en" data-show="en"><p>O Chaṇḍa-Kāpāli! thus have I recited to thee the chapter on Mudrās. This is beloved of all adepts, and destroys decay and death.</p></div></div></div>
-<div class="bv" id="v95"><p class="bv-n"><a href="#v95">3.95</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शठाय भक्तिहीनाय न देयं यस्य कस्यचित् ।<br>गोपनीयं प्रयत्नेन दुर्लभं मरुतामपि ॥ ९५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṭhāya bhaktihīnāya na deyaṃ yasya kasyacit |<br>gopanīyaṃ prayatnena durlabhaṃ marutām api ||</p></div><div class="bv-en" data-show="en"><p>This should not be taught indiscriminately, nor to a wicked person, nor to one devoid of faith; this should be preserved secret with great care; it is difficult to be attained even by the Devas.</p></div></div></div>
-<div class="bv" id="v96"><p class="bv-n"><a href="#v96">3.96</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋजवे शान्तचित्ताय गुरुभक्तिपराय च ।<br>कुलीनाय प्रदातव्यं भोगमुक्तिप्रदायकम् ॥ ९६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛjave śāntacittāya gurubhaktiparāya ca |<br>kulīnāya pradātavyaṃ bhogamuktipradāyakam ||</p></div><div class="bv-en" data-show="en"><p>These Mudrās which give happiness and emancipation should be taught to a guileless, calm and peace-minded person, who is devoted to his Teacher and comes of good family.</p></div></div></div>
-<div class="bv" id="v97"><p class="bv-n"><a href="#v97">3.97</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुद्राणां पटलं ह्येतत्सर्वव्याधिविनाशनम् ।<br>नित्यमभ्यासशीलस्य जठराग्निविवर्धनम् ॥ ९७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mudrāṇāṃ paṭalaṃ hy etat sarvavyādhivināśanam |<br>nityam abhyāsaśīlasya jaṭharāgnivivardhanam ||</p></div><div class="bv-en" data-show="en"><p>These Mudrās destroy all diseases. They increase the gastric fire of him who practises them daily.</p></div></div></div>
-<div class="bv" id="v98"><p class="bv-n"><a href="#v98">3.98</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न तस्य जायते मृत्युर्नास्य जरादिकं तथा ।<br>नाग्निजलभयं तस्य वायोरपि कुतो भयम् ॥ ९८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tasya jāyate mṛtyur nāsya jarādikaṃ tathā |<br>nāgnijalabhayaṃ tasya vāyor api kuto bhayam ||</p></div><div class="bv-en" data-show="en"><p>To him death never comes, nor decay, &amp;c.; there is no fear to him from fire and water, nor from air.</p></div></div></div>
-<div class="bv" id="v99"><p class="bv-n"><a href="#v99">3.99</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कासः श्वासः प्लीहा कुष्ठं श्लेष्मरोगाश्च विंशतिः ।<br>मुद्राणां साधनाच्चैव विनश्यन्ति न संशयः ॥ ९९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāsaḥ śvāsaḥ plīhā kuṣṭhaṃ śleṣmarogāś ca viṃśatiḥ |<br>mudrāṇāṃ sādhanāc caiva vinaśyanti na saṃśayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Cough, asthma, enlargement of spleen, leprosy, being diseases of twenty sorts, are verily destroyed by the practice of these Mudrās.</p></div></div></div>
-<div class="bv" id="v100"><p class="bv-n"><a href="#v100">3.100</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहुना किमिहोक्तेन सारं वच्मि च चण्ड ते ।<br>नास्ति मुद्रासमं किंचित्सिद्धिदं क्षितिमण्डले ॥ १०० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahunā kim ihoktena sāraṃ vacmi ca caṇḍa te |<br>nāsti mudrāsamaṃ kiṃcit siddhidaṃ kṣitimaṇḍale ||</p></div><div class="bv-en" data-show="en"><p>O Chaṇḍa! What more shall I tell thee? In short, there is nothing in this world like the Mudrās for giving quick success.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="speaker" lang="sa" data-show="sa">घेरण्ड उवाच</p>
+<p class="speaker" lang="sa-Latn" data-show="iast">gheraṇḍa uvāca</p>
+<p class="sloka" lang="sa" data-show="sa">महामुद्रा नभोमुद्रा उड्डीयानं जलंधरम् ।<br>मूलबन्धं महाबन्धं महावेधश्च खेचरी ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahāmudrā nabhomudrā uḍḍīyānaṃ jalaṃdharam |<br>mūlabandhaṃ mahābandhaṃ mahāvedhaś ca khecarī ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2.html">← 2</a><a class="next" rel="next" href="4.html">4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_gheraNDasaMhitA.xml">GRETIL</a>, data entry by Peter Thomi, from Peter Thomi’s edition (Wichtrach, 1993); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-gheranda-samhita">About this text</a>.</p>
-<p class="lic">English by Śrīś Chandra Vasu, from <a href="https://archive.org/details/india.history.resource.88861">The Gheranda Samhita (Sacred Books of the Hindus 15, Allahabad, 1914–15)</a>; in the public domain. <a href="../../attributions.html#text-gheranda-samhita">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Gheraṇḍa said: There are twenty-five mudrās, the practice of which gives success to the Yogīs. They are: (1) Mahāmudrā, (2) Nabhomudrā, (3) Uḍḍīyāna, (4) Jālaṃdhara, (5) Mūlabandha, (6) Mahābandha, (7) Mahāvedha, (8) Khecarī,</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विपरीतकरणी योनिर्वज्रोली शक्तिचालनी ।<br>तडागी माण्डुकी मुद्रा शांभवी पञ्चधारणा ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viparītakaraṇī yonir vajrolī śakticālanī |<br>taḍāgī māṇḍukī mudrā śāṃbhavī pañcadhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(9) Viparītakarī, (10) Yoni, (11) Vajroṇi, (12) Śakticālanī, (13) Taḍāgī, (14) Māṇḍukī, (15) Śāmbhavī, (16) Pañcadhāraṇā (five dhāraṇās),</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्विनी पाशिनी काकी मातङ्गी च भुजंगिनी ।<br>पञ्चविंशतिमुद्राश्च सिद्धिदा इह योगिनाम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśvinī pāśinī kākī mātaṅgī ca bhujaṃginī |<br>pañcaviṃśatimudrāś ca siddhidā iha yoginām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(21) Aśvinī, (22) Pāśinī, (23) Kākī, (24) Mātaṅgī and (25) Bhujaṃginī.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुद्राणां पटलं देवि कथितं तव संनिधौ ।<br>येन विज्ञातमात्रेण सर्वसिद्धिः प्रजायते ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mudrāṇāṃ paṭalaṃ devi kathitaṃ tava saṃnidhau |<br>yena vijñātamātreṇa sarvasiddhiḥ prajāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Maheśvara, when addressing his consort, has recited the advantages of Mudrās in these words: “O Devī! I have told you all the Mudrās; their knowledge leads to adeptship.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोपनीयं प्रयत्नेन न देयं यस्य कस्यचित् ।<br>प्रीतिदं योगिनां चैव दुर्लभं मरुतामपि ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gopanīyaṃ prayatnena na deyaṃ yasya kasyacit |<br>prītidaṃ yogināṃ caiva durlabhaṃ marutām api ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It should be kept secret with great care, and should not be taught indiscriminately to every one. This gives happiness to the Yogīs, and is not to be easily attained by the maruts (gods of air) even.”</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पायुमूलं वामगुल्फे संपीड्य दृढयत्नतः ।<br>याम्यपादं प्रसार्याथ कराभ्यां धृतपदाङ्गुलिः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāyumūlaṃ vāmagulphe saṃpīḍya dṛḍhayatnataḥ |<br>yāmyapādaṃ prasāryātha karābhyāṃ dhṛtapadāṅguliḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Pressing carefully the anus by the left heel, stretch the right leg, and take hold of the great toe by the hand;</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कण्ठसंकोचनं कृत्वा भ्रुवोर्मध्ये निरीक्षयेत् ।<br>पूरकैर्वायुं संपूर्य महामुद्रा निगद्यते ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhasaṃkocanaṃ kṛtvā bhruvor madhye nirīkṣayet |<br>pūrakair vāyuṃ saṃpūrya mahāmudrā nigadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>contract the throat (not expelling the breath), and fix the gaze between the eye-brows. This is called Mahāmudrā by the wise.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वलितं पलितं चैव जरां मृत्युं निवारयेत् ।<br>क्षयकासं गुदावर्तं प्लीहाजीर्णं ज्वरं तथा ।<br>नाशयेत्सर्वरोगांश्च महामुद्राभिसेवनात् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">valitaṃ palitaṃ caiva jarāṃ mṛtyuṃ nivārayet |<br>kṣayakāsaṃ gudāvartaṃ plīhājīrṇaṃ jvaraṃ tathā |<br>nāśayet sarvarogāṃś ca mahāmudrābhisevanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The practice of Mahāmudrā cures consumption, the obstruction of the bowels, the enlargement of the spleen, indigestion and fever—in fact it cures all diseases.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्र यत्र स्थितो योगी सर्वकार्येषु सर्वदा ।<br>ऊर्ध्वजिह्वः स्थिरो भूत्वा धारयेत्पवनं सदा ।<br>नभोमुद्रा भवेदेषा योगिनां रोगनाशिनी ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yatra yatra sthito yogī sarvakāryeṣu sarvadā |<br>ūrdhvajihvaḥ sthiro bhūtvā dhārayet pavanaṃ sadā |<br>nabhomudrā bhaved eṣā yogināṃ roganāśinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In whatever business a Yogī may be engaged, wherever he may be, let him always keep his tongue turned upwards (towards the soft palate), and restrain the breath. This is called Nabhomudrā; it destroys all the diseases of the Yogī.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उदरे पश्चिमं तानं नाभेरूर्ध्वं तु कारयेत् ।<br>उड्डीनं कुरुते यस्मादविश्रान्तं महाखगः ।<br>उड्डीयानं त्वसौ बन्धो मृत्युमातंगकेसरी ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">udare paścimaṃ tānaṃ nābher ūrdhvaṃ tu kārayet |<br>uḍḍīnaṃ kurute yasmād aviśrāntaṃ mahākhagaḥ |<br>uḍḍīyānaṃ tv asau bandho mṛtyumātaṃgakesarī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contract the bowels equably above and below the navel towards the back, so that the abdominal viscera may touch the back. He who practises this Uḍḍīyāna (Flying up), without ceasing, conquers death. The Great Bird (Breath), by this process, is instantly forced up into the Suṣumṇā, and flies (moves) constantly therein only.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समग्राद्बन्धनाद्ध्येतदुड्डीयानं विशिष्यते ।<br>उड्डीयाने समभ्यस्ते मुक्तिः स्वाभाविकी भवेत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samagrād bandhanād dhy etad uḍḍīyānaṃ viśiṣyate |<br>uḍḍīyāne samabhyaste muktiḥ svābhāvikī bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of all Bandhanas, this is the best. The complete practice of this makes emancipation easy.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कण्ठसंकोचनं कृत्वा चिबुकं हृदये न्यसेत् ।<br>जालंधरे कृते बन्धे षोडशाधारबन्धनम् ।<br>जालंधरमहामुद्रा मृत्योश्च क्षयकारिणी ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhasaṃkocanaṃ kṛtvā cibukaṃ hṛdaye nyaset |<br>jālaṃdhare kṛte bandhe ṣoḍaśādhārabandhanam |<br>jālaṃdharamahāmudrā mṛtyoś ca kṣayakāriṇī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contracting the throat, place the chin on the chest. This is called Jālaṃdhara. By this Bandha the sixteen Ādhāras are closed. This and the Mahāmudrā destroy death.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सिद्धं जालंधरं बन्धं योगिनां सिद्धिदायकम् ।<br>षण्मासमभ्यसेद्यो हि स सिद्धो नात्र संशयः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">siddhaṃ jālaṃdharaṃ bandhaṃ yogināṃ siddhidāyakam |<br>ṣaṇmāsam abhyased yo hi sa siddho nātra saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Jālaṃdhara is a success-giving and well-tried Bandha; he who practises it for six months, becomes an adept without doubt.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पार्ष्णिना वामपादस्य योनिमाकुञ्चयेत्ततः ।<br>नाभिग्रन्थिं मेरुदण्डे संपीड्य यत्नतः सुधीः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pārṣṇinā vāmapādasya yonim ākuñcayet tataḥ |<br>nābhigranthiṃ merudaṇḍe saṃpīḍya yatnataḥ sudhīḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Press with the heel of the left foot the region between the anus and the scrotum, and contract the rectum; carefully press the intestines near the navel on the spine;</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मेढ्रं दक्षिणगुल्फेन दृढबन्धं समाचरेत् ।<br>नाभेरूर्ध्वमधश्चापि तानं कुर्यात्प्रयत्नतः ।<br>जराविनाशिनी मुद्रा मूलबन्धो निगद्यते ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">meḍhraṃ dakṣiṇagulphena dṛḍhabandhaṃ samācaret |<br>nābher ūrdhvam adhaś cāpi tānaṃ kuryāt prayatnataḥ |<br>jarāvināśinī mudrā mūlabandho nigadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and put the right heel on the organ of generation or pubes. This is called Mūlabandha, destroyer of decay.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संसारसागरं तर्तुमभिलषति यः पुमान् ।<br>विरले सुगुप्तो भूत्वा मुद्रामेतां समभ्यसेत् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃsārasāgaraṃ tartum abhilaṣati yaḥ pumān |<br>virale sugupto bhūtvā mudrām etāṃ samabhyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The person who desires to cross the ocean of Existence, let him go to a retired place, and practise in secrecy this Mudrā.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभ्यासाद्बन्धनस्यास्य मरुत्सिद्धिर्भवेद्ध्रुवम् ।<br>साधयेद्यत्नतस्तर्हि मौनी तु विजितालसः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhyāsād bandhanasyāsya marutsiddhir bhaved dhruvam |<br>sādhayed yatnatas tarhi maunī tu vijitālasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the practice of it, the Vāyu (Prāṇa) is controlled undoubtedly; let one silently practise this, without laziness and with care.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वामपादस्य गुल्फेन पायुमूलं निरोधयेत् ।<br>दक्षपादेन तद्गुल्फं संपीड्य यत्नतः सुधीः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vāmapādasya gulphena pāyumūlaṃ nirodhayet |<br>dakṣapādena tad gulphaṃ saṃpīḍya yatnataḥ sudhīḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Close the anal orifice by the heel of the left foot, press that heel with the right foot carefully,</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शनैः शनैश्चालयेत्पार्ष्णिं योनिमाकुञ्चयेच्छनैः ।<br>जालंधरे धारयेत्प्राणं महाबन्धो निगद्यते ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śanaiḥ śanaiś cālayet pārṣṇiṃ yonim ākuñcayec chanaiḥ |<br>jālaṃdhare dhārayet prāṇaṃ mahābandho nigadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>move slowly and slowly the muscles of the rectum, and slowly contract the muscles of the yoni or perineum (space between anus and organ): restrain the breath by Jālaṃdhara. This is called Mahābandha.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महाबन्धः परो बन्धो जरामरणनाशनः ।<br>प्रसादादस्य बन्धस्य साधयेत्सर्ववाञ्छितम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahābandhaḥ paro bandho jarāmaraṇanāśanaḥ |<br>prasādād asya bandhasya sādhayet sarvavāñchitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Mahābandha is the Greatest Bandha; it destroys decay and death: by virtue of this Bandha a man accomplishes all his desires.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रूपयौवनलावण्यं नारीणां पुरुषं विना ।<br>मूलबन्धमहाबन्धौ महावेधं विना तथा ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rūpayauvanalāvaṇyaṃ nārīṇāṃ puruṣaṃ vinā |<br>mūlabandhamahābandhau mahāvedhaṃ vinā tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the beauty, youth and charms of women are in vain without men, so are Mūlabandha and Mahābandha without Mahāvedha.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महाबन्धं समासाद्य उड्डानकुम्भकं चरेत् ।<br>महावेधः समाख्यातो योगिनां सिद्धिदायकः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahābandhaṃ samāsādya uḍḍānakumbhakaṃ caret |<br>mahāvedhaḥ samākhyāto yogināṃ siddhidāyakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sit first in Mahābandha posture, then restrain breath by Uḍḍāna Kumbhaka. This is called Mahāvedha—the giver of success to the Yogīs.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महाबन्धमूलबन्धौ महावेधसमन्वितौ ।<br>प्रत्यहं कुरुते यस्तु स योगी योगवित्तमः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahābandhamūlabandhau mahāvedhasamanvitau |<br>pratyahaṃ kurute yas tu sa yogī yogavittamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Yogī who daily practises Mahābandha and Mūlabandha, accompanied with Mahāvedha, is the best of the Yogīs.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मृत्युतो भयं तस्य न जरा तस्य विद्यते ।<br>गोपनीयः प्रयत्नेन वेधो यं योगिपुंगवैः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na mṛtyuto bhayaṃ tasya na jarā tasya vidyate |<br>gopanīyaḥ prayatnena vedho yaṃ yogipuṃgavaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For him there is no fear of death, and decay does not approach him: this Vedha should be kept carefully secret by the Yogīs.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जिह्वाधो नाडीं संछित्य रसनां चालयेत्सदा ।<br>दोहयेन्नवनीतेन लौहयन्त्रेण कर्षयेत् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jihvādho nāḍīṃ saṃchitya rasanāṃ cālayet sadā |<br>dohayen navanītena lauhayantreṇa karṣayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Cut down the lower tendon of the tongue, (frenulum linguae) and move the tongue constantly: rub it with fresh butter, and draw it out (to lengthen it) with an iron instrument.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं नित्यं समभ्यासाल्लम्बिका दीर्घतां व्रजेत् ।<br>यावद्गच्छेद्भ्रुवोर्मध्ये तदा सिध्यति खेचरी ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ nityaṃ samabhyāsāl lambikā dīrghatāṃ vrajet |<br>yāvad gacched bhruvor madhye tadā sidhyati khecarī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By practising this always, the tongue becomes long, and when it reaches the space between the two eyebrows, then the Khecarī is accomplished.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रसनां तालुमध्ये तु शनैः शनैः प्रवेशयेत् ।<br>कपालकुहरे जिह्वा प्रविष्टा विपरीतगा ।<br>भ्रुवोर्मध्ये गता दृष्टिर्मुद्रा भवति खेचरी ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rasanāṃ tālumadhye tu śanaiḥ śanaiḥ praveśayet |<br>kapālakuhare jihvā praviṣṭā viparītagā |<br>bhruvor madhye gatā dṛṣṭir mudrā bhavati khecarī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then (the tongue being lengthened) practise, turning it upwards and backwards so as to touch the palate, till at length it reaches the holes of the nostrils opening into the mouth. Close those holes with the tongue (thus stopping inspiration), and fix the gaze on the space between the two eyebrows. This is called Khecarī.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न च मूर्च्छा क्षुधा तृष्णा नैवालस्यं प्रजायते ।<br>न च रोगो जरा मृत्युर्देवदेहं प्रपद्यते ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na ca mūrcchā kṣudhā tṛṣṇā naivālasyaṃ prajāyate |<br>na ca rogo jarā mṛtyur devadehaṃ prapadyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By this practice there is neither fainting, nor hunger, nor thirst, nor laziness. There comes neither disease, nor decay, nor death. The body becomes divine.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न चाग्निर्दहते गात्रं न शोषयति मारुतः ।<br>न देहं क्लेदयन्त्यापो दंशयेन्न भुजंगमः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na cāgnir dahate gātraṃ na śoṣayati mārutaḥ |<br>na dehaṃ kledayanty āpo daṃśayen na bhujaṃgamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The body cannot be burned by fire, nor dried up by the air, nor wetted by water, nor bitten by snakes.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लावण्यं च भवेद्गात्रे समाधिर्जायते ध्रुवम् ।<br>कपालवक्त्रसंयोगे रसना रसमाप्नुयात् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lāvaṇyaṃ ca bhaved gātre samādhir jāyate dhruvam |<br>kapālavaktrasaṃyoge rasanā rasam āpnuyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The body becomes beautiful; Samādhi is verily attained, and the tongue touching the holes obtains various juices (it drinks nectar).</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नानाविधिसमुद्भूतमानन्दं च दिने दिने ।<br>आदौ लवणक्षारं च ततस्तिक्तकषायकम् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nānāvidhisamudbhūtam ānandaṃ ca dine dine |<br>ādau lavaṇakṣāraṃ ca tatas tiktakaṣāyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Various juices being produced, day by day the man experiences new sensations; first, he experiences a saltish taste, then alkaline, then bitter, then astringent,</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नवनीतं घृतं क्षीरं दधितक्रमधूनि च ।<br>द्राक्षारसं च पीयूषं जायते रसनोदकम् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">navanītaṃ ghṛtaṃ kṣīraṃ dadhitakramadhūni ca |<br>drākṣārasaṃ ca pīyūṣaṃ jāyate rasanodakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>then he feels the taste of butter, then of ghee, then of milk, then of curd, then of whey, then of honey, then of palm juice, and, lastly, arises the taste of nectar.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभिमूले वसेत्सूर्यस्तालुमूले च चन्द्रमाः ।<br>अमृतं ग्रसते सूर्यस्ततो मृत्युवशो नरः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhimūle vaset sūryas tālumūle ca candramāḥ |<br>amṛtaṃ grasate sūryas tato mṛtyuvaśo naraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sun (the solar Nāḍī or plexus) dwells at the root of the navel, and the moon at the root of the palate;</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऊर्ध्वं च योजयेत्सूर्यं चन्द्रं च अध आनयेत् ।<br>विपरीतकरी मुद्रा सर्वतन्त्रेषु गोपिता ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ūrdhvaṃ ca yojayet sūryaṃ candraṃ ca adha ānayet |<br>viparītakarī mudrā sarvatantreṣu gopitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the process by which the sun is brought upward and the moon carried downward is called Viparītakaraṇī. It is a secret Mudrā in all the Tantras.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भूमौ शिरश्च संस्थाप्य करयुग्मं समाहितः ।<br>ऊर्ध्वपादः स्थिरो भूत्वा विपरीतकरी मता ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhūmau śiraś ca saṃsthāpya karayugmaṃ samāhitaḥ |<br>ūrdhvapādaḥ sthiro bhūtvā viparītakarī matā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Place the head on the ground, with hands spread, raise the legs up, and thus remain steady. This is called Viparītakaraṇī.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुद्रेयं साधयेन्नित्यं जरां मृत्युं च नाशयेत् ।<br>स सिद्धः सर्वलोकेषु प्रलयेऽपि न सीदति ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mudreyaṃ sādhayen nityaṃ jarāṃ mṛtyuṃ ca nāśayet |<br>sa siddhaḥ sarvalokeṣu pralaye ’pi na sīdati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the constant practice of this Mudrā, decay and death are destroyed. He becomes an adept, and does not perish even at Pralaya.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सिद्धासनं समासाद्य कर्णाक्षिनासिकामुखम् ।<br>अङ्गुष्ठतर्जनीमध्यानामादिभिश्च धारयेत् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">siddhāsanaṃ samāsādya karṇākṣināsikāmukham |<br>aṅguṣṭhatarjanīmadhyānāmādibhiś ca dhārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sitting in Siddhāsana, close the two ears with the two thumbs, the eyes with the index fingers, the nostrils with the middle fingers, the upper lip with the fore fingers, and the lower lip with the little fingers.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकीभिः प्राणं संकृष्य अपाने योजयेत्ततः ।<br>षट्चक्राणि क्रमाद्धृत्वा हुंहंसमनुना सुधीः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākībhiḥ prāṇaṃ saṃkṛṣya apāne yojayet tataḥ |<br>ṣaṭ cakrāṇi kramād dhṛtvā huṃhaṃsamanunā sudhīḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Draw in the Prāṇavāyu by Kākī-mudrā, (as in verse 86) and join it with the Apānavāyu; contemplating the six cakras in their order,</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चैतन्यमानयेद्देवीं निद्रिता या भुजंगिनी ।<br>जीवेन सहितां शक्तिं समुत्थाप्य पराम्बुजे ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caitanyam ānayed devīṃ nidritā yā bhujaṃginī |<br>jīvena sahitāṃ śaktiṃ samutthāpya parāmbuje ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>let the wise one awaken the sleeping serpent-Goddess Kuṇḍalinī, by repeating the mantra Huṃ, and Haṃsa, and raising the Śakti (Force-kuṇḍalī) with the jīva, place them at the thousand-petalled lotus.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शक्तिमयं स्वयं भूत्वा परं शिवेन संगमम् ।<br>नानासुखं विहारं च चिन्तयेत्परमं सुखम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaktimayaṃ svayaṃ bhūtvā paraṃ śivena saṃgamam |<br>nānāsukhaṃ vihāraṃ ca cintayet paramaṃ sukham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Being himself full of Śakti, being joined with the great Śiva, let him think of the various pleasures and enjoyments.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिवशक्तिसमायोगादेकान्तं भुवि भावयेत् ।<br>आनन्दमानसो भूत्वा अहं ब्रह्मेति संभवेत् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śivaśaktisamāyogād ekāntaṃ bhuvi bhāvayet |<br>ānandamānaso bhūtvā ahaṃ brahmeti saṃbhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him contemplate on the union of Śiva (spirit) and Śakti (Force or energy) in this world. Being himself all bliss, let him realise that he is the Brahman.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">योनिमुद्रा परा गोप्या देवानामपि दुर्लभा ।<br>सकृत्तद्भावसंसिद्धः समाधिस्थः स एव हि ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yonimudrā parā gopyā devānām api durlabhā |<br>sakṛttadbhāvasaṃsiddhaḥ samādhisthaḥ sa eva hi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This Yonimudrā is a great secret, difficult to be obtained even by the Devas. By once obtaining perfection in its practice, one enters verily into Samādhi.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्महा भ्रूणहा चैव सुरापो गुरुतल्पगः ।<br>एतैः पापैर्न लिप्यते योनिमुद्रानिबन्धनात् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmahā bhrūṇahā caiva surāpo gurutalpagaḥ |<br>etaiḥ pāpair na lipyate yonimudrānibandhanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the practice of this Mudrā, one is never polluted by the sins of killing a Brāhmaṇa, killing a foetus, drinking liquor, or polluting the bed of the Preceptor.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यानि पापानि घोराणि उपपापानि यानि च ।<br>तानि सर्वाणि नश्यन्ति योनिमुद्रानिबन्धनात् ।<br>तस्मादभ्यसनं कुर्याद्यदि मुक्तिं समिच्छति ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāni pāpāni ghorāṇi upapāpāni yāni ca |<br>tāni sarvāṇi naśyanti yonimudrānibandhanāt |<br>tasmād abhyasanaṃ kuryād yadi muktiṃ samicchati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All the mortal sins and the venal sins are completely destroyed by the practice of this Mudrā. Let him therefore practise it, if he wishes for emancipation.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धरामवष्टभ्य करद्वयाभ्याम् ।<br>ऊर्ध्वं क्षिपेत्पादयुगं शिरः खे ।<br>शक्तिप्रबोधाय चिरजीवनाय ।<br>वज्रोलिमुद्रां मुनयो वदन्ति ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharām avaṣṭabhya karadvayābhyām |<br>ūrdhvaṃ kṣipet pādayugaṃ śiraḥ khe |<br>śaktiprabodhāya cirajīvanāya |<br>vajrolimudrāṃ munayo vadanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Place the two palms on the ground, raise the legs in the air upward, the head not touching the earth. This awakens the Śakti, causes long life, and is called Vajroṇi by the sages.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अयं योगो योगश्रेष्ठो योगिनां मुक्तिकारणम् ।<br>अयं हितप्रदो योगो योगिनां सिद्धिदायकः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ayaṃ yogo yogaśreṣṭho yogināṃ muktikāraṇam |<br>ayaṃ hitaprado yogo yogināṃ siddhidāyakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This practice is the highest of Yogas; it causes emancipation, and this beneficial Yoga gives perfection to the Yogīs.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतद्योगप्रसादेन बिन्दुसिद्धिर्भवेद्ध्रुवम् ।<br>सिद्धे बिन्दौ महायत्ने किं न सिध्यति भूतले ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etad yogaprasādena bindusiddhir bhaved dhruvam |<br>siddhe bindau mahāyatne kiṃ na sidhyati bhūtale ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By virtue of this Yoga, the Bindusiddhi (retention of seed) is obtained, and when that Siddhi is obtained what else can he not attain in this world.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोगेन महता युक्तो यदि मुद्रां समाचरेत् ।<br>तथापि सकला सिद्धिस्तस्य भवति निश्चितम् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhogena mahatā yukto yadi mudrāṃ samācaret |<br>tathāpi sakalā siddhis tasya bhavati niścitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though immersed in manifold pleasures, if he practises this Mudrā, he attains verily all perfections.</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मूलाधारे आत्मशक्तिः कुण्डली परदेवता ।<br>शयिता भुजगाकारा सार्धत्रिवलयान्विता ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mūlādhāre ātmaśaktiḥ kuṇḍalī paradevatā |<br>śayitā bhujagākārā sārdhatrivalayānvitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The great goddess Kuṇḍalinī, the energy of Self, Ātmaśakti (spiritual force), sleeps in the Mūlādhāra (rectum); she has the form of a serpent having three coils and a half.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यावत्सा निद्रिता देहे तावज्जीवः पशुर्यथा ।<br>ज्ञानं न जायते तावत्कोटियोगं समभ्यसेत् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāvat sā nidritā dehe tāvaj jīvaḥ paśur yathā |<br>jñānaṃ na jāyate tāvat koṭiyogaṃ samabhyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So long as she is asleep in the body, the Jīva is a mere animal, and true knowledge does not arise, though he may practise ten millions of Yoga.</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उद्घाटयेत्कवाटं च यथा कुञ्चिकया हठात् ।<br>कुण्डलिन्याः प्रबोधेन ब्रह्मद्वारं विभेदयेत् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">udghāṭayet kavāṭaṃ ca yathā kuñcikayā haṭhāt |<br>kuṇḍalinyāḥ prabodhena brahmadvāraṃ vibhedayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As by a key a door is opened, so by awakening the Kuṇḍalinī by Haṭha Yoga, the door of Brahman is unlocked.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाभिं बृहद्वेष्टनं च न च नग्नं बहिः स्थितम् ।<br>गोपनीयगृहे स्थित्वा शक्तिचालनमभ्यसेत् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nābhiṃ bṛhadveṣṭanaṃ ca na ca nagnaṃ bahiḥ sthitam |<br>gopanīyagṛhe sthitvā śakticālanam abhyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Encircling the loins with a piece of cloth, seated in a secret room, not naked in an outer room, let him practise the Śakticālana.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वितस्तिप्रमितं दीर्घं विस्तारे चतुरङ्गुलम् ।<br>मृदुलं धवलं सूक्ष्मवेष्टनाम्बरलक्षणम् ।<br>एवमम्बरमुक्तं च कटिसूत्रेण योजयेत् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vitastipramitaṃ dīrghaṃ vistāre caturaṅgulam |<br>mṛdulaṃ dhavalaṃ sūkṣmaveṣṭanāmbaralakṣaṇam |<br>evam ambaram uktaṃ ca kaṭisūtreṇa yojayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One cubit long, and four fingers (3 inches) wide, should be the encircling cloth, soft, white and of fine texture. Join this cloth with the Kaṭisūtra (a string worn round the loins).</p></div>
+</div>
+<div class="bv" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भास्मना गात्रसंलिप्तं सिद्धासनं समाचरेत् ।<br>नासाभ्यां प्राणमाकृष्य अपाने योजयेद्बलात् ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhāsmanā gātrasaṃliptaṃ siddhāsanaṃ samācaret |<br>nāsābhyāṃ prāṇam ākṛṣya apāne yojayed balāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Rub the body with ashes, sit in Siddhāsana-posture, drawing the Prāṇavāyu with the nostrils, forcibly join it with the Apāna.</p></div>
+</div>
+<div class="bv" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावदाकुञ्चयेद्गुह्यं शनैरश्विनिमुद्रया ।<br>यावद्गच्छेत्सुषुम्णायां वायुः प्रकाशयेद्धठात् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvad ākuñcayed guhyaṃ śanair aśvinimudrayā |<br>yāvad gacchet suṣumṇāyāṃ vāyuḥ prakāśayed dhaṭhāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contract the rectum slowly by the Aśvinī Mudrā, so long as the Vāyu does not enter the Suṣumṇā, and manifests its presence.</p></div>
+</div>
+<div class="bv" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावद्वायुप्रभेदेन कुम्भिका च भुजंगिनी ।<br>बद्धश्वासस्ततो भूत्वा च ऊर्ध्वमात्रं प्रपद्यते ।<br>शब्दद्वयं फलैकं तु योनिमुद्रां च चालयेत् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvad vāyuprabhedena kumbhikā ca bhujaṃginī |<br>baddhaśvāsas tato bhūtvā ca ūrdhvamātraṃ prapadyate |<br>śabdadvayaṃ phalaikaṃ tu yonimudrāṃ ca cālayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By restraining the breath by Kumbhaka in this way, the Serpent Kuṇḍalinī, feeling suffocated awakes and rises upwards to the Brahmarandhra.</p></div>
+</div>
+<div class="bv" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विना शक्तिचालनेन योनिमुद्रा न सिध्यति ।<br>आदौ चालनमभ्यस्य योनिमुद्रां समभ्यसेत् ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vinā śakticālanena yonimudrā na sidhyati |<br>ādau cālanam abhyasya yonimudrāṃ samabhyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Without the Śakticālana, the Yonimudrā is not complete or perfected; first the Cālana should be practised, and then the Yonimudrā should be learnt.</p></div>
+</div>
+<div class="bv" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इति ते कथितं चण्ड प्रकारं शक्तिचालनम् ।<br>गोपनीयं प्रयत्नेन दिने दिने समभ्यसेत् ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iti te kathitaṃ caṇḍa prakāraṃ śakticālanam |<br>gopanīyaṃ prayatnena dine dine samabhyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O Caṇḍakāpāli! thus have I taught thee the Śakticālana. Preserve it with care: and practise it daily.</p></div>
+</div>
+<div class="bv" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुद्रेयं परमा गोप्या जरामरणनाशिनी ।<br>तस्मादभ्यसनं कार्यं योगिभिः सिद्धिकाङ्क्षिभिः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mudreyaṃ paramā gopyā jarāmaraṇanāśinī |<br>tasmād abhyasanaṃ kāryaṃ yogibhiḥ siddhikāṅkṣibhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This mudrā should be kept carefully concealed. It destroys decay and death. Therefore the Yogī, desirous of perfection, should practise it.</p></div>
+</div>
+<div class="bv" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यं योऽभ्यसते योगी सिद्धिस्तस्य करे स्थिता ।<br>तस्य विग्रहसिद्धिः स्याद्रोगाणां संक्षयो भवेत् ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaṃ yo ’bhyasate yogī siddhis tasya kare sthitā |<br>tasya vigrahasiddhiḥ syād rogāṇāṃ saṃkṣayo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Yogī who practises this daily, acquires adeptship, attains Vigrahasiddhi and all his diseases are cured.</p></div>
+</div>
+<div class="bv" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उदरे पश्चिमं तानं कृत्वा च तडागाकृति ।<br>तडागी सा परा मुद्रा जरामृत्युविनाशिनी ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">udare paścimaṃ tānaṃ kṛtvā ca taḍāgākṛti |<br>taḍāgī sā parā mudrā jarāmṛtyuvināśinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Sitting in Paścimottāna-posture, make the stomach like a tank (hollow). This is Taḍāgī (Tank) Mudrā, destroyer of decay and death.</p></div>
+</div>
+<div class="bv" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुखं संमुद्रितं कृत्वा जिह्वामूलं प्रचालयेत् ।<br>शनैर्ग्रसेदमृतं तन्माण्डुकीं मुद्रिकां विदुः ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mukhaṃ saṃmudritaṃ kṛtvā jihvāmūlaṃ pracālayet |<br>śanair grased amṛtaṃ tan māṇḍukīṃ mudrikāṃ viduḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Closing the mouth, move the tip of the tongue towards the palate, and taste slowly the nectar (flowing from the Thousand-petalled Lotus). This is Frog-mudrā.</p></div>
+</div>
+<div class="bv" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वलितं पलितं नैव जायते नित्ययौवनम् ।<br>न केशे जायते पाको यः कुर्यान्नित्य माण्डुकीम् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">valitaṃ palitaṃ naiva jāyate nityayauvanam |<br>na keśe jāyate pāko yaḥ kuryān nitya māṇḍukīm ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The body never sickens or becomes old, and it retains perpetual youth; the hair of him who practises this never grows white.</p></div>
+</div>
+<div class="bv" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेत्राञ्जनं समालोक्य आत्मारामं निरीक्षयेत् ।<br>सा भवेच्छांभवी मुद्रा सर्वतन्त्रेषु गोपिता ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">netrāñjanaṃ samālokya ātmārāmaṃ nirīkṣayet |<br>sā bhavec chāṃbhavī mudrā sarvatantreṣu gopitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fixing the gaze between the two eye-brows, behold the Self-existent. This is Śāmbhavī, secret in all the Tantras.</p></div>
+</div>
+<div class="bv" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वेदशास्त्रपुराणानि सामान्यगणिका इव ।<br>इयं तु शांभवी मुद्रा गुप्ता कुलवधूरिव ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vedaśāstrapurāṇāni sāmānyagaṇikā iva |<br>iyaṃ tu śāṃbhavī mudrā guptā kulavadhūr iva ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Vedas, the scriptures, the Purāṇas are like public women, but this Śāmbhavī should be guarded as if it were a lady of a respectable family.</p></div>
+</div>
+<div class="bv" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स एव आदिनाथश्च स च नारायणः स्वयम् ।<br>स च ब्रह्मा सृष्टिकारी यो मुद्रां वेत्ति शांभवीम् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa eva ādināthaś ca sa ca nārāyaṇaḥ svayam |<br>sa ca brahmā sṛṣṭikārī yo mudrāṃ vetti śāṃbhavīm ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He, who knows this Śāmbhavī, is like the Ādinātha, he is a Nārāyaṇa, he is Brahmā the Creator.</p></div>
+</div>
+<div class="bv" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सत्यं सत्यं पुनः सत्यं सत्यमुक्तं महेश्वर ।<br>शांभवीं यो विजानीयात्स च ब्रह्म न चान्यथा ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">satyaṃ satyaṃ punaḥ satyaṃ satyam uktaṃ maheśvara |<br>śāṃbhavīṃ yo vijānīyāt sa ca brahma na cānyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Maheśvara has said, “Truly, truly, and again truly, he who knows the Śāmbhavī, is Brahman. There is no doubt of this.”</p></div>
+</div>
+<div class="bv" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कथिता शांभवी मुद्रा शृणुष्व पञ्चधारणाम् ।<br>धारणानि समासाद्य किं न सिध्यति भूतले ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kathitā śāṃbhavī mudrā śṛṇuṣva pañcadhāraṇām |<br>dhāraṇāni samāsādya kiṃ na sidhyati bhūtale ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Śāmbhavī has been explained; hear now the five Dhāraṇās. Learning these five Dhāraṇās, what cannot be accomplished in this world?</p></div>
+</div>
+<div class="bv" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनेन नरदेहेन स्वर्गेषु गमनागमम् ।<br>मनोगतिर्भवेत्तस्य खेचरत्वं न चान्यथा ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anena naradehena svargeṣu gamanāgamam |<br>manogatir bhavet tasya khecaratvaṃ na cānyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By this, with the human body one can visit and revisit Svargaloka, he can go wherever he likes, as swiftly as mind, he acquires the faculty of walking in the sky. These five Dhāraṇās are: Pārthivī (earthy), Āmbhasī (Watery), Vāyavī (aerial), Āgneyī (Fiery), and Ākāśī (Ethereal).</p></div>
+</div>
+<div class="bv" id="v70">
+<p class="bv-n"><a href="#v70">70</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्तत्त्वं हरितालदेशरचितं भौमं लकारान्वितं ।<br>वेदास्रं कमलासनेन सहितं कृत्वा हृदि स्थायिनम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा स्तम्भकरी सदा क्षितिजयं कुर्यादधोधारणा ॥⁠ ७० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yat tattvaṃ haritāladeśaracitaṃ bhaumaṃ lakārānvitaṃ |<br>vedāsraṃ kamalāsanena sahitaṃ kṛtvā hṛdi sthāyinam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā stambhakarī sadā kṣitijayaṃ kuryād adhodhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Pṛthivītattva has the colour of orpiment (yellow), the letter (la) is its secret symbol or seed, its form is four-sided, and Brahmā, its presiding deity. Place this Tattva in the heart, and fix by Kumbhaka the Prāṇavāyus and the Citta there for the period of five ghaṭikās (2½ hours). This is called Adhodhāraṇā. By this, one conquers the Earth, and no earthy-elements can injure him: and it causes steadiness.</p></div>
+</div>
+<div class="bv" id="v71">
+<p class="bv-n"><a href="#v71">71</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पार्थिवीधारणामुद्रां यः करोति च नित्यशः ।<br>मृत्युंजयः स्वयं सोऽपि स सिद्धो विचरेद्भुवि ॥⁠ ७१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pārthivīdhāraṇāmudrāṃ yaḥ karoti ca nityaśaḥ |<br>mṛtyuṃjayaḥ svayaṃ so ’pi sa siddho vicared bhuvi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who practises this dhāraṇā, becomes like the conqueror of Death; as an Adept he walks over this earth.</p></div>
+</div>
+<div class="bv" id="v72">
+<p class="bv-n"><a href="#v72">72</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शङ्खेन्दुप्रतिमं च कुन्दधवलं तत्त्वं किलालं शुभं ।<br>तत्पीयूषवकारबीजसहितं युक्तं सदा विष्णुना ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा दुःसहतापपापहरिणी स्यादाम्भसी धारणा ॥⁠ ७२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṅkhendupratimaṃ ca kundadhavalaṃ tattvaṃ kilālaṃ śubhaṃ |<br>tat pīyūṣavakārabījasahitaṃ yuktaṃ sadā viṣṇunā |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā duḥsahatāpapāpahariṇī syād āmbhasī dhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Water-Tattva is white like the Kunda-flower or a conch or the moon, its form is circular like the moon, the letter (va) is the seed of this ambrosial element, and Viṣṇu is its presiding deity. By Yoga, produce the water-tattva in the heart, and fix there the Prāṇa with the Citta (consciousness), for five ghaṭikās, practising Kumbhaka. This is Watery Dhāraṇā; it is the destroyer of all sorrows. Water cannot injure him who practises this.</p></div>
+</div>
+<div class="bv" id="v73">
+<p class="bv-n"><a href="#v73">73</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आम्भसीं परमां मुद्रां यो जानाति स योगवित् ।<br>जले च गभीरे घोरे मरणं तस्य नो भवेत् ॥⁠ ७३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āmbhasīṃ paramāṃ mudrāṃ yo jānāti sa yogavit |<br>jale ca gabhīre ghore maraṇaṃ tasya no bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Āmbhasī is a great mudrā; the Yogī who knows it, never meets death even in the deepest water.</p></div>
+</div>
+<div class="bv" id="v74">
+<p class="bv-n"><a href="#v74">74</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इयं तु परमा मुद्रा गोपनीया प्रयत्नतः ।<br>प्रकाशात्सिद्धिहानिः स्यात्सत्यं वच्मि च तत्त्वतः ॥⁠ ७४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iyaṃ tu paramā mudrā gopanīyā prayatnataḥ |<br>prakāśāt siddhihāniḥ syāt satyaṃ vacmi ca tattvataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This should be kept carefully concealed. By revealing it success is lost, verily I tell you the truth.</p></div>
+</div>
+<div class="bv" id="v75">
+<p class="bv-n"><a href="#v75">75</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यन्नाभिस्थितमिन्द्रगोपसदृशं बीजत्रिकोणान्वितं ।<br>तत्त्वं तेजमयं प्रदीप्तमरुणं रुद्रेण यत्सिद्धिदम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा कालगभीरभीतिहरणी वैश्वानरी धारणा ॥⁠ ७५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yan nābhisthitam indragopasadṛśaṃ bījatrikoṇānvitaṃ |<br>tattvaṃ tejamayaṃ pradīptam aruṇaṃ rudreṇa yat siddhidam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā kālagabhīrabhītiharaṇī vaiśvānarī dhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Fire-Tattva is situated at the navel, its colour is red like the Indragopa insect, its form is triangular, its seed is (ra), its presiding deity is Rudra. It is refulgent like the sun, and the giver of success. Fix the Prāṇa along with the Citta in this Tattva for five ghaṭikās. This is called Fire-Dhāraṇā, destroyer of the fear of dreadful death, and fire cannot injure him.</p></div>
+</div>
+<div class="bv" id="v76">
+<p class="bv-n"><a href="#v76">76</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रदीप्ते ज्वलिते वह्नौ यदि पतति साधकः ।<br>एतन्मुद्राप्रसादेन स जीवति न मृत्युभाक् ॥⁠ ७६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pradīpte jvalite vahnau yadi patati sādhakaḥ |<br>etanmudrāprasādena sa jīvati na mṛtyubhāk ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the practitioner is thrown into burning fire, by virtue of this Mudrā he remains alive, without fear of death.</p></div>
+</div>
+<div class="bv" id="v77">
+<p class="bv-n"><a href="#v77">77</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यद्भिन्नाञ्जनपुञ्जसंनिभमिदं धूम्रावभासं परं ।<br>तत्त्वं सत्त्वमयं यकारसहितं यत्रेश्वरो देवता ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा खे गमनं करोति यमिनां स्याद्वायवी धारणा ॥⁠ ७७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yad bhinnāñjanapuñjasaṃnibham idaṃ dhūmrāvabhāsaṃ paraṃ |<br>tattvaṃ sattvamayaṃ yakārasahitaṃ yatreśvaro devatā |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā khe gamanaṃ karoti yamināṃ syād vāyavī dhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Air-tattva is black as unguent for the eyes (collyrium), the letter (ya) is its seed, and Īśvara its presiding deity. This Tattva is full of Sattva quality. Fix the Prāṇa and the Citta for five ghaṭikās in this Tattva. This is Vāyavīdhāraṇā. By this, the practitioner walks in the air.</p></div>
+</div>
+<div class="bv" id="v78">
+<p class="bv-n"><a href="#v78">78</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इयं तु परमा मुद्रा जरामृत्युविनाशिनी ।<br>वायुना म्रियते नापि खे च गतिप्रदायिनी ॥⁠ ७८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iyaṃ tu paramā mudrā jarāmṛtyuvināśinī |<br>vāyunā mriyate nāpi khe ca gatipradāyinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This great Mudrā destroys decay and death. Its practitioner is never killed by any aerial disturbances; by its virtue one walks in the air.</p></div>
+</div>
+<div class="bv" id="v79">
+<p class="bv-n"><a href="#v79">79</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शठाय भक्तिहीनाय न देया यस्य कस्यचित् ।<br>दत्ते च सिद्धिहानिः स्यात्सत्यं वच्मि च चण्ड ते ॥⁠ ७९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṭhāya bhaktihīnāya na deyā yasya kasyacit |<br>datte ca siddhihāniḥ syāt satyaṃ vacmi ca caṇḍa te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This should not be taught to the wicked or to those devoid of faith. By so doing success is lost; O Caṇḍa! this is verily the truth.</p></div>
+</div>
+<div class="bv" id="v80">
+<p class="bv-n"><a href="#v80">80</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्सिन्धौ वरशुद्धवारिसदृशं व्योमं परं भासितं ।<br>तत्त्वं देवसदाशिवेन सहितं बीजं हकारान्वितम् ।<br>प्राणं तत्र विनीय पञ्चघटिकाश्चित्तान्वितं धारयेद् ।<br>एषा मोक्षकवाटभेदनकरी तु स्यान्नभोधारणा ॥⁠ ८० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yat sindhau varaśuddhavārisadṛśaṃ vyomaṃ paraṃ bhāsitaṃ |<br>tattvaṃ devasadāśivena sahitaṃ bījaṃ hakārānvitam |<br>prāṇaṃ tatra vinīya pañcaghaṭikāś cittānvitaṃ dhārayed |<br>eṣā mokṣakavāṭabhedanakarī tu syān nabhodhāraṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Ether-Tattva has the colour of pure sea-water, (ha) is its seed, its presiding deity is Sadāśiva. Fix the Prāṇa along with Citta for five ghaṭikās in this Tattva. This is Ether-Dhāraṇā. It opens the gates of emancipation.</p></div>
+</div>
+<div class="bv" id="v81">
+<p class="bv-n"><a href="#v81">81</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकाशीधारणां मुद्रां यो वेत्ति स च योगवित् ।<br>न मृत्युर्जायते तस्य प्रलये नावसीदति ॥⁠ ८१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākāśīdhāraṇāṃ mudrāṃ yo vetti sa ca yogavit |<br>na mṛtyur jāyate tasya pralaye nāvasīdati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who knows this Dhāraṇā is the real Yogī. Death does not approach him, nor does he perish at the Pralaya.</p></div>
+</div>
+<div class="bv" id="v82">
+<p class="bv-n"><a href="#v82">82</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आकुञ्चयेद्गुदद्वारं प्रकाशयेत्पुनः पुनः ।<br>सा भवेदश्विनी मुद्रा शक्तिप्रबोधकारिणी ॥⁠ ८२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākuñcayed gudadvāraṃ prakāśayet punaḥ punaḥ |<br>sā bhaved aśvinī mudrā śaktiprabodhakāriṇī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contract and dilate the anal aperture again and again, this is called Aśvinīmudrā. It awakens the Śakti (Kuṇḍalinī).</p></div>
+</div>
+<div class="bv" id="v83">
+<p class="bv-n"><a href="#v83">83</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्विनी परमा मुद्रा गुह्यरोगविनाशिनी ।<br>बलपुष्टिकरी चैव अकालमरणं हरेत् ॥⁠ ८३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśvinī paramā mudrā guhyarogavināśinī |<br>balapuṣṭikarī caiva akālamaraṇaṃ haret ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This Aśvinī is a great Mudrā; it destroys all diseases of the rectum; it gives strength and vigour, and prevents premature death.</p></div>
+</div>
+<div class="bv" id="v84">
+<p class="bv-n"><a href="#v84">84</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कण्ठपृष्टे क्षिपेत्पादौ पाशवद्दृढबन्धनम् ।<br>सा एव पाशिनी मुद्रा शक्तिप्रबोधकारिणी ॥⁠ ८४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhapṛṣṭe kṣipet pādau pāśavad dṛḍhabandhanam |<br>sā eva pāśinī mudrā śaktiprabodhakāriṇī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Throw the two legs on the neck towards the back, holding them strongly together like a Pāśa (a noose). This is called Pāśinīmudrā; it awakens the Śakti (Kuṇḍalinī).</p></div>
+</div>
+<div class="bv" id="v85">
+<p class="bv-n"><a href="#v85">85</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पाशिनी महती मुद्रा बलपुष्टिविधायिनी ।<br>साधनीया प्रयत्नेन साधकैः सिद्धिकाङ्क्षिभिः ॥⁠ ८५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāśinī mahatī mudrā balapuṣṭividhāyinī |<br>sādhanīyā prayatnena sādhakaiḥ siddhikāṅkṣibhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This grand Mudrā gives strength and nourishment. It should be practised with care by those who desire success.</p></div>
+</div>
+<div class="bv" id="v86">
+<p class="bv-n"><a href="#v86">86</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकचञ्चुवदास्येन पिबेद्वायुं शनैः शनैः ।<br>काकी मुद्रा भवेदेषा सर्वरोगविनाशिनी ॥⁠ ८६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākacañcuvad āsyena pibed vāyuṃ śanaiḥ śanaiḥ |<br>kākī mudrā bhaved eṣā sarvarogavināśinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Contract the lips, like the beak of a crow, and drink (draw in) the air slowly and slowly. This is Kākī (crow) mudrā, destroyer of all diseases.</p></div>
+</div>
+<div class="bv" id="v87">
+<p class="bv-n"><a href="#v87">87</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">काकीमुद्रा परा मुद्रा सर्वतन्त्रेषु गोपिता ।<br>अस्याः प्रसादमात्रेण न रोगी काकवद्भवेत् ॥⁠ ८७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kākīmudrā parā mudrā sarvatantreṣu gopitā |<br>asyāḥ prasādamātreṇa na rogī kākavad bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Kākī Mudrā is a great Mudrā, kept secret in all Tantras. By virtue of this, one becomes free from disease like a crow.</p></div>
+</div>
+<div class="bv" id="v88">
+<p class="bv-n"><a href="#v88">88</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कण्ठमग्नजले स्थित्वा नासाभ्यां जलमाहरेत् ।<br>मुखान्निर्गमयेत्पश्चात्पुनर्वक्त्रेण चाहरेत् ॥⁠ ८८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kaṇṭhamagnajale sthitvā nāsābhyāṃ jalam āharet |<br>mukhān nirgamayet paścāt punar vaktreṇa cāharet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Stand in neck-deep water, draw in the water through the nostrils, and throw it out by the mouth.</p></div>
+</div>
+<div class="bv" id="v89">
+<p class="bv-n"><a href="#v89">89</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नासाभ्यां रेचयेत्पश्चात्कुर्यादेवं पुनः पुनः ।<br>मातङ्गिनी परा मुद्रा जरामृत्युविनाशिनी ॥⁠ ८९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāsābhyāṃ recayet paścāt kuryād evaṃ punaḥ punaḥ |<br>mātaṅginī parā mudrā jarāmṛtyuvināśinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then draw in the water through [the mouth and expel it through] the nostrils. Let one repeat this again and again. This is called Elephant-mudrā, destroyer of decay and death.</p></div>
+</div>
+<div class="bv" id="v90">
+<p class="bv-n"><a href="#v90">90</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विरले निर्जने देशे स्थित्वा चैकाग्रमानसः ।<br>कुर्यान्मातङ्गिनीं मुद्रां मातङ्ग इव जायते ॥⁠ ९० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">virale nirjane deśe sthitvā caikāgramānasaḥ |<br>kuryān mātaṅginīṃ mudrāṃ mātaṅga iva jāyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In a solitary place, free from human intrusion, one should practise with fixed attention this Elephant mudrā: by so doing, he becomes strong like Elephant.</p></div>
+</div>
+<div class="bv" id="v91">
+<p class="bv-n"><a href="#v91">91</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यत्र यत्र स्थितो योगी सुखमत्यन्तमश्नुते ।<br>तस्मात्सर्वप्रयत्नेन साधयेन्मुद्रिकां पराम् ॥⁠ ९१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yatra yatra sthito yogī sukham atyantam aśnute |<br>tasmāt sarvaprayatnena sādhayen mudrikāṃ parām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Wherever he may be, by this process the Yogī enjoys great pleasure; therefore this mudrā should be practised with great care.</p></div>
+</div>
+<div class="bv" id="v92">
+<p class="bv-n"><a href="#v92">92</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वक्त्रं किंचित्सुप्रसार्य चानिलं गलया पिबेत् ।<br>सा भवेद्भुजगी मुद्रा जरामृत्युविनाशिनी ॥⁠ ९२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaktraṃ kiṃcitsuprasārya cānilaṃ galayā pibet |<br>sā bhaved bhujagī mudrā jarāmṛtyuvināśinī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Extending the neck a little forward, let him drink (draw in) air through the œsophagus; this is called Serpent-mudrā, destroyer of decay and death.</p></div>
+</div>
+<div class="bv" id="v93">
+<p class="bv-n"><a href="#v93">93</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यावच्च उदरे रोगमजीर्णादि विशेषतः ।<br>तत्सर्वं नाशयेदाशु यत्र मुद्रा भुजंगिनी ॥⁠ ९३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāvac ca udare rogam ajīrṇādi viśeṣataḥ |<br>tat sarvaṃ nāśayed āśu yatra mudrā bhujaṃginī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This Serpent-mudrā quickly destroys all stomach diseases, especially indigestion, dyspepsia, &amp;c.</p></div>
+</div>
+<div class="bv" id="v94">
+<p class="bv-n"><a href="#v94">94</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इदं तु मुद्रापटलं कथितं चण्ड ते शुभम् ।<br>वल्लभं सर्वसिद्धानां जरामरणनाशनम् ॥⁠ ९४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">idaṃ tu mudrāpaṭalaṃ kathitaṃ caṇḍa te śubham |<br>vallabhaṃ sarvasiddhānāṃ jarāmaraṇanāśanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O Caṇḍakāpāli! thus have I recited to thee the chapter on Mudrās. This is beloved of all adepts, and destroys decay and death.</p></div>
+</div>
+<div class="bv" id="v95">
+<p class="bv-n"><a href="#v95">95</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शठाय भक्तिहीनाय न देयं यस्य कस्यचित् ।<br>गोपनीयं प्रयत्नेन दुर्लभं मरुतामपि ॥⁠ ९५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṭhāya bhaktihīnāya na deyaṃ yasya kasyacit |<br>gopanīyaṃ prayatnena durlabhaṃ marutām api ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This should not be taught indiscriminately, nor to a wicked person, nor to one devoid of faith; this should be preserved secret with great care; it is difficult to be attained even by the Devas.</p></div>
+</div>
+<div class="bv" id="v96">
+<p class="bv-n"><a href="#v96">96</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋजवे शान्तचित्ताय गुरुभक्तिपराय च ।<br>कुलीनाय प्रदातव्यं भोगमुक्तिप्रदायकम् ॥⁠ ९६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛjave śāntacittāya gurubhaktiparāya ca |<br>kulīnāya pradātavyaṃ bhogamuktipradāyakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These Mudrās which give happiness and emancipation should be taught to a guileless, calm and peace-minded person, who is devoted to his Teacher and comes of good family.</p></div>
+</div>
+<div class="bv" id="v97">
+<p class="bv-n"><a href="#v97">97</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुद्राणां पटलं ह्येतत्सर्वव्याधिविनाशनम् ।<br>नित्यमभ्यासशीलस्य जठराग्निविवर्धनम् ॥⁠ ९७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mudrāṇāṃ paṭalaṃ hy etat sarvavyādhivināśanam |<br>nityam abhyāsaśīlasya jaṭharāgnivivardhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These Mudrās destroy all diseases. They increase the gastric fire of him who practises them daily.</p></div>
+</div>
+<div class="bv" id="v98">
+<p class="bv-n"><a href="#v98">98</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न तस्य जायते मृत्युर्नास्य जरादिकं तथा ।<br>नाग्निजलभयं तस्य वायोरपि कुतो भयम् ॥⁠ ९८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tasya jāyate mṛtyur nāsya jarādikaṃ tathā |<br>nāgnijalabhayaṃ tasya vāyor api kuto bhayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To him death never comes, nor decay, &amp;c.; there is no fear to him from fire and water, nor from air.</p></div>
+</div>
+<div class="bv" id="v99">
+<p class="bv-n"><a href="#v99">99</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कासः श्वासः प्लीहा कुष्ठं श्लेष्मरोगाश्च विंशतिः ।<br>मुद्राणां साधनाच्चैव विनश्यन्ति न संशयः ॥⁠ ९९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāsaḥ śvāsaḥ plīhā kuṣṭhaṃ śleṣmarogāś ca viṃśatiḥ |<br>mudrāṇāṃ sādhanāc caiva vinaśyanti na saṃśayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Cough, asthma, enlargement of spleen, leprosy, being diseases of twenty sorts, are verily destroyed by the practice of these Mudrās.</p></div>
+</div>
+<div class="bv" id="v100">
+<p class="bv-n"><a href="#v100">100</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहुना किमिहोक्तेन सारं वच्मि च चण्ड ते ।<br>नास्ति मुद्रासमं किंचित्सिद्धिदं क्षितिमण्डले ॥⁠ १०० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahunā kim ihoktena sāraṃ vacmi ca caṇḍa te |<br>nāsti mudrāsamaṃ kiṃcit siddhidaṃ kṣitimaṇḍale ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O Caṇḍa! What more shall I tell thee? In short, there is nothing in this world like the Mudrās for giving quick success.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2.html"><span>Before</span> Thirty-two postures for yoga</a>
+<a rel="next" href="4.html"><span>After</span> Withdrawing the mind from the senses</a>
+</nav>
 </article>
 </main>
 </body>

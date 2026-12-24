@@ -1,76 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1f3a52">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viṣṇu Smṛti 11 · Indic Library</title>
+<title>Viṣṇu Smṛti 11: The ordeal by fire · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Viṣṇu Smṛti, Adhyāya 11: 12 verses in Sanskrit and transliteration, with an English translation. It begins: athāgniḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Viṣṇu Smṛti, chapter 11: The ordeal by fire. 12 verses in Sanskrit and transliteration, with an English translation. “Now follows the (rule regarding the ordeal by) fire.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/vishnu-smriti/11">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Viṣṇu Smṛti 11 · Indic Library">
-<meta property="og:description" content="Viṣṇu Smṛti, Adhyāya 11: 12 verses in Sanskrit and transliteration, with an English translation. It begins: athāgniḥ.">
+<meta property="og:title" content="Viṣṇu Smṛti 11: The ordeal by fire · Indic Library">
+<meta property="og:description" content="Viṣṇu Smṛti, chapter 11: The ordeal by fire. 12 verses in Sanskrit and transliteration, with an English translation. “Now follows the (rule regarding the ordeal by) fire.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/vishnu-smriti/11">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="10.html">
+<link rel="next" href="12.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Viṣṇu Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Viṣṇu Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Viṣṇu Smṛti <span class="ref">11</span> <span class="ref-sa" lang="sa">११</span></h1>
-<p class="ch-sub">Adhyāya 11: 12 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Viṣṇu Smṛti" data-sa="विष्णुस्मृतिः" data-ref="11">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ११</p>
+<p class="over">Chapter 11</p>
+<h1>The ordeal by fire</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-vishnu-smriti">V. Krishnamacharya’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-vishnu-smriti">Julius Jolly, 1880</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">11.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथाग्निः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athāgniḥ ||</p></div><div class="bv-en" data-show="en"><p>Now follows the (rule regarding the ordeal by) fire.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">11.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षोडशाङ्गुलं तावदन्तरं मण्डलसप्तकं कुर्यात् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣoḍaśāṅgulaṃ tāvad antaraṃ maṇḍalasaptakaṃ kuryāt ||</p></div><div class="bv-en" data-show="en"><p>He must make seven circles, sixteen Aṅgulas in breadth each, the intervals being of the same breadth.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">11.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः प्राङ्मुखस्य प्रसारितभुजद्वयस्य सप्ताश्वत्थपत्राणि करयोर्दद्यात् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ prāṅmukhasya prasāritabhujadvayasya saptāśvatthapatrāṇi karayor dadyāt ||</p></div><div class="bv-en" data-show="en"><p>Thereupon he must place seven leaves of the holy fig-tree into the hands of the person (about to perform the ordeal), who must turn his face towards the east and stretch out both arms.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">11.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तानि च करद्वयसहितानि सूत्रेण वेष्टयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāni ca karadvayasahitāni sūtreṇa veṣṭayet ||</p></div><div class="bv-en" data-show="en"><p>Those (leaves) and his hands he must bind together with a thread.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">11.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततस्तत्राग्निवर्णं लोहपिण्डं पञ्चाशत्पलिकं समं न्यसेत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatas tatrāgnivarṇaṃ lohapiṇḍaṃ pañcāśatpalikaṃ samaṃ nyaset ||</p></div><div class="bv-en" data-show="en"><p>Then he must place into his hands a ball made of iron, red-hot, fifty Palas in weight, and smooth.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">11.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तमादाय नातिद्रुतं नातिविलम्बितं मण्डलेषु पादन्यासं कुर्वन्व्रजेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tam ādāya nātidrutaṃ nātivilambitaṃ maṇḍaleṣu pādanyāsaṃ kurvan vrajet ||</p></div><div class="bv-en" data-show="en"><p>Having received this, the person must proceed through the (seven) circles, without either walking at a very hurried pace, or lingering on his way.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">11.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः सप्तमं मण्डलमतीत्य भूमौ लोहपिण्डं जह्यात् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ saptamaṃ maṇḍalam atītya bhūmau lohapiṇḍaṃ jahyāt ||</p></div><div class="bv-en" data-show="en"><p>Finally, after having passed the seventh circle, he must put down the ball upon the ground.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">11.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यो हस्तयोः क्वचिद्दग्धस्तमशुद्धं विनिर्दिषेत् ।<br>न दग्धः सर्वथा यस्तु स विशुद्धो भवेन्नरः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yo hastayoḥ kvacid dagdhas tam aśuddhaṃ vinirdiṣet |<br>na dagdhaḥ sarvathā yas tu sa viśuddho bhaven naraḥ ||</p></div><div class="bv-en" data-show="en"><p>That man whose hands are burnt ever so little, shall be deemed guilty; but if he remains wholly unburnt, he is freed from the charge.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">11.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भयाद्वा पातयेद्यस्तु दग्धो वा न विभाव्यते ।<br>पुनस्तं हारयेल्लोहं समयस्याविशोधनात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhayād vā pātayed yas tu dagdho vā na vibhāvyate |<br>punas taṃ hārayel lohaṃ samayasyāviśodhanāt ||</p></div><div class="bv-en" data-show="en"><p>If he lets the ball drop from fear, or if there exists a doubt as to whether he is burnt or not, let him take the ball once more, because the proof has not been decided.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">11.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">करौ विमृदितव्रीहेस्तस्यादावेव लक्षयेत् ।<br>अभिमन्त्र्यास्य करयोर्लोहपिण्डं ततो न्यसेत् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karau vimṛditavrīhes tasyādāv eva lakṣayet |<br>abhimantryāsya karayor lohapiṇḍaṃ tato nyaset ||</p></div><div class="bv-en" data-show="en"><p>At the beginning (of the whole ceremony) the judge shall cause the person to rub some rice in his hands, and shall mark (with red sap, or the like, the already existing scars, eruptions of the skin, &amp;c, which will thus have become visible). Then the judge, after having addressed the iron ball (with the following prayer), shall place it in his hands:</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">11.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्वमग्ने सर्वभूतानामन्तश्चरसि साक्षिवत् ।<br>त्वमेवाग्ने विजानीषे न विदुर्यानि मानवाः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tvam agne sarvabhūtānām antaś carasi sākṣivat |<br>tvam evāgne vijānīṣe na vidur yāni mānavāḥ ||</p></div><div class="bv-en" data-show="en"><p>'Thou, O fire, dwellest in the interior of all creatures, like a witness. O fire, thou knowest what mortals do not comprehend.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">11.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं मानुषः शुद्धिमिच्छति ।<br>तदेनं संशयादस्माद्धर्मतस्त्रातुमर्हसि ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto 'yaṃ mānuṣaḥ śuddhim icchati |<br>tad enaṃ saṃśayād asmād dharmatas trātum arhasi ||</p></div><div class="bv-en" data-show="en"><p>'This man being arraigned in a cause, desires to be cleared from guilt. Therefore mayest thou deliver him lawfully from this perplexity.'</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथाग्निः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athāgniḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="10.html">← 10</a><a class="next" rel="next" href="12.html">12 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_viSNusmRti.xml">GRETIL</a>, from V. Krishnamacharya’s edition (Adyar, 1964); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-vishnu-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/institutesofvish00vishuoft">The Institutes of Vishnu (Sacred Books of the East 7, Oxford, 1880)</a>; in the public domain. <a href="../../attributions.html#text-vishnu-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Now follows the (rule regarding the ordeal by) fire.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षोडशाङ्गुलं तावदन्तरं मण्डलसप्तकं कुर्यात् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣoḍaśāṅgulaṃ tāvad antaraṃ maṇḍalasaptakaṃ kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must make seven circles, sixteen Aṅgulas in breadth each, the intervals being of the same breadth.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः प्राङ्मुखस्य प्रसारितभुजद्वयस्य सप्ताश्वत्थपत्राणि करयोर्दद्यात् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ prāṅmukhasya prasāritabhujadvayasya saptāśvatthapatrāṇi karayor dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thereupon he must place seven leaves of the holy fig-tree into the hands of the person (about to perform the ordeal), who must turn his face towards the east and stretch out both arms.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तानि च करद्वयसहितानि सूत्रेण वेष्टयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāni ca karadvayasahitāni sūtreṇa veṣṭayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those (leaves) and his hands he must bind together with a thread.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततस्तत्राग्निवर्णं लोहपिण्डं पञ्चाशत्पलिकं समं न्यसेत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatas tatrāgnivarṇaṃ lohapiṇḍaṃ pañcāśatpalikaṃ samaṃ nyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then he must place into his hands a ball made of iron, red-hot, fifty Palas in weight, and smooth.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तमादाय नातिद्रुतं नातिविलम्बितं मण्डलेषु पादन्यासं कुर्वन्व्रजेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tam ādāya nātidrutaṃ nātivilambitaṃ maṇḍaleṣu pādanyāsaṃ kurvan vrajet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having received this, the person must proceed through the (seven) circles, without either walking at a very hurried pace, or lingering on his way.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः सप्तमं मण्डलमतीत्य भूमौ लोहपिण्डं जह्यात् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ saptamaṃ maṇḍalam atītya bhūmau lohapiṇḍaṃ jahyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Finally, after having passed the seventh circle, he must put down the ball upon the ground.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यो हस्तयोः क्वचिद्दग्धस्तमशुद्धं विनिर्दिषेत् ।<br>न दग्धः सर्वथा यस्तु स विशुद्धो भवेन्नरः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yo hastayoḥ kvacid dagdhas tam aśuddhaṃ vinirdiṣet |<br>na dagdhaḥ sarvathā yas tu sa viśuddho bhaven naraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That man whose hands are burnt ever so little, shall be deemed guilty; but if he remains wholly unburnt, he is freed from the charge.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भयाद्वा पातयेद्यस्तु दग्धो वा न विभाव्यते ।<br>पुनस्तं हारयेल्लोहं समयस्याविशोधनात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhayād vā pātayed yas tu dagdho vā na vibhāvyate |<br>punas taṃ hārayel lohaṃ samayasyāviśodhanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he lets the ball drop from fear, or if there exists a doubt as to whether he is burnt or not, let him take the ball once more, because the proof has not been decided.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">करौ विमृदितव्रीहेस्तस्यादावेव लक्षयेत् ।<br>अभिमन्त्र्यास्य करयोर्लोहपिण्डं ततो न्यसेत् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karau vimṛditavrīhes tasyādāv eva lakṣayet |<br>abhimantryāsya karayor lohapiṇḍaṃ tato nyaset ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At the beginning (of the whole ceremony) the judge shall cause the person to rub some rice in his hands, and shall mark (with red sap, or the like, the already existing scars, eruptions of the skin, &amp;c, which will thus have become visible). Then the judge, after having addressed the iron ball (with the following prayer), shall place it in his hands:</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्वमग्ने सर्वभूतानामन्तश्चरसि साक्षिवत् ।<br>त्वमेवाग्ने विजानीषे न विदुर्यानि मानवाः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tvam agne sarvabhūtānām antaś carasi sākṣivat |<br>tvam evāgne vijānīṣe na vidur yāni mānavāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Thou, O fire, dwellest in the interior of all creatures, like a witness. O fire, thou knowest what mortals do not comprehend.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं मानुषः शुद्धिमिच्छति ।<br>तदेनं संशयादस्माद्धर्मतस्त्रातुमर्हसि ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto ’yaṃ mānuṣaḥ śuddhim icchati |<br>tad enaṃ saṃśayād asmād dharmatas trātum arhasi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“This man being arraigned in a cause, desires to be cleared from guilt. Therefore mayest thou deliver him lawfully from this perplexity.”</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="10.html"><span>Before</span> The ordeal by balance</a>
+<a rel="next" href="12.html"><span>After</span> The ordeal by water</a>
+</nav>
 </article>
 </main>
 </body>

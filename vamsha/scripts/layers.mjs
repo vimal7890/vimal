@@ -22,7 +22,7 @@ export const LAYERS = {
 };
 // here before the rule: only these may have a layer that is simply not made yet
 const OLDER = ["gita", "bhagavata", "ramayana", "harivamsha", "rigveda", "upanisad"];
-const OLDER_WORKS = 80; // in older_works: a work leaves that list for an entry of its own, none joins it
+const OLDER_WORKS = 30; // in older_works: a work leaves that list for an entry of its own, none joins it
 
 const load = () => {
     const { _about, older_works, ...texts } = JSON.parse(fs.readFileSync(path.join(root, "data", "layers.json"), "utf8"));

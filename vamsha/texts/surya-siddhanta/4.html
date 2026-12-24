@@ -1,90 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 4 · Indic Library</title>
+<title>Sūrya Siddhānta 4: Calculating an eclipse of the moon · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 4: 26 verses in Sanskrit and transliteration, with an English translation. It begins: sārdhāni ṣaṭsahasrāṇi yojanāni vivasvataḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 4: Calculating an eclipse of the moon. 26 verses in Sanskrit and transliteration, with an English translation. “The diameter of the sun’s disk is six thousand five hundred yojanas; of the moon’s, four hundred and eighty.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 4 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 4: 26 verses in Sanskrit and transliteration, with an English translation. It begins: sārdhāni ṣaṭsahasrāṇi yojanāni vivasvataḥ.">
+<meta property="og:title" content="Sūrya Siddhānta 4: Calculating an eclipse of the moon · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 4: Calculating an eclipse of the moon. 26 verses in Sanskrit and transliteration, with an English translation. “The diameter of the sun’s disk is six thousand five hundred yojanas; of the moon’s, four hundred and eighty.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="3.html">
+<link rel="next" href="5.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">4</span> <span class="ref-sa" lang="sa">४</span></h1>
-<p class="ch-sub">Adhyāya 4: 26 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ४</p>
+<p class="over">Chapter 4</p>
+<h1>Calculating an eclipse of the moon</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सार्धानि षट्सहस्राणि योजनानि विवस्वतः ।<br>विष्कम्भो मण्डलस्येन्दोः सहाशीत्या चतुश्शतम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sārdhāni ṣaṭsahasrāṇi yojanāni vivasvataḥ |<br>viṣkambho maṇḍalasyendoḥ sahāśītyā catuśśatam ||</p></div><div class="bv-en" data-show="en"><p>The diameter of the sun’s disk is six thousand five hundred yojanas; of the moon’s, four hundred and eighty.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्फुटस्वभुक्त्या गुणितौ मध्यभुक्त्योद्धृतौ स्फुटौ ।<br>रवेः स्वभगणाभ्यस्तः शशाङ्कभगणोद्धृतः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sphuṭasvabhuktyā guṇitau madhyabhuktyoddhṛtau sphuṭau |<br>raveḥ svabhagaṇābhyastaḥ śaśāṅkabhagaṇoddhṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>These diameters, each multiplied by the true motion, and divided by the mean motion, of its own planet, give the corrected (sphuṭa) diameters. If that of the sun be multiplied by the number of the sun’s revolutions in an Age, and divided by that of the moon’s,</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शशाङ्ककक्षागुणितो भाजितो वाऽर्ककक्षया ।<br>विष्कम्भश्चन्द्रकक्षायां तिथ्याप्ता मानलिप्तिका ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaśāṅkakakṣāguṇito bhājito vā 'rkakakṣayā |<br>viṣkambhaś candrakakṣāyāṃ tithyāptā mānaliptikā ||</p></div><div class="bv-en" data-show="en"><p>Or if it be multiplied by the moon’s orbit (kakṣā), and divided by the sun’s orbit, the result will be its diameter upon the moon’s orbit: all these, divided by fifteen, give the measures of the diameters in minutes.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">4.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्फुटेन्दुभुक्तिर्भूव्यासगुणिता मध्ययोद्धृता ।<br>लब्धं सूची महीव्यासस्फुटार्कश्रवणान्तरम् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sphuṭendubhuktir bhūvyāsaguṇitā madhyayoddhṛtā |<br>labdhaṃ sūcī mahīvyāsasphuṭārkaśravaṇāntaram ||</p></div><div class="bv-en" data-show="en"><p>Multiply the earth’s diameter by the true daily motion of the moon, and divide by her mean motion: the result is the earth’s corrected diameter (sūcī). The difference between the earth’s diameter and the corrected diameter of the sun</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">4.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्येन्दुव्यासगुणितं मध्यार्कव्यासभाजितम् ।<br>विशोध्य लब्धं सूच्यां तु तमो लिप्तास्तु पूर्ववत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyenduvyāsaguṇitaṃ madhyārkavyāsabhājitam |<br>viśodhya labdhaṃ sūcyāṃ tu tamo liptās tu pūrvavat ||</p></div><div class="bv-en" data-show="en"><p>Is to be multiplied by the moon’s mean diameter, and divided by the sun’s mean diameter: subtract the result from the earth’s corrected diameter (sūcī), and the remainder is the diameter of the shadow; which is reduced to minutes as before.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भानोर्भार्धे महीच्छाया तत्तुल्येऽर्कसमेऽपि ।<br>शशाङ्कपाते ग्रहणं कियद्भागाधिकोनके ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhānor bhārdhe mahīcchāyā tattulye 'rkasame 'pi |<br>śaśāṅkapāte grahaṇaṃ kiyadbhāgādhikonake ||</p></div><div class="bv-en" data-show="en"><p>The earth’s shadow is distant half the signs from the sun: when the longitude of the moon’s node is the same with that of the shadow, or with that of the sun, or when it is a few degrees greater or less, there will be an eclipse.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुल्यौ राश्यादिभिः स्याताममावास्यान्तकालिकौ ।<br>सूर्येन्दू पौर्णमास्यन्ते भार्धे भागादिकौ समौ ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tulyau rāśyādibhiḥ syātām amāvāsyāntakālikau |<br>sūryendū paurṇamāsyante bhārdhe bhāgādikau samau ||</p></div><div class="bv-en" data-show="en"><p>The longitudes of the sun and moon, at the moment of the end of the day of new moon (amāvāsyā), are equal, in signs, etc.; at the end of the day of full moon (paurṇamāsī) they are equal in degrees, etc., at a distance of half the signs.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गतैष्यपर्वनाडीनां स्वफलेनोनसंयुतौ ।<br>समलिप्तौ भवेतां तौ पातस्तात्कालिकोऽन्यथा ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gataiṣyaparvanāḍīnāṃ svaphalenonasaṃyutau |<br>samaliptau bhavetāṃ tau pātas tātkāliko 'nyathā ||</p></div><div class="bv-en" data-show="en"><p>When diminished or increased by the proper equation of motion for the time, past or to come, of opposition or conjunction, they are made to agree, to minutes: the place of the node at the same time is treated in the contrary manner.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">छादको भास्करस्येन्दुरधःस्थो घनवद्भवेत् ।<br>भूच्छायां प्राङ्मुखश्चन्द्रो विशत्यस्य भवेदसौ ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">chādako bhāskarasyendur adhaḥstho ghanavad bhavet |<br>bhūcchāyāṃ prāṅmukhaś candro viśaty asya bhaved asau ||</p></div><div class="bv-en" data-show="en"><p>The moon is the eclipser of the sun, coming to stand underneath it, like a cloud: the moon, moving eastward, enters the earth’s shadow, and the latter becomes its eclipser.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तात्कालिकेन्दुविक्षेपं छाद्यच्छादकमानयोः ।<br>योगार्धात्प्रोज्झ्य यच्छेषं तावच्छन्नं तदुच्यते ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tātkālikenduvikṣepaṃ chādyacchādakamānayoḥ |<br>yogārdhāt projjhya yaccheṣaṃ tāvac channaṃ tad ucyate ||</p></div><div class="bv-en" data-show="en"><p>Subtract the moon’s latitude at the time of opposition or conjunction from half the sum of the measures of the eclipsed and eclipsing bodies: whatever the remainder is, that is said to be the amount obscured.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">4.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यद्ग्राह्यमधिके तस्मिन्सकलं न्यूनमन्यथा ।<br>योगार्धादधिके न स्याद्विक्षेपे ग्राससम्भवः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yad grāhyam adhike tasmin sakalaṃ nyūnam anyathā |<br>yogārdhād adhike na syād vikṣepe grāsasambhavaḥ ||</p></div><div class="bv-en" data-show="en"><p>When that remainder is greater than the eclipsed body, the eclipse is total; when the contrary, it is partial; when the latitude is greater than the half sum, there takes place no obscuration (grāsa).</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">4.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकसंयोगवियोगौ दलितौ पृथक् ।<br>विक्षेपवर्गहीनाभ्यां तद्वर्गाभ्यामुभे पदे ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakasaṃyogaviyogau dalitau pṛthak |<br>vikṣepavargahīnābhyāṃ tadvargābhyām ubhe pade ||</p></div><div class="bv-en" data-show="en"><p>Divide by two the sum and difference respectively of the eclipsed and eclipsing bodies: from the square of each of the resulting quantities subtract the square of the latitude, and take the square roots of the two remainders.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">4.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षष्ठ्या संगुण्य सूर्येन्द्वोर्भुक्त्यन्तरविभाजिते ।<br>स्यातां स्थितिविमर्दार्धे नाडिकादिफले तयोः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭhyā saṃguṇya sūryendvor bhuktyantaravibhājite |<br>syātāṃ sthitivimardārdhe nāḍikādiphale tayoḥ ||</p></div><div class="bv-en" data-show="en"><p>These, multiplied by sixty and divided by the difference of the daily motions of the sun and moon, give, in nāḍīs, etc., half the duration (sthiti) of the eclipse, and half the time of total obscuration.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">4.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्थित्यर्धनाडिकाभ्यस्ता गतयः षष्ठिभाजिताः ।<br>लिप्तादि प्रग्रहे शोध्यं मोक्षे देयं पुनः पुनः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sthityardhanāḍikābhyastā gatayaḥ ṣaṣṭhibhājitāḥ |<br>liptādi pragrahe śodhyaṃ mokṣe deyaṃ punaḥ punaḥ ||</p></div><div class="bv-en" data-show="en"><p>Multiply the daily motions by the half-duration, in nāḍīs, and divide by sixty: the result, in minutes, subtract for the time of contact (pragraha), and add for that of separation (moksha), respectively;</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">4.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्विक्षेपैः स्थितिदलं विमर्दार्धे तथाऽसकृत् ।<br>संसाध्यमन्यथा पाते तल्लिप्तादिफलं स्वकम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadvikṣepaiḥ sthitidalaṃ vimardārdhe tathā 'sakṛt |<br>saṃsādhyam anyathā pāte talliptādiphalaṃ svakam ||</p></div><div class="bv-en" data-show="en"><p>By the latitudes thence derived, the half-duration, and likewise the half-time of total obscuration, are to be calculated anew, and the process repeated. In the case of the node, the proper correction, in minutes, etc., is to be applied in the contrary manner.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्फुटतिथ्यवसाने तु मध्यग्रहणमादिशेत् ।<br>स्थित्यर्धनाडिकाहीने ग्रासो मोक्षस्तु संयुते ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sphuṭatithyavasāne tu madhyagrahaṇam ādiśet |<br>sthityardhanāḍikāhīne grāso mokṣas tu saṃyute ||</p></div><div class="bv-en" data-show="en"><p>The middle of the eclipse is to be regarded as occurring at the true close of the lunar day: if from that time the time of half-duration be subtracted, the moment of contact (grāsa) is found; if the same be added, the moment of separation.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्वदेव विमर्दार्धनाडिकाहीनसंयुते ।<br>निमीलनोन्मीलनाख्ये भवेतां सकलग्रहे ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadvad eva vimardārdhanāḍikāhīnasaṃyute |<br>nimīlanonmīlanākhye bhavetāṃ sakalagrahe ||</p></div><div class="bv-en" data-show="en"><p>In like manner also, if from and to it there be subtracted and added, in the case of a total eclipse, the half-time of total obscuration, the results will be the moments called those of immersion and emergence.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">4.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इष्टनाडीविहीनेन स्थित्यर्धेनार्कचन्द्रयोः ।<br>भुक्त्यन्तरं समाहन्यात्षष्ट्याप्ताः कोटिलिप्तिकाः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iṣṭanāḍīvihīnena sthityardhenārkacandrayoḥ |<br>bhuktyantaraṃ samāhanyāt ṣaṣṭyāptāḥ koṭiliptikāḥ ||</p></div><div class="bv-en" data-show="en"><p>If from half the duration of the eclipse any given interval be subtracted, and the remainder multiplied by the difference of the daily motions of the sun and moon, and divided by sixty, the result will be the perpendicular (koṭi) in minutes.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">4.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भानोर्ग्रहे कोटिलिप्ता मध्यस्थित्यर्धसंगुणाः ।<br>स्फुटस्थित्यर्धसंभक्ताः स्फुटाः कोटिकलाः स्मृता ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhānor grahe koṭiliptā madhyasthityardhasaṃguṇāḥ |<br>sphuṭasthityardhasaṃbhaktāḥ sphuṭāḥ koṭikalāḥ smṛtā ||</p></div><div class="bv-en" data-show="en"><p>In the case of an eclipse (graha) of the sun, the perpendicular in minutes is to be multiplied by the mean half-duration, and divided by the true (sphuṭa) half-duration, to give the true perpendicular in minutes.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">4.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षेपो भुजस्तयोर्वर्गयुतेर्मूलं श्रवस्तु तत् ।<br>मानयोगार्धतः प्रोज्झ्य ग्रासस्तात्कालिको भवेत् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣepo bhujas tayor vargayuter mūlaṃ śravas tu tat |<br>mānayogārdhataḥ projjhya grāsas tātkāliko bhavet ||</p></div><div class="bv-en" data-show="en"><p>The latitude is the base (bhuja): the square root of the sum of their squares is the hypothenuse (śrava): subtract this from half the sum of the measures, and the remainder is the amount of obscuration (grāsa) at the given time.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">4.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यग्रहणतश्चोर्ध्वमिष्टनाडीर्विशोधयेत् ।<br>स्थित्यर्धान्मौक्षिकाच्छेषं प्राग्वच्च्छेषं तु मौक्षिके ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyagrahaṇataś cordhvam iṣṭanāḍīr viśodhayet |<br>sthityardhān maukṣikāc cheṣaṃ prāgvac ccheṣaṃ tu maukṣike ||</p></div><div class="bv-en" data-show="en"><p>If that time be after the middle of the eclipse, subtract the interval from the half-duration on the side of separation, and treat the remainder as before: the result is the amount remaining obscured on the side of separation.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">4.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धाच्छोध्याः स्वच्छन्नलिप्तिकाः ।<br>ताद्वर्गात्प्रोज्झ्य तत्कालविक्षेपस्य कृतिं पदम् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhāc chodhyāḥ svacchannaliptikāḥ |<br>tādvargāt projjhya tatkālavikṣepasya kṛtiṃ padam ||</p></div><div class="bv-en" data-show="en"><p>From half the sum of the eclipsed and eclipsing bodies subtract any given amount of obscuration, in minutes: from the square of the remainder subtract the square of the latitude at the time, and take the square root of their difference.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">4.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोटिलिप्ता रवेः स्पष्टस्थित्यर्धेनाहता हृताः ।<br>मध्येन लिप्तास्तन्नाड्यः स्थितिवद्ग्रासनाडिकाः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṭiliptā raveḥ spaṣṭasthityardhenāhatā hṛtāḥ |<br>madhyena liptās tannāḍyaḥ sthitivad grāsanāḍikāḥ ||</p></div><div class="bv-en" data-show="en"><p>The result is the perpendicular (koṭi) in minutes—which, in an eclipse of the sun, is to be multiplied by the true, and divided by the mean, half-duration—and this, converted into time by the same manner as when finding the duration of the eclipse, gives the time of the given amount of obscuration (grāsa).</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">4.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नतज्याऽक्षज्ययाभ्यस्ता त्रिज्याप्ता तस्य कार्मुकम् ।<br>वलनांशा सौम्ययाम्याः पूर्वापरकपालयोः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">natajyā 'kṣajyayābhyastā trijyāptā tasya kārmukam |<br>valanāṃśā saumyayāmyāḥ pūrvāparakapālayoḥ ||</p></div><div class="bv-en" data-show="en"><p>Multiply the sine of the hour-angle (nata) by the sine of the latitude (akṣa), and divide by radius: the arc corresponding to the result is the degrees of deflection (valanāṃśās), which are north and south in the eastern and western hemispheres (kapāla) respectively.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">4.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राशित्रययुताद्ग्राह्यात्क्रान्त्यंशैर्दिक्षमैर्युताः ।<br>भेदेऽन्तराज्ज्या वलना सप्तत्यङ्गुलभाजिता ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rāśitrayayutād grāhyāt krāntyaṃśair dikṣamair yutāḥ |<br>bhede 'ntarāj jyā valanā saptatyaṅgulabhājitā ||</p></div><div class="bv-en" data-show="en"><p>From the position of the eclipsed body increased by three signs calculate the degrees of declination: add them to the degrees of deflection, if of like direction; take their difference, if of different direction: the corresponding sine is the deflection (valana)—in digits, when divided by seventy.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">4.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोन्नतं दिनमध्यार्धं दिनार्धाप्तं फलेन तु ।<br>छिन्द्याद्विक्षेपमानानि तान्येषामङ्गुलानि तु ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sonnataṃ dinamadhyārdhaṃ dinārdhāptaṃ phalena tu |<br>chindyād vikṣepamānāni tāny eṣām aṅgulāni tu ||</p></div><div class="bv-en" data-show="en"><p>To the altitude in time (unnata) add a day and a half, and divide by a half-day; by the quotient divide the latitudes and the disks; the results are the measures of those quantities in digits (aṅgula).</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सार्धानि षट्सहस्राणि योजनानि विवस्वतः ।<br>विष्कम्भो मण्डलस्येन्दोः सहाशीत्या चतुश्शतम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sārdhāni ṣaṭsahasrāṇi yojanāni vivasvataḥ |<br>viṣkambho maṇḍalasyendoḥ sahāśītyā catuśśatam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="3.html">← 3</a><a class="next" rel="next" href="5.html">5 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The diameter of the sun’s disk is six thousand five hundred yojanas; of the moon’s, four hundred and eighty.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्फुटस्वभुक्त्या गुणितौ मध्यभुक्त्योद्धृतौ स्फुटौ ।<br>रवेः स्वभगणाभ्यस्तः शशाङ्कभगणोद्धृतः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sphuṭasvabhuktyā guṇitau madhyabhuktyoddhṛtau sphuṭau |<br>raveḥ svabhagaṇābhyastaḥ śaśāṅkabhagaṇoddhṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These diameters, each multiplied by the true motion, and divided by the mean motion, of its own planet, give the corrected (sphuṭa) diameters. If that of the sun be multiplied by the number of the sun’s revolutions in an Age, and divided by that of the moon’s,</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शशाङ्ककक्षागुणितो भाजितो वाऽर्ककक्षया ।<br>विष्कम्भश्चन्द्रकक्षायां तिथ्याप्ता मानलिप्तिका ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaśāṅkakakṣāguṇito bhājito vā ’rkakakṣayā |<br>viṣkambhaś candrakakṣāyāṃ tithyāptā mānaliptikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or if it be multiplied by the moon’s orbit (kakṣā), and divided by the sun’s orbit, the result will be its diameter upon the moon’s orbit: all these, divided by fifteen, give the measures of the diameters in minutes.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्फुटेन्दुभुक्तिर्भूव्यासगुणिता मध्ययोद्धृता ।<br>लब्धं सूची महीव्यासस्फुटार्कश्रवणान्तरम् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sphuṭendubhuktir bhūvyāsaguṇitā madhyayoddhṛtā |<br>labdhaṃ sūcī mahīvyāsasphuṭārkaśravaṇāntaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the earth’s diameter by the true daily motion of the moon, and divide by her mean motion: the result is the earth’s corrected diameter (sūcī). The difference between the earth’s diameter and the corrected diameter of the sun</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्येन्दुव्यासगुणितं मध्यार्कव्यासभाजितम् ।<br>विशोध्य लब्धं सूच्यां तु तमो लिप्तास्तु पूर्ववत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyenduvyāsaguṇitaṃ madhyārkavyāsabhājitam |<br>viśodhya labdhaṃ sūcyāṃ tu tamo liptās tu pūrvavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is to be multiplied by the moon’s mean diameter, and divided by the sun’s mean diameter: subtract the result from the earth’s corrected diameter (sūcī), and the remainder is the diameter of the shadow; which is reduced to minutes as before.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भानोर्भार्धे महीच्छाया तत्तुल्येऽर्कसमेऽपि ।<br>शशाङ्कपाते ग्रहणं कियद्भागाधिकोनके ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhānor bhārdhe mahīcchāyā tattulye ’rkasame ’pi |<br>śaśāṅkapāte grahaṇaṃ kiyadbhāgādhikonake ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The earth’s shadow is distant half the signs from the sun: when the longitude of the moon’s node is the same with that of the shadow, or with that of the sun, or when it is a few degrees greater or less, there will be an eclipse.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुल्यौ राश्यादिभिः स्याताममावास्यान्तकालिकौ ।<br>सूर्येन्दू पौर्णमास्यन्ते भार्धे भागादिकौ समौ ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tulyau rāśyādibhiḥ syātām amāvāsyāntakālikau |<br>sūryendū paurṇamāsyante bhārdhe bhāgādikau samau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The longitudes of the sun and moon, at the moment of the end of the day of new moon (amāvāsyā), are equal, in signs, etc.; at the end of the day of full moon (paurṇamāsī) they are equal in degrees, etc., at a distance of half the signs.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गतैष्यपर्वनाडीनां स्वफलेनोनसंयुतौ ।<br>समलिप्तौ भवेतां तौ पातस्तात्कालिकोऽन्यथा ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gataiṣyaparvanāḍīnāṃ svaphalenonasaṃyutau |<br>samaliptau bhavetāṃ tau pātas tātkāliko ’nyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When diminished or increased by the proper equation of motion for the time, past or to come, of opposition or conjunction, they are made to agree, to minutes: the place of the node at the same time is treated in the contrary manner.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">छादको भास्करस्येन्दुरधःस्थो घनवद्भवेत् ।<br>भूच्छायां प्राङ्मुखश्चन्द्रो विशत्यस्य भवेदसौ ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">chādako bhāskarasyendur adhaḥstho ghanavad bhavet |<br>bhūcchāyāṃ prāṅmukhaś candro viśaty asya bhaved asau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The moon is the eclipser of the sun, coming to stand underneath it, like a cloud: the moon, moving eastward, enters the earth’s shadow, and the latter becomes its eclipser.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तात्कालिकेन्दुविक्षेपं छाद्यच्छादकमानयोः ।<br>योगार्धात्प्रोज्झ्य यच्छेषं तावच्छन्नं तदुच्यते ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tātkālikenduvikṣepaṃ chādyacchādakamānayoḥ |<br>yogārdhāt projjhya yaccheṣaṃ tāvac channaṃ tad ucyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Subtract the moon’s latitude at the time of opposition or conjunction from half the sum of the measures of the eclipsed and eclipsing bodies: whatever the remainder is, that is said to be the amount obscured.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यद्ग्राह्यमधिके तस्मिन्सकलं न्यूनमन्यथा ।<br>योगार्धादधिके न स्याद्विक्षेपे ग्राससम्भवः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yad grāhyam adhike tasmin sakalaṃ nyūnam anyathā |<br>yogārdhād adhike na syād vikṣepe grāsasambhavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When that remainder is greater than the eclipsed body, the eclipse is total; when the contrary, it is partial; when the latitude is greater than the half sum, there takes place no obscuration (grāsa).</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकसंयोगवियोगौ दलितौ पृथक् ।<br>विक्षेपवर्गहीनाभ्यां तद्वर्गाभ्यामुभे पदे ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakasaṃyogaviyogau dalitau pṛthak |<br>vikṣepavargahīnābhyāṃ tadvargābhyām ubhe pade ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Divide by two the sum and difference respectively of the eclipsed and eclipsing bodies: from the square of each of the resulting quantities subtract the square of the latitude, and take the square roots of the two remainders.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षष्ट्या संगुण्य सूर्येन्द्वोर्भुक्त्यन्तरविभाजिते ।<br>स्यातां स्थितिविमर्दार्धे नाडिकादिफले तयोः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭyā saṃguṇya sūryendvor bhuktyantaravibhājite |<br>syātāṃ sthitivimardārdhe nāḍikādiphale tayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These, multiplied by sixty and divided by the difference of the daily motions of the sun and moon, give, in nāḍīs, etc., half the duration (sthiti) of the eclipse, and half the time of total obscuration.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्थित्यर्धनाडिकाभ्यस्ता गतयः षष्ठिभाजिताः ।<br>लिप्तादि प्रग्रहे शोध्यं मोक्षे देयं पुनः पुनः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sthityardhanāḍikābhyastā gatayaḥ ṣaṣṭhibhājitāḥ |<br>liptādi pragrahe śodhyaṃ mokṣe deyaṃ punaḥ punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the daily motions by the half-duration, in nāḍīs, and divide by sixty: the result, in minutes, subtract for the time of contact (pragraha), and add for that of separation (mokṣa), respectively;</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्विक्षेपैः स्थितिदलं विमर्दार्धे तथाऽसकृत् ।<br>संसाध्यमन्यथा पाते तल्लिप्तादिफलं स्वकम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadvikṣepaiḥ sthitidalaṃ vimardārdhe tathā ’sakṛt |<br>saṃsādhyam anyathā pāte talliptādiphalaṃ svakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the latitudes thence derived, the half-duration, and likewise the half-time of total obscuration, are to be calculated anew, and the process repeated. In the case of the node, the proper correction, in minutes, etc., is to be applied in the contrary manner.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्फुटतिथ्यवसाने तु मध्यग्रहणमादिशेत् ।<br>स्थित्यर्धनाडिकाहीने ग्रासो मोक्षस्तु संयुते ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sphuṭatithyavasāne tu madhyagrahaṇam ādiśet |<br>sthityardhanāḍikāhīne grāso mokṣas tu saṃyute ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The middle of the eclipse is to be regarded as occurring at the true close of the lunar day: if from that time the time of half-duration be subtracted, the moment of contact (grāsa) is found; if the same be added, the moment of separation.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्वदेव विमर्दार्धनाडिकाहीनसंयुते ।<br>निमीलनोन्मीलनाख्ये भवेतां सकलग्रहे ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadvad eva vimardārdhanāḍikāhīnasaṃyute |<br>nimīlanonmīlanākhye bhavetāṃ sakalagrahe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In like manner also, if from and to it there be subtracted and added, in the case of a total eclipse, the half-time of total obscuration, the results will be the moments called those of immersion and emergence.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इष्टनाडीविहीनेन स्थित्यर्धेनार्कचन्द्रयोः ।<br>भुक्त्यन्तरं समाहन्यात्षष्ट्याप्ताः कोटिलिप्तिकाः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iṣṭanāḍīvihīnena sthityardhenārkacandrayoḥ |<br>bhuktyantaraṃ samāhanyāt ṣaṣṭyāptāḥ koṭiliptikāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If from half the duration of the eclipse any given interval be subtracted, and the remainder multiplied by the difference of the daily motions of the sun and moon, and divided by sixty, the result will be the perpendicular (koṭi) in minutes.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भानोर्ग्रहे कोटिलिप्ता मध्यस्थित्यर्धसंगुणाः ।<br>स्फुटस्थित्यर्धसंभक्ताः स्फुटाः कोटिकलाः स्मृता ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhānor grahe koṭiliptā madhyasthityardhasaṃguṇāḥ |<br>sphuṭasthityardhasaṃbhaktāḥ sphuṭāḥ koṭikalāḥ smṛtā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the case of an eclipse (graha) of the sun, the perpendicular in minutes is to be multiplied by the mean half-duration, and divided by the true (sphuṭa) half-duration, to give the true perpendicular in minutes.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षेपो भुजस्तयोर्वर्गयुतेर्मूलं श्रवस्तु तत् ।<br>मानयोगार्धतः प्रोज्झ्य ग्रासस्तात्कालिको भवेत् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣepo bhujas tayor vargayuter mūlaṃ śravas tu tat |<br>mānayogārdhataḥ projjhya grāsas tātkāliko bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The latitude is the base (bhuja): the square root of the sum of their squares is the hypothenuse (śrava): subtract this from half the sum of the measures, and the remainder is the amount of obscuration (grāsa) at the given time.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यग्रहणतश्चोर्ध्वमिष्टनाडीर्विशोधयेत् ।<br>स्थित्यर्धान्मौक्षिकाच्छेषं प्राग्वच्छेषं तु मौक्षिके ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyagrahaṇataś cordhvam iṣṭanāḍīr viśodhayet |<br>sthityardhān maukṣikāc cheṣaṃ prāgvac cheṣaṃ tu maukṣike ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If that time be after the middle of the eclipse, subtract the interval from the half-duration on the side of separation, and treat the remainder as before: the result is the amount remaining obscured on the side of separation.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ग्राह्यग्राहकयोगार्धाच्छोध्याः स्वच्छन्नलिप्तिकाः ।<br>ताद्वर्गात्प्रोज्झ्य तत्कालविक्षेपस्य कृतिं पदम् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">grāhyagrāhakayogārdhāc chodhyāḥ svacchannaliptikāḥ |<br>tādvargāt projjhya tatkālavikṣepasya kṛtiṃ padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From half the sum of the eclipsed and eclipsing bodies subtract any given amount of obscuration, in minutes: from the square of the remainder subtract the square of the latitude at the time, and take the square root of their difference.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोटिलिप्ता रवेः स्पष्टस्थित्यर्धेनाहता हृताः ।<br>मध्येन लिप्तास्तन्नाड्यः स्थितिवद्ग्रासनाडिकाः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṭiliptā raveḥ spaṣṭasthityardhenāhatā hṛtāḥ |<br>madhyena liptās tannāḍyaḥ sthitivad grāsanāḍikāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The result is the perpendicular (koṭi) in minutes—which, in an eclipse of the sun, is to be multiplied by the true, and divided by the mean, half-duration—and this, converted into time by the same manner as when finding the duration of the eclipse, gives the time of the given amount of obscuration (grāsa).</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नतज्याऽक्षज्ययाभ्यस्ता त्रिज्याप्ता तस्य कार्मुकम् ।<br>वलनांशा सौम्ययाम्याः पूर्वापरकपालयोः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">natajyā ’kṣajyayābhyastā trijyāptā tasya kārmukam |<br>valanāṃśā saumyayāmyāḥ pūrvāparakapālayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the sine of the hour-angle (nata) by the sine of the latitude (akṣa), and divide by radius: the arc corresponding to the result is the degrees of deflection (valanāṃśās), which are north and south in the eastern and western hemispheres (kapāla) respectively.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राशित्रययुताद्ग्राह्यात्क्रान्त्यंशैर्दिक्षमैर्युताः ।<br>भेदेऽन्तराज्ज्या वलना सप्तत्यङ्गुलभाजिता ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rāśitrayayutād grāhyāt krāntyaṃśair dikṣamair yutāḥ |<br>bhede ’ntarāj jyā valanā saptatyaṅgulabhājitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the position of the eclipsed body increased by three signs calculate the degrees of declination: add them to the degrees of deflection, if of like direction; take their difference, if of different direction: the corresponding sine is the deflection (valana)—in digits, when divided by seventy.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोन्नतं दिनमध्यार्धं दिनार्धाप्तं फलेन तु ।<br>छिन्द्याद्विक्षेपमानानि तान्येषामङ्गुलानि तु ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sonnataṃ dinamadhyārdhaṃ dinārdhāptaṃ phalena tu |<br>chindyād vikṣepamānāni tāny eṣām aṅgulāni tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the altitude in time (unnata) add a day and a half, and divide by a half-day; by the quotient divide the latitudes and the disks; the results are the measures of those quantities in digits (aṅgula).</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="3.html"><span>Before</span> Finding direction, place and time from a shadow</a>
+<a rel="next" href="5.html"><span>After</span> Parallax in an eclipse of the sun</a>
+</nav>
 </article>
 </main>
 </body>

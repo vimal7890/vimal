@@ -1,80 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3f2a3c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nārada Smṛti Title 9 · Indic Library</title>
+<title>Nārada Smṛti 9: Returning goods after buying them · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nārada Smṛti, Title 9: 16 verses in Sanskrit and transliteration, with an English translation. It begins: krītvā mūlyena yaḥ paṇyaṃ kretā na bahu manyate.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nārada Smṛti, title 9: Returning goods after buying them. 16 verses in Sanskrit and transliteration, with an English translation. “When a purchaser, after having purchased an article for a (certain) price, repents (of the purchase made by…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/narada-smriti/v9">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nārada Smṛti Title 9 · Indic Library">
-<meta property="og:description" content="Nārada Smṛti, Title 9: 16 verses in Sanskrit and transliteration, with an English translation. It begins: krītvā mūlyena yaḥ paṇyaṃ kretā na bahu manyate.">
+<meta property="og:title" content="Nārada Smṛti 9: Returning goods after buying them · Indic Library">
+<meta property="og:description" content="Nārada Smṛti, title 9: Returning goods after buying them. 16 verses in Sanskrit and transliteration, with an English translation. “When a purchaser, after having purchased an article for a (certain) price, repents (of the purchase made by…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/narada-smriti/v9">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="v8.html">
+<link rel="next" href="v10.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nārada Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nārada Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nārada Smṛti <span class="ref">Title 9</span> <span class="ref-sa" lang="sa"></span></h1>
-<p class="ch-sub">Title 9: 16 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nārada Smṛti" data-sa="नारदस्मृतिः" data-ref="9">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">व्यवहारपदानि ९</p>
+<p class="over">Title 9</p>
+<h1>Returning goods after buying them</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-narada-smriti">Richard W. Lariviere’s critical edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-narada-smriti">Julius Jolly, 1889</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">9.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रीत्वा मूल्येन यः पण्यं क्रेता न बहु मन्यते ।<br>क्रीत्वानुशय इत्येतद्विवादपदमुच्यते ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krītvā mūlyena yaḥ paṇyaṃ kretā na bahu manyate |<br>krītvānuśaya ity etad vivādapadam ucyate ||</p></div><div class="bv-en" data-show="en"><p>When a purchaser, after having purchased an article for a (certain) price, repents (of the purchase made by himself), it is termed Rescission of Purchase, a title of law.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">9.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रीत्वा मूल्येन यत्पण्यं दुष्क्रीतं मन्यते क्रयी ।<br>विक्रेतुः प्रतिदेयं तत्तस्मिन्नेवाह्न्यविक्षतम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krītvā mūlyena yat paṇyaṃ duṣkrītaṃ manyate krayī |<br>vikretuḥ pratideyaṃ tat tasminn evāhny avikṣatam ||</p></div><div class="bv-en" data-show="en"><p>When a purchaser, after having purchased an article for a (certain) price, thinks he has made a foolish bargain, he may return it to the vendor on the same day, in an undamaged condition.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">9.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वितीयेऽह्नि ददत्क्रेता मूल्यात्त्रिंशांशमावहेत् ।<br>द्विगुणं तत्तृतीयेऽह्नि परतः क्रेतुरेव तत् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvitīye 'hni dadat kretā mūlyāt triṃśāṃśam āvahet |<br>dviguṇaṃ tat tṛtīye 'hni parataḥ kretur eva tat ||</p></div><div class="bv-en" data-show="en"><p>When the purchaser returns it on the second day (after the purchase has been made), he shall lose a thirtieth part of the price. (He shall lose) twice as much on the third day. After that time, the purchaser is bound to keep it.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">9.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रेता पण्यं परीक्षेत प्राक्स्वयं गुणदोषतः ।<br>परीक्ष्याभिमतं क्रीतं विक्रेतुर्न भवेत्पुनः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kretā paṇyaṃ parīkṣeta prāk svayaṃ guṇadoṣataḥ |<br>parīkṣyābhimataṃ krītaṃ vikretur na bhavet punaḥ ||</p></div><div class="bv-en" data-show="en"><p>The (intending) purchaser shall first examine an article (before purchasing it), in order to find out its good and bad qualities. That which has been approved by the purchaser after close examination, cannot be returned to the vendor.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">9.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्र्यहाद्दोह्यं परीक्षेत पञ्चाहाद्वाह्यमेव तु ।<br>मुक्तावज्रप्रवालानां सप्ताहं स्यात्परीक्षणम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tryahād dohyaṃ parīkṣeta pañcāhād vāhyam eva tu |<br>muktāvajrapravālānāṃ saptāhaṃ syāt parīkṣaṇam ||</p></div><div class="bv-en" data-show="en"><p>Milch cattle may be examined for three days; animals of burden, for five days; and in the case of precious stones, pearls, and coral, the period of examination may extend over seven days.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">9.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विपदामर्धमासं स्यात्पुंसां तद्द्विगुणं स्त्रियाः ।<br>दशाहं सर्वबीजानामेकाहं लोहवाससाम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvipadām ardhamāsaṃ syāt puṃsāṃ taddviguṇaṃ striyāḥ |<br>daśāhaṃ sarvabījānām ekāhaṃ lohavāsasām ||</p></div><div class="bv-en" data-show="en"><p>Bipeds shall be examined within half a month; a female, within twice the same (space of time); all sorts of grain, within ten days; iron and clothes, within a single day.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">9.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिभुक्तं च यद्वासः क्लिष्टरूपं मलीमसम् ।<br>सदोषमपि विक्रीतं विक्रेतुर्न भवेत्पुनः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paribhuktaṃ ca yad vāsaḥ kliṣṭarūpaṃ malīmasam |<br>sadoṣam api vikrītaṃ vikretur na bhavet punaḥ ||</p></div><div class="bv-en" data-show="en"><p>A worn gown, which is in a ragged condition and soiled with dirt, cannot be returned to the vendor, if it was in that blemished state at the time when the purchase was effected.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">9.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मूल्याष्टभागो हीयेत सकृद्धौतस्य वाससः ।<br>द्विः पादस्त्रिस्त्रिभागस्तु चतुःकृत्वोऽर्धमेव च ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mūlyāṣṭabhāgo hīyeta sakṛd dhautasya vāsasaḥ |<br>dviḥ pādas tris tribhāgas tu catuḥkṛtvo 'rdham eva ca ||</p></div><div class="bv-en" data-show="en"><p>Wearing apparel loses the eighth part of its value on being washed for the first time; the fourth part (on being washed) for the second time; the third part (on being washed) for the third time; and one half (on being washed) for the fourth time.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">9.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्धक्षयात्तु परतः पादांशापचयः क्रमात् ।<br>यावत्क्षीणदशं जीर्णं जीर्णस्यानियमः क्षये ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ardhakṣayāt tu parataḥ pādāṃśāpacayaḥ kramāt |<br>yāvat kṣīṇadaśaṃ jīrṇaṃ jīrṇasyāniyamaḥ kṣaye ||</p></div><div class="bv-en" data-show="en"><p>One half of the original value having been lost, a quarter (of the reduced value) shall be deducted henceforth, till the fringe is tattered and (the cloth) In rags. In the case of tattered cloth, there is no rule regarding the reduction of its value (through being washed).</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">9.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोहानामपि सर्वेषां हेतुरग्निक्रियाविधौ ।<br>क्षयः संस्क्रियमाणानां तेषां दृष्टोऽग्निसंगमात् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lohānām api sarveṣāṃ hetur agnikriyāvidhau |<br>kṣayaḥ saṃskriyamāṇānāṃ teṣāṃ dṛṣṭo 'gnisaṃgamāt ||</p></div><div class="bv-en" data-show="en"><p>There is no other way for preparing metallic apparatus of any sort than by forging it in fire according to the rules (of art). While they are being forged, (the weight of) the metals is diminished by exposure in fire.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">9.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुवर्णस्य क्षयो नास्ति रजते द्विपलं शतम् ।<br>शतमष्टपलं ज्ञेयं क्षयस्स्यात्त्रपुसीसयोः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suvarṇasya kṣayo nāsti rajate dvipalaṃ śatam |<br>śatam aṣṭapalaṃ jñeyaṃ kṣayas syāt trapusīsayoḥ ||</p></div><div class="bv-en" data-show="en"><p>Gold is not injured at all (by such treatment). On silver, the loss amounts to two Palas in the hundred. On tin and lead, the loss is eight Palas in the hundred.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">9.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ताम्रे पञ्चपलं विद्याद्विकारा ये च तन्मयाः ।<br>तद्धातूनामनेकत्वादयसोऽनियमः क्षये ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāmre pañcapalaṃ vidyād vikārā ye ca tanmayāḥ |<br>taddhātūnām anekatvād ayaso 'niyamaḥ kṣaye ||</p></div><div class="bv-en" data-show="en"><p>On copper, as well as on utensils made of it, the loss should be known to be five Palas (in the hundred). As for iron, there is no fixed rule regarding the loss arising on it, because it is different in nature from the other metals.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">9.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तान्तवस्य च संस्कारे क्षयवृद्धी उदाहृते ।<br>सूत्रकार्पासिकोर्णानां वृद्धिर्दशपलं शतम् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāntavasya ca saṃskāre kṣayavṛddhī udāhṛte |<br>sūtrakārpāsikorṇānāṃ vṛddhir daśapalaṃ śatam ||</p></div><div class="bv-en" data-show="en"><p>The loss and gain arising from the preparation of cloth shall be stated (next). On yarns made of cotton or wool, the increase of value amounts to ten in the hundred.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">9.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्थूलसूत्रवतां तेषां मध्यानां पञ्चकं शतम् ।<br>त्रिपलं तु सुसूक्ष्माणामन्तःक्षय उदाहृतः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sthūlasūtravatāṃ teṣāṃ madhyānāṃ pañcakaṃ śatam |<br>tripalaṃ tu susūkṣmāṇām antaḥkṣaya udāhṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>(This rule has reference) to large tissue (only). In the case of (tissue of) middle size, five in the hundred (is gained). In the case of very fine tissue, the gain is said to amount to three Palas in the hundred.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">9.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिंशांशो रोमविद्धस्य क्षयः कर्मकृतस्य तु ।<br>कौषेयवल्कलानां तु नैव वृद्धिर्न च क्षयः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṃśāṃśo romaviddhasya kṣayaḥ karmakṛtasya tu |<br>kauṣeyavalkalānāṃ tu naiva vṛddhir na ca kṣayaḥ ||</p></div><div class="bv-en" data-show="en"><p>In the case of cloth made of the hair of an animal, and of embroidered cloth, the loss amounts to one-thirtieth. In the case of silk stuff and of cloth prepared from the inner bark of trees, the gain is the same (as the loss in the preceding case). Nor is there any loss (in these cases).</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">9.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रीत्वा नानुशयं कुर्याद्वणिक्पण्यविचक्षणः ।<br>वृद्धिक्षयौ तु जानीयात्पण्यानामागमं तथा ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krītvā nānuśayaṃ kuryād vaṇik paṇyavicakṣaṇaḥ |<br>vṛddhikṣayau tu jānīyāt paṇyānām āgamaṃ tathā ||</p></div><div class="bv-en" data-show="en"><p>A merchant who is acquainted with the qualities of the merchandise (he deals in) must not annul a purchase, after having once made it. He ought to know all about tho profit and loss on merchandise, and its origin.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रीत्वा मूल्येन यः पण्यं क्रेता न बहु मन्यते ।<br>क्रीत्वानुशय इत्येतद्विवादपदमुच्यते ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krītvā mūlyena yaḥ paṇyaṃ kretā na bahu manyate |<br>krītvānuśaya ity etad vivādapadam ucyate ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="v8.html">← Title 8</a><a class="next" rel="next" href="v10.html">Title 10 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAradasmRti.xml">GRETIL</a>, data entry by Yasuke Ikari, from Richard W. Lariviere’s critical edition (Philadelphia, 1989); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-narada-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/p1minorlawbooks00jolluoft">The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)</a>; in the public domain. <a href="../../attributions.html#text-narada-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>When a purchaser, after having purchased an article for a (certain) price, repents (of the purchase made by himself), it is termed Rescission of Purchase, a title of law.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रीत्वा मूल्येन यत्पण्यं दुष्क्रीतं मन्यते क्रयी ।<br>विक्रेतुः प्रतिदेयं तत्तस्मिन्नेवाह्न्यविक्षतम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krītvā mūlyena yat paṇyaṃ duṣkrītaṃ manyate krayī |<br>vikretuḥ pratideyaṃ tat tasminn evāhny avikṣatam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a purchaser, after having purchased an article for a (certain) price, thinks he has made a foolish bargain, he may return it to the vendor on the same day, in an undamaged condition.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वितीयेऽह्नि ददत्क्रेता मूल्यात्त्रिंशांशमावहेत् ।<br>द्विगुणं तत्तृतीयेऽह्नि परतः क्रेतुरेव तत् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvitīye ’hni dadat kretā mūlyāt triṃśāṃśam āvahet |<br>dviguṇaṃ tat tṛtīye ’hni parataḥ kretur eva tat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the purchaser returns it on the second day (after the purchase has been made), he shall lose a thirtieth part of the price. (He shall lose) twice as much on the third day. After that time, the purchaser is bound to keep it.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रेता पण्यं परीक्षेत प्राक्स्वयं गुणदोषतः ।<br>परीक्ष्याभिमतं क्रीतं विक्रेतुर्न भवेत्पुनः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kretā paṇyaṃ parīkṣeta prāk svayaṃ guṇadoṣataḥ |<br>parīkṣyābhimataṃ krītaṃ vikretur na bhavet punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The (intending) purchaser shall first examine an article (before purchasing it), in order to find out its good and bad qualities. That which has been approved by the purchaser after close examination, cannot be returned to the vendor.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्र्यहाद्दोह्यं परीक्षेत पञ्चाहाद्वाह्यमेव तु ।<br>मुक्तावज्रप्रवालानां सप्ताहं स्यात्परीक्षणम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tryahād dohyaṃ parīkṣeta pañcāhād vāhyam eva tu |<br>muktāvajrapravālānāṃ saptāhaṃ syāt parīkṣaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Milch cattle may be examined for three days; animals of burden, for five days; and in the case of precious stones, pearls, and coral, the period of examination may extend over seven days.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विपदामर्धमासं स्यात्पुंसां तद्द्विगुणं स्त्रियाः ।<br>दशाहं सर्वबीजानामेकाहं लोहवाससाम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvipadām ardhamāsaṃ syāt puṃsāṃ taddviguṇaṃ striyāḥ |<br>daśāhaṃ sarvabījānām ekāhaṃ lohavāsasām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Bipeds shall be examined within half a month; a female, within twice the same (space of time); all sorts of grain, within ten days; iron and clothes, within a single day.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिभुक्तं च यद्वासः क्लिष्टरूपं मलीमसम् ।<br>सदोषमपि विक्रीतं विक्रेतुर्न भवेत्पुनः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paribhuktaṃ ca yad vāsaḥ kliṣṭarūpaṃ malīmasam |<br>sadoṣam api vikrītaṃ vikretur na bhavet punaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A worn gown, which is in a ragged condition and soiled with dirt, cannot be returned to the vendor, if it was in that blemished state at the time when the purchase was effected.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मूल्याष्टभागो हीयेत सकृद्धौतस्य वाससः ।<br>द्विः पादस्त्रिस्त्रिभागस्तु चतुःकृत्वोऽर्धमेव च ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mūlyāṣṭabhāgo hīyeta sakṛd dhautasya vāsasaḥ |<br>dviḥ pādas tris tribhāgas tu catuḥkṛtvo ’rdham eva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Wearing apparel loses the eighth part of its value on being washed for the first time; the fourth part (on being washed) for the second time; the third part (on being washed) for the third time; and one half (on being washed) for the fourth time.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्धक्षयात्तु परतः पादांशापचयः क्रमात् ।<br>यावत्क्षीणदशं जीर्णं जीर्णस्यानियमः क्षये ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ardhakṣayāt tu parataḥ pādāṃśāpacayaḥ kramāt |<br>yāvat kṣīṇadaśaṃ jīrṇaṃ jīrṇasyāniyamaḥ kṣaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One half of the original value having been lost, a quarter (of the reduced value) shall be deducted henceforth, till the fringe is tattered and (the cloth) In rags. In the case of tattered cloth, there is no rule regarding the reduction of its value (through being washed).</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोहानामपि सर्वेषां हेतुरग्निक्रियाविधौ ।<br>क्षयः संस्क्रियमाणानां तेषां दृष्टोऽग्निसंगमात् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lohānām api sarveṣāṃ hetur agnikriyāvidhau |<br>kṣayaḥ saṃskriyamāṇānāṃ teṣāṃ dṛṣṭo ’gnisaṃgamāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no other way for preparing metallic apparatus of any sort than by forging it in fire according to the rules (of art). While they are being forged, (the weight of) the metals is diminished by exposure in fire.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुवर्णस्य क्षयो नास्ति रजते द्विपलं शतम् ।<br>शतमष्टपलं ज्ञेयं क्षयस्स्यात्त्रपुसीसयोः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suvarṇasya kṣayo nāsti rajate dvipalaṃ śatam |<br>śatam aṣṭapalaṃ jñeyaṃ kṣayas syāt trapusīsayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gold is not injured at all (by such treatment). On silver, the loss amounts to two Palas in the hundred. On tin and lead, the loss is eight Palas in the hundred.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ताम्रे पञ्चपलं विद्याद्विकारा ये च तन्मयाः ।<br>तद्धातूनामनेकत्वादयसोऽनियमः क्षये ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāmre pañcapalaṃ vidyād vikārā ye ca tanmayāḥ |<br>taddhātūnām anekatvād ayaso ’niyamaḥ kṣaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On copper, as well as on utensils made of it, the loss should be known to be five Palas (in the hundred). As for iron, there is no fixed rule regarding the loss arising on it, because it is different in nature from the other metals.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तान्तवस्य च संस्कारे क्षयवृद्धी उदाहृते ।<br>सूत्रकार्पासिकोर्णानां वृद्धिर्दशपलं शतम् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāntavasya ca saṃskāre kṣayavṛddhī udāhṛte |<br>sūtrakārpāsikorṇānāṃ vṛddhir daśapalaṃ śatam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The loss and gain arising from the preparation of cloth shall be stated (next). On yarns made of cotton or wool, the increase of value amounts to ten in the hundred.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्थूलसूत्रवतां तेषां मध्यानां पञ्चकं शतम् ।<br>त्रिपलं तु सुसूक्ष्माणामन्तःक्षय उदाहृतः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sthūlasūtravatāṃ teṣāṃ madhyānāṃ pañcakaṃ śatam |<br>tripalaṃ tu susūkṣmāṇām antaḥkṣaya udāhṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(This rule has reference) to large tissue (only). In the case of (tissue of) middle size, five in the hundred (is gained). In the case of very fine tissue, the gain is said to amount to three Palas in the hundred.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिंशांशो रोमविद्धस्य क्षयः कर्मकृतस्य तु ।<br>कौषेयवल्कलानां तु नैव वृद्धिर्न च क्षयः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṃśāṃśo romaviddhasya kṣayaḥ karmakṛtasya tu |<br>kauṣeyavalkalānāṃ tu naiva vṛddhir na ca kṣayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the case of cloth made of the hair of an animal, and of embroidered cloth, the loss amounts to one-thirtieth. In the case of silk stuff and of cloth prepared from the inner bark of trees, the gain is the same (as the loss in the preceding case). Nor is there any loss (in these cases).</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रीत्वा नानुशयं कुर्याद्वणिक्पण्यविचक्षणः ।<br>वृद्धिक्षयौ तु जानीयात्पण्यानामागमं तथा ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krītvā nānuśayaṃ kuryād vaṇik paṇyavicakṣaṇaḥ |<br>vṛddhikṣayau tu jānīyāt paṇyānām āgamaṃ tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A merchant who is acquainted with the qualities of the merchandise (he deals in) must not annul a purchase, after having once made it. He ought to know all about tho profit and loss on merchandise, and its origin.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="v8.html"><span>Before</span> Goods sold but not delivered</a>
+<a rel="next" href="v10.html"><span>After</span> Breaking the rules of guilds and associations</a>
+</nav>
 </article>
 </main>
 </body>

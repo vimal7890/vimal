@@ -7,44 +7,35 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="site.css">
     <!-- seo:start -->
-    <link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-    <meta name="description" content="Search the Indic Library: the people of the family trees, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.">
+    <link rel="preload" href="fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="description" content="Search the Indic Library: every book and chapter, every verse of the Bhagavad Gītā, and the people of the family trees.">
     <link rel="canonical" href="https://vimal.my/vamsha/search">
     <meta property="og:site_name" content="Indic Library">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Search · Indic Library">
-    <meta property="og:description" content="Search the Indic Library: the people of the family trees, every verse of the Bhagavad Gītā, every chapter of the Bhāgavata Purāṇa and Harivaṃśa, every sarga of the Rāmāyaṇa, every hymn of the Ṛgveda, every part of the Upaniṣads, and every chapter of 81 other texts.">
+    <meta property="og:description" content="Search the Indic Library: every book and chapter, every verse of the Bhagavad Gītā, and the people of the family trees.">
     <meta property="og:url" content="https://vimal.my/vamsha/search">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#2a170c">
     <!-- seo:end -->
 </head>
 <body>
     <!-- header:start -->
     <header class="top">
-        <a class="brand" href="index.html"><span class="brand-en">Indic Library</span></a>
-        <nav class="menu" aria-label="Site">
-            <ul>
-                <li class="menu-dropdown"><a href="texts/index.html">All Texts</a><ul class="menu-submenu"><li><a href="rigveda/index.html">Ṛgveda</a></li><li><a href="upanisad/index.html">Upaniṣads</a></li><li><a href="gita/index.html">Bhagavad Gītā</a></li><li><a href="ramayana/index.html">Rāmāyaṇa</a></li><li><a href="harivamsha/index.html">Harivaṃśa</a></li><li><a href="bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-                <li><a href="family-trees.html">Family Trees</a></li>
-                <li><a href="kali-yuga.html">Kali Yuga</a></li>
-                <li class="menu-search"><a class="search-open" href="search.html" title="Search (/)" aria-label="Search texts and people" aria-current="page"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-            </ul>
-        </nav>
+    <a class="brand" href="index.html">Indic Library</a>
+    <nav class="menu" aria-label="Site"><ul><li><a href="texts/index.html">All Texts</a></li><li><a href="family-trees.html">Family Trees</a></li><li><a href="kali-yuga.html">Kali Yuga</a></li></ul></nav>
+    <a class="glass" href="search.html" aria-label="Search" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
     </header>
     <script src="search.js" defer></script>
     <!-- header:end -->
     <main class="page search-page">
         <h1>Search</h1>
-        <form class="search-big" role="search" action="search.html">
-            <label class="visually-hidden" for="search-q">Search texts and people</label>
-            <input id="search-q" class="field with-glass" name="q" type="search" placeholder="A person, a work, a verse or a word…" autocomplete="off" spellcheck="false">
-            <button type="submit" class="visually-hidden">Search</button>
+        <form role="search" action="search.html">
+            <input class="field" name="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
         </form>
-        <p class="lede">Names are found however they are spelt: Kṛṣṇa, Krsna or Krishna; and, when nothing matches, one letter off. Words from Besant's translation and the Sanskrit of each verse find the Gītā's verses, and so does a number: 2.47. Three numbers, such as 12.2.33, open that verse of the Bhāgavata Purāṇa; with “ramayana” before them (ramayana 1.1.1) they open that verse of the Rāmāyaṇa. Results appear as you type.</p>
-        <div id="search-results" class="search-results" aria-live="polite">
-            <noscript><p>Search needs JavaScript. <a href="texts/index.html">All Texts</a>, the <a href="family-trees.html">Family Trees</a>, the <a href="gita/index.html">Bhagavad Gītā</a> and the <a href="ramayana/index.html">Rāmāyaṇa</a> can be browsed without it.</p></noscript>
-        </div>
+        <div id="results" class="found" aria-live="polite"></div>
+        <p class="lede">Look for a book, a person, a chapter by its title or its first words, or a place by its number: <i>Gītā 2.47</i>. Any spelling will do: Kṛṣṇa, Krsna, Krishna or कृष्ण.</p>
+        <noscript><p>The search needs JavaScript. The books are all listed on <a href="texts/index.html">All Texts</a>, and the people in the <a href="family-trees.html">Family Trees</a>.</p></noscript>
     </main>
 </body>
 </html>

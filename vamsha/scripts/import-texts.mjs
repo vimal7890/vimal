@@ -12,7 +12,8 @@
  * speaker named before the verse ("maitreya uvāca").
  *
  * How a file marks its verses (`mode` in the catalogue):
- *   id     <lg xml:id="ViP_1,1.1"> or <p xml:id="…">; <note>s are left out
+ *   id     <lg xml:id="ViP_1,1.1"> or <p xml:id="…">; <note>s are left out, and of
+ *          several readings of a word the first is taken
  *   mark   the number closes the verse: "… // KūrmP_1,1.3 //", or each line of
  *          it ("… /AP_189.013ab/")
  *   lead   the number opens it: "1.1.2 śāstre prakṛtatvāt", "(PB 1.1.2) devo …"
@@ -24,12 +25,18 @@
  * (12, 31, 14) is mended; a line without a number goes with the verse after it, and a
  * whole verse without one stands unnumbered; a number that repeats keeps both
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
- * so in `notes`, which the page shows. Slips put right from a printed edition stand
- * line by line in data/texts/fixes/<key>.json, with what the file has. What the file sets outside its verses
- * (headings, colophons, variants) is left out, and counted in the report. */
+ * so in `notes`, which the page shows. Slips of typing are put right one word at a time
+ * (data/slips.json), or line by line from a printed edition (data/texts/fixes/<key>.json),
+ * with what the file has. Where a file runs its words together, data/texts/divided/<key>.json has
+ * its lines with the words set apart, in the same letters. In the catalogue stand `fix`, a slip in
+ * one line, and `first`, what must be mended in the file before its verses can be told apart, or a
+ * verse that it lacks. What the file sets outside its verses (headings, colophons, variants) is
+ * left out, and counted in the report: run with REPORT=<file> to read all of it. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { avagraha } from "./mend.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const [src, ...only] = process.argv.slice(2);
 if (!src) { console.error("usage: node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY …]"); process.exit(1); }
@@ -52,11 +59,11 @@ const mend = (s, w) => {
     s = s.replace(/\(\s*\d+\s*\)/g, "").replace(/\((?:RV|ṚV|ŚB|TS|AV)[^()]*\)/g, "").replace(/\(\?\)/g, "").replace(/[#\\_]/g, "").replace(/^\d+\.\d+\s+/, "").replace(/\s+\d+\.\d+$/, "");
     if (!w.pluti) s = s.replace(/([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'])\d+(?=[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'\s,.-]|$)/gi, "$1").replace(/(^|\s)\d+(?=[a-zāīū])/g, "$1");
     if (!w.numerals) s = s.replace(/^\s*\d+\s+/, "").replace(/[\s|/.]*\s\d+[.*)\]\s]*$/, "");
-    return s.replace(/([|/])\s*\d+[\d,\s]*\*?\)?$/, "$1").replace(/\s*\/[.ṭ]$/, "").toLowerCase();
+    return avagraha(s).replace(/([|/])\s*\d+[\d,\s]*\*?\)?$/, "$1").replace(/\s*\/[.ṭ]$/, "").toLowerCase();
 };
-const SPEAKER = /^(?:[^/|]{0,28}(?:[uo]vāca|uvācaḥ|[uū]cuḥ|ūcatuḥ|prāha)\s*[!:.|/-]*|\S{3,20}ḥ\s*-{2,})$/;
+const SPEAKER = /^(?:[^/|]{0,28}(?:[uo]vāca|uvācaḥ|[uū]cuḥ|ūcuś ca|ūcatuḥ|prāha)\s*[!:.|/-]*|\S{3,20}ḥ\s*-{2,})$/;
 /* What stands between verses and is not text: colophons, headings, the editors' marks. */
-const JUNK = /^\s*Chapter\s|adhyāy|dhyāyaḥ|^\s*(?:iti|ity)\s.*(?:purāṇ|khaṇḍ|tantre|saṃhitā|nāma|samāpt)|samāpt|prārabhyate|purāṇam?\s*-|^\s*\S*gar[uū]ḍamahāpurāṇam|paṭalaḥ|stotram\s*$|laharī\s*$|prakaraṇam|niḥṣyandaḥ|sargaḥ\s*$|sarga\s*\d|prabandhaḥ|NOTE:|ZEICHEN|r̥̄|^[\s#*|/.\d()[\]:%-]*$|^\s*(?:RK[SV]|%|#|:)|vivekacuḍāmaṇi\s*$|skandhaḥ\s*$|^\s*(?:oṃ|śrī\S*)?\s*(?:\S+\s+)?namaḥ\s*[|/]*\s*$|vibhāgaḥ\s*$|^\s*\S{0,14}\s*$/;
+const JUNK = /^\s*Chapter\s|(?<!m)adhyāy|dhyāyaḥ|^\s*(?:iti|ity)\s.*(?:purāṇ|khaṇḍ|tantre|saṃhitā|nāma|samāpt)|samāpt(?!iś)|prārabhyate|purāṇam?\s*-|^\s*\S*gar[uū]ḍamahāpurāṇam|paṭalaḥ|stotram\s*$|laharī\s*$|prakaraṇam|niḥṣyandaḥ|sargaḥ\s*$|sarga\s*\d|prabandhaḥ|NOTE:|ZEICHEN|r̥̄|^[\s#*|/.\d()[\]:%-]*$|^\s*(?:RK[SV]|%|#|:)|vivekacuḍāmaṇi\s*$|skandhaḥ\s*$|^\s*(?:oṃ|śrī\S*)?\s*(?:\S+\s+)?namaḥ\s*[|/]*\s*$|vibhāgaḥ\s*$|^\s*\S{0,14}\s*$/;
 const speaker = (s) => tidy(s).replace(/[\s:.|/-]+$/, "");
 
 /* Vowels meeting at a compound's or a word's edge, for the files that keep the
@@ -82,14 +89,14 @@ function joinVowels(s) {
 const CLEAN = {
     tail: (s) => s.replace(/\s*\/\/\s*[a-zāṭḍṇ]{0,3}$/, "").replace(/\/\//g, " "), // a stray letter after the daṇḍas
     foot: (s) => s.replace(/\s1$/, "").replace(/^([^\d]*)\s1\s([^\d]*)$/, "$1 $2"), // the sign of a footnote
-    items: (s) => s.replace(/\[ ?(?:[ab]?\d+|ā)\]/g, "").replace(/[[\]]/g, "").replace(/^[a-z]\) /, "").replace(/ ,/g, ","), // [a4], b): the editor's count of a list
+    items: (s) => s.replace(/\[ ?(?:[ab]?\d+[a-e]?|ā)\]/g, "").replace(/[[\]]/g, "").replace(/^[a-z]\) /, "").replace(/ ,/g, ","), // [a4], b): the editor's count of a list
     lacuna: (s) => s.replace(/\[lacuna\]/g, "…").replace(/\s*\[\?\]/g, ""),
     garp: (s) => s.replace(/\s*\/\/\s*garp.*$/i, "").replace(/,\d+\.\d+$/, ""),
     durga: (s) => s.replace(/\[?\s*[DḌ]\s*p?\s*\d+[\d\s,:-]*(?:cf \S* - [\d,\s-]*)?/gi, " ").replace(/\b[cC][fF] [kK][bB] [\d ]+|\S*[kK] pt 4,\s?p 4:|\[811:|\S*[kK] 5\b/g, " ").replace(/([a-zāīṃḥ])\d\b/g, "$1").replace(/\s\]\s*$/, ""), // references to Durga's commentary
-    omits: (s) => s.replace(/\[k[^\]]*\]?/g, "").replace(/^oṃ\]/, "oṃ"),
     dhruva: (s) => s.replace(/\|\|\s*dhr\S*\s*$/, "").replace(/\|+/g, " "), // the sign of the refrain
     dots: (s) => s.replace(/(\S)\.(?=\S)/g, "$1 ").replace(/(^|\s)\.|\.(?=\s|$)/g, "$1 "),
     dashes: (s) => s.replace(/\s*[-–]{2,}\s*/g, " – "),
+    runs: (s) => s.replace(/,\s*-+,/g, ",").replace(/(\S),?(?:\s*-)+\s*$/, (m, x) => (/,/.test(m) ? `${x},` : x)).replace(/^\s*-+\s+/, "").replace(/\s+-+\s+/g, " — "), // " -" where a line of the file runs on
     joined: (s) => joinVowels(s),
     brackets: (s) => { for (let p = ""; p !== s;) { p = s; s = s.replace(/\([^()]*\)|\[[^\][]*\]|\{[^{}]*\}/g, " "); } return s; },
     square: (s) => s.replace(/\[[^\][]*\]/g, " "),
@@ -105,6 +112,12 @@ const CLEAN = {
     notes: (s) => s.replace(/:[a-z]\b|\(?\b\d+\)?/g, " "), // the Agni Purāṇa's footnote signs
     baudh: (s) => s.replace(/Baudh[\d.]+(?:-\d+)?[a-z]*\(?\/?/g, "/").replace(/\(/g, "").replace(/\)/g, " "), // "(" before each verb
     quotes: (s) => s.replace(/``|''/g, ""),
+    glosses: (s) => s.replace(/([ḥo])\([^()]*\)(?=[a-zāīūṛ])/g, "$1 ").replace(/\([^()]*\)/g, "").replace(/(\S)\|(?=\S)/g, "$1 | "), // the stem of a word after it: mātuḥ(mātṛ)
+    headings: (s) => s.replace(/^\s*\([^()]*\)\s*$/, ""), // the editor's own, a line each in round brackets
+    bangs: (s) => s.replace(/\s*!/g, ""), // set after every name called on, in this edition alone
+    duhkha: (s) => s.replace(/duḥ kh/g, "duḥkh"), // one word, split in this file at the visarga
+    asks: (s) => s.replace(/\?what\?/g, " "), // the typist's question to himself
+    halves: (s) => s.replace(/(\S)- (?=\S)/g, "$1-"), // a compound broken at the end of a line
     tex: (s) => s.replace(/\\var\{[^}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "),
 };
 
@@ -112,14 +125,22 @@ const CLEAN = {
 function bodyOf(xml) {
     let b = xml.slice(xml.indexOf("<body"), xml.indexOf("</body>")).replace(/<!--[\s\S]*?-->/g, "").replace(/<note\b[^>]*\/>/g, "").replace(/<head\b[\s\S]*?<\/head>/g, "\n");
     for (let prev = ""; prev !== b;) { prev = b; b = b.replace(/<note\b[^>]*>(?:(?!<\/?note\b)[\s\S])*<\/note>/g, ""); }
+    // of the readings of a word the first is the text's own, and of a slip and its correction the correction
+    b = b.replace(/<app>\s*<rdg\b[^>]*>([\s\S]*?)<\/rdg>[\s\S]*?<\/app>/g, "$1").replace(/<choice>\s*<corr\b[^>]*>([\s\S]*?)<\/corr>[\s\S]*?<\/choice>/g, "$1");
     return b;
 }
 /* One file's own debris, taken out before it is read. */
 const PRE = {
     agni: (b) => b.replace(/:n\b[\s\S]*?:p\s*\d+/g, " ").replace(/:e\b/g, " "), // footnotes, from :n to the page number :p
     // Kangle's section codes as mistyped: KAZU2.24.17, KAZO2.22.08, KA01.20.02
-    artha: (b) => b.replace(/KA(?:[ZK])?[OUYu]?(\d\d?\.\d+\.\d+[a-z]*\/)/g, (m, r) => `KAZ${/^\d\./.test(r) ? "0" : ""}${r}`)
+    // an E that closes each chapter, a heading typed as a line, codes run on in one line
+    artha: (b) => b.replace(/\s*\bE(?:EE =[^=<]*=)?\s*(?=<\/p>)/g, "").replace(/ṛegulations for the royal resideñce/, "").replace(/KAZO(2\.22\.12) /, "KAZ0$1/ ").replace(/#(?=KAZ)/g, "").replace(/KAZ12\.4(?=\.51)/g, "KAZ12.5").replace(/ viparyaye jayati, ubhayathā sthāne/, " KAZ10.3.51/$&")
+        .replace(/\/\/ ?(?:KAZ|Kaś)?(?=\d\d?\.\d+\.\d+[a-z]*\/)/g, "//\nKAZ").replace(/Kaś(?=\d)/g, "KAZ")
+        .replace(/ṇ(?=")/g, "").replace(/&lt;iti siddhayah&gt;/g, "").replace(/KA(?:[ZK])?[OUYu]?(\d\d?\.\d+\.\d+[a-z]*\/)/g, (m, r) => `KAZ${/^\d\./.test(r) ? "0" : ""}${r}`)
         .replace(/(^|[\n>/])\s*(?:KAZ)?(0\d|1[0-5])(\d\d)(\d\d)([a-z]{0,2})\//gm, (m, a, x, y, z, e) => `${a}\nKAZ${x}.${+y}.${z}${e}/`),
+    // variants and references in brackets, some over two lines; q and z for ṝ and ś; "(" before each verb, sometimes in place of the space
+    baudh: (b) => b.replace(/\[[^\][<]*\]/g, " ").replace(/\(cf\.[^)<]*\)/g, " ").replace(/q(?=[nṇḥ])/g, "ṝ").replace(/zv(?=ā)/gi, "śv").replace(/([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ'])\((?=[a-zāīūṛśṣ])/g, "$1 (").replace(/^\//gm, "")
+        .replace(/atilobhāt pramādād vā \/{1,2}[\s\S]*?caturthaḥ praśnaḥ[^<]*/, ""), // the first words of each chapter, listed backwards at the end
     kama: (b) => b.replace(/(\.)\s*(\d\.\d+\.\d+[vc]?\d?\s)/g, "$1\n$2") // sūtras run on in one line
         .replace(/7\.1\.1 caṇḍa-vegāṃ[\s\S]*$/, (m) => m.replace(/(^|[\n>])7\.1\.(?=\d)/g, (x, a) => `${a}7.2.`)), // the last chapter is numbered as the one before it
 };
@@ -173,7 +194,7 @@ function byId(xml, w, rep) {
         if (m[1] === "l") m[2] = m[2].replace(/(\d)[a-z]$/, "$1");
         const ls = /<l\b/.test(inner) ? [...inner.matchAll(/<l\b[^>]*>([\s\S]*?)<\/l>/g)].map((x) => x[1].replace(/<lb\s*\/>/g, " ")) : inner.split(/\n|<lb\s*\/>/);
         const lines = ls.map((x) => decode(x.replace(/<[^>]+>/g, "")));
-        if (w.skip && new RegExp(w.skip).test(m[2])) { rep.skipped++; continue; }
+        if (w.skip && new RegExp(w.skip).test(m[2])) { rep.skipped++; sp = null; continue; }
         while (lines.length > 1 && SPEAKER.test(lines[0].trim())) sp = speaker(lines.shift());
         units.push({ ref: m[2], l: [...pend, ...lines], sp });
         sp = null; pend = [];
@@ -223,6 +244,8 @@ function byMark(xml, w, rep) {
 function byLead(xml, w, rep) {
     const units = [];
     const lead = new RegExp(w.lead);
+    // a chapter's last words, said twice to close it, belong to the verse they repeat
+    const bare = (x) => x.replace(/\biti\b|[^\p{L}\p{M}]|ḥ/gu, "").replace(/(.)\1/gu, "$1").replace(/[aeṃmnrtd]$/, ""), again = (a, b) => b.length > 5 && bare(a.join("")).endsWith(bare(b));
     for (const { t } of linesOf(xml)) {
         const s = t.trim();
         const m = lead.exec(s);
@@ -233,7 +256,7 @@ function byLead(xml, w, rep) {
         }
         const ref = m[1], text = s.slice(m[0].length);
         const prev = units[units.length - 1];
-        if ((m[2] || w.runs) && prev && prev.ref === ref) { prev.l.push(text); continue; }
+        if (prev && prev.ref === ref && (m[2] || w.runs || again(prev.l, text))) { prev.l.push(text); continue; }
         units.push({ ref, l: [text], sp: null });
     }
     return units;
@@ -259,7 +282,7 @@ const MODES = { id: byId, mark: byMark, lead: byLead, bare: byBare };
 
 /* Signs of the files' own bookkeeping, wherever they are left over. */
 const polish = (s) => (/^(?:ka[zś])?\d+[a-z]{0,2}$|^\s*k:\s*$/.test(s) ? "" : s)
-    .replace(/[+*~=`]+/g, "").replace(/^\w>/, "").replace(/\[!+\]/g, "").replace(/\[\s*\]/g, "")
+    .replace(/[+*~=`]+/g, "").replace(/ ([,;])/g, "$1").replace(/^\w>/, "").replace(/\[!+\]/g, "").replace(/\[\s*\]/g, "")
     .replace(/\u0300/g, "").replace(/[,|]\d+\.\d+\s*$/, "").replace(/[|\s]*see [\d.b]+$/, "").replace(/\s*(?:cf ṇir|cf kb|ṣk \d)[^a-z]*$/, "").replace(/@\w+/, "").replace(/^e: /, "").replace(/ḥ:/g, "ḥ").replace(/^([^[]*)\]/, "$1").replace(/\[([^\]]*)$/, "$1");
 
 let failed = false;
@@ -270,18 +293,25 @@ for (const w of works) {
     const rep = { dropped: [], skipped: 0, moved: [], kept: 0, unnumbered: 0, mended: [], gaps: [], repeats: [], empty: [] };
     let xml = fs.readFileSync(file, "utf8");
     if (w.pre) xml = PRE[w.pre](xml);
+    for (const [a, b] of w.first || []) { if (!xml.includes(a)) { console.error(`${w.key}: "${a}" does not stand in the file`); failed = true; } xml = xml.split(a).join(b); }
+    const fixes = path.join(out, "fixes", `${w.key}.json`);
+    const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
+    for (const pair of print?.apart || []) { // two words that the file runs together
+        const re = new RegExp(`(?<![\\p{L}\\p{M}'])${pair.replace(" ", "")}(?![\\p{L}\\p{M}'])`, "gu");
+        if (!re.test(xml)) { console.error(`${w.key}: "${pair}" does not stand as one word in the file`); failed = true; }
+        xml = xml.replace(re, pair);
+    }
+    xml = xml.replace(/<milestone unit="speaker" n="([^"]*)"\/>/g, "<p>$1</p>"); // who speaks, said beside the text and not in it
     const units = MODES[w.mode](xml, w, rep);
     const fixed = new Set();
     const fix = (s) => { for (const [a, b] of w.fix || []) if (s.includes(a)) { fixed.add(a); s = s.replace(a, b); } return s; }; // single slips, named in the catalogue
-    const fixes = path.join(out, "fixes", `${w.key}.json`);
-    const print = fs.existsSync(fixes) ? JSON.parse(fs.readFileSync(fixes, "utf8")) : null, met = new Set();
     for (const r of print?.twice || []) { const i = units.findIndex((u) => u.ref === r), k = units.findIndex((u, x) => x > i && u.ref === r); if (k > 0) units.splice(k, 1); else { console.error(`${w.key}: ${r} is not twice in the file`); failed = true; } }
     for (const u of units) {
         const n = nums(u.ref ?? "0");
         const depth = w.deep?.[n[0]] ?? w.depth ?? 1;
         u.mang = /Ma[nṅ]g/i.test(u.ref);
         u.ch = u.mang ? null : n.slice(0, depth).join(".");
-        for (let k = 0; k < n.length; k++) n[k] = n[k].replace(/[:|]+$/, "").replace(/\*+\d?$/, "*").replace(/@/g, ".");
+        for (let k = 0; k < n.length; k++) n[k] = n[k].replace(/[:|/]+$/, "").replace(/\[\d\]$/, "").replace(/\*+\d?$/, "*").replace(/@/g, ".");
         while (n.length > depth + 1 && n[n.length - 1] === "") n.pop();
         u.v = depth === 0 ? n.join(".") : u.mang ? `0.${n[n.length - 1].replace(/\D/g, "") || 1}` : n.slice(depth).join(".");
         u.l = u.l.map((s) => line(mend(line((w.clean || []).reduce((x, c) => CLEAN[c](x), s)), w))).filter((s) => s && !/^[\s|/.,:*-]+$/.test(s));
@@ -337,7 +367,8 @@ for (const w of works) {
         if (l.length > 2 && /^(?!oṃ)\S+$/.test(l[0]) && l[1].length > 24) c.title = l.shift();
     }
     for (const c of chapters) {
-        const seen = c.verses.filter((x) => /^\d+$/.test(x.v) && x.v !== "0").map((x) => +x.v);
+        const seen = [];
+        for (const [, n, half] of c.verses.map((x) => /^(\d+)([a-f]{0,2}|\.\d)$/.exec(x.v)).filter((m) => m && m[1] !== "0")) if (!half || !seen.includes(+n)) seen.push(+n); // 133ab and 133cd are 133, and so are 133.1 and 133.2
         if (seen.length < c.verses.filter((x) => x.v && !x.v.includes("*")).length * 0.9) { delete c.was; continue; } // numbered in more than one level
         const missing = [], twice = [...new Set(seen.filter((n, i) => seen.indexOf(n) !== i))];
         for (let n = 1; n <= Math.max(...seen); n++) if (!seen.includes(n)) missing.push(n);
@@ -346,13 +377,25 @@ for (const w of works) {
             const r = []; for (const n of a) { const q = r[r.length - 1]; if (q && q[1] === n - 1) q[1] = n; else r.push([n, n]); }
             return r.map(([x, y]) => (x === y ? `${x}` : `${x}–${y}`)).join(", ");
         };
-        const notes = [];
-        if (missing.length) notes.push(`GRETIL’s text has no ${missing.length === 1 ? "verse" : "verses"} numbered ${list(missing)} here.`);
+        const notes = [], unit = w.unit || "verse";
+        if (missing.length) notes.push(`GRETIL’s text has no ${unit}${missing.length === 1 ? "" : "s"} numbered ${list(missing)} here.`);
         if (twice.length) notes.push(`${missing.length ? "It" : "GRETIL’s text"} gives the ${twice.length === 1 ? "number" : "numbers"} ${list(twice)} more than once.`);
-        for (const [now, was] of c.was || []) notes.push(`Verse ${now} is misnumbered ${was} in GRETIL’s file.`);
+        for (const [now, was] of c.was || []) notes.push(`${unit[0].toUpperCase()}${unit.slice(1)} ${now} is misnumbered ${was} in GRETIL’s file.`);
         delete c.was;
         if (notes.length) c.notes = notes;
     }
+    const byEye = path.join(out, "divided", `${w.key}.json`), apart = fs.existsSync(byEye) ? JSON.parse(fs.readFileSync(byEye, "utf8")) : {};
+    for (const c of chapters) for (const v of c.verses) { // the speaker's line has slips, too
+        const l = right(`texts/${w.key}`, c.id, v.id, [...(v.sp ? [v.sp] : []), ...v.l]);
+        if (v.sp) v.sp = l.shift();
+        const parted = apart[c.id]?.[v.id]; // the same letters, with their words set apart
+        if (parted && parted.join("/").replace(/[ -]/g, "") !== l.join("/").replace(/[ -]/g, "")) { console.error(`${w.key} ${c.id} ${v.id}: data/texts/divided has other letters than the verse`); failed = true; }
+        v.l = w.key === "kaushitaki-brahmana" ? l : level(parted || l); // that file writes m throughout
+        if (apart[c.id]) delete apart[c.id][v.id];
+    }
+    const unmet = Object.entries(apart).filter(([c]) => c !== "_about").flatMap(([c, verses]) => Object.keys(verses).map((v) => `${c} ${v}`));
+    if (unmet.length) { console.error(`${w.key}: data/texts/divided has verses that are not in the file: ${unmet.join("; ")}`); failed = true; continue; }
+    if (left(`texts/${w.key}`).length) { console.error(`${w.key}: data/slips.json has verses that are not in the file: ${left(`texts/${w.key}`).join("; ")}`); failed = true; continue; }
     const verses = chapters.reduce((a, c) => a + c.verses.length, 0);
     if (w.count && (w.count[0] !== chapters.length || w.count[1] !== verses)) { console.error(`${w.key}: ${chapters.length} chapters and ${verses} verses, expected ${w.count.join(" and ")}`); failed = true; continue; }
     fs.writeFileSync(path.join(out, `${w.key}.json`), JSON.stringify({ _about: `${w.en}: the Sanskrit in IAST from GRETIL's ${w.file}.xml, CC BY-NC-SA 4.0. Made by scripts/import-texts.mjs; do not edit by hand.`, key: w.key, chapters }) + "\n");
@@ -361,7 +404,7 @@ for (const w of works) {
         (rep.mended.length ? ` | misnumbered ${rep.mended.length}` : "") + (rep.kept ? ` | loose lines kept ${rep.kept}` : "") + (rep.unnumbered ? ` | unnumbered ${rep.unnumbered}` : "") +
         (rep.repeats.length ? ` | repeats ${rep.repeats.length}: ${rep.repeats.slice(0, 4).join(" ")}` : "") +
         (rep.gaps.length ? ` | gaps in ${rep.gaps.length} ch: ${rep.gaps.slice(0, 3).join("; ").slice(0, 90)}` : "") +
-        (rep.empty.length ? ` | empty ${rep.empty.length}` : "") + (rep.skipped ? ` | skipped ${rep.skipped}` : "") + ` | dropped lines ${rep.dropped.length}`);
+        (rep.empty.length ? ` | empty ${rep.empty.length}` : "") + (rep.skipped ? ` | skipped ${rep.skipped}` : "") + (count(`texts/${w.key}`) ? ` | slips put right ${count(`texts/${w.key}`)}` : "") + ` | dropped lines ${rep.dropped.length}`);
     if (process.env.REPORT) fs.appendFileSync(process.env.REPORT, `\n## ${w.key}\nmoved: ${rep.moved.join("; ")}\nrepeats: ${rep.repeats.join(" ")}\ngaps: ${rep.gaps.join("; ")}\nempty: ${rep.empty.join(" ")}\ndropped:\n${rep.dropped.map((x) => "  " + x.slice(0, 200)).join("\n")}\n`);
 }
 if (failed) process.exit(1);

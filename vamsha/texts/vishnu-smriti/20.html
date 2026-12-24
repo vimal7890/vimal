@@ -1,117 +1,489 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1f3a52">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viṣṇu Smṛti 20 · Indic Library</title>
+<title>Viṣṇu Smṛti 20: Why one should not grieve for the dead · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Viṣṇu Smṛti, Adhyāya 20: 53 verses in Sanskrit and transliteration, with an English translation. It begins: yad uttarāyaṇaṃ tad ahar devānām.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Viṣṇu Smṛti, chapter 20: Why one should not grieve for the dead. 53 verses in Sanskrit and transliteration, with an English translation. “The northern progress of the sun is a day with the gods.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/vishnu-smriti/20">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Viṣṇu Smṛti 20 · Indic Library">
-<meta property="og:description" content="Viṣṇu Smṛti, Adhyāya 20: 53 verses in Sanskrit and transliteration, with an English translation. It begins: yad uttarāyaṇaṃ tad ahar devānām.">
+<meta property="og:title" content="Viṣṇu Smṛti 20: Why one should not grieve for the dead · Indic Library">
+<meta property="og:description" content="Viṣṇu Smṛti, chapter 20: Why one should not grieve for the dead. 53 verses in Sanskrit and transliteration, with an English translation. “The northern progress of the sun is a day with the gods.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/vishnu-smriti/20">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="19.html">
+<link rel="next" href="21.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Viṣṇu Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Viṣṇu Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Viṣṇu Smṛti <span class="ref">20</span> <span class="ref-sa" lang="sa">२०</span></h1>
-<p class="ch-sub">Adhyāya 20: 53 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Viṣṇu Smṛti" data-sa="विष्णुस्मृतिः" data-ref="20">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २०</p>
+<p class="over">Chapter 20</p>
+<h1>Why one should not grieve for the dead</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-vishnu-smriti">V. Krishnamacharya’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-vishnu-smriti">Julius Jolly, 1880</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">20.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदुत्तरायणं तदहर्देवानाम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yad uttarāyaṇaṃ tad ahar devānām ||</p></div><div class="bv-en" data-show="en"><p>The northern progress of the sun is a day with the gods.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">20.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दक्षिणायनं रात्रिः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇāyanaṃ rātriḥ ||</p></div><div class="bv-en" data-show="en"><p>The southern progress of the sun is (with them) a night.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">20.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संवत्सरोऽहोरात्रः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃvatsaro 'horātraḥ ||</p></div><div class="bv-en" data-show="en"><p>A year is (with them) a day and a night;</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">20.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्त्रिंशता मासाः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tattriṃśatā māsāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thirty such are a month;</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">20.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मासा द्वादश वर्षम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māsā dvādaśa varṣam ||</p></div><div class="bv-en" data-show="en"><p>Twelve such months are a year.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">20.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वादश वर्षशतानि दिव्यानि कलियुगम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvādaśa varṣaśatāni divyāni kaliyugam ||</p></div><div class="bv-en" data-show="en"><p>Twelve hundred years of the gods are a Kaliyuga.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">20.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विगुणानि द्वापरम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dviguṇāni dvāparam ||</p></div><div class="bv-en" data-show="en"><p>Twice as many (or two thousand four hundred) are a Dvāpara (Yuga).</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">20.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिगुणानि त्रेता ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triguṇāni tretā ||</p></div><div class="bv-en" data-show="en"><p>Thrice as many (or three thousand six hundred) are a Tretā (Yuga).</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">20.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्गुणानि कृतयुगम् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturguṇāni kṛtayugam ||</p></div><div class="bv-en" data-show="en"><p>Four times as many (or four thousand eight hundred) are a Kṛta Yuga.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">20.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वादशवर्षसहस्राणि दिव्यानि चतुर्युगम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvādaśavarṣasahasrāṇi divyāni caturyugam ||</p></div><div class="bv-en" data-show="en"><p>(Thus) twelve thousand years make a Caturyuga (or period of four Yugas).</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">20.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्युगाणामेकसप्ततिर्मन्वन्तरम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturyugāṇām ekasaptatir manvantaram ||</p></div><div class="bv-en" data-show="en"><p>Seventy-one Caturyugas make a Manvantara (or period of a Manu).</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">20.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्युगसहस्रम्च कल्पः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturyugasahasram ca kalpaḥ ||</p></div><div class="bv-en" data-show="en"><p>A thousand Caturyugas make a Kalpa.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">20.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स च पितामहस्याहः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa ca pitāmahasyāhaḥ ||</p></div><div class="bv-en" data-show="en"><p>And that is a day of the forefather (Brahman).</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">20.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावती चास्य रात्रिः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvatī cāsya rātriḥ ||</p></div><div class="bv-en" data-show="en"><p>His night also has an equal duration.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">20.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवंविधेनाहोरात्रेण मासवर्षगणनया सर्वस्यैव ब्रह्मणो वर्षशतमायुः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃvidhenāhorātreṇa māsavarṣagaṇanayā sarvasyaiva brahmaṇo varṣaśatam āyuḥ ||</p></div><div class="bv-en" data-show="en"><p>If so many such nights and days are put together that, reckoned by the month and by the year, they make up a period of a hundred years (of Brahman) it is called the age of one Brahman.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">20.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मायुषा च परिच्छिन्नः पौरुषो दिवसः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmāyuṣā ca paricchinnaḥ pauruṣo divasaḥ ||</p></div><div class="bv-en" data-show="en"><p>A day of Puruṣa (Viṣṇu) is equal in duration to the age of one Brahman.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">20.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्यान्ते महाकल्पः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyānte mahākalpaḥ ||</p></div><div class="bv-en" data-show="en"><p>When it ends, a Mahākalpa is over.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">20.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तावत्येवास्य निशा ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāvaty evāsya niśā ||</p></div><div class="bv-en" data-show="en"><p>The night following upon it is as long.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">20.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पौरूषेयाणामहोरात्राणामतीतानां संख्यैव नास्ति ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paurūṣeyāṇām ahorātrāṇām atītānāṃ saṃkhyaiva nāsti ||</p></div><div class="bv-en" data-show="en"><p>The days and nights of Puruṣa that have gone by are innumerable;</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">20.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न च भविष्याणाम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na ca bhaviṣyāṇām ||</p></div><div class="bv-en" data-show="en"><p>And so are those that will follow.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">20.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनाद्यन्तत्वात्कालस्य ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anādyantatvāt kālasya ||</p></div><div class="bv-en" data-show="en"><p>For Kāla (time) is without either beginning or end.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">20.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमस्मिन्निरालम्बे काले सततयायिनि ।<br>न तद्भूतं प्रपश्यामि स्थितिर्यस्य भवेद्ध्रुवा ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam asmin nirālambe kāle satatayāyini |<br>na tadbhūtaṃ prapaśyāmi sthitir yasya bhaved dhruvā ||</p></div><div class="bv-en" data-show="en"><p>Thus it is, that in this Kāla (time), in whom there is nothing to rest upon, and who is everlasting, I can espy nothing created in which there is the least stability.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">20.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गङ्गायाः सिकता धारास्तथा वर्षति वासवे ।<br>शक्या गणयितुं लोके न व्यतीताः पितामहाः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gaṅgāyāḥ sikatā dhārās tathā varṣati vāsave |<br>śakyā gaṇayituṃ loke na vyatītāḥ pitāmahāḥ ||</p></div><div class="bv-en" data-show="en"><p>The sands in the Ganges and (the waters pouring down from the sky) when Indra sends rain can be counted, but not the number of 'Forefathers' (Brahmans) who have passed away.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">20.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्दश विनश्यन्ति कल्पे कल्पे सुरेश्वराः ।<br>सर्वलोकप्रधानाश्च मनवश्च चतुर्दश ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturdaśa vinaśyanti kalpe kalpe sureśvarāḥ |<br>sarvalokapradhānāś ca manavaś ca caturdaśa ||</p></div><div class="bv-en" data-show="en"><p>In each Kalpa, fourteen chiefs of the gods (Indras) go to destruction, as many rulers of the world (kings), and fourteen Manus.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">20.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहूनीन्द्रसहस्राणि दैत्येन्द्रनियुतानि च ।<br>विनष्तानीह कालेन मनुजेष्वथ का कथा ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahūnīndrasahasrāṇi daityendraniyutāni ca |<br>vinaṣtānīha kālena manujeṣv atha kā kathā ||</p></div><div class="bv-en" data-show="en"><p>And so have many thousands of Indras and hundred thousands of princes of the Daityas (such as Hiraṇyakaśipu, Hiraṇyākṣa, and others) been destroyed by Kāla (time). What should one say of human beings then?</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">20.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">राजर्षयश्च बहवः सर्वैः समुदिता गुणैः ।<br>देवा ब्रह्मर्षयश्चैव कालेन निधनं गताः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rājarṣayaś ca bahavaḥ sarvaiḥ samuditā guṇaiḥ |<br>devā brahmarṣayaś caiva kālena nidhanaṃ gatāḥ ||</p></div><div class="bv-en" data-show="en"><p>Many royal Ṛṣis too (such as Sagara), all of them renowned for their virtues, gods and Brahmanical Ṛṣis (such as Kāśyapas) have perished by the action of Kāla.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">20.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ये समर्था जगत्यस्मिन्सृष्टिसंहारकारणे ।<br>तेऽपि कालेन नीयन्ते कालो हि दुरतिक्रमः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ye samarthā jagaty asmin sṛṣṭisaṃhārakāraṇe |<br>te 'pi kālena nīyante kālo hi duratikramaḥ ||</p></div><div class="bv-en" data-show="en"><p>Those even who have the power of creating and annihilating in this world (the sun, moon, and other heavenly bodies) continually perish by the act of Kāla; for Kāla (time) is hard to overcome.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">20.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आक्रम्य सर्वः कालेन परलोकं च नीयते ।<br>कर्मपाशवशो जन्तुस्तत्र का परिदेवना ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ākramya sarvaḥ kālena paralokaṃ ca nīyate |<br>karmapāśavaśo jantus tatra kā paridevanā ||</p></div><div class="bv-en" data-show="en"><p>Every creature is seized upon by Kāla and carried into the other world. It is the slave of its actions (in a former existence). Wherefore then should you wail (on its death)?</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">20.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च ।<br>अर्थे दुष्परिहार्येऽस्मिन्नास्ति लोके सहायता ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jātasya hi dhruvo mṛtyur dhruvaṃ janma mṛtasya ca |<br>arthe duṣparihārye 'smin nāsti loke sahāyatā ||</p></div><div class="bv-en" data-show="en"><p>Those who are born are sure to die, and those who have died are sure to be born again. This is inevitable, and no associate can follow a man (in his passage through mundane existence).</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">20.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शोचन्तो नोपकुर्वन्ति मृतस्येह जना यतः ।<br>अतो न रोदितव्यं हि क्रिया कार्या स्वशक्तितः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śocanto nopakurvanti mṛtasyeha janā yataḥ |<br>ato na roditavyaṃ hi kriyā kāryā svaśaktitaḥ ||</p></div><div class="bv-en" data-show="en"><p>As mourners will not help the dead in this world, therefore (the relatives) should not weep, but perform the obsequies to the best of their power.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">20.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुकृतं दुष्कृतं चोभौ सहायौ यस्य गच्छतः ।<br>बान्धवैस्तस्य किं कार्यं शोचद्भिरथ वा न वा ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukṛtaṃ duṣkṛtaṃ cobhau sahāyau yasya gacchataḥ |<br>bāndhavais tasya kiṃ kāryaṃ śocadbhir atha vā na vā ||</p></div><div class="bv-en" data-show="en"><p>As both his good and bad actions will follow him (after death) like associates, what does it matter to a man whether his relatives mourn over him or no?</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">20.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बान्धवानामशौचे तु स्थितिं प्रेतो न विन्दति ।<br>अतस्त्वभ्येति तानेव पिण्डतोयप्रदायिनः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bāndhavānām aśauce tu sthitiṃ preto na vindati |<br>atas tv abhyeti tān eva piṇḍatoyapradāyinaḥ ||</p></div><div class="bv-en" data-show="en"><p>But as long as his relatives remain impure, the departed spirit finds no rest, and returns to visit (his relatives), whose duty it is to offer up to him the funeral ball of rice and the water libation.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">20.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्वाक्सपिण्दीकरणात्प्रेतो भवति यो मृतः ।<br>प्रेतलोकगतस्यान्नं सोदकुम्भं प्रयच्छत ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arvāk sapiṇdīkaraṇāt preto bhavati yo mṛtaḥ |<br>pretalokagatasyānnaṃ sodakumbhaṃ prayacchata ||</p></div><div class="bv-en" data-show="en"><p>Till the Sapiṇḍīkaraṇa has been performed, the dead man remains a disembodied spirit (and is afflicted with hunger and thirst). Give rice and a jar with water to the man who has passed into the abode of disembodied spirits.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">20.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितृलोकगतश्चान्नं श्राद्धे भुङ्क्ते स्वधासमम् ।<br>पितृलोकगतस्यास्य तस्माच्छ्राद्धं प्रयच्छत ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitṛlokagataś cānnaṃ śrāddhe bhuṅkte svadhāsamam |<br>pitṛlokagatasyāsya tasmāc chrāddhaṃ prayacchata ||</p></div><div class="bv-en" data-show="en"><p>Having passed into the abode of the manes (after the performance of the Sapiṇḍīkaraṇa) he enjoys in the shape of celestial food his portion of the Śrāddha (funeral oblation); offer the Śrāddha, therefore, to him who has passed into the abode of the manes.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">20.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देवत्वे यातनास्थाने तिर्यग्योनौ तथैव च ।<br>मानुष्ये च तथाप्नोति श्राद्धं दत्तं स्वबान्धवैः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">devatve yātanāsthāne tiryagyonau tathaiva ca |<br>mānuṣye ca tathāpnoti śrāddhaṃ dattaṃ svabāndhavaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Whether he has become a god, or stays in hell, or has entered the body of an animal, or of a human being, he will receive the Śrāddha offered to him by his relatives.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">20.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रेतस्य श्राद्धकर्तुश्च पुष्टिः श्राद्धे कृते ध्रुवम् ।<br>तस्माच्छ्राद्धं सदा कार्यं शोकं त्यक्त्वा निरर्थकम् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pretasya śrāddhakartuś ca puṣṭiḥ śrāddhe kṛte dhruvam |<br>tasmāc chrāddhaṃ sadā kāryaṃ śokaṃ tyaktvā nirarthakam ||</p></div><div class="bv-en" data-show="en"><p>The dead person and the performer of the Śrāddha are sure to be benefitted by its performance. Perform the Śrāddha always, therefore, abandoning bootless grief.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">20.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतावदेव कर्तव्यं सदा प्रेतस्य बन्धुभिः ।<br>नोपकुर्यान्नरः शोचन्प्रेतस्यात्मन एव च ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etāvad eva kartavyaṃ sadā pretasya bandhubhiḥ |<br>nopakuryān naraḥ śocan pretasyātmana eva ca ||</p></div><div class="bv-en" data-show="en"><p>This is the duty which should be constantly discharged towards a dead person by his kinsmen; by mourning a man will neither benefit the dead nor himself.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">20.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृष्ट्वा लोकमनाक्रन्दं म्रियमाणांश्च बान्धवान् ।<br>धर्ममेकं सहायार्थं वरयध्वं सदा नराः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭvā lokam anākrandaṃ mriyamāṇāṃś ca bāndhavān |<br>dharmam ekaṃ sahāyārthaṃ varayadhvaṃ sadā narāḥ ||</p></div><div class="bv-en" data-show="en"><p>Having seen that no help is to be had from this world, and that his relations are dying (one after the other), you must choose virtue for your only associate, O ye men.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">20.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मृतोऽपि बान्धवः शक्तो नानुगन्तुं नरं मृतम् ।<br>जायावर्जं हि सर्वस्य याम्यः पन्था विरुध्यते ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mṛto 'pi bāndhavaḥ śakto nānugantuṃ naraṃ mṛtam |<br>jāyāvarjaṃ hi sarvasya yāmyaḥ panthā virudhyate ||</p></div><div class="bv-en" data-show="en"><p>Even were he to die with him, a kinsman is unable to follow his dead relative: all excepting his wife are forbidden to follow him on the path of Yama.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">20.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्म एकोऽनुयात्येनं यत्र क्वचन गामिनम् ।<br>नन्वसारे नृलोकेऽस्मिन्धर्मं कुरुत मा चिरम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharma eko 'nuyāty enaṃ yatra kvacana gāminam |<br>nanv asāre nṛloke 'smin dharmaṃ kuruta mā ciram ||</p></div><div class="bv-en" data-show="en"><p>Virtue alone will follow him, wherever he may go; therefore do your duty unflinchingly in this wretched world.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">20.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्वः कार्यमद्य कुर्वीत पूर्वाह्णे चापराह्णिकम् ।<br>न हि प्रतीक्षते मृत्युः कृतं वास्य न वाकृतम् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śvaḥ kāryam adya kurvīta pūrvāhṇe cāparāhṇikam |<br>na hi pratīkṣate mṛtyuḥ kṛtaṃ vāsya na vākṛtam ||</p></div><div class="bv-en" data-show="en"><p>To-morrow's business should be done to-day, and the afternoon's business in the forenoon; for death will not wait, whether a person has done it or not.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">20.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षेत्रापणगृहासक्तमन्यत्र गतमानसम् ।<br>वृकीवोरणमासाद्य मृत्युरादाय गच्छति ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣetrāpaṇagṛhāsaktam anyatra gatamānasam |<br>vṛkīvoraṇam āsādya mṛtyur ādāya gacchati ||</p></div><div class="bv-en" data-show="en"><p>While his mind is fixed upon his field, or traffic, or his house, or while his thoughts are engrossed by some other (beloved) object, death suddenly carries him away as his prey, as a she-wolf catches a lamb.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">20.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न कालस्य प्रियः कश्चिद्द्वेष्यश्चास्य न विद्यते ।<br>आयुष्ये कर्मणि क्षीणे प्रसह्य हरते जनम् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na kālasya priyaḥ kaścid dveṣyaś cāsya na vidyate |<br>āyuṣye karmaṇi kṣīṇe prasahya harate janam ||</p></div><div class="bv-en" data-show="en"><p>Kāla (time) is no one's friend and no one's enemy: when the effect of his acts in a former existence, by which his present existence is caused, has expired, he snatches a man away forcibly.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">20.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाप्राप्तकालो म्रियते विद्धः शरशतैरपि ।<br>कुशाग्रेणापि संष्पृष्टः प्राप्तकालो न जीवति ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāprāptakālo mriyate viddhaḥ śaraśatair api |<br>kuśāgreṇāpi saṃṣpṛṣṭaḥ prāptakālo na jīvati ||</p></div><div class="bv-en" data-show="en"><p>He will not die before his time has come, even though he has been pierced by a thousand shafts; he will not live after his time is out, even though he has only been touched by the point of a blade of Kuśa grass.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">20.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नौशधानि न मन्त्राश्च न होमा न पुनर्जपाः ।<br>त्रायन्ते मृत्युनोपेतं जरया वापि मानवम् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nauśadhāni na mantrāś ca na homā na punar japāḥ |<br>trāyante mṛtyunopetaṃ jarayā vāpi mānavam ||</p></div><div class="bv-en" data-show="en"><p>Neither drugs, nor magical formulas, nor burnt-offerings, nor prayers will save a man who is in the bonds of death or old age.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">20.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आगामिनमनर्थं हि प्रविधानशतैरपि ।<br>न निवारयितुं शक्तस्तत्र का परिदेवना ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āgāminam anarthaṃ hi pravidhānaśatair api |<br>na nivārayituṃ śaktas tatra kā paridevanā ||</p></div><div class="bv-en" data-show="en"><p>An impending evil cannot be averted even by a hundred precautions; what reason then for you to complain?</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">20.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा धेनुसहस्रेषु वत्सो विन्दति मातरम् ।<br>तथा पूर्वकृतं कर्म कर्तारं विन्दते ध्रुवम् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā dhenusahasreṣu vatso vindati mātaram |<br>tathā pūrvakṛtaṃ karma kartāraṃ vindate dhruvam ||</p></div><div class="bv-en" data-show="en"><p>Even as a calf finds his mother among a thousand cows, an act formerly done is sure to find the perpetrator.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">20.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अव्यक्तादीनि भूतानि व्यक्तमध्यानि चाप्यथ ।<br>अव्यक्तनिधनान्येव तत्र का परिदेवना ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avyaktādīni bhūtāni vyaktamadhyāni cāpy atha |<br>avyaktanidhanāny eva tatra kā paridevanā ||</p></div><div class="bv-en" data-show="en"><p>Of existing beings the beginning is unknown, the middle (of their career) is known, and the end again unknown; what reason then for you to complain?</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">20.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा ।<br>तह्ता देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dehino 'smin yathā dehe kaumāraṃ yauvanaṃ jarā |<br>tahtā dehāntaraprāptir dhīras tatra na muhyati ||</p></div><div class="bv-en" data-show="en"><p>As the body of mortals undergoes (successively the vicissitudes of) infancy, youth, and old age, even so will it be transformed into another body (hereafter); a sensible man is not mistaken about that.</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">20.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गृह्णातीह यथा वस्त्रं त्यक्त्वा पूर्वधृतं नरः ।<br>गृह्णात्येवं नवं देही देहं कर्मनिबन्धनम् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gṛhṇātīha yathā vastraṃ tyaktvā pūrvadhṛtaṃ naraḥ |<br>gṛhṇāty evaṃ navaṃ dehī dehaṃ karmanibandhanam ||</p></div><div class="bv-en" data-show="en"><p>As a man puts on new clothes in this world, throwing aside those which he formerly wore, even so the self of man puts on new bodies, which are in accordance with his acts (in a former life).</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">20.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।<br>न चैनं क्लेदयन्त्यापो न शोषयति मारुतः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ |<br>na cainaṃ kledayanty āpo na śoṣayati mārutaḥ ||</p></div><div class="bv-en" data-show="en"><p>No weapons will hurt the self of man, no fire burn it, no waters moisten it, and no wind dry it up.</p></div></div></div>
-<div class="bv" id="v52"><p class="bv-n"><a href="#v52">20.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य एव च ।<br>नित्यः सततगः स्थाणुरचलोऽयं सनातनः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">acchedyo 'yam adāhyo 'yam akledyo 'śoṣya eva ca |<br>nityaḥ satatagaḥ sthāṇur acalo 'yaṃ sanātanaḥ ||</p></div><div class="bv-en" data-show="en"><p>It is not to be hurt, not to be burnt, not to be moistened, and not to be dried up; it is imperishable, perpetual, unchanging, immovable, without beginning.</p></div></div></div>
-<div class="bv" id="v53"><p class="bv-n"><a href="#v53">20.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ।<br>तस्मादेवं विदित्वैनं नानुशोचितुमर्हथ ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avyakto 'yam acintyo 'yam avikāryo 'yam ucyate |<br>tasmād evaṃ viditvainaṃ nānuśocitum arhatha ||</p></div><div class="bv-en" data-show="en"><p>It is (further) said to be immaterial, passing all thought, and immutable. Knowing the self of man to be such, you must not grieve (for the destruction of his body).</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदुत्तरायणं तदहर्देवानाम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yad uttarāyaṇaṃ tad ahar devānām ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="19.html">← 19</a><a class="next" rel="next" href="21.html">21 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_viSNusmRti.xml">GRETIL</a>, from V. Krishnamacharya’s edition (Adyar, 1964); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-vishnu-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/institutesofvish00vishuoft">The Institutes of Vishnu (Sacred Books of the East 7, Oxford, 1880)</a>; in the public domain. <a href="../../attributions.html#text-vishnu-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The northern progress of the sun is a day with the gods.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दक्षिणायनं रात्रिः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇāyanaṃ rātriḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The southern progress of the sun is (with them) a night.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संवत्सरोऽहोरात्रः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃvatsaro ’horātraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A year is (with them) a day and a night;</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्त्रिंशता मासाः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tattriṃśatā māsāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thirty such are a month;</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मासा द्वादश वर्षम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māsā dvādaśa varṣam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twelve such months are a year.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वादश वर्षशतानि दिव्यानि कलियुगम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvādaśa varṣaśatāni divyāni kaliyugam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twelve hundred years of the gods are a Kaliyuga.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विगुणानि द्वापरम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dviguṇāni dvāparam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twice as many (or two thousand four hundred) are a Dvāpara (Yuga).</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिगुणानि त्रेता ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triguṇāni tretā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thrice as many (or three thousand six hundred) are a Tretā (Yuga).</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्गुणानि कृतयुगम् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturguṇāni kṛtayugam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Four times as many (or four thousand eight hundred) are a Kṛta Yuga.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वादशवर्षसहस्राणि दिव्यानि चतुर्युगम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvādaśavarṣasahasrāṇi divyāni caturyugam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Thus) twelve thousand years make a Caturyuga (or period of four Yugas).</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्युगाणामेकसप्ततिर्मन्वन्तरम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturyugāṇām ekasaptatir manvantaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Seventy-one Caturyugas make a Manvantara (or period of a Manu).</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्युगसहस्रं च कल्पः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturyugasahasraṃ ca kalpaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A thousand Caturyugas make a Kalpa.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स च पितामहस्याहः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa ca pitāmahasyāhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And that is a day of the forefather (Brahman).</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावती चास्य रात्रिः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvatī cāsya rātriḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>His night also has an equal duration.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवंविधेनाहोरात्रेण मासवर्षगणनया सर्वस्यैव ब्रह्मणो वर्षशतमायुः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃvidhenāhorātreṇa māsavarṣagaṇanayā sarvasyaiva brahmaṇo varṣaśatam āyuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If so many such nights and days are put together that, reckoned by the month and by the year, they make up a period of a hundred years (of Brahman) it is called the age of one Brahman.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मायुषा च परिच्छिन्नः पौरुषो दिवसः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmāyuṣā ca paricchinnaḥ pauruṣo divasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A day of Puruṣa (Viṣṇu) is equal in duration to the age of one Brahman.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यान्ते महाकल्पः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyānte mahākalpaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When it ends, a Mahākalpa is over.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तावत्येवास्य निशा ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāvaty evāsya niśā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The night following upon it is as long.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पौरुषेयाणामहोरात्राणामतीतानां संख्यैव नास्ति ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pauruṣeyāṇām ahorātrāṇām atītānāṃ saṃkhyaiva nāsti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The days and nights of Puruṣa that have gone by are innumerable;</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न च भविष्याणाम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na ca bhaviṣyāṇām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And so are those that will follow.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनाद्यन्तत्वात्कालस्य ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anādyantatvāt kālasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For Kāla (time) is without either beginning or end.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमस्मिन्निरालम्बे काले सततयायिनि ।<br>न तद्भूतं प्रपश्यामि स्थितिर्यस्य भवेद्ध्रुवा ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam asmin nirālambe kāle satatayāyini |<br>na tadbhūtaṃ prapaśyāmi sthitir yasya bhaved dhruvā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus it is, that in this Kāla (time), in whom there is nothing to rest upon, and who is everlasting, I can espy nothing created in which there is the least stability.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गङ्गायाः सिकता धारास्तथा वर्षति वासवे ।<br>शक्या गणयितुं लोके न व्यतीताः पितामहाः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gaṅgāyāḥ sikatā dhārās tathā varṣati vāsave |<br>śakyā gaṇayituṃ loke na vyatītāḥ pitāmahāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sands in the Ganges and (the waters pouring down from the sky) when Indra sends rain can be counted, but not the number of “Forefathers” (Brahmans) who have passed away.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्दश विनश्यन्ति कल्पे कल्पे सुरेश्वराः ।<br>सर्वलोकप्रधानाश्च मनवश्च चतुर्दश ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturdaśa vinaśyanti kalpe kalpe sureśvarāḥ |<br>sarvalokapradhānāś ca manavaś ca caturdaśa ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In each Kalpa, fourteen chiefs of the gods (Indras) go to destruction, as many rulers of the world (kings), and fourteen Manus.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहूनीन्द्रसहस्राणि दैत्येन्द्रनियुतानि च ।<br>विनष्टानीह कालेन मनुजेष्वथ का कथा ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahūnīndrasahasrāṇi daityendraniyutāni ca |<br>vinaṣṭānīha kālena manujeṣv atha kā kathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And so have many thousands of Indras and hundred thousands of princes of the Daityas (such as Hiraṇyakaśipu, Hiraṇyākṣa, and others) been destroyed by Kāla (time). What should one say of human beings then?</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">राजर्षयश्च बहवः सर्वैः समुदिता गुणैः ।<br>देवा ब्रह्मर्षयश्चैव कालेन निधनं गताः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rājarṣayaś ca bahavaḥ sarvaiḥ samuditā guṇaiḥ |<br>devā brahmarṣayaś caiva kālena nidhanaṃ gatāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Many royal Ṛṣis too (such as Sagara), all of them renowned for their virtues, gods and Brahmanical Ṛṣis (such as Kāśyapas) have perished by the action of Kāla.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ये समर्था जगत्यस्मिन्सृष्टिसंहारकारणे ।<br>तेऽपि कालेन नीयन्ते कालो हि दुरतिक्रमः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ye samarthā jagaty asmin sṛṣṭisaṃhārakāraṇe |<br>te ’pi kālena nīyante kālo hi duratikramaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those even who have the power of creating and annihilating in this world (the sun, moon, and other heavenly bodies) continually perish by the act of Kāla; for Kāla (time) is hard to overcome.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आक्रम्य सर्वः कालेन परलोकं च नीयते ।<br>कर्मपाशवशो जन्तुस्तत्र का परिदेवना ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ākramya sarvaḥ kālena paralokaṃ ca nīyate |<br>karmapāśavaśo jantus tatra kā paridevanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Every creature is seized upon by Kāla and carried into the other world. It is the slave of its actions (in a former existence). Wherefore then should you wail (on its death)?</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च ।<br>अर्थे दुष्परिहार्येऽस्मिन्नास्ति लोके सहायता ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jātasya hi dhruvo mṛtyur dhruvaṃ janma mṛtasya ca |<br>arthe duṣparihārye ’smin nāsti loke sahāyatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those who are born are sure to die, and those who have died are sure to be born again. This is inevitable, and no associate can follow a man (in his passage through mundane existence).</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शोचन्तो नोपकुर्वन्ति मृतस्येह जना यतः ।<br>अतो न रोदितव्यं हि क्रिया कार्या स्वशक्तितः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śocanto nopakurvanti mṛtasyeha janā yataḥ |<br>ato na roditavyaṃ hi kriyā kāryā svaśaktitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As mourners will not help the dead in this world, therefore (the relatives) should not weep, but perform the obsequies to the best of their power.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुकृतं दुष्कृतं चोभौ सहायौ यस्य गच्छतः ।<br>बान्धवैस्तस्य किं कार्यं शोचद्भिरथ वा न वा ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukṛtaṃ duṣkṛtaṃ cobhau sahāyau yasya gacchataḥ |<br>bāndhavais tasya kiṃ kāryaṃ śocadbhir atha vā na vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As both his good and bad actions will follow him (after death) like associates, what does it matter to a man whether his relatives mourn over him or no?</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बान्धवानामशौचे तु स्थितिं प्रेतो न विन्दति ।<br>अतस्त्वभ्येति तानेव पिण्डतोयप्रदायिनः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bāndhavānām aśauce tu sthitiṃ preto na vindati |<br>atas tv abhyeti tān eva piṇḍatoyapradāyinaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But as long as his relatives remain impure, the departed spirit finds no rest, and returns to visit (his relatives), whose duty it is to offer up to him the funeral ball of rice and the water libation.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्वाक्सपिण्डीकरणात्प्रेतो भवति यो मृतः ।<br>प्रेतलोकगतस्यान्नं सोदकुम्भं प्रयच्छत ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arvāk sapiṇḍīkaraṇāt preto bhavati yo mṛtaḥ |<br>pretalokagatasyānnaṃ sodakumbhaṃ prayacchata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Till the Sapiṇḍīkaraṇa has been performed, the dead man remains a disembodied spirit (and is afflicted with hunger and thirst). Give rice and a jar with water to the man who has passed into the abode of disembodied spirits.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितृलोकगतश्चान्नं श्राद्धे भुङ्क्ते स्वधासमम् ।<br>पितृलोकगतस्यास्य तस्माच्छ्राद्धं प्रयच्छत ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitṛlokagataś cānnaṃ śrāddhe bhuṅkte svadhāsamam |<br>pitṛlokagatasyāsya tasmāc chrāddhaṃ prayacchata ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having passed into the abode of the manes (after the performance of the Sapiṇḍīkaraṇa) he enjoys in the shape of celestial food his portion of the Śrāddha (funeral oblation); offer the Śrāddha, therefore, to him who has passed into the abode of the manes.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देवत्वे यातनास्थाने तिर्यग्योनौ तथैव च ।<br>मानुष्ये च तथाप्नोति श्राद्धं दत्तं स्वबान्धवैः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">devatve yātanāsthāne tiryagyonau tathaiva ca |<br>mānuṣye ca tathāpnoti śrāddhaṃ dattaṃ svabāndhavaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whether he has become a god, or stays in hell, or has entered the body of an animal, or of a human being, he will receive the Śrāddha offered to him by his relatives.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रेतस्य श्राद्धकर्तुश्च पुष्टिः श्राद्धे कृते ध्रुवम् ।<br>तस्माच्छ्राद्धं सदा कार्यं शोकं त्यक्त्वा निरर्थकम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pretasya śrāddhakartuś ca puṣṭiḥ śrāddhe kṛte dhruvam |<br>tasmāc chrāddhaṃ sadā kāryaṃ śokaṃ tyaktvā nirarthakam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The dead person and the performer of the Śrāddha are sure to be benefitted by its performance. Perform the Śrāddha always, therefore, abandoning bootless grief.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतावदेव कर्तव्यं सदा प्रेतस्य बन्धुभिः ।<br>नोपकुर्यान्नरः शोचन्प्रेतस्यात्मन एव च ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etāvad eva kartavyaṃ sadā pretasya bandhubhiḥ |<br>nopakuryān naraḥ śocan pretasyātmana eva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This is the duty which should be constantly discharged towards a dead person by his kinsmen; by mourning a man will neither benefit the dead nor himself.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृष्ट्वा लोकमनाक्रन्दं म्रियमाणांश्च बान्धवान् ।<br>धर्ममेकं सहायार्थं वरयध्वं सदा नराः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛṣṭvā lokam anākrandaṃ mriyamāṇāṃś ca bāndhavān |<br>dharmam ekaṃ sahāyārthaṃ varayadhvaṃ sadā narāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having seen that no help is to be had from this world, and that his relations are dying (one after the other), you must choose virtue for your only associate, O ye men.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मृतोऽपि बान्धवः शक्तो नानुगन्तुं नरं मृतम् ।<br>जायावर्जं हि सर्वस्य याम्यः पन्था विरुध्यते ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mṛto ’pi bāndhavaḥ śakto nānugantuṃ naraṃ mṛtam |<br>jāyāvarjaṃ hi sarvasya yāmyaḥ panthā virudhyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even were he to die with him, a kinsman is unable to follow his dead relative: all excepting his wife are forbidden to follow him on the path of Yama.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्म एकोऽनुयात्येनं यत्र क्वचन गामिनम् ।<br>नन्वसारे नृलोकेऽस्मिन्धर्मं कुरुत मा चिरम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharma eko ’nuyāty enaṃ yatra kvacana gāminam |<br>nanv asāre nṛloke ’smin dharmaṃ kuruta mā ciram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Virtue alone will follow him, wherever he may go; therefore do your duty unflinchingly in this wretched world.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्वः कार्यमद्य कुर्वीत पूर्वाह्णे चापराह्णिकम् ।<br>न हि प्रतीक्षते मृत्युः कृतं वास्य न वाकृतम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śvaḥ kāryam adya kurvīta pūrvāhṇe cāparāhṇikam |<br>na hi pratīkṣate mṛtyuḥ kṛtaṃ vāsya na vākṛtam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To-morrow’s business should be done to-day, and the afternoon’s business in the forenoon; for death will not wait, whether a person has done it or not.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षेत्रापणगृहासक्तमन्यत्र गतमानसम् ।<br>वृकीवोरणमासाद्य मृत्युरादाय गच्छति ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣetrāpaṇagṛhāsaktam anyatra gatamānasam |<br>vṛkīvoraṇam āsādya mṛtyur ādāya gacchati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>While his mind is fixed upon his field, or traffic, or his house, or while his thoughts are engrossed by some other (beloved) object, death suddenly carries him away as his prey, as a she-wolf catches a lamb.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न कालस्य प्रियः कश्चिद्द्वेष्यश्चास्य न विद्यते ।<br>आयुष्ये कर्मणि क्षीणे प्रसह्य हरते जनम् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na kālasya priyaḥ kaścid dveṣyaś cāsya na vidyate |<br>āyuṣye karmaṇi kṣīṇe prasahya harate janam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Kāla (time) is no one’s friend and no one’s enemy: when the effect of his acts in a former existence, by which his present existence is caused, has expired, he snatches a man away forcibly.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाप्राप्तकालो म्रियते विद्धः शरशतैरपि ।<br>कुशाग्रेणापि संस्पृष्टः प्राप्तकालो न जीवति ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāprāptakālo mriyate viddhaḥ śaraśatair api |<br>kuśāgreṇāpi saṃspṛṣṭaḥ prāptakālo na jīvati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He will not die before his time has come, even though he has been pierced by a thousand shafts; he will not live after his time is out, even though he has only been touched by the point of a blade of Kuśa grass.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नौषधानि न मन्त्राश्च न होमा न पुनर्जपाः ।<br>त्रायन्ते मृत्युनोपेतं जरया वापि मानवम् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nauṣadhāni na mantrāś ca na homā na punar japāḥ |<br>trāyante mṛtyunopetaṃ jarayā vāpi mānavam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Neither drugs, nor magical formulas, nor burnt-offerings, nor prayers will save a man who is in the bonds of death or old age.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आगामिनमनर्थं हि प्रविधानशतैरपि ।<br>न निवारयितुं शक्तस्तत्र का परिदेवना ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āgāminam anarthaṃ hi pravidhānaśatair api |<br>na nivārayituṃ śaktas tatra kā paridevanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An impending evil cannot be averted even by a hundred precautions; what reason then for you to complain?</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा धेनुसहस्रेषु वत्सो विन्दति मातरम् ।<br>तथा पूर्वकृतं कर्म कर्तारं विन्दते ध्रुवम् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā dhenusahasreṣu vatso vindati mātaram |<br>tathā pūrvakṛtaṃ karma kartāraṃ vindate dhruvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even as a calf finds his mother among a thousand cows, an act formerly done is sure to find the perpetrator.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अव्यक्तादीनि भूतानि व्यक्तमध्यानि चाप्यथ ।<br>अव्यक्तनिधनान्येव तत्र का परिदेवना ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avyaktādīni bhūtāni vyaktamadhyāni cāpy atha |<br>avyaktanidhanāny eva tatra kā paridevanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of existing beings the beginning is unknown, the middle (of their career) is known, and the end again unknown; what reason then for you to complain?</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा ।<br>तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dehino ’smin yathā dehe kaumāraṃ yauvanaṃ jarā |<br>tathā dehāntaraprāptir dhīras tatra na muhyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the body of mortals undergoes (successively the vicissitudes of) infancy, youth, and old age, even so will it be transformed into another body (hereafter); a sensible man is not mistaken about that.</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गृह्णातीह यथा वस्त्रं त्यक्त्वा पूर्वधृतं नरः ।<br>गृह्णात्येवं नवं देही देहं कर्मनिबन्धनम् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gṛhṇātīha yathā vastraṃ tyaktvā pūrvadhṛtaṃ naraḥ |<br>gṛhṇāty evaṃ navaṃ dehī dehaṃ karmanibandhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As a man puts on new clothes in this world, throwing aside those which he formerly wore, even so the self of man puts on new bodies, which are in accordance with his acts (in a former life).</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।<br>न चैनं क्लेदयन्त्यापो न शोषयति मारुतः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ |<br>na cainaṃ kledayanty āpo na śoṣayati mārutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No weapons will hurt the self of man, no fire burn it, no waters moisten it, and no wind dry it up.</p></div>
+</div>
+<div class="bv" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य एव च ।<br>नित्यः सततगः स्थाणुरचलोऽयं सनातनः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">acchedyo ’yam adāhyo ’yam akledyo ’śoṣya eva ca |<br>nityaḥ satatagaḥ sthāṇur acalo ’yaṃ sanātanaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not to be hurt, not to be burnt, not to be moistened, and not to be dried up; it is imperishable, perpetual, unchanging, immovable, without beginning.</p></div>
+</div>
+<div class="bv" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ।<br>तस्मादेवं विदित्वैनं नानुशोचितुमर्हथ ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avyakto ’yam acintyo ’yam avikāryo ’yam ucyate |<br>tasmād evaṃ viditvainaṃ nānuśocitum arhatha ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is (further) said to be immaterial, passing all thought, and immutable. Knowing the self of man to be such, you must not grieve (for the destruction of his body).</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="19.html"><span>Before</span> The funeral and the days of mourning</a>
+<a rel="next" href="21.html"><span>After</span> Offerings to the newly dead</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,2361 +1,396 @@
-/* Indic Library: the shared stylesheet. Design tokens, the header and
-   menu, and the components of each page: the family trees,
-   the Gītā reader and the attributions. Pages fill the screen, with
-   slim margins. The Kali Yuga Tracker keeps its own rules inline. */
+/* Indic Library: the one stylesheet of every page. The colours and the typeface, the bar at the
+   top, and each thing a page is made of: titles, lists of contents, verses, trees, people, the
+   search. Every page of a text is written by scripts/reader.mjs with the same few classes, so
+   there is one rule for each. book.css is laid over this where a text is set as a book. */
 
-@font-face {
-    font-family: 'Bagnard';
-    src: url('https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* ---- Tokens: plain black on white, with gold kept for the boxes ---------- */
+/* Tiro, by Tiro Typeworks (SIL Open Font License, fonts/OFL.txt), cut down to the letters that the
+   site uses: tools/fonts/. It is drawn for Sanskrit, so both scripts are of one hand. */
+@font-face { font-family: Tiro; src: url(fonts/tiro.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Tiro; font-style: italic; src: url(fonts/tiro-italic.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Tiro; src: url(fonts/tiro-devanagari.woff2) format('woff2'); font-display: swap; unicode-range: U+900-97F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: Tiro; src: url(fonts/tiro-tamil.woff2) format('woff2'); font-display: swap; unicode-range: U+B80-BFF; }
+/* what stands in for it until it has come, made to take the same room */
+@font-face { font-family: 'Near Tiro'; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Noto Serif'); size-adjust: 112.7%; ascent-override: 67%; descent-override: 21.7%; line-gap-override: 29.3%; }
 
 :root {
     color-scheme: light;
-    --font: 'Bagnard', Georgia, 'Times New Roman', serif;
-    --bg: #ffffff;
-    --ink: #111111;
-    --ink-strong: #000000;
-    --muted: #555555;
-    --soft: #555555;
-    --accent: #7d5f12;       /* dark gold: focus rings, hover, the lit bead */
-    --link: #111111;
-    --border: #c9a54a;       /* gold: the boxes' borders */
-    --rule: #dddddd;
-    --line: #999999;         /* the trees' connecting lines, field underlines */
-    --panel: #ffffff;
-    --card: #ffffff;
-    --tint: rgba(201, 165, 74, 0.14);   /* a lit row or verse */
-    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23555555' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    --font: Tiro, 'Near Tiro', 'Times New Roman', serif;
+    --paper: #fdf9ee;
+    --edge: #d8ccb0;       /* the edges of the leaves */
+    --tint: #f8eed2;       /* a row or a verse that is lit */
+    --ink: #1c140b;
+    --muted: #665c4b;
+    --rubric: #8f1f17;     /* the red of the scribes: headings and the numbers of verses */
+    --rule: rgba(90, 65, 20, 0.22);
+    --wood: #2a170c;
+    --cream: #f6e7c8;      /* letters on the wood */
+    --gold: #ffd98a;       /* the ring round what has the focus there */
+    --bar: 46px;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23f6e7c8' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    /* the case's own mark, on the spines and the title pages */
+    --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-52 -52 104 66' fill='%23fdf9ee' stroke='%238f1f17' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 0C-12 -15.4 -8 -35.2 0 -44C8 -35.2 12 -15.4 0 0Z' transform='rotate(-78)'/%3E%3Cpath d='M0 0C-12 -15.4 -8 -35.2 0 -44C8 -35.2 12 -15.4 0 0Z' transform='rotate(78)'/%3E%3Cpath d='M0 0C-15 -16.1 -10 -36.8 0 -46C10 -36.8 15 -16.1 0 0Z' transform='rotate(-52)'/%3E%3Cpath d='M0 0C-15 -16.1 -10 -36.8 0 -46C10 -36.8 15 -16.1 0 0Z' transform='rotate(52)'/%3E%3Cpath d='M0 0C-15 -16.1 -10 -36.8 0 -46C10 -36.8 15 -16.1 0 0Z' transform='rotate(-26)'/%3E%3Cpath d='M0 0C-15 -16.1 -10 -36.8 0 -46C10 -36.8 15 -16.1 0 0Z' transform='rotate(26)'/%3E%3Cpath d='M0 0C-16.5 -16.8 -11 -38.4 0 -48C11 -38.4 16.5 -16.8 0 0Z'/%3E%3Cpath d='M-34 6Q0 14 34 6' fill='none'/%3E%3C/svg%3E");
 }
 
-/* ---- Base ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; font-synthesis: none; }
+body { min-height: 100dvh; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--font); overflow-wrap: break-word; } /* (some compounds are longer than a line) */
+img, svg { max-width: 100%; }
+h1, h2, h3, b, strong { font-weight: 400; }
+[lang='sa'], [lang='ta'] { font-style: normal; hyphens: none; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-html {
-    -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 16px;
-}
+/* A link in a sentence is black and underlined; nothing else is underlined. */
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(90, 65, 20, 0.6); text-underline-offset: 0.18em; }
+a:hover { color: var(--rubric); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; border-radius: 2px; }
+button, input, select { color: inherit; font: inherit; }
 
-body {
-    min-height: 100vh;
-    background-color: var(--bg);
-    color: var(--ink);
-    font-family: var(--font);
-    line-height: 1.6;
-}
-
-img, svg {
-    max-width: 100%;
-}
-
-a {
-    color: var(--link);
-    text-underline-offset: 0.16em;
-}
-
-a:hover,
-a:focus-visible {
-    color: var(--accent);
-}
-
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-[lang="sa"],
-[lang="ta"] {
-    line-height: 1.5;
-}
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.page {
-    padding: clamp(16px, 3vw, 28px) clamp(12px, 2.2vw, 32px) clamp(40px, 8vw, 72px);
-}
-
-h1 {
-    color: var(--ink-strong);
-    font-size: clamp(1.9rem, 6vw, 2.6rem);
-    font-weight: 400;
-    line-height: 1.2;
-    text-align: center;
-}
-
-.lede {
-    max-width: 60rem;
-    margin: 10px auto 0;
-    color: var(--muted);
-    text-align: center;
-    text-wrap: pretty;
-}
-
-/* Pages start with their content. The menu names the page, so the title shows only
-   where it does not: on a text's own pages. */
-.page > h1,
-.page > .lede {
-    display: none;
-}
-
-.gita-index > h1,
-.chapter-page > h1 {
-    display: block;
-    margin-top: 10px;
-}
-
-/* ---- Header and menu (stamped by scripts/build.mjs) ------------------------- */
+/* ---- The bar at the top ------------------------------------------------------------ */
 
 .top {
     position: relative;
-    padding: clamp(22px, 5vw, 36px) 14px 0;
-    text-align: center;
-}
-
-.brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4em;
-    color: var(--ink-strong);
-    text-decoration: none;
-}
-
-.brand-en {
-    font-size: clamp(2rem, 7vw, 2.6rem);
-    line-height: 1.1;
-}
-
-.brand-sa {
-    color: var(--muted);
-    font-size: clamp(1.3rem, 4.6vw, 1.6rem);
-}
-
-.tagline {
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: 0.95rem;
-}
-
-.menu > ul {
+    z-index: 5;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px clamp(16px, 4vw, 34px);
-    margin-top: 14px;
-    list-style: none;
-}
-
-.menu a {
-    display: inline-block;
-    padding: 6px 2px;
-    color: var(--ink);
-    font-size: 1rem;
-    text-decoration: none;
-}
-
-.menu a:hover,
-.menu a[aria-current] {
-    color: var(--ink-strong);
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-}
-
-/* The texts, under All Texts, for a pointer or the keyboard. */
-.menu-dropdown {
-    position: relative;
-}
-
-.menu-submenu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    z-index: 20;
-    display: none;
-    padding: 8px 14px;
-    transform: translateX(-50%);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--panel);
-    list-style: none;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.menu-submenu a {
-    display: block;
-}
-
-.menu-dropdown:hover > .menu-submenu,
-.menu-dropdown:focus-within > .menu-submenu {
-    display: block;
-}
-
-/* With no pointer to hover, a press on All Texts just opens it. */
-@media (hover: none), (max-width: 640px) {
-    .menu-dropdown > .menu-submenu {
-        display: none;
-    }
-}
-
-/* A hairline with a diamond at its centre. */
-.rule {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    max-width: 20rem;
-    margin: clamp(30px, 7vw, 48px) auto;
-}
-
-.rule::before,
-.rule::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-}
-
-.rule span {
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--ink);
-    transform: rotate(45deg);
-}
-
-/* Index links: the trees. Plain gold words, no
-   outline; the one under the pointer is underlined. */
-.tree-index ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 12px 30px;
-    margin: 22px auto 0;
-    list-style: none;
-}
-
-.tree-index a {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2px 0;
-    color: var(--ink-strong);
-    line-height: 1.3;
-    text-decoration: none;
-}
-
-.tree-index a span {
-    color: var(--muted);
-    font-size: 0.78rem;
-}
-
-.tree-index a:hover,
-.tree-index a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.tree-index a:hover span {
-    text-decoration: none;
-}
-
-/* ---- Home ---------------------------------------------------------------- */
-
-
-.doors {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
-    margin-top: clamp(26px, 6vw, 40px);
-}
-
-.door {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 20px 20px 18px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 0.2s ease;
-}
-
-.door:hover,
-.door:focus-visible {
-    border-color: var(--ink-strong);
-    color: var(--ink);
-}
-
-.door h2 {
-    color: var(--ink-strong);
-    font-size: 1.35rem;
-    font-weight: 400;
-}
-
-.door h2 span {
-    margin-left: 6px;
-    color: var(--muted);
-    font-size: 0.85em;
-}
-
-.door p {
-    color: var(--muted);
-    font-size: 0.95rem;
-}
-
-.home-note {
-    max-width: 40rem;
-    margin: 28px auto 0;
-    color: var(--muted);
-    text-align: center;
-}
-
-/* ---- The family trees ------------------------------------------------------- */
-
-.family {
-    margin-top: clamp(44px, 9vw, 72px);
-}
-
-.family > h2 {
-    color: var(--ink-strong);
-    font-size: clamp(1.5rem, 5vw, 1.9rem);
-    font-weight: 400;
-    line-height: 1.25;
-}
-
-.family > h2 span {
-    display: block;
-    color: var(--muted);
-    font-size: 0.55em;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.family .intro {
-    max-width: 46rem;
-    margin-top: 10px;
-}
-
-.family .src {
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 0.85rem;
-}
-
-.tools {
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
-    margin-top: 12px;
-}
-
-.tools[hidden] {
-    display: none;
-}
-
-.tools button {
-    min-width: 36px;
-    height: 34px;
-    padding: 0 6px;
-    border: 0;
-    background: none;
-    color: var(--ink-strong);
-    font: inherit;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.tools button[data-zoom="in"],
-.tools button[data-zoom="out"] {
-    font-size: 1.35rem;
-}
-
-.tools button:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-/* The tree scrolls sideways inside its frame; the page does not. */
-.scroll {
-    margin-top: 10px;
-    padding: 18px 0 24px;
-    overflow: auto;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    overscroll-behavior-x: contain;
-}
-
-.tree {
-    zoom: var(--zoom, 1);
-    width: max-content;
-    min-width: 100%;
-    padding: 0 16px;
-}
-
-/* The ancestors above the root, folded away until asked for. */
-.line {
-    width: max-content;
-    max-width: min(30rem, 92vw);
-    margin: 0 auto;
-    padding: 8px 14px;
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    background: var(--card);
-    font-size: 0.9rem;
-}
-
-.line summary {
-    color: var(--ink-strong);
-    cursor: pointer;
-}
-
-.line summary span {
-    margin-right: 4px;
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.line ol {
-    margin-top: 8px;
-    padding-left: 1.6em;
-}
-
-.line li {
-    padding: 2px 0;
-}
-
-.line li [lang] {
-    color: var(--muted);
-    font-size: 0.85em;
-}
-
-.line .w,
-.line .also {
-    display: block;
-    color: var(--muted);
-    font-size: 0.82rem;
-}
-
-.line .gap {
-    color: var(--muted);
-    font-style: italic;
-    list-style: none;
-}
-
-.line a.ln {
-    color: var(--ink-strong);
-    text-decoration: none;
-}
-
-.line a.ln:hover {
-    text-decoration: underline;
-}
-
-.line::after {
-    content: none;
-}
-
-.line + .top {
-    position: relative;
-    padding-top: 22px;
-}
-
-.line + .top::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    height: 22px;
-    border-left: 1px dashed var(--line);
-}
-
-/* The tree itself: nested lists, each drawing its own connectors. */
-.tree ul {
-    display: flex;
-    justify-content: center;
-    position: relative;
-    padding-top: 20px;
-    list-style: none;
-}
-
-.tree ul.top {
-    padding-top: 0;
-}
-
-.tree li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    padding: 20px 5px 0;
-    text-align: center;
-}
-
-.tree ul.top > li {
-    padding-top: 0;
-}
-
-/* --ls is the line style: solid, or dashed for a child born before the
-   marriage and for pupils. */
-.tree li::before,
-.tree li::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 50%;
-    width: 50%;
-    height: 20px;
-    border-top: 1px var(--ls, solid) var(--line);
-}
-
-.tree li::after {
-    right: auto;
-    left: 50%;
-    border-left: 1px var(--ls, solid) var(--line);
-}
-
-.tree li:only-child::before,
-.tree li:only-child::after {
-    display: none;
-}
-
-.tree li:only-child {
-    padding-top: 0;
-}
-
-.tree li:first-child::before,
-.tree li:last-child::after {
-    border: 0 none;
-}
-
-.tree li:last-child::before {
-    border-right: 1px var(--ls, solid) var(--line);
-    border-radius: 0 8px 0 0;
-}
-
-.tree li:first-child::after {
-    border-radius: 8px 0 0 0;
-}
-
-.tree ul ul::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    height: 20px;
-    border-left: 1px solid var(--line);
-}
-
-.tree ul.top::before {
-    content: none;
-}
-
-.tree li.before,
-.tree li.pupil {
-    --ls: dashed;
-}
-
-/* The line down from a parent stays solid. */
-.tree li.before > ul,
-.tree li.pupil > ul {
-    --ls: solid;
-}
-
-.card {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    min-width: 86px;
-    max-width: 150px;
-    padding: 6px 10px 7px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--ink-strong);
-    line-height: 1.25;
-    text-decoration: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.card b {
-    font-size: 0.95rem;
-    font-weight: 400;
-}
-
-.card [lang="sa"] {
-    color: var(--muted);
-    font-size: 0.78rem;
-}
-
-.card i {
-    color: var(--muted);
-    font-size: 0.7rem;
-    font-style: normal;
-}
-
-.card.god {
-    border-style: double;
-    border-width: 3px;
-}
-
-.card.grp {
-    border-style: dashed;
-}
-
-.card:hover,
-.card:focus-visible,
-.card.lit {
-    border-color: var(--ink-strong);
-    box-shadow: 0 0 0 3px var(--tint);
-    color: var(--ink-strong);
-}
-
-.card.lit {
-    animation: lit 1.6s ease-out 2;
-}
-
-@keyframes lit {
-    50% { box-shadow: 0 0 0 8px rgba(201, 165, 74, 0.35); }
-}
-
-.chip {
-    display: inline-block;
-    max-width: 150px;
-    padding: 1px 9px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--muted);
-    font-size: 0.74rem;
-    line-height: 1.5;
-    text-decoration: none;
-}
-
-a.chip:hover,
-a.chip:focus-visible,
-.chip.lit {
-    border-color: var(--ink-strong);
-    color: var(--ink-strong);
-}
-
-.chip.dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border-color: var(--line);
-    background: var(--line);
-}
-
-.un.taught > .chip {
-    border-style: dashed;
-}
-
-.go {
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 0.72rem;
-    white-space: nowrap;
-}
-
-/* On a phone a wide tree would be mostly empty space, so each tree becomes an
-   indented outline: children on their own lines under their parent, with
-   elbow lines. The same lists, styled differently; no zooming needed. */
-@media (max-width: 640px) {
-    .tools {
-        display: none !important;
-    }
-    .scroll {
-        padding: 12px 0 16px;
-        overflow: visible;
-    }
-    .tree {
-        zoom: 1 !important;
-        width: auto;
-        min-width: 0;
-        padding: 0;
-    }
-    .line {
-        width: auto;
-        max-width: none;
-        margin: 0 0 10px;
-    }
-    .line + .top {
-        padding-top: 0;
-    }
-    .line + .top::before {
-        content: none;
-    }
-    /* About 24px of indent per generation (a person and their marriage), so
-       even the eighth generation fits a 320px screen. */
-    .tree ul {
-        display: block;
-        padding: 0;
-    }
-    .tree ul.top {
-        padding-left: 0;
-    }
-    .tree li,
-    .tree li:only-child {
-        display: block;
-        padding: 6px 0 0 12px;
-        text-align: left;
-    }
-    .tree li li {
-        margin-left: 0;
-    }
-    .tree ul.top > li {
-        padding: 0;
-    }
-    /* An elbow from the line on the left to each child... */
-    .tree li::before,
-    .tree li:only-child::before,
-    .tree li:first-child::before,
-    .tree li:last-child::before {
-        display: block;
-        top: 0;
-        right: auto;
-        left: 0;
-        width: 9px;
-        height: 20px;
-        border: 0;
-        border-left: 1px var(--ls, solid) var(--line);
-        border-bottom: 1px var(--ls, solid) var(--line);
-        border-radius: 0 0 0 6px;
-    }
-    /* ...and the line carrying on down to the next. */
-    .tree li::after,
-    .tree li:only-child::after,
-    .tree li:first-child::after {
-        display: block;
-        top: 20px;
-        right: auto;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: auto;
-        border: 0;
-        border-left: 1px solid var(--line);
-        border-radius: 0;
-    }
-    .tree li:last-child::after,
-    .tree ul.top > li::before,
-    .tree ul.top > li::after,
-    .tree ul ul::before {
-        display: none;
-    }
-    .card {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0 8px;
-        min-width: 0;
-        max-width: 100%;
-        padding: 3px 8px;
-        text-align: left;
-    }
-    .card i {
-        flex-basis: 100%;
-    }
-    .chip {
-        max-width: 100%;
-        margin-top: 2px;
-    }
-    .chip.dot {
-        display: none;
-    }
-    .go {
-        display: inline-block;
-        margin: 0 0 0 8px;
-    }
-}
-
-@media (max-width: 360px) {
-    .tree li,
-    .tree li:only-child {
-        padding-left: 9px;
-    }
-    .tree li::before,
-    .tree li:only-child::before,
-    .tree li:first-child::before,
-    .tree li:last-child::before {
-        width: 7px;
-    }
-}
-
-/* The details panel on the trees page. */
-.panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
-    width: min(26rem, 100%);
-    padding: 18px 20px 28px;
-    overflow-y: auto;
-    border-left: 1px solid var(--border);
-    background: var(--panel);
-    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.12);
-}
-
-.panel[hidden] {
-    display: none;
-}
-
-.panel .close {
-    float: right;
-    width: 38px;
-    height: 38px;
-    margin: -6px -8px 0 8px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: none;
-    color: var(--ink-strong);
-    font: inherit;
-    font-size: 1.3rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-@media (max-width: 640px) {
-    .panel {
-        top: auto;
-        max-height: 70vh;
-        border-top: 1px solid var(--border);
-        border-left: 0;
-        border-radius: 14px 14px 0 0;
-    }
-}
-
-.find {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.find-note {
-    flex-basis: 100%;
-    color: var(--muted);
-    font-size: 0.9rem;
-    text-align: center;
-}
-
-.find-note:empty {
-    display: none;
-}
-
-.find input {
-    width: min(22rem, 80vw);
-}
-
-/* ---- Fields: an underline, not a box ----------------------------------------
-   The finders, the search page and the search panel share one look: gold text
-   on a hairline that turns gold and thicker while the field is in use, with a
-   magnifying glass at the start of a search field. */
-
-.field {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 2.5rem;
-    padding: 0 4px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink-strong);
-    font: inherit;
-    font-size: 1.05rem;
-    line-height: 1.2;
-}
-
-.field.with-glass {
-    padding-left: 30px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 4px 50%;
-}
-
-.field::placeholder {
-    color: var(--muted);
-    opacity: 1;
-}
-
-.field:focus,
-.field:focus-visible {
-    border-bottom-color: var(--ink-strong);
-    outline: none;
-    box-shadow: 0 1px 0 var(--ink-strong);
-}
-
-.field::-webkit-search-decoration {
-    -webkit-appearance: none;
-}
-
-/* ---- A person's entry, in the trees' panel ----------------------------------- */
-
-.who {
-    padding: 12px 0;
-    break-inside: avoid;
-}
-
-.who h3 {
-    color: var(--ink-strong);
-    font-size: 1.2rem;
-    font-weight: 400;
-}
-
-.who h3 [lang] {
-    margin-left: 6px;
-    color: var(--muted);
-    font-size: 0.85em;
-}
-
-.who .aka {
-    color: var(--muted);
-    font-size: 0.88rem;
-}
-
-.who > p {
-    margin-top: 4px;
-}
-
-.who dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 3px 14px;
-    margin-top: 8px;
-    font-size: 0.9rem;
-}
-
-.who dt {
-    color: var(--muted);
-}
-
-.who .role {
-    color: var(--muted);
-}
-
-@media (max-width: 520px) {
-    .who dl {
-        grid-template-columns: 1fr;
-    }
-    .who dd {
-        margin-bottom: 4px;
-    }
-}
-
-/* ---- Motion ---------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* ---- The Gītā reader -------------------------------------------------------- */
-
-.crumbs {
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.crumbs a {
-    color: inherit;
-}
-
-/* The line above a page of text: the way back up, then the verse menu and the texts to
-   show. Everything under it is the text, in one column down the middle. */
-.reader-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 28px;
-}
-
-.reader-tools {
-    position: relative;
-    display: flex;
-    align-items: baseline;
-    gap: 28px;
-}
-
-.reader-main {
-    max-width: 66rem;
-    margin: clamp(18px, 4vw, 34px) auto 0;
-}
-
-/* Sanskrit alone, with no English beside it, keeps to the middle of the page. */
-.reader-main:has(.no-en) {
-    max-width: 44rem;
-}
-
-.text,
-.verse,
-.verse-list a,
-.chapter-list a,
-.attr-grid > section {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
-}
-
-/* "Choose what to show": plain words with the menus' arrow, opening a small panel. */
-.show summary {
-    padding: 0 20px 2px 2px;
-    border-bottom: 1px solid var(--line);
-    background: var(--arrow) no-repeat right 4px top 40%;
-    color: var(--ink-strong);
-    cursor: pointer;
-    list-style: none;
-}
-
-.show summary::-webkit-details-marker {
-    display: none;
-}
+    align-items: stretch;
+    height: var(--bar);
+    padding: 0 clamp(4px, 1.6vw, 24px);
+    background: linear-gradient(rgba(20, 8, 2, 0.62), rgba(20, 8, 2, 0.5)), var(--wood) url(library/plank.webp) center / max(100%, 900px) 100%;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 3px 9px rgba(20, 8, 2, 0.4);
+    color: var(--cream);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.top :focus-visible { outline-color: var(--gold); outline-offset: -4px; }
+.top a { display: flex; align-items: center; color: inherit; text-decoration: none; }
+.top a:hover, .top summary:hover, .menu [aria-current] { color: var(--gold); }
+.brand { flex: none; padding: 0 10px; font-size: 1.2rem; }
+.menu { margin-left: auto; }
+.menu ul { display: flex; height: 100%; list-style: none; }
+.menu a { height: 100%; padding: 0 12px; }
+.glass { flex: none; justify-content: center; width: 44px; }
+.glass svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+
+/* in a text: the way back up, the verse to go to, and what is shown */
+.crumbs { display: flex; flex: 1; align-items: stretch; min-width: 0; white-space: nowrap; }
+.crumbs a { padding: 0 7px; }
+.crumbs a:not(:last-child) { display: block; flex: 0 1 auto; min-width: 2.5em; overflow: hidden; line-height: var(--bar); text-overflow: ellipsis; }
+.reader-tools { display: flex; align-items: stretch; }
+.jump { display: flex; align-items: center; }
+.jump select { height: 100%; margin-left: 2px; padding: 0 20px 0 6px; border: 0; background: var(--arrow) no-repeat right 6px center; cursor: pointer; appearance: none; field-sizing: content; text-shadow: inherit; }
+.jump option { background: var(--paper); color: var(--ink); }
+.show { position: relative; }
+.show summary { display: flex; align-items: center; height: 100%; padding: 0 24px 0 12px; background: var(--arrow) no-repeat right 9px center; cursor: pointer; list-style: none; }
+.show summary::-webkit-details-marker { display: none; }
 
 .show-form {
     position: absolute;
-    top: calc(100% + 8px);
+    top: 100%;
     right: 0;
-    z-index: 10;
+    z-index: 8;
     display: grid;
-    gap: 14px 32px;
+    gap: 10px;
     width: max-content;
-    max-width: calc(100vw - 2 * clamp(12px, 2.2vw, 32px));
-    padding: 14px 18px 16px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--panel);
-}
-
-@media (min-width: 641px) {
-    /* the Gītā's four groups, two by two */
-    .show-form:has(fieldset:nth-child(4)) {
-        grid-template-columns: auto auto;
-    }
-}
-
-.show-form fieldset {
-    align-content: start;
-    display: grid;
-    gap: 4px;
-    border: 0;
-}
-
-.show-form legend {
-    margin-bottom: 4px;
-    color: var(--muted);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.show-form label {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    cursor: pointer;
-}
-
-.show-form input {
-    accent-color: var(--ink-strong);
-}
-
-.show-form label.na {
-    color: var(--muted);
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.show-form label.na input {
-    pointer-events: none;
-}
-
-.jump {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 22px;
-}
-
-.jump[hidden] {
-    display: none;
-}
-
-/* The label and its menu share one size and one baseline, so they line up. */
-.jump label {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 1rem;
-}
-
-.jump select {
-    -webkit-appearance: none;
-    appearance: none;
-    min-width: 3.2em;
-    padding: 0 20px 2px 2px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--arrow) no-repeat right 4px top 40%;
-    color: var(--ink-strong);
-    font: inherit;
-    font-size: 1rem;
-    line-height: 1.6;
-    cursor: pointer;
-}
-
-.jump select:focus-visible {
-    border-bottom-color: var(--ink-strong);
-    outline: none;
-    box-shadow: 0 1px 0 var(--ink-strong);
-}
-
-.jump option {
-    background: var(--panel);
+    max-width: min(24rem, 96vw);
+    max-height: calc(100dvh - var(--bar) - 16px);
+    padding: 12px 18px 14px;
+    overflow: auto;
+    border: 1px solid var(--edge);
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgba(20, 8, 2, 0.45);
     color: var(--ink);
-}
-
-.verse-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 10px 20px;
-    align-items: baseline;
-}
-
-.reader-main h1 {
-    min-width: 0;
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    text-align: center;
-}
-
-.verse-head .prev,
-.verse-head .next {
-    padding: 4px 0;
-    color: var(--ink-strong);
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.verse-head .prev {
-    justify-self: start;
-}
-
-.verse-head .next {
-    justify-self: end;
-    text-align: right;
-}
-
-.verse-head a:hover,
-.verse-head a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.reader-main .ref-sa {
-    margin-left: 6px;
-    color: var(--muted);
-    font-size: 0.7em;
-}
-
-/* The page before and the page after, once, where the text ends: plain words. */
-.pager {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 26px;
-    align-items: baseline;
-    justify-content: space-between;
-}
-
-.pager a {
-    padding: 4px 0;
-    color: var(--ink-strong);
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.pager a:hover,
-.pager a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.reader-main > .pager,
-.chapter-page > .pager,
-.gita-index > .pager {
-    margin-top: 28px;
-}
-
-.verse {
-    margin-top: 18px;
-    padding: clamp(16px, 3vw, 28px);
-    text-align: center;
-}
-
-.verse .speaker {
-    color: var(--muted);
-}
-
-.verse .sloka {
-    color: var(--ink-strong);
-    font-size: clamp(1.35rem, 3.2vw, 2rem);
-    line-height: 1.7;
-}
-
-.verse-iast {
-    margin-top: 10px;
-}
-
-.verse-iast .sloka {
-    color: var(--ink);
-    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-    font-style: italic;
-}
-
-/* The texts chosen follow one another down the page, each the full width, in
-   the order of the list: however many are ticked, nothing is left ragged. */
-.texts {
-    display: grid;
-    gap: 16px;
-    margin-top: 18px;
-}
-
-.text {
-    padding: 16px 18px;
-}
-
-.text h2 {
-    color: var(--ink-strong);
-    font-size: 1.15rem;
-    font-weight: 400;
-}
-
-.text h2 .by {
-    margin-left: 4px;
-    color: var(--muted);
-    font-size: 0.85em;
-}
-
-.text p {
-    margin-top: 8px;
-}
-
-.text .speaker,
-.text .none {
-    color: var(--muted);
-    font-style: italic;
-}
-
-.text .range {
-    color: var(--muted);
-    font-size: 0.85rem;
-}
-
-.text .lic {
-    margin-top: 12px;
-    color: var(--muted);
-    font-size: 0.8rem;
-}
-
-.text .lic a {
-    color: inherit;
-}
-
-.text .notes {
-    margin: 10px 0 0 1.3em;
-    color: var(--muted);
-    font-size: 0.88rem;
-}
-
-/* The English translation reads like the verse above it: centred and at the
-   transliteration's size. Notes, meanings and licence lines stay as they are. */
-.text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic),
-.text:is([data-show="besant"], [data-show="aruna"]) .speaker {
-    text-align: center;
-}
-
-.text:is([data-show="besant"], [data-show="aruna"]) p:not(.speaker):not(.range):not(.lic),
-.bv-en p {
-    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-    line-height: 1.7;
-}
-
-.bv-en {
-    text-align: center;
-}
-
-.comm {
-    font-size: 1.08rem;
-    line-height: 1.75;
-}
-
-/* a commentary in English reads as prose, not at the Sanskrit's larger size */
-.comm-en {
-    font-size: 1rem;
-    line-height: 1.7;
-}
-
-.comm-en p + p {
-    margin-top: 10px;
-}
-
-.intro-en-h {
-    margin-top: 14px;
-    color: var(--ink-strong);
-    font-size: 1rem;
-    font-weight: 400;
-}
-
-.comm .q {
-    padding-left: 1em;
-    color: var(--ink-strong);
-}
-
-/* Notes on the text: where the Sanskrit is doubtful, under the English. */
-.tnotes {
-    margin-top: 20px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
-}
-
-.tnotes h2,
-.tnotes h3,
-.tnotes h4 {
-    color: var(--ink-strong);
-    font-size: 1rem;
-    font-weight: 400;
-}
-
-.tnotes ul {
-    margin: 6px 0 0 1.2em;
-}
-
-.tnotes li {
-    margin-top: 5px;
-    scroll-margin-top: 16px;
-}
-
-.tnotes li:target {
-    background: var(--tint);
-}
-
-.tnotes .w {
-    color: var(--ink-strong);
-}
-
-.text .tnotes-about,
-.tnotes-about {
-    margin-top: 8px;
-    font-size: 0.85rem;
-}
-
-.tnotes a,
-.nref {
-    color: inherit;
-}
-
-.nref {
-    color: var(--muted);
-    font-size: 0.72em;
-    vertical-align: super;
-    line-height: 1;
-}
-
-.notes-index {
-    margin-top: 10px;
-}
-
-.notes-index summary {
-    cursor: pointer;
-}
-
-.notes-index p {
-    margin-top: 6px;
-    line-height: 1.8;
-}
-
-/* What is unticked in "Choose what to show" is hidden; reader.js remembers it. */
-body:has(#show-sa:not(:checked)) [data-show="sa"],
-body:has(#show-iast:not(:checked)) [data-show="iast"],
-body:has(#show-anvaya:not(:checked)) [data-show="anvaya"],
-body:has(#show-besant:not(:checked)) [data-show="besant"],
-body:has(#show-aruna:not(:checked)) [data-show="aruna"],
-body:has(#show-sankara:not(:checked)) [data-show="sankara"],
-body:has(#show-ramanuja:not(:checked)) [data-show="ramanuja"],
-body:has(#show-sridhara:not(:checked)) [data-show="sridhara"],
-body:has(#show-madhusudana:not(:checked)) [data-show="madhusudana"],
-body:has(#show-visvanatha:not(:checked)) [data-show="visvanatha"],
-body:has(#show-baladeva:not(:checked)) [data-show="baladeva"],
-body:has(#show-sankara-en:not(:checked)) [data-show="sankara-en"],
-body:has(#show-ramanuja-en:not(:checked)) [data-show="ramanuja-en"],
-body:has(#show-sridhara-en:not(:checked)) [data-show="sridhara-en"],
-body:has(#show-madhusudana-en:not(:checked)) [data-show="madhusudana-en"],
-body:has(#show-visvanatha-en:not(:checked)) [data-show="visvanatha-en"],
-body:has(#show-baladeva-en:not(:checked)) [data-show="baladeva-en"] {
-    display: none;
-}
-
-    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)):has(#show-aruna:not(:checked)) .verse-head h1,
-    body:has(#show-sa:not(:checked)):has(#show-iast:not(:checked)):has(#show-besant:not(:checked)):has(#show-aruna:not(:checked)) .jump {
-        display: none;
-    }
-
-.intros {
-    margin-top: 24px;
-}
-
-.intros > h2 {
-    color: var(--ink-strong);
-    font-size: 1.2rem;
-    font-weight: 400;
-}
-
-.intros > p {
-    margin-top: 6px;
-}
-
-.intro {
-    margin-top: 10px;
-}
-
-.intro summary {
-    cursor: pointer;
-}
-
-.intro summary h3 {
-    display: inline;
-    color: var(--ink-strong);
-    font-size: 1.1rem;
-    font-weight: 400;
-}
-
-.intro summary .by {
-    margin-left: 4px;
-    color: var(--muted);
-    font-size: 0.85em;
-}
-
-.chapter-page h1 .name-sa,
-.gita-index h1 .name-sa {
-    display: block;
-    color: var(--muted);
-    font-size: 0.6em;
-}
-
-.verse-list,
-.chapter-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 10px;
-    margin-top: 22px;
-    list-style: none;
-}
-
-.verse-list a,
-.chapter-list a {
-    display: block;
-    height: 100%;
-    padding: 10px 14px;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.verse-list a:hover,
-.chapter-list a:hover {
-    border-color: var(--ink-strong);
-}
-
-.verse-list .n,
-.chapter-list .n {
-    margin-right: 6px;
-    color: var(--ink-strong);
-}
-
-.verse-list .first,
-.chapter-list .name-sa {
-    display: block;
-    color: var(--ink-strong);
-}
-
-.verse-list .en,
-.verse-list .count,
-.chapter-list .en,
-.chapter-list .count {
-    display: block;
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.chapter-list .name {
-    font-style: italic;
-}
-
-.colophon {
-    margin-top: 30px;
-    color: var(--muted);
-    text-align: center;
-}
-
-.colophon p + p {
-    margin-top: 6px;
-}
-
-/* ---- The Bhāgavata reader ----------------------------------------------------
-   A chapter page is its verses in order: the number, then the Sanskrit and its
-   transliteration beside the English where the screen is wide enough, one verse
-   to a row, so nothing runs ragged; on phones they follow one another. */
-
-.ch-sub {
-    margin-top: 6px;
-    text-align: center;
-    color: var(--muted);
-}
-
-.ch-notes {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.bverses {
-    display: grid;
-    gap: 18px;
-    margin-top: 22px;
-}
-
-.bv {
-    display: grid;
-    grid-template-columns: 4.8rem minmax(0, 1fr);
-    gap: 4px 12px;
-    align-items: start;
-    padding: 8px 10px;
-    border-radius: 6px;
-    scroll-margin-top: 16px;
-}
-
-.bv:target {
-    background: var(--tint);
-}
-
-/* verses that share one passage of English */
-.bv-part {
-    border-radius: 6px;
-    scroll-margin-top: 16px;
-}
-
-.bv-part + .bv-part {
-    margin-top: 14px;
-}
-
-.bv-part:target {
-    background: var(--tint);
-}
-
-.bv-n {
-    padding-top: 0.3em;
-    font-size: 0.85rem;
-}
-
-.bv-n a {
-    color: var(--muted);
-    text-decoration: none;
-}
-
-.bv-n a:hover,
-.bv-n a:focus-visible,
-.bv:target .bv-n a {
-    color: var(--ink-strong);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.bv-body {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 8px 36px;
-    align-items: start;
-    overflow-wrap: anywhere;
-}
-
-.bv .speaker {
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.bv .speaker[data-show="iast"] {
-    font-style: italic;
-}
-
-.bv .sloka {
-    color: var(--ink-strong);
-    font-size: clamp(1.15rem, 2.1vw, 1.35rem);
-    line-height: 1.7;
-}
-
-.bv.prose .sloka {
-    font-size: 1.1rem;
-}
-
-.bv .iast {
-    margin-top: 4px;
-    color: var(--ink);
-    font-style: italic;
-    line-height: 1.6;
-}
-
-.bv-en p {
-    line-height: 1.7;
-}
-
-.bv-en .sp {
-    color: var(--muted);
-    font-style: italic;
-}
-
-.bhp-credits {
-    margin-top: 28px;
-}
-
-.bhp-credits .lic {
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 0.85rem;
-}
-
-.bhp-credits .lic a {
-    color: inherit;
-}
-
-.hv-chapter .hv-prelude {
-    margin: 20px 10px 0;
-    color: var(--muted);
-    text-align: center;
-}
-
-.hv-chapter .hv-star {
-    margin-top: 12px;
-    padding: 8px 10px;
-    border-top: 1px solid var(--line);
-}
-
-.hv-chapter .hv-star .bv-n {
-    font-size: 0.78rem;
-}
-
-.hv-chapter .hv-star .sloka {
-    font-size: 1.05rem;
-}
-
-.hv-index .chapter-list .first {
-    margin-top: 6px;
-    color: var(--ink-strong);
-    font-size: 0.95rem;
-    line-height: 1.55;
-}
-
-body:has(#show-en:not(:checked)) [data-show="en"] {
-    display: none;
+    text-shadow: none;
+}
+
+.show-form fieldset { border: 0; }
+.show-form legend { color: var(--rubric); }
+.show-form label { display: flex; gap: 10px; align-items: center; min-height: 32px; cursor: pointer; }
+.show-form .na { color: var(--muted); cursor: default; opacity: 0.6; }
+.show-form :focus-visible { outline-color: var(--rubric); outline-offset: 2px; }
+input[type='checkbox'] { width: 17px; height: 17px; accent-color: var(--rubric); }
+
+/* what the panel "Show" leaves out: reader.js marks the page with it, and without scripts the boxes do it
+   themselves (:has() with :not() in it is slow where much is moved, as in a book) */
+.no-sa [data-show='sa'], .no-iast [data-show='iast'], .no-anvaya [data-show='anvaya'], .no-en [data-show='en'], .no-bh [data-show='bh'],
+.no-besant [data-show='besant'], .no-aruna [data-show='aruna'], .no-sankara [data-show='sankara'], .no-ramanuja [data-show='ramanuja'], .no-sridhara [data-show='sridhara'],
+.no-madhusudana [data-show='madhusudana'], .no-visvanatha [data-show='visvanatha'], .no-baladeva [data-show='baladeva'], .no-sankara-en [data-show='sankara-en'], .no-ramanuja-en [data-show='ramanuja-en'],
+.no-sridhara-en [data-show='sridhara-en'], .no-madhusudana-en [data-show='madhusudana-en'], .no-visvanatha-en [data-show='visvanatha-en'], .no-baladeva-en [data-show='baladeva-en'] { display: none; }
+@media (scripting: none) {
+    body:has(#show-sa:not(:checked)) [data-show='sa'], body:has(#show-iast:not(:checked)) [data-show='iast'],
+    body:has(#show-anvaya:not(:checked)) [data-show='anvaya'], body:has(#show-en:not(:checked)) [data-show='en'],
+    body:has(#show-bh:not(:checked)) [data-show='bh'], body:has(#show-besant:not(:checked)) [data-show='besant'],
+    body:has(#show-aruna:not(:checked)) [data-show='aruna'], body:has(#show-sankara:not(:checked)) [data-show='sankara'],
+    body:has(#show-ramanuja:not(:checked)) [data-show='ramanuja'], body:has(#show-sridhara:not(:checked)) [data-show='sridhara'],
+    body:has(#show-madhusudana:not(:checked)) [data-show='madhusudana'], body:has(#show-visvanatha:not(:checked)) [data-show='visvanatha'],
+    body:has(#show-baladeva:not(:checked)) [data-show='baladeva'], body:has(#show-sankara-en:not(:checked)) [data-show='sankara-en'],
+    body:has(#show-ramanuja-en:not(:checked)) [data-show='ramanuja-en'], body:has(#show-sridhara-en:not(:checked)) [data-show='sridhara-en'],
+    body:has(#show-madhusudana-en:not(:checked)) [data-show='madhusudana-en'], body:has(#show-visvanatha-en:not(:checked)) [data-show='visvanatha-en'],
+    body:has(#show-baladeva-en:not(:checked)) [data-show='baladeva-en'] { display: none; }
+}
+
+/* ---- A page --------------------------------------------------------------------------- */
+
+.page { padding: 26px clamp(18px, 5vw, 40px) 48px; }
+.page > *, .family > * { max-width: 38rem; margin-inline: auto; }
+.page > * + *, .family > * + * { margin-top: 12px; }
+
+h1 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.2; text-align: center; text-wrap: balance; }
+.page h2 { color: var(--rubric); font-size: 1.25rem; line-height: 1.3; text-align: center; }
+.page h3 { color: var(--rubric); font-size: 1.05rem; line-height: 1.4; }
+.page > h2, .page > section { margin-top: 34px; }
+.page section > h2 + * { margin-top: 8px; }
+.page > h3 { margin-top: 22px; }
+.lede { font-size: 1.08rem; text-align: center; text-wrap: balance; }
+
+/* where there is room, a sheet of paper on the table */
+@media (min-width: 760px) {
+    body:has(> .page) { background: radial-gradient(ellipse at 38% 0, rgba(255, 190, 110, 0.18), transparent 60%), linear-gradient(rgba(20, 8, 2, 0.3), rgba(20, 8, 2, 0.3)), #3a2012 url(library/table.webp) center top / 1024px; background-attachment: fixed; }
+    .page { width: min(100% - 48px, 52rem); min-height: calc(100dvh - var(--bar) - 56px); margin: 28px auto; padding: 44px 48px 64px; background: var(--paper); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 36px -6px rgba(0, 0, 0, 0.7); }
+    .page.wide { width: min(100% - 48px, 82rem); }
+}
+
+/* a text that is not set as a book has the menu too, so its own tools go under it */
+@media (max-width: 900px) {
+    html:not(.book) .top:has(.reader-tools) { flex-wrap: wrap; height: auto; }
+    html:not(.book) .crumbs { order: 2; flex-basis: calc(100% - 200px); }
+    html:not(.book) .reader-tools { order: 3; height: var(--bar); }
+    .brand { height: var(--bar); }
 }
 
 @media (max-width: 640px) {
-    .bv {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 6px 0;
-    }
-
-    /* Stacked on a phone, all three lines are centred alike. */
-    .bv-body {
-        text-align: center;
-    }
+    html:not(.book) .top { flex-wrap: wrap; height: auto; }
+    .menu { order: 1; width: 100%; margin: 0; }
+    .menu ul { justify-content: space-between; height: 44px; font-size: min(1em, 4.4vw); white-space: nowrap; }
+    .glass { margin-left: auto; }
 }
 
-/* ---- The Upaniṣads reader ----------------------------------------------------
-   As the Bhāgavata reader, with Śaṅkara's commentary under a passage, full width,
-   when it is ticked, and a heading where a khaṇḍa, brāhmaṇa or anuvāka begins. */
+/* ---- The title of a text, and its contents ---------------------------------------------- */
 
-.up-sec {
-    margin-top: 18px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-strong);
-    font-size: 1.05rem;
-    font-weight: 400;
-    scroll-margin-top: 16px;
+.title { text-align: center; }
+.title-sa { color: var(--rubric); font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1.5; }
+.title h1 { margin-top: 4px; }
+.title h1 { padding-bottom: 46px; background: var(--lotus) center bottom / 46px 29px no-repeat; }
+.title .over { margin-top: 2px; }
+.title .lede { margin-top: 14px; }
+.over { color: var(--rubric); }
+.facts { margin-top: 10px; color: var(--muted); text-wrap: balance; }
+.by { color: var(--muted); font-size: 0.88rem; line-height: 1.45; text-wrap: balance; }
+a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines stay where they are */
+.title .by-sa { margin-top: 14px; }
+
+.toc-h, .toc-part { text-align: center; }
+.toc-part span { display: block; color: var(--ink); }
+.toc { list-style: none; }
+.toc li { break-inside: avoid; }
+.toc a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 0 16px; align-items: baseline; padding: 8px 6px 9px; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.toc a:has(.n) { grid-template-columns: 2.3em minmax(0, 1fr) minmax(0, auto); column-gap: 8px; }
+.toc a:hover { background: var(--tint); color: inherit; }
+.toc .n { color: var(--rubric); font-variant-numeric: tabular-nums; }
+.toc .t { line-height: 1.35; }
+.toc .s { color: var(--muted); font-size: 0.98em; text-align: right; }
+.toc .d { grid-column: 1 / -1; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.toc a:has(.n) .d { grid-column: 2 / -1; }
+
+/* ---- A chapter --------------------------------------------------------------------------- */
+
+.ch-head { text-align: center; }
+.ch-sa { color: var(--rubric); font-size: 1.25rem; line-height: 1.5; }
+.ch-head h1 { font-size: 1.55rem; }
+.ch-head .by { margin-top: 6px; }
+html:not(.book) .reader { width: min(100% - 48px, 72rem); }
+html:not(.book) .reader > * { max-width: none; }
+.reader-main > * + * { margin-top: 18px; }
+
+/* a verse: its number, the Sanskrit, and the English beside it or under it */
+.bv { position: relative; padding: 8px 0 12px 36px; }
+.bv-n { position: absolute; top: 7px; left: 0; }
+.bv-n, .bv-n a { color: var(--rubric); font-size: 0.86rem; line-height: 1.6; text-decoration: none; white-space: nowrap; }
+.bv-n a { display: inline-block; min-width: 28px; padding-block: 2px; }
+.bv-n a[aria-label] { text-decoration: underline; }
+.bv-n.named { position: static; } /* a word, not a number: it has no room beside the verse */
+.bv-part + .bv-part { margin-top: 10px; }
+.bv:target, .bv-part:target, .here { background: var(--tint); box-shadow: 0 0 0 5px var(--tint); }
+
+.sloka { font-size: 1.2rem; line-height: 1.6; }
+.iast { font-style: italic; line-height: 1.5; }
+.anvaya { margin-top: 5px; color: #42392b; font-size: 0.9rem; line-height: 1.45; }
+.speaker { color: var(--muted); }
+.bv-en { font-size: 1.05rem; line-height: 1.5; }
+html:not(.book) :is(.bv-en, .text) { margin-top: 10px; }
+.bv-en p + p { margin-top: 4px; }
+.ln { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+.aruna { margin-top: 8px; }
+html:not(.no-besant, .no-aruna) .bv-en:is([data-show='besant'], [data-show='aruna']) > :nth-child(1 of p:not(.speaker))::before { content: 'Besant'; margin-right: 0.6em; color: var(--muted); font-size: 0.86em; font-style: italic; } /* both at once: whose is which */
+html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 of p:not(.speaker))::before { content: 'Aruna'; }
+.range { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.page .sec { padding: 14px 0 6px; color: var(--rubric); font-size: 1.1rem; text-align: center; }
+
+@media (min-width: 860px) {
+    html:not(.book) .bv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+    html:not(.book) .bv-en { margin-top: 0; }
+    html:not(.book) .bv-bh { grid-column: 1 / -1; }
 }
 
-.bv-bh {
-    grid-column: 1 / -1;
-    min-width: 0;
-    margin-top: 6px;
-    overflow-wrap: anywhere;
-    padding: 10px 14px;
-    border-left: 2px solid var(--line);
+/* a commentary, in smaller letters */
+.comm { font-size: 0.98rem; line-height: 1.55; }
+.comm p + p { margin-top: 5px; text-indent: 1.2em; }
+.comm .q { padding-left: 1.2em; text-indent: 0; }
+.comm-en { font-size: 0.95rem; line-height: 1.45; }
+.bv-bh { margin-top: 8px; }
+.text h2 { font-size: 1rem; }
+.text h2 .by { margin-left: 6px; font-size: 0.86rem; font-style: italic; }
+.text + .text { margin-top: 14px; }
+.notes { margin: 6px 0 0 1.2em; color: var(--muted); font-size: 0.88rem; }
+sup { font-size: 0.7em; line-height: 0; }
+
+.tnotes { padding-top: 14px; font-size: 0.92rem; line-height: 1.5; }
+.tnotes h2 { font-size: 1.05rem; }
+.tnotes ul { margin-top: 4px; list-style: none; }
+.tnotes li + li { margin-top: 5px; }
+.tnote { margin-top: 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.pager span { color: var(--muted); font-size: 0.88rem; }
+.pager a:last-child { margin-left: auto; text-align: right; }
+
+/* ---- The family trees ----------------------------------------------------------------------
+   Each is a list within lists, set as an outline: children under their parent, with a line that
+   leads to each. Where a tree has room to be drawn as a chart, trees.js gives it the class. */
+
+.family { margin-top: 52px !important; scroll-margin-top: 12px; }
+.wide > .family { max-width: none; }
+.family .src { color: var(--muted); font-size: 0.9rem; }
+.family .scroll { max-width: none; overflow-x: auto; }
+
+.line summary { cursor: pointer; }
+.line ol { margin-top: 6px; padding-left: 2em; }
+.line li { padding: 1px 0; }
+.line .gap { color: var(--muted); font-style: italic; list-style: none; }
+.line .w { color: var(--muted); font-size: 0.92rem; }
+
+.tree, .tree ul { list-style: none; }
+.tree { width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px 0; --line: rgba(90, 65, 20, 0.55); }
+.tree li { position: relative; padding: 6px 0 0 14px; }
+.tree > li { padding: 0; }
+@media (max-width: 360px) { .tree li li { padding-left: 11px; } }
+.tree li li::before { content: ''; position: absolute; top: 0; left: 0; width: 10px; height: 20px; border: solid var(--line); border-width: 0 0 1px 1px; border-radius: 0 0 0 6px; }
+.tree li li:not(:last-child)::after { content: ''; position: absolute; top: 14px; bottom: 0; left: 0; border-left: 1px solid var(--line); }
+
+.card { display: inline-block; max-width: 100%; padding: 3px 9px 4px; border: 1px solid #c4ad78; border-radius: 3px; background: #fffdf6; line-height: 1.35; text-decoration: none; }
+.card [lang] { color: var(--muted); font-size: 0.95rem; }
+.card i { display: block; color: var(--muted); font-size: 0.85rem; font-style: normal; }
+.card.god { background: var(--tint); }
+.chip { display: inline-block; max-width: 100%; padding: 2px 0; color: var(--muted); font-size: 0.88rem; font-style: italic; line-height: 1.4; text-decoration: none; }
+.chip.dot { display: none; }
+a.chip:hover, .card:hover { border-color: var(--rubric); color: var(--rubric); }
+.card.lit { border-color: var(--rubric); box-shadow: 0 0 0 3px var(--tint), 0 0 0 4px var(--rubric); }
+.chip.lit { color: var(--rubric); }
+.tree .before, .tree .pupil { --style: dashed; }
+.tree .before::before, .tree .pupil::before { border-style: dashed !important; }
+
+/* under a finger the names of the outline are taller, and the lines still meet their middles */
+@media (pointer: coarse) {
+    .scroll:not(.chart) .card { padding-block: 6px 7px; }
+    .scroll:not(.chart) .chip { padding-block: 6px; }
+    .tree li li::before { height: 23px; }
+    .tree li li:not(:last-child)::after { top: 17px; }
 }
 
-/* The anvaya: each word in italics, then its meaning, as one running paragraph. */
-.anvaya {
-    line-height: 1.75;
-    overflow-wrap: anywhere;
-}
+/* the chart: every generation on a line of its own */
+.chart .tree { width: max-content; max-width: none; zoom: var(--zoom, 1); }
+.chart .tree ul { position: relative; display: flex; justify-content: center; padding-top: 20px; }
+.chart .tree li { display: flex; flex-direction: column; align-items: center; padding: 20px 5px 0; text-align: center; }
+.chart .tree > li { padding-top: 0; }
+.chart .tree ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 20px; border-left: 1px solid var(--line); }
+.chart .tree li li::before, .chart .tree li li::after { content: ''; position: absolute; top: 0; right: 50%; bottom: auto; left: auto; width: 50%; height: 20px; border: 0 solid var(--line); border-top-width: 1px; border-radius: 0; }
+.chart .tree li li::after { right: auto; left: 50%; border-left-width: 1px; }
+.chart .tree li li:first-child::before, .chart .tree li li:last-child::after { border-width: 0; }
+.chart .tree li li:last-child::before { border-right-width: 1px; border-radius: 0 8px 0 0; }
+.chart .tree li li:first-child::after { border-radius: 8px 0 0; }
+.chart .tree li li:only-child { padding-top: 0; }
+.chart .tree li li:only-child::before, .chart .tree li li:only-child::after { display: none; }
+.chart .tree .before::after, .chart .tree .pupil::after { border-style: dashed; }
+.chart .card { min-width: 84px; max-width: 150px; padding: 5px 9px 6px; }
+.chart .card [lang] { display: block; }
+.chart .card i { line-height: 1.25; }
+.chart .chip { max-width: 150px; }
+.chart .chip.dot { display: block; width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--line); }
 
-.anvaya i {
-    color: var(--ink-strong);
-}
-
-.bv-anvaya {
-    grid-column: 2;
-    min-width: 0;
-    margin-top: 6px;
-    padding: 6px 0;
-}
-
-.bv-bh p + p,
-.up-intro p + p {
-    margin-top: 8px;
-}
-
-.bh-h {
-    color: var(--muted);
-    font-size: 0.85rem;
-}
-
-.up-intro {
-    margin-top: 18px;
-    overflow-wrap: anywhere;
-    padding: 10px 14px;
-    border-left: 2px solid var(--line);
-}
-
-.up-facts,
-.rm-facts {
-    margin-top: 10px;
-    color: var(--muted);
-}
-
-.up-list .veda {
-    display: block;
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    font-style: italic;
-}
-
-body:has(#show-bh:not(:checked)) [data-show="bh"],
-body:has(#show-bh-en:not(:checked)) [data-show="bh-en"] {
-    display: none;
-}
-
-@media (max-width: 640px) {
-    .bv-anvaya {
-        grid-column: 1;
-    }
-
-    .bv-bh {
-        padding: 8px 0 8px 10px;
-    }
-}
-
-/* ---- Attributions ----------------------------------------------------------- */
-
-.toc ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 28px;
-    margin-top: 18px;
-    list-style: none;
-}
-
-.toc a {
-    padding: 2px 0;
-    color: var(--ink-strong);
-    text-decoration: none;
-}
-
-.toc a:hover,
-.toc a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.attr-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    align-items: start;
-    margin-top: 18px;
-}
-
-.attr-grid > section {
-    min-width: 0;
-    padding: 18px 20px;
-    overflow-wrap: anywhere;
-}
-
-.attr-grid h2 {
-    color: var(--ink-strong);
-    font-size: 1.4rem;
-    font-weight: 400;
-}
-
-.attr-grid h3 {
-    margin-top: 16px;
-    color: var(--ink-strong);
-    font-size: 1.1rem;
-    font-weight: 400;
-}
-
-.attr-grid p,
-.attr-grid ul,
-.attr-grid table {
-    margin-top: 8px;
-}
-
-.attr-grid ul {
-    padding-left: 1.2em;
-}
-
-table.data {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-}
-
-table.data th,
-table.data td {
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-}
-
-table.data th {
-    color: var(--ink-strong);
-    font-weight: 400;
-}
-
-/* ---- Search: a magnifying glass at the end of the menu opens the search panel;
-   search.html lists every result. ------------------------------------------- */
-
-.icon-glass {
-    width: 1.2em;
-    height: 1.2em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-}
-
-.menu .search-open {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-    padding: 6px 4px;
-}
-
-/* On phones the glass sits in the top right corner, level with the name,
-   rather than on a line of its own under the menu. */
-@media (max-width: 640px) {
-    .menu .menu-search {
-        position: absolute;
-        top: clamp(22px, 5vw, 36px);
-        right: 6px;
-    }
-
-    .menu .search-open {
-        padding: 10px;
-    }
-}
-
-/* The panel: a native dialog, so focus stays in it and Escape closes it. */
-html:has(.search-dialog[open]) {
-    overflow: hidden;
-}
-
-.search-dialog {
-    width: min(46rem, calc(100% - 24px));
-    max-width: none;
-    max-height: min(78vh, 42rem);
-    margin: clamp(12px, 9vh, 90px) auto auto;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--panel);
-    color: var(--ink);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
-}
-
-.search-dialog[open] {
-    display: flex;
-    flex-direction: column;
-}
-
-.search-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.35);
-}
-
-.search-bar {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 12px;
-    padding: 4px 18px;
-    border-bottom: 1px solid var(--border);
-}
-
-.search-bar .icon-glass {
-    flex: none;
-    color: var(--muted);
-}
-
-.search-bar input {
-    -webkit-appearance: none;
-    appearance: none;
-    flex: 1;
-    min-width: 0;
-    height: 3.4rem;
-    border: 0;
-    background: none;
-    color: var(--ink-strong);
-    font: inherit;
-    font-size: 1.25rem;
-    outline: none;
-}
-
-.search-bar input::placeholder {
-    color: var(--muted);
-    opacity: 1;
-}
-
-.search-bar input::-webkit-search-decoration,
-.search-bar input::-webkit-search-cancel-button {
-    -webkit-appearance: none;
-}
-
-.search-close {
-    flex: none;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.search-close:hover {
-    color: var(--ink-strong);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-.search-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 6px 0;
-    list-style: none;
-}
-
-.search-list[hidden],
-.search-tip[hidden] {
-    display: none;
-}
-
-.search-list a {
-    display: block;
-    padding: 8px 18px;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-/* one row is lit at a time: the pointer moves the choice, as the arrow keys do */
-.search-list li[aria-selected="true"] a {
-    background: var(--tint);
-    color: var(--ink);
-}
-
-.search-list .r-top {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-}
-
-.search-list .r-name {
-    flex: none;
-    max-width: 70%;
-    overflow: hidden;
-    color: var(--ink-strong);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.search-list .r-sa {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--muted);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.search-list .r-kind {
-    flex: none;
-    margin-left: auto;
-    color: var(--muted);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.search-list .r-desc {
-    display: block;
-    overflow: hidden;
-    color: var(--muted);
-    font-size: 0.88rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.search-list .r-all a {
-    color: var(--ink-strong);
-    font-size: 0.92rem;
-}
-
-.search-tip,
-.search-keys {
-    flex: none;
-    padding: 12px 18px;
-    color: var(--muted);
-    font-size: 0.88rem;
-}
-
-.search-keys {
-    padding: 8px 18px;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-}
-
-.search-keys kbd {
-    font: inherit;
-    color: var(--ink);
-}
-
-@media (hover: none) {
-    .search-keys {
-        display: none;
-    }
-}
+/* who someone is, beside the trees */
+.panel { position: fixed; inset: 0 0 0 auto; z-index: 10; width: min(25rem, 100%); padding: 22px 24px 32px; overflow-y: auto; background: var(--paper); box-shadow: -1px 0 0 var(--edge), -14px 0 40px rgba(20, 8, 2, 0.45); }
+.panel.left { right: auto; left: 0; box-shadow: 1px 0 0 var(--edge), 14px 0 40px rgba(20, 8, 2, 0.45); }
+.panel h2 { padding-right: 40px; font-size: 1.45rem; }
+.panel h2 [lang] { display: block; }
+.panel .who-body > * + * { margin-top: 10px; }
+.close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.close:hover { color: var(--rubric); }
 
 @media (max-width: 640px) {
-    .search-dialog {
-        width: 100%;
-        max-height: 100dvh;
-        margin: 0 auto auto;
-        border-width: 0 0 1px;
-        border-radius: 0;
-    }
+    .panel, .panel.left { top: auto; right: 0; max-height: 62dvh; box-shadow: 0 -1px 0 var(--edge), 0 -14px 40px rgba(20, 8, 2, 0.45); }
 }
 
-/* search.html */
-.search-big {
-    display: flex;
-    justify-content: center;
-    margin-top: 16px;
+/* ---- A person ------------------------------------------------------------------------------- */
+
+.aka { color: var(--muted); }
+.title .aka { margin-top: 12px; }
+.person .title-sa { font-size: 1.5rem; }
+.page > .portrait { margin-top: 26px; }
+.portrait { text-align: center; }
+.portrait img { width: auto; max-width: 100%; height: auto; max-height: min(26rem, 60dvh); box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
+.portrait figcaption { margin-top: 12px; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.life p + p { margin-top: 10px; }
+.src { color: var(--muted); font-size: 0.86rem; }
+dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); color: inherit; text-wrap: initial; }
+dl.facts dt { color: var(--rubric); }
+
+@media (max-width: 640px) {
+    .portrait img { max-height: 38dvh; }
 }
 
-.search-big input {
-    width: min(40rem, 100%);
-    height: 3rem;
-    font-size: 1.2rem;
+/* ---- Search -------------------------------------------------------------------------------- */
+
+.field { width: 100%; height: 46px; padding: 0 4px 0 34px; border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23665c4b' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 4px center / 21px; font-size: 1.15rem; appearance: none; outline-offset: 0; }
+.field:focus { outline: none; border-bottom: 2px solid var(--rubric); }
+.field::-webkit-search-cancel-button { display: none; }
+
+.search { width: min(40rem, 100%); max-width: none; max-height: calc(100dvh - 40px); margin: 20px auto auto; padding: 14px 20px 12px; overflow: auto; border: 0; background: var(--paper); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); color: var(--ink); }
+.search::backdrop { background: rgba(20, 8, 2, 0.55); }
+.search .field { padding-right: 48px; }
+.search .close { top: 14px; right: 14px; }
+.found { margin-top: 10px; }
+.search-page .found > p { text-align: center; }
+.search-page:has(.found h2) .lede { display: none; }
+.found h2 { margin-top: 16px; padding-left: 8px; color: var(--rubric); font-size: 1rem; line-height: 1.4; text-align: start; }
+.found ul { list-style: none; }
+.found a { display: block; padding: 7px 8px 8px; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.found a:hover, .found .on { background: var(--tint); color: inherit; }
+.found .s { margin-left: 8px; color: var(--muted); }
+.found .d { display: block; overflow: hidden; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.found .more { color: var(--rubric); }
+
+@media (max-width: 640px) {
+    .search { height: 100dvh; max-height: none; margin: 0; padding: 8px 14px; }
+    .search .close { top: 9px; right: 6px; }
+    .found .s:not([lang]) { display: block; margin: 0; font-size: 0.92rem; line-height: 1.4; }
 }
 
-.search-results {
-    margin-top: 24px;
-}
+/* ---- Attributions ---------------------------------------------------------------------------- */
 
-.search-results .count,
-.search-results .none {
-    color: var(--muted);
-    text-align: center;
-}
+.plain > ul { padding-left: 1.2em; }
+.sources dt { margin-top: 10px; scroll-margin-top: 20px; }
+.sources dt:target { background: var(--tint); box-shadow: 0 0 0 5px var(--tint); }
+.sources dd, .credits { color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+.sources a, .credits a { color: var(--ink); }
+.credits { columns: 2; column-gap: 32px; list-style: none; padding: 0 !important; }
+.credits li { padding: 3px 0; break-inside: avoid; }
 
-.r-group {
-    margin-top: 26px;
-}
+@media (max-width: 640px) { .credits { columns: 1; } }
 
-.r-group h2 {
-    color: var(--ink-strong);
-    font-size: 1.3rem;
-    font-weight: 400;
-}
-
-.r-group .r-n {
-    color: var(--muted);
-    font-size: 0.8em;
-}
-
-/* Results in even rows: a name line and at most two lines about it. */
-.r-group ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-    gap: 16px 36px;
-    margin-top: 10px;
-    list-style: none;
-}
-
-.r-group li a {
-    color: var(--ink-strong);
-}
-
-.r-group .r-sa,
-.r-group .r-aka {
-    margin-left: 6px;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.r-group li p {
-    display: -webkit-box;
-    margin-top: 2px;
-    overflow: hidden;
-    font-size: 0.92rem;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-}
-
-/* ---- A person's page: the text, and an infobox beside it (after the name on phones) */
-
-.person-grid {
-    display: grid;
-    gap: 22px;
-    margin-top: 14px;
-}
-
-@media (min-width: 900px) {
-    .person-grid {
-        grid-template-columns: minmax(0, 1fr) clamp(18rem, 28vw, 24rem);
-        align-items: start;
-    }
-
-    .infobox {
-        position: sticky;
-        top: 12px;
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .person-main {
-        grid-column: 1;
-        grid-row: 1;
-    }
-}
-
-.person-head {
-    margin-top: 10px;
-}
-
-.person-head h1 {
-    text-align: left;
-}
-
-.person-head h1 .name-sa {
-    margin-left: 8px;
-    color: var(--muted);
-    font-size: 0.65em;
-}
-
-.person-head .aka {
-    color: var(--muted);
-}
-
-.person-main .lead {
-    font-size: 1.12rem;
-}
-
-@media (max-width: 899px) {
-    .portrait {
-        max-width: min(100%, 22rem);
-        margin: 0 auto;
-    }
-}
-
-.person-main section {
-    margin-top: 24px;
-}
-
-.person-main h2 {
-    color: var(--ink-strong);
-    font-size: 1.3rem;
-    font-weight: 400;
-}
-
-.person-main section p,
-.person-main section ul {
-    margin-top: 8px;
-}
-
-.person-main ul {
-    padding-left: 1.2em;
-}
-
-.person-main .src,
-.infobox .src,
-.person-main .role,
-.src-note {
-    color: var(--muted);
-    font-size: 0.88rem;
-}
-
-.person-main > .pager {
-    margin-top: 28px;
-}
-
-.infobox {
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
-}
-
-.portrait img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-}
-
-.portrait figcaption {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 0.8rem;
-}
-
-.portrait figcaption a {
-    color: inherit;
-}
-
-.infobox dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 6px 12px;
-    margin-top: 12px;
-    font-size: 0.92rem;
-}
-
-.infobox dt {
-    color: var(--muted);
-}
-
-/* ---- The other texts, and the All Texts page --------------------------------- */
-
-.tx-index h2,
-.tx-part {
-    margin-top: 34px;
-    color: var(--ink-strong);
-    font-size: 1.3rem;
-    font-weight: 400;
-    scroll-margin-top: 16px;
-}
-
-.tx-index h2 .count,
-.tx-part .count {
-    margin-left: 6px;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.tx-index .chapter-list,
-.fixes {
-    padding: 0;
-    list-style: none;
-    line-height: 1.7;
-}
-
-.fixes del {
-    margin-left: 0.4em;
-    color: var(--muted);
-}
-
-.fixes ins {
-    text-decoration: none;
-}
-
-.tx-part + .verse-list {
-    margin-top: 12px;
-}
-
-.tx-index .chapter-list .about {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.95rem;
-}
-
-.tx-index .chapter-list .count b {
-    color: var(--ink-strong);
-    font-weight: 400;
-}
-
-.tx-parts {
-    margin-top: 16px;
-}
-
-.tx-parts ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    justify-content: center;
-    list-style: none;
-}
-
-.tx-parts a {
-    color: var(--ink);
-    text-underline-offset: 0.3em;
-}
-
-.tx-contents .verse-list .first {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.tx-chapter .lede {
-    margin-top: 14px;
-}
-
-.tx-contents > header {
-    margin-top: 10px;
-    text-align: center;
-}
-
-.tx-contents > header .up-facts {
-    margin-top: 6px;
+@media print {
+    .top, .pager { display: none; }
+    body { background: none !important; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    .ch-head.visually-hidden { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+    .plate, .flame { display: none !important; }
 }

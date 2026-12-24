@@ -4,8 +4,9 @@
  *   toIAST("कर्मण्येवाधिकारस्ते")             → "karmaṇyevādhikāraste"
  *
  * toDevanagari follows the way Devanagari is printed: a word that ends in a
- * consonant joins the next word, compound hyphens disappear, and an avagraha
- * (') joins the word before it. | and / become daṇḍas, || and // double ones. */
+ * consonant joins the next word, compound hyphens disappear (also one that
+ * ends a line, where the compound runs into the next), and an avagraha (')
+ * joins the word before it. | and / become daṇḍas, || and // double ones. */
 
 const VOWELS = [
     ["ai", "ऐ", "ै"], ["au", "औ", "ौ"],
@@ -24,21 +25,20 @@ const CONSONANTS = [
 const DIGITS = "०१२३४५६७८९";
 const VIRAMA = "्";
 
+const LETTER = new Map([...VOWELS.map(([r, s, m]) => [r, { t: "V", s, m }]), ...CONSONANTS.map(([r, s]) => [r, { t: "C", s }])]);
+
 /** Split IAST into tokens: {t: "C"|"V"|"X", s: devanagari, m: mātrā}. */
 function tokenize(text) {
     const s = text.normalize("NFC").toLowerCase().replace(/ṁ/g, "ṃ").replace(/[’‘]/g, "'");
     const out = [];
     let i = 0;
-    outer: while (i < s.length) {
-        if (s.startsWith("m̐", i)) { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; } // before m alone is read
-        for (const [r, ind, mat] of VOWELS) {
-            if (s.startsWith(r, i)) { out.push({ t: "V", s: ind, m: mat }); i += r.length; continue outer; }
-        }
-        for (const [r, d] of CONSONANTS) {
-            if (s.startsWith(r, i)) { out.push({ t: "C", s: d }); i += r.length; continue outer; }
-        }
+    while (i < s.length) {
+        if (s[i + 1] === "\u0310" && s[i] === "m") { out.push({ t: "X", s: "ँ", mark: true }); i += 2; continue; } // m̐, before m alone is read
+        const two = LETTER.get(s.slice(i, i + 2)), known = two || LETTER.get(s[i]); // kh before k, ai before a
+        if (known) { out.push(known); i += two ? 2 : 1; continue; }
         const ch = s[i];
-        if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });
+        if (ch === "ï" || ch === "ü") out.push(ch === "ï" ? { t: "V", s: "इ", m: "ि" } : { t: "V", s: "उ", m: "ु" }); // a hiatus: praüga is प्रउग
+        else if (ch === "ṃ") out.push({ t: "X", s: "ं", mark: true });
         else if (ch === "ḥ") out.push({ t: "X", s: "ः", mark: true });
         else if (ch === "\u030d") out.push({ t: "X", s: "॑", mark: true });
         else if (ch === "\u0331") out.push({ t: "X", s: "॒", mark: true });
@@ -53,7 +53,7 @@ export function toDevanagari(text) {
     // daṇḍas first, so that the slash and bar never reach the tokenizer
     let s = text.replace(/\|\||\/\//g, "॥").replace(/[|/]/g, "।");
     // compound hyphens join; an avagraha joins the word before it
-    s = s.replace(/(\S)-(?=\S)/g, "$1").replace(/\s+'/g, "'");
+    s = s.replace(/([^\s\d])-(?=\S)|(\d)-(?=\D)(?=\S)/g, "$1$2").replace(/(\d)-(?=\d)/g, "$1–").replace(/([^\s-])-(?=\s*$)/, "$1").replace(/\s+'/g, "'");
     const tok = tokenize(s);
     let out = "";
     for (let i = 0; i < tok.length; i++) {
@@ -79,8 +79,14 @@ export function toDevanagari(text) {
     out = out.replace(new RegExp(VIRAMA + "([अआइईउऊऋॠऌॡएऐओऔ])", "g"), (m, v) => signFor[v]);
     // ṃ, ḥ and m̐ come before the Vedic accent: after it they would hang on a dotted circle
     out = out.replace(/([\u0951\u0952])([\u0901-\u0903])/g, "$2$1");
-    return out.replace(/ +([।॥])/g, " $1").replace(/ {2,}/g, " ");
+    out = out.replace(/ +([।॥])/g, " $1").replace(/ {2,}/g, " ");
+    const odd = out.match(/[^\u0900-\u097f\s\u2060.,;:?!'"“”‘’()[\]–—…-]/g);
+    if (odd) for (const c of odd) { const e = strange.get(c) || []; strange.set(c, e); if (e.length < 400) e.push(text); }
+    return out;
 }
+
+/** What toDevanagari was given that is no Sanskrit, by the sign: the build stops if there is any. */
+export const strange = new Map();
 
 const D2I_CONS = Object.fromEntries(CONSONANTS.map(([r, d]) => [d, r]));
 const D2I_IND = Object.fromEntries(VOWELS.map(([r, ind]) => [ind, r]));

@@ -1,130 +1,593 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 8.3 · Indic Library</title>
+<title>Arthaśāstra 8.3: Anger, gambling, drink and other vices of kings · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 8, chapter 3: 65 sūtras in Sanskrit and transliteration, with an English translation. It begins: avidyāvinayaḥ puruṣavyasanahetuḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 8, chapter 3: Anger, gambling, drink and other vices of kings. 66 sūtras in Sanskrit and transliteration, with an English translation. “Ignorance and absence of discipline are the causes of a man’s troubles.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/8-3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 8.3 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 8, chapter 3: 65 sūtras in Sanskrit and transliteration, with an English translation. It begins: avidyāvinayaḥ puruṣavyasanahetuḥ.">
+<meta property="og:title" content="Arthaśāstra 8.3: Anger, gambling, drink and other vices of kings · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 8, chapter 3: Anger, gambling, drink and other vices of kings. 66 sūtras in Sanskrit and transliteration, with an English translation. “Ignorance and absence of discipline are the causes of a man’s troubles.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/8-3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="8-2.html">
+<link rel="next" href="8-4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">8.3</span> <span class="ref-sa" lang="sa">८.३</span></h1>
-<p class="ch-sub">Book 8, chapter 3: 65 sūtras.</p>
-<p class="ch-notes">GRETIL’s text has no verse numbered 18 here.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="8.3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ८, अध्यायः ३</p>
+<p class="over">Book 8, chapter 3</p>
+<h1>Anger, gambling, drink and other vices of kings</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">8.3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविद्याविनयः पुरुषव्यसनहेतुः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avidyāvinayaḥ puruṣavyasanahetuḥ ||</p></div><div class="bv-en" data-show="en"><p>Ignorance and absence of discipline are the causes of a man’s troubles.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">8.3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविनीतो हि व्यसनदोषान्न पश्यति ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avinīto hi vyasanadoṣān na paśyati ||</p></div><div class="bv-en" data-show="en"><p>An untrained man does not perceive the injuries arising from vices.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">8.3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तानुपदेक्ष्यामः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tān upadekṣyāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>We are going to treat of them (vices):</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">8.3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोपजस्त्रिवर्गः, कामजश्चतुर्वर्गः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kopajas trivargaḥ, kāmajaś caturvargaḥ ||</p></div><div class="bv-en" data-show="en"><p>Vice’s due to anger form a triad; and those due to desire are fourfold.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">8.3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोः कोपो गरीयान् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayoḥ kopo garīyān ||</p></div><div class="bv-en" data-show="en"><p>Of these two, anger is worse,</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">8.3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वत्र हि कोपश्चरति ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvatra hi kopaś carati ||</p></div><div class="bv-en" data-show="en"><p>for anger proceeds against all.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">8.3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रायशश्च कोपवशा राजानः प्रकृतिकोपैर्हताः श्रूयन्ते, कामवशाः क्षयनिमित्तमरिव्याधिभिरिति ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prāyaśaś ca kopavaśā rājānaḥ prakṛtikopair hatāḥ śrūyante, kāmavaśāḥ kṣayanimittam arivyādhibhir iti ||</p></div><div class="bv-en" data-show="en"><p>In a majority of cases, kings given to anger are said to have fallen a prey to popular fury. But kings addicted to pleasures have perished in consequence of serious diseases brought about by deterioration and impoverishment.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">8.3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति भारद्वाजः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti bhāradvājaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Bhāradvāja,</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">8.3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;सत्पुरुषाचारः कोपो वैरयातनमवज्ञावधो भीतमनुष्यता च ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;satpuruṣācāraḥ kopo vairayātanam avajñāvadho bhītamanuṣyatā ca ||</p></div><div class="bv-en" data-show="en"><p>anger is the characteristic of a righteous man. It is the foundation of bravery; it puts an end to despicable (persons); and it keeps the people under fear.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">8.3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यश्च कोपेन सम्बन्धः पापप्रतिषेधार्थः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaś ca kopena sambandhaḥ pāpapratiṣedhārthaḥ ||</p></div><div class="bv-en" data-show="en"><p>Anger is always a necessary quality for the prevention of sin.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">8.3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कामः सिद्धिलाभः सान्त्वं त्यागशीलता सम्प्रियभावश्च ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāmaḥ siddhilābhaḥ sāntvaṃ tyāgaśīlatā sampriyabhāvaś ca ||</p></div><div class="bv-en" data-show="en"><p>But desire (accompanies) the enjoyment of results, reconciliation, generosity, and the act of endearing oneself to all.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">8.3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यश्च कामेन सम्बन्धः कृतकर्मणः फलोपभोगार्थः&quot; इति ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityaś ca kāmena sambandhaḥ kṛtakarmaṇaḥ phalopabhogārthaḥ&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>Possession of desire is always necessary for him who is inclined to enjoy the fruits of what he has accomplished.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">8.3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">8.3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वेष्यता शत्रुवेदनं दुःखासङ्गश्च कोपः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dveṣyatā śatruvedanaṃ duḥkhāsaṅgaś ca kopaḥ ||</p></div><div class="bv-en" data-show="en"><p>anger brings about enmity with, and troubles from, an enemy, and is always associated with pain.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">8.3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिभवो द्रव्यनाशः पाटच्चरद्यूतकारलुब्धकगायनवादकैश्चानर्थ्यैः सम्योगः कामः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paribhavo dravyanāśaḥ pāṭaccaradyūtakāralubdhakagāyanavādakaiś cānarthyaiḥ samyogaḥ kāmaḥ ||</p></div><div class="bv-en" data-show="en"><p>Addiction to pleasure (kāma) occasions contempt and loss of wealth, and throws the addicted person into the company of thieves, gamblers, hunters, singers, players on musical instruments, and other undesirable persons.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">8.3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोः परिभवाद्द्वेष्यता गरीयसी ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayoḥ paribhavād dveṣyatā garīyasī ||</p></div><div class="bv-en" data-show="en"><p>Of these, enmity is more serious than contempt,</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">8.3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिभूतः स्वैः परैश्चावगृह्यते, द्वेष्यः समुच्छिद्यत इति ।<br>द्रव्यनाशात्शत्रुवेदनं गरीयः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paribhūtaḥ svaiḥ paraiś cāvagṛhyate, dveṣyaḥ samucchidyata iti |<br>dravyanāśāt śatruvedanaṃ garīyaḥ ||</p></div><div class="bv-en" data-show="en"><p>for a despised person is caught hold of by his own people and by his enemies, whereas a hated person is destroyed. Troubles from an enemy are more serious than loss of wealth,</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">8.3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्रव्यनाशः कोशाबाधकः, शत्रुवेदनं प्राणाबाधकमिति ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dravyanāśaḥ kośābādhakaḥ, śatruvedanaṃ prāṇābādhakam iti ||</p></div><div class="bv-en" data-show="en"><p>for loss of wealth causes financial troubles, whereas troubles from an enemy are injurious to life.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">8.3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनर्थ्यसम्योगाद्दुःखसम्योगो गरीयान् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anarthyasamyogād duḥkhasamyogo garīyān ||</p></div><div class="bv-en" data-show="en"><p>Suffering on account of vices is more serious than keeping company with undesirable persons,</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">8.3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनर्थ्यसम्योगो मुहूर्तप्रतीकारो, दीर्घक्लेशकरो दुःखानामासङ्ग इति ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anarthyasamyogo muhūrtapratīkāro, dīrghakleśakaro duḥkhānām āsaṅga iti ||</p></div><div class="bv-en" data-show="en"><p>for the company of undesirable persons can be got rid of in a moment, whereas suffering from vices causes injury for a long time.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">8.3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मात्कोपो गरीयान् ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmāt kopo garīyān ||</p></div><div class="bv-en" data-show="en"><p>Hence, anger is a more serious evil.</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">8.3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वाक्पारुष्यमर्थदूषणं दण्डपारुष्यमिति ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vākpāruṣyam arthadūṣaṇaṃ daṇḍapāruṣyam iti ||</p></div><div class="bv-en" data-show="en"><p>Which is worse: abuse of language, or of money, or oppressive punishment?</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">8.3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;वाक्पारुष्यार्थदूषणयोर्वाक्पारुष्यं गरीयः&quot; इति विशालाक्षः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;vākpāruṣyārthadūṣaṇayor vākpāruṣyaṃ garīyaḥ&quot; iti viśālākṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Viśālākṣa says that of abuse of language and of money, abuse of language is worse;</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">8.3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;परुषमुक्तो हि तेजस्वी तेजसा प्रत्यारोहति ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;paruṣamukto hi tejasvī tejasā pratyārohati ||</p></div><div class="bv-en" data-show="en"><p>for when harshly spoken to, a brave man retaliates;</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">8.3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दुरुक्तशल्यं हृदि निखातं तेजःसंदीपनमिन्द्रियोपतापि च&quot; इति ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">duruktaśalyaṃ hṛdi nikhātaṃ tejaḥsaṃdīpanam indriyopatāpi ca&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>and bad language, like a nail piercing the heart, excites anger and gives pain to the senses.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">8.3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">8.3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थपूजा वाक्शल्यमपहन्ति, वृत्तिविलोपस्त्वर्थदूषणम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthapūjā vākśalyam apahanti, vṛttivilopas tv arthadūṣaṇam ||</p></div><div class="bv-en" data-show="en"><p>gift of money palliates the fury occasioned by abusive language, whereas abuse of money causes the loss of livelihood itself.</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">8.3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अदानमादानं विनाशः परित्यागो वार्थस्येत्यर्थदूषणम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adānam ādānaṃ vināśaḥ parityāgo vārthasyety arthadūṣaṇam ||</p></div><div class="bv-en" data-show="en"><p>Abuse of money means gifts, exaction, loss or abandonment of money.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">8.3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;अर्थदूषणदण्डपारुष्ययोरर्थदूषणं गरीयः&quot; इति पाराशराः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;arthadūṣaṇadaṇḍapāruṣyayor arthadūṣaṇaṃ garīyaḥ&quot; iti pārāśarāḥ ||</p></div><div class="bv-en" data-show="en"><p>The School of Parāśara say that of abuse of money and oppressive punishment, abuse of money is worse;</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">8.3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;अर्थमूलौ धर्मकामौ ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;arthamūlau dharmakāmau ||</p></div><div class="bv-en" data-show="en"><p>for good deeds and enjoyments depend upon wealth;</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">8.3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्थप्रतिबद्धश्च लोको वर्तते ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arthapratibaddhaś ca loko vartate ||</p></div><div class="bv-en" data-show="en"><p>the world itself is bound by wealth.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">8.3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्योपघातो गरीयान्&quot; इति ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyopaghāto garīyān&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>Hence, its abuse is a more serious evil.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">8.3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">8.3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुमहताप्यर्थेन न कश्चन शरीरविनाशमिच्छेत् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sumahatāpy arthena na kaścana śarīravināśam icchet ||</p></div><div class="bv-en" data-show="en"><p>in preference to a large amount of wealth, no man desires the loss of his own life.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">8.3.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दण्डपारुष्याच्च तमेव दोषमन्येभ्यः प्राप्नोति ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daṇḍapāruṣyāc ca tam eva doṣam anyebhyaḥ prāpnoti ||</p></div><div class="bv-en" data-show="en"><p>Owing to oppressive punishment, one is liable to the same punishment at the hands of one’s enemies.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">8.3.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इति कोपजस्त्रिवर्गः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iti kopajas trivargaḥ ||</p></div><div class="bv-en" data-show="en"><p>Such is the nature of the triad of evils due to anger.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">8.3.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कामजस्तु मृगया द्यूतं स्त्रियः पानमिति चतुर्वर्गः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāmajas tu mṛgayā dyūtaṃ striyaḥ pānam iti caturvargaḥ ||</p></div><div class="bv-en" data-show="en"><p>The fourfold vices due to desire are hunting, gambling, women and drinking.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">8.3.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्य &quot;मृगयाद्यूतयोर्मृगया गरीयसी&quot; इति पिशुनः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasya &quot;mṛgayādyūtayor mṛgayā garīyasī&quot; iti piśunaḥ ||</p></div><div class="bv-en" data-show="en"><p>Piśuna says that of hunting and gambling, hunting is a worse vice;</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">8.3.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;स्तेनामित्रव्यालदावप्रस्खलनभयदिन्मोहाः क्षुत्पिपासे च प्राणाबाधस्तस्याम् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;stenāmitravyāladāvapraskhalanabhayadinmohāḥ kṣutpipāse ca prāṇābādhas tasyām ||</p></div><div class="bv-en" data-show="en"><p>for falling into the hand of robbers, enemies and elephants, getting into wild fire, fear, inability to distinguish between the cardinal points, hunger, thirst and loss of life are evils consequent upon hunting,</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">8.3.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्यूते तु जितमेवाक्षविदुषा यथा जयत्सेनदुर्योधनाभ्याम्&quot; इति ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dyūte tu jitam evākṣaviduṣā yathā jayatsenaduryodhanābhyām&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>whereas in gambling, the expert gambler wins a victory like Jayatsena and Duryodhana.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">8.3.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेत्य्कौटिल्यः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nety kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">8.3.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तयोरप्यन्यतरपराजयो अस्तीति नलयुधिष्ठिराभ्यां व्याख्यातम् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayor apy anyataraparājayo astīti nalayudhiṣṭhirābhyāṃ vyākhyātam ||</p></div><div class="bv-en" data-show="en"><p>of the two parties, one has to suffer from defeat, as is well known from the history of Nala and Yudhiṣṭhirā;</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">8.3.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेव विजितद्रव्यमामिषं वैरानुबन्धश्च ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad eva vijitadravyam āmiṣaṃ vairānubandhaś ca ||</p></div><div class="bv-en" data-show="en"><p>the same wealth that is won like a piece of flesh in gambling, causes enmity.</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">8.3.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सतो अर्थस्य विप्रतिपत्तिरसतश्चार्जनमप्रतिभुक्तनाशो मूत्रपुरीषधारणबुभुक्षादिभिश्च व्याधिलाभ इति द्यूतदोषाः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sato arthasya vipratipattir asataś cārjanam apratibhuktanāśo mūtrapurīṣadhāraṇabubhukṣādibhiś ca vyādhilābha iti dyūtadoṣāḥ ||</p></div><div class="bv-en" data-show="en"><p>Lack of recognition of wealth properly acquired, acquisition of ill-gotten wealth, loss of wealth without enjoyment, staying away from answering the calls of nature, and contracting diseases from not taking timely meals, are the evils of gambling,</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">8.3.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मृगयायां तु व्यायामः श्लेष्मपित्तमेदःस्वेदनाशश्चले स्थिते च काये लक्षपरिचयः कोपभयस्थानेषु च मृगाणां चित्तज्ञानमनित्ययानं चेति ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mṛgayāyāṃ tu vyāyāmaḥ śleṣmapittamedaḥsvedanāśaś cale sthite ca kāye lakṣaparicayaḥ kopabhayasthāneṣu ca mṛgāṇāṃ cittajñānam anityayānaṃ ceti ||</p></div><div class="bv-en" data-show="en"><p>whereas in hunting, exercise, the disappearance of phlegm, bile, fat, and sweat, the acquisition of skill in aiming at stationary and moving bodies, the ascertainment of the appearance of beasts when provoked, and occasional march (are its good characteristics).</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">8.3.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;द्यूतस्त्रीव्यसनयोः कैतवव्यसनम्&quot; इति कौणपदन्तः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;dyūtastrīvyasanayoḥ kaitavavyasanam&quot; iti kauṇapadantaḥ ||</p></div><div class="bv-en" data-show="en"><p>Kauṇapadanta says that of addiction to gambling and to women, gambling is a more serious evil;</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">8.3.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;सातत्येन हि निशि प्रदीपे मातरि च मृतायां दीव्यत्येव कितवः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;sātatyena hi niśi pradīpe mātari ca mṛtāyāṃ dīvyaty eva kitavaḥ ||</p></div><div class="bv-en" data-show="en"><p>for gamblers always play, even at night by lamp light, and even when the mother (of one of the players) is dead;</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">8.3.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृच्छ्रे च प्रतिपृष्टः कुप्यति ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛcchre ca pratipṛṣṭaḥ kupyati ||</p></div><div class="bv-en" data-show="en"><p>the gambler exhibits anger when spoken to in times of trouble;</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">8.3.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीव्यसने तु स्नानप्रतिकर्मभोजनभूमिषु भवत्येव धर्मार्थपरिप्रश्नः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīvyasane tu snānapratikarmabhojanabhūmiṣu bhavaty eva dharmārthaparipraśnaḥ ||</p></div><div class="bv-en" data-show="en"><p>whereas in the case of addiction to women, it is possible to hold conversation about virtue and wealth, at the time of bathing, dressing and eating.</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">8.3.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शक्या च स्त्री राजहितेनियोक्तुम्, उपांशुदण्डेन व्याधिना वा व्यावर्तयितुमवस्रावयितुं वा&quot; इति ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śakyā ca strī rājahiteniyoktum, upāṃśudaṇḍena vyādhinā vā vyāvartayitum avasrāvayituṃ vā&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>Also it is possible to make, by means of secret punishment, a woman to be so good as to secure the welfare of the king, or to get rid of her, or drive her out, under the plea of disease.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">8.3.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">8.3.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सप्रत्यादेयं द्यूतं निष्प्रत्यादेयं स्त्रीव्यसनम् ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sapratyādeyaṃ dyūtaṃ niṣpratyādeyaṃ strīvyasanam ||</p></div><div class="bv-en" data-show="en"><p>it is possible to divert the attention from gambling, but not so from women.</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">8.3.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अदर्शनं कार्यनिर्वेदः कालातिपातनादनर्थो धर्मलोपश्च तन्त्रदौर्बल्यं पानानुबन्धश्चेति ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adarśanaṃ kāryanirvedaḥ kālātipātanād anartho dharmalopaś ca tantradaurbalyaṃ pānānubandhaś ceti ||</p></div><div class="bv-en" data-show="en"><p>(The evils of the latter are) failure to see (what ought to be seen), violation of duty, the evil of postponing works that are to be immediately done, incapacity to deal with politics, and contracting the evil of drinking.</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">8.3.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;स्त्रीपानव्यसनयोः स्त्रीव्यसनम्&quot; इति वातव्याधिः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;strīpānavyasanayoḥ strīvyasanam&quot; iti vātavyādhiḥ ||</p></div><div class="bv-en" data-show="en"><p>Vātavyādhi says that of addiction to women and to drinking, addiction to women is a more serious evil:</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">8.3.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">&quot;स्त्रीषु हि बालिश्यमनेकविधं निशान्तप्रणिधौ व्याख्यातम् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">&quot;strīṣu hi bāliśyam anekavidhaṃ niśāntapraṇidhau vyākhyātam ||</p></div><div class="bv-en" data-show="en"><p>there are various kinds of childishness among women, as explained in the chapter on ‘The Harem,’</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">8.3.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाने तु शब्दादीनामिन्द्रियार्थानामुपभोगः प्रीतिदानं परिजनपूजनं कर्मश्रमवधश्च&quot; इति ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāne tu śabdādīnām indriyārthānām upabhogaḥ prītidānaṃ parijanapūjanaṃ karmaśramavadhaś ca&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>whereas in drinking, the enjoyment of sound and other objects of the senses, pleasing other people, honouring the followers, and relaxation from the fatigue of work (are the advantages).</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">8.3.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p></div><div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">8.3.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीव्यसने भवत्यपत्योत्पत्तिरात्मरक्षणं चान्तर्दारेषु, विपर्ययो वा बाह्येषु, अगम्येषु सर्वोच्छित्तिः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīvyasane bhavaty apatyotpattir ātmarakṣaṇaṃ cāntardāreṣu, viparyayo vā bāhyeṣu, agamyeṣu sarvocchittiḥ ||</p></div><div class="bv-en" data-show="en"><p>in the case of addiction to women, the consequences are the birth of children, self-protection, change of wives in the harem, and absence of such consequences in the case of unworthy outside women.</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">8.3.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदुभयं पानव्यसने ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tad ubhayaṃ pānavyasane ||</p></div><div class="bv-en" data-show="en"><p>Both the above consequences follow from drinking.</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">8.3.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पानसम्पत् - संज्ञानाशो अनुन्मत्तस्योन्मत्तत्वमप्रेतस्य प्रेतत्वं कौपीनदर्शनं श्रुतप्रज्ञाप्राणवित्तमित्रहानिः सद्भिर्वियोगो अनर्थ्यसम्योगस्तन्त्रीगीतनैपुण्येषु चार्थघ्नेषु प्रसङ्ग इति ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pānasampat - saṃjñānāśo anunmattasyonmattatvam apretasya pretatvaṃ kaupīnadarśanaṃ śrutaprajñāprāṇavittamitrahāniḥ sadbhir viyogo anarthyasamyogas tantrīgītanaipuṇyeṣu cārthaghneṣu prasaṅga iti ||</p></div><div class="bv-en" data-show="en"><p>The auspicious effects of drinking are loss of money, lunacy in a sensate man, corpse-like appearance while living, nakedness, the loss of the knowledge of the Vedas, loss of life, wealth, and friends, disassociation with the good, suffering from pain, and indulgence in playing on musical instruments and in singing at the expense of wealth.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">8.3.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्यूतमद्ययोर्द्यूतम् ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dyūtamadyayor dyūtam ||</p></div><div class="bv-en" data-show="en"><p>Of gambling and drinking, gambling causes gain</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">8.3.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकेषां पणनिमित्तो जयः पराजयो वा प्राणिषु निश्चेतनेषु वा पक्षद्वैधेन प्रकृतिकोपं करोति ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekeṣāṃ paṇanimitto jayaḥ parājayo vā prāṇiṣu niścetaneṣu vā pakṣadvaidhena prakṛtikopaṃ karoti ||</p></div><div class="bv-en" data-show="en"><p>or loss of the stakes to one party or other. Even among dumb animals, it splits them into factions and causes provocation.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">8.3.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विशेषतश्च संघानां संघधर्मिणां च राजकुलानां द्यूतनिमित्तो भेदस्तन्निमित्तो विनाश इत्यसत्प्रग्रहः पापिष्ठतमो व्यसनानां तन्त्रदौर्बल्यादिति ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viśeṣataś ca saṃghānāṃ saṃghadharmiṇāṃ ca rājakulānāṃ dyūtanimitto bhedas tannimitto vināśa ity asatpragrahaḥ pāpiṣṭhatamo vyasanānāṃ tantradaurbalyād iti ||</p></div><div class="bv-en" data-show="en"><p>It is specially due to gambling that assemblies and royal confederacies possessing the characteristics of assemblies are split into factions, and are consequently destroyed. The reception of what is condemned is the worst of all evils since it causes incapacity to deal with politics.</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">8.3.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असतां प्रग्रहः कामः कोपश्चावग्रहः सताम् ।<br>व्यसनं दोषबाहुल्यादत्यन्तमुभयं मतम् ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asatāṃ pragrahaḥ kāmaḥ kopaś cāvagrahaḥ satām |<br>vyasanaṃ doṣabāhulyād atyantam ubhayaṃ matam ||</p></div><div class="bv-en" data-show="en"><p>The reception of what is condemned is (due to) desire; and anger consists in oppressing the good; since both these are productive of many evils, both of them are held to be the worst evils.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">8.3.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मात्कोपं च कामं च व्यसनारम्भमात्मवान् ।<br>परित्यजेन्मूलहरं वृद्धसेवी जितेन्द्रियः ।<br>ए ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmāt kopaṃ ca kāmaṃ ca vyasanārambham ātmavān |<br>parityajen mūlaharaṃ vṛddhasevī jitendriyaḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Hence be who is possessed of discretion should associate with the aged, and, after controlling his passions, abandon both anger and desire which are productive of other evils and destructive of the very basis (of life).</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविद्याविनयः पुरुषव्यसनहेतुः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avidyāvinayaḥ puruṣavyasanahetuḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="8-2.html">← 8.2</a><a class="next" rel="next" href="8-4.html">8.4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Ignorance and absence of discipline are the causes of a man’s troubles.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविनीतो हि व्यसनदोषान्न पश्यति ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avinīto hi vyasanadoṣān na paśyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>An untrained man does not perceive the injuries arising from vices.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तानुपदेक्ष्यामः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tān upadekṣyāmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>We are going to treat of them (vices):</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोपजस्त्रिवर्गः, कामजश्चतुर्वर्गः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kopajas trivargaḥ, kāmajaś caturvargaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Vice’s due to anger form a triad; and those due to desire are fourfold.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोः कोपो गरीयान् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayoḥ kopo garīyān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of these two, anger is worse,</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वत्र हि कोपश्चरति ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvatra hi kopaś carati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for anger proceeds against all.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रायशश्च कोपवशा राजानः प्रकृतिकोपैर्हताः श्रूयन्ते, कामवशाः क्षयनिमित्तमरिव्याधिभिरिति ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prāyaśaś ca kopavaśā rājānaḥ prakṛtikopair hatāḥ śrūyante, kāmavaśāḥ kṣayanimittam arivyādhibhir iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In a majority of cases, kings given to anger are said to have fallen a prey to popular fury. But kings addicted to pleasures have perished in consequence of serious diseases brought about by deterioration and impoverishment.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति भारद्वाजः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti bhāradvājaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Bhāradvāja,</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“सत्पुरुषाचारः कोपो वैरयातनमवज्ञावधो भीतमनुष्यता च ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“satpuruṣācāraḥ kopo vairayātanam avajñāvadho bhītamanuṣyatā ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>anger is the characteristic of a righteous man. It is the foundation of bravery; it puts an end to despicable (persons); and it keeps the people under fear.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यश्च कोपेन सम्बन्धः पापप्रतिषेधार्थः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaś ca kopena sambandhaḥ pāpapratiṣedhārthaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Anger is always a necessary quality for the prevention of sin.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कामः सिद्धिलाभः सान्त्वं त्यागशीलता सम्प्रियभावश्च ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāmaḥ siddhilābhaḥ sāntvaṃ tyāgaśīlatā sampriyabhāvaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>But desire (accompanies) the enjoyment of results, reconciliation, generosity, and the act of endearing oneself to all.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यश्च कामेन सम्बन्धः कृतकर्मणः फलोपभोगार्थः” इति ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityaś ca kāmena sambandhaḥ kṛtakarmaṇaḥ phalopabhogārthaḥ” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Possession of desire is always necessary for him who is inclined to enjoy the fruits of what he has accomplished.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वेष्यता शत्रुवेदनं दुःखासङ्गश्च कोपः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dveṣyatā śatruvedanaṃ duḥkhāsaṅgaś ca kopaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>anger brings about enmity with, and troubles from, an enemy, and is always associated with pain.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिभवो द्रव्यनाशः पाटच्चरद्यूतकारलुब्धकगायनवादकैश्चानर्थ्यैः सम्योगः कामः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paribhavo dravyanāśaḥ pāṭaccaradyūtakāralubdhakagāyanavādakaiś cānarthyaiḥ samyogaḥ kāmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Addiction to pleasure (kāma) occasions contempt and loss of wealth, and throws the addicted person into the company of thieves, gamblers, hunters, singers, players on musical instruments, and other undesirable persons.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोः परिभवाद्द्वेष्यता गरीयसी ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayoḥ paribhavād dveṣyatā garīyasī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of these, enmity is more serious than contempt,</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिभूतः स्वैः परैश्चावगृह्यते, द्वेष्यः समुच्छिद्यत इति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paribhūtaḥ svaiḥ paraiś cāvagṛhyate, dveṣyaḥ samucchidyata iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for a despised person is caught hold of by his own people and by his enemies, whereas a hated person is destroyed.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्रव्यनाशात्शत्रुवेदनं गरीयः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dravyanāśāt śatruvedanaṃ garīyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Troubles from an enemy are more serious than loss of wealth,</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्रव्यनाशः कोशाबाधकः, शत्रुवेदनं प्राणाबाधकमिति ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dravyanāśaḥ kośābādhakaḥ, śatruvedanaṃ prāṇābādhakam iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for loss of wealth causes financial troubles, whereas troubles from an enemy are injurious to life.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनर्थ्यसम्योगाद्दुःखसम्योगो गरीयान् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anarthyasamyogād duḥkhasamyogo garīyān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Suffering on account of vices is more serious than keeping company with undesirable persons,</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनर्थ्यसम्योगो मुहूर्तप्रतीकारो, दीर्घक्लेशकरो दुःखानामासङ्ग इति ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anarthyasamyogo muhūrtapratīkāro, dīrghakleśakaro duḥkhānām āsaṅga iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for the company of undesirable persons can be got rid of in a moment, whereas suffering from vices causes injury for a long time.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मात्कोपो गरीयान् ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmāt kopo garīyān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence, anger is a more serious evil.</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वाक्पारुष्यमर्थदूषणं दण्डपारुष्यमिति ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vākpāruṣyam arthadūṣaṇaṃ daṇḍapāruṣyam iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Which is worse: abuse of language, or of money, or oppressive punishment?</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“वाक्पारुष्यार्थदूषणयोर्वाक्पारुष्यं गरीयः” इति विशालाक्षः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“vākpāruṣyārthadūṣaṇayor vākpāruṣyaṃ garīyaḥ” iti viśālākṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Viśālākṣa says that of abuse of language and of money, abuse of language is worse;</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“परुषमुक्तो हि तेजस्वी तेजसा प्रत्यारोहति ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“paruṣamukto hi tejasvī tejasā pratyārohati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for when harshly spoken to, a brave man retaliates;</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दुरुक्तशल्यं हृदि निखातं तेजःसंदीपनमिन्द्रियोपतापि च” इति ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">duruktaśalyaṃ hṛdi nikhātaṃ tejaḥsaṃdīpanam indriyopatāpi ca” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and bad language, like a nail piercing the heart, excites anger and gives pain to the senses.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थपूजा वाक्शल्यमपहन्ति, वृत्तिविलोपस्त्वर्थदूषणम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthapūjā vākśalyam apahanti, vṛttivilopas tv arthadūṣaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>gift of money palliates the fury occasioned by abusive language, whereas abuse of money causes the loss of livelihood itself.</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अदानमादानं विनाशः परित्यागो वार्थस्येत्यर्थदूषणम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adānam ādānaṃ vināśaḥ parityāgo vārthasyety arthadūṣaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Abuse of money means gifts, exaction, loss or abandonment of money.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“अर्थदूषणदण्डपारुष्ययोरर्थदूषणं गरीयः” इति पाराशराः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“arthadūṣaṇadaṇḍapāruṣyayor arthadūṣaṇaṃ garīyaḥ” iti pārāśarāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The School of Parāśara say that of abuse of money and oppressive punishment, abuse of money is worse;</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“अर्थमूलौ धर्मकामौ ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“arthamūlau dharmakāmau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for good deeds and enjoyments depend upon wealth;</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्थप्रतिबद्धश्च लोको वर्तते ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arthapratibaddhaś ca loko vartate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the world itself is bound by wealth.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्योपघातो गरीयान्” इति ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyopaghāto garīyān” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence, its abuse is a more serious evil.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुमहताप्यर्थेन न कश्चन शरीरविनाशमिच्छेत् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sumahatāpy arthena na kaścana śarīravināśam icchet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>in preference to a large amount of wealth, no man desires the loss of his own life.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दण्डपारुष्याच्च तमेव दोषमन्येभ्यः प्राप्नोति ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daṇḍapāruṣyāc ca tam eva doṣam anyebhyaḥ prāpnoti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Owing to oppressive punishment, one is liable to the same punishment at the hands of one’s enemies.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इति कोपजस्त्रिवर्गः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iti kopajas trivargaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Such is the nature of the triad of evils due to anger.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कामजस्तु मृगया द्यूतं स्त्रियः पानमिति चतुर्वर्गः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāmajas tu mṛgayā dyūtaṃ striyaḥ pānam iti caturvargaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The fourfold vices due to desire are hunting, gambling, women and drinking.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्य “मृगयाद्यूतयोर्मृगया गरीयसी” इति पिशुनः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasya “mṛgayādyūtayor mṛgayā garīyasī” iti piśunaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Piśuna says that of hunting and gambling, hunting is a worse vice;</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“स्तेनामित्रव्यालदावप्रस्खलनभयदिन्मोहाः क्षुत्पिपासे च प्राणाबाधस्तस्याम् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“stenāmitravyāladāvapraskhalanabhayadinmohāḥ kṣutpipāse ca prāṇābādhas tasyām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for falling into the hand of robbers, enemies and elephants, getting into wild fire, fear, inability to distinguish between the cardinal points, hunger, thirst and loss of life are evils consequent upon hunting,</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्यूते तु जितमेवाक्षविदुषा यथा जयत्सेनदुर्योधनाभ्याम्” इति ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dyūte tu jitam evākṣaviduṣā yathā jayatsenaduryodhanābhyām” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whereas in gambling, the expert gambler wins a victory like Jayatsena and Duryodhana.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेत्य्कौटिल्यः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nety kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तयोरप्यन्यतरपराजयो अस्तीति नलयुधिष्ठिराभ्यां व्याख्यातम् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayor apy anyataraparājayo astīti nalayudhiṣṭhirābhyāṃ vyākhyātam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>of the two parties, one has to suffer from defeat, as is well known from the history of Nala and Yudhiṣṭhirā;</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेव विजितद्रव्यमामिषं वैरानुबन्धश्च ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad eva vijitadravyam āmiṣaṃ vairānubandhaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the same wealth that is won like a piece of flesh in gambling, causes enmity.</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सतो अर्थस्य विप्रतिपत्तिरसतश्चार्जनमप्रतिभुक्तनाशो मूत्रपुरीषधारणबुभुक्षादिभिश्च व्याधिलाभ इति द्यूतदोषाः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sato arthasya vipratipattir asataś cārjanam apratibhuktanāśo mūtrapurīṣadhāraṇabubhukṣādibhiś ca vyādhilābha iti dyūtadoṣāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Lack of recognition of wealth properly acquired, acquisition of ill-gotten wealth, loss of wealth without enjoyment, staying away from answering the calls of nature, and contracting diseases from not taking timely meals, are the evils of gambling,</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मृगयायां तु व्यायामः श्लेष्मपित्तमेदःस्वेदनाशश्चले स्थिते च काये लक्षपरिचयः कोपभयस्थानेषु च मृगाणां चित्तज्ञानमनित्ययानं चेति ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mṛgayāyāṃ tu vyāyāmaḥ śleṣmapittamedaḥsvedanāśaś cale sthite ca kāye lakṣaparicayaḥ kopabhayasthāneṣu ca mṛgāṇāṃ cittajñānam anityayānaṃ ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whereas in hunting, exercise, the disappearance of phlegm, bile, fat, and sweat, the acquisition of skill in aiming at stationary and moving bodies, the ascertainment of the appearance of beasts when provoked, and occasional march (are its good characteristics).</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“द्यूतस्त्रीव्यसनयोः कैतवव्यसनम्” इति कौणपदन्तः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“dyūtastrīvyasanayoḥ kaitavavyasanam” iti kauṇapadantaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Kauṇapadanta says that of addiction to gambling and to women, gambling is a more serious evil;</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“सातत्येन हि निशि प्रदीपे मातरि च मृतायां दीव्यत्येव कितवः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“sātatyena hi niśi pradīpe mātari ca mṛtāyāṃ dīvyaty eva kitavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for gamblers always play, even at night by lamp light, and even when the mother (of one of the players) is dead;</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृच्छ्रे च प्रतिपृष्टः कुप्यति ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛcchre ca pratipṛṣṭaḥ kupyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the gambler exhibits anger when spoken to in times of trouble;</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीव्यसने तु स्नानप्रतिकर्मभोजनभूमिषु भवत्येव धर्मार्थपरिप्रश्नः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīvyasane tu snānapratikarmabhojanabhūmiṣu bhavaty eva dharmārthaparipraśnaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whereas in the case of addiction to women, it is possible to hold conversation about virtue and wealth, at the time of bathing, dressing and eating.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शक्या च स्त्री राजहितेनियोक्तुम्, उपांशुदण्डेन व्याधिना वा व्यावर्तयितुमवस्रावयितुं वा” इति ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śakyā ca strī rājahiteniyoktum, upāṃśudaṇḍena vyādhinā vā vyāvartayitum avasrāvayituṃ vā” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Also it is possible to make, by means of secret punishment, a woman to be so good as to secure the welfare of the king, or to get rid of her, or drive her out, under the plea of disease.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सप्रत्यादेयं द्यूतं निष्प्रत्यादेयं स्त्रीव्यसनम् ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sapratyādeyaṃ dyūtaṃ niṣpratyādeyaṃ strīvyasanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>it is possible to divert the attention from gambling, but not so from women.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अदर्शनं कार्यनिर्वेदः कालातिपातनादनर्थो धर्मलोपश्च तन्त्रदौर्बल्यं पानानुबन्धश्चेति ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adarśanaṃ kāryanirvedaḥ kālātipātanād anartho dharmalopaś ca tantradaurbalyaṃ pānānubandhaś ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The evils of the latter are) failure to see (what ought to be seen), violation of duty, the evil of postponing works that are to be immediately done, incapacity to deal with politics, and contracting the evil of drinking.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“स्त्रीपानव्यसनयोः स्त्रीव्यसनम्” इति वातव्याधिः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“strīpānavyasanayoḥ strīvyasanam” iti vātavyādhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Vātavyādhi says that of addiction to women and to drinking, addiction to women is a more serious evil:</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">“स्त्रीषु हि बालिश्यमनेकविधं निशान्तप्रणिधौ व्याख्यातम् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">“strīṣu hi bāliśyam anekavidhaṃ niśāntapraṇidhau vyākhyātam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>there are various kinds of childishness among women, as explained in the chapter on “The Harem,”</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पाने तु शब्दादीनामिन्द्रियार्थानामुपभोगः प्रीतिदानं परिजनपूजनं कर्मश्रमवधश्च” इति ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāne tu śabdādīnām indriyārthānām upabhogaḥ prītidānaṃ parijanapūjanaṃ karmaśramavadhaś ca” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whereas in drinking, the enjoyment of sound and other objects of the senses, pleasing other people, honouring the followers, and relaxation from the fatigue of work (are the advantages).</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नेति कौटिल्यः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">neti kauṭilyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No, says Kauṭilya,</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीव्यसने भवत्यपत्योत्पत्तिरात्मरक्षणं चान्तर्दारेषु, विपर्ययो वा बाह्येषु, अगम्येषु सर्वोच्छित्तिः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīvyasane bhavaty apatyotpattir ātmarakṣaṇaṃ cāntardāreṣu, viparyayo vā bāhyeṣu, agamyeṣu sarvocchittiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>in the case of addiction to women, the consequences are the birth of children, self-protection, change of wives in the harem, and absence of such consequences in the case of unworthy outside women.</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदुभयं पानव्यसने ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad ubhayaṃ pānavyasane ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Both the above consequences follow from drinking.</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पानसम्पत् — संज्ञानाशो अनुन्मत्तस्योन्मत्तत्वमप्रेतस्य प्रेतत्वं कौपीनदर्शनं श्रुतप्रज्ञाप्राणवित्तमित्रहानिः सद्भिर्वियोगो अनर्थ्यसम्योगस्तन्त्रीगीतनैपुण्येषु चार्थघ्नेषु प्रसङ्ग इति ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pānasampat — saṃjñānāśo anunmattasyonmattatvam apretasya pretatvaṃ kaupīnadarśanaṃ śrutaprajñāprāṇavittamitrahāniḥ sadbhir viyogo anarthyasamyogas tantrīgītanaipuṇyeṣu cārthaghneṣu prasaṅga iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The auspicious effects of drinking are loss of money, lunacy in a sensate man, corpse-like appearance while living, nakedness, the loss of the knowledge of the Vedas, loss of life, wealth, and friends, disassociation with the good, suffering from pain, and indulgence in playing on musical instruments and in singing at the expense of wealth.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्यूतमद्ययोर्द्यूतम् ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dyūtamadyayor dyūtam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of gambling and drinking, gambling causes gain</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकेषां पणनिमित्तो जयः पराजयो वा प्राणिषु निश्चेतनेषु वा पक्षद्वैधेन प्रकृतिकोपं करोति ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekeṣāṃ paṇanimitto jayaḥ parājayo vā prāṇiṣu niścetaneṣu vā pakṣadvaidhena prakṛtikopaṃ karoti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or loss of the stakes to one party or other. Even among dumb animals, it splits them into factions and causes provocation.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विशेषतश्च संघानां संघधर्मिणां च राजकुलानां द्यूतनिमित्तो भेदस्तन्निमित्तो विनाश इत्यसत्प्रग्रहः पापिष्ठतमो व्यसनानां तन्त्रदौर्बल्यादिति ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viśeṣataś ca saṃghānāṃ saṃghadharmiṇāṃ ca rājakulānāṃ dyūtanimitto bhedas tannimitto vināśa ity asatpragrahaḥ pāpiṣṭhatamo vyasanānāṃ tantradaurbalyād iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is specially due to gambling that assemblies and royal confederacies possessing the characteristics of assemblies are split into factions, and are consequently destroyed. The reception of what is condemned is the worst of all evils since it causes incapacity to deal with politics.</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असतां प्रग्रहः कामः कोपश्चावग्रहः सताम् ।<br>व्यसनं दोषबाहुल्यादत्यन्तमुभयं मतम् ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asatāṃ pragrahaḥ kāmaḥ kopaś cāvagrahaḥ satām |<br>vyasanaṃ doṣabāhulyād atyantam ubhayaṃ matam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The reception of what is condemned is (due to) desire; and anger consists in oppressing the good; since both these are productive of many evils, both of them are held to be the worst evils.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मात्कोपं च कामं च व्यसनारम्भमात्मवान् ।<br>परित्यजेन्मूलहरं वृद्धसेवी जितेन्द्रियः ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmāt kopaṃ ca kāmaṃ ca vyasanārambham ātmavān |<br>parityajen mūlaharaṃ vṛddhasevī jitendriyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence be who is possessed of discretion should associate with the aged, and, after controlling his passions, abandon both anger and desire which are productive of other evils and destructive of the very basis (of life).</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="8-2.html"><span>Before</span> Comparing ignorant, sick, new and low-born kings</a>
+<a rel="next" href="8-4.html"><span>After</span> Comparing floods, famine, robbers and other troubles</a>
+</nav>
 </article>
 </main>
 </body>

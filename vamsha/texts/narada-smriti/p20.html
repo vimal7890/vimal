@@ -1,112 +1,447 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3f2a3c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nārada Smṛti Pariśiṣṭa 20 · Indic Library</title>
+<title>Nārada Smṛti 20: Trial by ordeal when there are no witnesses · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nārada Smṛti, Pariśiṣṭa 20: 48 verses in Sanskrit and transliteration, with an English translation. It begins: yadā sākṣī na vidyate vivāde vadatāṃ nṛṇām.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nārada Smṛti, appendix, 20: Trial by ordeal when there are no witnesses. 48 verses in Sanskrit and transliteration, with an English translation. “If no witness is forthcoming for either of the two litigant parties, he must test them through ordeals and…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/narada-smriti/p20">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nārada Smṛti Pariśiṣṭa 20 · Indic Library">
-<meta property="og:description" content="Nārada Smṛti, Pariśiṣṭa 20: 48 verses in Sanskrit and transliteration, with an English translation. It begins: yadā sākṣī na vidyate vivāde vadatāṃ nṛṇām.">
+<meta property="og:title" content="Nārada Smṛti 20: Trial by ordeal when there are no witnesses · Indic Library">
+<meta property="og:description" content="Nārada Smṛti, appendix, 20: Trial by ordeal when there are no witnesses. 48 verses in Sanskrit and transliteration, with an English translation. “If no witness is forthcoming for either of the two litigant parties, he must test them through ordeals and…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/narada-smriti/p20">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="p19.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nārada Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nārada Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nārada Smṛti <span class="ref">Pariśiṣṭa 20</span> <span class="ref-sa" lang="sa"></span></h1>
-<p class="ch-sub">Pariśiṣṭa 20: 48 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nārada Smṛti" data-sa="नारदस्मृतिः" data-ref="20">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">परिशिष्टम् २०</p>
+<p class="over">Appendix, 20</p>
+<h1>Trial by ordeal when there are no witnesses</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-narada-smriti">Richard W. Lariviere’s critical edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-narada-smriti">Julius Jolly, 1889; verses 22 and 38 by Claude, an AI model</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">20.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यदा साक्षी न विद्यते विवादे वदतां नृणाम् ।<br>तदा दिव्यैः परीक्षेत शपथैश्च पृथग्विधैः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadā sākṣī na vidyate vivāde vadatāṃ nṛṇām |<br>tadā divyaiḥ parīkṣeta śapathaiś ca pṛthagvidhaiḥ ||</p></div><div class="bv-en" data-show="en"><p>If no witness is forthcoming for either of the two litigant parties, he must test them through ordeals and oaths of every sort.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">20.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सत्यं वाहनशस्त्राणि गोबीजरजतानि च ।<br>देवतापितृपादाश्च दत्तानि सुकृतानि च ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">satyaṃ vāhanaśastrāṇi gobījarajatāni ca |<br>devatāpitṛpādāś ca dattāni sukṛtāni ca ||</p></div><div class="bv-en" data-show="en"><p>(Let him cause a Brāhman to swear by) truth, (a Kṣatriya) by his (horse or other) vehicle, and by his weapons, (a Vaiśya) by his cows, seeds or gold and so on, (or all) by venerable deities or deified ancestors, by their pious gifts or meritorious deeds.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">20.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महापराधे दिव्यानि दापयेत्तु महीपतिः ।<br>अल्पेषु च नरः श्रेष्ठः शपथैः शापयेन्नरम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahāparādhe divyāni dāpayet tu mahīpatiḥ |<br>alpeṣu ca naraḥ śreṣṭhaḥ śapathaiḥ śāpayen naram ||</p></div><div class="bv-en" data-show="en"><p>Where a heavy crime has been committed, the ruler shall administer one of the ordeals. In light cases, on the other hand, a virtuous king shall swear a man with (various) oaths.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">20.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एते हि शपथाः प्रोक्ताः सुकरास्स्वल्पसंशये ।<br>साहसेष्वभिशापे च विधिर्दिव्यः प्रकीर्तितः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ete hi śapathāḥ proktāḥ sukarās svalpasaṃśaye |<br>sāhaseṣv abhiśāpe ca vidhir divyaḥ prakīrtitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Thus have these oaths been proclaimed by Manu for trifling cases. In a suit concerning a heavy crime, divine test should be resorted to.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">20.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संदिग्धेऽर्थेऽभियुक्तानां प्रच्छन्नेषु विशेषतः ।<br>दिव्यः पञ्चविधो ज्ञेय इत्याह भगवान्मनुः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃdigdhe 'rthe 'bhiyuktānāṃ pracchanneṣu viśeṣataḥ |<br>divyaḥ pañcavidho jñeya ity āha bhagavān manuḥ ||</p></div><div class="bv-en" data-show="en"><p>Holy Manu has ordained that five kinds of ordeals should be administered to those involved in a doubtful case (which has become the object of a lawsuit), especially if the matter under dispute is of a recondite nature.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">20.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धटोऽग्निरुदकं चैव विषं कोशश्च पञ्चमः ।<br>उक्तान्येतानि दिव्यानि दूषितानां विशोधने ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhaṭo 'gnir udakaṃ caiva viṣaṃ kośaś ca pañcamaḥ |<br>uktāny etāni divyāni dūṣitānāṃ viśodhane ||</p></div><div class="bv-en" data-show="en"><p>The balance, fire, water, poison, and, fifthly, consecrated water, are the ordeals ordained for the purgation of high-minded persons.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">20.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संदिग्धेष्वभियुक्तानां विशुद्ध्यर्थं महात्मना ।<br>नारदेन पुनः प्रोक्ताः सत्यानृतविभावनाः ।<br>वादिनोऽनुमतेनैनं कारयेन्नान्यथा बुधः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃdigdheṣv abhiyuktānāṃ viśuddhyarthaṃ mahātmanā |<br>nāradena punaḥ proktāḥ satyānṛtavibhāvanāḥ |<br>vādino 'numatenainaṃ kārayen nānyathā budhaḥ ||</p></div><div class="bv-en" data-show="en"><p>(Those ordeals) have been ordained here by Nārada for the purpose of proving the innocence of criminals who are defendants in a lawsuit, (and) in order that right may be discerned from wrong.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">20.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्हस्तौ तुलापादावुच्छ्रयेण प्रकीर्तितौ ।<br>षड्ढस्तं तु तयोर्दृष्टं प्रमाणं परिमाणतः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturhastau tulāpādāv ucchrayeṇa prakīrtitau |<br>ṣaḍḍhastaṃ tu tayor dṛṣṭaṃ pramāṇaṃ parimāṇataḥ ||</p></div><div class="bv-en" data-show="en"><p>The two posts supporting the beam of the balance should measure four Hastas above ground, their (entire) length should be six Hastas.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">20.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पादयोरन्तरं हस्तं भवेदध्यर्धमेव च ।<br>शिक्यद्वयं समासज्य धटे कर्कटके दृढे ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pādayor antaraṃ hastaṃ bhaved adhyardham eva ca |<br>śikyadvayaṃ samāsajya dhaṭe karkaṭake dṛḍhe ||</p></div><div class="bv-en" data-show="en"><p>The intermediate space between the two posts should measure one and a half Hastas. After having well fastened the two scales by the hooks of the beam,</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">20.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुलयित्वा नरं पूर्वं चिह्नं कुर्याद्धटस्य तु ।<br>कक्षास्थानेन तं तुल्यमवतार्य ततो धटात् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tulayitvā naraṃ pūrvaṃ cihnaṃ kuryād dhaṭasya tu |<br>kakṣāsthānena taṃ tulyam avatārya tato dhaṭāt ||</p></div><div class="bv-en" data-show="en"><p>After having first weighed the man, and having made (on the arches) a mark for the beam, in order to show the (even) position of the scales, he should cause him to descend from the balance.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">20.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समयैः परिगृह्यैनं पुनरारोपयेन्नरः ।<br>तस्मिन्नेवं कृते सा चेत्कक्षे स्थाप्य सुनिश्चला ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samayaiḥ parigṛhyainaṃ punar āropayen naraḥ |<br>tasminn evaṃ kṛte sā cet kakṣe sthāpya suniścalā ||</p></div><div class="bv-en" data-show="en"><p>After having admonished him with solemn imprecations he should cause the man to get into the scale again.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">20.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुलितो यदि वर्धेत शुद्धः स्यान्नात्रे संशयः ।<br>समो वा हीयमानो वा न विशुद्धो भवेन्नरः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tulito yadi vardheta śuddhaḥ syān nātre saṃśayaḥ |<br>samo vā hīyamāno vā na viśuddho bhaven naraḥ ||</p></div><div class="bv-en" data-show="en"><p>If he rises, on being weighed (for the second time), he is undoubtedly innocent. If his weight remains the same as before, or if he goes down, he cannot be acquitted.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">20.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धर्मपर्यायवचनैर्धट इत्यभिधीयसे ।<br>त्वं वेत्सि सर्वभूतानां पापानि सुकृतानि च ।<br>त्वमेव धट जानीषे न विदुर्यानि मानुषाः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dharmaparyāyavacanair dhaṭa ity abhidhīyase |<br>tvaṃ vetsi sarvabhūtānāṃ pāpāni sukṛtāni ca |<br>tvam eva dhaṭa jānīṣe na vidur yāni mānuṣāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thou art called dhaṭa (a balance), which appellation is synonymous with dharma (justice). Thou knowest the bad and good actions of all beings.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">20.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं मानुषस्तुल्यते तथा ।<br>तदेव संशयापन्नं धर्मतस्त्रातुमर्हसि ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto 'yaṃ mānuṣas tulyate tathā |<br>tad eva saṃśayāpannaṃ dharmatas trātum arhasi ||</p></div><div class="bv-en" data-show="en"><p>This man, being arraigned in a cause, is weighed upon thee. Therefore mayst thou deliver him lawfully from the perplexity in which he is involved.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">20.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वं प्रवक्ष्यामि लोहस्य विधिमुत्तमम् ।<br>द्वात्रिंशदङ्गुलानि तु मण्डलान्मण्डलान्तरम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvaṃ pravakṣyāmi lohasya vidhim uttamam |<br>dvātriṃśadaṅgulāni tu maṇḍalān maṇḍalāntaram ||</p></div><div class="bv-en" data-show="en"><p>I will propound, next, the excellent law regarding the (ordeal by) fire. The interval between every two circles is ordained to measure thirty-two Aṅgulas.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">20.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टाभिर्मण्डलैरेवमङ्गुलानां शतद्वयम् ।<br>चतुर्विंशत्समाख्यातं संख्यातत्त्वार्थदर्शिभिः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭābhir maṇḍalair evam aṅgulānāṃ śatadvayam |<br>caturviṃśat samākhyātaṃ saṃkhyātattvārthadarśibhiḥ ||</p></div><div class="bv-en" data-show="en"><p>The seven circles are thus declared by persons thoroughly conversant with the art of computation to cover a space of two hundred and twenty-four Aṅgulas.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">20.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कल्पितैर्मण्डलैरेवमुषितस्य शुचेरपि ।<br>सप्ताश्वत्थस्य पत्त्राणि सूत्रेणावेष्ट्य हस्तयोः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kalpitair maṇḍalair evam uṣitasya śucer api |<br>saptāśvatthasya pattrāṇi sūtreṇāveṣṭya hastayoḥ ||</p></div><div class="bv-en" data-show="en"><p>He should place seven leaves of the holy fig-tree in the hands of the defendant, and should fasten the leaves (on his hands) with seven threads.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">20.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विदध्यात्तप्तलोहस्य पञ्चाशत्पलम्संमितम् ।<br>हस्ताभ्यां पिण्डमादाय शनैः सप्तपदं व्रजेत् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vidadhyāt taptalohasya pañcāśatpalam saṃmitam |<br>hastābhyāṃ piṇḍam ādāya śanaiḥ saptapadaṃ vrajet ||</p></div><div class="bv-en" data-show="en"><p>(Then the man) should take a smooth ball of red-hot iron, fifty Palas in weight, in both hands, and step gradually across the seven circles.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">20.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मण्डलमतिक्रामेन्नाप्यर्वाक्पादयेत्पदम् ।<br>न च पातयेताप्राप्तः यावद्भूमिर्प्रकल्पिता ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na maṇḍalam atikrāmen nāpy arvāk pādayet padam |<br>na ca pātayetāprāptaḥ yāvadbhūmir prakalpitā ||</p></div><div class="bv-en" data-show="en"><p>He must not go further than the breadth of one circle with one step, nor must he remain behind it. (The man) must not put it down again till he has passed through the whole of the measured ground.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">20.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तीर्त्वानेन विधानेन मण्डलानि समाहितः ।<br>अदग्धः सर्वतो यस्तु स विशुद्धो भवेन्नरः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tīrtvānena vidhānena maṇḍalāni samāhitaḥ |<br>adagdhaḥ sarvato yas tu sa viśuddho bhaven naraḥ ||</p></div><div class="bv-en" data-show="en"><p>When a man has carefully stepped through the (seven) circles in this way, without having burnt himself in the least, he is acquitted.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">20.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भयाद्वा पातयते यस्त्वदग्धो यो विभाव्यते ।<br>पुनस्तं हारयेल्लोहं स्थितिरेषा पुरातनी ।<br>अनेन विधिना कार्यो हुताशसमयः स्मृतः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhayād vā pātayate yas tv adagdho yo vibhāvyate |<br>punas taṃ hārayel lohaṃ sthitir eṣā purātanī |<br>anena vidhinā kāryo hutāśasamayaḥ smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>That man who lets the ball drop from fear, or who cannot be proved to have been burnt, shall take the hot iron once more; this is a fixed rule. In this way the ordeal by fire should always be performed.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">20.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्वमग्ने सर्वभूतानामन्तश्चरसि साक्षिवत् ।<br>सुकृतं दुःकृतं लोकेन्(अ) अज्ञातं विद्यते त्वया ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tvam agne sarvabhūtānām antaścarasi sākṣivat |<br>sukṛtaṃ duḥkṛtaṃ loken(a) ajñātaṃ vidyate tvayā ||</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">20.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रच्छन्नानि मनुष्याणां पापानि सुकृतानि च ।<br>यथावदेव जानीषे न विदुर्यानि मानुषाः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pracchannāni manuṣyāṇāṃ pāpāni sukṛtāni ca |<br>yathāvad eva jānīṣe na vidur yāni mānuṣāḥ ||</p></div><div class="bv-en" data-show="en"><p>Thou, O God, knowest the secret offences and merits of men. Thou, O deity, knowest whatever mortals do not comprehend.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">20.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं पुरुषः शुद्धिमिच्छति ।<br>तदेनं संशयापन्नं धर्मतस्त्रातुमर्हसि ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto 'yaṃ puruṣaḥ śuddhim icchati |<br>tad enaṃ saṃśayāpannaṃ dharmatas trātum arhasi ||</p></div><div class="bv-en" data-show="en"><p>‘This man being arraigned in a cause, wishes to obtain acquittal. Therefore deign to deliver him lawfully from this perplexity.’</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">20.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि तोयस्य विधिमुत्तमम् ।<br>नातिक्रूरेण धनुषा प्रेरयेत्सायकत्रयम् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi toyasya vidhim uttamam |<br>nātikrūreṇa dhanuṣā prerayet sāyakatrayam ||</p></div><div class="bv-en" data-show="en"><p>I will proclaim next the excellent rule regarding the (ordeal by) water. The diving shall take place after three arrows have been discharged from a bow which must not be too strong.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">20.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यमस्तु शरो ग्राह्यः पुरुषेण यवीयसा ।<br>प्रत्यानीतस्य तस्याथ स विशुद्धो भवेन्नरः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyamas tu śaro grāhyaḥ puruṣeṇa yavīyasā |<br>pratyānītasya tasyātha sa viśuddho bhaven naraḥ ||</p></div><div class="bv-en" data-show="en"><p>(The person accused) obtains acquittal if his body continues immersed in water after the middling arrow has been (discharged and) brought back.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">20.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यथा न विशुद्धः स्यादेकाङ्गमपि दर्शयेत् ।<br>स्थानादन्यत्र वा गच्छेद्यस्मिन्पूर्वं निवेषितः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyathā na viśuddhaḥ syād ekāṅgam api darśayet |<br>sthānād anyatra vā gacched yasmin pūrvaṃ niveṣitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Otherwise he is guilty, though only one limb of his have become visible. (He is pronounced guilty) equally, if he has moved to a different place than that where he was first immersed.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">20.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रियस्तु न बलात्कार्या न पुमानपि दुर्बलः ।<br>भीरुत्वाद्योषितो मृत्युः कृशस्यापि बलात्कुर्यात् ।<br>सहसा प्राप्नुयात्सर्वांस्तस्मादेतान्न मज्जयेत् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">striyas tu na balāt kāryā na pumān api durbalaḥ |<br>bhīrutvād yoṣito mṛtyuḥ kṛśasyāpi balāt kuryāt |<br>sahasā prāpnuyāt sarvāṃs tasmād etān na majjayet ||</p></div><div class="bv-en" data-show="en"><p>Women or children must not be subjected to the ordeal by water by persons acquainted with the law; nor sick, superannuated, or feeble men. Such persons perish immediately after diving, because they are declared to have hardly any breath.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">20.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तोयमध्ये मनुष्यस्य गृहीत्वोरू सुसंयतः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">toyamadhye manuṣyasya gṛhītvorū susaṃyataḥ ||</p></div><div class="bv-en" data-show="en"><p>(The accused), thoroughly controlled in mind, shall seize the thighs of that man under water.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">20.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सत्यानृतविभागस्य तोयाग्नी स्पष्टकृत्तमौ ।<br>यतश्चाग्निरभूदस्मात्ततस्तोयं विशिष्यते ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">satyānṛtavibhāgasya toyāgnī spaṣṭakṛttamau |<br>yataś cāgnir abhūd asmāt tatas toyaṃ viśiṣyate ||</p></div><div class="bv-en" data-show="en"><p>Nothing is more capable than water and fire of showing the difference between right and wrong. Because fire has arisen from the waters, therefore suspected persons</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">20.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रियते धर्मतत्त्वज्ञैर्दूषितानां विशोधनम् ।<br>तस्मात्सत्येन भगवञ्जलेश त्रातुमर्हसि ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kriyate dharmatattvajñair dūṣitānāṃ viśodhanam |<br>tasmāt satyena bhagavañ jaleśa trātum arhasi ||</p></div><div class="bv-en" data-show="en"><p>Are subjected to this proof by preference, by persons thoroughly conversant with the law. Therefore deign, O venerable Lord of Waters, to effect acquittal through truth.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">20.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि विषस्य विधिमुत्तमम् ।<br>तुलयित्वा विषं पूर्वं देयमेतद्धिमागमे ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi viṣasya vidhim uttamam |<br>tulayitvā viṣaṃ pūrvaṃ deyam etad dhimāgame ||</p></div><div class="bv-en" data-show="en"><p>Now I shall proclaim the excellent rule regarding the ordeal by poison: at what time, in what manner, and in what form it should be administered. The exact quantity of the poison (to be given) having been fixed by persons conversant with the essence of law, it shall be weighed, and given to the defendant in the autumn season, when winter sets in.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">20.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न पूर्वाह्णे न मध्याह्ने न संध्यायां तु धर्मवित् ।<br>शरद्ग्रीष्मवसन्तेषु वर्षासु च न दापयेत् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na pūrvāhṇe na madhyāhne na saṃdhyāyāṃ tu dharmavit |<br>śaradgrīṣmavasanteṣu varṣāsu ca na dāpayet ||</p></div><div class="bv-en" data-show="en"><p>A man acquainted with law, must not (administer this ordeal) in the afternoon, nor in the twilight, nor at noon. It must be avoided, likewise, in the autumn, summer, spring, and rainy seasons.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">20.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भग्नं च दारितं चैव धूपितं मिश्रितं तथा ।<br>कालकूटमलंबुं च विषं यत्नेन वर्जयेत् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhagnaṃ ca dāritaṃ caiva dhūpitaṃ miśritaṃ tathā |<br>kālakūṭam alaṃbuṃ ca viṣaṃ yatnena varjayet ||</p></div><div class="bv-en" data-show="en"><p>Spoiled poison, shaken poison, scented and mixed poison, as well as Kālakūṭa and Alābu poison, should be carefully avoided.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">20.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शार्ङ्गहैमवतं शस्तं गन्धवर्णरसान्वितम् ।<br>महादोषवते देयं राज्ञा तत्त्वबुभुत्सया ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śārṅgahaimavataṃ śastaṃ gandhavarṇarasānvitam |<br>mahādoṣavate deyaṃ rājñā tattvabubhutsayā ||</p></div><div class="bv-en" data-show="en"><p>Poison from the Śṛṅga plant, which grows in the Himalayas, of an excellent quality, having (the required) colour, flavour, and taste, and preserving its natural condition, should be given to members of the Kṣatriya, Vaiśya, and Śūdra castes.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">20.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न बालातुरवृद्धेषु नैव स्वल्पापराधिषु ।<br>विषस्य तु यवान्सप्त दद्याच्छोद्ये घृतप्लुतान् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na bālāturavṛddheṣu naiva svalpāparādhiṣu |<br>viṣasya tu yavān sapta dadyāc chodye ghṛtaplutān ||</p></div><div class="bv-en" data-show="en"><p>He must not give poison to infants, disabled or superannuated persons, or to those who have committed a very light offence only. Let seven Yavas be given, as a test of innocence.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">20.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषस्य पलषड्भागाद्भागो विंशतिमस्तु यः ।<br>तमष्टभागहीनं तु शोध्ये दद्याद्घृतप्लुतम् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣasya palaṣaḍbhāgād bhāgo viṃśatimas tu yaḥ |<br>tam aṣṭabhāgahīnaṃ tu śodhye dadyād ghṛtaplutam ||</p></div><div class="bv-en" data-show="en"><p>Let him give to the defendant one-eighth less than the twentieth part of a sixth part of a Pala of the poison, mixed with clarified butter.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">20.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथोक्तेन विधानेन विप्रान्स्प्र्ष्ट्वानुमोदितः ।<br>सोपवासश्च खादेत देवब्राह्मणसंनिधौ ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathoktena vidhānena viprān sprṣṭvānumoditaḥ |<br>sopavāsaś ca khādeta devabrāhmaṇasaṃnidhau ||</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">20.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषं वेगक्लमापेतं सुखेन यदि जीर्यते ।<br>विशुद्धमिति तं ज्ञात्वा राजा सत्कृत्य मोक्षयेत् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣaṃ vegaklamāpetaṃ sukhena yadi jīryate |<br>viśuddham iti taṃ jñātvā rājā satkṛtya mokṣayet ||</p></div><div class="bv-en" data-show="en"><p>The king having known the man to be innocent should honourably dismiss him, and proclaim him (innocent) with a loud voice.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">20.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्वं विष ब्रह्मणः पुत्रः सत्यधर्मरतौ स्थितः ।<br>शोधयैनं नरं पापात्सत्येनास्यामृतीभव ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tvaṃ viṣa brahmaṇaḥ putraḥ satyadharmaratau sthitaḥ |<br>śodhayainaṃ naraṃ pāpāt satyenāsyāmṛtībhava ||</p></div><div class="bv-en" data-show="en"><p>‘Thou, O poison, art the son of Brāhman. Truth and virtue are thy support. Clear this man from guilt. Become (like) Ambrosia to him, through truth.’</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">20.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि कोशस्य विधिमुत्तमम् ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi kośasya vidhim uttamam ||</p></div><div class="bv-en" data-show="en"><p>Now I shall proclaim the excellent rule regarding the ordeal by sacred libation.</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">20.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वाह्णे सोपवासस्य स्नातस्यार्द्रपटस्य च ।<br>सशूकस्याव्यसनिनः कोशपानं विधीयते ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrvāhṇe sopavāsasya snātasyārdrapaṭasya ca |<br>saśūkasyāvyasaninaḥ kośapānaṃ vidhīyate ||</p></div><div class="bv-en" data-show="en"><p>The consecrated water shall be given, early in the morning, to a virtuous man, who believes in God. He must have fasted and bathed, and wear his wet clothes.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">20.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यद्भक्तः सोऽभियुक्तः स्यात्तद्दैवत्यं तु पाययेत् ।<br>सप्ताहाद्यस्य दृश्यते द्विसप्ताहेन वा पुनः ।<br>प्रत्यात्मिकं तु यत्किंचित्सैव तस्य विभावना ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yadbhaktaḥ so 'bhiyuktaḥ syāt taddaivatyaṃ tu pāyayet |<br>saptāhād yasya dṛśyate dvisaptāhena vā punaḥ |<br>pratyātmikaṃ tu yatkiṃcit saiva tasya vibhāvanā ||</p></div><div class="bv-en" data-show="en"><p>The defendant should be made to drink three mouthfuls of water in which (an image of) the deity whom he holds sacred has been bathed and worshipped. If he should meet himself with any calamity within a week or a fortnight (after having undergone this ordeal), it shall be regarded as proof of his guilt.</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">20.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विसप्ताहात्परं यस्य महद्वा वैकृतं भवेत् ।<br>नाभियोज्यः स विदुषां कृतकालव्यतिक्रमात् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvisaptāhāt paraṃ yasya mahad vā vaikṛtaṃ bhavet |<br>nābhiyojyaḥ sa viduṣāṃ kṛtakālavyatikramāt ||</p></div><div class="bv-en" data-show="en"><p>If a great misfortune even should befall him after the lapse of a fortnight, he must not be harassed by any one, because the fixed period has elapsed.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">20.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महापराधे निर्धर्मे कृतघ्ने क्लीबकुत्सिते ।<br>नास्तिकव्रात्यदासेषु कोशपानं विवर्जयेत् ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahāparādhe nirdharme kṛtaghne klībakutsite |<br>nāstikavrātyadāseṣu kośapānaṃ vivarjayet ||</p></div><div class="bv-en" data-show="en"><p>The drinking of consecrated water should be avoided in the case of great criminals, irreligious or ungrateful men, eunuchs, low rascals, unbelievers, Vrātyas, and slaves.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">20.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथोक्तेन प्रकारेण पञ्च दिव्यानि धर्मवित् ।<br>दद्याद्राजाभियुक्तानां प्रेत्य चेह च नन्दति ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathoktena prakāreṇa pañca divyāni dharmavit |<br>dadyād rājābhiyuktānāṃ pretya ceha ca nandati ||</p></div><div class="bv-en" data-show="en"><p>A righteous king, who administers the five ordeals to persons charged with a crime in the way which has been stated, acquires prosperity both in a future state and in this life.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">20.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न विषं ब्राह्मणे दद्यान्न लोहं क्षत्रियो हरेत् ।<br>न निमज्ज्याप्सु वैश्यश्च शूद्रः कोशं न पाययेत् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na viṣaṃ brāhmaṇe dadyān na lohaṃ kṣatriyo haret |<br>na nimajjyāpsu vaiśyaś ca śūdraḥ kośaṃ na pāyayet ||</p></div><div class="bv-en" data-show="en"><p>He must not give poison to the Brāhman, nor should a Kṣatriya take the (hot) iron.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">20.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्षासु न विषं दद्यात्हेमन्ते नाप्सु मज्जयेत् ।<br>न लोहं हारयेद्ग्रीष्मे न कोशं पाययेन्निशि ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṣāsu na viṣaṃ dadyāt hemante nāpsu majjayet |<br>na lohaṃ hārayed grīṣme na kośaṃ pāyayen niśi ||</p></div><div class="bv-en" data-show="en"><p>The ordeal by water must not take place in the cold weather, nor the ordeal by fire in the hot season, nor must the (ordeal by) poison be administered to any one during the rains.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यदा साक्षी न विद्यते विवादे वदतां नृणाम् ।<br>तदा दिव्यैः परीक्षेत शपथैश्च पृथग्विधैः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadā sākṣī na vidyate vivāde vadatāṃ nṛṇām |<br>tadā divyaiḥ parīkṣeta śapathaiś ca pṛthagvidhaiḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="p19.html">← Pariśiṣṭa 19</a><span></span></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAradasmRti.xml">GRETIL</a>, data entry by Yasuke Ikari, from Richard W. Lariviere’s critical edition (Philadelphia, 1989); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-narada-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/p1minorlawbooks00jolluoft">The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)</a>; in the public domain. <a href="../../attributions.html#text-narada-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>If no witness is forthcoming for either of the two litigant parties, he must test them through ordeals and oaths of every sort.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सत्यं वाहनशस्त्राणि गोबीजरजतानि च ।<br>देवतापितृपादाश्च दत्तानि सुकृतानि च ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">satyaṃ vāhanaśastrāṇi gobījarajatāni ca |<br>devatāpitṛpādāś ca dattāni sukṛtāni ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Let him cause a Brāhman to swear by) truth, (a Kṣatriya) by his (horse or other) vehicle, and by his weapons, (a Vaiśya) by his cows, seeds or gold and so on, (or all) by venerable deities or deified ancestors, by their pious gifts or meritorious deeds.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महापराधे दिव्यानि दापयेत्तु महीपतिः ।<br>अल्पेषु च नरः श्रेष्ठः शपथैः शापयेन्नरम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahāparādhe divyāni dāpayet tu mahīpatiḥ |<br>alpeṣu ca naraḥ śreṣṭhaḥ śapathaiḥ śāpayen naram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Where a heavy crime has been committed, the ruler shall administer one of the ordeals. In light cases, on the other hand, a virtuous king shall swear a man with (various) oaths.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एते हि शपथाः प्रोक्ताः सुकरास्स्वल्पसंशये ।<br>साहसेष्वभिशापे च विधिर्दिव्यः प्रकीर्तितः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ete hi śapathāḥ proktāḥ sukarās svalpasaṃśaye |<br>sāhaseṣv abhiśāpe ca vidhir divyaḥ prakīrtitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus have these oaths been proclaimed by Manu for trifling cases. In a suit concerning a heavy crime, divine test should be resorted to.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संदिग्धेऽर्थेऽभियुक्तानां प्रच्छन्नेषु विशेषतः ।<br>दिव्यः पञ्चविधो ज्ञेय इत्याह भगवान्मनुः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃdigdhe ’rthe ’bhiyuktānāṃ pracchanneṣu viśeṣataḥ |<br>divyaḥ pañcavidho jñeya ity āha bhagavān manuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Holy Manu has ordained that five kinds of ordeals should be administered to those involved in a doubtful case (which has become the object of a lawsuit), especially if the matter under dispute is of a recondite nature.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धटोऽग्निरुदकं चैव विषं कोशश्च पञ्चमः ।<br>उक्तान्येतानि दिव्यानि दूषितानां विशोधने ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhaṭo ’gnir udakaṃ caiva viṣaṃ kośaś ca pañcamaḥ |<br>uktāny etāni divyāni dūṣitānāṃ viśodhane ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The balance, fire, water, poison, and, fifthly, consecrated water, are the ordeals ordained for the purgation of high-minded persons.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संदिग्धेष्वभियुक्तानां विशुद्ध्यर्थं महात्मना ।<br>नारदेन पुनः प्रोक्ताः सत्यानृतविभावनाः ।<br>वादिनोऽनुमतेनैनं कारयेन्नान्यथा बुधः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃdigdheṣv abhiyuktānāṃ viśuddhyarthaṃ mahātmanā |<br>nāradena punaḥ proktāḥ satyānṛtavibhāvanāḥ |<br>vādino ’numatenainaṃ kārayen nānyathā budhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Those ordeals) have been ordained here by Nārada for the purpose of proving the innocence of criminals who are defendants in a lawsuit, (and) in order that right may be discerned from wrong.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्हस्तौ तुलापादावुच्छ्रयेण प्रकीर्तितौ ।<br>षड्ढस्तं तु तयोर्दृष्टं प्रमाणं परिमाणतः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturhastau tulāpādāv ucchrayeṇa prakīrtitau |<br>ṣaḍḍhastaṃ tu tayor dṛṣṭaṃ pramāṇaṃ parimāṇataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The two posts supporting the beam of the balance should measure four Hastas above ground, their (entire) length should be six Hastas.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पादयोरन्तरं हस्तं भवेदध्यर्धमेव च ।<br>शिक्यद्वयं समासज्य धटे कर्कटके दृढे ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pādayor antaraṃ hastaṃ bhaved adhyardham eva ca |<br>śikyadvayaṃ samāsajya dhaṭe karkaṭake dṛḍhe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The intermediate space between the two posts should measure one and a half Hastas. After having well fastened the two scales by the hooks of the beam,</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुलयित्वा नरं पूर्वं चिह्नं कुर्याद्धटस्य तु ।<br>कक्षास्थानेन तं तुल्यमवतार्य ततो धटात् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tulayitvā naraṃ pūrvaṃ cihnaṃ kuryād dhaṭasya tu |<br>kakṣāsthānena taṃ tulyam avatārya tato dhaṭāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After having first weighed the man, and having made (on the arches) a mark for the beam, in order to show the (even) position of the scales, he should cause him to descend from the balance.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समयैः परिगृह्यैनं पुनरारोपयेन्नरः ।<br>तस्मिन्नेवं कृते सा चेत्कक्षे स्थाप्य सुनिश्चला ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samayaiḥ parigṛhyainaṃ punar āropayen naraḥ |<br>tasminn evaṃ kṛte sā cet kakṣe sthāpya suniścalā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After having admonished him with solemn imprecations he should cause the man to get into the scale again.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुलितो यदि वर्धेत शुद्धः स्यान्नात्र संशयः ।<br>समो वा हीयमानो वा न विशुद्धो भवेन्नरः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tulito yadi vardheta śuddhaḥ syān nātra saṃśayaḥ |<br>samo vā hīyamāno vā na viśuddho bhaven naraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he rises, on being weighed (for the second time), he is undoubtedly innocent. If his weight remains the same as before, or if he goes down, he cannot be acquitted.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धर्मपर्यायवचनैर्धट इत्यभिधीयसे ।<br>त्वं वेत्सि सर्वभूतानां पापानि सुकृतानि च ।<br>त्वमेव धट जानीषे न विदुर्यानि मानुषाः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dharmaparyāyavacanair dhaṭa ity abhidhīyase |<br>tvaṃ vetsi sarvabhūtānāṃ pāpāni sukṛtāni ca |<br>tvam eva dhaṭa jānīṣe na vidur yāni mānuṣāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thou art called dhaṭa (a balance), which appellation is synonymous with dharma (justice). Thou knowest the bad and good actions of all beings.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं मानुषस्तुल्यते तथा ।<br>तदेव संशयापन्नं धर्मतस्त्रातुमर्हसि ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto ’yaṃ mānuṣas tulyate tathā |<br>tad eva saṃśayāpannaṃ dharmatas trātum arhasi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This man, being arraigned in a cause, is weighed upon thee. Therefore mayst thou deliver him lawfully from the perplexity in which he is involved.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत ऊर्ध्वं प्रवक्ष्यामि लोहस्य विधिमुत्तमम् ।<br>द्वात्रिंशदङ्गुलानि तु मण्डलान्मण्डलान्तरम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ata ūrdhvaṃ pravakṣyāmi lohasya vidhim uttamam |<br>dvātriṃśadaṅgulāni tu maṇḍalān maṇḍalāntaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I will propound, next, the excellent law regarding the (ordeal by) fire. The interval between every two circles is ordained to measure thirty-two Aṅgulas.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टाभिर्मण्डलैरेवमङ्गुलानां शतद्वयम् ।<br>चतुर्विंशत्समाख्यातं संख्यातत्त्वार्थदर्शिभिः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭābhir maṇḍalair evam aṅgulānāṃ śatadvayam |<br>caturviṃśat samākhyātaṃ saṃkhyātattvārthadarśibhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The seven circles are thus declared by persons thoroughly conversant with the art of computation to cover a space of two hundred and twenty-four Aṅgulas.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कल्पितैर्मण्डलैरेवमुषितस्य शुचेरपि ।<br>सप्ताश्वत्थस्य पत्त्राणि सूत्रेणावेष्ट्य हस्तयोः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kalpitair maṇḍalair evam uṣitasya śucer api |<br>saptāśvatthasya pattrāṇi sūtreṇāveṣṭya hastayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He should place seven leaves of the holy fig-tree in the hands of the defendant, and should fasten the leaves (on his hands) with seven threads.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विदध्यात्तप्तलोहस्य पञ्चाशत्पलं संमितम् ।<br>हस्ताभ्यां पिण्डमादाय शनैः सप्तपदं व्रजेत् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vidadhyāt taptalohasya pañcāśatpalaṃ saṃmitam |<br>hastābhyāṃ piṇḍam ādāya śanaiḥ saptapadaṃ vrajet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(Then the man) should take a smooth ball of red-hot iron, fifty Palas in weight, in both hands, and step gradually across the seven circles.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मण्डलमतिक्रामेन्नाप्यर्वाक्पादयेत्पदम् ।<br>न च पातयेताप्राप्तः यावद्भूमिर्प्रकल्पिता ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na maṇḍalam atikrāmen nāpy arvāk pādayet padam |<br>na ca pātayetāprāptaḥ yāvadbhūmir prakalpitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not go further than the breadth of one circle with one step, nor must he remain behind it. (The man) must not put it down again till he has passed through the whole of the measured ground.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तीर्त्वानेन विधानेन मण्डलानि समाहितः ।<br>अदग्धः सर्वतो यस्तु स विशुद्धो भवेन्नरः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tīrtvānena vidhānena maṇḍalāni samāhitaḥ |<br>adagdhaḥ sarvato yas tu sa viśuddho bhaven naraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a man has carefully stepped through the (seven) circles in this way, without having burnt himself in the least, he is acquitted.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भयाद्वा पातयते यस्त्वदग्धो यो विभाव्यते ।<br>पुनस्तं हारयेल्लोहं स्थितिरेषा पुरातनी ।<br>अनेन विधिना कार्यो हुताशसमयः स्मृतः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhayād vā pātayate yas tv adagdho yo vibhāvyate |<br>punas taṃ hārayel lohaṃ sthitir eṣā purātanī |<br>anena vidhinā kāryo hutāśasamayaḥ smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That man who lets the ball drop from fear, or who cannot be proved to have been burnt, shall take the hot iron once more; this is a fixed rule. In this way the ordeal by fire should always be performed.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्वमग्ने सर्वभूतानामन्तश्चरसि साक्षिवत् ।<br>सुकृतं दुःकृतं लोके नाज्ञातं विद्यते त्वया ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tvam agne sarvabhūtānām antaścarasi sākṣivat |<br>sukṛtaṃ duḥkṛtaṃ loke nājñātaṃ vidyate tvayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thou, O Fire, movest within all beings like a witness; no good or evil deed in the world is unknown to thee.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रच्छन्नानि मनुष्याणां पापानि सुकृतानि च ।<br>यथावदेव जानीषे न विदुर्यानि मानुषाः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pracchannāni manuṣyāṇāṃ pāpāni sukṛtāni ca |<br>yathāvad eva jānīṣe na vidur yāni mānuṣāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thou, O God, knowest the secret offences and merits of men. Thou, O deity, knowest whatever mortals do not comprehend.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यवहाराभिशस्तोऽयं पुरुषः शुद्धिमिच्छति ।<br>तदेनं संशयापन्नं धर्मतस्त्रातुमर्हसि ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyavahārābhiśasto ’yaṃ puruṣaḥ śuddhim icchati |<br>tad enaṃ saṃśayāpannaṃ dharmatas trātum arhasi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“This man being arraigned in a cause, wishes to obtain acquittal. Therefore deign to deliver him lawfully from this perplexity.”</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि तोयस्य विधिमुत्तमम् ।<br>नातिक्रूरेण धनुषा प्रेरयेत्सायकत्रयम् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi toyasya vidhim uttamam |<br>nātikrūreṇa dhanuṣā prerayet sāyakatrayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>I will proclaim next the excellent rule regarding the (ordeal by) water. The diving shall take place after three arrows have been discharged from a bow which must not be too strong.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यमस्तु शरो ग्राह्यः पुरुषेण यवीयसा ।<br>प्रत्यानीतस्य तस्याथ स विशुद्धो भवेन्नरः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyamas tu śaro grāhyaḥ puruṣeṇa yavīyasā |<br>pratyānītasya tasyātha sa viśuddho bhaven naraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The person accused) obtains acquittal if his body continues immersed in water after the middling arrow has been (discharged and) brought back.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यथा न विशुद्धः स्यादेकाङ्गमपि दर्शयेत् ।<br>स्थानादन्यत्र वा गच्छेद्यस्मिन्पूर्वं निवेषितः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyathā na viśuddhaḥ syād ekāṅgam api darśayet |<br>sthānād anyatra vā gacched yasmin pūrvaṃ niveṣitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Otherwise he is guilty, though only one limb of his have become visible. (He is pronounced guilty) equally, if he has moved to a different place than that where he was first immersed.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रियस्तु न बलात्कार्या न पुमानपि दुर्बलः ।<br>भीरुत्वाद्योषितो मृत्युः कृशस्यापि बलात्कुर्यात् ।<br>सहसा प्राप्नुयात्सर्वांस्तस्मादेतान्न मज्जयेत् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">striyas tu na balāt kāryā na pumān api durbalaḥ |<br>bhīrutvād yoṣito mṛtyuḥ kṛśasyāpi balāt kuryāt |<br>sahasā prāpnuyāt sarvāṃs tasmād etān na majjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Women or children must not be subjected to the ordeal by water by persons acquainted with the law; nor sick, superannuated, or feeble men. Such persons perish immediately after diving, because they are declared to have hardly any breath.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तोयमध्ये मनुष्यस्य गृहीत्वोरू सुसंयतः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">toyamadhye manuṣyasya gṛhītvorū susaṃyataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The accused), thoroughly controlled in mind, shall seize the thighs of that man under water.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सत्यानृतविभागस्य तोयाग्नी स्पष्टकृत्तमौ ।<br>यतश्चाग्निरभूदस्मात्ततस्तोयं विशिष्यते ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">satyānṛtavibhāgasya toyāgnī spaṣṭakṛttamau |<br>yataś cāgnir abhūd asmāt tatas toyaṃ viśiṣyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nothing is more capable than water and fire of showing the difference between right and wrong. Because fire has arisen from the waters, therefore suspected persons</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रियते धर्मतत्त्वज्ञैर्दूषितानां विशोधनम् ।<br>तस्मात्सत्येन भगवञ्जलेश त्रातुमर्हसि ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kriyate dharmatattvajñair dūṣitānāṃ viśodhanam |<br>tasmāt satyena bhagavañ jaleśa trātum arhasi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Are subjected to this proof by preference, by persons thoroughly conversant with the law. Therefore deign, O venerable Lord of Waters, to effect acquittal through truth.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि विषस्य विधिमुत्तमम् ।<br>तुलयित्वा विषं पूर्वं देयमेतद्धिमागमे ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi viṣasya vidhim uttamam |<br>tulayitvā viṣaṃ pūrvaṃ deyam etad dhimāgame ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now I shall proclaim the excellent rule regarding the ordeal by poison: at what time, in what manner, and in what form it should be administered. The exact quantity of the poison (to be given) having been fixed by persons conversant with the essence of law, it shall be weighed, and given to the defendant in the autumn season, when winter sets in.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न पूर्वाह्णे न मध्याह्ने न संध्यायां तु धर्मवित् ।<br>शरद्ग्रीष्मवसन्तेषु वर्षासु च न दापयेत् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na pūrvāhṇe na madhyāhne na saṃdhyāyāṃ tu dharmavit |<br>śaradgrīṣmavasanteṣu varṣāsu ca na dāpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A man acquainted with law, must not (administer this ordeal) in the afternoon, nor in the twilight, nor at noon. It must be avoided, likewise, in the autumn, summer, spring, and rainy seasons.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भग्नं च दारितं चैव धूपितं मिश्रितं तथा ।<br>कालकूटमलंबुं च विषं यत्नेन वर्जयेत् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhagnaṃ ca dāritaṃ caiva dhūpitaṃ miśritaṃ tathā |<br>kālakūṭam alaṃbuṃ ca viṣaṃ yatnena varjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Spoiled poison, shaken poison, scented and mixed poison, as well as Kālakūṭa and Alābu poison, should be carefully avoided.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शार्ङ्गहैमवतं शस्तं गन्धवर्णरसान्वितम् ।<br>महादोषवते देयं राज्ञा तत्त्वबुभुत्सया ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śārṅgahaimavataṃ śastaṃ gandhavarṇarasānvitam |<br>mahādoṣavate deyaṃ rājñā tattvabubhutsayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Poison from the Śṛṅga plant, which grows in the Himālayas, of an excellent quality, having (the required) colour, flavour, and taste, and preserving its natural condition, should be given to members of the Kṣatriya, Vaiśya, and Śūdra castes.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न बालातुरवृद्धेषु नैव स्वल्पापराधिषु ।<br>विषस्य तु यवान्सप्त दद्याच्छोद्ये घृतप्लुतान् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na bālāturavṛddheṣu naiva svalpāparādhiṣu |<br>viṣasya tu yavān sapta dadyāc chodye ghṛtaplutān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not give poison to infants, disabled or superannuated persons, or to those who have committed a very light offence only. Let seven Yavas be given, as a test of innocence.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषस्य पलषड्भागाद्भागो विंशतिमस्तु यः ।<br>तमष्टभागहीनं तु शोध्ये दद्याद्घृतप्लुतम् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣasya palaṣaḍbhāgād bhāgo viṃśatimas tu yaḥ |<br>tam aṣṭabhāgahīnaṃ tu śodhye dadyād ghṛtaplutam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Let him give to the defendant one-eighth less than the twentieth part of a sixth part of a Pala of the poison, mixed with clarified butter.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथोक्तेन विधानेन विप्रान्स्पृष्ट्वानुमोदितः ।<br>सोपवासश्च खादेत देवब्राह्मणसंनिधौ ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathoktena vidhānena viprān spṛṣṭvānumoditaḥ |<br>sopavāsaś ca khādeta devabrāhmaṇasaṃnidhau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having fasted, and having touched the Brahmans in the manner prescribed, he shall eat it, with their consent, in the presence of the gods and the Brahmans.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषं वेगक्लमापेतं सुखेन यदि जीर्यते ।<br>विशुद्धमिति तं ज्ञात्वा राजा सत्कृत्य मोक्षयेत् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣaṃ vegaklamāpetaṃ sukhena yadi jīryate |<br>viśuddham iti taṃ jñātvā rājā satkṛtya mokṣayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The king having known the man to be innocent should honourably dismiss him, and proclaim him (innocent) with a loud voice.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्वं विष ब्रह्मणः पुत्रः सत्यधर्मरतौ स्थितः ।<br>शोधयैनं नरं पापात्सत्येनास्यामृतीभव ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tvaṃ viṣa brahmaṇaḥ putraḥ satyadharmaratau sthitaḥ |<br>śodhayainaṃ naraṃ pāpāt satyenāsyāmṛtībhava ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>“Thou, O poison, art the son of Brāhman. Truth and virtue are thy support. Clear this man from guilt. Become (like) Ambrosia to him, through truth.”</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतः परं प्रवक्ष्यामि कोशस्य विधिमुत्तमम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ pravakṣyāmi kośasya vidhim uttamam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Now I shall proclaim the excellent rule regarding the ordeal by sacred libation.</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वाह्णे सोपवासस्य स्नातस्यार्द्रपटस्य च ।<br>सशूकस्याव्यसनिनः कोशपानं विधीयते ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrvāhṇe sopavāsasya snātasyārdrapaṭasya ca |<br>saśūkasyāvyasaninaḥ kośapānaṃ vidhīyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The consecrated water shall be given, early in the morning, to a virtuous man, who believes in God. He must have fasted and bathed, and wear his wet clothes.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यद्भक्तः सोऽभियुक्तः स्यात्तद्दैवत्यं तु पाययेत् ।<br>सप्ताहाद्यस्य दृश्यते द्विसप्ताहेन वा पुनः ।<br>प्रत्यात्मिकं तु यत्किंचित्सैव तस्य विभावना ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yadbhaktaḥ so ’bhiyuktaḥ syāt taddaivatyaṃ tu pāyayet |<br>saptāhād yasya dṛśyate dvisaptāhena vā punaḥ |<br>pratyātmikaṃ tu yatkiṃcit saiva tasya vibhāvanā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The defendant should be made to drink three mouthfuls of water in which (an image of) the deity whom he holds sacred has been bathed and worshipped. If he should meet himself with any calamity within a week or a fortnight (after having undergone this ordeal), it shall be regarded as proof of his guilt.</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विसप्ताहात्परं यस्य महद्वा वैकृतं भवेत् ।<br>नाभियोज्यः स विदुषां कृतकालव्यतिक्रमात् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvisaptāhāt paraṃ yasya mahad vā vaikṛtaṃ bhavet |<br>nābhiyojyaḥ sa viduṣāṃ kṛtakālavyatikramāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If a great misfortune even should befall him after the lapse of a fortnight, he must not be harassed by any one, because the fixed period has elapsed.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महापराधे निर्धर्मे कृतघ्ने क्लीबकुत्सिते ।<br>नास्तिकव्रात्यदासेषु कोशपानं विवर्जयेत् ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahāparādhe nirdharme kṛtaghne klībakutsite |<br>nāstikavrātyadāseṣu kośapānaṃ vivarjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The drinking of consecrated water should be avoided in the case of great criminals, irreligious or ungrateful men, eunuchs, low rascals, unbelievers, Vrātyas, and slaves.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथोक्तेन प्रकारेण पञ्च दिव्यानि धर्मवित् ।<br>दद्याद्राजाभियुक्तानां प्रेत्य चेह च नन्दति ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathoktena prakāreṇa pañca divyāni dharmavit |<br>dadyād rājābhiyuktānāṃ pretya ceha ca nandati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A righteous king, who administers the five ordeals to persons charged with a crime in the way which has been stated, acquires prosperity both in a future state and in this life.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न विषं ब्राह्मणे दद्यान्न लोहं क्षत्रियो हरेत् ।<br>न निमज्ज्याप्सु वैश्यश्च शूद्रः कोशं न पाययेत् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na viṣaṃ brāhmaṇe dadyān na lohaṃ kṣatriyo haret |<br>na nimajjyāpsu vaiśyaś ca śūdraḥ kośaṃ na pāyayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He must not give poison to the Brāhman, nor should a Kṣatriya take the (hot) iron.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्षासु न विषं दद्यात्हेमन्ते नाप्सु मज्जयेत् ।<br>न लोहं हारयेद्ग्रीष्मे न कोशं पाययेन्निशि ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṣāsu na viṣaṃ dadyāt hemante nāpsu majjayet |<br>na lohaṃ hārayed grīṣme na kośaṃ pāyayen niśi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The ordeal by water must not take place in the cold weather, nor the ordeal by fire in the hot season, nor must the (ordeal by) poison be administered to any one during the rains.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="p19.html"><span>Before</span> Catching and punishing thieves</a>
+</nav>
 </article>
 </main>
 </body>

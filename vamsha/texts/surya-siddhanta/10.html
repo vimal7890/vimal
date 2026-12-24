@@ -1,79 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 10 · Indic Library</title>
+<title>Sūrya Siddhānta 10: The moon’s rising, setting and tilted horns · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 10: 15 verses in Sanskrit and transliteration, with an English translation. It begins: udayāstavidhiḥ prāgvat kartavyaḥ śītagor api.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 10: The moon’s rising, setting and tilted horns. 15 verses in Sanskrit and transliteration, with an English translation. “The calculation of the heliacal rising (udaya) and setting (asta) of the moon, too, is to be made by the rules…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/10">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 10 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 10: 15 verses in Sanskrit and transliteration, with an English translation. It begins: udayāstavidhiḥ prāgvat kartavyaḥ śītagor api.">
+<meta property="og:title" content="Sūrya Siddhānta 10: The moon’s rising, setting and tilted horns · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 10: The moon’s rising, setting and tilted horns. 15 verses in Sanskrit and transliteration, with an English translation. “The calculation of the heliacal rising (udaya) and setting (asta) of the moon, too, is to be made by the rules…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/10">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="9.html">
+<link rel="next" href="11.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">10</span> <span class="ref-sa" lang="sa">१०</span></h1>
-<p class="ch-sub">Adhyāya 10: 15 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="10">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः १०</p>
+<p class="over">Chapter 10</p>
+<h1>The moon’s rising, setting and tilted horns</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">10.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उदयास्तविधिः प्राग्वत्कर्तव्यः शीतगोरपि ।<br>भागैर्द्वादशभिः पश्चाद्दृश्यः प्राग्यात्यदृश्यताम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">udayāstavidhiḥ prāgvat kartavyaḥ śītagor api |<br>bhāgair dvādaśabhiḥ paścād dṛśyaḥ prāg yāty adṛśyatām ||</p></div><div class="bv-en" data-show="en"><p>The calculation of the heliacal rising (udaya) and setting (asta) of the moon, too, is to be made by the rules already given. At twelve degrees’ distance from the sun she becomes visible in the west, or invisible in the east.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">10.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रवीन्द्वोः षड्भयुतयोः प्राग्वल्लग्नान्तरासवः ।<br>एकराशौ रवीन्द्वोश्च कार्या विवरलिप्तिकाः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ravīndvoḥ ṣaḍbhayutayoḥ prāgval lagnāntarāsavaḥ |<br>ekarāśau ravīndvoś ca kāryā vivaraliptikāḥ ||</p></div><div class="bv-en" data-show="en"><p>Add six signs to the longitudes of the sun and moon respectively, and find, as in former processes, the ascensional equivalent, in respirations, of their interval (lagnāntarāsavas): if the sun and moon be in the same sign, ascertain their interval in minutes.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">10.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तन्नाडिकाहते भुक्ती रवीन्द्वोः षष्टिभाजिते ।<br>तत्फलान्वितयोर्भूयः कर्तव्या विवरासवः ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tannāḍikāhate bhuktī ravīndvoḥ ṣaṣṭibhājite |<br>tatphalānvitayor bhūyaḥ kartavyā vivarāsavaḥ ||</p></div><div class="bv-en" data-show="en"><p>Multiply the daily motions of the sun and moon by the result, in nāḍīs, and divide by sixty; add to the longitude of each the correction for its motion, thus found, and find anew their interval, in respirations;</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">10.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवं यावत्स्थिरीभूता रवीन्द्वोरन्तरासवः ।<br>तैः प्राणैरस्तमेतीन्दुः शुक्लेऽर्कास्तमयात्परम् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evaṃ yāvat sthirībhūtā ravīndvor antarāsavaḥ |<br>taiḥ prāṇair astametīnduḥ śukle 'rkāstamayāt param ||</p></div><div class="bv-en" data-show="en"><p>And so on, until the interval, in respirations, of the sun and moon is fixed: by so many respirations does the moon, in the light half-month (śukla), go to her setting after the sun.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">10.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भगणार्धं रवेर्दत्त्वा कार्यास्तद्विवरासवः ।<br>तैः प्राणैः कृष्णपक्षे तु शीतांशुरुदयं व्रजेत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhagaṇārdhaṃ raver dattvā kāryās tadvivarāsavaḥ |<br>taiḥ prāṇaiḥ kṛṣṇapakṣe tu śītāṃśur udayaṃ vrajet ||</p></div><div class="bv-en" data-show="en"><p>Add half a revolution to the sun’s longitude, and calculate the corresponding interval, in respirations: by so many respirations does the moon, in the dark half-month (kṛṣṇapakṣa), come to her rising after sunset.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">10.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्केन्द्वोः क्रान्तिविश्लेषो दिक्षाम्ये युतिरन्यथा ।<br>तज्ज्येन्दुरर्काद्यत्रासौ विज्ञेया दक्षिणोत्तरा ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arkendvoḥ krāntiviśleṣo dikṣāmye yutir anyathā |<br>tajjyendur arkād yatrāsau vijñeyā dakṣiṇottarā ||</p></div><div class="bv-en" data-show="en"><p>Of the declinations of the sun and moon, if their direction be the same, take the difference; in the contrary case, take the sum: the corresponding sine is to be regarded as south or north, according to the direction of the moon from the sun.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">10.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्याह्नेन्दुप्रभाकर्णसङ्गुणा यदि सोत्तरा ।<br>तदार्कघ्नाक्षजीवायां शोध्या योज्या च दक्षिणा ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyāhnenduprabhākarṇasaṅguṇā yadi sottarā |<br>tadārkaghnākṣajīvāyāṃ śodhyā yojyā ca dakṣiṇā ||</p></div><div class="bv-en" data-show="en"><p>Multiply this by the hypothenuse of the moon’s mid-day shadow, and, when it is north, subtract it from the sine of latitude (akṣa) multiplied by twelve; when it is south, add it to the same.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">10.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेषं लम्बज्यया भक्तं लब्धो बाहुः स्वदिङ्मुखः ।<br>कोटिः शङ्कुस्तयोर्वर्गयुतेर्मूलं श्रुतिर्भवेत् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ lambajyayā bhaktaṃ labdho bāhuḥ svadiṅmukhaḥ |<br>koṭiḥ śaṅkus tayor vargayuter mūlaṃ śrutir bhavet ||</p></div><div class="bv-en" data-show="en"><p>The result, divided by the sine of co-latitude (lamba), gives the base (bhuja), in its own direction; the gnomon is the perpendicular (koṭi); the square root of the sum of their squares is the hypothenuse.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">10.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सूर्योनशीतगोर्लिप्ताः शुक्लं नवशतोद्धृताः ।<br>चन्द्रबिम्बाङ्गुलाभ्यस्तं हृतं द्वादशभिः स्फुटम् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sūryonaśītagor liptāḥ śuklaṃ navaśatoddhṛtāḥ |<br>candrabimbāṅgulābhyastaṃ hṛtaṃ dvādaśabhiḥ sphuṭam ||</p></div><div class="bv-en" data-show="en"><p>The number of minutes in the longitude of the moon diminished by that of the sun gives, when divided by nine hundred, her illuminated part (śukla): this, multiplied by the number of digits (aṅgula) of the moon’s disk, and divided by twelve, gives the same corrected (sphuṭa).</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">10.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दत्त्वार्कसंज्ञितं बिन्दुं ततो बाहुं स्वदिङ्मुखम् ।<br>ततः पश्चान्मुखी कोटिं कर्णं कोट्यग्रमध्यगम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dattvārkasaṃjñitaṃ binduṃ tato bāhuṃ svadiṅmukham |<br>tataḥ paścān mukhī koṭiṃ karṇaṃ koṭyagramadhyagam ||</p></div><div class="bv-en" data-show="en"><p>Fix a point, calling it the sun: from that lay off the base, in its own proper direction; then the perpendicular, toward the west; and also the hypothenuse, passing through the extremity of the perpendicular and the central point.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">10.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोटिकर्णयुताद्बिन्दोर्बिम्बं तात्कालिकं लिखेत् ।<br>कर्णसूत्रेण दिक्षिद्धिं प्रथमं परिकल्पयेत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṭikarṇayutād bindor bimbaṃ tātkālikaṃ likhet |<br>karṇasūtreṇa dikṣiddhiṃ prathamaṃ parikalpayet ||</p></div><div class="bv-en" data-show="en"><p>From the point of intersection of the perpendicular and the hypothenuse describe the moon’s disk, according to its dimensions at the given time. Then, by means of the hypothenuse, first make a determination of directions;</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">10.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुक्लं कर्णेन तद्बिम्बयोगादन्तर्मुखं नयेत् ।<br>शुक्लाग्रयाम्योत्तरयोर्मध्ये मत्स्यौ प्रसाधयेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śuklaṃ karṇena tadbimbayogād antarmukhaṃ nayet |<br>śuklāgrayāmyottarayor madhye matsyau prasādhayet ||</p></div><div class="bv-en" data-show="en"><p>And lay off upon the hypothenuse, from the point of its intersection with the disk, in an inward direction, the measure of the illuminated part: between the limit of the illuminated part and the north and south points draw two fish-figures (matsya);</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">10.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तन्मद्ख्यसूत्रसंयोगाद्बिन्दुत्रिस्पृग्लिखेद्धनुः ।<br>प्राग्बिम्बं यादृगेव स्यात्तादृक्तत्र दिने शशी ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tanmadkhyasūtrasaṃyogād bindutrispṛg likhed dhanuḥ |<br>prāgbimbaṃ yādṛg eva syāt tādṛk tatra dine śaśī ||</p></div><div class="bv-en" data-show="en"><p>From the point of intersection of the lines passing through their midst describe an arc touching the three points: as the disk already drawn appears, such is the moon upon that day.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">10.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोट्या दिक्साधनात्तिर्यक्षूत्रान्ते शृङ्गमुन्नतम् ।<br>दर्शयेदुन्नतां कोटिं कृत्वा चन्द्रस्य साकृतिः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṭyā dik sādhanāt tiryakṣūtrānte śṛṅgam unnatam |<br>darśayed unnatāṃ koṭiṃ kṛtvā candrasya sākṛtiḥ ||</p></div><div class="bv-en" data-show="en"><p>After making a determination of directions by means of the perpendicular, point out the elevated (unnata) cusp at the extremity of the cross-line: having made the perpendicular (koṭi) to be erect (unnata), that is the appearance of the moon.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">10.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कृष्णे षड्भयुतं सूर्यं विशोध्येन्दोस्तथासितम् ।<br>दद्याद्वामं भुजं तत्र पश्चिमं मण्डलं विधोः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṛṣṇe ṣaḍbhayutaṃ sūryaṃ viśodhyendos tathāsitam |<br>dadyād vāmaṃ bhujaṃ tatra paścimaṃ maṇḍalaṃ vidhoḥ ||</p></div><div class="bv-en" data-show="en"><p>In the dark half-month subtract the longitude of the sun increased by six signs from that of the moon, and calculate, in the same manner as before, her dark part. In this case lay off the base in a reverse direction, and the circle of the moon on the west.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उदयास्तविधिः प्राग्वत्कर्तव्यः शीतगोरपि ।<br>भागैर्द्वादशभिः पश्चाद्दृश्यः प्राग्यात्यदृश्यताम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">udayāstavidhiḥ prāgvat kartavyaḥ śītagor api |<br>bhāgair dvādaśabhiḥ paścād dṛśyaḥ prāg yāty adṛśyatām ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="9.html">← 9</a><a class="next" rel="next" href="11.html">11 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The calculation of the heliacal rising (udaya) and setting (asta) of the moon, too, is to be made by the rules already given. At twelve degrees’ distance from the sun she becomes visible in the west, or invisible in the east.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रवीन्द्वोः षड्भयुतयोः प्राग्वल्लग्नान्तरासवः ।<br>एकराशौ रवीन्द्वोश्च कार्या विवरलिप्तिकाः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ravīndvoḥ ṣaḍbhayutayoḥ prāgval lagnāntarāsavaḥ |<br>ekarāśau ravīndvoś ca kāryā vivaraliptikāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Add six signs to the longitudes of the sun and moon respectively, and find, as in former processes, the ascensional equivalent, in respirations, of their interval (lagnāntarāsavas): if the sun and moon be in the same sign, ascertain their interval in minutes.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तन्नाडिकाहते भुक्ती रवीन्द्वोः षष्टिभाजिते ।<br>तत्फलान्वितयोर्भूयः कर्तव्या विवरासवः ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tannāḍikāhate bhuktī ravīndvoḥ ṣaṣṭibhājite |<br>tatphalānvitayor bhūyaḥ kartavyā vivarāsavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the daily motions of the sun and moon by the result, in nāḍīs, and divide by sixty; add to the longitude of each the correction for its motion, thus found, and find anew their interval, in respirations;</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवं यावत्स्थिरीभूता रवीन्द्वोरन्तरासवः ।<br>तैः प्राणैरस्तमेतीन्दुः शुक्लेऽर्कास्तमयात्परम् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evaṃ yāvat sthirībhūtā ravīndvor antarāsavaḥ |<br>taiḥ prāṇair astametīnduḥ śukle ’rkāstamayāt param ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And so on, until the interval, in respirations, of the sun and moon is fixed: by so many respirations does the moon, in the light half-month (śukla), go to her setting after the sun.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भगणार्धं रवेर्दत्त्वा कार्यास्तद्विवरासवः ।<br>तैः प्राणैः कृष्णपक्षे तु शीतांशुरुदयं व्रजेत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhagaṇārdhaṃ raver dattvā kāryās tadvivarāsavaḥ |<br>taiḥ prāṇaiḥ kṛṣṇapakṣe tu śītāṃśur udayaṃ vrajet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Add half a revolution to the sun’s longitude, and calculate the corresponding interval, in respirations: by so many respirations does the moon, in the dark half-month (kṛṣṇapakṣa), come to her rising after sunset.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्केन्द्वोः क्रान्तिविश्लेषो दिक्षाम्ये युतिरन्यथा ।<br>तज्ज्येन्दुरर्काद्यत्रासौ विज्ञेया दक्षिणोत्तरा ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arkendvoḥ krāntiviśleṣo dikṣāmye yutir anyathā |<br>tajjyendur arkād yatrāsau vijñeyā dakṣiṇottarā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the declinations of the sun and moon, if their direction be the same, take the difference; in the contrary case, take the sum: the corresponding sine is to be regarded as south or north, according to the direction of the moon from the sun.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्याह्नेन्दुप्रभाकर्णसङ्गुणा यदि सोत्तरा ।<br>तदार्कघ्नाक्षजीवायां शोध्या योज्या च दक्षिणा ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyāhnenduprabhākarṇasaṅguṇā yadi sottarā |<br>tadārkaghnākṣajīvāyāṃ śodhyā yojyā ca dakṣiṇā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply this by the hypothenuse of the moon’s mid-day shadow, and, when it is north, subtract it from the sine of latitude (akṣa) multiplied by twelve; when it is south, add it to the same.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेषं लम्बज्यया भक्तं लब्धो बाहुः स्वदिङ्मुखः ।<br>कोटिः शङ्कुस्तयोर्वर्गयुतेर्मूलं श्रुतिर्भवेत् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ lambajyayā bhaktaṃ labdho bāhuḥ svadiṅmukhaḥ |<br>koṭiḥ śaṅkus tayor vargayuter mūlaṃ śrutir bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The result, divided by the sine of co-latitude (lamba), gives the base (bhuja), in its own direction; the gnomon is the perpendicular (koṭi); the square root of the sum of their squares is the hypothenuse.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सूर्योनशीतगोर्लिप्ताः शुक्लं नवशतोद्धृताः ।<br>चन्द्रबिम्बाङ्गुलाभ्यस्तं हृतं द्वादशभिः स्फुटम् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sūryonaśītagor liptāḥ śuklaṃ navaśatoddhṛtāḥ |<br>candrabimbāṅgulābhyastaṃ hṛtaṃ dvādaśabhiḥ sphuṭam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The number of minutes in the longitude of the moon diminished by that of the sun gives, when divided by nine hundred, her illuminated part (śukla): this, multiplied by the number of digits (aṅgula) of the moon’s disk, and divided by twelve, gives the same corrected (sphuṭa).</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दत्त्वार्कसंज्ञितं बिन्दुं ततो बाहुं स्वदिङ्मुखम् ।<br>ततः पश्चान्मुखी कोटिं कर्णं कोट्यग्रमध्यगम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dattvārkasaṃjñitaṃ binduṃ tato bāhuṃ svadiṅmukham |<br>tataḥ paścān mukhī koṭiṃ karṇaṃ koṭyagramadhyagam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fix a point, calling it the sun: from that lay off the base, in its own proper direction; then the perpendicular, toward the west; and also the hypothenuse, passing through the extremity of the perpendicular and the central point.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोटिकर्णयुताद्बिन्दोर्बिम्बं तात्कालिकं लिखेत् ।<br>कर्णसूत्रेण दिक्षिद्धिं प्रथमं परिकल्पयेत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṭikarṇayutād bindor bimbaṃ tātkālikaṃ likhet |<br>karṇasūtreṇa dikṣiddhiṃ prathamaṃ parikalpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the point of intersection of the perpendicular and the hypothenuse describe the moon’s disk, according to its dimensions at the given time. Then, by means of the hypothenuse, first make a determination of directions;</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुक्लं कर्णेन तद्बिम्बयोगादन्तर्मुखं नयेत् ।<br>शुक्लाग्रयाम्योत्तरयोर्मध्ये मत्स्यौ प्रसाधयेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śuklaṃ karṇena tadbimbayogād antarmukhaṃ nayet |<br>śuklāgrayāmyottarayor madhye matsyau prasādhayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And lay off upon the hypothenuse, from the point of its intersection with the disk, in an inward direction, the measure of the illuminated part: between the limit of the illuminated part and the north and south points draw two fish-figures (matsya);</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तन्मध्यसूत्रसंयोगाद्बिन्दुत्रिस्पृग्लिखेद्धनुः ।<br>प्राग्बिम्बं यादृगेव स्यात्तादृक्तत्र दिने शशी ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tanmadhyasūtrasaṃyogād bindutrispṛg likhed dhanuḥ |<br>prāgbimbaṃ yādṛg eva syāt tādṛk tatra dine śaśī ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the point of intersection of the lines passing through their midst describe an arc touching the three points: as the disk already drawn appears, such is the moon upon that day.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोट्या दिक्साधनात्तिर्यक्सूत्रान्ते शृङ्गमुन्नतम् ।<br>दर्शयेदुन्नतां कोटिं कृत्वा चन्द्रस्य साकृतिः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṭyā dik sādhanāt tiryaksūtrānte śṛṅgam unnatam |<br>darśayed unnatāṃ koṭiṃ kṛtvā candrasya sākṛtiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After making a determination of directions by means of the perpendicular, point out the elevated (unnata) cusp at the extremity of the cross-line: having made the perpendicular (koṭi) to be erect (unnata), that is the appearance of the moon.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कृष्णे षड्भयुतं सूर्यं विशोध्येन्दोस्तथासितम् ।<br>दद्याद्वामं भुजं तत्र पश्चिमं मण्डलं विधोः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṛṣṇe ṣaḍbhayutaṃ sūryaṃ viśodhyendos tathāsitam |<br>dadyād vāmaṃ bhujaṃ tatra paścimaṃ maṇḍalaṃ vidhoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the dark half-month subtract the longitude of the sun increased by six signs from that of the moon, and calculate, in the same manner as before, her dark part. In this case lay off the base in a reverse direction, and the circle of the moon on the west.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="9.html"><span>Before</span> When planets and stars vanish near the sun</a>
+<a rel="next" href="11.html"><span>After</span> Ill-omened alignments of the sun and moon</a>
+</nav>
 </article>
 </main>
 </body>

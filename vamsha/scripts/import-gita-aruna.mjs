@@ -12,7 +12,11 @@
  *     13.n, the references to it in his text included, is 13.n+1 here;
  *   - "BhG-T." is left off the numbers of verses he refers to;
  *   - his 1.26–27 ends with a half-verse that is the start of 1.28 here, so it and his
- *     1.28–29 are one passage.
+ *     1.28–29 are one passage;
+ *   - he divides Sanskrit words with hyphens ("Dhṛta-rāṣṭra", "kṣetra-jña"): a name or a
+ *     single word is written whole, as everywhere here, and only karma-yoga and the like
+ *     keep theirs. "Draupatī", "Iśvara" and "the pairs the opposites" (5.3) are misprints, put right;
+ *   - his dashes ( – ) are set as everywhere here (—).
  * Sanskrit words he sets in italics are kept so, as <i>…</i>. */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,12 +35,16 @@ const decode = (s) => s.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n))
 const strip = (s) => decode(s.replace(/<[^>]+>/g, ""));
 const refs = (s) => s.replace(/BhG-T\./g, "").replace(/\b13\.(\d+)(–\d+)?/g, (m, a, b) => `13.${+a + 1}${b ? `–${+b.slice(1) + 1}` : ""}`);
 
+const APART = /^(?:non-)?(?:karma|jñāna|buddhi|aṣṭāṅga|rāga|ātma|nimitta|iṣṭa|viśva|mat|satya|mahā|Īśvara)-/;
+const whole = (t) => t.replace("the pairs the opposites", "the pairs of opposites").replace(/<i>\[/g, "[<i>").replace(/<i>([^<]*)<\/i>/g, (m, w) => `<i>${w.replace(/Draupatī/g, "Draupadī").replace(/Iśvara/g, "Īśvara").replace(/a-sat/g, "asat")
+    .replace(/[^\s(),]+/g, (x) => (APART.test(x) || x.startsWith("sat-") ? x : x.replace(/(?<=.)-(.)/g, (h, c) => c.toLowerCase())))}</i>`);
+
 /* A passage's paragraphs: a line of its own for "Arjuna said:", then the translation. */
 function paragraphs(h) {
     const kept = h.replace(/<span class="Sm Gray">BhG-T\.[\d.–]+<\/span>/g, "")
         .replace(/<br>|<\/?p>/g, "\n").replace(/<i class="MLg(?: Gray)?">/g, "[[").replace(/<\/i>/g, "]]");
-    return refs(strip(kept)).split("\n").map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean)
-        .map((p) => p.replace(/\[\[/g, "<i>").replace(/\]\]/g, "</i>"));
+    return refs(strip(kept)).split("\n").map((p) => p.replace(/\s+/g, " ").trim().replace(/ – ?(?!$)/g, "—").replace(/\(– /g, "(").replace(/ –$/, "—")).filter(Boolean)
+        .map((p) => whole(p.replace(/\[\[/g, "<i>").replace(/\]\]/g, "</i>")));
 }
 
 const passages = [];

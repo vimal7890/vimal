@@ -1,18 +1,18 @@
 {
-  "_about": "The works that people of the trees composed, told or heard, listed on their pages: en (name), href (its reader here, if there is one) and people ([{r: role, p: [ids]}], ids from people.json; ROLE in scripts/build.mjs says how each role reads).",
+  "_about": "The works that people of the trees composed, told or heard, listed on their pages: en (name), at (its folder, as in BOOKS in scripts/book.mjs, if it is on the bookcase) and people ([{r: role, p: [ids]}], ids from people.json; ROLE in scripts/people.mjs says how each role reads).",
   "works": [
-    {"id": "rigveda", "en": "Ṛgveda", "href": "rigveda/index.html", "people": [{"r": "Book 7 is the family book of", "p": ["vasishtha"]}, {"r": "Hymn 10.95 is a dialogue of", "p": ["pururavas"]}, {"r": "Received from Vyāsa by", "p": ["paila"]}]},
+    {"id": "rigveda", "en": "Ṛgveda", "at": "rigveda", "people": [{"r": "Book 7 is the family book of", "p": ["vasishtha"]}, {"r": "Hymn 10.95 is a dialogue of", "p": ["pururavas"]}, {"r": "Received from Vyāsa by", "p": ["paila"]}]},
     {"id": "yajurveda", "en": "Yajurveda", "people": [{"r": "Received from Vyāsa by", "p": ["vaishampayana"]}]},
     {"id": "samaveda", "en": "Sāmaveda", "people": [{"r": "Received from Vyāsa by", "p": ["jaimini"]}]},
-    {"id": "atharvaveda", "en": "Atharvaveda", "href": "texts/atharvaveda-paippalada/index.html", "people": [{"r": "Received from Vyāsa by", "p": ["sumantu"]}]},
-    {"id": "ramayana", "en": "Rāmāyaṇa", "href": "ramayana/index.html", "people": [{"r": "Composed by", "p": ["valmiki"]}, {"r": "First sung by", "p": ["kusha", "lava"]}, {"r": "The story of", "p": ["rama", "sita"]}]},
+    {"id": "atharvaveda", "en": "Atharvaveda", "people": [{"r": "Received from Vyāsa by", "p": ["sumantu"]}]},
+    {"id": "ramayana", "en": "Rāmāyaṇa", "at": "ramayana", "people": [{"r": "Composed by", "p": ["valmiki"]}, {"r": "First sung by", "p": ["kusha", "lava"]}, {"r": "The story of", "p": ["rama", "sita"]}]},
     {"id": "mahabharata", "en": "Mahābhārata", "people": [{"r": "Composed by", "p": ["vyasa"]}, {"r": "Recited by", "p": ["vaishampayana"]}, {"r": "to", "p": ["janamejaya"]}, {"r": "Retold by", "p": ["ugrashravas"]}]},
-    {"id": "gita", "en": "Bhagavad Gītā", "href": "gita/index.html", "people": [{"r": "Spoken by", "p": ["krishna"]}, {"r": "to", "p": ["arjuna"]}, {"r": "Relayed to", "p": ["dhritarashtra"]}]},
-    {"id": "harivamsha", "en": "Harivaṃśa", "href": "harivamsha/index.html", "people": [{"r": "The story of", "p": ["krishna"]}]},
-    {"id": "bhagavata", "en": "Bhāgavata Purāṇa", "href": "bhagavata/index.html", "people": [{"r": "Told by", "p": ["shuka"]}, {"r": "to", "p": ["parikshit"]}, {"r": "Retold by", "p": ["ugrashravas"]}]},
-    {"id": "vishnu-purana", "en": "Viṣṇu Purāṇa", "href": "texts/vishnu-purana/index.html", "people": [{"r": "Told by", "p": ["parashara"]}]},
-    {"id": "parashara-smriti", "en": "Parāśara Smṛti", "href": "texts/parashara-smriti/index.html", "people": [{"r": "Ascribed to", "p": ["parashara"]}]},
-    {"id": "mimamsa", "en": "Mīmāṃsā Sūtra", "href": "texts/mimamsa-sutra/index.html", "people": [{"r": "Ascribed to", "p": ["jaimini"]}]},
-    {"id": "vedanta", "en": "Brahma Sūtra", "href": "texts/brahma-sutra/index.html", "people": [{"r": "Bādarāyaṇa, by tradition", "p": ["vyasa"]}]}
+    {"id": "gita", "en": "Bhagavad Gītā", "at": "gita", "people": [{"r": "Spoken by", "p": ["krishna"]}, {"r": "to", "p": ["arjuna"]}, {"r": "Relayed to", "p": ["dhritarashtra"]}]},
+    {"id": "harivamsha", "en": "Harivaṃśa", "at": "harivamsha", "people": [{"r": "The story of", "p": ["krishna"]}]},
+    {"id": "bhagavata", "en": "Bhāgavata Purāṇa", "at": "bhagavata", "people": [{"r": "Told by", "p": ["shuka"]}, {"r": "to", "p": ["parikshit"]}, {"r": "Retold by", "p": ["ugrashravas"]}]},
+    {"id": "vishnu-purana", "en": "Viṣṇu Purāṇa", "at": "texts/vishnu-purana", "people": [{"r": "Told by", "p": ["parashara"]}]},
+    {"id": "parashara-smriti", "en": "Parāśara Smṛti", "at": "texts/parashara-smriti", "people": [{"r": "Ascribed to", "p": ["parashara"]}]},
+    {"id": "mimamsa", "en": "Mīmāṃsā Sūtra", "people": [{"r": "Ascribed to", "p": ["jaimini"]}]},
+    {"id": "vedanta", "en": "Brahma Sūtra", "at": "texts/brahma-sutra", "people": [{"r": "Bādarāyaṇa, by tradition", "p": ["vyasa"]}]}
   ]
 }

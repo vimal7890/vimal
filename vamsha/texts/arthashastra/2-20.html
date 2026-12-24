@@ -1,130 +1,593 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 2.20 · Indic Library</title>
+<title>Arthaśāstra 2.20: Measuring length and time · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 2, chapter 20: 66 sūtras in Sanskrit and transliteration, with an English translation. It begins: mānādhyakṣyo deśakālamānaṃ vidyāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 2, chapter 20: Measuring length and time. 66 sūtras in Sanskrit and transliteration, with an English translation. “The Superintendent of lineal measure shall possess the knowledge of measuring space and time.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/2-20">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 2.20 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 2, chapter 20: 66 sūtras in Sanskrit and transliteration, with an English translation. It begins: mānādhyakṣyo deśakālamānaṃ vidyāt.">
+<meta property="og:title" content="Arthaśāstra 2.20: Measuring length and time · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 2, chapter 20: Measuring length and time. 66 sūtras in Sanskrit and transliteration, with an English translation. “The Superintendent of lineal measure shall possess the knowledge of measuring space and time.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/2-20">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-19.html">
+<link rel="next" href="2-21.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">2.20</span> <span class="ref-sa" lang="sa">२.२०</span></h1>
-<p class="ch-sub">Book 2, chapter 20: 66 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="2.20">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् २, अध्यायः २०</p>
+<p class="over">Book 2, chapter 20</p>
+<h1>Measuring length and time</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.20.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मानाध्यक्ष्यो देशकालमानं विद्यात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mānādhyakṣyo deśakālamānaṃ vidyāt ||</p></div><div class="bv-en" data-show="en"><p>The Superintendent of lineal measure shall possess the knowledge of measuring space and time.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.20.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टौ परमाणवो रथचक्रविप्रुट् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭau paramāṇavo rathacakravipruṭ ||</p></div><div class="bv-en" data-show="en"><p>8 atoms (paramāṇavaḥ) are equal to 1 particle thrown off by the wheel of a chariot.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.20.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ता अष्टौ लिक्षा ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tā aṣṭau likṣā ||</p></div><div class="bv-en" data-show="en"><p>8 particles are equal to 1 likṣā.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.20.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ता अष्तौ यूका ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tā aṣtau yūkā ||</p></div><div class="bv-en" data-show="en"><p>8 likṣās are equal to the middle of a yūka (louse) or a yūka of medium size.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.20.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ता अष्टौ यवमध्यः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tā aṣṭau yavamadhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>8 yūkas are equal to 1 yava (barley) of middle size.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.20.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टौ यवमध्या अङ्गुलम् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭau yavamadhyā aṅgulam ||</p></div><div class="bv-en" data-show="en"><p>8 yavas are equal to 1 aṅgula (¾ of an English inch)</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.20.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यमस्य पुरुषस्य मध्यमाया अनुगुल्या मध्यप्रकर्षो वाङ्गुलम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyamasya puruṣasya madhyamāyā anugulyā madhyaprakarṣo vāṅgulam ||</p></div><div class="bv-en" data-show="en"><p>or the middlemost joint of the middle finger of a man of medium size may be taken to be equal to an aṅgula.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.20.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुरङ्गुलो धनुर्ग्रहः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturaṅgulo dhanurgrahaḥ ||</p></div><div class="bv-en" data-show="en"><p>4 aṅgulas are equal to 1 dhanurgraha.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.20.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टाङ्गुला धनुर्मुष्टिः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭāṅgulā dhanurmuṣṭiḥ ||</p></div><div class="bv-en" data-show="en"><p>8 aṅgulas are equal to 1 dhanurmuṣṭi.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.20.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वादशाङ्गुला वितस्तिः, छायापौरुषं च ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvādaśāṅgulā vitastiḥ, chāyāpauruṣaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>12 aṅgulas are equal to 1 vitasti, or 1 chāyāpauruṣa.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.20.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्दशाङ्गुलं शमः शलः परीरयः पदं च ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturdaśāṅgulaṃ śamaḥ śalaḥ parīrayaḥ padaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>14 aṅgulas are equal to 1 śama, śala, parīraya, or pada.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.20.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विवितस्तिररत्निः प्राजापत्यो हस्तः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvivitastir aratniḥ prājāpatyo hastaḥ ||</p></div><div class="bv-en" data-show="en"><p>2 vitastis are equal to 1 aratni or 1 prājāpatya hasta.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.20.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सधनुर्ग्रहः पौतवविवीतमानम् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa-dhanurgrahaḥ pautavavivītamānam ||</p></div><div class="bv-en" data-show="en"><p>2 vitastis plus 1 dhanurgraha are equal to 1 hasta used in measuring balances and cubic measures, and pasture lands.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.20.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सधनुर्मुष्टिः कुष्कुः कंसो वा ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa-dhanurmuṣṭiḥ kuṣkuḥ kaṃso vā ||</p></div><div class="bv-en" data-show="en"><p>2 vitastis plus 1 dhanurmuṣṭi = 1 kiṣku or 1 kaṃsa.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.20.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विचत्वारिंशदङ्गुलस्तक्ष्णः क्राकचनिककिष्कुः स्कन्धावारदुर्गराजपरिग्रहमानम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvicatvāriṃśadaṅgulas takṣṇaḥ krākacanikakiṣkuḥ skandhāvāradurgarājaparigrahamānam ||</p></div><div class="bv-en" data-show="en"><p>42 aṅgulas are equal to 1 kiṣku according to sawyers and blacksmiths and used in measuring the grounds for the encampment of the army, for forts and palaces.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.20.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुष्पञ्चाशदङ्गुलः कूप्यवनहस्तः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catuṣpañcāśadaṅgulaḥ kūpyavanahastaḥ ||</p></div><div class="bv-en" data-show="en"><p>54 aṅgulas are equal to 1 hasta used in measuring timber forests.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.20.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुरशीत्यङ्गुलो व्यामो रज्जुमानं खातपौरुषं च ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturaśītyaṅgulo vyāmo rajjumānaṃ khātapauruṣaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>84 aṅgulas are equal to 1 vyāma, used in measuring ropes and the depth of digging, in terms of a man’s height.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.20.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुररत्निर्दण्डो धनुर्नालिका पौरुषं च गार्हपत्यम् ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturaratnir daṇḍo dhanurnālikā pauruṣaṃ ca gārhapatyam ||</p></div><div class="bv-en" data-show="en"><p>4 aratnis are equal to 1 daṇḍa, 1 dhanus, 1 nālikā and 1 pauruṣa.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.20.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अष्टशताङ्गुलं धनुः पथिप्राकारमानं पौरुषं चाग्निचित्यानाम् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṣṭaśatāṅgulaṃ dhanuḥ pathiprākāramānaṃ pauruṣaṃ cāgnicityānām ||</p></div><div class="bv-en" data-show="en"><p>108 aṅgulas are equal to 1 gārhapatya dhanus (i.e., a measure used by carpenters called gṛhapati). This measure is used in measuring roads and fort-walls. The same (108 aṅgulas) are equal to 1 pauruṣa, a measure used in building sacrificial altars.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.20.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षट्कंसो दण्डो ब्रह्मदेयातिथ्यमानम् ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṭkaṃso daṇḍo brahmadeyātithyamānam ||</p></div><div class="bv-en" data-show="en"><p>6 kaṃsas or 192 aṅgulas are equal to 1 daṇḍa, used in measuring such lands as are gifted to Brahmans.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.20.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दशदण्डो रज्जुः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daśadaṇḍo rajjuḥ ||</p></div><div class="bv-en" data-show="en"><p>10 daṇḍas are equal to 1 rajju.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.20.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विरज्जुकः परिदेशः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvirajjukaḥ parideśaḥ ||</p></div><div class="bv-en" data-show="en"><p>2 rajjus are equal to 1 parideśa (square measure).</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.20.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिरज्जुकं निवर्तनमेकतः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">trirajjukaṃ nivartanam ekataḥ ||</p></div><div class="bv-en" data-show="en"><p>3 rajjus are equal to 1 nivartana (square measure).</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.20.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विदण्डाधिको बाहुः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvidaṇḍādhiko bāhuḥ ||</p></div><div class="bv-en" data-show="en"><p>The same (3 rajjus) plus 2 daṇḍas on one side only are equal to 1 bāhu (arm).</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.20.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विधनुःसहस्रं गोरुतम् ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvidhanuḥsahasraṃ gorutam ||</p></div><div class="bv-en" data-show="en"><p>1000 dhanus are equal to 1 goruta (sound of a cow).</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.20.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्गोरुतं योजनम् ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturgorutaṃ yojanam ||</p></div><div class="bv-en" data-show="en"><p>4 gorutas are equal to 1 yojana.</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.20.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इति देशमानम् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iti deśamānam ||</p></div><div class="bv-en" data-show="en"><p>Thus are the lineal and square measures dealt with.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.20.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कालमानमत ऊर्ध्वम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kālamānam ata ūrdhvam ||</p></div><div class="bv-en" data-show="en"><p>Then with regard to the measures of time:</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.20.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तुटो लवो निमेषः काष्ठा कल्ला नालिका मुहूर्तः पूर्वापरभागौ दिवसो रात्रिः पक्षो मास ऋतुरयनं संवत्सरो युगमिति कालाः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tuṭo lavo nimeṣaḥ kāṣṭhā kallā nālikā muhūrtaḥ pūrvāparabhāgau divaso rātriḥ pakṣo māsa ṛtur ayanaṃ saṃvatsaro yugam iti kālāḥ ||</p></div><div class="bv-en" data-show="en"><p>(The divisions of time are) a truṭi, lava, nimeṣa, kāṣṭhā, kalā, nālikā, muhūrta, forenoon, afternoon, day, night, pakṣa, month, ṛtu (season), ayana (solstice); saṃvatsara (year), and yuga.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.20.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वौ तुटौ लवः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvau tuṭau lavaḥ ||</p></div><div class="bv-en" data-show="en"><p>2 truṭis are equal to 1 lava.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.20.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वौ लवौ निमेषः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvau lavau nimeṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>2 lavas are equal to 1 nimeṣa.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.20.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चनिमेषाः काष्ठाः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcanimeṣāḥ kāṣṭhāḥ ||</p></div><div class="bv-en" data-show="en"><p>5 nimeṣas are equal to 1 kāṣṭhā.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.20.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिंशत्काष्ठाः कलाः ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṃśatkāṣṭhāḥ kalāḥ ||</p></div><div class="bv-en" data-show="en"><p>30 kāṣṭhās are equal to 1 kalā.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.20.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चत्वारिंशत्कलाः नालिका ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśatkalāḥ nālikā ||</p></div><div class="bv-en" data-show="en"><p>40 kalās are equal to 1 nālikā,</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.20.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुवर्णमाषकाश्चत्वारश्चतुरङ्गुलायामाः कुम्भच्छिद्रमाढकमम्भसो वा नालिका ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suvarṇamāṣakāś catvāraś caturaṅgulāyāmāḥ kumbhacchidram āḍhakam ambhaso vā nālikā ||</p></div><div class="bv-en" data-show="en"><p>or the time during which one āḍhaka of water passes out of a pot through an aperture of the same diameter as that of a wire of 4 aṅgulas in length and made of 4 māṣas of gold.</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">2.20.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विनालिको मुहूर्तः ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvināliko muhūrtaḥ ||</p></div><div class="bv-en" data-show="en"><p>2 nālikās are equal to 1 muhūrta.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">2.20.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चदशमुहूर्तो दिवसो रात्रिश्च चैत्रे चाश्वयुजे च मासि भवतः ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcadaśamuhūrto divaso rātriś ca caitre cāśvayuje ca māsi bhavataḥ ||</p></div><div class="bv-en" data-show="en"><p>15 muhūrtas are equal to 1 day or 1 night. Such a day and night happen in the months of Caitra and Āśvayuja.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">2.20.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ततः परं त्रिभिर्मुहूर्तैरन्यतरः षण्मासं वर्धते ह्रसते चेति ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ tribhir muhūrtair anyataraḥ ṣaṇmāsaṃ vardhate hrasate ceti ||</p></div><div class="bv-en" data-show="en"><p>Then after the period of six months it increases or diminishes by three muhūrtas.</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">2.20.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">छायायामष्टपौरुष्यामष्टादशभागश्छेदः, षट्पौरुष्यां चतुर्दशभागः, त्रिपौरुष्यामष्टभागः, द्विपौरुष्यां षड्भागः, पौरुष्यां चतुर्भागः, अष्टाङ्गुलायां त्रयो दशभागाः, चतुरङ्गुलायां त्रयो अष्टभागाः, अच्छायो मध्याह्न इति ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">chāyāyām aṣṭapauruṣyām aṣṭādaśabhāgaś chedaḥ, ṣaṭpauruṣyāṃ caturdaśabhāgaḥ, tripauruṣyām aṣṭabhāgaḥ, dvipauruṣyāṃ ṣaḍbhāgaḥ, pauruṣyāṃ caturbhāgaḥ, aṣṭāṅgulāyāṃ trayo daśabhāgāḥ, caturaṅgulāyāṃ trayo aṣṭabhāgāḥ, acchāyo madhyāhna iti ||</p></div><div class="bv-en" data-show="en"><p>When the length of shadow is eight pauruṣas (96 aṅgulas), it is 1/18th part of the day. When it is 6 pauruṣas (72 aṅgulas), it is 1/14th part of the day; when 4 pauruṣas, 1/8th part; when 2 pauruṣas, 1/6th part; when 1 pauruṣa, 1/4th part; when it is 8 aṅgulas, 3/10th part (trayodaśabhāgaḥ); when 4 aṅgulas, 3/8th part; and when no shadow is cast, it is to be considered midday.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">2.20.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परावृत्ते दिवसे शेषमेवं विद्यात् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parāvṛtte divase śeṣam evaṃ vidyāt ||</p></div><div class="bv-en" data-show="en"><p>Likewise when the day declines, the same process in reverse order shall be observed.</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">2.20.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आषाढे मासि नष्टच्छायो मध्याह्नो भवति ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āṣāḍhe māsi naṣṭacchāyo madhyāhno bhavati ||</p></div><div class="bv-en" data-show="en"><p>It is in the month of Āṣāḍha that no shadow is cast in midday.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">2.20.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अतः परं श्रावणादीनां षण्मासानां द्व्यङ्गुलोत्तरा माघादीनां द्व्यङ्गुलावरा छाया इति ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ śrāvaṇādīnāṃ ṣaṇmāsānāṃ dvyaṅgulottarā māghādīnāṃ dvyaṅgulāvarā chāyā iti ||</p></div><div class="bv-en" data-show="en"><p>After Āṣāḍha, during the six months from Śrāvaṇa upwards, the length of shadow successively increases by two aṅgulas and during the next six months from Māgha upwards, it successively decreases by two aṅgulas.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">2.20.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चदशाहोरात्राः पक्षः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcadaśāhorātrāḥ pakṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Fifteen days and nights together make up one pakṣa.</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">2.20.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोमाप्यायनः शुक्लः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">somāpyāyanaḥ śuklaḥ ||</p></div><div class="bv-en" data-show="en"><p>That pakṣa during which the moon waxes is white (śukla)</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">2.20.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सोमावच्छेदनो बहुलः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">somāvacchedano bahulaḥ ||</p></div><div class="bv-en" data-show="en"><p>and that pakṣa during which the moon wanes is bahula.</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">2.20.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विपक्षो मासः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvipakṣo māsaḥ ||</p></div><div class="bv-en" data-show="en"><p>Two pakṣas make one month (māsa).</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">2.20.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिंशदहोरात्रः कर्ममासः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṃśadahorātraḥ karmamāsaḥ ||</p></div><div class="bv-en" data-show="en"><p>Thirty days and nights together make one work-a-month (prakarmamāsaḥ).</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">2.20.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सअर्धः सौरः ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sa-ardhaḥ sauraḥ ||</p></div><div class="bv-en" data-show="en"><p>The same (30 days and nights) with an additional half a day makes one solar month (saura).</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">2.20.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्धन्यूनश्चान्द्रमासः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ardhanyūnaś cāndramāsaḥ ||</p></div><div class="bv-en" data-show="en"><p>The same (30) less by half a day makes one lunar month (cāndramāsa).</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">2.20.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सप्तविंशतिर्नाक्षत्रमासः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saptaviṃśatir nākṣatramāsaḥ ||</p></div><div class="bv-en" data-show="en"><p>Twenty-seven (days and nights) make a sidereal month (nākṣatramāsa).</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">2.20.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वात्रिंशद्बलमासः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvātriṃśad balamāsaḥ ||</p></div><div class="bv-en" data-show="en"><p>Once in thirty-two months there comes one malamāsa profane month, i.e., an extra month added to lunar year to harmonise it with the solar.</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">2.20.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चत्रिंशदश्ववाहायाः ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcatriṃśad aśvavāhāyāḥ ||</p></div><div class="bv-en" data-show="en"><p>Once in thirty-five months there comes a malamāsa for Aśvavāhas.</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">2.20.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चत्वारिंशद्धस्तिवाहायाः ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśaddhastivāhāyāḥ ||</p></div><div class="bv-en" data-show="en"><p>Once in forty months there comes a malamāsa for hastivāhas.</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">2.20.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वौ मासावृतुः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvau māsāv ṛtuḥ ||</p></div><div class="bv-en" data-show="en"><p>Two months make one ṛtu (season).</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">2.20.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रावणः प्रौष्ठपदश्च वर्षाः ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrāvaṇaḥ prauṣṭhapadaś ca varṣāḥ ||</p></div><div class="bv-en" data-show="en"><p>Śrāvaṇa and prauṣṭhapada make the rainy season (varṣā).</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">2.20.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आश्वयुजः कार्त्तिकश्च शरत् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āśvayujaḥ kārttikaś ca śarat ||</p></div><div class="bv-en" data-show="en"><p>Āśvayuja and Kārttika make the autumn (śarad).</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">2.20.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मार्गशीर्षः पौषश्च हेमन्तः ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mārgaśīrṣaḥ pauṣaś ca hemantaḥ ||</p></div><div class="bv-en" data-show="en"><p>Mārgaśīrṣa and Pauṣa make the winter (hemanta).</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">2.20.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">माघः फाल्गुनश्च शिशिरः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">māghaḥ phālgunaś ca śiśiraḥ ||</p></div><div class="bv-en" data-show="en"><p>Māgha and Phālguna make the dewy season (śiśira).</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">2.20.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चैत्रो वैशाखश्च वसन्तः ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caitro vaiśākhaś ca vasantaḥ ||</p></div><div class="bv-en" data-show="en"><p>Caitra and Vaiśākha make the spring (vasanta).</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">2.20.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्येष्ठामूलीय आषाढश्च ग्रीष्मः ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jyeṣṭhāmūlīya āṣāḍhaś ca grīṣmaḥ ||</p></div><div class="bv-en" data-show="en"><p>Jyeṣṭhāmūlīya and Āṣāḍha make the summer (grīṣma).</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">2.20.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिशिराद्युत्तरायणम् ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śiśirādy uttarāyaṇam ||</p></div><div class="bv-en" data-show="en"><p>Seasons from śiśira and upwards are the summer-solstice (uttarāyaṇa),</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">2.20.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वर्षादि दक्षिणायनम् ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">varṣādi dakṣiṇāyanam ||</p></div><div class="bv-en" data-show="en"><p>and (those) from varṣā and upwards are the winter solstice (dakṣiṇāyana).</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">2.20.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्व्ययनः संवत्सरः ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvyayanaḥ saṃvatsaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Two solstices (ayanas) make one year (saṃvatsara).</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">2.20.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चसंवत्सरो युगम् ।<br>इति ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcasaṃvatsaro yugam |<br>iti ||</p></div><div class="bv-en" data-show="en"><p>Five years make one yuga.</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">2.20.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिवसस्य हरत्यर्कः षष्टिभागमृतौ ततः ।<br>करोत्येकमहश्छेदं तथैवैकं च चन्द्रमाः ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">divasasya haraty arkaḥ ṣaṣṭibhāgam ṛtau tataḥ |<br>karoty ekam ahaśchedaṃ tathaivaikaṃ ca candramāḥ ||</p></div><div class="bv-en" data-show="en"><p>The sun carries off (harati) 1/60th of a whole day every day and thus makes one complete day in every two months (ṛtau). Likewise the moon (falls behind by 1/60th of a whole day every day and falls behind one day in every two months).</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">2.20.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एवमर्धतृतीयानामब्दानामधिमासकम् ।<br>ग्रीष्मे जनयतः पूर्वं पञ्चाब्दान्ते च पश्चिमम् ।<br>ए ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">evam ardhatṛtīyānām abdānām adhimāsakam |<br>grīṣme janayataḥ pūrvaṃ pañcābdānte ca paścimam |<br>e ||</p></div><div class="bv-en" data-show="en"><p>Thus in the middle of every third year, they (the sun and the moon) make one adhimāsa, additional month, first in the summer season and second at the end of five years.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मानाध्यक्ष्यो देशकालमानं विद्यात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mānādhyakṣyo deśakālamānaṃ vidyāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-19.html">← 2.19</a><a class="next" rel="next" href="2-21.html">2.21 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The Superintendent of lineal measure shall possess the knowledge of measuring space and time.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टौ परमाणवो रथचक्रविप्रुट् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭau paramāṇavo rathacakravipruṭ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 atoms (paramāṇavaḥ) are equal to 1 particle thrown off by the wheel of a chariot.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ता अष्टौ लिक्षा ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tā aṣṭau likṣā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 particles are equal to 1 likṣā.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ता अष्टौ यूका ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tā aṣṭau yūkā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 likṣās are equal to the middle of a yūka (louse) or a yūka of medium size.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ता अष्टौ यवमध्यः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tā aṣṭau yavamadhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 yūkas are equal to 1 yava (barley) of middle size.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टौ यवमध्या अङ्गुलम् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭau yavamadhyā aṅgulam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 yavas are equal to 1 aṅgula (¾ of an English inch)</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यमस्य पुरुषस्य मध्यमाया अनुगुल्या मध्यप्रकर्षो वाङ्गुलम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyamasya puruṣasya madhyamāyā anugulyā madhyaprakarṣo vāṅgulam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or the middlemost joint of the middle finger of a man of medium size may be taken to be equal to an aṅgula.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुरङ्गुलो धनुर्ग्रहः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturaṅgulo dhanurgrahaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>4 aṅgulas are equal to 1 dhanurgraha.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टाङ्गुला धनुर्मुष्टिः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭāṅgulā dhanurmuṣṭiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>8 aṅgulas are equal to 1 dhanurmuṣṭi.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वादशाङ्गुला वितस्तिः, छायापौरुषं च ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvādaśāṅgulā vitastiḥ, chāyāpauruṣaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>12 aṅgulas are equal to 1 vitasti, or 1 chāyāpauruṣa.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्दशाङ्गुलं शमः शलः परीरयः पदं च ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturdaśāṅgulaṃ śamaḥ śalaḥ parīrayaḥ padaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>14 aṅgulas are equal to 1 śama, śala, parīraya, or pada.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विवितस्तिररत्निः प्राजापत्यो हस्तः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvivitastir aratniḥ prājāpatyo hastaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 vitastis are equal to 1 aratni or 1 prājāpatya hasta.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सधनुर्ग्रहः पौतवविवीतमानम् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa-dhanurgrahaḥ pautavavivītamānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 vitastis plus 1 dhanurgraha are equal to 1 hasta used in measuring balances and cubic measures, and pasture lands.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सधनुर्मुष्टिः कुष्कुः कंसो वा ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa-dhanurmuṣṭiḥ kuṣkuḥ kaṃso vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 vitastis plus 1 dhanurmuṣṭi = 1 kiṣku or 1 kaṃsa.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विचत्वारिंशदङ्गुलस्तक्ष्णः क्राकचनिककिष्कुः स्कन्धावारदुर्गराजपरिग्रहमानम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvicatvāriṃśadaṅgulas takṣṇaḥ krākacanikakiṣkuḥ skandhāvāradurgarājaparigrahamānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>42 aṅgulas are equal to 1 kiṣku according to sawyers and blacksmiths and used in measuring the grounds for the encampment of the army, for forts and palaces.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुष्पञ्चाशदङ्गुलः कूप्यवनहस्तः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catuṣpañcāśadaṅgulaḥ kūpyavanahastaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>54 aṅgulas are equal to 1 hasta used in measuring timber forests.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुरशीत्यङ्गुलो व्यामो रज्जुमानं खातपौरुषं च ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturaśītyaṅgulo vyāmo rajjumānaṃ khātapauruṣaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>84 aṅgulas are equal to 1 vyāma, used in measuring ropes and the depth of digging, in terms of a man’s height.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुररत्निर्दण्डो धनुर्नालिका पौरुषं च गार्हपत्यम् ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturaratnir daṇḍo dhanurnālikā pauruṣaṃ ca gārhapatyam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>4 aratnis are equal to 1 daṇḍa, 1 dhanus, 1 nālikā and 1 pauruṣa.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अष्टशताङ्गुलं धनुः पथिप्राकारमानं पौरुषं चाग्निचित्यानाम् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṣṭaśatāṅgulaṃ dhanuḥ pathiprākāramānaṃ pauruṣaṃ cāgnicityānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>108 aṅgulas are equal to 1 gārhapatya dhanus (i.e., a measure used by carpenters called gṛhapati). This measure is used in measuring roads and fort-walls. The same (108 aṅgulas) are equal to 1 pauruṣa, a measure used in building sacrificial altars.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षट्कंसो दण्डो ब्रह्मदेयातिथ्यमानम् ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṭkaṃso daṇḍo brahmadeyātithyamānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>6 kaṃsas or 192 aṅgulas are equal to 1 daṇḍa, used in measuring such lands as are gifted to Brahmans.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दशदण्डो रज्जुः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daśadaṇḍo rajjuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>10 daṇḍas are equal to 1 rajju.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विरज्जुकः परिदेशः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvirajjukaḥ parideśaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 rajjus are equal to 1 parideśa (square measure).</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिरज्जुकं निवर्तनमेकतः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">trirajjukaṃ nivartanam ekataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>3 rajjus are equal to 1 nivartana (square measure).</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विदण्डाधिको बाहुः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvidaṇḍādhiko bāhuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same (3 rajjus) plus 2 daṇḍas on one side only are equal to 1 bāhu (arm).</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विधनुःसहस्रं गोरुतम् ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvidhanuḥsahasraṃ gorutam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>1000 dhanus are equal to 1 goruta (sound of a cow).</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्गोरुतं योजनम् ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturgorutaṃ yojanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>4 gorutas are equal to 1 yojana.</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इति देशमानम् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iti deśamānam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus are the lineal and square measures dealt with.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कालमानमत ऊर्ध्वम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kālamānam ata ūrdhvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then with regard to the measures of time:</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तुटो लवो निमेषः काष्ठा कल्ला नालिका मुहूर्तः पूर्वापरभागौ दिवसो रात्रिः पक्षो मास ऋतुरयनं संवत्सरो युगमिति कालाः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tuṭo lavo nimeṣaḥ kāṣṭhā kallā nālikā muhūrtaḥ pūrvāparabhāgau divaso rātriḥ pakṣo māsa ṛtur ayanaṃ saṃvatsaro yugam iti kālāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The divisions of time are) a truṭi, lava, nimeṣa, kāṣṭhā, kalā, nālikā, muhūrta, forenoon, afternoon, day, night, pakṣa, month, ṛtu (season), ayana (solstice); saṃvatsara (year), and yuga.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वौ तुटौ लवः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvau tuṭau lavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 truṭis are equal to 1 lava.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वौ लवौ निमेषः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvau lavau nimeṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 lavas are equal to 1 nimeṣa.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चनिमेषाः काष्ठाः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcanimeṣāḥ kāṣṭhāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>5 nimeṣas are equal to 1 kāṣṭhā.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिंशत्काष्ठाः कलाः ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṃśatkāṣṭhāḥ kalāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>30 kāṣṭhās are equal to 1 kalā.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चत्वारिंशत्कलाः नालिका ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśatkalāḥ nālikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>40 kalās are equal to 1 nālikā,</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुवर्णमाषकाश्चत्वारश्चतुरङ्गुलायामाः कुम्भच्छिद्रमाढकमम्भसो वा नालिका ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suvarṇamāṣakāś catvāraś caturaṅgulāyāmāḥ kumbhacchidram āḍhakam ambhaso vā nālikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>or the time during which one āḍhaka of water passes out of a pot through an aperture of the same diameter as that of a wire of 4 aṅgulas in length and made of 4 māṣas of gold.</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विनालिको मुहूर्तः ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvināliko muhūrtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>2 nālikās are equal to 1 muhūrta.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चदशमुहूर्तो दिवसो रात्रिश्च चैत्रे चाश्वयुजे च मासि भवतः ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcadaśamuhūrto divaso rātriś ca caitre cāśvayuje ca māsi bhavataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>15 muhūrtas are equal to 1 day or 1 night. Such a day and night happen in the months of Caitra and Āśvayuja.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ततः परं त्रिभिर्मुहूर्तैरन्यतरः षण्मासं वर्धते ह्रसते चेति ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tataḥ paraṃ tribhir muhūrtair anyataraḥ ṣaṇmāsaṃ vardhate hrasate ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then after the period of six months it increases or diminishes by three muhūrtas.</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">छायायामष्टपौरुष्यामष्टादशभागश्छेदः, षट्पौरुष्यां चतुर्दशभागः, त्रिपौरुष्यामष्टभागः, द्विपौरुष्यां षड्भागः, पौरुष्यां चतुर्भागः, अष्टाङ्गुलायां त्रयो दशभागाः, चतुरङ्गुलायां त्रयो अष्टभागाः, अच्छायो मध्याह्न इति ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">chāyāyām aṣṭapauruṣyām aṣṭādaśabhāgaś chedaḥ, ṣaṭpauruṣyāṃ caturdaśabhāgaḥ, tripauruṣyām aṣṭabhāgaḥ, dvipauruṣyāṃ ṣaḍbhāgaḥ, pauruṣyāṃ caturbhāgaḥ, aṣṭāṅgulāyāṃ trayo daśabhāgāḥ, caturaṅgulāyāṃ trayo aṣṭabhāgāḥ, acchāyo madhyāhna iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the length of shadow is eight pauruṣas (96 aṅgulas), it is 1/18th part of the day. When it is 6 pauruṣas (72 aṅgulas), it is 1/14th part of the day; when 4 pauruṣas, 1/8th part; when 2 pauruṣas, 1/6th part; when 1 pauruṣa, 1/4th part; when it is 8 aṅgulas, 3/10th part (trayodaśabhāgaḥ); when 4 aṅgulas, 3/8th part; and when no shadow is cast, it is to be considered midday.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परावृत्ते दिवसे शेषमेवं विद्यात् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parāvṛtte divase śeṣam evaṃ vidyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Likewise when the day declines, the same process in reverse order shall be observed.</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आषाढे मासि नष्टच्छायो मध्याह्नो भवति ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āṣāḍhe māsi naṣṭacchāyo madhyāhno bhavati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is in the month of Āṣāḍha that no shadow is cast in midday.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अतः परं श्रावणादीनां षण्मासानां द्व्यङ्गुलोत्तरा माघादीनां द्व्यङ्गुलावरा छाया इति ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ataḥ paraṃ śrāvaṇādīnāṃ ṣaṇmāsānāṃ dvyaṅgulottarā māghādīnāṃ dvyaṅgulāvarā chāyā iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After Āṣāḍha, during the six months from Śrāvaṇa upwards, the length of shadow successively increases by two aṅgulas and during the next six months from Māgha upwards, it successively decreases by two aṅgulas.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चदशाहोरात्राः पक्षः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcadaśāhorātrāḥ pakṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Fifteen days and nights together make up one pakṣa.</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोमाप्यायनः शुक्लः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">somāpyāyanaḥ śuklaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That pakṣa during which the moon waxes is white (śukla)</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सोमावच्छेदनो बहुलः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">somāvacchedano bahulaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and that pakṣa during which the moon wanes is bahula.</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विपक्षो मासः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvipakṣo māsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Two pakṣas make one month (māsa).</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिंशदहोरात्रः कर्ममासः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṃśadahorātraḥ karmamāsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thirty days and nights together make one work-a-month (prakarmamāsaḥ).</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सअर्धः सौरः ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sa-ardhaḥ sauraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same (30 days and nights) with an additional half a day makes one solar month (saura).</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्धन्यूनश्चान्द्रमासः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ardhanyūnaś cāndramāsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same (30) less by half a day makes one lunar month (cāndramāsa).</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सप्तविंशतिर्नाक्षत्रमासः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saptaviṃśatir nākṣatramāsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Twenty-seven (days and nights) make a sidereal month (nākṣatramāsa).</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वात्रिंशद्बलमासः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvātriṃśad balamāsaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Once in thirty-two months there comes one malamāsa profane month, i.e., an extra month added to lunar year to harmonise it with the solar.</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चत्रिंशदश्ववाहायाः ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcatriṃśad aśvavāhāyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Once in thirty-five months there comes a malamāsa for Aśvavāhas.</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चत्वारिंशद्धस्तिवाहायाः ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catvāriṃśaddhastivāhāyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Once in forty months there comes a malamāsa for hastivāhas.</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वौ मासावृतुः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvau māsāv ṛtuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Two months make one ṛtu (season).</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रावणः प्रौष्ठपदश्च वर्षाः ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrāvaṇaḥ prauṣṭhapadaś ca varṣāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Śrāvaṇa and prauṣṭhapada make the rainy season (varṣā).</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आश्वयुजः कार्त्तिकश्च शरत् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āśvayujaḥ kārttikaś ca śarat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Āśvayuja and Kārttika make the autumn (śarad).</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मार्गशीर्षः पौषश्च हेमन्तः ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mārgaśīrṣaḥ pauṣaś ca hemantaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Mārgaśīrṣa and Pauṣa make the winter (hemanta).</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">माघः फाल्गुनश्च शिशिरः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">māghaḥ phālgunaś ca śiśiraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Māgha and Phālguna make the dewy season (śiśira).</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चैत्रो वैशाखश्च वसन्तः ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caitro vaiśākhaś ca vasantaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Caitra and Vaiśākha make the spring (vasanta).</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्येष्ठामूलीय आषाढश्च ग्रीष्मः ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jyeṣṭhāmūlīya āṣāḍhaś ca grīṣmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Jyeṣṭhāmūlīya and Āṣāḍha make the summer (grīṣma).</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिशिराद्युत्तरायणम् ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śiśirādy uttarāyaṇam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Seasons from śiśira and upwards are the summer-solstice (uttarāyaṇa),</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वर्षादि दक्षिणायनम् ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">varṣādi dakṣiṇāyanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and (those) from varṣā and upwards are the winter solstice (dakṣiṇāyana).</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्व्ययनः संवत्सरः ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvyayanaḥ saṃvatsaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Two solstices (ayanas) make one year (saṃvatsara).</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चसंवत्सरो युगम् ।<br>इति ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcasaṃvatsaro yugam |<br>iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Five years make one yuga.</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिवसस्य हरत्यर्कः षष्टिभागमृतौ ततः ।<br>करोत्येकमहश्छेदं तथैवैकं च चन्द्रमाः ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">divasasya haraty arkaḥ ṣaṣṭibhāgam ṛtau tataḥ |<br>karoty ekam ahaśchedaṃ tathaivaikaṃ ca candramāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sun carries off (harati) 1/60th of a whole day every day and thus makes one complete day in every two months (ṛtau). Likewise the moon (falls behind by 1/60th of a whole day every day and falls behind one day in every two months).</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एवमर्धतृतीयानामब्दानामधिमासकम् ।<br>ग्रीष्मे जनयतः पूर्वं पञ्चाब्दान्ते च पश्चिमम् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">evam ardhatṛtīyānām abdānām adhimāsakam |<br>grīṣme janayataḥ pūrvaṃ pañcābdānte ca paścimam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Thus in the middle of every third year, they (the sun and the moon) make one adhimāsa, additional month, first in the summer season and second at the end of five years.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-19.html"><span>Before</span> Weights, balances and measures</a>
+<a rel="next" href="2-21.html"><span>After</span> Collecting tolls at the city gate</a>
+</nav>
 </article>
 </main>
 </body>

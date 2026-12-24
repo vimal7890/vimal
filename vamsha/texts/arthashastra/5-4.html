@@ -1,81 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 5.4 · Indic Library</title>
+<title>Arthaśāstra 5.4: How a courtier should behave before the king · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 5, chapter 4: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: lokayātrāvid rājānam ātmadravyaprakṛtisaṃpannaṃ priyahitadvāreṇāśrayeta.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 5, chapter 4: How a courtier should behave before the king. 17 sūtras in Sanskrit and transliteration, with an English translation. “Whoever possesses enough experience of the world and its affairs may, through the influence of an interested…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/5-4">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 5.4 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 5, chapter 4: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: lokayātrāvid rājānam ātmadravyaprakṛtisaṃpannaṃ priyahitadvāreṇāśrayeta.">
+<meta property="og:title" content="Arthaśāstra 5.4: How a courtier should behave before the king · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 5, chapter 4: How a courtier should behave before the king. 17 sūtras in Sanskrit and transliteration, with an English translation. “Whoever possesses enough experience of the world and its affairs may, through the influence of an interested…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/5-4">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="5-3.html">
+<link rel="next" href="5-5.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">5.4</span> <span class="ref-sa" lang="sa">५.४</span></h1>
-<p class="ch-sub">Book 5, chapter 4: 17 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="5.4">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् ५, अध्यायः ४</p>
+<p class="over">Book 5, chapter 4</p>
+<h1>How a courtier should behave before the king</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">5.4.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोकयात्राविद्राजानमात्मद्रव्यप्रकृतिसंपन्नं प्रियहितद्वारेणाश्रयेत ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lokayātrāvid rājānam ātmadravyaprakṛtisaṃpannaṃ priyahitadvāreṇāśrayeta ||</p></div><div class="bv-en" data-show="en"><p>Whoever possesses enough experience of the world and its affairs may, through the influence of an interested friend, seek the favour of a king who is endowed with amiable qualities and is possessed of all the elements of sovereignty.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">5.4.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यं वा मन्येत &quot;यथाहमाश्रयेप्सुरेवमसौ विनयेप्सुराभिगामिकगुणयुक्तः&quot; इति, द्रव्यप्रकृतिहीनमप्येनमाश्रयेत, न त्वेवानात्मसंपन्नम् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yaṃ vā manyeta &quot;yathāham āśrayepsur evam asau vinayepsur ābhigāmikaguṇayuktaḥ&quot; iti, dravyaprakṛtihīnam apy enam āśrayeta, na tv evānātmasaṃpannam ||</p></div><div class="bv-en" data-show="en"><p>He may court the favour of any king provided he thinks:—Just as I am in need of a patron, so is this king possessed of a taste for good advice and is of amiable character. He may even court the favour of such a king as is poor and destitute of the elements of sovereignty, but never, of such a one as is of a depraved character:</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">5.4.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनात्मवा हि नीतिशास्त्रद्वेषादनर्थ्यसंयोगाद्वा प्राप्यापि महदैश्वर्यं न भवति ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anātmavā hi nītiśāstradveṣād anarthyasaṃyogād vā prāpyāpi mahad aiśvaryaṃ na bhavati ||</p></div><div class="bv-en" data-show="en"><p>whoever, as a king, is destitute of good temper and amiable character cannot, by reason of his habitual hatred of the science of polity and an inborn proclivity to evil ways, maintain his sovereignty, though he is possessed of immense sovereign power.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">5.4.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मवति लब्धावकाशः शास्त्रानुयोगं दद्यात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātmavati labdhāvakāśaḥ śāstrānuyogaṃ dadyāt ||</p></div><div class="bv-en" data-show="en"><p>Having obtained admittance to an amiable king, he shall give the king instructions in sciences.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">5.4.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविसंवादाद्द्हि स्थानस्थैर्यमवाप्नोति ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avisaṃvādādd hi sthānasthairyam avāpnoti ||</p></div><div class="bv-en" data-show="en"><p>Absence of contradiction from the king will render his position secure.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">5.4.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मतिकर्मसु पृष्ठस्तदात्वे चायत्यां च धर्मार्थसंयुक्तं समर्थं प्रवीणवदपरिषद्भीरुः कथयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">matikarmasu pṛṣṭhas tadātve cāyatyāṃ ca dharmārthasaṃyuktaṃ samarthaṃ pravīṇavad apariṣadbhīruḥ kathayet ||</p></div><div class="bv-en" data-show="en"><p>When his opinion is sought about present or future schemes needing much thought and consideration, he may boldly and sensibly, and with no fear of contradiction from the assembly of ministers, pronounce his opinion so as to be in harmony with the principles of righteousness and economy.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">5.4.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ईप्सितः पणेत &quot;धर्मार्थानुयोगमविशिष्टेषु बलवत्संयुक्तेषु दण्डधारणं मत्संयोगे तदात्वे च दण्डधारणमिति न कुर्याः, पक्षं वृत्तिं गुह्यं च मे नोपहन्याः, संज्ञया च त्वां कामक्रोधदण्डनेषु वारयेयम्&quot; इति ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">īpsitaḥ paṇeta &quot;dharmārthānuyogam aviśiṣṭeṣu balavatsaṃyukteṣu daṇḍadhāraṇaṃ matsaṃyoge tadātve ca daṇḍadhāraṇam iti na kuryāḥ, pakṣaṃ vṛttiṃ guhyaṃ ca me nopahanyāḥ, saṃjñayā ca tvāṃ kāmakrodhadaṇḍaneṣu vārayeyam&quot; iti ||</p></div><div class="bv-en" data-show="en"><p>When required, he may answer questions on points of righteousness and economy (and tell the king): “Following the rule that there should be no delay in putting down by force even a strong confederacy of wicked people, you should apply force against the wicked, if they have a strong support; do not despise my advice, character and secrets; and by means of gestures, I shall prevent you from inflicting punishments on any one, when you are going to do so either willfully or under provocation.”</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">5.4.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदिष्टः प्रदिष्टायां भूमावनुज्ञातः प्रविशेत्, उपविशेच्च पार्श्वतः संनिकृष्टविप्रकृष्टः परासनम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ādiṣṭaḥ pradiṣṭāyāṃ bhūmāv anujñātaḥ praviśet, upaviśec ca pārśvataḥ saṃnikṛṣṭaviprakṛṣṭaḥ parāsanam ||</p></div><div class="bv-en" data-show="en"><p>With such agreements with the king, he (a courtier) may enter on the duty assigned to him. He shall sit by the side of, and close to, the king and far from the seat of another courtier.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">5.4.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विगृह्य कथनमसभ्यमप्रत्यक्षमश्रद्धेयमनृतं च वाक्यमुच्चैरनर्मणि हासं वातष्ठीवने च शब्दवती न कुर्यात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vigṛhya kathanam asabhyam apratyakṣam aśraddheyam anṛtaṃ ca vākyam uccair anarmaṇi hāsaṃ vātaṣṭhīvane ca śabdavatī na kuryāt ||</p></div><div class="bv-en" data-show="en"><p>He shall avoid speaking slyly against the opinion of any member of the assembly; he shall never make incredible or false statements; nor loud laughter with no cause for jest, and loud noise and spittle.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">5.4.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मिथः कथनमन्येन, जनवादे द्वन्द्वकथनम्, राज्ञो वेषमुद्धतकुहकानां च, रत्नातिशयप्रकाशाभ्यर्थनम्, एकाक्ष्योष्ठनिर्भोगं भ्रुकुटीकर्म वाक्यावक्षेपणं च ब्रुवति, बलवत्संयुक्तविरोधम्, स्त्रीभिः स्त्रीदर्शिभिः सामन्तदूतैर्द्वेष्यपक्षावक्षिप्तानर्थ्यैश्च प्रतिसंसर्गमेकार्थचर्यां संघातं च वर्जयेत् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mithaḥ kathanam anyena, janavāde dvandvakathanam, rājño veṣam uddhatakuhakānāṃ ca, ratnātiśayaprakāśābhyarthanam, ekākṣyoṣṭhanirbhogaṃ bhrukuṭīkarma vākyāvakṣepaṇaṃ ca bruvati, balavat saṃyuktavirodham, strībhiḥ strīdarśibhiḥ sāmantadūtair dveṣyapakṣāvakṣiptān arthyaiś ca pratisaṃsargam ekārthacaryāṃ saṃghātaṃ ca varjayet ||</p></div><div class="bv-en" data-show="en"><p>He shall also avoid talking to another in secret, mutual conversation with another in the assembly (of ministers), appearing in royal dress in the public, haughtiness, buffoonery, open request for gems and promotions, seeing with one eye, biting the lips, brow-beating, interrupting the king while speaking, enmity with a strong party, association with women, pimps, messengers of foreign kings, enemies, inimical parties, dismissed officers, and wicked people, stubborn adherence to a single purpose, and contact with any confederacy of men.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">5.4.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहीनकालं राजार्थं स्वार्थं प्रियहितैः सह ।<br>परार्थं देशकाले च ब्रूयाद्धर्मार्थसंहितम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ahīnakālaṃ rājārthaṃ svārthaṃ priyahitaiḥ saha |<br>parārthaṃ deśakāle ca brūyād dharmārthasaṃhitam ||</p></div><div class="bv-en" data-show="en"><p>Without losing the opportune moments, he should speak of the king’s interest; of his own interest when in company with persons friendly to him; and of others interests in a suitable time and place, and in conformity to the principles of righteousness and economy.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">5.4.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पृष्टः प्रियहितं ब्रूयान्न ब्रूयादहितं प्रियम् ।<br>अप्रियं वा हितं ब्रूयात्शृण्वतो अनुमतो मिथः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pṛṣṭaḥ priyahitaṃ brūyān na brūyād ahitaṃ priyam |<br>apriyaṃ vā hitaṃ brūyāt śṛṇvato anumato mithaḥ ||</p></div><div class="bv-en" data-show="en"><p>When asked, he should tell the king what is both good and pleasing, but not what is bad, though pleasing; if the king is pleased to listen, he may secretly tell what, though unpleasant, is good.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">5.4.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तूष्णीं वा प्रतिवाक्ये स्याद्वेष्यादींश्च न वर्णयेत् ।<br>अप्रिया अपि दक्षाः स्युस्तद्भावाद्ये बहिष्कृताः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tūṣṇīṃ vā prativākye syād veṣyādīṃś ca na varṇayet |<br>apriyā api dakṣāḥ syus tadbhāvād ye bahiṣkṛtāḥ ||</p></div><div class="bv-en" data-show="en"><p>He may even keep silence, but should never describe what is hateful;</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">5.4.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनर्थ्याश्च प्रिया दृष्टाश्चित्तज्ञानानुवर्तिनः ।<br>अभिहास्येष्वभिहसेद्घोरहासांश्च वर्जयेत् ।<br>ए ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anarthyāś ca priyā dṛṣṭāś cittajñānānuvartinaḥ |<br>abhihāsyeṣv abhihased ghorahāsāṃś ca varjayet |<br>e ||</p></div><div class="bv-en" data-show="en"><p>by abstaining from talking of what the king hates, even undesirable persons have become powerful when, seeing that the king likes only pleasant things without caring for their evil consequences, they have followed his will. While laughing in jest, he should avoid loud laughter;</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">5.4.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परात्संक्रामयेद्घोरं न च घोरं परे वदेत् ।<br>तितिक्षेतात्मनश्चैव क्षमावान्पृथिवीसमः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parāt saṃkrāmayed ghoraṃ na ca ghoraṃ pare vadet |<br>titikṣetātmanaś caiva kṣamāvān pṛthivīsamaḥ ||</p></div><div class="bv-en" data-show="en"><p>he shall avoid evil aspersions against others, nor ascribe evil to others; he shall forgive evil done to himself and have as much forbearance as the earth.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">5.4.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आत्मरक्षा हि सततं पूर्वं कार्या विजानता ।<br>अग्नाविव हि संप्रोक्ता वृत्ती राजोपजीविनाम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ātmarakṣā hi satataṃ pūrvaṃ kāryā vijānatā |<br>agnāv iva hi saṃproktā vṛttī rājopajīvinām ||</p></div><div class="bv-en" data-show="en"><p>Self-protection shall be the first and constant thought of a wise man; for the life of a man under the service of a king is aptly compared to life in fire;</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">5.4.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एकदेशं दहेदग्निः शरीरं वा परं गतः ।<br>सपुत्रदारं राजा तु घातयेदर्धयेत वा ।<br>ए ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekadeśaṃ dahed agniḥ śarīraṃ vā paraṃ gataḥ |<br>sa-putradāraṃ rājā tu ghātayed ardhayeta vā |<br>e ||</p></div><div class="bv-en" data-show="en"><p>whereas fire burns a part or the whole of the body, if at all, the king has the power either to destroy or to advance the whole family, consisting of sons and wives, of his servants.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोकयात्राविद्राजानमात्मद्रव्यप्रकृतिसंपन्नं प्रियहितद्वारेणाश्रयेत ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lokayātrāvid rājānam ātmadravyaprakṛtisaṃpannaṃ priyahitadvāreṇāśrayeta ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="5-3.html">← 5.3</a><a class="next" rel="next" href="5-5.html">5.5 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Whoever possesses enough experience of the world and its affairs may, through the influence of an interested friend, seek the favour of a king who is endowed with amiable qualities and is possessed of all the elements of sovereignty.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यं वा मन्येत “यथाहमाश्रयेप्सुरेवमसौ विनयेप्सुराभिगामिकगुणयुक्तः” इति, द्रव्यप्रकृतिहीनमप्येनमाश्रयेत, न त्वेवानात्मसंपन्नम् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yaṃ vā manyeta “yathāham āśrayepsur evam asau vinayepsur ābhigāmikaguṇayuktaḥ” iti, dravyaprakṛtihīnam apy enam āśrayeta, na tv evānātmasaṃpannam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He may court the favour of any king provided he thinks: Just as I am in need of a patron, so is this king possessed of a taste for good advice and is of amiable character. He may even court the favour of such a king as is poor and destitute of the elements of sovereignty, but never, of such a one as is of a depraved character:</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनात्मवा हि नीतिशास्त्रद्वेषादनर्थ्यसंयोगाद्वा प्राप्यापि महदैश्वर्यं न भवति ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anātmavā hi nītiśāstradveṣād anarthyasaṃyogād vā prāpyāpi mahad aiśvaryaṃ na bhavati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whoever, as a king, is destitute of good temper and amiable character cannot, by reason of his habitual hatred of the science of polity and an inborn proclivity to evil ways, maintain his sovereignty, though he is possessed of immense sovereign power.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मवति लब्धावकाशः शास्त्रानुयोगं दद्यात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātmavati labdhāvakāśaḥ śāstrānuyogaṃ dadyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having obtained admittance to an amiable king, he shall give the king instructions in sciences.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविसंवादाद्द्हि स्थानस्थैर्यमवाप्नोति ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avisaṃvādādd hi sthānasthairyam avāpnoti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Absence of contradiction from the king will render his position secure.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मतिकर्मसु पृष्ठस्तदात्वे चायत्यां च धर्मार्थसंयुक्तं समर्थं प्रवीणवदपरिषद्भीरुः कथयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">matikarmasu pṛṣṭhas tadātve cāyatyāṃ ca dharmārthasaṃyuktaṃ samarthaṃ pravīṇavad apariṣadbhīruḥ kathayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When his opinion is sought about present or future schemes needing much thought and consideration, he may boldly and sensibly, and with no fear of contradiction from the assembly of ministers, pronounce his opinion so as to be in harmony with the principles of righteousness and economy.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ईप्सितः पणेत “धर्मार्थानुयोगमविशिष्टेषु बलवत्संयुक्तेषु दण्डधारणं मत्संयोगे तदात्वे च दण्डधारणमिति न कुर्याः, पक्षं वृत्तिं गुह्यं च मे नोपहन्याः, संज्ञया च त्वां कामक्रोधदण्डनेषु वारयेयम्” इति ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">īpsitaḥ paṇeta “dharmārthānuyogam aviśiṣṭeṣu balavatsaṃyukteṣu daṇḍadhāraṇaṃ matsaṃyoge tadātve ca daṇḍadhāraṇam iti na kuryāḥ, pakṣaṃ vṛttiṃ guhyaṃ ca me nopahanyāḥ, saṃjñayā ca tvāṃ kāmakrodhadaṇḍaneṣu vārayeyam” iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When required, he may answer questions on points of righteousness and economy (and tell the king): “Following the rule that there should be no delay in putting down by force even a strong confederacy of wicked people, you should apply force against the wicked, if they have a strong support; do not despise my advice, character and secrets; and by means of gestures, I shall prevent you from inflicting punishments on any one, when you are going to do so either willfully or under provocation.”</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदिष्टः प्रदिष्टायां भूमावनुज्ञातः प्रविशेत्, उपविशेच्च पार्श्वतः संनिकृष्टविप्रकृष्टः परासनम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ādiṣṭaḥ pradiṣṭāyāṃ bhūmāv anujñātaḥ praviśet, upaviśec ca pārśvataḥ saṃnikṛṣṭaviprakṛṣṭaḥ parāsanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With such agreements with the king, he (a courtier) may enter on the duty assigned to him. He shall sit by the side of, and close to, the king and far from the seat of another courtier.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विगृह्य कथनमसभ्यमप्रत्यक्षमश्रद्धेयमनृतं च वाक्यमुच्चैरनर्मणि हासं वातष्ठीवने च शब्दवती न कुर्यात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vigṛhya kathanam asabhyam apratyakṣam aśraddheyam anṛtaṃ ca vākyam uccair anarmaṇi hāsaṃ vātaṣṭhīvane ca śabdavatī na kuryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall avoid speaking slyly against the opinion of any member of the assembly; he shall never make incredible or false statements; nor loud laughter with no cause for jest, and loud noise and spittle.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मिथः कथनमन्येन, जनवादे द्वन्द्वकथनम्, राज्ञो वेषमुद्धतकुहकानां च, रत्नातिशयप्रकाशाभ्यर्थनम्, एकाक्ष्योष्ठनिर्भोगं भ्रुकुटीकर्म वाक्यावक्षेपणं च ब्रुवति, बलवत्संयुक्तविरोधम्, स्त्रीभिः स्त्रीदर्शिभिः सामन्तदूतैर्द्वेष्यपक्षावक्षिप्तानर्थ्यैश्च प्रतिसंसर्गमेकार्थचर्यां संघातं च वर्जयेत् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mithaḥ kathanam anyena, janavāde dvandvakathanam, rājño veṣam uddhatakuhakānāṃ ca, ratnātiśayaprakāśābhyarthanam, ekākṣyoṣṭhanirbhogaṃ bhrukuṭīkarma vākyāvakṣepaṇaṃ ca bruvati, balavat saṃyuktavirodham, strībhiḥ strīdarśibhiḥ sāmantadūtair dveṣyapakṣāvakṣiptān arthyaiś ca pratisaṃsargam ekārthacaryāṃ saṃghātaṃ ca varjayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall also avoid talking to another in secret, mutual conversation with another in the assembly (of ministers), appearing in royal dress in the public, haughtiness, buffoonery, open request for gems and promotions, seeing with one eye, biting the lips, brow-beating, interrupting the king while speaking, enmity with a strong party, association with women, pimps, messengers of foreign kings, enemies, inimical parties, dismissed officers, and wicked people, stubborn adherence to a single purpose, and contact with any confederacy of men.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहीनकालं राजार्थं स्वार्थं प्रियहितैः सह ।<br>परार्थं देशकाले च ब्रूयाद्धर्मार्थसंहितम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ahīnakālaṃ rājārthaṃ svārthaṃ priyahitaiḥ saha |<br>parārthaṃ deśakāle ca brūyād dharmārthasaṃhitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Without losing the opportune moments, he should speak of the king’s interest; of his own interest when in company with persons friendly to him; and of others interests in a suitable time and place, and in conformity to the principles of righteousness and economy.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पृष्टः प्रियहितं ब्रूयान्न ब्रूयादहितं प्रियम् ।<br>अप्रियं वा हितं ब्रूयात्शृण्वतो अनुमतो मिथः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pṛṣṭaḥ priyahitaṃ brūyān na brūyād ahitaṃ priyam |<br>apriyaṃ vā hitaṃ brūyāt śṛṇvato anumato mithaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When asked, he should tell the king what is both good and pleasing, but not what is bad, though pleasing; if the king is pleased to listen, he may secretly tell what, though unpleasant, is good.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तूष्णीं वा प्रतिवाक्ये स्याद्वेष्यादींश्च न वर्णयेत् ।<br>अप्रिया अपि दक्षाः स्युस्तद्भावाद्ये बहिष्कृताः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tūṣṇīṃ vā prativākye syād veṣyādīṃś ca na varṇayet |<br>apriyā api dakṣāḥ syus tadbhāvād ye bahiṣkṛtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He may even keep silence, but should never describe what is hateful;</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनर्थ्याश्च प्रिया दृष्टाश्चित्तज्ञानानुवर्तिनः ।<br>अभिहास्येष्वभिहसेद्घोरहासांश्च वर्जयेत् ।<br>ए ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anarthyāś ca priyā dṛṣṭāś cittajñānānuvartinaḥ |<br>abhihāsyeṣv abhihased ghorahāsāṃś ca varjayet |<br>e ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>by abstaining from talking of what the king hates, even undesirable persons have become powerful when, seeing that the king likes only pleasant things without caring for their evil consequences, they have followed his will. While laughing in jest, he should avoid loud laughter;</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परात्संक्रामयेद्घोरं न च घोरं परे वदेत् ।<br>तितिक्षेतात्मनश्चैव क्षमावान्पृथिवीसमः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parāt saṃkrāmayed ghoraṃ na ca ghoraṃ pare vadet |<br>titikṣetātmanaś caiva kṣamāvān pṛthivīsamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>he shall avoid evil aspersions against others, nor ascribe evil to others; he shall forgive evil done to himself and have as much forbearance as the earth.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आत्मरक्षा हि सततं पूर्वं कार्या विजानता ।<br>अग्नाविव हि संप्रोक्ता वृत्ती राजोपजीविनाम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ātmarakṣā hi satataṃ pūrvaṃ kāryā vijānatā |<br>agnāv iva hi saṃproktā vṛttī rājopajīvinām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Self-protection shall be the first and constant thought of a wise man; for the life of a man under the service of a king is aptly compared to life in fire;</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एकदेशं दहेदग्निः शरीरं वा परं गतः ।<br>सपुत्रदारं राजा तु घातयेदर्धयेत वा ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekadeśaṃ dahed agniḥ śarīraṃ vā paraṃ gataḥ |<br>sa-putradāraṃ rājā tu ghātayed ardhayeta vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>whereas fire burns a part or the whole of the body, if at all, the king has the power either to destroy or to advance the whole family, consisting of sons and wives, of his servants.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="5-3.html"><span>Before</span> Salaries of the king’s servants</a>
+<a rel="next" href="5-5.html"><span>After</span> Signs that the king is pleased or displeased</a>
+</nav>
 </article>
 </main>
 </body>

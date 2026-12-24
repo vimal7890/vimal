@@ -1,73 +1,88 @@
-/* Search: the panel (the glass in the menu, / or Ctrl+K) and search.html. */
-const { suite } = require('./lib.cjs');
+/* Search: the panel (the glass in the bar, / or Ctrl+K) and search.html. */
+const { suite, sleep } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
     const errs = await watch(ctx);
     const p = await ctx.newPage();
-    await p.goto(V + 'index.html');
-    ok('the menu ends in a glass, not a box', await p.evaluate(() => !!document.querySelector('.menu .search-open svg') && !document.querySelector('.menu input')));
-    await p.click('.search-open');
-    ok('the glass opens the panel, with the cursor in its field', await p.evaluate(() => document.querySelector('dialog.search-dialog').open && document.activeElement.id === 'sd-q'));
-    ok('until something is typed, the panel lists nothing', await p.evaluate(() => document.querySelector('#sd-list').hidden));
-    const rows = async (q) => {
-        await p.fill('#sd-q', q);
-        await p.waitForFunction(() => !document.querySelector('#sd-list').hidden, null, { timeout: 5000 });
-        return p.evaluate(() => [...document.querySelectorAll('#sd-list li')].map((li) => li.textContent.replace(/\s+/g, ' ').trim()));
+    await p.goto(V + 'family-trees.html');
+    await p.click('.glass');
+    ok('the glass opens the panel, with the cursor in its field and nothing listed yet', await p.evaluate(() => document.querySelector('dialog.search').open && document.activeElement.matches('dialog .field') && !document.querySelector('dialog .found').textContent.trim()));
+    // what a search finds, as [text, address]
+    const find = async (q) => {
+        await p.fill('dialog .field', q);
+        await p.waitForFunction(() => /Nothing found|\S/.test(document.querySelector('dialog .found').textContent) && !/Searching/.test(document.querySelector('dialog .found').textContent), null, { timeout: 5000 });
+        return p.evaluate((V) => [...document.querySelectorAll('dialog .found a:not(.more)')].map((a) => [a.textContent.replace(/\s+/g, ' ').trim(), a.href.replace(V, '')]), V);
     };
-    let s = await rows('krishna'); ok('“krishna” finds Kṛṣṇa first', /^Kṛṣṇa .*Person/.test(s[0]), s.slice(0, 3).join(' | '));
-    ok('the first result is chosen already', await p.evaluate(() => document.querySelector('#sd-list li').getAttribute('aria-selected') === 'true' && document.querySelector('#sd-q').getAttribute('aria-activedescendant') === 'sd-opt-0'));
-    s = await rows('Bheeshma'); ok('“Bheeshma” finds Bhīṣma', s.some((x) => /^Bhīṣma/.test(x)), s[0]);
-    s = await rows('अर्जुन'); ok('Devanagari “अर्जुन” finds Arjuna', s.some((x) => /^Arjuna/.test(x)), s[0]);
-    s = await rows('dharmakshetre'); ok('a Sanskrit word in English spelling finds Gītā 1.1', s.some((x) => /^Bhagavad Gītā 1\.1 /.test(x)), s[0]);
-    s = await rows('thy business is with the action'); ok('words of Besant\'s translation find 2.47', s.some((x) => /Gītā 2\.47/.test(x)), s[0]);
-    s = await rows('2.47'); ok('a number finds its verse', /^Bhagavad Gītā 2\.47 /.test(s[0]), s[0]);
-    s = await rows('gita 2.47'); ok('“gita 2.47” finds that verse first', /^Bhagavad Gītā 2\.47 /.test(s[0]), s.map((x) => x.slice(0, 40)).join(' | '));
-    s = await rows('chapter 18'); ok('“chapter 18” finds the chapter', /chapter 18/.test(s[0]), s[0]);
-    s = await rows('manusmriti 8.20'); ok('“manusmriti 8.20” finds that verse', /^Manusmṛti 8\.20/.test(s[0]), s[0]);
-    s = await rows('arthashastra'); ok('“arthashastra” finds the Arthaśāstra', /Arthaśāstra/.test(s[0]), s[0]);
-    s = await rows('upanishad'); ok('“upanishad” finds the Upaniṣads', /Upaniṣad/.test(s[0]), s.slice(0, 2).join(' | '));
-    s = await rows('Krihsna'); ok('a typo is forgiven, and says so', s.some((x) => /^Kṛṣṇa/.test(x)) && /one letter off/.test(s.slice(-1)[0]), s.slice(-1)[0]);
-    s = await rows('kurus'); ok('a tree is found', s.some((x) => /Family tree: The Kurus/.test(x)), s.slice(0, 3).join(' | '));
-    s = await rows('zzqqxx'); ok('nothing found says so', /Nothing found/.test(s[0]), s[0]);
+    // each of these is the first thing found
+    for (const [q, name, to] of [
+        ['krishna', /^Kṛṣṇa/, 'people/krishna.html'], ['Bheeshma', /^Bhīṣma/, 'people/bhishma.html'], ['अर्जुन', /^Arjuna/, 'people/arjuna.html'], ['Krsna', /^Kṛṣṇa/, 'people/krishna.html'],
+        ['arthashastra', /^Arthaśāstra/, 'texts/arthashastra/index.html'], ['ramayan', /^Rāmāyaṇa/, 'ramayana/index.html'], ['the kurus', /^The Kurus/, 'family-trees.html#tree-kurus'],
+        ['2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['gita 2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['12.2.33', /12\.2\.33/, 'bhagavata/12/2.html#v33'], ['bhagavata 10.33', /10\.33/, 'bhagavata/10/33.html'],
+        ['rv 3.62.10', /^Ṛgveda 3\.62\.10/, 'rigveda/3/62.html#v10'], ['manusmriti 8.20', /^Manusmṛti 8\.20/, 'texts/manusmriti/8.html#v20'], ['yoga sutra 1.2', /1\.2/, 'texts/yoga-sutra/1.html#v2'],
+        ['vishnu purana 1.2.3', /1\.2\.3/, 'texts/vishnu-purana/1-2.html#v3'], ['samkhya karika 5', /5/, 'texts/samkhya-karika/index.html#v5'], ['ramayana book 1 chapter 5', /1\.5/, 'ramayana/1/5.html'], ['chandogya 6.8.7', /6\.8\.7/, 'upanisad/chandogya/6.html#v8-7'],
+    ]) {
+        const r = await find(q);
+        ok(`“${q}” finds ${to}`, r.length > 0 && name.test(r[0][0]) && r[0][1] === to, r.slice(0, 3).join(' | '));
+    }
+    let r = await find('thy business is with the action');
+    ok('words of a translation find their verse', r.some((x) => x[1] === 'gita/2/47.html'), r.slice(0, 3).join(' | '));
+    r = await find('dharmakshetre');
+    ok('…and so do words of the Sanskrit in English spelling', r.some((x) => x[1] === 'gita/1/1.html'), r.slice(0, 3).join(' | '));
+    r = await find('Krihsna');
+    ok('a letter that is wrong is forgiven, and it says so', r.some((x) => x[1] === 'people/krishna.html') && await p.evaluate(() => /these are close/.test(document.querySelector('dialog .found').textContent)), r.slice(0, 3).join(' | '));
+    await find('zzqqxx');
+    ok('nothing found says so', await p.evaluate(() => /Nothing found/.test(document.querySelector('dialog .found').textContent)));
+
+    const t0 = Date.now();
+    r = await find('1'.repeat(60) + 'x');
+    ok('a long run of digits is answered as soon as anything else', !r.length && Date.now() - t0 < 2000, `${Date.now() - t0} ms, ${r.length} found`);
+
+    // the keyboard
+    const open = () => p.evaluate(() => document.querySelector('dialog.search').open);
     await p.keyboard.press('Escape');
-    ok('Escape closes the panel and gives focus back to the glass', await p.evaluate(() => !document.querySelector('dialog.search-dialog').open && document.activeElement.classList.contains('search-open')));
+    ok('Escape closes it, and the glass has the focus again', !await open() && await p.evaluate(() => document.activeElement.matches('.glass')));
     await p.keyboard.press('/');
-    ok('/ opens it again', await p.evaluate(() => document.querySelector('dialog.search-dialog').open));
-    await p.mouse.click(10, 880);
-    ok('a click on the page around it closes it', await p.evaluate(() => !document.querySelector('dialog.search-dialog').open));
+    ok('/ opens it', await open());
+    await p.mouse.click(12, 880);
+    ok('a press on the page round it closes it', !await open());
     await p.keyboard.press('Control+k');
-    ok('Ctrl+K opens it', await p.evaluate(() => document.querySelector('dialog.search-dialog').open));
-    await p.fill('#sd-q', 'krishna'); await p.waitForTimeout(150);
+    ok('Ctrl+K opens it', await open());
+    await find('krishna');
+    const [, second] = await p.evaluate(() => [...document.querySelectorAll('dialog .found a')].map((a) => a.href));
+    ok('the first result is chosen already', await p.evaluate(() => document.querySelector('dialog .found a').getAttribute('aria-selected') === 'true' && document.querySelector('dialog .field').getAttribute('aria-activedescendant') === 'found-0'));
+    await p.keyboard.press('ArrowDown');
     await p.keyboard.press('Enter');
-    await p.waitForURL(/people\/krishna\.html$/);
-    ok('Enter opens the chosen result', /people\/krishna\.html$/.test(p.url()));
-    await p.click('.search-open'); await p.fill('#sd-q', 'krishna'); await p.waitForTimeout(150);
-    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter');
-    await p.waitForURL((u) => !/krishna\.html$/.test(String(u)));
-    ok('arrow down and Enter open the second', /people\/draupadi\.html$/.test(p.url()), p.url());
+    await p.waitForURL(second);
+    ok('arrow and Enter open the second', true);
+
+    // from inside a book, and on to the page of results
     await p.goto(V + 'gita/2/47.html');
-    await p.click('.search-open'); await p.fill('#sd-q', 'arjuna'); await p.waitForFunction(() => !document.querySelector('#sd-list').hidden);
-    const href = await p.evaluate(() => document.querySelector('#sd-list a').href);
-    ok('from a verse page, results lead to the right place', href === V + 'people/arjuna.html', href);
-    await p.click('#sd-list .r-all a'); await p.waitForURL(/search\.html\?q=arjuna/);
-    await p.waitForSelector('.r-group');
-    const groups = await p.evaluate(() => [...document.querySelectorAll('.r-group h2')].map((h) => h.textContent));
-    ok('the last row opens the results page, grouped', groups.length >= 2 && /People/.test(groups[0]), groups.join(' | '));
-    await p.fill('#search-q', 'sita'); await p.waitForTimeout(500);
-    ok('the results page updates as you type, and its address with it', /q=sita$/.test(p.url()) && await p.evaluate(() => /sita/.test(document.querySelector('.search-results .count').textContent)), p.url());
-    ok('the results page has no box around its field', await p.evaluate(() => getComputedStyle(document.querySelector('#search-q')).borderTopWidth === '0px'));
-    ok('no script errors', errs.length === 0, errs.join(' / '));
-    for (const [w, url] of [[390, 'index.html'], [320, 'gita/2/47.html'], [390, 'kali-yuga.html']]) {
-        const small = await browser.newPage({ viewport: { width: w, height: 800 } });
-        await watch(small);
-        await small.goto(V + url);
-        const r = await small.evaluate(() => {
-            const g = document.querySelector('.search-open').getBoundingClientRect(), n = document.querySelector('.brand').getBoundingClientRect(), m = document.querySelector('.menu a').getBoundingClientRect();
-            const lang = document.querySelector('.lang'); const l = lang && lang.getBoundingClientRect();
-            return { fits: document.documentElement.scrollWidth <= document.documentElement.clientWidth, aboveMenu: !m.height || g.bottom <= m.top + 2, right: innerWidth - g.right < 20, clearOfName: g.left >= n.right, clearOfLang: !l || g.top >= l.bottom };
+    await p.click('.glass');
+    r = await find('arjuna');
+    ok('from inside a book the links lead to the right place', r[0][1] === 'people/arjuna.html', r[0].join(' '));
+    await p.click('dialog .more');
+    await p.waitForURL(/search\.html\?q=arjuna/);
+    await p.waitForSelector('#results h2');
+    const groups = await p.evaluate(() => [...document.querySelectorAll('#results h2')].map((h) => h.textContent));
+    ok('the last row opens the page of results, in groups', groups.length >= 2 && groups[0] === 'People', groups.join(' | '));
+    await p.fill('.search-page .field', 'sita');
+    await p.waitForFunction(() => /q=sita$/.test(location.href) && document.querySelector('#results a[href$="people/sita.html"]'), null, { timeout: 3000 }).catch(() => {});
+    ok('it follows what is typed, and so does its address', /q=sita$/.test(p.url()) && await p.evaluate(() => /people\/sita\.html$/.test(document.querySelector('#results a').href)), p.url());
+    ok('no script errors', !errs.length, errs.join(' / '));
+
+    for (const [width, url] of [[390, 'index.html'], [320, 'family-trees.html'], [320, 'gita/2/47.html'], [390, 'kali-yuga.html']]) {
+        const s = await browser.newPage({ viewport: { width, height: 800 } });
+        await watch(s);
+        await s.goto(V + url);
+        const g = await s.evaluate(() => {
+            const g = document.querySelector('.glass').getBoundingClientRect(), n = document.querySelector('.brand').getBoundingClientRect();
+            return { size: Math.min(g.width, g.height), right: innerWidth - g.right, clear: g.left >= n.right, wide: document.documentElement.scrollWidth - innerWidth };
         });
-        ok(`on a ${w}px phone (${url}) the glass sits top right, clear of the rest, with no sideways scroll`, r.fits && r.aboveMenu && r.right && r.clearOfName && r.clearOfLang, JSON.stringify(r));
-        await small.close();
+        await s.click('.glass');
+        await sleep(100);
+        const d = await s.evaluate(() => { const b = document.querySelector('dialog.search').getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth && b.width > 280; });
+        ok(`at ${width}px on ${url} the glass is at the right, large enough to press, and the panel fits`, g.size >= 40 && g.right >= 0 && g.right < 16 && g.clear && g.wide <= 0 && d, JSON.stringify(g));
+        await s.close();
     }
 });

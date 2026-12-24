@@ -1,133 +1,615 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#31505a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sāṃkhya Sūtra 6 · Indic Library</title>
+<title>Sāṃkhya Sūtra 6: Proof of the soul, its bondage and release · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sāṃkhya Sūtra, Adhyāya 6: 69 sūtras in Sanskrit and transliteration, with an English translation. It begins: astyātmā nāstitvasādhanābhāvāt.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sāṃkhya Sūtra, chapter 6: Proof of the soul, its bondage and release. 69 sūtras in Sanskrit and transliteration, with an English translation. “Soul is; for there is no proof that it is not.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/samkhya-sutra/6">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sāṃkhya Sūtra 6 · Indic Library">
-<meta property="og:description" content="Sāṃkhya Sūtra, Adhyāya 6: 69 sūtras in Sanskrit and transliteration, with an English translation. It begins: astyātmā nāstitvasādhanābhāvāt.">
+<meta property="og:title" content="Sāṃkhya Sūtra 6: Proof of the soul, its bondage and release · Indic Library">
+<meta property="og:description" content="Sāṃkhya Sūtra, chapter 6: Proof of the soul, its bondage and release. 69 sūtras in Sanskrit and transliteration, with an English translation. “Soul is; for there is no proof that it is not.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/samkhya-sutra/6">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="5.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sāṃkhya Sūtra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sāṃkhya Sūtra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sāṃkhya Sūtra <span class="ref">6</span> <span class="ref-sa" lang="sa">६</span></h1>
-<p class="ch-sub">Adhyāya 6: 69 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sāṃkhya Sūtra" data-sa="सांख्यसूत्रम्" data-ref="6">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ६</p>
+<p class="over">Chapter 6</p>
+<h1>Proof of the soul, its bondage and release</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-samkhya-sutra">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-samkhya-sutra">James R. Ballantyne, 1885</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">6.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अस्त्यात्मा नास्तित्वसाधनाभावात् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">astyātmā nāstitvasādhanābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Soul is; for there is no proof that it is not.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">6.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देहादिव्यतिरिक्तोऽसौ वैचित्र्यात् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dehādivyatirikto 'sau vaicitryāt ||</p></div><div class="bv-en" data-show="en"><p>This [Soul,] is different from the Body, &amp;c.; because of heterogeneousness, [or complete difference between the two].</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">6.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">षष्ठीव्यपदेशादपि ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭhīvyapadeśādapi ||</p></div><div class="bv-en" data-show="en"><p>Also because it [Soul,] is expressed by means of the sixth [or possessive,] case.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">6.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न शिलापुत्रवत्, धर्मिग्राहकमानबाधात् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na śilāputravat, dharmigrāhakamānabādhāt ||</p></div><div class="bv-en" data-show="en"><p>It is not as in the case of the statue; because there is [there] a contradiction to the evidence which acquaints us with the thing.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">6.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत्यन्तदुःखनिवृत्त्या कृतकृत्यता ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atyantaduḥkhanivṛttyā kṛtakṛtyatā ||</p></div><div class="bv-en" data-show="en"><p>Through the entire cessation of Pain, there is done what was to be done.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">6.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा दुःखात्क्लेशः पुरुषस्य, न तथा सुखाभिलाषः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā duḥkhāt kleśaḥ puruṣasya, na tathā sukhābhilāṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Not such desire for pleasure is there to Soul, as there is annoyance from Pain.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">6.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुत्रापि कोऽपि सुखीति ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kutrāpi ko 'pi sukhīti ||</p></div><div class="bv-en" data-show="en"><p>For [only] some one, somewhere, is happy.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">6.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदपि दुःखशबलितमिति दुःखपक्षे निक्षिपन्ते विवेचकाः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadapi duḥkhaśabalitamiti duḥkhapakṣe nikṣipante vivecakāḥ ||</p></div><div class="bv-en" data-show="en"><p>It [Pleasure,] is also mixed with Pain; therefore the discriminating throw it to the side of [and reckon it as so much,] Pain.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">6.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुखलाभाभावादपुरुषार्थत्वामिति चेन्न द्वैविध्यात् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sukhalābhābhāvādapuruṣārthatvāmiti cenna dvaividhyāt ||</p></div><div class="bv-en" data-show="en"><p>If you say that this [cessation of Pain] is not Soul’s aim, inasmuch as there is no acquisition of Pleasure, then it is not as you say; for there are two kinds [of things desired].</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">6.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निर्गुणत्वमात्मनोऽसङ्गत्वादिश्रुतेः ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirguṇatvamātmano 'saṅgatvādiśruteḥ ||</p></div><div class="bv-en" data-show="en"><p>The Soul [some one may suggest,] has no quality; for there is Scripture for its being unaccompanied, &amp;c.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">6.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परमधर्मत्वेऽपि तत्सिद्धिरविवेकात् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paramadharmatve 'pi tatsiddhiravivekāt ||</p></div><div class="bv-en" data-show="en"><p>Though it [the Pain,] be the property of something else, yet it exists in it [the Soul,] through non-discrimination.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">6.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनादिरविवेकः अन्यथा दोषद्वयप्रसक्तेः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anādiravivekaḥ anyathā doṣadvayaprasakteḥ ||</p></div><div class="bv-en" data-show="en"><p>Non-discrimination [of Soul from Nature] is beginningless; because, otherwise, two objections would present themselves.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">6.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न नित्यः स्यादात्मवदन्यथानुच्छित्तिः ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na nityaḥ syādātmavadanyathānucchittiḥ ||</p></div><div class="bv-en" data-show="en"><p>It [non-discrimination,] though from eternity, cannot be everlasting [in the same manner] as the soul is; else, it could not be cut short, [as we affirm that it can be].</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">6.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतिनियतकारण नाश्यत्वमस्य ध्वान्तवत् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratiniyatakāraṇa nāśyatvamasya dhvāntavat ||</p></div><div class="bv-en" data-show="en"><p>It [Bondage,] is annihilable by the allotted cause, [viz., discrimination of Soul from Nature]; as darkness is [annihilable by the allotted cause, viz., Light].</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">6.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अत्रापि प्रतिनियमोऽन्वयव्यतिरेकात् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atrāpi pratiniyamo 'nvayavyatirekāt ||</p></div><div class="bv-en" data-show="en"><p>Here, also, [viz., in the case of Bondage and Discrimination, as in the case of Darkness and Light,] there is allotment, [as is proved] both by positive and negative consociation; [Liberation taking place where Discrimination is, and not where it is not].</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">6.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">(मुक्तिकारणविवरणं) ।<br>प्रकारान्तरासम्भवादविवेक एव बन्धः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">(muktikāraṇavivaraṇaṃ) |<br>prakārāntarāsambhavādaviveka eva bandhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Since it cannot be [accounted for] in any other way, it is non-discrimination alone that is [the cause of] Bondage, [which cannot be innate].</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">6.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न मुक्तस्य पुनर्बन्धयोगोऽप्यनावृत्ति श्रुतेः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na muktasya punarbandhayogo 'pyanāvṛtti śruteḥ ||</p></div><div class="bv-en" data-show="en"><p>Further, Bondage does not again attach to the Liberated; because there is Scripture for its non-recurrence.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">6.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अपुरुषार्थत्वमन्यथा ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">apuruṣārthatvamanyathā ||</p></div><div class="bv-en" data-show="en"><p>Else, it [liberation,] would not be Soul’s aim, [which it is].</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">6.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविशेषापत्तिरुभयोः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aviśeṣāpattirubhayoḥ ||</p></div><div class="bv-en" data-show="en"><p>What happened to both would be alike, [if liberation were perishable].</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">6.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुक्तिरन्तराय ध्वस्तेर्न परः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">muktirantarāya dhvasterna paraḥ ||</p></div><div class="bv-en" data-show="en"><p>Liberation is nothing other than the removal of the obstacle [to the Soul’s recognition of itself as free].</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">6.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्राप्यविरोधः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatrāpyavirodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Even in that case there is no contradiction.</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">6.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अधिकारित्रैविध्यान्न नियमः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhikāritraividhyānna niyamaḥ ||</p></div><div class="bv-en" data-show="en"><p>This [attainment of Liberation, on the mere hearing of the truth,] is no necessity; for there are three sorts of those competent [to apprehend the truth; but not all are qualified to appropriate it, on merely hearing it].</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">6.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दार्ढ्यार्थमुत्तरेषां ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dārḍhyārthamuttareṣāṃ ||</p></div><div class="bv-en" data-show="en"><p>Of others [viz., other means besides hearing], for the sake of confirmation, [there is need].</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">6.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्थिरसुखमासनमिति न नियमः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sthirasukhamāsanamiti na niyamaḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no [absolute] necessity that what is steady and promoting ease should be a [particular] posture, [such as any of those referred to in Book III., § 34].</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">6.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ध्यानं निर्विषयं मनः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhyānaṃ nirviṣayaṃ manaḥ ||</p></div><div class="bv-en" data-show="en"><p>Mind without an object is Meditation.</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">6.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उभयथाप्यविशेषश्चेन्नैवमुपरागनिरोधाद्विशेषः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ubhayathāpyaviśeṣaścennaivamuparāganirodhādviśeṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>If you say that even both ways there is no difference, it is not so: there is a difference, through the exclusion [in the one case,] of the tinge [of reflected pain which exists in the other case].</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">6.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निस्सङ्गेऽप्युपरागोऽविवेकात् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nissaṅge 'pyuparāgo 'vivekāt ||</p></div><div class="bv-en" data-show="en"><p>Though it [Soul,] be unassociated, still there is a tingeing [reflexionally,] through Non-discrimination.</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">6.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जपास्फटिकयोरिव नोपरागः किन्त्वभिमानः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">japāsphaṭikayoriva noparāgaḥ kintvabhimānaḥ ||</p></div><div class="bv-en" data-show="en"><p>As is the case with the Hibiscus and the crystal [Book I., § 19, c.], there is not a tinge, but a fancy [that there is such].</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">6.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ध्यानधारणाभ्यास वैराग्यादिभिः तन्निरोधः ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhyānadhāraṇābhyāsa vairāgyādibhiḥ tannirodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>It [viz., the aforesaid tinge,] is debarred by Meditation, Restraint, Practice, Apathy, &amp;c.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">6.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लयविक्षेपयोर्व्यावृत्त्येत्याचार्याः ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">layavikṣepayorvyāvṛttyetyācāryāḥ ||</p></div><div class="bv-en" data-show="en"><p>It is by the exclusion of dissolution and distraction, say the teachers.</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">6.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न स्थाननियमः चित्तप्रसादात् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na sthānaniyamaḥ cittaprasādāt ||</p></div><div class="bv-en" data-show="en"><p>There is no rule about localities; for it is from tranquillity of Mind.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">6.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतेराद्योपादानतान्येषां कार्यत्वश्रुतेः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">praterādyopādānatānyeṣāṃ kāryatvaśruteḥ ||</p></div><div class="bv-en" data-show="en"><p>Nature is the primal material; for there is Scripture [to the effect] that the others are products.</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">6.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नित्यत्वेऽपि नात्मनो योग्यत्वाभावात् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nityatve 'pi nātmano yogyatvābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Not to Soul does this [viz., to be the material of the world,] belong, though it be eternal; because of its want of suitableness.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">6.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">श्रुतिविरोधान्न कुतर्कापसदस्यात्मलाभः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śrutivirodhānna kutarkāpasadasyātmalābhaḥ ||</p></div><div class="bv-en" data-show="en"><p>The despicable sophist does not gain [a correct apprehension of] Soul; because of the contradictoriness [of his notions] to Scripture.</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">6.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पारम्पर्येऽपि प्रधानानुवृत्तिरणुवत् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāramparye 'pi pradhānānuvṛttiraṇuvat ||</p></div><div class="bv-en" data-show="en"><p>Though but mediately [the cause of products], Nature is inferred [as the ultimate cause of the intermediate causes,]; just as are Atoms, [by the Vaiśeṣikas].</p></div></div></div>
-<div class="bv prose" id="v36"><p class="bv-n"><a href="#v36">6.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वत्र कार्यदर्शनात्विभुत्वं ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvatra kāryadarśanāt vibhutvaṃ ||</p></div><div class="bv-en" data-show="en"><p>It [Nature,] is all-pervading; because [its] products are seen everywhere.</p></div></div></div>
-<div class="bv prose" id="v37"><p class="bv-n"><a href="#v37">6.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गतियोगेऽप्याद्यकारणताहानिरणुवत् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gatiyoge 'pyādyakāraṇatāhāniraṇuvat ||</p></div><div class="bv-en" data-show="en"><p>Though motion may attach to it, this does not destroy its character as ultimate cause; just as is the case with Atoms.</p></div></div></div>
-<div class="bv prose" id="v38"><p class="bv-n"><a href="#v38">6.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रसिद्धाधिक्यं प्रधानस्य न नियमः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prasiddhādhikyaṃ pradhānasya na niyamaḥ ||</p></div><div class="bv-en" data-show="en"><p>Nature is something in addition to the notorious [nine Substances of the Naiyāyikas]: it is no matter of necessity [that there should be precisely nine].</p></div></div></div>
-<div class="bv prose" id="v39"><p class="bv-n"><a href="#v39">6.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सत्त्वादीनामतद्धर्मत्वं तद्रूपत्वात् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sattvādīnāmataddharmatvaṃ tadrūpatvāt ||</p></div><div class="bv-en" data-show="en"><p>Purity and the others are not properties of it [viz., Nature]; because they are its essence.</p></div></div></div>
-<div class="bv prose" id="v40"><p class="bv-n"><a href="#v40">6.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनुपभोगेऽपि पुमर्थं सृष्टिः प्रधानस्योष्ट्रकुङ्कुमवहनवत् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anupabhoge 'pi pumarthaṃ sṛṣṭiḥ pradhānasyoṣṭrakuṅkumavahanavat ||</p></div><div class="bv-en" data-show="en"><p>Nature, though it does not enjoy [the results of its own energizing], creates for the sake of Soul; like a cart’s carrying saffron, [for the use of its master. See Book III., § 58].</p></div></div></div>
-<div class="bv prose" id="v41"><p class="bv-n"><a href="#v41">6.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्मवैचित्र्यात्सृष्टिवैचित्र्यं ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karmavaicitryātsṛṣṭivaicitryaṃ ||</p></div><div class="bv-en" data-show="en"><p>The diversity of creation is in consequence of the diversity of Desert.</p></div></div></div>
-<div class="bv prose" id="v42"><p class="bv-n"><a href="#v42">6.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साम्यवैषम्याभ्यां कार्यद्वयं ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāmyavaiṣamyābhyāṃ kāryadvayaṃ ||</p></div><div class="bv-en" data-show="en"><p>The two results are through equipoise and the reverse of equipoise.</p></div></div></div>
-<div class="bv prose" id="v43"><p class="bv-n"><a href="#v43">6.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विमुक्तबोधान्न सृष्टिः प्रधानस्य लोकवत् ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vimuktabodhānna sṛṣṭiḥ pradhānasya lokavat ||</p></div><div class="bv-en" data-show="en"><p>Since [or when,] the emancipated has understood [that he never was really otherwise], Nature does not create; just as, in the world, [a minister does not toil, when the king’s purpose has been accomplished].</p></div></div></div>
-<div class="bv prose" id="v44"><p class="bv-n"><a href="#v44">6.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नान्योपसर्पणेऽपि मुक्तोपभोगः निमित्ताभावात् ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nānyopasarpaṇe 'pi muktopabhogaḥ nimittābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Even though it [Nature,] may invade others [with its creative influences], the emancipated does not experience, in consequence of the absence of a concurrent cause, [e.g., Non-discrimination, in the absence of which there is no reason why the emancipated should be subjected to Nature’s invasion].</p></div></div></div>
-<div class="bv prose" id="v45"><p class="bv-n"><a href="#v45">6.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुरुषबहुत्वं व्यवस्थातः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">puruṣabahutvaṃ vyavasthātaḥ ||</p></div><div class="bv-en" data-show="en"><p>The multeity of Soul [is proved] by the distribution [announced by the Veda itself].</p></div></div></div>
-<div class="bv prose" id="v46"><p class="bv-n"><a href="#v46">6.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उपाधिश्चेत्तत्सिद्धौ पुनर्द्वैतं ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">upādhiścet tatsiddhau punardvaitaṃ ||</p></div><div class="bv-en" data-show="en"><p>If [you acknowledge] an adjunct [of Soul], then, on its being established, there is duality, [upsetting the dogma founded on in § 44].</p></div></div></div>
-<div class="bv prose" id="v47"><p class="bv-n"><a href="#v47">6.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वाभ्यामपि प्रमाणविरोधः ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvābhyāmapi pramāṇavirodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Even by the two the authority is contradicted.</p></div></div></div>
-<div class="bv prose" id="v48"><p class="bv-n"><a href="#v48">6.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वाभ्यामप्यविरोधान्नपूर्वमुत्तरं च साधाकाभावात् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvābhyāmapyavirodhānnapūrvamuttaraṃ ca sādhākābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>The prima facie view [of the Vedānta] is not [to be allowed any force, as an objection]; because, by [admitting] two, [viz., Soul and Ignorance], there is no opposition [to our own dualistic theory of Soul and Nature]: and the subsequent [dogma, viz., that one single Soul is the only reality, is not to be allowed]; because of the non-existence of a proof, [which, if it did exist, would, along with Soul, constitute a duality].</p></div></div></div>
-<div class="bv prose" id="v49"><p class="bv-n"><a href="#v49">6.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रकाशतस्तत्सिद्धौ कर्मकर्तृविरोधः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prakāśatastatsiddhau karmakartṛvirodhaḥ ||</p></div><div class="bv-en" data-show="en"><p>[And,] in its [Soul’s,] being demonstrated by the light [of itself, as you Vedāntīs say it is], there is the [unreconciled] opposition of patient and agent [in one, which is a contradiction].</p></div></div></div>
-<div class="bv prose" id="v50"><p class="bv-n"><a href="#v50">6.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जडव्यावृत्तो जडं प्रकाशयति चिद्रूपः ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jaḍavyāvṛtto jaḍaṃ prakāśayati cidrūpaḥ ||</p></div><div class="bv-en" data-show="en"><p>This [Soul], in the shape of Thought, discrepant from the non-intelligent, reveals the non-intelligent.</p></div></div></div>
-<div class="bv prose" id="v51"><p class="bv-n"><a href="#v51">6.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न श्रुतिविरोधो रागिणां वेराग्याय तत्सिद्धेः ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na śrutivirodho rāgiṇāṃ verāgyāya tatsiddheḥ ||</p></div><div class="bv-en" data-show="en"><p>There is no contradiction to Scripture [in our view]; because that [text of Scripture which seems to assert absolute non-duality] is [intended] to produce apathy in those who have desires, [and who would be better for believing in ‘the nothingness of the things of time’].</p></div></div></div>
-<div class="bv prose" id="v52"><p class="bv-n"><a href="#v52">6.52</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जगत्सत्यत्वमदुष्टकरणजन्यत्वम्बाधकाभावात् ॥ ५२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jagatsatyatvamaduṣṭakaraṇajanyatvam bādhakābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>The world is real; because it results from an unobjectionable cause, and because there is [in Scripture,] no debarrer [of this view of the matter].</p></div></div></div>
-<div class="bv prose" id="v53"><p class="bv-n"><a href="#v53">6.53</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">(जगत्सत्यत्वसाधनं) ।<br>प्रकारान्तरासंभवात्सदुत्पत्तिः ॥ ५३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">(jagatsatyatvasādhanaṃ) |<br>prakārāntarāsaṃbhavātsadutpattiḥ ||</p></div><div class="bv-en" data-show="en"><p>Since it cannot be [accounted for] in any other way, manifestation [of whatever is manifested] is of what is real, [i.e., of what previously existed].</p></div></div></div>
-<div class="bv prose" id="v54"><p class="bv-n"><a href="#v54">6.54</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहङ्कारः कर्ता न पुरुषः ॥ ५४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ahaṅkāraḥ kartā na puruṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>Self-consciousness, not Soul, is the agent.</p></div></div></div>
-<div class="bv prose" id="v55"><p class="bv-n"><a href="#v55">6.55</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चिदवसाना भुक्तिः तत्कर्मार्जितत्वात् ॥ ५५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">cidavasānā bhuktiḥ tatkarmārjitatvāt ||</p></div><div class="bv-en" data-show="en"><p>Experience ceases at [discrimination of] Soul, [as being quite distinct from Nature]; since it arises from its [Soul’s,] Desert, [which is not, really, Soul’s, but which, while Non-discrimination lasts, is made over to Soul; just as the fruits of the acts of a king’s ministers are made over to the king].</p></div></div></div>
-<div class="bv prose" id="v56"><p class="bv-n"><a href="#v56">6.56</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चन्द्रादिलोकेप्यावृत्तिः निमित्तसद्भावात् ॥ ५६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">candrādilokepyāvṛttiḥ nimittasadbhāvāt ||</p></div><div class="bv-en" data-show="en"><p>Even in the world of the moon, &amp;c., there is return [to mundane existence]; because of there really being a cause [of such return].</p></div></div></div>
-<div class="bv prose" id="v57"><p class="bv-n"><a href="#v57">6.57</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लोकस्य नोपदेशात्सिद्धिः पूर्ववत् ॥ ५७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lokasya nopadeśāt siddhiḥ pūrvavat ||</p></div><div class="bv-en" data-show="en"><p>Not by the counsel of [supermundane] people is there effectuation [of Emancipation]; just as in the former case, [the case, viz., of counsel given by mundane instructors].</p></div></div></div>
-<div class="bv prose" id="v58"><p class="bv-n"><a href="#v58">6.58</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पाराम्पर्येण तत्सिद्धौ विमुक्तिश्रुतिः ॥ ५८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pārāmparyeṇa tatsiddhau vimuktiśrutiḥ ||</p></div><div class="bv-en" data-show="en"><p>There is Scripture [declaratory] of Emancipation, [on going to the world of Brahmā]; this [Emancipation] being effected [more readily in that world than in this, but only] by intermediary [of the appropriate means].</p></div></div></div>
-<div class="bv prose" id="v59"><p class="bv-n"><a href="#v59">6.59</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गतिश्रुतेश्च व्यापकत्वेऽपि उपाधियोगात्भोगदेशकाललाभः व्योमवत् ॥ ५९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gatiśruteśca vyāpakatve 'pi upādhiyogāt bhogadeśakālalābhaḥ vyomavat ||</p></div><div class="bv-en" data-show="en"><p>And, in accordance with the text of its ‘going,’ though it [Soul,] is all-pervading, yet, in time, it reaches its place of experience [or body], through conjunction with an adjunct; as in the case of Space.</p></div></div></div>
-<div class="bv prose" id="v60"><p class="bv-n"><a href="#v60">6.60</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अनधिष्ठितस्य पूतिभावप्रसङ्गान्न तत्सिद्धिः ॥ ६० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anadhiṣṭhitasya pūtibhāvaprasaṅgānna tatsiddhiḥ ||</p></div><div class="bv-en" data-show="en"><p>This [constitution of a body] is not accomplished in the case of what is [organic matter] not superintended [by Soul]; because we find putrefaction [in organic matter where Soul is absent].</p></div></div></div>
-<div class="bv prose" id="v61"><p class="bv-n"><a href="#v61">6.61</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अदृष्टद्वाराचेदसम्बद्धस्य तदसम्भवाज्जलादिवदङ्कुरे ॥ ६१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adṛṣṭadvārācedasambaddhasya tadasambhavājjalādivadaṅkure ||</p></div><div class="bv-en" data-show="en"><p>If you say that [independently of any superintendence,] it is through Desert [that a Body is formed, it is not so]; since what is unconnected [with the matter to be operated upon] is incompetent thereto; as is the case with [unapplied] water, &amp;c., in respect of a plant.</p></div></div></div>
-<div class="bv prose" id="v62"><p class="bv-n"><a href="#v62">6.62</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निर्गुणत्वात्तदसम्भवादहङ्कार धर्माते ॥ ६२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nirguṇatvāttadasambhavādahaṅkāra dharmāte ||</p></div><div class="bv-en" data-show="en"><p>For this is impossible [viz., that the Soul should, through its Desert, &amp;c., be the cause of Body]; because it has no qualities: for these [viz., Desert, &amp;c.,] are properties of Self-consciousness, [not of Soul].</p></div></div></div>
-<div class="bv prose" id="v63"><p class="bv-n"><a href="#v63">6.63</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विशिष्टस्य जीवत्वमन्वयव्यतिरेकात् ॥ ६३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viśiṣṭasya jīvatvamanvayavyatirekāt ||</p></div><div class="bv-en" data-show="en"><p>The nature of a living soul belongs to that which is qualified, [not to Soul devoid of qualities, as is proved] by direct and indirect arguments.</p></div></div></div>
-<div class="bv prose" id="v64"><p class="bv-n"><a href="#v64">6.64</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहङ्कारकर्त्रधीना कार्यसिद्धिर्नेश्वराधीना प्रमाणाभावात् ॥ ६४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ahaṅkārakartradhīnā kāryasiddhirneśvarādhīnā pramāṇābhāvāt ||</p></div><div class="bv-en" data-show="en"><p>The effectuation of works is dependent on the agent Self-consciousness, not dependent on a Lord, [such as is feigned by the Vaiśeṣikas]; because there is no proof [of the reality of such].</p></div></div></div>
-<div class="bv prose" id="v65"><p class="bv-n"><a href="#v65">6.65</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अदृष्टोद्भूतिवत्समानत्वं ॥ ६५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adṛṣṭodbhūtivatsamānatvaṃ ||</p></div><div class="bv-en" data-show="en"><p>It is the same as in the arising of Desert.</p></div></div></div>
-<div class="bv prose" id="v66"><p class="bv-n"><a href="#v66">6.66</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">महतोऽन्यत् ॥ ६६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mahato 'nyat ||</p></div><div class="bv-en" data-show="en"><p>The rest is from Mind, [the Great Principle].</p></div></div></div>
-<div class="bv prose" id="v67"><p class="bv-n"><a href="#v67">6.67</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्मनिमित्तः प्रकृतेः स्वस्वामिभावोऽप्यनादिः बीजाङ्कुरवत् ॥ ६७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karmanimittaḥ prakṛteḥ svasvāmibhāvo 'pyanādiḥ bījāṅkuravat ||</p></div><div class="bv-en" data-show="en"><p>The relation of possession and possessor, also, if attributed [as it is by some,] to Desert, in the case of Nature [and Soul], like [the relation of] seed and plant, [which takes the shape of an infinite regress of alternants], is beginningless.</p></div></div></div>
-<div class="bv prose" id="v68"><p class="bv-n"><a href="#v68">6.68</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविवेकनिमित्तो वा पञ्चशिखः ॥ ६८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avivekanimitto vā pañcaśikhaḥ ||</p></div><div class="bv-en" data-show="en"><p>Or [the case is, likewise, one of an infinite regress,] if it [the relation between Nature and Soul,] be attributed to Non-discrimination [of Soul from Nature], as Pañcaśikha [holds].</p></div></div></div>
-<div class="bv prose" id="v69"><p class="bv-n"><a href="#v69">6.69</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लिङ्गशरीरनिमित्तक इति सनन्दनाचार्यः ॥ ६९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">liṅgaśarīranimittaka iti sanandanācāryaḥ ||</p></div><div class="bv-en" data-show="en"><p>[The case is the same,] if, as the teacher Sanandana does, we attribute it [the relation between Nature and Soul,] to the Subtile Body, [which, in the shape of its elemental causes, attends Soul, even during the periodical annihilations of the world].</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अस्त्यात्मा नास्तित्वसाधनाभावात् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asty ātmā nāstitvasādhanābhāvāt ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="5.html">← 5</a><span></span></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kapila-sAMkhyasUtra.xml">GRETIL</a>, data entry by members of the SANSKNET project; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-samkhya-sutra">About this text</a>.</p>
-<p class="lic">English by James R. Ballantyne, from <a href="https://archive.org/details/snkhyaaphorism00kapiiala">The Sānkhya Aphorisms of Kapila (third edition, London: Trübner, 1885)</a>; in the public domain. <a href="../../attributions.html#text-samkhya-sutra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Soul is; for there is no proof that it is not.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देहादिव्यतिरिक्तोऽसौ वैचित्र्यात् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dehādivyatirikto ’sau vaicitryāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This [Soul,] is different from the Body, &amp;c.; because of heterogeneousness, [or complete difference between the two].</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">षष्ठीव्यपदेशादपि ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṣaṣṭhīvyapadeśād api ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Also because it [Soul,] is expressed by means of the sixth [or possessive,] case.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न शिलापुत्रवत्, धर्मिग्राहकमानबाधात् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na śilāputravat, dharmigrāhakamānabādhāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is not as in the case of the statue; because there is [there] a contradiction to the evidence which acquaints us with the thing.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत्यन्तदुःखनिवृत्त्या कृतकृत्यता ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atyantaduḥkhanivṛttyā kṛtakṛtyatā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Through the entire cessation of Pain, there is done what was to be done.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यथा दुःखात्क्लेशः पुरुषस्य, न तथा सुखाभिलाषः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yathā duḥkhāt kleśaḥ puruṣasya, na tathā sukhābhilāṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not such desire for pleasure is there to Soul, as there is annoyance from Pain.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुत्रापि कोऽपि सुखीति ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kutrāpi ko ’pi sukhīti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For [only] some one, somewhere, is happy.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदपि दुःखशबलितमिति दुःखपक्षे निक्षिपन्ते विवेचकाः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad api duḥkhaśabalitam iti duḥkhapakṣe nikṣipante vivecakāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It [Pleasure,] is also mixed with Pain; therefore the discriminating throw it to the side of [and reckon it as so much,] Pain.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुखलाभाभावादपुरुषार्थत्वमिति चेन्न द्वैविध्यात् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sukhalābhābhāvād apuruṣārthatvam iti cen na dvaividhyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you say that this [cessation of Pain] is not Soul’s aim, inasmuch as there is no acquisition of Pleasure, then it is not as you say; for there are two kinds [of things desired].</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निर्गुणत्वमात्मनोऽसङ्गत्वादिश्रुतेः ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirguṇatvam ātmano ’saṅgatvādiśruteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Soul [some one may suggest,] has no quality; for there is Scripture for its being unaccompanied, &amp;c.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परधर्मत्वेऽपि तत्सिद्धिरविवेकात् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paradharmatve ’pi tatsiddhir avivekāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though it [the Pain,] be the property of something else, yet it exists in it [the Soul,] through non-discrimination.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनादिरविवेकः अन्यथा दोषद्वयप्रसक्तेः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anādir avivekaḥ anyathā doṣadvayaprasakteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Non-discrimination [of Soul from Nature] is beginningless; because, otherwise, two objections would present themselves.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न नित्यः स्यादात्मवदन्यथानुच्छित्तिः ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na nityaḥ syād ātmavad anyathānucchittiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It [non-discrimination,] though from eternity, cannot be everlasting [in the same manner] as the soul is; else, it could not be cut short, [as we affirm that it can be].</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतिनियतकारणनाश्यत्वमस्य ध्वान्तवत् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratiniyatakāraṇanāśyatvam asya dhvāntavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It [Bondage,] is annihilable by the allotted cause, [viz., discrimination of Soul from Nature]; as darkness is [annihilable by the allotted cause, viz., Light].</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अत्रापि प्रतिनियमोऽन्वयव्यतिरेकात् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atrāpi pratiniyamo ’nvayavyatirekāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Here, also, [viz., in the case of Bondage and Discrimination, as in the case of Darkness and Light,] there is allotment, [as is proved] both by positive and negative consociation; [Liberation taking place where Discrimination is, and not where it is not].</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकारान्तरासम्भवादविवेक एव बन्धः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakārāntarāsambhavād aviveka eva bandhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Since it cannot be [accounted for] in any other way, it is non-discrimination alone that is [the cause of] Bondage, [which cannot be innate].</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न मुक्तस्य पुनर्बन्धयोगोऽप्यनावृत्तिश्रुतेः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na muktasya punarbandhayogo ’py anāvṛttiśruteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Further, Bondage does not again attach to the Liberated; because there is Scripture for its non-recurrence.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अपुरुषार्थत्वमन्यथा ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">apuruṣārthatvam anyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Else, it [liberation,] would not be Soul’s aim, [which it is].</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविशेषापत्तिरुभयोः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aviśeṣāpattir ubhayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>What happened to both would be alike, [if liberation were perishable].</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मुक्तिरन्तरायध्वस्तेर्न परः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">muktir antarāyadhvaster na paraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Liberation is nothing other than the removal of the obstacle [to the Soul’s recognition of itself as free].</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्राप्यविरोधः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatrāpy avirodhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even in that case there is no contradiction.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अधिकारित्रैविध्यान्न नियमः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhikāritraividhyān na niyamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This [attainment of Liberation, on the mere hearing of the truth,] is no necessity; for there are three sorts of those competent [to apprehend the truth; but not all are qualified to appropriate it, on merely hearing it].</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दार्ढ्यार्थमुत्तरेषाम् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dārḍhyārtham uttareṣām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of others [viz., other means besides hearing], for the sake of confirmation, [there is need].</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्थिरसुखमासनमिति न नियमः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sthirasukham āsanam iti na niyamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no [absolute] necessity that what is steady and promoting ease should be a [particular] posture, [such as any of those referred to in Book III., § 34].</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ध्यानं निर्विषयं मनः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhyānaṃ nirviṣayaṃ manaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Mind without an object is Meditation.</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उभयथाप्यविशेषश्चेन्नैवमुपरागनिरोधाद्विशेषः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ubhayathāpy aviśeṣaś cen naivam uparāganirodhād viśeṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you say that even both ways there is no difference, it is not so: there is a difference, through the exclusion [in the one case,] of the tinge [of reflected pain which exists in the other case].</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निस्सङ्गेऽप्युपरागोऽविवेकात् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nissaṅge ’py uparāgo ’vivekāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though it [Soul,] be unassociated, still there is a tingeing [reflexionally,] through Non-discrimination.</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जपास्फटिकयोरिव नोपरागः किन्त्वभिमानः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">japāsphaṭikayor iva noparāgaḥ kintv abhimānaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As is the case with the Hibiscus and the crystal [Book I., § 19, c.], there is not a tinge, but a fancy [that there is such].</p></div>
+</div>
+<div class="bv prose" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ध्यानधारणाभ्यासवैराग्यादिभिः तन्निरोधः ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhyānadhāraṇābhyāsavairāgyādibhiḥ tannirodhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It [viz., the aforesaid tinge,] is debarred by Meditation, Restraint, Practice, Apathy, &amp;c.</p></div>
+</div>
+<div class="bv prose" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लयविक्षेपयोर्व्यावृत्त्येत्याचार्याः ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">layavikṣepayor vyāvṛttyety ācāryāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is by the exclusion of dissolution and distraction, say the teachers.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न स्थाननियमः चित्तप्रसादात् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na sthānaniyamaḥ cittaprasādāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no rule about localities; for it is from tranquillity of Mind.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकृतेराद्योपादानतान्येषां कार्यत्वश्रुतेः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakṛter ādyopādānatānyeṣāṃ kāryatvaśruteḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nature is the primal material; for there is Scripture [to the effect] that the others are products.</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नित्यत्वेऽपि नात्मनो योग्यत्वाभावात् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nityatve ’pi nātmano yogyatvābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not to Soul does this [viz., to be the material of the world,] belong, though it be eternal; because of its want of suitableness.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">श्रुतिविरोधान्न कुतर्कापसदस्यात्मलाभः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śrutivirodhān na kutarkāpasadasyātmalābhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The despicable sophist does not gain [a correct apprehension of] Soul; because of the contradictoriness [of his notions] to Scripture.</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पारम्पर्येऽपि प्रधानानुवृत्तिरणुवत् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāramparye ’pi pradhānānuvṛttir aṇuvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though but mediately [the cause of products], Nature is inferred [as the ultimate cause of the intermediate causes,]; just as are Atoms, [by the Vaiśeṣikas].</p></div>
+</div>
+<div class="bv prose" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वत्र कार्यदर्शनात्विभुत्वम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvatra kāryadarśanāt vibhutvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It [Nature,] is all-pervading; because [its] products are seen everywhere.</p></div>
+</div>
+<div class="bv prose" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गतियोगेऽप्याद्यकारणताहानिरणुवत् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gatiyoge ’py ādyakāraṇatāhānir aṇuvat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Though motion may attach to it, this does not destroy its character as ultimate cause; just as is the case with Atoms.</p></div>
+</div>
+<div class="bv prose" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रसिद्धाधिक्यं प्रधानस्य न नियमः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prasiddhādhikyaṃ pradhānasya na niyamaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nature is something in addition to the notorious [nine Substances of the Naiyāyikas]: it is no matter of necessity [that there should be precisely nine].</p></div>
+</div>
+<div class="bv prose" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सत्त्वादीनामतद्धर्मत्वं तद्रूपत्वात् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sattvādīnām ataddharmatvaṃ tadrūpatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Purity and the others are not properties of it [viz., Nature]; because they are its essence.</p></div>
+</div>
+<div class="bv prose" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनुपभोगेऽपि पुमर्थं सृष्टिः प्रधानस्योष्ट्रकुङ्कुमवहनवत् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anupabhoge ’pi pumarthaṃ sṛṣṭiḥ pradhānasyoṣṭrakuṅkumavahanavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nature, though it does not enjoy [the results of its own energizing], creates for the sake of Soul; like a cart’s carrying saffron, [for the use of its master. See Book III., § 58].</p></div>
+</div>
+<div class="bv prose" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्मवैचित्र्यात्सृष्टिवैचित्र्यम् ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karmavaicitryāt sṛṣṭivaicitryam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The diversity of creation is in consequence of the diversity of Desert.</p></div>
+</div>
+<div class="bv prose" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साम्यवैषम्याभ्यां कार्यद्वयम् ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāmyavaiṣamyābhyāṃ kāryadvayam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The two results are through equipoise and the reverse of equipoise.</p></div>
+</div>
+<div class="bv prose" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विमुक्तबोधान्न सृष्टिः प्रधानस्य लोकवत् ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vimuktabodhān na sṛṣṭiḥ pradhānasya lokavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Since [or when,] the emancipated has understood [that he never was really otherwise], Nature does not create; just as, in the world, [a minister does not toil, when the king’s purpose has been accomplished].</p></div>
+</div>
+<div class="bv prose" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नान्योपसर्पणेऽपि मुक्तोपभोगः निमित्ताभावात् ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nānyopasarpaṇe ’pi muktopabhogaḥ nimittābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even though it [Nature,] may invade others [with its creative influences], the emancipated does not experience, in consequence of the absence of a concurrent cause, [e.g., Non-discrimination, in the absence of which there is no reason why the emancipated should be subjected to Nature’s invasion].</p></div>
+</div>
+<div class="bv prose" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुरुषबहुत्वं व्यवस्थातः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">puruṣabahutvaṃ vyavasthātaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The multeity of Soul [is proved] by the distribution [announced by the Veda itself].</p></div>
+</div>
+<div class="bv prose" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उपाधिश्चेत्तत्सिद्धौ पुनर्द्वैतम् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">upādhiś cet tatsiddhau punar dvaitam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If [you acknowledge] an adjunct [of Soul], then, on its being established, there is duality, [upsetting the dogma founded on in § 44].</p></div>
+</div>
+<div class="bv prose" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वाभ्यामपि प्रमाणविरोधः ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvābhyām api pramāṇavirodhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even by the two the authority is contradicted.</p></div>
+</div>
+<div class="bv prose" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वाभ्यामप्यविरोधान्न पूर्वमुत्तरं च साधकाभावात् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvābhyām apy avirodhān na pūrvam uttaraṃ ca sādhakābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The prima facie view [of the Vedānta] is not [to be allowed any force, as an objection]; because, by [admitting] two, [viz., Soul and Ignorance], there is no opposition [to our own dualistic theory of Soul and Nature]: and the subsequent [dogma, viz., that one single Soul is the only reality, is not to be allowed]; because of the non-existence of a proof, [which, if it did exist, would, along with Soul, constitute a duality].</p></div>
+</div>
+<div class="bv prose" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकाशतस्तत्सिद्धौ कर्मकर्तृविरोधः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakāśatas tatsiddhau karmakartṛvirodhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>[And,] in its [Soul’s,] being demonstrated by the light [of itself, as you Vedāntīs say it is], there is the [unreconciled] opposition of patient and agent [in one, which is a contradiction].</p></div>
+</div>
+<div class="bv prose" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जडव्यावृत्तो जडं प्रकाशयति चिद्रूपः ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jaḍavyāvṛtto jaḍaṃ prakāśayati cidrūpaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This [Soul], in the shape of Thought, discrepant from the non-intelligent, reveals the non-intelligent.</p></div>
+</div>
+<div class="bv prose" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न श्रुतिविरोधो रागिणां वैराग्याय तत्सिद्धेः ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na śrutivirodho rāgiṇāṃ vairāgyāya tatsiddheḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is no contradiction to Scripture [in our view]; because that [text of Scripture which seems to assert absolute non-duality] is [intended] to produce apathy in those who have desires, [and who would be better for believing in “the nothingness of the things of time”].</p></div>
+</div>
+<div class="bv prose" id="v52">
+<p class="bv-n"><a href="#v52">52</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जगत्सत्यत्वमदुष्टकरणजन्यत्वं बाधकाभावात् ॥⁠ ५२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jagatsatyatvam aduṣṭakaraṇajanyatvaṃ bādhakābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The world is real; because it results from an unobjectionable cause, and because there is [in Scripture,] no debarrer [of this view of the matter].</p></div>
+</div>
+<div class="bv prose" id="v53">
+<p class="bv-n"><a href="#v53">53</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रकारान्तरासंभवात्सदुत्पत्तिः ॥⁠ ५३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prakārāntarāsaṃbhavāt sadutpattiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Since it cannot be [accounted for] in any other way, manifestation [of whatever is manifested] is of what is real, [i.e., of what previously existed].</p></div>
+</div>
+<div class="bv prose" id="v54">
+<p class="bv-n"><a href="#v54">54</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहङ्कारः कर्ता न पुरुषः ॥⁠ ५४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ahaṅkāraḥ kartā na puruṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Self-consciousness, not Soul, is the agent.</p></div>
+</div>
+<div class="bv prose" id="v55">
+<p class="bv-n"><a href="#v55">55</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चिदवसाना भुक्तिः तत्कर्मार्जितत्वात् ॥⁠ ५५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">cidavasānā bhuktiḥ tatkarmārjitatvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Experience ceases at [discrimination of] Soul, [as being quite distinct from Nature]; since it arises from its [Soul’s,] Desert, [which is not, really, Soul’s, but which, while Non-discrimination lasts, is made over to Soul; just as the fruits of the acts of a king’s ministers are made over to the king].</p></div>
+</div>
+<div class="bv prose" id="v56">
+<p class="bv-n"><a href="#v56">56</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चन्द्रादिलोकेप्यावृत्तिः निमित्तसद्भावात् ॥⁠ ५६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">candrādilokepy āvṛttiḥ nimittasadbhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Even in the world of the moon, &amp;c., there is return [to mundane existence]; because of there really being a cause [of such return].</p></div>
+</div>
+<div class="bv prose" id="v57">
+<p class="bv-n"><a href="#v57">57</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लोकस्य नोपदेशात्सिद्धिः पूर्ववत् ॥⁠ ५७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lokasya nopadeśāt siddhiḥ pūrvavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Not by the counsel of [supermundane] people is there effectuation [of Emancipation]; just as in the former case, [the case, viz., of counsel given by mundane instructors].</p></div>
+</div>
+<div class="bv prose" id="v58">
+<p class="bv-n"><a href="#v58">58</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पारम्पर्येण तत्सिद्धौ विमुक्तिश्रुतिः ॥⁠ ५८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāramparyeṇa tatsiddhau vimuktiśrutiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There is Scripture [declaratory] of Emancipation, [on going to the world of Brahmā]; this [Emancipation] being effected [more readily in that world than in this, but only] by intermediary [of the appropriate means].</p></div>
+</div>
+<div class="bv prose" id="v59">
+<p class="bv-n"><a href="#v59">59</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गतिश्रुतेश्च व्यापकत्वेऽपि उपाधियोगात्भोगदेशकाललाभः व्योमवत् ॥⁠ ५९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gatiśruteś ca vyāpakatve ’pi upādhiyogāt bhogadeśakālalābhaḥ vyomavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And, in accordance with the text of its “going,” though it [Soul,] is all-pervading, yet, in time, it reaches its place of experience [or body], through conjunction with an adjunct; as in the case of Space.</p></div>
+</div>
+<div class="bv prose" id="v60">
+<p class="bv-n"><a href="#v60">60</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अनधिष्ठितस्य पूतिभावप्रसङ्गान्न तत्सिद्धिः ॥⁠ ६० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anadhiṣṭhitasya pūtibhāvaprasaṅgān na tatsiddhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>This [constitution of a body] is not accomplished in the case of what is [organic matter] not superintended [by Soul]; because we find putrefaction [in organic matter where Soul is absent].</p></div>
+</div>
+<div class="bv prose" id="v61">
+<p class="bv-n"><a href="#v61">61</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अदृष्टद्वारा चेदसम्बद्धस्य तदसम्भवाज्जलादिवदङ्कुरे ॥⁠ ६१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adṛṣṭadvārā ced asambaddhasya tadasambhavāj jalādivad aṅkure ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If you say that [independently of any superintendence,] it is through Desert [that a Body is formed, it is not so]; since what is unconnected [with the matter to be operated upon] is incompetent thereto; as is the case with [unapplied] water, &amp;c., in respect of a plant.</p></div>
+</div>
+<div class="bv prose" id="v62">
+<p class="bv-n"><a href="#v62">62</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">निर्गुणत्वात्तदसम्भवादहङ्कारधर्मा ह्येते ॥⁠ ६२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nirguṇatvāt tadasambhavād ahaṅkāradharmā hy ete ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For this is impossible [viz., that the Soul should, through its Desert, &amp;c., be the cause of Body]; because it has no qualities: for these [viz., Desert, &amp;c.,] are properties of Self-consciousness, [not of Soul].</p></div>
+</div>
+<div class="bv prose" id="v63">
+<p class="bv-n"><a href="#v63">63</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विशिष्टस्य जीवत्वमन्वयव्यतिरेकात् ॥⁠ ६३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viśiṣṭasya jīvatvam anvayavyatirekāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The nature of a living soul belongs to that which is qualified, [not to Soul devoid of qualities, as is proved] by direct and indirect arguments.</p></div>
+</div>
+<div class="bv prose" id="v64">
+<p class="bv-n"><a href="#v64">64</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहङ्कारकर्त्रधीना कार्यसिद्धिर्नेश्वराधीना प्रमाणाभावात् ॥⁠ ६४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ahaṅkārakartradhīnā kāryasiddhir neśvarādhīnā pramāṇābhāvāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The effectuation of works is dependent on the agent Self-consciousness, not dependent on a Lord, [such as is feigned by the Vaiśeṣikas]; because there is no proof [of the reality of such].</p></div>
+</div>
+<div class="bv prose" id="v65">
+<p class="bv-n"><a href="#v65">65</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अदृष्टोद्भूतिवत्समानत्वम् ॥⁠ ६५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adṛṣṭodbhūtivat samānatvam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is the same as in the arising of Desert.</p></div>
+</div>
+<div class="bv prose" id="v66">
+<p class="bv-n"><a href="#v66">66</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">महतोऽन्यत् ॥⁠ ६६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mahato ’nyat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The rest is from Mind, [the Great Principle].</p></div>
+</div>
+<div class="bv prose" id="v67">
+<p class="bv-n"><a href="#v67">67</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्मनिमित्तः प्रकृतेः स्वस्वामिभावोऽप्यनादिः बीजाङ्कुरवत् ॥⁠ ६७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karmanimittaḥ prakṛteḥ svasvāmibhāvo ’py anādiḥ bījāṅkuravat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The relation of possession and possessor, also, if attributed [as it is by some,] to Desert, in the case of Nature [and Soul], like [the relation of] seed and plant, [which takes the shape of an infinite regress of alternants], is beginningless.</p></div>
+</div>
+<div class="bv prose" id="v68">
+<p class="bv-n"><a href="#v68">68</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविवेकनिमित्तो वा पञ्चशिखः ॥⁠ ६८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avivekanimitto vā pañcaśikhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or [the case is, likewise, one of an infinite regress,] if it [the relation between Nature and Soul,] be attributed to Non-discrimination [of Soul from Nature], as Pañcaśikha [holds].</p></div>
+</div>
+<div class="bv prose" id="v69">
+<p class="bv-n"><a href="#v69">69</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लिङ्गशरीरनिमित्तक इति सनन्दनाचार्यः ॥⁠ ६९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">liṅgaśarīranimittaka iti sanandanācāryaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>[The case is the same,] if, as the teacher Sanandana does, we attribute it [the relation between Nature and Soul,] to the Subtile Body, [which, in the shape of its elemental causes, attends Soul, even during the periodical annihilations of the world].</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="5.html"><span>Before</span> Arguments against a creator and rival schools</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,11 +1,12 @@
 /* "Notes on the text": where the Sanskrit is doubtful and what the site's English does about
  * it. gita.mjs and bhagavata.mjs show them under the English; the build checks them here.
+ * A plain slip of typing needs no note: the build sets the right word in its place (mended()).
  *
  *   data/bhagavata/notes.json   {"chapters": {"1.2": {"v14": [note, …]}}}
  *   data/gita/notes.json        {"commentaries": {"sankara": {"2.16-16": [note, …]}}}   (keys as in <key>-en.json)
  *
  * A note is {kind, sa, read?, en?, p?, note?}:
- *   kind  slip     a typing slip in the e-text; the English follows "read"
+ *   kind  slip     a typing slip in the e-text; the page has "read" instead, and shows no note
  *         read     a doubtful word; the English follows "read", and "note" says why
  *         written  a doubtful word, translated as it is written; "note" says what is odd
  *         unclear  sound Sanskrit that is obscure or can be taken two ways; "note" says how it was taken
@@ -18,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { curly, esc } from "./reader.mjs";
 import { toDevanagari } from "./translit.mjs";
 
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
@@ -42,7 +44,9 @@ export function noteProblems(n, sa, en, paragraphs) {
     if (!paragraphs && n.p) bad.push("p is for the commentaries only");
     if (bad.length) return bad;
     const at = (t) => flat(paragraphs ? t[n.p - 1] || "" : t.join(" "));
-    if (n.sa && !at(sa).includes(n.sa)) bad.push(`“${n.sa}” is not in the Sanskrit`);
+    // (where the reading only adds a letter, the word it corrects is still found inside the mended one)
+    const text = n.sa && n.read?.includes(n.sa) ? at(sa).split(n.read).join(" ") : at(sa);
+    if (n.sa && !text.includes(n.sa)) bad.push(`“${n.sa}” is not in the Sanskrit${n.read && at(sa).includes(n.read) ? `, which has “${n.read}” already` : ""}`);
     if (n.read && n.read === n.sa) bad.push("read is the same as sa");
     if (n.en && !at(en).includes(n.en)) bad.push(`“${n.en}” is not in the English`);
     return bad;
@@ -80,34 +84,22 @@ export function checkNotes({ chapters = {}, commentaries = {} }) {
     return out;
 }
 
+/** The text with the slips of typing among its notes mended, and the notes that are left to show:
+ *  `list` is a verse's lines, or a commentary's paragraphs (whose notes say which one, `p`). */
+export const mended = (list, notes = []) => ({
+    list: list.map((x, i) => notes.filter((n) => n.kind === "slip" && (!n.p || n.p === i + 1)).reduce((s, n) => s.split(n.sa).join(n.read), x)),
+    notes: notes.filter((n) => n.kind !== "slip"),
+});
+
+const roman = (s) => esc(s.replace(/'/g, "’")); // the avagraha, as in the verses
 /** One note as HTML (without its <li>). */
-export function noteHtml(n, esc) {
-    const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${esc(n.sa)}</i>)</span>` : "";
-    const read = n.read ? `<i lang="sa-Latn">${esc(n.read)}</i>` : "";
+export function noteHtml(n) {
+    const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${roman(n.sa)}</i>)</span>` : "";
+    const read = n.read ? `<i lang="sa-Latn">${roman(n.read)}</i>` : "";
     // its own quotation marks become single ones inside ours
-    const en = n.en ? ` (“${esc(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’"))}”)` : "";
-    const say = n.note ? ` ${esc(n.note.replace(/"([^"]*)"/g, "“$1”"))}` : "";
-    if (n.kind === "slip") return `${word}: a slip of typing; the English follows ${read}${en}.${say}`;
+    const en = n.en ? ` (“${esc(curly(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’")))}”)` : "";
+    const say = n.note ? ` ${esc(curly(n.note))}` : "";
     if (n.kind === "read") return `${word}: the English follows ${read} instead${en}.${say}`;
     if (n.kind === "written") return `${word}: translated as it is written${en}, though doubtful.${say}`;
     return word ? `${word}${en}:${say}` : say.trim();
-}
-
-/** Where the notes are, for attributions.html: a fold per text, with a link to each page that has some. */
-export function notesIndex(esc, commentaries) {
-    const fold = (title, n, links) => `<details class="notes-index"><summary>${title}: ${n} note${n === 1 ? "" : "s"}</summary><p>${links.join(", ")}</p></details>`;
-    const out = [];
-    const bhp = Object.entries(bhagavataNotes());
-    if (bhp.length) out.push(fold("Bhāgavata Purāṇa", bhp.flatMap(([, vs]) => Object.values(vs)).flat().length,
-        bhp.map(([ch]) => `<a href="bhagavata/${ch.replace(".", "/")}.html#notes">${ch}</a>`)));
-    const gita = gitaNotes();
-    for (const { key, name } of commentaries) {
-        const ps = Object.entries(gita[key] || {});
-        if (ps.length) out.push(fold(`${esc(name)} on the Gītā`, ps.flatMap(([, l]) => l).length, ps.map(([k]) => {
-            if (k === "intro") return `<a href="gita/index.html#notes-${key}">introduction</a>`;
-            const [c, r] = k.split("."), [a, z] = r.split("-");
-            return `<a href="gita/${c}/${z}.html#notes-${key}">${c}.${a === z ? a : `${a}–${z}`}</a>`;
-        })));
-    }
-    return out;
 }

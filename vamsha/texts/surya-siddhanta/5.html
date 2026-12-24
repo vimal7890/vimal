@@ -1,81 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 5 · Indic Library</title>
+<title>Sūrya Siddhānta 5: Parallax in an eclipse of the sun · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 5: 17 verses in Sanskrit and transliteration, with an English translation. It begins: madhyalagnasame bhānau harijasya na sambhavaḥ.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 5: Parallax in an eclipse of the sun. 17 verses in Sanskrit and transliteration, with an English translation. “When the sun’s place is coincident with the meridian ecliptic-point (madhyalagna), there takes place no…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/5">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 5 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 5: 17 verses in Sanskrit and transliteration, with an English translation. It begins: madhyalagnasame bhānau harijasya na sambhavaḥ.">
+<meta property="og:title" content="Sūrya Siddhānta 5: Parallax in an eclipse of the sun · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 5: Parallax in an eclipse of the sun. 17 verses in Sanskrit and transliteration, with an English translation. “When the sun’s place is coincident with the meridian ecliptic-point (madhyalagna), there takes place no…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/5">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="4.html">
+<link rel="next" href="6.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">5</span> <span class="ref-sa" lang="sa">५</span></h1>
-<p class="ch-sub">Adhyāya 5: 17 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="5">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ५</p>
+<p class="over">Chapter 5</p>
+<h1>Parallax in an eclipse of the sun</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">5.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यलग्नसमे भानौ हरिजस्य न सम्भवः ।<br>अक्षोदङ्मध्यभक्रान्तिसाम्ये नावनतेरपि ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyalagnasame bhānau harijasya na sambhavaḥ |<br>akṣodaṅmadhyabhakrāntisāmye nāvanater api ||</p></div><div class="bv-en" data-show="en"><p>When the sun’s place is coincident with the meridian ecliptic-point (madhyalagna), there takes place no parallax in longitude (harija): farther, when terrestrial latitude (akṣa) and north declination of the meridian ecliptic-point (madhyabha) are the same, there takes place no parallax in latitude (avanati).</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">5.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">देशकालविशेषेण यथावनतिसम्भवः ।<br>लम्बनस्यापि पूर्वान्यदिग्वशाच्च तथोच्यते ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">deśakālaviśeṣeṇa yathāvanatisambhavaḥ |<br>lambanasyāpi pūrvānyadigvaśāc ca tathocyate ||</p></div><div class="bv-en" data-show="en"><p>How parallax in latitude arises by reason of the difference of place (deśa) and time (kāla), and also parallax in longitude (lambana) from direction (diś) eastward or the contrary—that is now to be explained.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">5.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लग्नं पर्वान्तनाडीनां कुर्यात्स्वैरुदयासुभिः ।<br>तज्ज्यान्त्यापक्रमज्याघ्नी लम्बज्याप्तोदयाभिधा ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lagnaṃ parvāntanāḍīnāṃ kuryāt svair udayāsubhiḥ |<br>tajjyāntyāpakramajyāghnī lambajyāptodayābhidhā ||</p></div><div class="bv-en" data-show="en"><p>Calculate, by the equivalents in oblique ascension (udayāsavas) of the observer’s place, the orient ecliptic-point (lagna) for the moment of conjunction (parvavināḍyas): multiply the sine of its longitude by the sine of greatest declination, and divide by the sine of co-latitude (lamba): the result is the quantity known as the orient-sine (udaya).</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">5.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदा लङ्कोदयैर्लग्नं मध्यसंज्ञं यथोदितम् ।<br>तत्क्रान्त्यक्षांशसंयोगो दिक्षाम्येऽन्तरमन्यथा ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadā laṅkodayair lagnaṃ madhyasaṃjñaṃ yathoditam |<br>tatkrāntyakṣāṃśasaṃyogo dikṣāmye 'ntaram anyathā ||</p></div><div class="bv-en" data-show="en"><p>Then, by means of the equivalents in right ascension (laṅkodayāsavas), find the ecliptic-point (lagna) called that of the meridian (madhya): of the declination of that point and the latitude of the observer take the sum, when their direction is the same; otherwise, take their difference.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">5.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेषं नतांशास्तन्मौर्वी मध्यज्या साभिधीयते ।<br>मध्योदयज्ययाभ्यस्ता त्रिज्याप्ता वर्गितं फलम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ natāṃśās tanmaurvī madhyajyā sābhidhīyate |<br>madhyodayajyayābhyastā trijyāptā vargitaṃ phalam ||</p></div><div class="bv-en" data-show="en"><p>The result is the meridian zenith-distance, in degrees (natāṃśās): its sine is denominated the meridian-sine (madhyajyā). Multiply the meridian-sine by the orient-sine, and divide by radius: square the result,</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">5.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यज्यावर्गविश्लिष्टं दृक्क्षेपः शेषतः पदम् ।<br>तत्त्रिज्यावर्गविश्लेषान्मूलं शङ्कुः स दृग्गतिः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyajyāvargaviśliṣṭaṃ dṛkkṣepaḥ śeṣataḥ padam |<br>tattrijyāvargaviśleṣān mūlaṃ śaṅkuḥ sa dṛggatiḥ ||</p></div><div class="bv-en" data-show="en"><p>And subtract it from the square of the meridian-sine: the square root of the remainder is the sine of ecliptic zenith-distance (dṛkkṣepa); the square root of the difference of the squares of that and radius is the sine of ecliptic-altitude (dṛggati).</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">5.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नतांशबाहुकोटिज्येऽस्फुटे दृक्क्षेपदृग्गती ।<br>एकज्यार्धगतश्छेदो लब्धं दृग्गतिजीवया ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">natāṃśabāhukoṭijye 'sphuṭe dṛkkṣepadṛggatī |<br>ekajyārdhagataś chedo labdhaṃ dṛggatijīvayā ||</p></div><div class="bv-en" data-show="en"><p>The sine and cosine of meridian zenith-distance (natāṃśās) are the approximate (asphuṭa) sines of ecliptic zenith-distance and altitude (dṛkkṣepa, dṛggati). Divide the square of the sine of one sign by the sine called that of ecliptic-altitude (dṛggatijīvā); the quotient is the “divisor” (cheda).</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">5.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यलग्नार्कविश्लेषज्या छेदेन विभाजिता ।<br>रवीन्द्वोर्लम्बनं ज्ञेयं प्राक्पश्चाद्घटिकादिकम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyalagnārkaviśleṣajyā chedena vibhājitā |<br>ravīndvor lambanaṃ jñeyaṃ prākpaścād ghaṭikādikam ||</p></div><div class="bv-en" data-show="en"><p>By this “divisor” divide the sine of the interval between the meridian ecliptic-point (madhyalagna) and the sun’s place: the quotient is to be regarded as the parallax in longitude (lambana) of the sun and moon, eastward or westward, in nāḍīs, etc.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">5.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यलग्नाधिके भानौ तिथ्यन्तात्प्रविशोधयेत् ।<br>धनमूनेऽसकृत्कर्म यावत्सर्वं स्थिरीभवेत् ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyalagnādhike bhānau tithyantāt praviśodhayet |<br>dhanam ūne 'sakṛt karma yāvat sarvaṃ sthirībhavet ||</p></div><div class="bv-en" data-show="en"><p>When the sun’s longitude is greater than that of the meridian ecliptic-point (madhyalagna), subtract the parallax in longitude from the end of the lunar day; when less, add the same: repeat the process until all is fixed.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">5.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृक्क्षेपः शीततिग्मांश्वोर्मध्यभुक्त्यन्तराहतः ।<br>तिथिघ्नत्रिज्यया भक्तो लब्धं सावनतिर्भवेत् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛkkṣepaḥ śītatigmāṃśvor madhyabhuktyantarāhataḥ |<br>tithighnatrijyayā bhakto labdhaṃ sāvanatir bhavet ||</p></div><div class="bv-en" data-show="en"><p>If the sine of ecliptic zenith-distance (dṛkkṣepa) be multiplied by the difference of the mean motions of the sun and moon, and divided by fifteen times radius, the result will be the parallax in latitude (avanati).</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">5.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दृक्क्षेपात्सप्ततिहृताद्भवेद्वावनतिः फलम् ।<br>अथवा त्रिज्यया भक्तात्सप्तसप्तकसङ्गुणात् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dṛkkṣepāt saptatihṛtād bhaved vāvanatiḥ phalam |<br>athavā trijyayā bhaktāt saptasaptakasaṅguṇāt ||</p></div><div class="bv-en" data-show="en"><p>Or, the parallax in latitude is the quotient arising from dividing the sine of ecliptic zenith-distance (dṛkkṣepa) by seventy; or, from multiplying it by forty-nine, and dividing it by radius.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">5.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मध्यज्यादिग्वशात्सा च विज्ञेया दक्षिणोत्तरा ।<br>सेन्दुविक्षेपदिक्षाम्ये युक्ता विश्लेषितान्यथा ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">madhyajyādigvaśāt sā ca vijñeyā dakṣiṇottarā |<br>senduvikṣepadikṣāmye yuktā viśleṣitānyathā ||</p></div><div class="bv-en" data-show="en"><p>The parallax in latitude is to be regarded as south or north according to the direction of the meridian-sine (madhyajyā). When it and the moon’s latitude are of like direction, take their sum; otherwise, their difference:</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">5.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तया स्थितिविमर्दार्धग्रासाद्यं तु यथोदितम् ।<br>प्रमाणं वलनाभीष्टग्रासादि हिमरश्मिवत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tayā sthitivimardārdhagrāsādyaṃ tu yathoditam |<br>pramāṇaṃ valanābhīṣṭagrāsādi himaraśmivat ||</p></div><div class="bv-en" data-show="en"><p>With this calculate the half-duration (sthiti), half total obscuration (vimarda), amount of obscuration (grāsa), etc., in the manner already taught; likewise the scale of projection (pramāṇa), the deflection (valana), the required amount of obscuration, etc., as in the case of a lunar eclipse.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">5.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्थित्यर्धोनाधिकात्प्राग्वत्तिथ्या न्तलाल्लम्बनं पुनः ।<br>ग्रासमोक्षोद्भवं साध्यं तन्मध्यहरिजान्तरम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sthityardhonādhikāt prāgvat tithyā ntalāl lambanaṃ punaḥ |<br>grāsamokṣodbhavaṃ sādhyaṃ tanmadhyaharijāntaram ||</p></div><div class="bv-en" data-show="en"><p>For the end of the lunar day, diminished and increased by the half-duration, as formerly, calculate again the parallax in longitude for the times of contact (grāsa) and of separation (moksha), and find the difference between these and the parallax in longitude (harija) for the middle of the eclipse.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">5.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राक्कपालेऽधिकं मध्याद्भवेत्प्राग्रहणं यदि ।<br>मौक्षिकं लम्बनं हीनं पश्चार्धे तु विपर्ययः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākkapāle 'dhikaṃ madhyād bhavet prāgrahaṇaṃ yadi |<br>maukṣikaṃ lambanaṃ hīnaṃ paścārdhe tu viparyayaḥ ||</p></div><div class="bv-en" data-show="en"><p>If, in the eastern hemisphere, the parallax in longitude for the contact is greater than that for the middle, and that for the separation less; and if, in the western hemisphere, the contrary is the case—</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">5.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदा मोक्षस्थितिदले देयं प्रग्रहणे तथा ।<br>हरिजान्तरकं शोध्यं यत्रैतत्स्याद्विपर्ययः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadā mokṣasthitidale deyaṃ pragrahaṇe tathā |<br>harijāntarakaṃ śodhyaṃ yatraitat syād viparyayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Then the difference of parallax in longitude is to be added to the half-duration on the side of separation, and likewise on that of contact (pragrahaṇa); when the contrary is true, it is to be subtracted.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">5.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतदुक्तं कपालैक्ये तद्भेदे लम्बनैकता ।<br>स्वे स्वे स्थितिदले योज्या विमर्दार्धेऽपि चोक्तवत् ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etad uktaṃ kapālaikye tadbhede lambanaikatā |<br>sve sve sthitidale yojyā vimardārdhe 'pi coktavat ||</p></div><div class="bv-en" data-show="en"><p>These rules are given for cases where the two parallaxes are in the same hemisphere: where they are in different hemispheres, the sum of the parallaxes in longitude is to be added to the corresponding half-duration. The principles here stated apply also to the half-time of total obscuration.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यलग्नसमे भानौ हरिजस्य न सम्भवः ।<br>अक्षोदङ्मध्यभक्रान्तिसाम्ये नावनतेरपि ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyalagnasame bhānau harijasya na sambhavaḥ |<br>akṣodaṅmadhyabhakrāntisāmye nāvanater api ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="4.html">← 4</a><a class="next" rel="next" href="6.html">6 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>When the sun’s place is coincident with the meridian ecliptic-point (madhyalagna), there takes place no parallax in longitude (harija): farther, when terrestrial latitude (akṣa) and north declination of the meridian ecliptic-point (madhyabha) are the same, there takes place no parallax in latitude (avanati).</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">देशकालविशेषेण यथावनतिसम्भवः ।<br>लम्बनस्यापि पूर्वान्यदिग्वशाच्च तथोच्यते ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">deśakālaviśeṣeṇa yathāvanatisambhavaḥ |<br>lambanasyāpi pūrvānyadigvaśāc ca tathocyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>How parallax in latitude arises by reason of the difference of place (deśa) and time (kāla), and also parallax in longitude (lambana) from direction (diś) eastward or the contrary—that is now to be explained.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लग्नं पर्वान्तनाडीनां कुर्यात्स्वैरुदयासुभिः ।<br>तज्ज्यान्त्यापक्रमज्याघ्नी लम्बज्याप्तोदयाभिधा ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lagnaṃ parvāntanāḍīnāṃ kuryāt svair udayāsubhiḥ |<br>tajjyāntyāpakramajyāghnī lambajyāptodayābhidhā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Calculate, by the equivalents in oblique ascension (udayāsavas) of the observer’s place, the orient ecliptic-point (lagna) for the moment of conjunction (parvavināḍyas): multiply the sine of its longitude by the sine of greatest declination, and divide by the sine of co-latitude (lamba): the result is the quantity known as the orient-sine (udaya).</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदा लङ्कोदयैर्लग्नं मध्यसंज्ञं यथोदितम् ।<br>तत्क्रान्त्यक्षांशसंयोगो दिक्षाम्येऽन्तरमन्यथा ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadā laṅkodayair lagnaṃ madhyasaṃjñaṃ yathoditam |<br>tatkrāntyakṣāṃśasaṃyogo dikṣāmye ’ntaram anyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then, by means of the equivalents in right ascension (laṅkodayāsavas), find the ecliptic-point (lagna) called that of the meridian (madhya): of the declination of that point and the latitude of the observer take the sum, when their direction is the same; otherwise, take their difference.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेषं नतांशास्तन्मौर्वी मध्यज्या साभिधीयते ।<br>मध्योदयज्ययाभ्यस्ता त्रिज्याप्ता वर्गितं फलम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ natāṃśās tanmaurvī madhyajyā sābhidhīyate |<br>madhyodayajyayābhyastā trijyāptā vargitaṃ phalam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The result is the meridian zenith-distance, in degrees (natāṃśās): its sine is denominated the meridian-sine (madhyajyā). Multiply the meridian-sine by the orient-sine, and divide by radius: square the result,</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यज्यावर्गविश्लिष्टं दृक्क्षेपः शेषतः पदम् ।<br>तत्त्रिज्यावर्गविश्लेषान्मूलं शङ्कुः स दृग्गतिः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyajyāvargaviśliṣṭaṃ dṛkkṣepaḥ śeṣataḥ padam |<br>tattrijyāvargaviśleṣān mūlaṃ śaṅkuḥ sa dṛggatiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And subtract it from the square of the meridian-sine: the square root of the remainder is the sine of ecliptic zenith-distance (dṛkkṣepa); the square root of the difference of the squares of that and radius is the sine of ecliptic-altitude (dṛggati).</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नतांशबाहुकोटिज्येऽस्फुटे दृक्क्षेपदृग्गती ।<br>एकज्यार्धगतश्छेदो लब्धं दृग्गतिजीवया ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">natāṃśabāhukoṭijye ’sphuṭe dṛkkṣepadṛggatī |<br>ekajyārdhagataś chedo labdhaṃ dṛggatijīvayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sine and cosine of meridian zenith-distance (natāṃśās) are the approximate (asphuṭa) sines of ecliptic zenith-distance and altitude (dṛkkṣepa, dṛggati). Divide the square of the sine of one sign by the sine called that of ecliptic-altitude (dṛggatijīvā); the quotient is the “divisor” (cheda).</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यलग्नार्कविश्लेषज्या छेदेन विभाजिता ।<br>रवीन्द्वोर्लम्बनं ज्ञेयं प्राक्पश्चाद्घटिकादिकम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyalagnārkaviśleṣajyā chedena vibhājitā |<br>ravīndvor lambanaṃ jñeyaṃ prākpaścād ghaṭikādikam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By this “divisor” divide the sine of the interval between the meridian ecliptic-point (madhyalagna) and the sun’s place: the quotient is to be regarded as the parallax in longitude (lambana) of the sun and moon, eastward or westward, in nāḍīs, etc.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यलग्नाधिके भानौ तिथ्यन्तात्प्रविशोधयेत् ।<br>धनमूनेऽसकृत्कर्म यावत्सर्वं स्थिरीभवेत् ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyalagnādhike bhānau tithyantāt praviśodhayet |<br>dhanam ūne ’sakṛt karma yāvat sarvaṃ sthirībhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the sun’s longitude is greater than that of the meridian ecliptic-point (madhyalagna), subtract the parallax in longitude from the end of the lunar day; when less, add the same: repeat the process until all is fixed.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृक्क्षेपः शीततिग्मांश्वोर्मध्यभुक्त्यन्तराहतः ।<br>तिथिघ्नत्रिज्यया भक्तो लब्धं सावनतिर्भवेत् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛkkṣepaḥ śītatigmāṃśvor madhyabhuktyantarāhataḥ |<br>tithighnatrijyayā bhakto labdhaṃ sāvanatir bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the sine of ecliptic zenith-distance (dṛkkṣepa) be multiplied by the difference of the mean motions of the sun and moon, and divided by fifteen times radius, the result will be the parallax in latitude (avanati).</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दृक्क्षेपात्सप्ततिहृताद्भवेद्वावनतिः फलम् ।<br>अथवा त्रिज्यया भक्तात्सप्तसप्तकसङ्गुणात् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dṛkkṣepāt saptatihṛtād bhaved vāvanatiḥ phalam |<br>athavā trijyayā bhaktāt saptasaptakasaṅguṇāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, the parallax in latitude is the quotient arising from dividing the sine of ecliptic zenith-distance (dṛkkṣepa) by seventy; or, from multiplying it by forty-nine, and dividing it by radius.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मध्यज्यादिग्वशात्सा च विज्ञेया दक्षिणोत्तरा ।<br>सेन्दुविक्षेपदिक्साम्ये युक्ता विश्लेषितान्यथा ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">madhyajyādigvaśāt sā ca vijñeyā dakṣiṇottarā |<br>senduvikṣepadiksāmye yuktā viśleṣitānyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The parallax in latitude is to be regarded as south or north according to the direction of the meridian-sine (madhyajyā). When it and the moon’s latitude are of like direction, take their sum; otherwise, their difference:</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तया स्थितिविमर्दार्धग्रासाद्यं तु यथोदितम् ।<br>प्रमाणं वलनाभीष्टग्रासादि हिमरश्मिवत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tayā sthitivimardārdhagrāsādyaṃ tu yathoditam |<br>pramāṇaṃ valanābhīṣṭagrāsādi himaraśmivat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>With this calculate the half-duration (sthiti), half total obscuration (vimarda), amount of obscuration (grāsa), etc., in the manner already taught; likewise the scale of projection (pramāṇa), the deflection (valana), the required amount of obscuration, etc., as in the case of a lunar eclipse.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्थित्यर्धोनाधिकात्प्राग्वत्तिथ्या न्तलाल्लम्बनं पुनः ।<br>ग्रासमोक्षोद्भवं साध्यं तन्मध्यहरिजान्तरम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sthityardhonādhikāt prāgvat tithyā ntalāl lambanaṃ punaḥ |<br>grāsamokṣodbhavaṃ sādhyaṃ tanmadhyaharijāntaram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For the end of the lunar day, diminished and increased by the half-duration, as formerly, calculate again the parallax in longitude for the times of contact (grāsa) and of separation (mokṣa), and find the difference between these and the parallax in longitude (harija) for the middle of the eclipse.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राक्कपालेऽधिकं मध्याद्भवेत्प्राग्रहणं यदि ।<br>मौक्षिकं लम्बनं हीनं पश्चार्धे तु विपर्ययः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākkapāle ’dhikaṃ madhyād bhavet prāgrahaṇaṃ yadi |<br>maukṣikaṃ lambanaṃ hīnaṃ paścārdhe tu viparyayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If, in the eastern hemisphere, the parallax in longitude for the contact is greater than that for the middle, and that for the separation less; and if, in the western hemisphere, the contrary is the case—</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदा मोक्षस्थितिदले देयं प्रग्रहणे तथा ।<br>हरिजान्तरकं शोध्यं यत्रैतत्स्याद्विपर्ययः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadā mokṣasthitidale deyaṃ pragrahaṇe tathā |<br>harijāntarakaṃ śodhyaṃ yatraitat syād viparyayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then the difference of parallax in longitude is to be added to the half-duration on the side of separation, and likewise on that of contact (pragrahaṇa); when the contrary is true, it is to be subtracted.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतदुक्तं कपालैक्ये तद्भेदे लम्बनैकता ।<br>स्वे स्वे स्थितिदले योज्या विमर्दार्धेऽपि चोक्तवत् ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etad uktaṃ kapālaikye tadbhede lambanaikatā |<br>sve sve sthitidale yojyā vimardārdhe ’pi coktavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These rules are given for cases where the two parallaxes are in the same hemisphere: where they are in different hemispheres, the sum of the parallaxes in longitude is to be added to the corresponding half-duration. The principles here stated apply also to the half-time of total obscuration.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="4.html"><span>Before</span> Calculating an eclipse of the moon</a>
+<a rel="next" href="6.html"><span>After</span> Drawing a diagram of an eclipse</a>
+</nav>
 </article>
 </main>
 </body>

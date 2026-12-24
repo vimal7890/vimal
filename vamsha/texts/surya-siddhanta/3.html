@@ -1,115 +1,473 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#20344a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sūrya Siddhānta 3 · Indic Library</title>
+<title>Sūrya Siddhānta 3: Finding direction, place and time from a shadow · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Sūrya Siddhānta, Adhyāya 3: 51 verses in Sanskrit and transliteration, with an English translation. It begins: śilātale 'mbusaṃśuddhe vajralepe 'pi vā same.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Sūrya Siddhānta, chapter 3: Finding direction, place and time from a shadow. 51 verses in Sanskrit and transliteration, with an English translation. “On a stony surface, made water-level, or upon hard plaster, made level, there draw an even circle, of a radius…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/surya-siddhanta/3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sūrya Siddhānta 3 · Indic Library">
-<meta property="og:description" content="Sūrya Siddhānta, Adhyāya 3: 51 verses in Sanskrit and transliteration, with an English translation. It begins: śilātale 'mbusaṃśuddhe vajralepe 'pi vā same.">
+<meta property="og:title" content="Sūrya Siddhānta 3: Finding direction, place and time from a shadow · Indic Library">
+<meta property="og:description" content="Sūrya Siddhānta, chapter 3: Finding direction, place and time from a shadow. 51 verses in Sanskrit and transliteration, with an English translation. “On a stony surface, made water-level, or upon hard plaster, made level, there draw an even circle, of a radius…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/surya-siddhanta/3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2.html">
+<link rel="next" href="4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Sūrya Siddhānta</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Sūrya Siddhānta</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Sūrya Siddhānta <span class="ref">3</span> <span class="ref-sa" lang="sa">३</span></h1>
-<p class="ch-sub">Adhyāya 3: 51 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Sūrya Siddhānta" data-sa="सूर्यसिद्धान्तः" data-ref="3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ३</p>
+<p class="over">Chapter 3</p>
+<h1>Finding direction, place and time from a shadow</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-surya-siddhanta">F.-E. Hall’s edition and others, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-surya-siddhanta">Ebenezer Burgess, 1860</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिलातलेऽम्बुसंशुद्धे वज्रलेपेऽपि वा समे ।<br>तत्र शङ्क्वङ्गुलैरिष्टैः समं मण्डलमालिखेत् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śilātale 'mbusaṃśuddhe vajralepe 'pi vā same |<br>tatra śaṅkvaṅgulair iṣṭaiḥ samaṃ maṇḍalam ālikhet ||</p></div><div class="bv-en" data-show="en"><p>On a stony surface, made water-level, or upon hard plaster, made level, there draw an even circle, of a radius equal to any required number of the digits (aṅgula) of the gnomon (śaṅku).</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तन्मध्ये स्थापयेच्छङ्कुं कल्पनाद्वादशाङ्गुलम् ।<br>तच्छायाग्रं स्पृशेद्यत्र वृत्ते पूर्वापरार्धयोः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tanmadhye sthāpayec chaṅkuṃ kalpanādvādaśāṅgulam |<br>tacchāyāgraṃ spṛśed yatra vṛtte pūrvāparārdhayoḥ ||</p></div><div class="bv-en" data-show="en"><p>At its centre set up the gnomon, of twelve digits of the measure fixed upon; and where the extremity of its shadow touches the circle in the former and after parts of the day,</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र बिन्दू विधायोभौ वृत्ते पूर्वापराभिधौ ।<br>तन्मध्ये तिमिना रेखा कर्तव्या दक्षिणोत्तरा ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra bindū vidhāyobhau vṛtte pūrvāparābhidhau |<br>tanmadhye timinā rekhā kartavyā dakṣiṇottarā ||</p></div><div class="bv-en" data-show="en"><p>There fixing two points upon the circle, and calling them the forenoon and afternoon points, draw midway between them, by means of a fish-figure (timi), a north and south line.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">याम्योत्तरदिशोर्मध्ये तिमिना पूर्वपश्चिमा ।<br>दिङ्मध्यमत्स्यैः संसाध्या विदिशस्तद्वदेव हि ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāmyottaradiśor madhye timinā pūrvapaścimā |<br>diṅmadhyamatsyaiḥ saṃsādhyā vidiśas tadvad eva hi ||</p></div><div class="bv-en" data-show="en"><p>Midway between the north and south directions draw, by a fish-figure, an east and west line: and in like manner also, by fish-figures (matsya) between the four cardinal directions, draw the intermediate directions.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुरस्रं बहिः कुर्यात्सूत्रैर्मध्याद्विनिर्गतैः ।<br>भुजसूत्राङ्गुलैस्तत्र दत्तैरिष्टप्रभा स्मृता ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturasraṃ bahiḥ kuryāt sūtrair madhyād vinirgataiḥ |<br>bhujasūtrāṅgulais tatra dattair iṣṭaprabhā smṛtā ||</p></div><div class="bv-en" data-show="en"><p>Draw a circumscribing square, by means of the lines going out from the centre; by the digits of its base-line (bhujasūtra) projected upon that is any given shadow reckoned.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राक्पश्चिमाश्रिता रेखा प्रोच्यते सममण्डले ।<br>उनण्डले च विषुवन्मण्डले परिकीर्त्यते ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākpaścimāśritā rekhā procyate samamaṇḍale |<br>unaṇḍale ca viṣuvanmaṇḍale parikīrtyate ||</p></div><div class="bv-en" data-show="en"><p>The east and west line is called the prime vertical (samamaṇḍala); it is likewise denominated the east and west hour circle (unmaṇḍala) and the equinoctial circle (viṣuvanmaṇḍala).</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रेखा प्राच्यपरा साध्या विषुवद्भाग्रगा तथा ।<br>इष्टच्छायाविषुवतोर्मध्यमग्राभिधीयते ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rekhā prācyaparā sādhyā viṣuvadbhāgragā tathā |<br>iṣṭacchāyāviṣuvator madhyam agrābhidhīyate ||</p></div><div class="bv-en" data-show="en"><p>Draw likewise an east and west line through the extremity of the equinoctial shadow (viṣuvadbhā); the interval between any given shadow and the line of the equinoctial shadow is denominated the measure of amplitude (agrā).</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शङ्कुच्छायाकृतियुतेर्मूलं कर्णोऽस्य वर्गतः ।<br>प्रोज्झ्य शङ्कुकृतिं मूलं छाया शङ्कुर्विपर्ययात् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṅkucchāyākṛtiyuter mūlaṃ karṇo 'sya vargataḥ |<br>projjhya śaṅkukṛtiṃ mūlaṃ chāyā śaṅkur viparyayāt ||</p></div><div class="bv-en" data-show="en"><p>The square root of the sum of the squares of the gnomon and shadow is the hypothenuse: if from the square of the latter the square of the gnomon be subtracted, the square root of the remainder is the shadow: the gnomon is found by the converse process.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिंशत्कृत्यो युगे भानां चक्रं प्राक्परिलम्बते ।<br>तद्गुणाद्भूदिनैर्भक्ताद्द्युगणाद्यदवाप्यते ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">triṃśatkṛtyo yuge bhānāṃ cakraṃ prāk parilambate |<br>tadguṇād bhūdinair bhaktād dyugaṇād yad avāpyate ||</p></div><div class="bv-en" data-show="en"><p>In an Age (yuga), the circle of the asterisms (bha) falls back eastward thirty score of revolutions. Of the result obtained after multiplying the sum of days (dyugaṇa) by this number, and dividing by the number of natural days in an Age,</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्दोस्त्रिघ्ना दशाप्तांशा विज्ञेया अयनाभिधाः ।<br>तत्संस्कृताद्ग्रहात्क्रान्तिच्छायाचरदलादिकम् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taddos trighnā daśāptāṃśā vijñeyā ayanābhidhāḥ |<br>tatsaṃskṛtād grahāt krānticchāyācaradalādikam ||</p></div><div class="bv-en" data-show="en"><p>Take the part which determines the sine, multiply it by three, and divide by ten; thus are found the degrees called those of the precession (ayanāṃśa). From the longitude of a planet as corrected by these are to be calculated the declination, shadow, ascensional difference (caradala), etc.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्फुटं दृक्तुल्यतां गच्छेदयने विषुवद्वये ।<br>प्राक्चक्रं चलितं हीने छायार्कात्करणागते ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sphuṭaṃ dṛktulyatāṃ gacched ayane viṣuvadvaye |<br>prāk cakraṃ calitaṃ hīne chāyārkāt karaṇāgate ||</p></div><div class="bv-en" data-show="en"><p>The circle, as thus corrected, accords with its observed place at the solstice (ayana) and at either equinox; it has moved eastward, when the longitude of the sun, as obtained by calculation, is less than that derived from the shadow,</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्तरांशैरथावृत्य पश्चाच्छेषैस्तथाधिके ।<br>एवं विषुवती छाया स्वदेशे या दिनार्धजा ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antarāṃśair athāvṛtya paścāc cheṣais tathādhike |<br>evaṃ viṣuvatī chāyā svadeśe yā dinārdhajā ||</p></div><div class="bv-en" data-show="en"><p>By the number of degrees of the difference; then, turning back, it has moved westward by the amount of difference, when the calculated longitude is greater. In like manner, the equatorial shadow which is cast at mid-day at one’s place of observation</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दक्षिणोत्तररेखायां सा तत्र विषुवत्प्रभा ।<br>शङ्कुच्छायाहते त्रिज्ये विषुवत्कर्णभाजिते ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇottararekhāyāṃ sā tatra viṣuvatprabhā |<br>śaṅkucchāyāhate trijye viṣuvatkarṇabhājite ||</p></div><div class="bv-en" data-show="en"><p>Upon the north and south line of the dial—that is the equinoctial shadow (viṣuvatprabhā) of that place. Radius, multiplied respectively by gnomon and shadow, and divided by the equinoctial hypothenuse,</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लम्बाक्षज्ये तयोश्चापे लम्बाक्षौ दक्षिणौ सदा ।<br>मध्यच्छाया भुजस्तेन गुणिता त्रिभमौर्विका ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lambākṣajye tayoś cāpe lambākṣau dakṣiṇau sadā |<br>madhyacchāyā bhujas tena guṇitā tribhamaurvikā ||</p></div><div class="bv-en" data-show="en"><p>Gives the sines of co-latitude (lamba) and of latitude (akṣa): the corresponding arcs are co-latitude and latitude, always south. The mid-day shadow is the base (bhuja); if radius be multiplied by that,</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वकर्णाप्ता धनुर्लिप्ता नतास्ता दक्षिणे भुजे ।<br>उत्तराश्चोत्तरे याम्यास्ताः सूर्यक्रान्तिलिप्तिकाः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svakarṇāptā dhanurliptā natās tā dakṣiṇe bhuje |<br>uttarāś cottare yāmyās tāḥ sūryakrāntiliptikāḥ ||</p></div><div class="bv-en" data-show="en"><p>And the product divided by the corresponding hypothenuse, the result, converted to arc, is the sun’s zenith-distance (nata), in minutes: this, when the base is south, is north, and when the base is north, is south. Of the sun’s zenith-distance and his declination, in minutes,</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिग्भेदे मिश्रिताः साम्ये विश्लिष्टाश्चाक्षलिप्तिकाः ।<br>ताभ्योऽक्षज्या च तद्वर्गं प्रोज्झ्य त्रिज्याकृतेः पदम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">digbhede miśritāḥ sāmye viśliṣṭāś cākṣaliptikāḥ |<br>tābhyo 'kṣajyā ca tadvargaṃ projjhya trijyākṛteḥ padam ||</p></div><div class="bv-en" data-show="en"><p>Take the sum, when their direction is different—the difference, when it is the same; the result is the latitude, in minutes. From this find the sine of latitude; subtract its square from the square of radius, and the square-root of the remainder</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">लम्बज्यार्कगुणाक्षज्या विषुवद्भाथ लम्बया ।<br>स्वाक्षार्कनतभागानां दिक्षाम्येऽन्तरमन्यथा ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">lambajyārkaguṇākṣajyā viṣuvadbhātha lambayā |<br>svākṣārkanatabhāgānāṃ dikṣāmye 'ntaram anyathā ||</p></div><div class="bv-en" data-show="en"><p>Is the sine of co-latitude. The sine of latitude, multiplied by twelve, and divided by the sine of co-latitude, gives the equinoctial shadow. The difference of the latitude of the place of observation and the sun’s meridian zenith-distance in degrees (natabhāgās), if their direction be the same, or their sum,</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दिग्भेदेऽपक्रमः शेषस्तस्य ज्या त्रिज्यया हता ।<br>परमापक्रमज्याप्ता चापं मेषादिगो रविः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">digbhede 'pakramaḥ śeṣas tasya jyā trijyayā hatā |<br>paramāpakramajyāptā cāpaṃ meṣādigo raviḥ ||</p></div><div class="bv-en" data-show="en"><p>If their direction be different, is the sun’s declination: if the sine of this latter be multiplied by radius and divided by the sine of greatest declination, the result, converted to arc, will be the sun’s longitude, if he is in the quadrant commencing with Aries;</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कर्क्यादौ प्रोज्झ्य चक्रार्धात्तुलादौ भार्धसंयुतात् ।<br>मृगादौ प्रोज्झ्य भगणान्मध्याह्नेऽर्कः स्फुटो भवेत् ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">karkyādau projjhya cakrārdhāt tulādau bhārdhasaṃyutāt |<br>mṛgādau projjhya bhagaṇān madhyāhne 'rkaḥ sphuṭo bhavet ||</p></div><div class="bv-en" data-show="en"><p>If in that commencing with Cancer, subtract from a half-circle; if in that commencing with Libra, add a half-circle; if in that commencing with Capricorn, subtract from a circle: the result, in each case, is the true (sphuṭa) longitude of the sun at mid-day.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तन्मान्दमसकृद्वामं फलं मध्यो दिवाकरः ।<br>स्वाक्षार्कापक्रमयुतिर्दिक्षाम्येऽन्तरमन्यथा ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tanmāndam asakṛd vāmaṃ phalaṃ madhyo divākaraḥ |<br>svākṣārkāpakramayutir dikṣāmye 'ntaram anyathā ||</p></div><div class="bv-en" data-show="en"><p>To this if the equation of the apsis (mānda phala) be repeatedly applied, with a contrary sign, the sun’s mean longitude will be found. The sum of the latitude of the place of observation and the sun’s declination, if their direction is the same, or, in the contrary case, their difference,</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेषं नतांशाः सूर्यस्य तद्बाहुज्या च कोटिज्या ।<br>शङ्कुमानाङ्गुलाभ्यस्ते भुजत्रिज्ये यथाक्रमम् ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ natāṃśāḥ sūryasya tadbāhujyā ca koṭijyā |<br>śaṅkumānāṅgulābhyaste bhujatrijye yathākramam ||</p></div><div class="bv-en" data-show="en"><p>is the sun’s meridian zenith-distance (natāṃśās); of that find the base-sine (bāhujyā) and the perpendicular-sine (koṭijyā). If, then, the base-sine and radius be multiplied respectively by the measure of the gnomon in digits,</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोटिज्यया विभज्याप्ते छायाकर्णावहर्दले ।<br>क्रान्तिज्या विषुवत्कर्णगुणाप्ता शङ्कुजीवया ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṭijyayā vibhajyāpte chāyākarṇāv ahardale |<br>krāntijyā viṣuvatkarṇaguṇāptā śaṅkujīvayā ||</p></div><div class="bv-en" data-show="en"><p>And divided by the perpendicular-sine, the results are the shadow and hypothenuse at mid-day. The sine of declination, multiplied by the equinoctial hypothenuse, and divided by the gnomon-sine (śaṅkujīvā),</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्काग्रा स्वेष्टकर्णघ्नी मध्यकर्णोद्धृता स्वका ।<br>विषुवद्भायुतार्काग्रा याम्ये स्यादुत्तरो भुजः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arkāgrā sveṣṭakarṇaghnī madhyakarṇoddhṛtā svakā |<br>viṣuvadbhāyutārkāgrā yāmye syād uttaro bhujaḥ ||</p></div><div class="bv-en" data-show="en"><p>Gives, when farther multiplied by the hypothenuse of any given shadow, and divided by radius (madhyakarṇa), the sun’s measure of amplitude (arkāgrā) corresponding to that shadow. The sum of the equinoctial shadow and the sun’s measure of amplitude (arkāgrā), when the sun is in the southern hemisphere, is the base, north;</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषुवत्याम्विशोध्योदग्गोले स्याद्बाहुरुत्तरः ।<br>विपर्ययाद्भुजो याम्यो भवेत्प्राच्यपरान्तरे ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣuvatyām viśodhyodaggole syād bāhur uttaraḥ |<br>viparyayād bhujo yāmyo bhavet prācyaparāntare ||</p></div><div class="bv-en" data-show="en"><p>When the sun is in the northern hemisphere, the base is found, if north, by subtracting the measure of amplitude from the equinoctial shadow; if south, by a contrary process—according to the direction of the interval between the end of the shadow and the east and west axis.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">माध्याह्निको भुजो नित्यं छाया माध्याह्निकी स्मृता ।<br>लम्बाक्षजीवे विषुवच्छायाद्वादशसङ्गुणे ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mādhyāhniko bhujo nityaṃ chāyā mādhyāhnikī smṛtā |<br>lambākṣajīve viṣuvacchāyādvādaśasaṅguṇe ||</p></div><div class="bv-en" data-show="en"><p>The mid-day base is invariably the midday shadow. Multiply the sines of co-latitude and of latitude respectively by the equinoctial shadow and by twelve,</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रान्तिज्याप्ते तु तौ कर्णौ सममण्डलगे रवौ ।<br>सौम्याक्षोना यदा कान्तिः स्यात्तदा द्युदलश्रवः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krāntijyāpte tu tau karṇau samamaṇḍalage ravau |<br>saumyākṣonā yadā kāntiḥ syāt tadā dyudalaśravaḥ ||</p></div><div class="bv-en" data-show="en"><p>And divide by the sine of declination; the results are the hypothenuse when the sun is on the prime vertical (samamaṇḍala). When north declination is less than the latitude, then the mid-day hypothenuse (śrava),</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विषुवच्छाययाभ्यस्तः कर्णो मध्याग्रयोद्धृतः ।<br>स्वक्रान्तिज्या त्रिजीवाघ्नी लम्बज्याप्ताग्रमौर्विका ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣuvacchāyayābhyastaḥ karṇo madhyāgrayoddhṛtaḥ |<br>svakrāntijyā trijīvāghnī lambajyāptāgramaurvikā ||</p></div><div class="bv-en" data-show="en"><p>Multiplied by the equinoctial shadow, and divided by the mid-day measure of amplitude (agrā), is the hypothenuse. If the sine of declination of a given time be multiplied by radius and divided by the sine of co-latitude, the result is the sine of amplitude (agramaurvikā).</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वेष्टकर्णहता भक्ता त्रिज्ययाग्राङ्गुलादिका ।<br>त्रिज्यावर्गार्धतोऽग्रज्यावर्गोनाद्द्वादशाहतात् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sveṣṭakarṇahatā bhaktā trijyayāgrāṅgulādikā |<br>trijyāvargārdhato 'grajyāvargonād dvādaśāhatāt ||</p></div><div class="bv-en" data-show="en"><p>And this, being farther multiplied by the hypothenuse of a given shadow at that time, and divided by radius, gives the measure of amplitude (agrā), in digits (aṅgula) etc. If from half the square of radius the square of the sine of amplitude (agrajyā) be subtracted, and the remainder multiplied by twelve,</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुनर्द्वादशनिघ्नाच्च लभ्यते यत्फलं बुधैः ।<br>शङ्कुवर्गार्धसंयुक्तविषुवद्वर्गभाजितात् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">punar dvādaśanighnāc ca labhyate yat phalaṃ budhaiḥ |<br>śaṅkuvargārdhasaṃyuktaviṣuvadvargabhājitāt ||</p></div><div class="bv-en" data-show="en"><p>And again multiplied by twelve, and then farther divided by the square of the equinoctial shadow increased by half the square of the gnomon—the result obtained by the wise</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेव करणी नाम तां पृथक्स्थापयेद्बुधः ।<br>अर्कघ्नी विषुवच्छायाग्रज्यया गुणिता तथा ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadeva karaṇī nāma tāṃ pṛthak sthāpayed budhaḥ |<br>arkaghnī viṣuvacchāyāgrajyayā guṇitā tathā ||</p></div><div class="bv-en" data-show="en"><p>Is called the “surd” (karaṇī): this let the wise man set down in two places. Then multiply the equinoctial shadow by twelve, and again by the sine of amplitude,</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भक्ता फलाख्यं तद्वर्गसंयुक्तकरणीपदम् ।<br>फलेन हीनसंयुक्तं दक्षिणोत्तरगोलयोः ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhaktā phalākhyaṃ tadvargasaṃyuktakaraṇīpadam |<br>phalena hīnasaṃyuktaṃ dakṣiṇottaragolayoḥ ||</p></div><div class="bv-en" data-show="en"><p>And divide as before: the result is styled the “fruit” (phala). Add its square to the “surd,” and take the square root of their sum; this, diminished and increased by the “fruit,” for the southern and northern hemispheres,</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">याम्ययोर्विदिशोः शङ्कुरेवं याम्योत्तरे रवौ ।<br>परिभ्रमति शङ्कोस्तु शङ्कुरुत्तरयोस्तु सः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yāmyayor vidiśoḥ śaṅkur evaṃ yāmyottare ravau |<br>paribhramati śaṅkos tu śaṅkur uttarayos tu saḥ ||</p></div><div class="bv-en" data-show="en"><p>Is the sine of altitude (śaṅku) of the southern intermediate directions (vidiś); and equally, whether the sun’s revolution take place to the south or to the north of the gnomon (śaṅku)— only, in the latter case, the sine of altitude is that of the northern intermediate directions.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्त्रिज्यावर्गविश्लेषान्मूलं दृग्ज्याभिधीयते ।<br>स्वशङ्कुना विभज्याप्ते दृक्त्रिज्ये द्वादशाहते ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tattrijyāvargaviśleṣān mūlaṃ dṛgjyābhidhīyate |<br>svaśaṅkunā vibhajyāpte dṛktrijye dvādaśāhate ||</p></div><div class="bv-en" data-show="en"><p>The square root of the difference of the squares of that and of radius is styled the sine of zenith-distance (dṛś) If, then, the sine of zenith-distance and radius be multiplied respectively by twelve, and divided by the sine of altitude,</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">छायाकर्णौ तु कोणेषु यथास्वं देशकालयोः ।<br>त्रिज्योदक्चरजायुक्ता याम्यायां तद्विवर्जिता ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">chāyākarṇau tu koṇeṣu yathāsvaṃ deśakālayoḥ |<br>trijyodakcarajāyuktā yāmyāyāṃ tadvivarjitā ||</p></div><div class="bv-en" data-show="en"><p>The results are the shadow and hypothenuse at the angles (koṇa), under the given circumstances of time and place. If radius be increased by the sine of ascensional difference (cara) when declination is north, or diminished by the same, when declination is south,</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्त्या नतोत्क्रमज्योना स्वहोरात्रार्धसङ्गुणा ।<br>त्रिज्याभक्ता भवेच्छेदो लम्बज्याघ्नोऽथ भाजितः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antyā natotkramajyonā svahorātrārdhasaṅguṇā |<br>trijyābhaktā bhavec chedo lambajyāghno 'tha bhājitaḥ ||</p></div><div class="bv-en" data-show="en"><p>The result is the day-measure (antyā); this, diminished by the versed sine (utkramajyā) of the hour-angle (nata), then multiplied by the day-radius and divided by radius, is the “divisor” (cheda); the latter, again, being multiplied by the sine of co-latitude (lamba), and divided</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">3.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिभज्यया भवेच्छङ्कुस्तद्वर्गं परिशोधयेत् ।<br>त्रिज्यावर्गात्पदं दृग्ज्या छायाकर्णौ तु पूर्ववत् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tribhajyayā bhavec chaṅkus tadvargaṃ pariśodhayet |<br>trijyāvargāt padaṃ dṛgjyā chāyākarṇau tu pūrvavat ||</p></div><div class="bv-en" data-show="en"><p>By radius, gives the sine of altitude (śaṅku): subtract its sine from that of radius, and the square root of the remainder is the sine of zenith-distance (dṛś): the shadow and its hypothenuse are found as in the preceding process.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">3.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभीष्टच्छाययाभ्यस्ता त्रिज्या तत्कर्णभाजिता ।<br>दृग्ज्या तद्वर्गसंशुद्धात्त्रिज्यावर्गाच्च यत्पदम् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhīṣṭacchāyayābhyastā trijyā tatkarṇabhājitā |<br>dṛgjyā tadvargasaṃśuddhāt trijyāvargāc ca yat padam ||</p></div><div class="bv-en" data-show="en"><p>If radius be multiplied by a given shadow, and divided by the corresponding hypothenuse, the result is the sine of zenith-distance (dṛś): the square root of the difference between the square of that and the square of radius</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">3.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शङ्कुः स त्रिभजीवाघ्नः स्वलम्बज्याविभाजितः ।<br>छेदः स त्रिज्ययाभ्यस्तः स्वाहोरात्रार्धभाजितः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śaṅkuḥ sa tribhajīvāghnaḥ svalambajyāvibhājitaḥ |<br>chedaḥ sa trijyayābhyastaḥ svāhorātrārdhabhājitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Is the sine of altitude (śaṅku); which, multiplied by radius and divided by the sine of co-latitude (lamba), gives the “divisor” (cheda); multiply the latter by radius, and divide by the radius of the diurnal circle,</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">3.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">उन्नतज्या तया हीना स्वान्त्या शेषस्य कार्मुकम् ।<br>उत्क्रमज्याभिरेवं स्युः प्राक्पश्चार्धनतासवः ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">unnatajyā tayā hīnā svāntyā śeṣasya kārmukam |<br>utkramajyābhir evaṃ syuḥ prākpaścārdhanatāsavaḥ ||</p></div><div class="bv-en" data-show="en"><p>And the quotient is the sine of the sun’s distance from the horizon (unnata); this, then, being subtracted from the daymeasure (antyā), and the remainder turned into arc by means of the table of versed sines, the final result is the hour-angle (nata), in respirations (asu), east or west.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">3.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">इष्टाग्राघ्नी तु लम्बज्या स्वकर्णाङ्गुलभाजिता ।<br>क्रान्तिज्या सा त्रिजीवाघ्नी परमापक्रमोद्धृता ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">iṣṭāgrāghnī tu lambajyā svakarṇāṅgulabhājitā |<br>krāntijyā sā trijīvāghnī paramāpakramoddhṛtā ||</p></div><div class="bv-en" data-show="en"><p>Multiply the sine of co-latitude by any given measure of amplitude (agrā), and divide by the corresponding hypothenuse in digits; the result is the sine of declination. This, again, is to be multiplied by radius, and divided by the sine of greatest declination;</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">3.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तच्चापं भादिकं क्षेत्रं पदैस्तत्र भवो रविः ।<br>इष्टेऽह्नि मध्ये प्राक्पश्चाद्धृते बाहुत्रयान्तरे ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">taccāpaṃ bhādikaṃ kṣetraṃ padais tatra bhavo raviḥ |<br>iṣṭe 'hni madhye prākpaścād dhṛte bāhutrayāntare ||</p></div><div class="bv-en" data-show="en"><p>The quotient, converted into arc, is, in signs, etc., the sun’s place in the quadrant; by means of the quadrants is then found the actual longitude of the sun at that point. Upon a given day, the distances of three bases, at noon, in the forenoon, and in the afternoon, being laid off,</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">3.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मत्स्यद्वयान्तरयुतेस्त्रिस्पृक्षूत्रेण भाभ्रमः ।<br>त्रिभद्युकर्णार्धगुणाः स्वाहोरात्रार्धभाजिताः ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">matsyadvayāntarayutes trispṛkṣūtreṇa bhābhramaḥ |<br>tribhadyukarṇārdhaguṇāḥ svāhorātrārdhabhājitāḥ ||</p></div><div class="bv-en" data-show="en"><p>From the point of intersection of the lines drawn between them by means of two fish-figures, (matsya), and with a radius touching the three points, is described the path of the shadow. Multiply by the day-radius of three signs, and divide by their own respective day-radii,</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">3.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रमादेकद्वित्रिभज्यास्तच्चापानि पृथक्पृथक् ।<br>स्वाधोऽधः परिशोध्याथ मेषाल्लङ्कोदयासवः ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kramād ekadvitribhajyās taccāpāni pṛthak pṛthak |<br>svādho 'dhaḥ pariśodhyātha meṣāl laṅkodayāsavaḥ ||</p></div><div class="bv-en" data-show="en"><p>In succession, the sines of one, of two, and of three signs; the quotients, converted into arc, being subtracted, each from the one following, give, beginning with Aries, the times of rising (udayāsavas) at Laṅkā;</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">3.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">खागाष्टयोऽर्थगोऽगैकाः शरत्र्यङ्कहिमांशवः ।<br>स्वदेशचरखण्डोना भवन्तीष्टोदयासवः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">khāgāṣṭayo 'rthago 'gaikāḥ śaratryaṅkahimāṃśavaḥ |<br>svadeśacarakhaṇḍonā bhavantīṣṭodayāsavaḥ ||</p></div><div class="bv-en" data-show="en"><p>Namely sixteen hundred and seventy, seventeen hundred and ninety-five, and nineteen hundred and thirty-five respirations. And these, diminished each by its portion of ascensional difference (carakhaṇḍa), as calculated for a given place, are the times of rising at that place.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">3.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यस्ता व्यस्तैर्युताः स्वैः स्वैः कर्कटाद्यास्ततस्त्रयः ।<br>उत्क्रमेण षडेवैते भवन्तीष्टास्तुलादयः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyastā vyastair yutāḥ svaiḥ svaiḥ karkaṭādyās tatas trayaḥ |<br>utkrameṇa ṣaḍevaite bhavantīṣṭās tulādayaḥ ||</p></div><div class="bv-en" data-show="en"><p>Invert them, and add their own portions of ascensional difference inverted, and the sums are the three signs beginning with Cancer: and these same six, in inverse order, are the other six, commencing with Libra.</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">3.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गतभोग्यासवः कार्या भास्करादिष्टकालिकात् ।<br>स्वोदयासुहता भुक्तभोग्या भक्ताः खवह्निभिः ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gatabhogyāsavaḥ kāryā bhāskarād iṣṭakālikāt |<br>svodayāsuhatā bhuktabhogyā bhaktāḥ khavahnibhiḥ ||</p></div><div class="bv-en" data-show="en"><p>From the longitude of the sun at a given time are to be calculated the ascensional equivalents of the parts past and to come of the sign in which he is: they are equal to the number of degrees traversed and to be traversed, multiplied by the ascensional equivalent (udayāsavas) of the sign, and divided by thirty;</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">3.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभीष्टघटिकासुभ्यो भोग्यासून्प्रविशोधयेत् ।<br>तद्वत्तदेष्यलग्नासूनेवं यातात्तथोत्क्रमात् ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhīṣṭaghaṭikāsubhyo bhogyāsūn praviśodhayet |<br>tadvat tadeṣyalagnāsūn evaṃ yātāt tathotkramāt ||</p></div><div class="bv-en" data-show="en"><p>Then, from the given time, reduced to respirations, subtract the equivalent, in respirations, of the part of the sign to come, and also the ascensional equivalents (lagnāsavas) of the following signs, in succession—so likewise, subtract the equivalents of the part past, and of the signs past, in inverse order;</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">3.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शेषं चेत्त्रिंशताभ्यस्तमशुद्धेन विभाजितम् ।<br>भागैर्युक्तं च हीनं च तल्लग्नं क्षितिजे तदा ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ cet triṃśatābhyastam aśuddhena vibhājitam |<br>bhāgair yuktaṃ ca hīnaṃ ca tallagnaṃ kṣitije tadā ||</p></div><div class="bv-en" data-show="en"><p>If there be a remainder, multiply it by thirty and divide by the equivalent of the unsubtracted sign; add the quotient, in degrees, to the whole signs, or subtract it from them: the result is the point of the ecliptic (lagna) which is at that time upon the horizon (kṣitija).</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">3.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राक्पश्चान्नतनाडीभिस्तस्माल्लङ्कोदयासुभिः ।<br>भानौ क्षयधने कृत्वा मध्यलग्नं तदा भवेत् ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākpaścān natanāḍībhis tasmāl laṅkodayāsubhiḥ |<br>bhānau kṣayadhane kṛtvā madhyalagnaṃ tadā bhavet ||</p></div><div class="bv-en" data-show="en"><p>So, from the east or west hour-angle (nata) of the sun, in nāḍīs, having made a similar calculation, by means of the equivalents in right ascension (laṅkodayāsavas), apply the result as an additive or subtractive equation to the sun’s longitude: the result is the point of the ecliptic then upon the meridian (madhyalagna).</p></div></div></div>
-<div class="bv" id="v50"><p class="bv-n"><a href="#v50">3.50</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भोग्यासूनूनकस्याथ भुक्तासूनधिकस्य च ।<br>सम्पीण्ड्यान्तरलग्नासूनेवं स्यात्कालसाधनम् ॥ ५० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhogyāsūn ūnakasyātha bhuktāsūn adhikasya ca |<br>sampīṇḍyāntaralagnāsūn evaṃ syāt kālasādhanam ||</p></div><div class="bv-en" data-show="en"><p>Add together the ascensional equivalents, in respirations, of the part of the sign to be traversed by the point having less longitude, of the part traversed by that having greater longitude, and of the intervening signs—thus is made the ascertainment of time (kālasādhana).</p></div></div></div>
-<div class="bv" id="v51"><p class="bv-n"><a href="#v51">3.51</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सूर्यादूने निशाशेषे लग्नेऽर्कादधिके दिवा ।<br>भचक्रार्धयुताद्भानोरधिक्केऽस्तमयात्परम् ॥ ५१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sūryād ūne niśāśeṣe lagne 'rkād adhike divā |<br>bhacakrārdhayutād bhānor adhikke 'stamayāt param ||</p></div><div class="bv-en" data-show="en"><p>When the longitude of the point of the ecliptic upon the horizon (lagna) is less than that of the sun, the time is in the latter part of the night; when greater, it is in the day-time; when greater than the longitude of the sun increased by half a revolution, it is after sunset.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिलातलेऽम्बुसंशुद्धे वज्रलेपेऽपि वा समे ।<br>तत्र शङ्क्वङ्गुलैरिष्टैः समं मण्डलमालिखेत् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śilātale ’mbusaṃśuddhe vajralepe ’pi vā same |<br>tatra śaṅkvaṅgulair iṣṭaiḥ samaṃ maṇḍalam ālikhet ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2.html">← 2</a><a class="next" rel="next" href="4.html">4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml">GRETIL</a>, data entry by Michio Yano, from F.-E. Hall’s edition (Calcutta, 1854–59) and others; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-surya-siddhanta">About this text</a>.</p>
-<p class="lic">English by Ebenezer Burgess, from <a href="https://archive.org/details/surya-siddhanta-burgess-translation">Translation of the Sûrya-Siddhânta (Journal of the American Oriental Society 6, New Haven, 1860)</a>; in the public domain. <a href="../../attributions.html#text-surya-siddhanta">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>On a stony surface, made water-level, or upon hard plaster, made level, there draw an even circle, of a radius equal to any required number of the digits (aṅgula) of the gnomon (śaṅku).</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तन्मध्ये स्थापयेच्छङ्कुं कल्पनाद्वादशाङ्गुलम् ।<br>तच्छायाग्रं स्पृशेद्यत्र वृत्ते पूर्वापरार्धयोः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tanmadhye sthāpayec chaṅkuṃ kalpanādvādaśāṅgulam |<br>tacchāyāgraṃ spṛśed yatra vṛtte pūrvāparārdhayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At its centre set up the gnomon, of twelve digits of the measure fixed upon; and where the extremity of its shadow touches the circle in the former and after parts of the day,</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र बिन्दू विधायोभौ वृत्ते पूर्वापराभिधौ ।<br>तन्मध्ये तिमिना रेखा कर्तव्या दक्षिणोत्तरा ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra bindū vidhāyobhau vṛtte pūrvāparābhidhau |<br>tanmadhye timinā rekhā kartavyā dakṣiṇottarā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There fixing two points upon the circle, and calling them the forenoon and afternoon points, draw midway between them, by means of a fish-figure (timi), a north and south line.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">याम्योत्तरदिशोर्मध्ये तिमिना पूर्वपश्चिमा ।<br>दिङ्मध्यमत्स्यैः संसाध्या विदिशस्तद्वदेव हि ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāmyottaradiśor madhye timinā pūrvapaścimā |<br>diṅmadhyamatsyaiḥ saṃsādhyā vidiśas tadvad eva hi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Midway between the north and south directions draw, by a fish-figure, an east and west line: and in like manner also, by fish-figures (matsya) between the four cardinal directions, draw the intermediate directions.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुरस्रं बहिः कुर्यात्सूत्रैर्मध्याद्विनिर्गतैः ।<br>भुजसूत्राङ्गुलैस्तत्र दत्तैरिष्टप्रभा स्मृता ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturasraṃ bahiḥ kuryāt sūtrair madhyād vinirgataiḥ |<br>bhujasūtrāṅgulais tatra dattair iṣṭaprabhā smṛtā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Draw a circumscribing square, by means of the lines going out from the centre; by the digits of its base-line (bhujasūtra) projected upon that is any given shadow reckoned.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राक्पश्चिमाश्रिता रेखा प्रोच्यते सममण्डले ।<br>उन्मण्डले च विषुवन्मण्डले परिकीर्त्यते ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākpaścimāśritā rekhā procyate samamaṇḍale |<br>unmaṇḍale ca viṣuvanmaṇḍale parikīrtyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The east and west line is called the prime vertical (samamaṇḍala); it is likewise denominated the east and west hour circle (unmaṇḍala) and the equinoctial circle (viṣuvanmaṇḍala).</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रेखा प्राच्यपरा साध्या विषुवद्भाग्रगा तथा ।<br>इष्टच्छायाविषुवतोर्मध्यमग्राभिधीयते ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rekhā prācyaparā sādhyā viṣuvadbhāgragā tathā |<br>iṣṭacchāyāviṣuvator madhyam agrābhidhīyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Draw likewise an east and west line through the extremity of the equinoctial shadow (viṣuvadbhā); the interval between any given shadow and the line of the equinoctial shadow is denominated the measure of amplitude (agrā).</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शङ्कुच्छायाकृतियुतेर्मूलं कर्णोऽस्य वर्गतः ।<br>प्रोज्झ्य शङ्कुकृतिं मूलं छाया शङ्कुर्विपर्ययात् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṅkucchāyākṛtiyuter mūlaṃ karṇo ’sya vargataḥ |<br>projjhya śaṅkukṛtiṃ mūlaṃ chāyā śaṅkur viparyayāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The square root of the sum of the squares of the gnomon and shadow is the hypothenuse: if from the square of the latter the square of the gnomon be subtracted, the square root of the remainder is the shadow: the gnomon is found by the converse process.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिंशत्कृत्यो युगे भानां चक्रं प्राक्परिलम्बते ।<br>तद्गुणाद्भूदिनैर्भक्ताद्द्युगणाद्यदवाप्यते ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">triṃśatkṛtyo yuge bhānāṃ cakraṃ prāk parilambate |<br>tadguṇād bhūdinair bhaktād dyugaṇād yad avāpyate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In an Age (yuga), the circle of the asterisms (bha) falls back eastward thirty score of revolutions. Of the result obtained after multiplying the sum of days (dyugaṇa) by this number, and dividing by the number of natural days in an Age,</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्दोस्त्रिघ्ना दशाप्तांशा विज्ञेया अयनाभिधाः ।<br>तत्संस्कृताद्ग्रहात्क्रान्तिच्छायाचरदलादिकम् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taddos trighnā daśāptāṃśā vijñeyā ayanābhidhāḥ |<br>tatsaṃskṛtād grahāt krānticchāyācaradalādikam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take the part which determines the sine, multiply it by three, and divide by ten; thus are found the degrees called those of the precession (ayanāṃśa). From the longitude of a planet as corrected by these are to be calculated the declination, shadow, ascensional difference (caradala), etc.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्फुटं दृक्तुल्यतां गच्छेदयने विषुवद्वये ।<br>प्राक्चक्रं चलितं हीने छायार्कात्करणागते ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sphuṭaṃ dṛktulyatāṃ gacched ayane viṣuvadvaye |<br>prāk cakraṃ calitaṃ hīne chāyārkāt karaṇāgate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The circle, as thus corrected, accords with its observed place at the solstice (ayana) and at either equinox; it has moved eastward, when the longitude of the sun, as obtained by calculation, is less than that derived from the shadow,</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्तरांशैरथावृत्य पश्चाच्छेषैस्तथाधिके ।<br>एवं विषुवती छाया स्वदेशे या दिनार्धजा ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antarāṃśair athāvṛtya paścāc cheṣais tathādhike |<br>evaṃ viṣuvatī chāyā svadeśe yā dinārdhajā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By the number of degrees of the difference; then, turning back, it has moved westward by the amount of difference, when the calculated longitude is greater. In like manner, the equatorial shadow which is cast at mid-day at one’s place of observation</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दक्षिणोत्तररेखायां सा तत्र विषुवत्प्रभा ।<br>शङ्कुच्छायाहते त्रिज्ये विषुवत्कर्णभाजिते ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dakṣiṇottararekhāyāṃ sā tatra viṣuvatprabhā |<br>śaṅkucchāyāhate trijye viṣuvatkarṇabhājite ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Upon the north and south line of the dial—that is the equinoctial shadow (viṣuvatprabhā) of that place. Radius, multiplied respectively by gnomon and shadow, and divided by the equinoctial hypothenuse,</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लम्बाक्षज्ये तयोश्चापे लम्बाक्षौ दक्षिणौ सदा ।<br>मध्यच्छाया भुजस्तेन गुणिता त्रिभमौर्विका ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lambākṣajye tayoś cāpe lambākṣau dakṣiṇau sadā |<br>madhyacchāyā bhujas tena guṇitā tribhamaurvikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gives the sines of co-latitude (lamba) and of latitude (akṣa): the corresponding arcs are co-latitude and latitude, always south. The mid-day shadow is the base (bhuja); if radius be multiplied by that,</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वकर्णाप्ता धनुर्लिप्ता नतास्ता दक्षिणे भुजे ।<br>उत्तराश्चोत्तरे याम्यास्ताः सूर्यक्रान्तिलिप्तिकाः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svakarṇāptā dhanurliptā natās tā dakṣiṇe bhuje |<br>uttarāś cottare yāmyās tāḥ sūryakrāntiliptikāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the product divided by the corresponding hypothenuse, the result, converted to arc, is the sun’s zenith-distance (nata), in minutes: this, when the base is south, is north, and when the base is north, is south. Of the sun’s zenith-distance and his declination, in minutes,</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिग्भेदे मिश्रिताः साम्ये विश्लिष्टाश्चाक्षलिप्तिकाः ।<br>ताभ्योऽक्षज्या च तद्वर्गं प्रोज्झ्य त्रिज्याकृतेः पदम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">digbhede miśritāḥ sāmye viśliṣṭāś cākṣaliptikāḥ |<br>tābhyo ’kṣajyā ca tadvargaṃ projjhya trijyākṛteḥ padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take the sum, when their direction is different—the difference, when it is the same; the result is the latitude, in minutes. From this find the sine of latitude; subtract its square from the square of radius, and the square-root of the remainder</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">लम्बज्यार्कगुणाक्षज्या विषुवद्भाथ लम्बया ।<br>स्वाक्षार्कनतभागानां दिक्साम्येऽन्तरमन्यथा ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">lambajyārkaguṇākṣajyā viṣuvadbhātha lambayā |<br>svākṣārkanatabhāgānāṃ diksāmye ’ntaram anyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is the sine of co-latitude. The sine of latitude, multiplied by twelve, and divided by the sine of co-latitude, gives the equinoctial shadow. The difference of the latitude of the place of observation and the sun’s meridian zenith-distance in degrees (natabhāgās), if their direction be the same, or their sum,</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दिग्भेदेऽपक्रमः शेषस्तस्य ज्या त्रिज्यया हता ।<br>परमापक्रमज्याप्ता चापं मेषादिगो रविः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">digbhede ’pakramaḥ śeṣas tasya jyā trijyayā hatā |<br>paramāpakramajyāptā cāpaṃ meṣādigo raviḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If their direction be different, is the sun’s declination: if the sine of this latter be multiplied by radius and divided by the sine of greatest declination, the result, converted to arc, will be the sun’s longitude, if he is in the quadrant commencing with Aries;</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कर्क्यादौ प्रोज्झ्य चक्रार्धात्तुलादौ भार्धसंयुतात् ।<br>मृगादौ प्रोज्झ्य भगणान्मध्याह्नेऽर्कः स्फुटो भवेत् ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">karkyādau projjhya cakrārdhāt tulādau bhārdhasaṃyutāt |<br>mṛgādau projjhya bhagaṇān madhyāhne ’rkaḥ sphuṭo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If in that commencing with Cancer, subtract from a half-circle; if in that commencing with Libra, add a half-circle; if in that commencing with Capricorn, subtract from a circle: the result, in each case, is the true (sphuṭa) longitude of the sun at mid-day.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तन्मान्दमसकृद्वामं फलं मध्यो दिवाकरः ।<br>स्वाक्षार्कापक्रमयुतिर्दिक्साम्येऽन्तरमन्यथा ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tanmāndam asakṛd vāmaṃ phalaṃ madhyo divākaraḥ |<br>svākṣārkāpakramayutir diksāmye ’ntaram anyathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To this if the equation of the apsis (mānda phala) be repeatedly applied, with a contrary sign, the sun’s mean longitude will be found. The sum of the latitude of the place of observation and the sun’s declination, if their direction is the same, or, in the contrary case, their difference,</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेषं नतांशाः सूर्यस्य तद्बाहुज्या च कोटिज्या ।<br>शङ्कुमानाङ्गुलाभ्यस्ते भुजत्रिज्ये यथाक्रमम् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ natāṃśāḥ sūryasya tadbāhujyā ca koṭijyā |<br>śaṅkumānāṅgulābhyaste bhujatrijye yathākramam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>is the sun’s meridian zenith-distance (natāṃśās); of that find the base-sine (bāhujyā) and the perpendicular-sine (koṭijyā). If, then, the base-sine and radius be multiplied respectively by the measure of the gnomon in digits,</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोटिज्यया विभज्याप्ते छायाकर्णावहर्दले ।<br>क्रान्तिज्या विषुवत्कर्णगुणाप्ता शङ्कुजीवया ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṭijyayā vibhajyāpte chāyākarṇāv ahardale |<br>krāntijyā viṣuvatkarṇaguṇāptā śaṅkujīvayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And divided by the perpendicular-sine, the results are the shadow and hypothenuse at mid-day. The sine of declination, multiplied by the equinoctial hypothenuse, and divided by the gnomon-sine (śaṅkujīvā),</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्काग्रा स्वेष्टकर्णघ्नी मध्यकर्णोद्धृता स्वका ।<br>विषुवद्भायुतार्काग्रा याम्ये स्यादुत्तरो भुजः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arkāgrā sveṣṭakarṇaghnī madhyakarṇoddhṛtā svakā |<br>viṣuvadbhāyutārkāgrā yāmye syād uttaro bhujaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gives, when farther multiplied by the hypothenuse of any given shadow, and divided by radius (madhyakarṇa), the sun’s measure of amplitude (arkāgrā) corresponding to that shadow. The sum of the equinoctial shadow and the sun’s measure of amplitude (arkāgrā), when the sun is in the southern hemisphere, is the base, north;</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषुवत्यां विशोध्योदग्गोले स्याद्बाहुरुत्तरः ।<br>विपर्ययाद्भुजो याम्यो भवेत्प्राच्यपरान्तरे ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣuvatyāṃ viśodhyodaggole syād bāhur uttaraḥ |<br>viparyayād bhujo yāmyo bhavet prācyaparāntare ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the sun is in the northern hemisphere, the base is found, if north, by subtracting the measure of amplitude from the equinoctial shadow; if south, by a contrary process—according to the direction of the interval between the end of the shadow and the east and west axis.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">माध्याह्निको भुजो नित्यं छाया माध्याह्निकी स्मृता ।<br>लम्बाक्षजीवे विषुवच्छायाद्वादशसङ्गुणे ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mādhyāhniko bhujo nityaṃ chāyā mādhyāhnikī smṛtā |<br>lambākṣajīve viṣuvacchāyādvādaśasaṅguṇe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The mid-day base is invariably the midday shadow. Multiply the sines of co-latitude and of latitude respectively by the equinoctial shadow and by twelve,</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रान्तिज्याप्ते तु तौ कर्णौ सममण्डलगे रवौ ।<br>सौम्याक्षोना यदा कान्तिः स्यात्तदा द्युदलश्रवः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krāntijyāpte tu tau karṇau samamaṇḍalage ravau |<br>saumyākṣonā yadā kāntiḥ syāt tadā dyudalaśravaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And divide by the sine of declination; the results are the hypothenuse when the sun is on the prime vertical (samamaṇḍala). When north declination is less than the latitude, then the mid-day hypothenuse (śrava),</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विषुवच्छाययाभ्यस्तः कर्णो मध्याग्रयोद्धृतः ।<br>स्वक्रान्तिज्या त्रिजीवाघ्नी लम्बज्याप्ताग्रमौर्विका ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣuvacchāyayābhyastaḥ karṇo madhyāgrayoddhṛtaḥ |<br>svakrāntijyā trijīvāghnī lambajyāptāgramaurvikā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiplied by the equinoctial shadow, and divided by the mid-day measure of amplitude (agrā), is the hypothenuse. If the sine of declination of a given time be multiplied by radius and divided by the sine of co-latitude, the result is the sine of amplitude (agramaurvikā).</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वेष्टकर्णहता भक्ता त्रिज्ययाग्राङ्गुलादिका ।<br>त्रिज्यावर्गार्धतोऽग्रज्यावर्गोनाद्द्वादशाहतात् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sveṣṭakarṇahatā bhaktā trijyayāgrāṅgulādikā |<br>trijyāvargārdhato ’grajyāvargonād dvādaśāhatāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And this, being farther multiplied by the hypothenuse of a given shadow at that time, and divided by radius, gives the measure of amplitude (agrā), in digits (aṅgula) etc. If from half the square of radius the square of the sine of amplitude (agrajyā) be subtracted, and the remainder multiplied by twelve,</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुनर्द्वादशनिघ्नाच्च लभ्यते यत्फलं बुधैः ।<br>शङ्कुवर्गार्धसंयुक्तविषुवद्वर्गभाजितात् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">punar dvādaśanighnāc ca labhyate yat phalaṃ budhaiḥ |<br>śaṅkuvargārdhasaṃyuktaviṣuvadvargabhājitāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And again multiplied by twelve, and then farther divided by the square of the equinoctial shadow increased by half the square of the gnomon—the result obtained by the wise</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेव करणी नाम तां पृथक्स्थापयेद्बुधः ।<br>अर्कघ्नी विषुवच्छायाग्रज्यया गुणिता तथा ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadeva karaṇī nāma tāṃ pṛthak sthāpayed budhaḥ |<br>arkaghnī viṣuvacchāyāgrajyayā guṇitā tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is called the “surd” (karaṇī): this let the wise man set down in two places. Then multiply the equinoctial shadow by twelve, and again by the sine of amplitude,</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भक्ता फलाख्यं तद्वर्गसंयुक्तकरणीपदम् ।<br>फलेन हीनसंयुक्तं दक्षिणोत्तरगोलयोः ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhaktā phalākhyaṃ tadvargasaṃyuktakaraṇīpadam |<br>phalena hīnasaṃyuktaṃ dakṣiṇottaragolayoḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And divide as before: the result is styled the “fruit” (phala). Add its square to the “surd,” and take the square root of their sum; this, diminished and increased by the “fruit,” for the southern and northern hemispheres,</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">याम्ययोर्विदिशोः शङ्कुरेवं याम्योत्तरे रवौ ।<br>परिभ्रमति शङ्कोस्तु शङ्कुरुत्तरयोस्तु सः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yāmyayor vidiśoḥ śaṅkur evaṃ yāmyottare ravau |<br>paribhramati śaṅkos tu śaṅkur uttarayos tu saḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is the sine of altitude (śaṅku) of the southern intermediate directions (vidiś); and equally, whether the sun’s revolution take place to the south or to the north of the gnomon (śaṅku)—only, in the latter case, the sine of altitude is that of the northern intermediate directions.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्त्रिज्यावर्गविश्लेषान्मूलं दृग्ज्याभिधीयते ।<br>स्वशङ्कुना विभज्याप्ते दृक्त्रिज्ये द्वादशाहते ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tattrijyāvargaviśleṣān mūlaṃ dṛgjyābhidhīyate |<br>svaśaṅkunā vibhajyāpte dṛktrijye dvādaśāhate ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The square root of the difference of the squares of that and of radius is styled the sine of zenith-distance (dṛś) If, then, the sine of zenith-distance and radius be multiplied respectively by twelve, and divided by the sine of altitude,</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">छायाकर्णौ तु कोणेषु यथास्वं देशकालयोः ।<br>त्रिज्योदक्चरजायुक्ता याम्यायां तद्विवर्जिता ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">chāyākarṇau tu koṇeṣu yathāsvaṃ deśakālayoḥ |<br>trijyodakcarajāyuktā yāmyāyāṃ tadvivarjitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The results are the shadow and hypothenuse at the angles (koṇa), under the given circumstances of time and place. If radius be increased by the sine of ascensional difference (cara) when declination is north, or diminished by the same, when declination is south,</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्त्या नतोत्क्रमज्योना स्वहोरात्रार्धसङ्गुणा ।<br>त्रिज्याभक्ता भवेच्छेदो लम्बज्याघ्नोऽथ भाजितः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antyā natotkramajyonā svahorātrārdhasaṅguṇā |<br>trijyābhaktā bhavec chedo lambajyāghno ’tha bhājitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The result is the day-measure (antyā); this, diminished by the versed sine (utkramajyā) of the hour-angle (nata), then multiplied by the day-radius and divided by radius, is the “divisor” (cheda); the latter, again, being multiplied by the sine of co-latitude (lamba), and divided</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिभज्यया भवेच्छङ्कुस्तद्वर्गं परिशोधयेत् ।<br>त्रिज्यावर्गात्पदं दृग्ज्या छायाकर्णौ तु पूर्ववत् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tribhajyayā bhavec chaṅkus tadvargaṃ pariśodhayet |<br>trijyāvargāt padaṃ dṛgjyā chāyākarṇau tu pūrvavat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>By radius, gives the sine of altitude (śaṅku): subtract its sine from that of radius, and the square root of the remainder is the sine of zenith-distance (dṛś): the shadow and its hypothenuse are found as in the preceding process.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभीष्टच्छाययाभ्यस्ता त्रिज्या तत्कर्णभाजिता ।<br>दृग्ज्या तद्वर्गसंशुद्धात्त्रिज्यावर्गाच्च यत्पदम् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhīṣṭacchāyayābhyastā trijyā tatkarṇabhājitā |<br>dṛgjyā tadvargasaṃśuddhāt trijyāvargāc ca yat padam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If radius be multiplied by a given shadow, and divided by the corresponding hypothenuse, the result is the sine of zenith-distance (dṛś): the square root of the difference between the square of that and the square of radius</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शङ्कुः स त्रिभजीवाघ्नः स्वलम्बज्याविभाजितः ।<br>छेदः स त्रिज्ययाभ्यस्तः स्वाहोरात्रार्धभाजितः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śaṅkuḥ sa tribhajīvāghnaḥ svalambajyāvibhājitaḥ |<br>chedaḥ sa trijyayābhyastaḥ svāhorātrārdhabhājitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Is the sine of altitude (śaṅku); which, multiplied by radius and divided by the sine of co-latitude (lamba), gives the “divisor” (cheda); multiply the latter by radius, and divide by the radius of the diurnal circle,</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">उन्नतज्या तया हीना स्वान्त्या शेषस्य कार्मुकम् ।<br>उत्क्रमज्याभिरेवं स्युः प्राक्पश्चार्धनतासवः ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">unnatajyā tayā hīnā svāntyā śeṣasya kārmukam |<br>utkramajyābhir evaṃ syuḥ prākpaścārdhanatāsavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And the quotient is the sine of the sun’s distance from the horizon (unnata); this, then, being subtracted from the day-measure (antyā), and the remainder turned into arc by means of the table of versed sines, the final result is the hour-angle (nata), in respirations (asu), east or west.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">इष्टाग्राघ्नी तु लम्बज्या स्वकर्णाङ्गुलभाजिता ।<br>क्रान्तिज्या सा त्रिजीवाघ्नी परमापक्रमोद्धृता ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">iṣṭāgrāghnī tu lambajyā svakarṇāṅgulabhājitā |<br>krāntijyā sā trijīvāghnī paramāpakramoddhṛtā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Multiply the sine of co-latitude by any given measure of amplitude (agrā), and divide by the corresponding hypothenuse in digits; the result is the sine of declination. This, again, is to be multiplied by radius, and divided by the sine of greatest declination;</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तच्चापं भादिकं क्षेत्रं पदैस्तत्र भवो रविः ।<br>इष्टेऽह्नि मध्ये प्राक्पश्चाद्धृते बाहुत्रयान्तरे ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">taccāpaṃ bhādikaṃ kṣetraṃ padais tatra bhavo raviḥ |<br>iṣṭe ’hni madhye prākpaścād dhṛte bāhutrayāntare ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The quotient, converted into arc, is, in signs, etc., the sun’s place in the quadrant; by means of the quadrants is then found the actual longitude of the sun at that point. Upon a given day, the distances of three bases, at noon, in the forenoon, and in the afternoon, being laid off,</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मत्स्यद्वयान्तरयुतेस्त्रिस्पृक्षूत्रेण भाभ्रमः ।<br>त्रिभद्युकर्णार्धगुणाः स्वाहोरात्रार्धभाजिताः ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">matsyadvayāntarayutes trispṛkṣūtreṇa bhābhramaḥ |<br>tribhadyukarṇārdhaguṇāḥ svāhorātrārdhabhājitāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the point of intersection of the lines drawn between them by means of two fish-figures, (matsya), and with a radius touching the three points, is described the path of the shadow. Multiply by the day-radius of three signs, and divide by their own respective day-radii,</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रमादेकद्वित्रिभज्यास्तच्चापानि पृथक्पृथक् ।<br>स्वाधोऽधः परिशोध्याथ मेषाल्लङ्कोदयासवः ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kramād ekadvitribhajyās taccāpāni pṛthak pṛthak |<br>svādho ’dhaḥ pariśodhyātha meṣāl laṅkodayāsavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In succession, the sines of one, of two, and of three signs; the quotients, converted into arc, being subtracted, each from the one following, give, beginning with Aries, the times of rising (udayāsavas) at Laṅkā;</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">खागाष्टयोऽर्थगोऽगैकाः शरत्र्यङ्कहिमांशवः ।<br>स्वदेशचरखण्डोना भवन्तीष्टोदयासवः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">khāgāṣṭayo ’rthago ’gaikāḥ śaratryaṅkahimāṃśavaḥ |<br>svadeśacarakhaṇḍonā bhavantīṣṭodayāsavaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Namely sixteen hundred and seventy, seventeen hundred and ninety-five, and nineteen hundred and thirty-five respirations. And these, diminished each by its portion of ascensional difference (carakhaṇḍa), as calculated for a given place, are the times of rising at that place.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यस्ता व्यस्तैर्युताः स्वैः स्वैः कर्कटाद्यास्ततस्त्रयः ।<br>उत्क्रमेण षडेवैते भवन्तीष्टास्तुलादयः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyastā vyastair yutāḥ svaiḥ svaiḥ karkaṭādyās tatas trayaḥ |<br>utkrameṇa ṣaḍevaite bhavantīṣṭās tulādayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Invert them, and add their own portions of ascensional difference inverted, and the sums are the three signs beginning with Cancer: and these same six, in inverse order, are the other six, commencing with Libra.</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गतभोग्यासवः कार्या भास्करादिष्टकालिकात् ।<br>स्वोदयासुहता भुक्तभोग्या भक्ताः खवह्निभिः ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gatabhogyāsavaḥ kāryā bhāskarād iṣṭakālikāt |<br>svodayāsuhatā bhuktabhogyā bhaktāḥ khavahnibhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>From the longitude of the sun at a given time are to be calculated the ascensional equivalents of the parts past and to come of the sign in which he is: they are equal to the number of degrees traversed and to be traversed, multiplied by the ascensional equivalent (udayāsavas) of the sign, and divided by thirty;</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभीष्टघटिकासुभ्यो भोग्यासून्प्रविशोधयेत् ।<br>तद्वत्तदेष्यलग्नासूनेवं यातात्तथोत्क्रमात् ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhīṣṭaghaṭikāsubhyo bhogyāsūn praviśodhayet |<br>tadvat tadeṣyalagnāsūn evaṃ yātāt tathotkramāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Then, from the given time, reduced to respirations, subtract the equivalent, in respirations, of the part of the sign to come, and also the ascensional equivalents (lagnāsavas) of the following signs, in succession—so likewise, subtract the equivalents of the part past, and of the signs past, in inverse order;</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शेषं चेत्त्रिंशताभ्यस्तमशुद्धेन विभाजितम् ।<br>भागैर्युक्तं च हीनं च तल्लग्नं क्षितिजे तदा ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śeṣaṃ cet triṃśatābhyastam aśuddhena vibhājitam |<br>bhāgair yuktaṃ ca hīnaṃ ca tallagnaṃ kṣitije tadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If there be a remainder, multiply it by thirty and divide by the equivalent of the unsubtracted sign; add the quotient, in degrees, to the whole signs, or subtract it from them: the result is the point of the ecliptic (lagna) which is at that time upon the horizon (kṣitija).</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राक्पश्चान्नतनाडीभिस्तस्माल्लङ्कोदयासुभिः ।<br>भानौ क्षयधने कृत्वा मध्यलग्नं तदा भवेत् ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākpaścān natanāḍībhis tasmāl laṅkodayāsubhiḥ |<br>bhānau kṣayadhane kṛtvā madhyalagnaṃ tadā bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So, from the east or west hour-angle (nata) of the sun, in nāḍīs, having made a similar calculation, by means of the equivalents in right ascension (laṅkodayāsavas), apply the result as an additive or subtractive equation to the sun’s longitude: the result is the point of the ecliptic then upon the meridian (madhyalagna).</p></div>
+</div>
+<div class="bv" id="v50">
+<p class="bv-n"><a href="#v50">50</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भोग्यासूनूनकस्याथ भुक्तासूनधिकस्य च ।<br>सम्पीण्ड्यान्तरलग्नासूनेवं स्यात्कालसाधनम् ॥⁠ ५० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhogyāsūn ūnakasyātha bhuktāsūn adhikasya ca |<br>sampīṇḍyāntaralagnāsūn evaṃ syāt kālasādhanam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Add together the ascensional equivalents, in respirations, of the part of the sign to be traversed by the point having less longitude, of the part traversed by that having greater longitude, and of the intervening signs—thus is made the ascertainment of time (kālasādhana).</p></div>
+</div>
+<div class="bv" id="v51">
+<p class="bv-n"><a href="#v51">51</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सूर्यादूने निशाशेषे लग्नेऽर्कादधिके दिवा ।<br>भचक्रार्धयुताद्भानोरधिकेऽस्तमयात्परम् ॥⁠ ५१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sūryād ūne niśāśeṣe lagne ’rkād adhike divā |<br>bhacakrārdhayutād bhānor adhike ’stamayāt param ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the longitude of the point of the ecliptic upon the horizon (lagna) is less than that of the sun, the time is in the latter part of the night; when greater, it is in the day-time; when greater than the longitude of the sun increased by half a revolution, it is after sunset.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2.html"><span>Before</span> Finding the true positions of the planets</a>
+<a rel="next" href="4.html"><span>After</span> Calculating an eclipse of the moon</a>
+</nav>
 </article>
 </main>
 </body>

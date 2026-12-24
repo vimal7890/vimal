@@ -1,86 +1,307 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#8c2a1c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devī Gītā 6 · Indic Library</title>
+<title>Devī Gītā 6: Meditating on Brahman, who dwells in the heart · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Devī Gītā, Adhyāya 6: 30 verses in Sanskrit and transliteration, with an English translation. It begins: ityādiyogayuktātmā dhyāyenmāṃ brahmarūpiṇīm.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Devī Gītā, chapter 6: Meditating on Brahman, who dwells in the heart. 30 verses in Sanskrit and transliteration, with an English translation. “Śrī Devī said: O Himālayas! Thus making one’s own self attached to the Yoga by the above-mentioned process and…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/devi-gita/6">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Devī Gītā 6 · Indic Library">
-<meta property="og:description" content="Devī Gītā, Adhyāya 6: 30 verses in Sanskrit and transliteration, with an English translation. It begins: ityādiyogayuktātmā dhyāyenmāṃ brahmarūpiṇīm.">
+<meta property="og:title" content="Devī Gītā 6: Meditating on Brahman, who dwells in the heart · Indic Library">
+<meta property="og:description" content="Devī Gītā, chapter 6: Meditating on Brahman, who dwells in the heart. 30 verses in Sanskrit and transliteration, with an English translation. “Śrī Devī said: O Himālayas! Thus making one’s own self attached to the Yoga by the above-mentioned process and…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/devi-gita/6">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="5.html">
+<link rel="next" href="7.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Devī Gītā</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Devī Gītā</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Devī Gītā <span class="ref">6</span> <span class="ref-sa" lang="sa">६</span></h1>
-<p class="ch-sub">Adhyāya 6: 30 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Devī Gītā" data-sa="देवीगीता" data-ref="6">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः ६</p>
+<p class="over">Chapter 6</p>
+<h1>Meditating on Brahman, who dwells in the heart</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-devi-gita">GRETIL’s text</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-devi-gita">Swami Vijnanananda, 1921–22</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">6.1</a></p><div class="bv-body"><div class="bv-sa"><p class="speaker" lang="sa" data-show="sa">देव्युवाच</p><p class="speaker" lang="sa-Latn" data-show="iast">devyuvāca</p><p class="sloka" lang="sa" data-show="sa">इत्यादियोगयुक्तात्मा ध्यायेन्मां ब्रह्मरूपिणीम् ।<br>भक्त्या निर्व्याजया राजन्नासने समुपस्थितः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ityādiyogayuktātmā dhyāyenmāṃ brahmarūpiṇīm |<br>bhaktyā nirvyājayā rājannāsane samupasthitaḥ ||</p></div><div class="bv-en" data-show="en"><p>Śrī Devī said:—O Himālayās! Thus making one’s own self attached to the Yoga by the above-mentioned process and sitting on a Yoga posture, one should meditate on My Brahma Nature with an unfeigned devotion.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">6.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आविः सन्निहितं गुहाचरं नाम महत्पदम् ।<br>अत्रैतत्सर्वमर्पितमेजत्प्राणन्निमिषच्च यत् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āviḥ sannihitaṃ guhācaraṃ nāma mahatpadam |<br>atraitat sarvam arpitam ejat prāṇannimiṣacca yat ||</p></div><div class="bv-en" data-show="en"><p>(How the knowledge of that Formless Existence and Imperishable Brahman arises, now hear.) He is manifest, near, yea, even moving in the hearts of all beings. He is the well-known Highest Goal. Know that all this whatever, waking, dreaming, or sleeping, which moves, breathes or blinks, is founded on Him.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">6.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतज्जानथ सदसद्वरेण्यं परं विज्ञानाद्यद्वरिष्ठं प्रजानाम् ।<br>यदर्चिमद्यदणुभ्योऽणु च यस्मिंल्लोका निहिता लोकिनश्च ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etajjānatha sadasadvareṇyaṃ paraṃ vijñānādyadvariṣṭhaṃ prajānām |<br>yadarcimadyadaṇubhyo 'ṇu ca yasmiṃllokā nihitā lokinaśca ||</p></div><div class="bv-en" data-show="en"><p>He is higher than Being and Non-being: higher than the Wisdom, He is the Best Object of adoration for all creatures. He is brilliant, smaller than the smallest and in Him the worlds are founded and the Rulers thereof.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">6.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तदेतदक्षरं ब्रह्म स प्राणस्तदु वाङ्मनः ।<br>तदेतत्सत्यममृतं तद्वेद्धव्यं सौम्य विद्धि ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadetadakṣaraṃ brahma sa prāṇastadu vāṅmanaḥ |<br>tadetat satyam amṛtaṃ tadveddhavyaṃ saumya viddhi ||</p></div><div class="bv-en" data-show="en"><p>He is the Imperishable Brahman. He is the Creator (Life), the Revealer of Sacred Knowledge (speech) and Omniscient (or the Cosmic Mind). This is the Truth. He is immortal, O Saumya! Know that He is the target to be hit.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">6.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">धनुर्गृहीत्वौपनिषदं महास्त्रं शरं ह्युपासानिशितं सन्धयीत ।<br>आयम्य तद्भावगतेन चेतसा लक्ष्यं तदेवाक्षरं सौम्य विद्धि ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dhanurgṛhītvaupaniṣadaṃ mahāstraṃ śaraṃ hyupāsāniśitaṃ sandhayīta |<br>āyamya tadbhāvagatena cetasā lakṣyaṃ tadevākṣaraṃ saumya viddhi ||</p></div><div class="bv-en" data-show="en"><p>Take hold of the Mystic Name as the bow, and know that the Brahman is the aim to be hit. Put on this the great weapon (Om), the arrow (of the mind) sharpened by meditation. Withdraw thyself from all objects, and with the mind absorbed in the idea of Brahman, hit the aim; for know, O Saumya! That Imperishable alone to be the Mark.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">6.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रणवो धनुः शरो ह्यात्मा ब्रह्म तल्लक्ष्यमुच्यते ।<br>अप्रमत्तेन वेद्धव्यं शरवत्तन्मयो भवेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">praṇavo dhanuḥ śaro hyātmā brahma tallakṣyam ucyate |<br>apramattena veddhavyaṃ śaravattanmayo bhavet ||</p></div><div class="bv-en" data-show="en"><p>The Great name “Om” is the bow, the mind is the arrow, and the Brahman is said to be the mark. It is to be hit by a man whose thoughts are concentrated, for then he enters the target.</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">6.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यस्मिन्द्यौश्च पृथिवी चान्तरिक्षमोतं मनः सह प्राणैश्च सर्वैः ।<br>तमेवैकं जानथात्मानमन्या वाचो विमुञ्चथामृतस्यैष सेतुः ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yasmin dyauśca pṛthivī cāntarikṣam otaṃ manaḥ saha prāṇaiśca sarvaiḥ |<br>tam evaikaṃ jānathātmānam anyā vāco vimuñcathāmṛtasyaiṣa setuḥ ||</p></div><div class="bv-en" data-show="en"><p>In Him are woven the heavens, and the interspaces, and mingle also with the senses. Know Him to be the one Support of all, the Ātman. Leave off all other words (as well as the worship of other deities). This (Ātman) is the refuge of the Immortals.</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">6.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अरा इव रथनाभौ संहता यत्र नाड्यः ।<br>स एषोऽन्तश्चरते बहुधा जायमानः ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">arā iva rathanābhau saṃhatā yatra nāḍyaḥ |<br>sa eṣo 'ntaścarate bahudhā jāyamānaḥ ||</p></div><div class="bv-en" data-show="en"><p>In Him the life-webs (nāḍīs) are fastened, as the spokes to the nave of a chariot; He is this (Ātman) that pervades the heart, and by his own free will manifests Himself in diverse ways (as Viśva, Taijasa, etc., in waking, sleeping, etc., states); and also as One as Prājña in the dreamless state.</p></div></div></div>
-<div class="bv"><p class="bv-n"><a href="#v9">6.9–10</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v9" data-n="6.9"><p class="sloka" lang="sa" data-show="sa">ओमित्येवं ध्यायथात्मानं स्वस्ति वः पाराय तमसः परस्तात् ।<br>दिव्ये ब्रह्मपुरे व्योम्नि आत्मा सम्प्रतिष्ठितः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">omityevaṃ dhyāyathātmānaṃ svasti vaḥ pārāya tamasaḥ parastāt |<br>divye brahmapure vyomni ātmā sampratiṣṭhitaḥ ||</p></div><div class="bv-part" id="v10" data-n="6.10"><p class="sloka" lang="sa" data-show="sa">मनोमयः प्राणशरीरनेता प्रतिष्ठितोऽन्ने हृदयं सन्निधाय ।<br>तद्विज्ञानेन परिपश्यन्ति धीरा आनन्दरूपममृतं यद्विभाति ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">manomayaḥ prāṇaśarīranetā pratiṣṭhito 'nne hṛdayaṃ sannidhāya |<br>tadvijñānena paripaśyanti dhīrā ānandarūpam amṛtaṃ yadvibhāti ||</p></div></div><div class="bv-en" data-show="en"><p>Meditate on the Ātman as Om (full of all auspicious qualities and who is the chief aim of the Vedas), in order to acquire the knowledge of the Paramātman, Who is beyond the Prakriti and the Śrī Tattva. Your welfare consists in such knowledge. He who is All-Wise, and All-Knowing, whose Greatness is thus manifested in the worlds, is to be meditated upon as the Ātman residing in the Ether, in the Fourth Dimensional Space, in the shining city of Brahman (the Heart). He is the Controller of the mind and the Guide of the senses and the body. He abides in the dense body, controlling the heart. He, the Ātman, when manifesting Himself as the Blissful and Immortal, is seen by the wise through the purity of the heart.</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">6.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भिद्यते हृदयग्रन्थिश्छिद्यन्ते सर्वसंशयाः ।<br>क्षीयन्ते चास्य कर्माणि तस्मिन्दृष्टे परावरे ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhidyate hṛdayagranthiśchidyante sarvasaṃśayāḥ |<br>kṣīyante cāsya karmāṇi tasmin dṛṣṭe parāvare ||</p></div><div class="bv-en" data-show="en"><p>The fetters of the Jīvas are cut asunder, the ties of Liṅga-dehas and Prakriti are removed (the effects of all) his works perish, when He is seen who is Supremely High (or when the Supremely High looks at the Jīva.)</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">6.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">हिरण्मये परे कोशे विराजं ब्रह्म निष्कलम् ।<br>तच्छुभ्रं ज्योतिषां ज्योतिस्तद्यदात्मविदो विदुः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">hiraṇmaye pare kośe virājaṃ brahma niṣkalam |<br>tacchubhraṃ jyotiṣāṃ jyotis tadyadātmavido viduḥ ||</p></div><div class="bv-en" data-show="en"><p>The Brahman (called Śiśumāram) free from all passions and parts (manifests in the external world) in the highest Golden Sheath (the Cosmic Egg). That is pure, that is the highest of Lights, it is that which the knowers of Ātman know.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">6.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न तत्र सूर्यो भाति न चन्द्रतारकं नेमा विद्युतो भान्ति कुतोऽयमग्निः ।<br>तमेव भान्तमनुभाति सर्वं तस्य भासा सर्वमिदं विभाति ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na tatra sūryo bhāti na candratārakaṃ nemā vidyuto bhānti kuto 'yam agniḥ |<br>tameva bhāntam anubhāti sarvaṃ tasya bhāsā sarvam idaṃ vibhāti ||</p></div><div class="bv-en" data-show="en"><p>The Sun does not shine there in His Presence nor the Moon and the Stars (for His Light is greater than theirs, they appear as if dark in that Effulgence, like the candle-light in the Sun). Nor do these lightnings, and much less this fire shine there. When He shines, everything shines after Him; by His Light all this becomes manifest.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">6.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मैवेदममृतं पुरस्ताद्ब्रह्म पश्चाद्ब्रह्म दक्षिणतश्चोत्तरेण ।<br>अधश्चोर्ध्वं च प्रसृतं ब्रह्मैवेदं विश्वं वरिष्ठम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmaivedam amṛtaṃ purastādbrahma paścādbrahma dakṣiṇataścottareṇa |<br>adhaścordhvaṃ ca prasṛtaṃ brahmaivedaṃ viśvaṃ variṣṭham ||</p></div><div class="bv-en" data-show="en"><p>The Eternally Free is verily this Brahman only. He is in the West, in the North and the South, in the Zenith and the Nadir. The Brahman alone is; it is He who pervades all directions. This Brahman alone is it who pervades. This Brahman alone is the Full (that exists in all time the Eternity). This Brahman is the Best.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">6.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतादृगनुभवो यस्य स कृतार्थो नरोत्तमः ।<br>ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">etādṛganubhavo yasya sa kṛtārtho narottamaḥ |<br>brahmabhūtaḥ prasannātmā na śocati na kāṅkṣati ||</p></div><div class="bv-en" data-show="en"><p>The man who realises thus is satisfied and has all that he wants to do and is considered as the best. He becomes Brahman and his Self is pleased and he neither wants anything nor becomes sorry.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">6.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वितीयाद्वै भयं राजंस्तदभावाद्बिभेति न ।<br>न तद्वियोगो मेऽप्यस्ति मद्वियोगोऽपि तस्य न ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvitīyādvai bhayaṃ rājaṃstadabhāvādbibheti na |<br>na tadviyogo me 'pyasti madviyogo 'pi tasya na ||</p></div><div class="bv-en" data-show="en"><p>O King! Fear comes from the idea of a second; where there is no second, fear does not exist. No danger then arises for him to be separated from Me. Nor I also get separated from him.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">6.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अहमेव स सोऽहं वै निश्चितं विद्धि पर्वत ।<br>मद्दर्शनं तु तत्र स्याद्यत्र ज्ञानी स्थितो मम ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aham eva sa so 'haṃ vai niścitaṃ viddhi parvata |<br>maddarśanaṃ tu tatra syādyatra jñānī sthito mama ||</p></div><div class="bv-en" data-show="en"><p>O Himālayās! Know that I am he and he is I. Know that I am seen there where My Jñānī resides.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">6.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाहं तीर्थे न कैलासे वैकुण्ठे वा न कर्हिचित् ।<br>वसामि किन्तु मज्ज्ञानिहृदयाम्भोजमध्यमे ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nāhaṃ tīrthe na kailāse vaikuṇṭhe vā na karhicit |<br>vasāmi kintu majjñānihṛdayāmbhojamadhyame ||</p></div><div class="bv-en" data-show="en"><p>Neither I dwell in any sacred place of pilgrimage, nor do I live in Kailāsa nor in Vaikuṇṭha nor in any other place. I dwell in the heart lotus of My Jñānī.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">6.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मत्पूजाकोटिफलदं सकृन्मज्ज्ञानिनोऽर्चनम् ।<br>कुलं पवित्रं तस्यास्ति जननी कृतकृत्यका ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">matpūjākoṭiphaladaṃ sakṛnmajjñānino 'rcanam |<br>kulaṃ pavitraṃ tasyāsti jananī kṛtakṛtyakā ||</p></div><div class="bv-en" data-show="en"><p>The blessed man who worships once My Jñānī, gets Koṭi times the fruit of worshipping Me. His family is rendered pure and his mother becomes blessed.</p></div></div></div>
-<div class="bv"><p class="bv-n"><a href="#v20">6.20–25</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v20" data-n="6.20"><p class="sloka" lang="sa" data-show="sa">विश्वम्भरा पुण्यवती चिल्लयो यस्य चेतसः ।<br>ब्रह्मज्ञानं तु यत्पृष्टं त्वया पर्वत सत्तम ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viśvambharā puṇyavatī cillayo yasya cetasaḥ |<br>brahmajñānaṃ tu yatpṛṣṭaṃ tvayā parvata sattama ||</p></div><div class="bv-part" id="v21" data-n="6.21"><p class="sloka" lang="sa" data-show="sa">कथितं तन्मया सर्वं नातो वक्तव्यमस्ति हि ।<br>इदं ज्येष्ठाय पुत्राय भक्तियुक्ताय शीलिने ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kathitaṃ tanmayā sarvaṃ nāto vaktavyam asti hi |<br>idaṃ jyeṣṭhāya putrāya bhaktiyuktāya śīline ||</p></div><div class="bv-part" id="v22" data-n="6.22"><p class="sloka" lang="sa" data-show="sa">शिष्याय च यथोक्ताय वक्तव्यं नान्यथा क्वचित् ।<br>यस्य देवे परा भक्तिर्यथा देवे तथा गुरौ ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śiṣyāya ca yathoktāya vaktavyaṃ nānyathā kvacit |<br>yasya deve parā bhaktiryathā deve tathā gurau ||</p></div><div class="bv-part" id="v23" data-n="6.23"><p class="sloka" lang="sa" data-show="sa">तस्यैते कथिता ह्यर्थाः प्रकाशन्ते महात्मनः ।<br>येनोपदिष्टाविद्येयं स एव परमेश्वरः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyaite kathitā hyarthāḥ prakāśante mahātmanaḥ |<br>yenopadiṣṭāvidyeyaṃ sa eva parameśvaraḥ ||</p></div><div class="bv-part" id="v24" data-n="6.24"><p class="sloka" lang="sa" data-show="sa">यस्यायं सुकृतं कर्तुमसमर्थस्ततो ऋणी ।<br>पित्रोरप्यधिकः प्रोक्तो ब्रह्मजन्मप्रदायकः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yasyāyaṃ sukṛtaṃ kartum asamarthastato ṛṇī |<br>pitrorapyadhikaḥ prokto brahmajanmapradāyakaḥ ||</p></div><div class="bv-part" id="v25" data-n="6.25"><p class="sloka" lang="sa" data-show="sa">पितृजातं जन्म नष्टं नेत्थं जातं कदाचन ।<br>तस्मै न द्रुह्येदित्यादि निगमोऽप्यवदन्नग ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitṛjātaṃ janma naṣṭaṃ netthaṃ jātaṃ kadācana |<br>tasmai na druhyedityādi nigamo 'pyavadannaga ||</p></div></div><div class="bv-en" data-show="en"><p>He whose heart is diluted in the all-pervading Brahma Consciousness, purifies this whole world. There is no doubt in this. O Best of Mountains! I have now told everything that you asked about Brahma Jñāna. Nothing now remains to be further described. This Brahma Vidyā (science of the knowledge of Brahma) is to be imparted to the eldest son, who is devoted and of good character and to him who is endowed with the good qualities as enumerated in the Śāstras and not to be given to any other person. He who is fully devoted to his Iṣṭa Deva and who is equally devoted to his Guru, to him the high-minded persons should declare the Brahma Vidyā. Verily, he is God himself, who advises this Brahma Vidyā; no one is able to repay the debts due to him. He who gives birth to a man in Brahma, is, no doubt, superior to the ordinary father; for the birth that a father gives is destroyed; but the birth in Brahma that is given by the Guru is never destroyed. So the Śruti says:—Never do harm to the Guru who imparts the knowledge of Brahma.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">6.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्माच्छास्त्रस्य सिद्धान्तो ब्रह्मदाता गुरुः परः ।<br>शिवे रुष्टे गुरुस्त्राता गुरौ रुष्टे न शङ्करः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmācchāstrasya siddhānto brahmadātā guruḥ paraḥ |<br>śive ruṣṭe gurustrātā gurau ruṣṭe na śaṅkaraḥ ||</p></div><div class="bv-en" data-show="en"><p>In all the Siddhāntas (decided conclusions) of the Śāstras, it is stated that the Guru who imparts the knowledge of Brahman is the best and the most honourable. If Śiva, becomes angry, the Guru can save; but when the Guru becomes angry, Śaṅkara cannot save.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">6.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मात्सर्वप्रयत्नेन श्रीगुरुं तोषयेन्नग ।<br>कायेन मनसा वाचा सर्वदा तत्परो भवेत् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmāt sarvaprayatnena śrīguruṃ toṣayennaga |<br>kāyena manasā vācā sarvadā tatparo bhavet ||</p></div><div class="bv-en" data-show="en"><p>So the Guru should be served with the utmost care. So the Guru must be served with all the cares that are possible by body, mind, and word one should always please Him.</p></div></div></div>
-<div class="bv"><p class="bv-n"><a href="#v28">6.28–30</a></p><div class="bv-body"><div class="bv-sa"><div class="bv-part" id="v28" data-n="6.28"><p class="sloka" lang="sa" data-show="sa">अन्यथा तु कृतघ्नः स्यात्कृतघ्ने नास्ति निष्कृतिः ।<br>इन्द्रेणाथर्वणायोक्ता शिरश्छेद प्रतिज्ञया ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyathā tu kṛtaghnaḥ syāt kṛtaghne nāsti niṣkṛtiḥ |<br>indreṇātharvaṇāyoktā śiraścheda pratijñayā ||</p></div><div class="bv-part" id="v29" data-n="6.29"><p class="sloka" lang="sa" data-show="sa">अश्विभ्यां कथने तस्य शिरश्छिन्नं च वज्रिणा ।<br>अश्वीयं तच्छिरो नष्टं दृष्ट्वा वैद्यौ सुरोत्तमौ ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśvibhyāṃ kathane tasya śiraśchinnaṃ ca vajriṇā |<br>aśvīyaṃ tacchiro naṣṭaṃ dṛṣṭvā vaidyau surottamau ||</p></div><div class="bv-part" id="v30" data-n="6.30"><p class="sloka" lang="sa" data-show="sa">पुनः संयोजितं स्वीयं ताभ्यां मुनिशिरस्तदा ।<br>इति सङ्कटसम्पाद्या ब्रह्मविद्या नगाधिप ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">punaḥ saṃyojitaṃ svīyaṃ tābhyāṃ muniśirastadā |<br>iti saṅkaṭasampādyā brahmavidyā nagādhipa ||</p></div></div><div class="bv-en" data-show="en"><p>Otherwise he becomes ungrateful and he is not saved. O Best of Mountains! It is very difficult to acquire Brahma Jñāna. Hear a story. A Muni named Dadhyam of Ātharvaṇa family went to Indra and prayed to him to give Brahma Jñāna. Indra said:—“I would give you Brahma-Jñāna, but if you impart it to any other body, I would sever your head.” Dadhyam agreed to this and Indra gave him the Brahma-Jñāna. After a few days, the two Aśvins came to the Muni and prayed for Brahma Vidyā. The Muni said:—“If I give you the Brahma-Vidyā, Indra, will cut off my head.” Hearing this the two Aśvins said:—“We will cut your head and keep it elsewhere and we will attach the head of a horse to your body. Instruct us with the mouth of this horse and when Indra will cut off your this mouth, we will replace your former head.” When they said so, the Muni gave them the Brahma-Vidyā. Indra cut off his head by his thunderbolt. When the horse-head of the Muni was cut off, the two physicians of the Devas replaced his original head. This is widely known in all the Vedas. O Chief of Mountains! He becomes blessed who gets this the Brahma-Vidyā.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="speaker" lang="sa" data-show="sa">देव्युवाच</p>
+<p class="speaker" lang="sa-Latn" data-show="iast">devy uvāca</p>
+<p class="sloka" lang="sa" data-show="sa">इत्यादियोगयुक्तात्मा ध्यायेन्मां ब्रह्मरूपिणीम् ।<br>भक्त्या निर्व्याजया राजन्नासने समुपस्थितः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ityādiyogayuktātmā dhyāyen māṃ brahmarūpiṇīm |<br>bhaktyā nirvyājayā rājann āsane samupasthitaḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="5.html">← 5</a><a class="next" rel="next" href="7.html">7 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_devIgItA.xml">GRETIL</a>; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-devi-gita">About this text</a>.</p>
-<p class="lic">English by Swami Vijnanananda, from <a href="https://archive.org/details/SrimadDeviBhagavatamEnglish">The Srimad Devi Bhagawatam (Sacred Books of the Hindus 26, Allahabad, 1921–22)</a>; in the public domain. <a href="../../attributions.html#text-devi-gita">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Śrī Devī said: O Himālayas! Thus making one’s own self attached to the Yoga by the above-mentioned process and sitting on a Yoga posture, one should meditate on My Brahman Nature with an unfeigned devotion.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आविः सन्निहितं गुहाचरं नाम महत्पदम् ।<br>अत्रैतत्सर्वमर्पितमेजत्प्राणन्निमिषच्च यत् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āviḥ sannihitaṃ guhācaraṃ nāma mahat padam |<br>atraitat sarvam arpitam ejat prāṇan nimiṣac ca yat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(How the knowledge of that Formless Existence and Imperishable Brahman arises, now hear.) He is manifest, near, yea, even moving in the hearts of all beings. He is the well-known Highest Goal. Know that all this whatever, waking, dreaming, or sleeping, which moves, breathes or blinks, is founded on Him.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतज्जानथ सदसद्वरेण्यं परं विज्ञानाद्यद्वरिष्ठं प्रजानाम् ।<br>यदर्चिमद्यदणुभ्योऽणु च यस्मिंल्लोका निहिता लोकिनश्च ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etaj jānatha sad asad vareṇyaṃ paraṃ vijñānād yad variṣṭhaṃ prajānām |<br>yad arcimad yad aṇubhyo ’ṇu ca yasmiṃl lokā nihitā lokinaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is higher than Being and Non-being: higher than the Wisdom, He is the Best Object of adoration for all creatures. He is brilliant, smaller than the smallest and in Him the worlds are founded and the Rulers thereof.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तदेतदक्षरं ब्रह्म स प्राणस्तदु वाङ्मनः ।<br>तदेतत्सत्यममृतं तद्वेद्धव्यं सौम्य विद्धि ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tad etad akṣaraṃ brahma sa prāṇas tad u vāṅ manaḥ |<br>tad etat satyam amṛtaṃ tad veddhavyaṃ saumya viddhi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is the Imperishable Brahman. He is the Creator (Life), the Revealer of Sacred Knowledge (speech) and Omniscient (or the Cosmic Mind). This is the Truth. He is immortal, O Saumya! Know that He is the target to be hit.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">धनुर्गृहीत्वौपनिषदं महास्त्रं शरं ह्युपासानिशितं सन्धयीत ।<br>आयम्य तद्भावगतेन चेतसा लक्ष्यं तदेवाक्षरं सौम्य विद्धि ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dhanur gṛhītvaupaniṣadaṃ mahāstraṃ śaraṃ hy upāsāniśitaṃ sandhayīta |<br>āyamya tadbhāvagatena cetasā lakṣyaṃ tad evākṣaraṃ saumya viddhi ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Take hold of the Mystic Name as the bow, and know that the Brahman is the aim to be hit. Put on this the great weapon (Om), the arrow (of the mind) sharpened by meditation. Withdraw thyself from all objects, and with the mind absorbed in the idea of Brahman, hit the aim; for know, O Saumya! That Imperishable alone to be the Mark.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रणवो धनुः शरो ह्यात्मा ब्रह्म तल्लक्ष्यमुच्यते ।<br>अप्रमत्तेन वेद्धव्यं शरवत्तन्मयो भवेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">praṇavo dhanuḥ śaro hy ātmā brahma tal lakṣyam ucyate |<br>apramattena veddhavyaṃ śaravat tanmayo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Great name “Om” is the bow, the mind is the arrow, and the Brahman is said to be the mark. It is to be hit by a man whose thoughts are concentrated, for then he enters the target.</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यस्मिन्द्यौश्च पृथिवी चान्तरिक्षमोतं मनः सह प्राणैश्च सर्वैः ।<br>तमेवैकं जानथात्मानमन्या वाचो विमुञ्चथामृतस्यैष सेतुः ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yasmin dyauś ca pṛthivī cāntarikṣam otaṃ manaḥ saha prāṇaiś ca sarvaiḥ |<br>tam evaikaṃ jānathātmānam anyā vāco vimuñcathāmṛtasyaiṣa setuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In Him are woven the heavens, and the interspaces, and mingle also with the senses. Know Him to be the one Support of all, the Ātman. Leave off all other words (as well as the worship of other deities). This (Ātman) is the refuge of the Immortals.</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अरा इव रथनाभौ संहता यत्र नाड्यः ।<br>स एषोऽन्तश्चरते बहुधा जायमानः ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">arā iva rathanābhau saṃhatā yatra nāḍyaḥ |<br>sa eṣo ’ntaś carate bahudhā jāyamānaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In Him the life-webs (nāḍīs) are fastened, as the spokes to the nave of a chariot; He is this (Ātman) that pervades the heart, and by his own free will manifests Himself in diverse ways (as Viśva, Taijasa, etc., in waking, sleeping, etc., states); and also as One as Prājña in the dreamless state.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ओमित्येवं ध्यायथात्मानं स्वस्ति वः पाराय तमसः परस्तात् ।<br>दिव्ये ब्रह्मपुरे व्योम्नि आत्मा सम्प्रतिष्ठितः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">om ity evaṃ dhyāyathātmānaṃ svasti vaḥ pārāya tamasaḥ parastāt |<br>divye brahmapure vyomni ātmā sampratiṣṭhitaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Meditate on the Ātman as Om (full of all auspicious qualities and who is the chief aim of the Vedas), in order to acquire the knowledge of the Paramātman, Who is beyond the Prakṛti and the Śrī Tattva. Your welfare consists in such knowledge. He who is All-Wise, and All-Knowing, whose Greatness is thus manifested in the worlds, is to be meditated upon as the Ātman residing in the Ether, in the Fourth Dimensional Space, in the shining city of Brahman (the Heart).</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मनोमयः प्राणशरीरनेता प्रतिष्ठितोऽन्ने हृदयं सन्निधाय ।<br>तद्विज्ञानेन परिपश्यन्ति धीरा आनन्दरूपममृतं यद्विभाति ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">manomayaḥ prāṇaśarīranetā pratiṣṭhito ’nne hṛdayaṃ sannidhāya |<br>tad vijñānena paripaśyanti dhīrā ānandarūpam amṛtaṃ yad vibhāti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He is the Controller of the mind and the Guide of the senses and the body. He abides in the dense body, controlling the heart. He, the Ātman, when manifesting Himself as the Blissful and Immortal, is seen by the wise through the purity of the heart.</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भिद्यते हृदयग्रन्थिश्छिद्यन्ते सर्वसंशयाः ।<br>क्षीयन्ते चास्य कर्माणि तस्मिन्दृष्टे परावरे ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhidyate hṛdayagranthiś chidyante sarvasaṃśayāḥ |<br>kṣīyante cāsya karmāṇi tasmin dṛṣṭe parāvare ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The fetters of the Jīvas are cut asunder, the ties of Liṅgadehas and Prakṛti are removed (the effects of all) his works perish, when He is seen who is Supremely High (or when the Supremely High looks at the Jīva.)</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">हिरण्मये परे कोशे विराजं ब्रह्म निष्कलम् ।<br>तच्छुभ्रं ज्योतिषां ज्योतिस्तद्यदात्मविदो विदुः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">hiraṇmaye pare kośe virājaṃ brahma niṣkalam |<br>tac chubhraṃ jyotiṣāṃ jyotis tad yad ātmavido viduḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Brahman (called Śiśumāra) free from all passions and parts (manifests in the external world) in the highest Golden Sheath (the Cosmic Egg). That is pure, that is the highest of Lights, it is that which the knowers of Ātman know.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न तत्र सूर्यो भाति न चन्द्रतारकं नेमा विद्युतो भान्ति कुतोऽयमग्निः ।<br>तमेव भान्तमनुभाति सर्वं तस्य भासा सर्वमिदं विभाति ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na tatra sūryo bhāti na candratārakaṃ nemā vidyuto bhānti kuto ’yam agniḥ |<br>tam eva bhāntam anubhāti sarvaṃ tasya bhāsā sarvam idaṃ vibhāti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Sun does not shine there in His Presence nor the Moon and the Stars (for His Light is greater than theirs, they appear as if dark in that Effulgence, like the candle-light in the Sun). Nor do these lightnings, and much less this fire shine there. When He shines, everything shines after Him; by His Light all this becomes manifest.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मैवेदममृतं पुरस्ताद्ब्रह्म पश्चाद्ब्रह्म दक्षिणतश्चोत्तरेण ।<br>अधश्चोर्ध्वं च प्रसृतं ब्रह्मैवेदं विश्वं वरिष्ठम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmaivedam amṛtaṃ purastād brahma paścād brahma dakṣiṇataś cottareṇa |<br>adhaś cordhvaṃ ca prasṛtaṃ brahmaivedaṃ viśvaṃ variṣṭham ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Eternally Free is verily this Brahman only. He is in the West, in the North and the South, in the Zenith and the Nadir. The Brahman alone is; it is He who pervades all directions. This Brahman alone is it who pervades. This Brahman alone is the Full (that exists in all time the Eternity). This Brahman is the Best.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतादृगनुभवो यस्य स कृतार्थो नरोत्तमः ।<br>ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">etādṛg anubhavo yasya sa kṛtārtho narottamaḥ |<br>brahmabhūtaḥ prasannātmā na śocati na kāṅkṣati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The man who realises thus is satisfied and has all that he wants to do and is considered as the best. He becomes Brahman and his Self is pleased and he neither wants anything nor becomes sorry.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वितीयाद्वै भयं राजंस्तदभावाद्बिभेति न ।<br>न तद्वियोगो मेऽप्यस्ति मद्वियोगोऽपि तस्य न ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvitīyād vai bhayaṃ rājaṃs tadabhāvād bibheti na |<br>na tadviyogo me ’py asti madviyogo ’pi tasya na ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O King! Fear comes from the idea of a second; where there is no second, fear does not exist. No danger then arises for him to be separated from Me. Nor I also get separated from him.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अहमेव स सोऽहं वै निश्चितं विद्धि पर्वत ।<br>मद्दर्शनं तु तत्र स्याद्यत्र ज्ञानी स्थितो मम ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aham eva sa so ’haṃ vai niścitaṃ viddhi parvata |<br>maddarśanaṃ tu tatra syād yatra jñānī sthito mama ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>O Himālayas! Know that I am he and he is I. Know that I am seen there where My Jñānī resides.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाहं तीर्थे न कैलासे वैकुण्ठे वा न कर्हिचित् ।<br>वसामि किन्तु मज्ज्ञानिहृदयाम्भोजमध्यमे ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nāhaṃ tīrthe na kailāse vaikuṇṭhe vā na karhicit |<br>vasāmi kintu majjñānihṛdayāmbhojamadhyame ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Neither I dwell in any sacred place of pilgrimage, nor do I live in Kailāsa nor in Vaikuṇṭha nor in any other place. I dwell in the heart lotus of My Jñānī.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मत्पूजाकोटिफलदं सकृन्मज्ज्ञानिनोऽर्चनम् ।<br>कुलं पवित्रं तस्यास्ति जननी कृतकृत्यका ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">matpūjākoṭiphaladaṃ sakṛn majjñānino ’rcanam |<br>kulaṃ pavitraṃ tasyāsti jananī kṛtakṛtyakā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The blessed man who worships once My Jñānī, gets Koṭi times the fruit of worshipping Me. His family is rendered pure and his mother becomes blessed.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विश्वम्भरा पुण्यवती चिल्लयो यस्य चेतसः ।<br>ब्रह्मज्ञानं तु यत्पृष्टं त्वया पर्वतसत्तम ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viśvambharā puṇyavatī cillayo yasya cetasaḥ |<br>brahmajñānaṃ tu yat pṛṣṭaṃ tvayā parvatasattama ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He whose heart is diluted in the all-pervading Brahma Consciousness, purifies this whole world. There is no doubt in this. O Best of Mountains! I have now told everything that you asked about Brahma Jñāna.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कथितं तन्मया सर्वं नातो वक्तव्यमस्ति हि ।<br>इदं ज्येष्ठाय पुत्राय भक्तियुक्ताय शीलिने ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kathitaṃ tan mayā sarvaṃ nāto vaktavyam asti hi |<br>idaṃ jyeṣṭhāya putrāya bhaktiyuktāya śīline ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nothing now remains to be further described. This Brahma Vidyā (science of the knowledge of Brahman) is to be imparted to the eldest son, who is devoted and of good character</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिष्याय च यथोक्ताय वक्तव्यं नान्यथा क्वचित् ।<br>यस्य देवे परा भक्तिर्यथा देवे तथा गुरौ ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śiṣyāya ca yathoktāya vaktavyaṃ nānyathā kvacit |<br>yasya deve parā bhaktir yathā deve tathā gurau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and to him who is endowed with the good qualities as enumerated in the Śāstras and not to be given to any other person. He who is fully devoted to his Iṣṭa Deva and who is equally devoted to his Guru,</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यैते कथिता ह्यर्थाः प्रकाशन्ते महात्मनः ।<br>येनोपदिष्टा विद्येयं स एव परमेश्वरः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyaite kathitā hy arthāḥ prakāśante mahātmanaḥ |<br>yenopadiṣṭā vidyeyaṃ sa eva parameśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>to him the high-minded persons should declare the Brahma Vidyā. Verily, he is God himself, who advises this Brahma Vidyā;</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यस्यायं सुकृतं कर्तुमसमर्थस्ततो ऋणी ।<br>पित्रोरप्यधिकः प्रोक्तो ब्रह्मजन्मप्रदायकः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yasyāyaṃ sukṛtaṃ kartum asamarthas tato ṛṇī |<br>pitror apy adhikaḥ prokto brahmajanmapradāyakaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>no one is able to repay the debts due to him. He who gives birth to a man in Brahman, is, no doubt, superior to the ordinary father;</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितृजातं जन्म नष्टं नेत्थं जातं कदाचन ।<br>तस्मै न द्रुह्येदित्यादि निगमोऽप्यवदन्नग ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitṛjātaṃ janma naṣṭaṃ netthaṃ jātaṃ kadācana |<br>tasmai na druhyed ityādi nigamo ’py avadan naga ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>for the birth that a father gives is destroyed; but the birth in Brahman that is given by the Guru is never destroyed. So the Śruti says: Never do harm to the Guru who imparts the knowledge of Brahman.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्माच्छास्त्रस्य सिद्धान्तो ब्रह्मदाता गुरुः परः ।<br>शिवे रुष्टे गुरुस्त्राता गुरौ रुष्टे न शङ्करः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmāc chāstrasya siddhānto brahmadātā guruḥ paraḥ |<br>śive ruṣṭe gurus trātā gurau ruṣṭe na śaṅkaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In all the Siddhāntas (decided conclusions) of the Śāstras, it is stated that the Guru who imparts the knowledge of Brahman is the best and the most honourable. If Śiva becomes angry, the Guru can save; but when the Guru becomes angry, Śaṅkara cannot save.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मात्सर्वप्रयत्नेन श्रीगुरुं तोषयेन्नग ।<br>कायेन मनसा वाचा सर्वदा तत्परो भवेत् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmāt sarvaprayatnena śrīguruṃ toṣayen naga |<br>kāyena manasā vācā sarvadā tatparo bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>So the Guru should be served with the utmost care. So the Guru must be served with all the cares that are possible by body, mind, and word; one should always please Him.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यथा तु कृतघ्नः स्यात्कृतघ्ने नास्ति निष्कृतिः ।<br>इन्द्रेणाथर्वणायोक्ता शिरश्छेदप्रतिज्ञया ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyathā tu kṛtaghnaḥ syāt kṛtaghne nāsti niṣkṛtiḥ |<br>indreṇātharvaṇāyoktā śiraśchedapratijñayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Otherwise he becomes ungrateful and he is not saved. O Best of Mountains! It is very difficult to acquire Brahma Jñāna. Hear a story. A Muni named Dadhyañc of Ātharvaṇa family went to Indra and prayed to him to give Brahma Jñāna. Indra said: “I would give you Brahmajñāna, but if you impart it to any other body, I would sever your head.” Dadhyañc agreed to this and Indra gave him the Brahmajñāna.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अश्विभ्यां कथने तस्य शिरश्छिन्नं च वज्रिणा ।<br>अश्वीयं तच्छिरो नष्टं दृष्ट्वा वैद्यौ सुरोत्तमौ ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśvibhyāṃ kathane tasya śiraś chinnaṃ ca vajriṇā |<br>aśvīyaṃ tac chiro naṣṭaṃ dṛṣṭvā vaidyau surottamau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After a few days, the two Aśvins came to the Muni and prayed for Brahma Vidyā. The Muni said: “If I give you the Brahmavidyā, Indra will cut off my head.” Hearing this the two Aśvins said: “We will cut your head and keep it elsewhere and we will attach the head of a horse to your body. Instruct us with the mouth of this horse and when Indra will cut off your this mouth, we will replace your former head.” When they said so, the Muni gave them the Brahmavidyā. Indra cut off his head by his thunderbolt. When the horse-head of the Muni was cut off,</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुनः संयोजितं स्वीयं ताभ्यां मुनिशिरस्तदा ।<br>इति सङ्कटसम्पाद्या ब्रह्मविद्या नगाधिप ।<br>लब्धा येन स धन्यः स्यात्कृतकृत्यश्च भूधर ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">punaḥ saṃyojitaṃ svīyaṃ tābhyāṃ muniśiras tadā |<br>iti saṅkaṭasampādyā brahmavidyā nagādhipa |<br>labdhā yena sa dhanyaḥ syāt kṛtakṛtyaś ca bhūdhara ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>the two physicians of the Devas replaced his original head. This is widely known in all the Vedas. O Chief of Mountains! He becomes blessed who gets this the Brahmavidyā.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="5.html"><span>Before</span> The eight limbs of yoga and the chakras</a>
+<a rel="next" href="7.html"><span>After</span> The path of devotion and its three kinds</a>
+</nav>
 </article>
 </main>
 </body>

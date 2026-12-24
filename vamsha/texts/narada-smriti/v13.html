@@ -1,113 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#3f2a3c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nārada Smṛti Title 13 · Indic Library</title>
+<title>Nārada Smṛti 13: Dividing an inheritance among sons · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Nārada Smṛti, Title 13: 49 verses in Sanskrit and transliteration, with an English translation. It begins: vibhāgo 'rthasya pitryasya putrair yatra prakalpyate.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Nārada Smṛti, title 13: Dividing an inheritance among sons. 49 verses in Sanskrit and transliteration, with an English translation. “Where a partition of the paternal property is instituted by the sons, it is called by the learned, Partition…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/narada-smriti/v13">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nārada Smṛti Title 13 · Indic Library">
-<meta property="og:description" content="Nārada Smṛti, Title 13: 49 verses in Sanskrit and transliteration, with an English translation. It begins: vibhāgo 'rthasya pitryasya putrair yatra prakalpyate.">
+<meta property="og:title" content="Nārada Smṛti 13: Dividing an inheritance among sons · Indic Library">
+<meta property="og:description" content="Nārada Smṛti, title 13: Dividing an inheritance among sons. 49 verses in Sanskrit and transliteration, with an English translation. “Where a partition of the paternal property is instituted by the sons, it is called by the learned, Partition…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/narada-smriti/v13">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="v12.html">
+<link rel="next" href="v14.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Nārada Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Nārada Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Nārada Smṛti <span class="ref">Title 13</span> <span class="ref-sa" lang="sa"></span></h1>
-<p class="ch-sub">Title 13: 49 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Nārada Smṛti" data-sa="नारदस्मृतिः" data-ref="13">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">व्यवहारपदानि १३</p>
+<p class="over">Title 13</p>
+<h1>Dividing an inheritance among sons</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-narada-smriti">Richard W. Lariviere’s critical edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-narada-smriti">Julius Jolly, 1889</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">13.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विभागोऽर्थस्य पित्र्यस्य पुत्रैर्यत्र प्रकल्प्यते ।<br>दायभाग इति प्रोक्तं तद्विवादपदं बुधैः ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vibhāgo 'rthasya pitryasya putrair yatra prakalpyate |<br>dāyabhāga iti proktaṃ tad vivādapadaṃ budhaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Where a partition of the paternal property is instituted by the sons, it is called by the learned, Partition of Property, a title of law.</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">13.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितर्यूर्ध्वं मृते पुत्रा विभजेयुर्धनं पितुः ।<br>मातुर्दुहितरोऽभावे दुहितारं तदन्वयः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitary ūrdhvaṃ mṛte putrā vibhajeyur dhanaṃ pituḥ |<br>mātur duhitaro 'bhāve duhitāraṃ tadanvayaḥ ||</p></div><div class="bv-en" data-show="en"><p>The father being dead, the sons shall divide the estate as they ought; (and so shall) daughters (divide the property) of their mother (when she dies); or, failing daughters, their issue.</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">13.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मातुर्निवृत्ते रजसि प्रत्तासु भगिनीषु च ।<br>निरष्टे वाप्यमरणे पितर्युपरतस्पृहे ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mātur nivṛtte rajasi prattāsu bhaginīṣu ca |<br>niraṣṭe vāpy amaraṇe pitary uparataspṛhe ||</p></div><div class="bv-en" data-show="en"><p>(The distribution of the property shall take place) when the mother has ceased to menstruate and the sisters are married, or when the father’s sexual desire is extinguished and he has ceased to care for worldly interests.</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">13.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितैव वा स्वयं पुत्रान्विभजेद्वयसि स्थितः ।<br>ज्येष्ठं श्रेष्ठविभागेन यथा वास्य मतिर्भवेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitaiva vā svayaṃ putrān vibhajed vayasi sthitaḥ |<br>jyeṣṭhaṃ śreṣṭhavibhāgena yathā vāsya matir bhavet ||</p></div><div class="bv-en" data-show="en"><p>Or let a father distribute his property among his sons himself, when he is stricken in years, either allotting a larger share to the eldest son, or (distributing the property in any other way) following his own inclination.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">13.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बिभृयाद्वेच्छतः सर्वाञ्ज्येष्ठो भ्राता यथा पिता ।<br>भ्राता शक्तः कनिष्ठो वा शक्त्यपेक्षः कुले क्रिया ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bibhṛyād vecchataḥ sarvāñ jyeṣṭho bhrātā yathā pitā |<br>bhrātā śaktaḥ kaniṣṭho vā śaktyapekṣaḥ kule kriyā ||</p></div><div class="bv-en" data-show="en"><p>Or the senior brother shall maintain all (the junior brothers), like a father, if they wish it, or even the youngest brother, if able; the well-being of a family depends on the ability (of its head).</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">13.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शौर्यभार्याधने हित्वा यच्च विद्याधनं भवेत् ।<br>त्रीण्येतान्यविभाज्यानि प्रसादो यश्च पैतृकः ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śauryabhāryādhane hitvā yac ca vidyādhanaṃ bhavet |<br>trīṇy etāny avibhājyāni prasādo yaś ca paitṛkaḥ ||</p></div><div class="bv-en" data-show="en"><p>Property gained by valour, or belonging to a wife, and the gains of science, are three kinds of wealth not subject to partition; and so is a favour conferred by the father (exempt from partition).</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">13.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मात्रा च स्वधनं दत्तं यस्मै स्यात्प्रीतिपूर्वकम् ।<br>तस्याप्येष विधिर्दृष्टो मातापीष्टे यथा पिता ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mātrā ca svadhanaṃ dattaṃ yasmai syāt prītipūrvakam |<br>tasyāpy eṣa vidhir dṛṣṭo mātāpīṣṭe yathā pitā ||</p></div><div class="bv-en" data-show="en"><p>When the mother has bestowed (a portion of) her property on any (of her sons) from affection, the rule is the same in that case also; for the mother is equal to the father (as regards her competence to bestow gifts).</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">13.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अध्यग्न्यध्यावहनिकं भर्तृदायस्तथैव च ।<br>भ्रातृमातृपितृभ्यश्च षड्विधं स्त्रीधनं स्मृतम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">adhyagnyadhyāvahanikaṃ bhartṛdāyas tathaiva ca |<br>bhrātṛmātṛpitṛbhyaś ca ṣaḍvidhaṃ strīdhanaṃ smṛtam ||</p></div><div class="bv-en" data-show="en"><p>What (was given) before the (nuptial) fire, what (was given) during the bridal procession, the husband’s donation, and what was received from her brother, mother, or father, that is called the sixfold property of a woman (Strīdhana).</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">13.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्त्रीधनं तदपत्यानां भर्तृगाम्यप्रजासु च ।<br>ब्राह्मादिषु चतुःष्वाहुः पितृगामीतरेषु तु ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">strīdhanaṃ tadapatyānāṃ bhartṛgāmy aprajāsu ca |<br>brāhmādiṣu catuḥṣv āhuḥ pitṛgāmītareṣu tu ||</p></div><div class="bv-en" data-show="en"><p>Such property of a woman shall go to her offspring; if she have no offspring, it is declared to go to her husband (if she was married to him) according to one of the four (praiseworthy) marriage forms, beginning with the Brāhma form; (if she was married) according to one of the other forms, it shall go to her parents.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">13.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुटुम्बं बिभृयाद्भ्रातुर्यो विद्यामधिगच्छतः ।<br>भागं विद्याधनात्तस्मात्स लभेताश्रुतोऽपि सन् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kuṭumbaṃ bibhṛyād bhrātur yo vidyām adhigacchataḥ |<br>bhāgaṃ vidyādhanāt tasmāt sa labhetāśruto 'pi san ||</p></div><div class="bv-en" data-show="en"><p>When one brother maintains the family of another brother, who is engaged in studying science, he shall receive a share of the wealth gained by that study, though he be ignorant (himself).</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">13.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैद्योऽवैद्याय नाकामो दद्यादंशं स्वतो धनात् ।<br>पितृद्रव्यं तदाश्रित्य न चेत्तेन तदाहृतम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaidyo 'vaidyāya nākāmo dadyād aṃśaṃ svato dhanāt |<br>pitṛdravyaṃ tad āśritya na cet tena tad āhṛtam ||</p></div><div class="bv-en" data-show="en"><p>A learned man is not bound to give a share of his own (acquired) wealth against his will to an unlearned co-heir, unless it have been gained by him using the paternal estate.</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">13.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वावांशौ प्रतिपद्येत विभजन्नात्मनः पिता ।<br>समांशभागिनी माता पुत्राणां स्यान्मृते पतौ ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvāv āṃśau pratipadyeta vibhajann ātmanaḥ pitā |<br>samāṃśabhāginī mātā putrāṇāṃ syān mṛte patau ||</p></div><div class="bv-en" data-show="en"><p>Two shares let the father keep for himself when distributing his property. The mother shall receive the same share as a son (when the sons divide the property) after her husband’s death.</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">13.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ज्येष्ठायांशोऽधिको देयः ज्येष्ठाय तु वरः स्मृतः ।<br>समांशभाजः शेषाः स्युरप्रत्ता भगिनी तथा ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jyeṣṭhāyāṃśo 'dhiko deyaḥ jyeṣṭhāya tu varaḥ smṛtaḥ |<br>samāṃśabhājaḥ śeṣāḥ syur aprattā bhaginī tathā ||</p></div><div class="bv-en" data-show="en"><p>To the eldest son a larger share shall be allotted, and a less share is assigned to the youngest son. The rest shall take equal shares, and so shall an unmarried sister.</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">13.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षेत्रजेष्वपि पुत्रेषु तद्वज्जातेषु धर्मतः ।<br>वर्णावरेष्वंशहानिरूढाजातेष्वनुक्रमात् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣetrajeṣv api putreṣu tadvaj jāteṣu dharmataḥ |<br>varṇāvareṣv aṃśahānir ūḍhājāteṣv anukramāt ||</p></div><div class="bv-en" data-show="en"><p>The same rule applies to sons of a wife (Kṣetrajas) lawfully begotten on her. For sons of lower caste, a decrease in the shares according to the order (of their caste) is ordained, in case they are born of women legally married.</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">13.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पित्रैव तु विभक्ता ये हीनाधिकसमैर्धनैः ।<br>तेषां स एव धर्मः स्यात्सर्वस्य हि पिता प्रभुः ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitraiva tu vibhaktā ye hīnādhikasamair dhanaiḥ |<br>teṣāṃ sa eva dharmaḥ syāt sarvasya hi pitā prabhuḥ ||</p></div><div class="bv-en" data-show="en"><p>When a father has distributed his property amongst his sons, that is a lawful distribution for them (and cannot be annulled), whether the share of one be less, or greater than, or equal to the shares of the rest; for the father is the lord of all.</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">13.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कानीनश्च सहोढश्च गूढायां यश्च जायते ।<br>तेषां वोढापिता ज्ञेयस्ते च भागहराः स्मृताः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kānīnaś ca sahoḍhaś ca gūḍhāyāṃ yaś ca jāyate |<br>teṣāṃ voḍhāpitā jñeyas te ca bhāgaharāḥ smṛtāḥ ||</p></div><div class="bv-en" data-show="en"><p>The son of a maiden, a son obtained through a pregnant bride, and one born of a woman (whose transgression was) unknown (at first and is found out subsequently): of these, the mother’s husband is regarded as the father, and they are declared to be entitled to shares of his property.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">13.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अज्ञातपितृको यश्च कानीनोऽनूढमातृकः ।<br>मातामहाय दद्यात्स पिण्डं रिक्थं हरेत च ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ajñātapitṛko yaś ca kānīno 'nūḍhamātṛkaḥ |<br>mātāmahāya dadyāt sa piṇḍaṃ rikthaṃ hareta ca ||</p></div><div class="bv-en" data-show="en"><p>A maidens son, whose father is unknown and whose mother is not legally married (to his father), shall give a funeral ball (of rice) to his maternal grandfather and inherit his property.</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">13.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जाता ये त्वनियुक्तायामेकेन बहुभिस्तथा ।<br>अरिक्थभाजस्ते सर्वे बीजिनामेव ते सुताः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">jātā ye tv aniyuktāyām ekena bahubhis tathā |<br>arikthabhājas te sarve bījinām eva te sutāḥ ||</p></div><div class="bv-en" data-show="en"><p>Those sons who have been begotten by one or by many on a woman not authorized (to raise issue to her deceased husband), shall all be disinherited; they are the sons of their (respective) begetters only.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">13.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दद्युस्ते बीजिने पिण्डं माता चेच्छुल्कतो हृता ।<br>अशुल्कोपगतायां तु पिण्डदा वोढुरेव ते ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dadyus te bījine piṇḍaṃ mātā cec chulkato hṛtā |<br>aśulkopagatāyāṃ tu piṇḍadā voḍhur eva te ||</p></div><div class="bv-en" data-show="en"><p>They shall offer the funeral ball (of rice) to their begetter, in case their mother had been obtained for a price; if no price has been paid for her, they shall give the funeral ball to the husband (of their mother).</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">13.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितृद्विट्पतितः पण्डो यश्च स्यादौपपातिकः ।<br>औरसा अपि नैतेऽंशं लभेरन्क्षेत्रजाः कुतः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitṛdviṭ patitaḥ paṇḍo yaś ca syād aupapātikaḥ |<br>aurasā api naite 'ṃśaṃ labheran kṣetrajāḥ kutaḥ ||</p></div><div class="bv-en" data-show="en"><p>One hostile to his father, or expelled from caste, or impotent, or guilty of a minor offence, shall not even take a share (of the inheritance), if he is a legitimate son; much less so, if he is a (Kṣetraja) son of the wife (only).</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">13.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दीर्घतीव्रामयग्रस्ता जडोन्मत्तान्धपङ्गवः ।<br>भर्तव्याः स्युः कुले चैते तत्पुत्रास्त्वंशभागिनः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dīrghatīvrāmayagrastā jaḍonmattāndhapaṅgavaḥ |<br>bhartavyāḥ syuḥ kule caite tatputrās tv aṃśabhāginaḥ ||</p></div><div class="bv-en" data-show="en"><p>Persons afflicted with a chronic or acute disease, or idiotic, or mad, or blind, or lame (are also incapable of inheriting). They shall be maintained by the family; but their sons shall receive their respective shares (of the inheritance).</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">13.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विरामुष्यायणा दद्युर्द्वाभ्यां पिण्डोदके पृथक् ।<br>रिक्थादर्धांशमादद्युर्बीजिक्षेत्रिकयोस्तथा ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvirāmuṣyāyaṇā dadyur dvābhyāṃ piṇḍodake pṛthak |<br>rikthād ardhāṃśam ādadyur bījikṣetrikayos tathā ||</p></div><div class="bv-en" data-show="en"><p>The sons of two fathers shall give the funeral ball (of rice) and the water oblations to each of the two (fathers) singly, and shall receive one half of the property left by their natural and adoptive fathers.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">13.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">संसृष्टिनां तु यो भागस्तेषामेव स इष्यते ।<br>अतोऽन्यथांशभाजो हि निर्बीजिष्वितरानियात् ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">saṃsṛṣṭināṃ tu yo bhāgas teṣām eva sa iṣyate |<br>ato 'nyathāṃśabhājo hi nirbījiṣv itarān iyāt ||</p></div><div class="bv-en" data-show="en"><p>That portion (of the property) which belongs to a reunited coparcener is declared to be absolutely his own. So when one of the sharers has no issue it shall go to the rest (after the death) of those who are childless.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">13.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भ्रातामप्रजः प्रेयात्कश्चिच्चेत्प्रव्रजेत्तु वा ।<br>विभजेयुर्धनं तस्य शेषास्तु स्त्रीधनं विना ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhrātām aprajaḥ preyāt kaścic cet pravrajet tu vā |<br>vibhajeyur dhanaṃ tasya śeṣās tu strīdhanaṃ vinā ||</p></div><div class="bv-en" data-show="en"><p>If among several brothers one childless should die or become a religious ascetic, the others shall divide his property, excepting the Strīdhana.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">13.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भरणम्चास्य कुर्वीरन्स्त्रीणामा जीवितक्षयात् ।<br>रक्षन्ति शय्यां भर्तुश्चेदाच्छिन्द्युरितरासु तु ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bharaṇam cāsya kurvīran strīṇām ā jīvitakṣayāt |<br>rakṣanti śayyāṃ bhartuś ced ācchindyur itarāsu tu ||</p></div><div class="bv-en" data-show="en"><p>They shall make provision for his women till they die, in case they remain faithful to the bed of their husband. Should the women not (remain chaste), they must cut off that allowance.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">13.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्याद्यस्य दुहिता तस्याः पित्रंशो भरणे मतः ।<br>आ संस्काराद्भजेदेनां परतो बिभृयात्पतिः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">syād yasya duhitā tasyāḥ pitraṃśo bharaṇe mataḥ |<br>ā saṃskārād bhajed enāṃ parato bibhṛyāt patiḥ ||</p></div><div class="bv-en" data-show="en"><p>If he has left a daughter, her father’s share is destined for her maintenance. They shall maintain her up to the time of her marriage; afterwards let her husband keep her.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">13.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मृते भर्तर्यपुत्रायाः पतिपक्षः प्रभुः स्त्रियाः ।<br>विनियोगात्मरक्षासु भरणे च स ईश्वरः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mṛte bhartary aputrāyāḥ patipakṣaḥ prabhuḥ striyāḥ |<br>viniyogātmarakṣāsu bharaṇe ca sa īśvaraḥ ||</p></div><div class="bv-en" data-show="en"><p>After the death of her lord, the relations of her husband shall be the guardians of a woman who has no son. They shall have full authority to control her, to regulate her mode of life, and to maintain her.</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">13.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिक्षीणे पतिकुले निर्मणुष्ये निराश्रये ।<br>तत्सपिण्डेषु वासत्सु पितृपक्षः प्रभुः स्त्रियाः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parikṣīṇe patikule nirmaṇuṣye nirāśraye |<br>tatsapiṇḍeṣu vāsatsu pitṛpakṣaḥ prabhuḥ striyāḥ ||</p></div><div class="bv-en" data-show="en"><p>When the husband’s family is extinct, or contains no male, or when it is reduced to poverty, or when no one related to it within the degree of a Sapiṇḍa, is left, the father’s relations shall be the guardians of a woman.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">13.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पक्षद्वयावसाने तु राजा भर्ता स्मृतः स्त्रियाः ।<br>स तस्या भरणं कुर्यान्निगृह्णीयात्पथश्च्युताम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pakṣadvayāvasāne tu rājā bhartā smṛtaḥ striyāḥ |<br>sa tasyā bharaṇaṃ kuryān nigṛhṇīyāt pathaś cyutām ||</p></div><div class="bv-en" data-show="en"><p>If both families are extinct, the king is declared to be the protector of a woman; he shall provide for her and punish her when she has swerved from the path of duty.</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">13.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वातन्त्र्याद्विप्रणश्यन्ति कुले जाता अपि स्त्रियः ।<br>अस्वातन्त्र्यमतस्तासां प्रजापतिरकल्पयत् ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svātantryād vipraṇaśyanti kule jātā api striyaḥ |<br>asvātantryam atas tāsāṃ prajāpatir akalpayat ||</p></div><div class="bv-en" data-show="en"><p>It is through independence that women go to ruin, though born in a noble family. Therefore the Lord of creatures has assigned a dependent condition to them.</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">13.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पिता रक्षति कौमारे भर्ता रक्षति यौवने ।<br>पुत्रा रक्षन्ति वैधव्ये न स्त्री स्वातन्त्र्यमर्हति ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitā rakṣati kaumāre bhartā rakṣati yauvane |<br>putrā rakṣanti vaidhavye na strī svātantryam arhati ||</p></div><div class="bv-en" data-show="en"><p>The father protects her during her infancy, the husband protects her when she is grown up, and the sons (protect her) in her old age. A woman is unfit to enjoy independence.</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">13.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यच्छिष्टं पितृदायेभ्यो दत्त्व र्णं पैतृकं च यत् ।<br>भ्रातृभिस्तद्विभक्तव्यमृणी न स्याद्यथा पिता ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yac chiṣṭaṃ pitṛdāyebhyo dattva rṇaṃ paitṛkaṃ ca yat |<br>bhrātṛbhis tad vibhaktavyam ṛṇī na syād yathā pitā ||</p></div><div class="bv-en" data-show="en"><p>What is left (of the father’s property), when the father’s obligations have been discharged, and when the father’s debts have been paid, shall be divided by the brothers, in order that the father may not continue a debtor.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">13.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">येषां च न कृताः पित्रा संस्कारविधयः क्रमात् ।<br>कर्तव्या भ्रातृभिस्तेषां पैतृकादेव ते धनात् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yeṣāṃ ca na kṛtāḥ pitrā saṃskāravidhayaḥ kramāt |<br>kartavyā bhrātṛbhis teṣāṃ paitṛkād eva te dhanāt ||</p></div><div class="bv-en" data-show="en"><p>For those (brothers), for whom the initiatory ceremonies have not been duly performed by their father, they must be performed by the (other) brothers, (defraying the expense) from the paternal property.</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">13.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अविद्यमाने पित्र्येऽर्थे स्वांशादुद्धृत्य वा पुनः ।<br>अवश्यकार्याः संस्कारा भ्रातरं पूर्वसंस्कृतैः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">avidyamāne pitrye 'rthe svāṃśād uddhṛtya vā punaḥ |<br>avaśyakāryāḥ saṃskārā bhrātaraṃ pūrvasaṃskṛtaiḥ ||</p></div><div class="bv-en" data-show="en"><p>Or, no paternal wealth being left, the initiatory ceremonies must be invariably performed for their brothers by those previously initiated contributing (the required) funds from their own portions.</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">13.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कुटुम्बार्थेषु चोद्युक्तस्तत्कार्यं कुरुते च यः ।<br>स भ्रातृभिर्बृंहणीयो ग्रासाछादनवाहनैः ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kuṭumbārtheṣu codyuktas tatkāryaṃ kurute ca yaḥ |<br>sa bhrātṛbhir bṛṃhaṇīyo grāsāchādanavāhanaiḥ ||</p></div><div class="bv-en" data-show="en"><p>One who, being authorized to look after the affairs of the family, charges himself with the management (of the family property), shall be supported by his brothers with (presents of) food, clothing, and vehicles.</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">13.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विभागधर्मसंदेहे दायादानां विनिर्णये ।<br>ज्ञातिभिर्भागलेख्यैश्च पृथक्कार्यप्रवर्तनात् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vibhāgadharmasaṃdehe dāyādānāṃ vinirṇaye |<br>jñātibhir bhāgalekhyaiś ca pṛthakkāryapravartanāt ||</p></div><div class="bv-en" data-show="en"><p>When the fact of a legal partition should be called into question, the decision of the dispute (which has arisen) among the sharers shall be founded on (the testimony of) kinsmen, the written deed recording the division of the estate, and the separate transaction of business.</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">13.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">भ्रातामविभक्तानामेको धर्मः प्रवर्तते ।<br>विभागे सति धर्मोऽपि भवेदेषां पृथक्पृथक् ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bhrātām avibhaktānām eko dharmaḥ pravartate |<br>vibhāge sati dharmo 'pi bhaved eṣāṃ pṛthak pṛthak ||</p></div><div class="bv-en" data-show="en"><p>Among unseparated brothers, the performance of religious duties is single. When they have come to a partition, they have to perform their religious duties each for himself.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">13.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दानग्रहणपश्वन्नगृहक्षेत्रपरिग्रहाः ।<br>विभक्तानां पृथग्ज्ञेयाः पाकधर्मागमव्ययाः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dānagrahaṇapaśvannagṛhakṣetraparigrahāḥ |<br>vibhaktānāṃ pṛthag jñeyāḥ pākadharmāgamavyayāḥ ||</p></div><div class="bv-en" data-show="en"><p>Giving, receiving, cattle, food, houses, fields, and servants must be regarded as separate among divided brothers, and so must cooking, religious duties, income, and expenditure (be kept separate for each of them).</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">13.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">साक्षित्वं प्रातिभाव्यं च दानं ग्रहणमेव च ।<br>विभक्ता भ्रातरः कूर्युर्नाविभक्ता परस्परम् ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sākṣitvaṃ prātibhāvyaṃ ca dānaṃ grahaṇam eva ca |<br>vibhaktā bhrātaraḥ kūryur nāvibhaktā parasparam ||</p></div><div class="bv-en" data-show="en"><p>(The acts of) giving evidence, of becoming a surety, of giving, and of taking, may be mutually performed by divided brothers, but not by unseparated ones.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">13.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">येषामेताः क्रिया लोके प्रवर्तन्ते स्वरिक्थिनाम् ।<br>विभक्तानवगच्छेयुर्लेख्यमप्यन्तरेण तान् ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yeṣām etāḥ kriyā loke pravartante svarikthinām |<br>vibhaktān avagaccheyur lekhyam apy antareṇa tān ||</p></div><div class="bv-en" data-show="en"><p>If (brothers or others) should transact such matters as these publicly with their co-heirs, they may be presumed to be separate in affairs, even though no written record (of the partition) be in existence.</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">13.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यद्येकजाता बहवः पृथग्धर्माः पृथक्क्रियाः ।<br>पृथक्कर्मगुणोपेता न ते कृत्येषु संमताः ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yady ekajātā bahavaḥ pṛthagdharmāḥ pṛthakkriyāḥ |<br>pṛthakkarmaguṇopetā na te kṛtyeṣu saṃmatāḥ ||</p></div><div class="bv-en" data-show="en"><p>When a number of persons, the descendants of one man, are separate in point of (the performance of) religious duties, business transactions, and working utensils, and do not consult each other about their dealings,</p></div></div></div>
-<div class="bv" id="v42"><p class="bv-n"><a href="#v42">13.42</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वान्भागान्यदि दद्युस्ते विक्रीणीरन्नथापि वा ।<br>कुर्युर्यथेष्टं तत्सर्वमीशन्ते स्वधनस्य ते ॥ ४२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svān bhāgān yadi dadyus te vikrīṇīrann athāpi vā |<br>kuryur yatheṣṭaṃ tat sarvam īśante svadhanasya te ||</p></div><div class="bv-en" data-show="en"><p>They are quite at liberty to perform, according to pleasure, all (such transactions as) the gift or sale of their own shares. They are (in fact) masters of their own wealth.</p></div></div></div>
-<div class="bv" id="v43"><p class="bv-n"><a href="#v43">13.43</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">औरसः क्षेत्रजश्चैव पुत्रिकापुत्र एव च ।<br>कानीनश्च सहोढश्च गूढोत्पन्नस्तथैव च ॥ ४३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aurasaḥ kṣetrajaś caiva putrikāputra eva ca |<br>kānīnaś ca sahoḍhaś ca gūḍhotpannas tathaiva ca ||</p></div><div class="bv-en" data-show="en"><p>The legitimate son of the body, the son begotten on a wife (Kṣetraja), the son of an (appointed) daughter, the son of a maiden, the son received with the wife, the son secretly born,</p></div></div></div>
-<div class="bv" id="v44"><p class="bv-n"><a href="#v44">13.44</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पौनर्भवोऽपविद्धश्च लब्धः क्रीतः कृतस्तथा ।<br>स्वयं चोपगतः पुत्रा द्वादशैत उदाहृताः ॥ ४४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paunarbhavo 'paviddhaś ca labdhaḥ krītaḥ kṛtas tathā |<br>svayaṃ copagataḥ putrā dvādaśaita udāhṛtāḥ ||</p></div><div class="bv-en" data-show="en"><p>The son of a remarried woman, the son cast off, the adopted son, the son bought, the son made, and the son who has offered himself, are declared to be the twelve sons.</p></div></div></div>
-<div class="bv" id="v45"><p class="bv-n"><a href="#v45">13.45</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषां षड्बन्धुदायादाः षडदायादबान्धवाः ।<br>पूर्वः पूर्वः स्मृतः श्रेयाज्जघन्यो यो य उत्तरः ॥ ४५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ ṣaḍ bandhudāyādāḥ ṣaḍ adāyādabāndhavāḥ |<br>pūrvaḥ pūrvaḥ smṛtaḥ śreyāj jaghanyo yo ya uttaraḥ ||</p></div><div class="bv-en" data-show="en"><p>Among these, six are kinsmen and heirs, and six are not heirs (but) kinsmen. Each preceding one is declared to be superior (to the one following next), and each following one inferior (to the preceding one).</p></div></div></div>
-<div class="bv" id="v46"><p class="bv-n"><a href="#v46">13.46</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रमाद्ध्येते प्रपद्येरन्मृते पितरि तद्धनम् ।<br>ज्यायसो ज्यायसोऽभावे जघन्यस्तदवाप्नुयात् ॥ ४६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kramād dhy ete prapadyeran mṛte pitari taddhanam |<br>jyāyaso jyāyaso 'bhāve jaghanyas tad avāpnuyāt ||</p></div><div class="bv-en" data-show="en"><p>After their father’s death, these (sons) shall succeed to his wealth in order. Whenever a superior son is wanting, the one next to him in rank is entitled to succession.</p></div></div></div>
-<div class="bv" id="v47"><p class="bv-n"><a href="#v47">13.47</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पुत्राभावे तु दुहिता तुल्यसंतानदर्शनात् ।<br>पुत्रश्च दुहिता चोक्तौ पितुः संतानकारकौ ॥ ४७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">putrābhāve tu duhitā tulyasaṃtānadarśanāt |<br>putraś ca duhitā coktau pituḥ saṃtānakārakau ||</p></div><div class="bv-en" data-show="en"><p>On failure of a son, the daughter (succeeds), because she continues the lineage just like (a son); both a son and a daughter continue the lineage of their father.</p></div></div></div>
-<div class="bv" id="v48"><p class="bv-n"><a href="#v48">13.48</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अभावे तु दुहितॄणां सकुल्या बान्धवास्ततः ।<br>ततः सजात्याः सर्वेषामभावे राजगामि तत् ॥ ४८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">abhāve tu duhitṝṇāṃ sakulyā bāndhavās tataḥ |<br>tataḥ sajātyāḥ sarveṣām abhāve rājagāmi tat ||</p></div><div class="bv-en" data-show="en"><p>On failure of daughters, the Sakulyas (are to succeed) and (after them) the Bāndhavas; next, a member of the same caste. In default of all, that (wealth) goes to the king,</p></div></div></div>
-<div class="bv" id="v49"><p class="bv-n"><a href="#v49">13.49</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्यत्र ब्राह्मणात्किंतु राजा धर्मपरायणः ।<br>स स्त्रीणां जीवनं दद्यादेष दायविधिः स्मृतः ॥ ४९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">anyatra brāhmaṇāt kiṃtu rājā dharmaparāyaṇaḥ |<br>sa strīṇāṃ jīvanaṃ dadyād eṣa dāyavidhiḥ smṛtaḥ ||</p></div><div class="bv-en" data-show="en"><p>Unless it should be the property of a Brāhman. A king devoted to duty must allot a maintenance to his women. Thus has the law of inheritance been declared.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विभागोऽर्थस्य पित्र्यस्य पुत्रैर्यत्र प्रकल्प्यते ।<br>दायभाग इति प्रोक्तं तद्विवादपदं बुधैः ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vibhāgo ’rthasya pitryasya putrair yatra prakalpyate |<br>dāyabhāga iti proktaṃ tad vivādapadaṃ budhaiḥ ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="v12.html">← Title 12</a><a class="next" rel="next" href="v14.html">Title 14 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAradasmRti.xml">GRETIL</a>, data entry by Yasuke Ikari, from Richard W. Lariviere’s critical edition (Philadelphia, 1989); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-narada-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/p1minorlawbooks00jolluoft">The Minor Law-Books, part 1 (Sacred Books of the East 33, Oxford, 1889)</a>; in the public domain. <a href="../../attributions.html#text-narada-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Where a partition of the paternal property is instituted by the sons, it is called by the learned, Partition of Property, a title of law.</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितर्यूर्ध्वं मृते पुत्रा विभजेयुर्धनं पितुः ।<br>मातुर्दुहितरोऽभावे दुहितारं तदन्वयः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitary ūrdhvaṃ mṛte putrā vibhajeyur dhanaṃ pituḥ |<br>mātur duhitaro ’bhāve duhitāraṃ tadanvayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The father being dead, the sons shall divide the estate as they ought; (and so shall) daughters (divide the property) of their mother (when she dies); or, failing daughters, their issue.</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मातुर्निवृत्ते रजसि प्रत्तासु भगिनीषु च ।<br>निरष्टे वाप्यमरणे पितर्युपरतस्पृहे ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mātur nivṛtte rajasi prattāsu bhaginīṣu ca |<br>niraṣṭe vāpy amaraṇe pitary uparataspṛhe ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The distribution of the property shall take place) when the mother has ceased to menstruate and the sisters are married, or when the father’s sexual desire is extinguished and he has ceased to care for worldly interests.</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितैव वा स्वयं पुत्रान्विभजेद्वयसि स्थितः ।<br>ज्येष्ठं श्रेष्ठविभागेन यथा वास्य मतिर्भवेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitaiva vā svayaṃ putrān vibhajed vayasi sthitaḥ |<br>jyeṣṭhaṃ śreṣṭhavibhāgena yathā vāsya matir bhavet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or let a father distribute his property among his sons himself, when he is stricken in years, either allotting a larger share to the eldest son, or (distributing the property in any other way) following his own inclination.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बिभृयाद्वेच्छतः सर्वाञ्ज्येष्ठो भ्राता यथा पिता ।<br>भ्राता शक्तः कनिष्ठो वा शक्त्यपेक्षः कुले क्रिया ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bibhṛyād vecchataḥ sarvāñ jyeṣṭho bhrātā yathā pitā |<br>bhrātā śaktaḥ kaniṣṭho vā śaktyapekṣaḥ kule kriyā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or the senior brother shall maintain all (the junior brothers), like a father, if they wish it, or even the youngest brother, if able; the well-being of a family depends on the ability (of its head).</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शौर्यभार्याधने हित्वा यच्च विद्याधनं भवेत् ।<br>त्रीण्येतान्यविभाज्यानि प्रसादो यश्च पैतृकः ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śauryabhāryādhane hitvā yac ca vidyādhanaṃ bhavet |<br>trīṇy etāny avibhājyāni prasādo yaś ca paitṛkaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Property gained by valour, or belonging to a wife, and the gains of science, are three kinds of wealth not subject to partition; and so is a favour conferred by the father (exempt from partition).</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मात्रा च स्वधनं दत्तं यस्मै स्यात्प्रीतिपूर्वकम् ।<br>तस्याप्येष विधिर्दृष्टो मातापीष्टे यथा पिता ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mātrā ca svadhanaṃ dattaṃ yasmai syāt prītipūrvakam |<br>tasyāpy eṣa vidhir dṛṣṭo mātāpīṣṭe yathā pitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the mother has bestowed (a portion of) her property on any (of her sons) from affection, the rule is the same in that case also; for the mother is equal to the father (as regards her competence to bestow gifts).</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अध्यग्न्यध्यावहनिकं भर्तृदायस्तथैव च ।<br>भ्रातृमातृपितृभ्यश्च षड्विधं स्त्रीधनं स्मृतम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">adhyagnyadhyāvahanikaṃ bhartṛdāyas tathaiva ca |<br>bhrātṛmātṛpitṛbhyaś ca ṣaḍvidhaṃ strīdhanaṃ smṛtam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>What (was given) before the (nuptial) fire, what (was given) during the bridal procession, the husband’s donation, and what was received from her brother, mother, or father, that is called the sixfold property of a woman (Strīdhana).</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्त्रीधनं तदपत्यानां भर्तृगाम्यप्रजासु च ।<br>ब्राह्मादिषु चतुःष्वाहुः पितृगामीतरेषु तु ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">strīdhanaṃ tadapatyānāṃ bhartṛgāmy aprajāsu ca |<br>brāhmādiṣu catuḥṣv āhuḥ pitṛgāmītareṣu tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Such property of a woman shall go to her offspring; if she have no offspring, it is declared to go to her husband (if she was married to him) according to one of the four (praiseworthy) marriage forms, beginning with the Brāhma form; (if she was married) according to one of the other forms, it shall go to her parents.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुटुम्बं बिभृयाद्भ्रातुर्यो विद्यामधिगच्छतः ।<br>भागं विद्याधनात्तस्मात्स लभेताश्रुतोऽपि सन् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kuṭumbaṃ bibhṛyād bhrātur yo vidyām adhigacchataḥ |<br>bhāgaṃ vidyādhanāt tasmāt sa labhetāśruto ’pi san ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When one brother maintains the family of another brother, who is engaged in studying science, he shall receive a share of the wealth gained by that study, though he be ignorant (himself).</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैद्योऽवैद्याय नाकामो दद्यादंशं स्वतो धनात् ।<br>पितृद्रव्यं तदाश्रित्य न चेत्तेन तदाहृतम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaidyo ’vaidyāya nākāmo dadyād aṃśaṃ svato dhanāt |<br>pitṛdravyaṃ tad āśritya na cet tena tad āhṛtam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A learned man is not bound to give a share of his own (acquired) wealth against his will to an unlearned co-heir, unless it have been gained by him using the paternal estate.</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वावांशौ प्रतिपद्येत विभजन्नात्मनः पिता ।<br>समांशभागिनी माता पुत्राणां स्यान्मृते पतौ ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvāv āṃśau pratipadyeta vibhajann ātmanaḥ pitā |<br>samāṃśabhāginī mātā putrāṇāṃ syān mṛte patau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Two shares let the father keep for himself when distributing his property. The mother shall receive the same share as a son (when the sons divide the property) after her husband’s death.</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ज्येष्ठायांशोऽधिको देयः ज्येष्ठाय तु वरः स्मृतः ।<br>समांशभाजः शेषाः स्युरप्रत्ता भगिनी तथा ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jyeṣṭhāyāṃśo ’dhiko deyaḥ jyeṣṭhāya tu varaḥ smṛtaḥ |<br>samāṃśabhājaḥ śeṣāḥ syur aprattā bhaginī tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>To the eldest son a larger share shall be allotted, and a less share is assigned to the youngest son. The rest shall take equal shares, and so shall an unmarried sister.</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षेत्रजेष्वपि पुत्रेषु तद्वज्जातेषु धर्मतः ।<br>वर्णावरेष्वंशहानिरूढाजातेष्वनुक्रमात् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣetrajeṣv api putreṣu tadvaj jāteṣu dharmataḥ |<br>varṇāvareṣv aṃśahānir ūḍhājāteṣv anukramāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same rule applies to sons of a wife (Kṣetrajas) lawfully begotten on her. For sons of lower caste, a decrease in the shares according to the order (of their caste) is ordained, in case they are born of women legally married.</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पित्रैव तु विभक्ता ये हीनाधिकसमैर्धनैः ।<br>तेषां स एव धर्मः स्यात्सर्वस्य हि पिता प्रभुः ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitraiva tu vibhaktā ye hīnādhikasamair dhanaiḥ |<br>teṣāṃ sa eva dharmaḥ syāt sarvasya hi pitā prabhuḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a father has distributed his property amongst his sons, that is a lawful distribution for them (and cannot be annulled), whether the share of one be less, or greater than, or equal to the shares of the rest; for the father is the lord of all.</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कानीनश्च सहोढश्च गूढायां यश्च जायते ।<br>तेषां वोढापिता ज्ञेयस्ते च भागहराः स्मृताः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kānīnaś ca sahoḍhaś ca gūḍhāyāṃ yaś ca jāyate |<br>teṣāṃ voḍhāpitā jñeyas te ca bhāgaharāḥ smṛtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The son of a maiden, a son obtained through a pregnant bride, and one born of a woman (whose transgression was) unknown (at first and is found out subsequently): of these, the mother’s husband is regarded as the father, and they are declared to be entitled to shares of his property.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अज्ञातपितृको यश्च कानीनोऽनूढमातृकः ।<br>मातामहाय दद्यात्स पिण्डं रिक्थं हरेत च ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ajñātapitṛko yaś ca kānīno ’nūḍhamātṛkaḥ |<br>mātāmahāya dadyāt sa piṇḍaṃ rikthaṃ hareta ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A maidens son, whose father is unknown and whose mother is not legally married (to his father), shall give a funeral ball (of rice) to his maternal grandfather and inherit his property.</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जाता ये त्वनियुक्तायामेकेन बहुभिस्तथा ।<br>अरिक्थभाजस्ते सर्वे बीजिनामेव ते सुताः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">jātā ye tv aniyuktāyām ekena bahubhis tathā |<br>arikthabhājas te sarve bījinām eva te sutāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Those sons who have been begotten by one or by many on a woman not authorized (to raise issue to her deceased husband), shall all be disinherited; they are the sons of their (respective) begetters only.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दद्युस्ते बीजिने पिण्डं माता चेच्छुल्कतो हृता ।<br>अशुल्कोपगतायां तु पिण्डदा वोढुरेव ते ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dadyus te bījine piṇḍaṃ mātā cec chulkato hṛtā |<br>aśulkopagatāyāṃ tu piṇḍadā voḍhur eva te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They shall offer the funeral ball (of rice) to their begetter, in case their mother had been obtained for a price; if no price has been paid for her, they shall give the funeral ball to the husband (of their mother).</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितृद्विट्पतितः पण्डो यश्च स्यादौपपातिकः ।<br>औरसा अपि नैतेऽंशं लभेरन्क्षेत्रजाः कुतः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitṛdviṭ patitaḥ paṇḍo yaś ca syād aupapātikaḥ |<br>aurasā api naite ’ṃśaṃ labheran kṣetrajāḥ kutaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One hostile to his father, or expelled from caste, or impotent, or guilty of a minor offence, shall not even take a share (of the inheritance), if he is a legitimate son; much less so, if he is a (Kṣetraja) son of the wife (only).</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दीर्घतीव्रामयग्रस्ता जडोन्मत्तान्धपङ्गवः ।<br>भर्तव्याः स्युः कुले चैते तत्पुत्रास्त्वंशभागिनः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dīrghatīvrāmayagrastā jaḍonmattāndhapaṅgavaḥ |<br>bhartavyāḥ syuḥ kule caite tatputrās tv aṃśabhāginaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Persons afflicted with a chronic or acute disease, or idiotic, or mad, or blind, or lame (are also incapable of inheriting). They shall be maintained by the family; but their sons shall receive their respective shares (of the inheritance).</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विरामुष्यायणा दद्युर्द्वाभ्यां पिण्डोदके पृथक् ।<br>रिक्थादर्धांशमादद्युर्बीजिक्षेत्रिकयोस्तथा ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvirāmuṣyāyaṇā dadyur dvābhyāṃ piṇḍodake pṛthak |<br>rikthād ardhāṃśam ādadyur bījikṣetrikayos tathā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The sons of two fathers shall give the funeral ball (of rice) and the water oblations to each of the two (fathers) singly, and shall receive one half of the property left by their natural and adoptive fathers.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">संसृष्टिनां तु यो भागस्तेषामेव स इष्यते ।<br>अतोऽन्यथांशभाजो हि निर्बीजिष्वितरानियात् ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">saṃsṛṣṭināṃ tu yo bhāgas teṣām eva sa iṣyate |<br>ato ’nyathāṃśabhājo hi nirbījiṣv itarān iyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That portion (of the property) which belongs to a reunited coparcener is declared to be absolutely his own. So when one of the sharers has no issue it shall go to the rest (after the death) of those who are childless.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भ्रातॄणामप्रजः प्रेयात्कश्चिच्चेत्प्रव्रजेत्तु वा ।<br>विभजेयुर्धनं तस्य शेषास्तु स्त्रीधनं विना ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhrātṝṇām aprajaḥ preyāt kaścic cet pravrajet tu vā |<br>vibhajeyur dhanaṃ tasya śeṣās tu strīdhanaṃ vinā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If among several brothers one childless should die or become a religious ascetic, the others shall divide his property, excepting the Strīdhana.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भरणं चास्य कुर्वीरन्स्त्रीणामा जीवितक्षयात् ।<br>रक्षन्ति शय्यां भर्तुश्चेदाच्छिन्द्युरितरासु तु ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bharaṇaṃ cāsya kurvīran strīṇām ā jīvitakṣayāt |<br>rakṣanti śayyāṃ bhartuś ced ācchindyur itarāsu tu ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They shall make provision for his women till they die, in case they remain faithful to the bed of their husband. Should the women not (remain chaste), they must cut off that allowance.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्याद्यस्य दुहिता तस्याः पित्रंशो भरणे मतः ।<br>आ संस्काराद्भजेदेनां परतो बिभृयात्पतिः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">syād yasya duhitā tasyāḥ pitraṃśo bharaṇe mataḥ |<br>ā saṃskārād bhajed enāṃ parato bibhṛyāt patiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he has left a daughter, her father’s share is destined for her maintenance. They shall maintain her up to the time of her marriage; afterwards let her husband keep her.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मृते भर्तर्यपुत्रायाः पतिपक्षः प्रभुः स्त्रियाः ।<br>विनियोगात्मरक्षासु भरणे च स ईश्वरः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mṛte bhartary aputrāyāḥ patipakṣaḥ prabhuḥ striyāḥ |<br>viniyogātmarakṣāsu bharaṇe ca sa īśvaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After the death of her lord, the relations of her husband shall be the guardians of a woman who has no son. They shall have full authority to control her, to regulate her mode of life, and to maintain her.</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिक्षीणे पतिकुले निर्मनुष्ये निराश्रये ।<br>तत्सपिण्डेषु वासत्सु पितृपक्षः प्रभुः स्त्रियाः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parikṣīṇe patikule nirmanuṣye nirāśraye |<br>tatsapiṇḍeṣu vāsatsu pitṛpakṣaḥ prabhuḥ striyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the husband’s family is extinct, or contains no male, or when it is reduced to poverty, or when no one related to it within the degree of a Sapiṇḍa, is left, the father’s relations shall be the guardians of a woman.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पक्षद्वयावसाने तु राजा भर्ता स्मृतः स्त्रियाः ।<br>स तस्या भरणं कुर्यान्निगृह्णीयात्पथश्च्युताम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pakṣadvayāvasāne tu rājā bhartā smṛtaḥ striyāḥ |<br>sa tasyā bharaṇaṃ kuryān nigṛhṇīyāt pathaś cyutām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If both families are extinct, the king is declared to be the protector of a woman; he shall provide for her and punish her when she has swerved from the path of duty.</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वातन्त्र्याद्विप्रणश्यन्ति कुले जाता अपि स्त्रियः ।<br>अस्वातन्त्र्यमतस्तासां प्रजापतिरकल्पयत् ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svātantryād vipraṇaśyanti kule jātā api striyaḥ |<br>asvātantryam atas tāsāṃ prajāpatir akalpayat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>It is through independence that women go to ruin, though born in a noble family. Therefore the Lord of creatures has assigned a dependent condition to them.</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पिता रक्षति कौमारे भर्ता रक्षति यौवने ।<br>पुत्रा रक्षन्ति वैधव्ये न स्त्री स्वातन्त्र्यमर्हति ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitā rakṣati kaumāre bhartā rakṣati yauvane |<br>putrā rakṣanti vaidhavye na strī svātantryam arhati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The father protects her during her infancy, the husband protects her when she is grown up, and the sons (protect her) in her old age. A woman is unfit to enjoy independence.</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यच्छिष्टं पितृदायेभ्यो दत्त्व र्णं पैतृकं च यत् ।<br>भ्रातृभिस्तद्विभक्तव्यमृणी न स्याद्यथा पिता ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yac chiṣṭaṃ pitṛdāyebhyo dattva rṇaṃ paitṛkaṃ ca yat |<br>bhrātṛbhis tad vibhaktavyam ṛṇī na syād yathā pitā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>What is left (of the father’s property), when the father’s obligations have been discharged, and when the father’s debts have been paid, shall be divided by the brothers, in order that the father may not continue a debtor.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">येषां च न कृताः पित्रा संस्कारविधयः क्रमात् ।<br>कर्तव्या भ्रातृभिस्तेषां पैतृकादेव ते धनात् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yeṣāṃ ca na kṛtāḥ pitrā saṃskāravidhayaḥ kramāt |<br>kartavyā bhrātṛbhis teṣāṃ paitṛkād eva te dhanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For those (brothers), for whom the initiatory ceremonies have not been duly performed by their father, they must be performed by the (other) brothers, (defraying the expense) from the paternal property.</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अविद्यमाने पित्र्येऽर्थे स्वांशादुद्धृत्य वा पुनः ।<br>अवश्यकार्याः संस्कारा भ्रातरं पूर्वसंस्कृतैः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">avidyamāne pitrye ’rthe svāṃśād uddhṛtya vā punaḥ |<br>avaśyakāryāḥ saṃskārā bhrātaraṃ pūrvasaṃskṛtaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or, no paternal wealth being left, the initiatory ceremonies must be invariably performed for their brothers by those previously initiated contributing (the required) funds from their own portions.</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कुटुम्बार्थेषु चोद्युक्तस्तत्कार्यं कुरुते च यः ।<br>स भ्रातृभिर्बृंहणीयो ग्रासाछादनवाहनैः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kuṭumbārtheṣu codyuktas tatkāryaṃ kurute ca yaḥ |<br>sa bhrātṛbhir bṛṃhaṇīyo grāsāchādanavāhanaiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>One who, being authorized to look after the affairs of the family, charges himself with the management (of the family property), shall be supported by his brothers with (presents of) food, clothing, and vehicles.</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विभागधर्मसंदेहे दायादानां विनिर्णये ।<br>ज्ञातिभिर्भागलेख्यैश्च पृथक्कार्यप्रवर्तनात् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vibhāgadharmasaṃdehe dāyādānāṃ vinirṇaye |<br>jñātibhir bhāgalekhyaiś ca pṛthakkāryapravartanāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When the fact of a legal partition should be called into question, the decision of the dispute (which has arisen) among the sharers shall be founded on (the testimony of) kinsmen, the written deed recording the division of the estate, and the separate transaction of business.</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">भ्रातामविभक्तानामेको धर्मः प्रवर्तते ।<br>विभागे सति धर्मोऽपि भवेदेषां पृथक्पृथक् ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bhrātām avibhaktānām eko dharmaḥ pravartate |<br>vibhāge sati dharmo ’pi bhaved eṣāṃ pṛthak pṛthak ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Among unseparated brothers, the performance of religious duties is single. When they have come to a partition, they have to perform their religious duties each for himself.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दानग्रहणपश्वन्नगृहक्षेत्रपरिग्रहाः ।<br>विभक्तानां पृथग्ज्ञेयाः पाकधर्मागमव्ययाः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dānagrahaṇapaśvannagṛhakṣetraparigrahāḥ |<br>vibhaktānāṃ pṛthag jñeyāḥ pākadharmāgamavyayāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Giving, receiving, cattle, food, houses, fields, and servants must be regarded as separate among divided brothers, and so must cooking, religious duties, income, and expenditure (be kept separate for each of them).</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">साक्षित्वं प्रातिभाव्यं च दानं ग्रहणमेव च ।<br>विभक्ता भ्रातरः कुर्युर्नाविभक्ताः परस्परम् ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sākṣitvaṃ prātibhāvyaṃ ca dānaṃ grahaṇam eva ca |<br>vibhaktā bhrātaraḥ kuryur nāvibhaktāḥ parasparam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(The acts of) giving evidence, of becoming a surety, of giving, and of taking, may be mutually performed by divided brothers, but not by unseparated ones.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">येषामेताः क्रिया लोके प्रवर्तन्ते स्वरिक्थिनाम् ।<br>विभक्तानवगच्छेयुर्लेख्यमप्यन्तरेण तान् ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yeṣām etāḥ kriyā loke pravartante svarikthinām |<br>vibhaktān avagaccheyur lekhyam apy antareṇa tān ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If (brothers or others) should transact such matters as these publicly with their co-heirs, they may be presumed to be separate in affairs, even though no written record (of the partition) be in existence.</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यद्येकजाता बहवः पृथग्धर्माः पृथक्क्रियाः ।<br>पृथक्कर्मगुणोपेता न ते कृत्येषु संमताः ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yady ekajātā bahavaḥ pṛthagdharmāḥ pṛthakkriyāḥ |<br>pṛthakkarmaguṇopetā na te kṛtyeṣu saṃmatāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When a number of persons, the descendants of one man, are separate in point of (the performance of) religious duties, business transactions, and working utensils, and do not consult each other about their dealings,</p></div>
+</div>
+<div class="bv" id="v42">
+<p class="bv-n"><a href="#v42">42</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वान्भागान्यदि दद्युस्ते विक्रीणीरन्नथापि वा ।<br>कुर्युर्यथेष्टं तत्सर्वमीशन्ते स्वधनस्य ते ॥⁠ ४२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svān bhāgān yadi dadyus te vikrīṇīrann athāpi vā |<br>kuryur yatheṣṭaṃ tat sarvam īśante svadhanasya te ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>They are quite at liberty to perform, according to pleasure, all (such transactions as) the gift or sale of their own shares. They are (in fact) masters of their own wealth.</p></div>
+</div>
+<div class="bv" id="v43">
+<p class="bv-n"><a href="#v43">43</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">औरसः क्षेत्रजश्चैव पुत्रिकापुत्र एव च ।<br>कानीनश्च सहोढश्च गूढोत्पन्नस्तथैव च ॥⁠ ४३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aurasaḥ kṣetrajaś caiva putrikāputra eva ca |<br>kānīnaś ca sahoḍhaś ca gūḍhotpannas tathaiva ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The legitimate son of the body, the son begotten on a wife (Kṣetraja), the son of an (appointed) daughter, the son of a maiden, the son received with the wife, the son secretly born,</p></div>
+</div>
+<div class="bv" id="v44">
+<p class="bv-n"><a href="#v44">44</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पौनर्भवोऽपविद्धश्च लब्धः क्रीतः कृतस्तथा ।<br>स्वयं चोपगतः पुत्रा द्वादशैत उदाहृताः ॥⁠ ४४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paunarbhavo ’paviddhaś ca labdhaḥ krītaḥ kṛtas tathā |<br>svayaṃ copagataḥ putrā dvādaśaita udāhṛtāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The son of a remarried woman, the son cast off, the adopted son, the son bought, the son made, and the son who has offered himself, are declared to be the twelve sons.</p></div>
+</div>
+<div class="bv" id="v45">
+<p class="bv-n"><a href="#v45">45</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषां षड्बन्धुदायादाः षडदायादबान्धवाः ।<br>पूर्वः पूर्वः स्मृतः श्रेयाज्जघन्यो यो य उत्तरः ॥⁠ ४५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ ṣaḍ bandhudāyādāḥ ṣaḍ adāyādabāndhavāḥ |<br>pūrvaḥ pūrvaḥ smṛtaḥ śreyāj jaghanyo yo ya uttaraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Among these, six are kinsmen and heirs, and six are not heirs (but) kinsmen. Each preceding one is declared to be superior (to the one following next), and each following one inferior (to the preceding one).</p></div>
+</div>
+<div class="bv" id="v46">
+<p class="bv-n"><a href="#v46">46</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रमाद्ध्येते प्रपद्येरन्मृते पितरि तद्धनम् ।<br>ज्यायसो ज्यायसोऽभावे जघन्यस्तदवाप्नुयात् ॥⁠ ४६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kramād dhy ete prapadyeran mṛte pitari taddhanam |<br>jyāyaso jyāyaso ’bhāve jaghanyas tad avāpnuyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>After their father’s death, these (sons) shall succeed to his wealth in order. Whenever a superior son is wanting, the one next to him in rank is entitled to succession.</p></div>
+</div>
+<div class="bv" id="v47">
+<p class="bv-n"><a href="#v47">47</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पुत्राभावे तु दुहिता तुल्यसंतानदर्शनात् ।<br>पुत्रश्च दुहिता चोक्तौ पितुः संतानकारकौ ॥⁠ ४७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">putrābhāve tu duhitā tulyasaṃtānadarśanāt |<br>putraś ca duhitā coktau pituḥ saṃtānakārakau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On failure of a son, the daughter (succeeds), because she continues the lineage just like (a son); both a son and a daughter continue the lineage of their father.</p></div>
+</div>
+<div class="bv" id="v48">
+<p class="bv-n"><a href="#v48">48</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अभावे तु दुहितॄणां सकुल्या बान्धवास्ततः ।<br>ततः सजात्याः सर्वेषामभावे राजगामि तत् ॥⁠ ४८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">abhāve tu duhitṝṇāṃ sakulyā bāndhavās tataḥ |<br>tataḥ sajātyāḥ sarveṣām abhāve rājagāmi tat ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On failure of daughters, the Sakulyas (are to succeed) and (after them) the Bāndhavas; next, a member of the same caste. In default of all, that (wealth) goes to the king,</p></div>
+</div>
+<div class="bv" id="v49">
+<p class="bv-n"><a href="#v49">49</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्यत्र ब्राह्मणात्किंतु राजा धर्मपरायणः ।<br>स स्त्रीणां जीवनं दद्यादेष दायविधिः स्मृतः ॥⁠ ४९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">anyatra brāhmaṇāt kiṃtu rājā dharmaparāyaṇaḥ |<br>sa strīṇāṃ jīvanaṃ dadyād eṣa dāyavidhiḥ smṛtaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Unless it should be the property of a Brāhman. A king devoted to duty must allot a maintenance to his women. Thus has the law of inheritance been declared.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="v12.html"><span>Before</span> Marriage, and the duties of husband and wife</a>
+<a rel="next" href="v14.html"><span>After</span> Crimes of violence and theft</a>
+</nav>
 </article>
 </main>
 </body>

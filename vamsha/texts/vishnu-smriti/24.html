@@ -1,105 +1,393 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1f3a52">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viṣṇu Smṛti 24 · Indic Library</title>
+<title>Viṣṇu Smṛti 24: Whom to marry, and eight forms of marriage · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Viṣṇu Smṛti, Adhyāya 24: 41 verses in Sanskrit and transliteration, with an English translation. It begins: atha brāhmaṇasya varṇānukrameṇa catasro bhāryā bhavanti.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Viṣṇu Smṛti, chapter 24: Whom to marry, and eight forms of marriage. 41 verses in Sanskrit and transliteration, with an English translation. “Now a Brāhmaṇa may take four wives in the direct order of the (four) castes;”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/vishnu-smriti/24">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Viṣṇu Smṛti 24 · Indic Library">
-<meta property="og:description" content="Viṣṇu Smṛti, Adhyāya 24: 41 verses in Sanskrit and transliteration, with an English translation. It begins: atha brāhmaṇasya varṇānukrameṇa catasro bhāryā bhavanti.">
+<meta property="og:title" content="Viṣṇu Smṛti 24: Whom to marry, and eight forms of marriage · Indic Library">
+<meta property="og:description" content="Viṣṇu Smṛti, chapter 24: Whom to marry, and eight forms of marriage. 41 verses in Sanskrit and transliteration, with an English translation. “Now a Brāhmaṇa may take four wives in the direct order of the (four) castes;”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/vishnu-smriti/24">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="23.html">
+<link rel="next" href="25.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Viṣṇu Smṛti</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Viṣṇu Smṛti</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Verse <select></select></label></div>
+<label class="jump" hidden>Verse <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each verse</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Viṣṇu Smṛti <span class="ref">24</span> <span class="ref-sa" lang="sa">२४</span></h1>
-<p class="ch-sub">Adhyāya 24: 41 verses.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Viṣṇu Smṛti" data-sa="विष्णुस्मृतिः" data-ref="24">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अध्यायः २४</p>
+<p class="over">Chapter 24</p>
+<h1>Whom to marry, and eight forms of marriage</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-vishnu-smriti">V. Krishnamacharya’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-vishnu-smriti">Julius Jolly, 1880</a></p>
+</header>
 <div class="bverses">
-<div class="bv" id="v1"><p class="bv-n"><a href="#v1">24.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथ ब्राह्मणस्य वर्णानुक्रमेण चतस्रो भार्या भवन्ति ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atha brāhmaṇasya varṇānukrameṇa catasro bhāryā bhavanti ||</p></div><div class="bv-en" data-show="en"><p>Now a Brāhmaṇa may take four wives in the direct order of the (four) castes;</p></div></div></div>
-<div class="bv" id="v2"><p class="bv-n"><a href="#v2">24.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तिस्रः क्षत्रियस्य ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tisraḥ kṣatriyasya ||</p></div><div class="bv-en" data-show="en"><p>A Kṣatriya, three;</p></div></div></div>
-<div class="bv" id="v3"><p class="bv-n"><a href="#v3">24.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वे वैश्यस्य ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dve vaiśyasya ||</p></div><div class="bv-en" data-show="en"><p>A Vaiśya, two;</p></div></div></div>
-<div class="bv" id="v4"><p class="bv-n"><a href="#v4">24.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एका शूद्रस्य ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ekā śūdrasya ||</p></div><div class="bv-en" data-show="en"><p>A Śūdra, one only.</p></div></div></div>
-<div class="bv" id="v5"><p class="bv-n"><a href="#v5">24.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तासां सवर्णावेदने पाणिर्ग्राह्यः ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāsāṃ savarṇāvedane pāṇir grāhyaḥ ||</p></div><div class="bv-en" data-show="en"><p>Among these (wives), if a man marries one of his own caste, their hands shall be joined.</p></div></div></div>
-<div class="bv" id="v6"><p class="bv-n"><a href="#v6">24.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">असवर्णावेदने शरः क्षत्रियकन्यया ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">asavarṇāvedane śaraḥ kṣatriyakanyayā ||</p></div><div class="bv-en" data-show="en"><p>In marriages with women of a different class, a Kṣatriya bride must hold an arrow in her hand;</p></div></div></div>
-<div class="bv" id="v7"><p class="bv-n"><a href="#v7">24.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रतोदो वैश्यकन्यया ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pratodo vaiśyakanyayā ||</p></div><div class="bv-en" data-show="en"><p>A Vaiśya bride, a whip;</p></div></div></div>
-<div class="bv" id="v8"><p class="bv-n"><a href="#v8">24.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वसनदशान्तः शूद्रकन्यया ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vasanadaśāntaḥ śūdrakanyayā ||</p></div><div class="bv-en" data-show="en"><p>A Śūdra bride, the skirt of a mantle.</p></div></div></div>
-<div class="bv" id="v9"><p class="bv-n"><a href="#v9">24.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न सगोत्रां न समानार्षप्रवरां भार्यां विन्देत ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na sagotrāṃ na samānārṣapravarāṃ bhāryāṃ vindeta ||</p></div><div class="bv-en" data-show="en"><p>No one should marry a woman belonging to the same Gotra, or descended from the same Ṛṣi ancestors, or from the same Pravaras.</p></div></div></div>
-<div class="bv" id="v10"><p class="bv-n"><a href="#v10">24.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मातृतस्त्वा पञ्चमात्पुरुषात्पितृतश्पितृताश्चा सप्तमात् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mātṛtas tv ā pañcamāt puruṣāt pitṛtaśpitṛtāś cā saptamāt ||</p></div><div class="bv-en" data-show="en"><p>Nor (should he marry) one descended from his maternal ancestors within the fifth, or from his paternal ancestors within the seventh degree;</p></div></div></div>
-<div class="bv" id="v11"><p class="bv-n"><a href="#v11">24.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाकुलीनाम् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nākulīnām ||</p></div><div class="bv-en" data-show="en"><p>Nor one of a low family (such as an agriculturer's, or an attendant of the king's family);</p></div></div></div>
-<div class="bv" id="v12"><p class="bv-n"><a href="#v12">24.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न च व्याधिताम् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na ca vyādhitām ||</p></div><div class="bv-en" data-show="en"><p>Nor one diseased;</p></div></div></div>
-<div class="bv" id="v13"><p class="bv-n"><a href="#v13">24.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नाधिकाङ्गीम् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nādhikāṅgīm ||</p></div><div class="bv-en" data-show="en"><p>Nor one with a limb too much (as e.g. having six fingers);</p></div></div></div>
-<div class="bv" id="v14"><p class="bv-n"><a href="#v14">24.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न हीनाङ्गीम् ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na hīnāṅgīm ||</p></div><div class="bv-en" data-show="en"><p>Nor one with a limb too little;</p></div></div></div>
-<div class="bv" id="v15"><p class="bv-n"><a href="#v15">24.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">नातिकपिलाम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">nātikapilām ||</p></div><div class="bv-en" data-show="en"><p>Nor one whose hair is decidedly red;</p></div></div></div>
-<div class="bv" id="v16"><p class="bv-n"><a href="#v16">24.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">न वाचाटाम् ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">na vācāṭām ||</p></div><div class="bv-en" data-show="en"><p>Nor one talking idly.</p></div></div></div>
-<div class="bv" id="v17"><p class="bv-n"><a href="#v17">24.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथाष्टौ विवाहा भवन्ति ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">athāṣṭau vivāhā bhavanti ||</p></div><div class="bv-en" data-show="en"><p>There are eight forms of marriage:</p></div></div></div>
-<div class="bv" id="v18"><p class="bv-n"><a href="#v18">24.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मो दैव आर्षः प्राजापत्यो गान्धर्व आसुरो राक्षसः पैशाचश्चेति ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmo daiva ārṣaḥ prājāpatyo gāndharva āsuro rākṣasaḥ paiśācaś ceti ||</p></div><div class="bv-en" data-show="en"><p>The Brāhma, Daiva, Ārṣa, Prājāpatya, Gāndharva, Āsura, Rākṣasa, and Paiśāca forms.</p></div></div></div>
-<div class="bv" id="v19"><p class="bv-n"><a href="#v19">24.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आहूय गुणवते कन्यादानं ब्राह्मः ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āhūya guṇavate kanyādānaṃ brāhmaḥ ||</p></div><div class="bv-en" data-show="en"><p>The gift of a damsel to a fit bridegroom, who has been invited, is called a Brāhma marriage.</p></div></div></div>
-<div class="bv" id="v20"><p class="bv-n"><a href="#v20">24.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यज्ञस्थर्त्विजे दैवः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yajñasthartvije daivaḥ ||</p></div><div class="bv-en" data-show="en"><p>If she is given to a Ṛtvij (priest), while he is officiating at a sacrifice, it is called a Daiva marriage.</p></div></div></div>
-<div class="bv" id="v21"><p class="bv-n"><a href="#v21">24.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गोमिथुनग्रहणेनार्षः ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gomithunagrahaṇenārṣaḥ ||</p></div><div class="bv-en" data-show="en"><p>If (the giver of the bride) receives a pair of kine in return, it is called an Ārṣa marriage.</p></div></div></div>
-<div class="bv" id="v22"><p class="bv-n"><a href="#v22">24.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्रार्थितप्रदानेन प्राजापत्यः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prārthitapradānena prājāpatyaḥ ||</p></div><div class="bv-en" data-show="en"><p>(If she is given to a suitor) by his demand, it is called a Prājāpatya marriage.</p></div></div></div>
-<div class="bv" id="v23"><p class="bv-n"><a href="#v23">24.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वयोः सकामयोर्मातापितृरहितो योगो गान्धर्वः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvayoḥ sakāmayor mātāpitṛrahito yogo gāndharvaḥ ||</p></div><div class="bv-en" data-show="en"><p>A union between two lovers, without the consent of mother and father, is called a Gāndharva marriage.</p></div></div></div>
-<div class="bv" id="v24"><p class="bv-n"><a href="#v24">24.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्रयेणासुरः ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">krayeṇāsuraḥ ||</p></div><div class="bv-en" data-show="en"><p>If the damsel is sold (to the bridegroom), it is called an Āsura marriage.</p></div></div></div>
-<div class="bv" id="v25"><p class="bv-n"><a href="#v25">24.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">युद्धहरणेन राक्षसः ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yuddhaharaṇena rākṣasaḥ ||</p></div><div class="bv-en" data-show="en"><p>If he seizes her forcibly, it is called a Rākṣasa marriage.</p></div></div></div>
-<div class="bv" id="v26"><p class="bv-n"><a href="#v26">24.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सुप्तप्रमत्ताभिगमनात्पैशाचःपैशचः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">suptapramattābhigamanāt paiśācaḥpaiśacaḥ ||</p></div><div class="bv-en" data-show="en"><p>If he embraces her in her sleep, or while she is unconscious, it is called a Paiśāca marriage.</p></div></div></div>
-<div class="bv" id="v27"><p class="bv-n"><a href="#v27">24.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एतेष्वाद्याश्चत्वारो धर्म्याः ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eteṣv ādyāś catvāro dharmyāḥ ||</p></div><div class="bv-en" data-show="en"><p>Among those (eight forms of marriage), the four first forms are legitimate (for a Brāhmaṇa);</p></div></div></div>
-<div class="bv" id="v28"><p class="bv-n"><a href="#v28">24.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गान्धर्वोऽपि राजन्यानाम् ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gāndharvo 'pi rājanyānām ||</p></div><div class="bv-en" data-show="en"><p>And so is the Gāndharva form for a Kṣatriya.</p></div></div></div>
-<div class="bv" id="v29"><p class="bv-n"><a href="#v29">24.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मीपुत्रः पुरुषानेकविंशतिं पुनीते ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmīputraḥ puruṣān ekaviṃśatiṃ punīte ||</p></div><div class="bv-en" data-show="en"><p>A son procreated in a Brāhma marriage redeems (or sends into the heavenly abodes hereafter mentioned) twenty-one men (viz. ten ancestors, ten descendants, and him who gave the damsel in marriage).</p></div></div></div>
-<div class="bv" id="v30"><p class="bv-n"><a href="#v30">24.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दैवीपुत्रश्चतुर्दश ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daivīputraś caturdaśa ||</p></div><div class="bv-en" data-show="en"><p>A son procreated in a Daiva marriage, fourteen;</p></div></div></div>
-<div class="bv" id="v31"><p class="bv-n"><a href="#v31">24.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आर्षीपुत्रश्च सप्त ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ārṣīputraś ca sapta ||</p></div><div class="bv-en" data-show="en"><p>A son procreated in an Ārṣa marriage, seven;</p></div></div></div>
-<div class="bv" id="v32"><p class="bv-n"><a href="#v32">24.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राजापत्यश्चतुरः ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prājāpatyaś caturaḥ ||</p></div><div class="bv-en" data-show="en"><p>A son procreated in a Prājāpatya marriage, four.</p></div></div></div>
-<div class="bv" id="v33"><p class="bv-n"><a href="#v33">24.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्राह्मेण विवाहेन कन्यां ददत्ब्रह्मलोकं गमयति ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brāhmeṇa vivāhena kanyāṃ dadat brahmalokaṃ gamayati ||</p></div><div class="bv-en" data-show="en"><p>He who gives a damsel in marriage according to the Brāhma rite, brings her into the world of Brahman (after her death, and enters that world himself).</p></div></div></div>
-<div class="bv" id="v34"><p class="bv-n"><a href="#v34">24.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दैवेन स्वर्गम् ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daivena svargam ||</p></div><div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Daiva rite, (brings her) into Svarga (or heaven, and enters Svarga himself).</p></div></div></div>
-<div class="bv" id="v35"><p class="bv-n"><a href="#v35">24.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आर्षेण वैष्णवम् ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ārṣeṇa vaiṣṇavam ||</p></div><div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Ārṣa rite, (brings her) into the world of Viṣṇu (and enters that world himself).</p></div></div></div>
-<div class="bv" id="v36"><p class="bv-n"><a href="#v36">24.36</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राजापत्येन देवलोकम् ॥ ३६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prājāpatyena devalokam ||</p></div><div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Prājāpatya rite, (brings her) into the world of the gods (and enters that world himself).</p></div></div></div>
-<div class="bv" id="v37"><p class="bv-n"><a href="#v37">24.37</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गान्धर्वेण गन्धर्वलोकं गच्छति ॥ ३७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gāndharveṇa gandharvalokaṃ gacchati ||</p></div><div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Gāndharva rite, will go to the world of Gandharvas.</p></div></div></div>
-<div class="bv" id="v38"><p class="bv-n"><a href="#v38">24.38</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पिता पितामहो भ्राता सकुल्यो मातामहो माता चेति कन्याप्रदाः ॥ ३८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitā pitāmaho bhrātā sakulyo mātāmaho mātā ceti kanyāpradāḥ ||</p></div><div class="bv-en" data-show="en"><p>A father, a paternal grandfather, a brother, a kinsman, a maternal grandfather, and the mother (are the persons) by whom a girl may be given in marriage.</p></div></div></div>
-<div class="bv" id="v39"><p class="bv-n"><a href="#v39">24.39</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पूर्वाभावे प्रकृतिस्थः परः पर इति ॥ ३९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pūrvābhāve prakṛtisthaḥ paraḥ para iti ||</p></div><div class="bv-en" data-show="en"><p>On failure of the preceding one (it devolves upon) the next in order (to give her in marriage), in case he is able.</p></div></div></div>
-<div class="bv" id="v40"><p class="bv-n"><a href="#v40">24.40</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ऋतुत्रयमुपास्यैव कन्या कुर्यात्स्वयं वरम् ।<br>ऋतुत्रये व्यतीते तु प्रभवत्यात्मनः सदा ॥ ४० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ṛtutrayam upāsyaiva kanyā kuryāt svayaṃ varam |<br>ṛtutraye vyatīte tu prabhavaty ātmanaḥ sadā ||</p></div><div class="bv-en" data-show="en"><p>When she has allowed three monthly periods to pass (without being married), let her choose a husband for herself; three monthly periods having passed, she has in every case full power to dispose of herself (as she thinks best).</p></div></div></div>
-<div class="bv" id="v41"><p class="bv-n"><a href="#v41">24.41</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पितृवेश्मनि या कन्या रजः पश्यत्यसंस्कृता ।<br>सा कन्या वृषली ज्ञेया हरंस्तां न विदुष्यति ॥ ४१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pitṛveśmani yā kanyā rajaḥ paśyaty asaṃskṛtā |<br>sā kanyā vṛṣalī jñeyā haraṃs tāṃ na viduṣyati ||</p></div><div class="bv-en" data-show="en"><p>A damsel whose menses begin to appear (while she is living) at her father's house, before she has been betrothed to a man, has to be considered as a degraded woman: by taking her (without the consent of her kinsmen) a man commits no wrong.</p></div></div></div>
+<div class="bv" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथ ब्राह्मणस्य वर्णानुक्रमेण चतस्रो भार्या भवन्ति ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atha brāhmaṇasya varṇānukrameṇa catasro bhāryā bhavanti ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="23.html">← 23</a><a class="next" rel="next" href="25.html">25 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_viSNusmRti.xml">GRETIL</a>, from V. Krishnamacharya’s edition (Adyar, 1964); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. <a href="../../attributions.html#text-vishnu-smriti">About this text</a>.</p>
-<p class="lic">English by Julius Jolly, from <a href="https://archive.org/details/institutesofvish00vishuoft">The Institutes of Vishnu (Sacred Books of the East 7, Oxford, 1880)</a>; in the public domain. <a href="../../attributions.html#text-vishnu-smriti">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>Now a Brāhmaṇa may take four wives in the direct order of the (four) castes;</p></div>
+</div>
+<div class="bv" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तिस्रः क्षत्रियस्य ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tisraḥ kṣatriyasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Kṣatriya, three;</p></div>
+</div>
+<div class="bv" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वे वैश्यस्य ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dve vaiśyasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Vaiśya, two;</p></div>
+</div>
+<div class="bv" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एका शूद्रस्य ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ekā śūdrasya ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Śūdra, one only.</p></div>
+</div>
+<div class="bv" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तासां सवर्णावेदने पाणिर्ग्राह्यः ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāsāṃ savarṇāvedane pāṇir grāhyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Among these (wives), if a man marries one of his own caste, their hands shall be joined.</p></div>
+</div>
+<div class="bv" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">असवर्णावेदने शरः क्षत्रियकन्यया ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">asavarṇāvedane śaraḥ kṣatriyakanyayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In marriages with women of a different class, a Kṣatriya bride must hold an arrow in her hand;</p></div>
+</div>
+<div class="bv" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रतोदो वैश्यकन्यया ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pratodo vaiśyakanyayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Vaiśya bride, a whip;</p></div>
+</div>
+<div class="bv" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वसनदशान्तः शूद्रकन्यया ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vasanadaśāntaḥ śūdrakanyayā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A Śūdra bride, the skirt of a mantle.</p></div>
+</div>
+<div class="bv" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न सगोत्रां न समानार्षप्रवरां भार्यां विन्देत ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na sagotrāṃ na samānārṣapravarāṃ bhāryāṃ vindeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>No one should marry a woman belonging to the same Gotra, or descended from the same Ṛṣi ancestors, or from the same Pravaras.</p></div>
+</div>
+<div class="bv" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">मातृतस्त्वा पञ्चमात्पुरुषात्पितृतश्चा सप्तमात् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mātṛtas tv ā pañcamāt puruṣāt pitṛtaś cā saptamāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor (should he marry) one descended from his maternal ancestors within the fifth, or from his paternal ancestors within the seventh degree;</p></div>
+</div>
+<div class="bv" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाकुलीनाम् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nākulīnām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one of a low family (such as an agriculturist’s, or an attendant of the king’s family);</p></div>
+</div>
+<div class="bv" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न च व्याधिताम् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na ca vyādhitām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one diseased;</p></div>
+</div>
+<div class="bv" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नाधिकाङ्गीम् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nādhikāṅgīm ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one with a limb too much (as e.g. having six fingers);</p></div>
+</div>
+<div class="bv" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न हीनाङ्गीम् ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na hīnāṅgīm ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one with a limb too little;</p></div>
+</div>
+<div class="bv" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">नातिकपिलाम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">nātikapilām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one whose hair is decidedly red;</p></div>
+</div>
+<div class="bv" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">न वाचाटाम् ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">na vācāṭām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Nor one talking idly.</p></div>
+</div>
+<div class="bv" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथाष्टौ विवाहा भवन्ति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">athāṣṭau vivāhā bhavanti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There are eight forms of marriage:</p></div>
+</div>
+<div class="bv" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मो दैव आर्षः प्राजापत्यो गान्धर्व आसुरो राक्षसः पैशाचश्चेति ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmo daiva ārṣaḥ prājāpatyo gāndharva āsuro rākṣasaḥ paiśācaś ceti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The Brāhma, Daiva, Ārṣa, Prājāpatya, Gāndharva, Āsura, Rākṣasa, and Paiśāca forms.</p></div>
+</div>
+<div class="bv" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आहूय गुणवते कन्यादानं ब्राह्मः ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āhūya guṇavate kanyādānaṃ brāhmaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The gift of a damsel to a fit bridegroom, who has been invited, is called a Brāhma marriage.</p></div>
+</div>
+<div class="bv" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">यज्ञस्थर्त्विजे दैवः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yajñasthartvije daivaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If she is given to a Ṛtvij (priest), while he is officiating at a sacrifice, it is called a Daiva marriage.</p></div>
+</div>
+<div class="bv" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गोमिथुनग्रहणेनार्षः ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gomithunagrahaṇenārṣaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If (the giver of the bride) receives a pair of kine in return, it is called an Ārṣa marriage.</p></div>
+</div>
+<div class="bv" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्रार्थितप्रदानेन प्राजापत्यः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prārthitapradānena prājāpatyaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(If she is given to a suitor) by his demand, it is called a Prājāpatya marriage.</p></div>
+</div>
+<div class="bv" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वयोः सकामयोर्मातापितृरहितो योगो गान्धर्वः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvayoḥ sakāmayor mātāpitṛrahito yogo gāndharvaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A union between two lovers, without the consent of mother and father, is called a Gāndharva marriage.</p></div>
+</div>
+<div class="bv" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्रयेणासुरः ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">krayeṇāsuraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the damsel is sold (to the bridegroom), it is called an Āsura marriage.</p></div>
+</div>
+<div class="bv" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">युद्धहरणेन राक्षसः ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">yuddhaharaṇena rākṣasaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he seizes her forcibly, it is called a Rākṣasa marriage.</p></div>
+</div>
+<div class="bv" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सुप्तप्रमत्ताभिगमनात्पैशाचः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">suptapramattābhigamanāt paiśācaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If he embraces her in her sleep, or while she is unconscious, it is called a Paiśāca marriage.</p></div>
+</div>
+<div class="bv" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एतेष्वाद्याश्चत्वारो धर्म्याः ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eteṣv ādyāś catvāro dharmyāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Among those (eight forms of marriage), the four first forms are legitimate (for a Brāhmaṇa);</p></div>
+</div>
+<div class="bv" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गान्धर्वोऽपि राजन्यानाम् ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gāndharvo ’pi rājanyānām ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>And so is the Gāndharva form for a Kṣatriya.</p></div>
+</div>
+<div class="bv" id="v29">
+<p class="bv-n"><a href="#v29">29</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मीपुत्रः पुरुषानेकविंशतिं पुनीते ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmīputraḥ puruṣān ekaviṃśatiṃ punīte ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A son procreated in a Brāhma marriage redeems (or sends into the heavenly abodes hereafter mentioned) twenty-one men (viz. ten ancestors, ten descendants, and him who gave the damsel in marriage).</p></div>
+</div>
+<div class="bv" id="v30">
+<p class="bv-n"><a href="#v30">30</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दैवीपुत्रश्चतुर्दश ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daivīputraś caturdaśa ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A son procreated in a Daiva marriage, fourteen;</p></div>
+</div>
+<div class="bv" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आर्षीपुत्रश्च सप्त ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ārṣīputraś ca sapta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A son procreated in an Ārṣa marriage, seven;</p></div>
+</div>
+<div class="bv" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राजापत्यश्चतुरः ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prājāpatyaś caturaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A son procreated in a Prājāpatya marriage, four.</p></div>
+</div>
+<div class="bv" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्राह्मेण विवाहेन कन्यां ददत्ब्रह्मलोकं गमयति ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brāhmeṇa vivāhena kanyāṃ dadat brahmalokaṃ gamayati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He who gives a damsel in marriage according to the Brāhma rite, brings her into the world of Brahman (after her death, and enters that world himself).</p></div>
+</div>
+<div class="bv" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दैवेन स्वर्गम् ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daivena svargam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Daiva rite, (brings her) into Svarga (or heaven, and enters Svarga himself).</p></div>
+</div>
+<div class="bv" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आर्षेण वैष्णवम् ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ārṣeṇa vaiṣṇavam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Ārṣa rite, (brings her) into the world of Viṣṇu (and enters that world himself).</p></div>
+</div>
+<div class="bv" id="v36">
+<p class="bv-n"><a href="#v36">36</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राजापत्येन देवलोकम् ॥⁠ ३६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prājāpatyena devalokam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Prājāpatya rite, (brings her) into the world of the gods (and enters that world himself).</p></div>
+</div>
+<div class="bv" id="v37">
+<p class="bv-n"><a href="#v37">37</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गान्धर्वेण गन्धर्वलोकं गच्छति ॥⁠ ३७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gāndharveṇa gandharvalokaṃ gacchati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>(He who gives her in marriage) according to the Gāndharva rite, will go to the world of Gandharvas.</p></div>
+</div>
+<div class="bv" id="v38">
+<p class="bv-n"><a href="#v38">38</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पिता पितामहो भ्राता सकुल्यो मातामहो माता चेति कन्याप्रदाः ॥⁠ ३८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitā pitāmaho bhrātā sakulyo mātāmaho mātā ceti kanyāpradāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A father, a paternal grandfather, a brother, a kinsman, a maternal grandfather, and the mother (are the persons) by whom a girl may be given in marriage.</p></div>
+</div>
+<div class="bv" id="v39">
+<p class="bv-n"><a href="#v39">39</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पूर्वाभावे प्रकृतिस्थः परः पर इति ॥⁠ ३९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pūrvābhāve prakṛtisthaḥ paraḥ para iti ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>On failure of the preceding one (it devolves upon) the next in order (to give her in marriage), in case he is able.</p></div>
+</div>
+<div class="bv" id="v40">
+<p class="bv-n"><a href="#v40">40</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ऋतुत्रयमुपास्यैव कन्या कुर्यात्स्वयं वरम् ।<br>ऋतुत्रये व्यतीते तु प्रभवत्यात्मनः सदा ॥⁠ ४० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ṛtutrayam upāsyaiva kanyā kuryāt svayaṃ varam |<br>ṛtutraye vyatīte tu prabhavaty ātmanaḥ sadā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When she has allowed three monthly periods to pass (without being married), let her choose a husband for herself; three monthly periods having passed, she has in every case full power to dispose of herself (as she thinks best).</p></div>
+</div>
+<div class="bv" id="v41">
+<p class="bv-n"><a href="#v41">41</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पितृवेश्मनि या कन्या रजः पश्यत्यसंस्कृता ।<br>सा कन्या वृषली ज्ञेया हरंस्तां न विदुष्यति ॥⁠ ४१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pitṛveśmani yā kanyā rajaḥ paśyaty asaṃskṛtā |<br>sā kanyā vṛṣalī jñeyā haraṃs tāṃ na viduṣyati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A damsel whose menses begin to appear (while she is living) at her father’s house, before she has been betrothed to a man, has to be considered as a degraded woman: by taking her (without the consent of her kinsmen) a man commits no wrong.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="23.html"><span>Before</span> Cleansing vessels, cloth and other objects</a>
+<a rel="next" href="25.html"><span>After</span> The duties of wives and widows</a>
+</nav>
 </article>
 </main>
 </body>

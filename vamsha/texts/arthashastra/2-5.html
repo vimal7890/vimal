@@ -1,86 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 2.5 · Indic Library</title>
+<title>Arthaśāstra 2.5: The treasury, storehouses, armoury and jail · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 2, chapter 5: 22 sūtras in Sanskrit and transliteration, with an English translation. It begins: samnidhātā kośagṛhaṃ paṇyagṛhaṃ koṣṭhāgāraṃ kupyagṛham āyudhāgāraṃ….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 2, chapter 5: The treasury, storehouses, armoury and jail. 22 sūtras in Sanskrit and transliteration, with an English translation. “The Chamberlain (sannidhātā = one who ever attends upon the king) shall see to the construction of the…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/2-5">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 2.5 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 2, chapter 5: 22 sūtras in Sanskrit and transliteration, with an English translation. It begins: samnidhātā kośagṛhaṃ paṇyagṛhaṃ koṣṭhāgāraṃ kupyagṛham āyudhāgāraṃ….">
+<meta property="og:title" content="Arthaśāstra 2.5: The treasury, storehouses, armoury and jail · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 2, chapter 5: The treasury, storehouses, armoury and jail. 22 sūtras in Sanskrit and transliteration, with an English translation. “The Chamberlain (sannidhātā = one who ever attends upon the king) shall see to the construction of the…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/2-5">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-4.html">
+<link rel="next" href="2-6.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">2.5</span> <span class="ref-sa" lang="sa">२.५</span></h1>
-<p class="ch-sub">Book 2, chapter 5: 22 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="2.5">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् २, अध्यायः ५</p>
+<p class="over">Book 2, chapter 5</p>
+<h1>The treasury, storehouses, armoury and jail</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.5.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सम्निधाता कोशगृहं पण्यगृहं कोष्ठागारं कुप्यगृहमायुधागारं बन्धनागारं च कारयेत् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samnidhātā kośagṛhaṃ paṇyagṛhaṃ koṣṭhāgāraṃ kupyagṛham āyudhāgāraṃ bandhanāgāraṃ ca kārayet ||</p></div><div class="bv-en" data-show="en"><p>The Chamberlain (sannidhātā = one who ever attends upon the king) shall see to the construction of the treasury-house, trading-house, the store-house of grains, the storehouse of forest produce, the armoury and the jail.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.5.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुरश्रां वापीमनुदकोपस्नेहां खानयित्वा पृथुशिलाभिरुभयतः पार्श्वं मूलं च प्रचित्य सारदारुपञ्जरं भूमिसमं त्रितलमनेकविधानं कुट्टिमदेशस्थानतलमेकद्वारं यन्त्रयुक्तसोपानं भूमिगृहं कारयेत् ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturaśrāṃ vāpīm an-udakopasnehāṃ khānayitvā pṛthuśilābhir ubhayataḥ pārśvaṃ mūlaṃ ca pracitya sāradārupañjaraṃ bhūmisamaṃ tritalam anekavidhānaṃ kuṭṭimadeśasthānatalam ekadvāraṃ yantrayuktasopānaṃ bhūmigṛhaṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>Having dug up a square well not too deep to be moist with water, having paved both the bottom and the sides with slabs of stone, he shall, by using strong timber, construct in that well a cage-like under-ground chamber of three stories high, the top-most being on a level with the surface of the ground, with many compartments of various design, with floor plastered with small stones, with one door, with a movable staircase, and solemnised with the presence of the guardian deity.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.5.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्योपर्युभयतोनिषेधं सप्रग्रीवमैष्टकं भाण्डवाहिनीपरिक्षिप्तं कोशगृहं कारयेत्, प्रासादं वा ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyoparyubhayatoniṣedhaṃ sa-pragrīvam aiṣṭakaṃ bhāṇḍavāhinīparikṣiptaṃ kośagṛhaṃ kārayet, prāsādaṃ vā ||</p></div><div class="bv-en" data-show="en"><p>Above this chamber, the treasury house closed on both sides, with projecting roofs and extensively opening into the store-house shall be built of bricks.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.5.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जनपदान्ते ध्रुवनिधिमापदर्थमभित्यक्तैः कारयेत् ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">janapadānte dhruvanidhim āpadartham abhityaktaiḥ kārayet ||</p></div><div class="bv-en" data-show="en"><p>He may employ outcast men (abhityakta-puruṣa) to build at the extreme boundary of the kingdom a palacious mansion to hold substantial treasure against dangers and calamities.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.5.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पक्वेष्टकास्तम्भं चतुःशालमेकद्वारमनेकस्थानतलं विवृतस्तम्भापसारमुभयतः पण्यगृहं कोष्ठागारं च - ।<br>दीर्घबहुशालं कक्ष्यावृतकुड्यमन्तः कुप्यगृहम्, तदेव भूमिगृहयुक्तमायुधागारं - ।<br>पृथग्धर्मस्थीयं महामात्रीयं विभक्तस्त्रीपुरुषस्थानमपसारतः सुगुप्तकक्ष्यं बन्धनागारं कारयेत् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pakveṣṭakāstambhaṃ catuḥśālam ekadvāram anekasthānatalaṃ vivṛtastambhāpasāram ubhayataḥ paṇyagṛhaṃ koṣṭhāgāraṃ ca - |<br>dīrghabahuśālaṃ kakṣyāvṛtakuḍyam antaḥ kupyagṛham, tad eva bhūmigṛhayuktam āyudhāgāraṃ - |<br>pṛthagdharmasthīyaṃ mahāmātrīyaṃ vibhaktastrīpuruṣasthānam apasārataḥ suguptakakṣyaṃ bandhanāgāraṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>The trading-house shall be a quadrangle enclosed by four buildings with one door, with pillars built of burnt bricks, with many compartments, and with a row of pillars on both sides kept apart. The store-house shall consist of many spacious rooms and enclose within itself the store-house of forest produce separated from it by means of wall and connected with both the underground chamber and the armoury. The court (dharmasthīya) and the office of the ministers (mahāmātrīya) shall be built in a separate locality. Provided with separate accommodation for men and women kept apart and with many compartments well guarded, a jail shall also be constructed.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.5.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वेषां शालाः खातोदपानवर्चस्नानगृहाग्निविषत्राणमार्जारनकुलारक्षास्वदैवतपूजनयुक्ताः कारयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarveṣāṃ śālāḥ khātodapānavarcasnānagṛhāgniviṣatrāṇamārjāranakulārakṣāsvadaivatapūjanayuktāḥ kārayet ||</p></div><div class="bv-en" data-show="en"><p>All these buildings shall be provided with halls (śālā) pits (khāta—privy (?)), water-well, bath-room, remedies against fire and poison, with cats, mongooses, and with necessary means to worship the guardian gods appropriate to each.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.5.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोष्ठागारे वर्षमानमरत्निमुखं कुण्डं स्थापयेत् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">koṣṭhāgāre varṣamānam aratnimukhaṃ kuṇḍaṃ sthāpayet ||</p></div><div class="bv-en" data-show="en"><p>In (front of) the store-house a bowl (kuṇḍa) with its mouth as wide as an aratni (24 aṅgulas) shall be set up as rain-gauge (varṣamāna).</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.5.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्जातकरणाधिष्ठितः पुराणं नवं च रत्नं सारं फल्गु कुप्यं वा प्रतिगृह्णीयात् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatjātakaraṇādhiṣṭhitaḥ purāṇaṃ navaṃ ca ratnaṃ sāraṃ phalgu kupyaṃ vā pratigṛhṇīyāt ||</p></div><div class="bv-en" data-show="en"><p>Assisted by experts having necessary qualifications and provided with tools and instruments, the chamberlain shall attend to the business of receiving gems either old or new, as well as raw materials of superior or inferior value.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.5.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तत्र रत्नोपधावुत्तमो दण्डः कर्तुः कारयितुश्च सारोपधौ मध्यमः, फल्गुकुप्योपधौ तत्च तावत्च दण्डः ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tatra ratnopadhāv uttamo daṇḍaḥ kartuḥ kārayituś ca sāropadhau madhyamaḥ, phalgukupyopadhau tat ca tāvat ca daṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>In cases of deception in gems, both the deceiver and the abettor shall be punished with the highest amercement; in the case of superior commodities, they shall be punished with the middle-most amercement; and in that of commodities of inferior value, they shall be compelled not only to restore the same, but also pay a fine equal to the value of the articles.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.5.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">रूपदर्शकविशुद्धं हिरण्यं प्रतिगृह्णीयात् ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">rūpadarśakaviśuddhaṃ hiraṇyaṃ pratigṛhṇīyāt ||</p></div><div class="bv-en" data-show="en"><p>He shall receive only such gold coins as have been declared to be pure by the examiner of coins.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.5.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अशुद्धं छेदयेत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aśuddhaṃ chedayet ||</p></div><div class="bv-en" data-show="en"><p>Counterfeit coins shall be cut into pieces.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.5.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आहर्तुः पूर्वः साहसदण्डः ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āhartuḥ pūrvaḥ sāhasadaṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>Whoever brings in counterfeit coins shall be punished with the first amercement.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.5.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शुद्धं पूर्णमभिनवं च धान्यं प्रतिगृह्णीयात् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śuddhaṃ pūrṇam abhinavaṃ ca dhānyaṃ pratigṛhṇīyāt ||</p></div><div class="bv-en" data-show="en"><p>Grains pure and fresh shall be received in full measures;</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.5.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विपर्यये मूल्यद्विगुणो दण्डः ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viparyaye mūlyadviguṇo daṇḍaḥ ||</p></div><div class="bv-en" data-show="en"><p>otherwise a fine of twice the value of the grains shall be imposed.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.5.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेन पण्यं कुप्यमायुधं च व्याख्यातम् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tena paṇyaṃ kupyam āyudhaṃ ca vyākhyātam ||</p></div><div class="bv-en" data-show="en"><p>The same rule shall hold good with the receipt of merchandise, raw materials, and weapons.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.5.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वाधिकरणेषु युक्तोपयुक्ततत्पुरुषाणां पणादिचतुष्पणपरमापहारेषु पूर्वमध्यमोत्तमवधा दण्डाः ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarvādhikaraṇeṣu yuktopayuktatatpuruṣāṇāṃ paṇādicatuṣpaṇaparamāpahāreṣu pūrvamadhyamottamavadhā daṇḍāḥ ||</p></div><div class="bv-en" data-show="en"><p>In all departments, whoever, whether as an officer (yukta), a clerk (upayukta), or a servant (tatpuruṣa), misappropriates sums from one to four paṇas or any other valuable things shall be punished with the first, middlemost, and highest amercements and death respectively.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.5.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कोशाधिष्ठितस्य कोशावच्छेदे घातः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kośādhiṣṭhitasya kośāvacchede ghātaḥ ||</p></div><div class="bv-en" data-show="en"><p>If the officer who is in charge of the treasury causes loss in money, he shall be whipped (ghātaḥ),</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.5.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तद्वैयावृत्यकराणामर्धदण्डाः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tadvaiyāvṛtyakarāṇām ardhadaṇḍāḥ ||</p></div><div class="bv-en" data-show="en"><p>while his abettors shall receive half the punishment;</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.5.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिभाषणमविज्ञाते ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">paribhāṣaṇam avijñāte ||</p></div><div class="bv-en" data-show="en"><p>if the loss is due to ignorance, he shall be censured.</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.5.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चोराणामभिप्रधर्षणे चित्रो घातः ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">corāṇām abhipradharṣaṇe citro ghātaḥ ||</p></div><div class="bv-en" data-show="en"><p>If, with the intention of giving a hint, robbers are frightened (by the guards), (the latter) shall be tortured to death.</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.5.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मादाप्तपुरुwआधिष्ठितः सम्निधाता निचयाननुतिष्ठेत् ।<br>कzअ ।<br>बाह्यमभ्यन्तरं चायं विद्याद्वर्षशतादपि ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmād āptapuruwādhiṣṭhitaḥ samnidhātā nicayān anutiṣṭhet |<br>kaza |<br>bāhyam abhyantaraṃ cāyaṃ vidyād varṣaśatād api ||</p></div><div class="bv-en" data-show="en"><p>Hence assisted by trustworthy persons, the chamberlain shall attend to the business of revenue collection. He shall have so thorough a knowledge of both external and internal incomes running even for a hundred years that,</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.5.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">यथा पृष्टो न सज्जेत व्यये शेषे च संचये ।<br>ए ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">yathā pṛṣṭo na sajjeta vyaye śeṣe ca saṃcaye |<br>e ||</p></div><div class="bv-en" data-show="en"><p>when questioned, he can point out without hesitation the exact amount of net balance that remains after expenditure has been met with.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सम्निधाता कोशगृहं पण्यगृहं कोष्ठागारं कुप्यगृहमायुधागारं बन्धनागारं च कारयेत् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samnidhātā kośagṛhaṃ paṇyagṛhaṃ koṣṭhāgāraṃ kupyagṛham āyudhāgāraṃ bandhanāgāraṃ ca kārayet ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-4.html">← 2.4</a><a class="next" rel="next" href="2-6.html">2.6 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The Chamberlain (sannidhātā = one who ever attends upon the king) shall see to the construction of the treasury-house, trading-house, the store-house of grains, the storehouse of forest produce, the armoury and the jail.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुरश्रां वापीमनुदकोपस्नेहां खानयित्वा पृथुशिलाभिरुभयतः पार्श्वं मूलं च प्रचित्य सारदारुपञ्जरं भूमिसमं त्रितलमनेकविधानं कुट्टिमदेशस्थानतलमेकद्वारं यन्त्रयुक्तसोपानं भूमिगृहं कारयेत् ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturaśrāṃ vāpīm an-udakopasnehāṃ khānayitvā pṛthuśilābhir ubhayataḥ pārśvaṃ mūlaṃ ca pracitya sāradārupañjaraṃ bhūmisamaṃ tritalam anekavidhānaṃ kuṭṭimadeśasthānatalam ekadvāraṃ yantrayuktasopānaṃ bhūmigṛhaṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having dug up a square well not too deep to be moist with water, having paved both the bottom and the sides with slabs of stone, he shall, by using strong timber, construct in that well a cage-like under-ground chamber of three stories high, the top-most being on a level with the surface of the ground, with many compartments of various design, with floor plastered with small stones, with one door, with a movable staircase, and solemnised with the presence of the guardian deity.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्योपर्युभयतोनिषेधं सप्रग्रीवमैष्टकं भाण्डवाहिनीपरिक्षिप्तं कोशगृहं कारयेत्, प्रासादं वा ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyoparyubhayatoniṣedhaṃ sa-pragrīvam aiṣṭakaṃ bhāṇḍavāhinīparikṣiptaṃ kośagṛhaṃ kārayet, prāsādaṃ vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Above this chamber, the treasury house closed on both sides, with projecting roofs and extensively opening into the store-house shall be built of bricks.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जनपदान्ते ध्रुवनिधिमापदर्थमभित्यक्तैः कारयेत् ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">janapadānte dhruvanidhim āpadartham abhityaktaiḥ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He may employ outcast men (abhityakta-puruṣa) to build at the extreme boundary of the kingdom a palacious mansion to hold substantial treasure against dangers and calamities.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पक्वेष्टकास्तम्भं चतुःशालमेकद्वारमनेकस्थानतलं विवृतस्तम्भापसारमुभयतः पण्यगृहं कोष्ठागारं च ।<br>दीर्घबहुशालं कक्ष्यावृतकुड्यमन्तः कुप्यगृहम्, तदेव भूमिगृहयुक्तमायुधागारम् ।<br>पृथग्धर्मस्थीयं महामात्रीयं विभक्तस्त्रीपुरुषस्थानमपसारतः सुगुप्तकक्ष्यं बन्धनागारं कारयेत् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pakveṣṭakāstambhaṃ catuḥśālam ekadvāram anekasthānatalaṃ vivṛtastambhāpasāram ubhayataḥ paṇyagṛhaṃ koṣṭhāgāraṃ ca |<br>dīrghabahuśālaṃ kakṣyāvṛtakuḍyam antaḥ kupyagṛham, tad eva bhūmigṛhayuktam āyudhāgāram |<br>pṛthagdharmasthīyaṃ mahāmātrīyaṃ vibhaktastrīpuruṣasthānam apasārataḥ suguptakakṣyaṃ bandhanāgāraṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The trading-house shall be a quadrangle enclosed by four buildings with one door, with pillars built of burnt bricks, with many compartments, and with a row of pillars on both sides kept apart. The store-house shall consist of many spacious rooms and enclose within itself the store-house of forest produce separated from it by means of wall and connected with both the underground chamber and the armoury. The court (dharmasthīya) and the office of the ministers (mahāmātrīya) shall be built in a separate locality. Provided with separate accommodation for men and women kept apart and with many compartments well guarded, a jail shall also be constructed.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वेषां शालाः खातोदपानवर्चस्नानगृहाग्निविषत्राणमार्जारनकुलारक्षास्वदैवतपूजनयुक्ताः कारयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarveṣāṃ śālāḥ khātodapānavarcasnānagṛhāgniviṣatrāṇamārjāranakulārakṣāsvadaivatapūjanayuktāḥ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>All these buildings shall be provided with halls (śālā) pits (khāta—privy (?)), water-well, bath-room, remedies against fire and poison, with cats, mongooses, and with necessary means to worship the guardian gods appropriate to each.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोष्ठागारे वर्षमानमरत्निमुखं कुण्डं स्थापयेत् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">koṣṭhāgāre varṣamānam aratnimukhaṃ kuṇḍaṃ sthāpayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In (front of) the store-house a bowl (kuṇḍa) with its mouth as wide as an aratni (24 aṅgulas) shall be set up as rain-gauge (varṣamāna).</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तज्जातकरणाधिष्ठितः पुराणं नवं च रत्नं सारं फल्गु कुप्यं वा प्रतिगृह्णीयात् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tajjātakaraṇādhiṣṭhitaḥ purāṇaṃ navaṃ ca ratnaṃ sāraṃ phalgu kupyaṃ vā pratigṛhṇīyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Assisted by experts having necessary qualifications and provided with tools and instruments, the chamberlain shall attend to the business of receiving gems either old or new, as well as raw materials of superior or inferior value.</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तत्र रत्नोपधावुत्तमो दण्डः कर्तुः कारयितुश्च सारोपधौ मध्यमः, फल्गुकुप्योपधौ तत्च तावत्च दण्डः ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tatra ratnopadhāv uttamo daṇḍaḥ kartuḥ kārayituś ca sāropadhau madhyamaḥ, phalgukupyopadhau tat ca tāvat ca daṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In cases of deception in gems, both the deceiver and the abettor shall be punished with the highest amercement; in the case of superior commodities, they shall be punished with the middle-most amercement; and in that of commodities of inferior value, they shall be compelled not only to restore the same, but also pay a fine equal to the value of the articles.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">रूपदर्शकविशुद्धं हिरण्यं प्रतिगृह्णीयात् ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">rūpadarśakaviśuddhaṃ hiraṇyaṃ pratigṛhṇīyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall receive only such gold coins as have been declared to be pure by the examiner of coins.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अशुद्धं छेदयेत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aśuddhaṃ chedayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Counterfeit coins shall be cut into pieces.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आहर्तुः पूर्वः साहसदण्डः ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āhartuḥ pūrvaḥ sāhasadaṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Whoever brings in counterfeit coins shall be punished with the first amercement.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शुद्धं पूर्णमभिनवं च धान्यं प्रतिगृह्णीयात् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śuddhaṃ pūrṇam abhinavaṃ ca dhānyaṃ pratigṛhṇīyāt ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Grains pure and fresh shall be received in full measures;</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विपर्यये मूल्यद्विगुणो दण्डः ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viparyaye mūlyadviguṇo daṇḍaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>otherwise a fine of twice the value of the grains shall be imposed.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेन पण्यं कुप्यमायुधं च व्याख्यातम् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tena paṇyaṃ kupyam āyudhaṃ ca vyākhyātam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The same rule shall hold good with the receipt of merchandise, raw materials, and weapons.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वाधिकरणेषु युक्तोपयुक्ततत्पुरुषाणां पणादिचतुष्पणपरमापहारेषु पूर्वमध्यमोत्तमवधा दण्डाः ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarvādhikaraṇeṣu yuktopayuktatatpuruṣāṇāṃ paṇādicatuṣpaṇaparamāpahāreṣu pūrvamadhyamottamavadhā daṇḍāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In all departments, whoever, whether as an officer (yukta), a clerk (upayukta), or a servant (tatpuruṣa), misappropriates sums from one to four paṇas or any other valuable things shall be punished with the first, middlemost, and highest amercements and death respectively.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कोशाधिष्ठितस्य कोशावच्छेदे घातः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kośādhiṣṭhitasya kośāvacchede ghātaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If the officer who is in charge of the treasury causes loss in money, he shall be whipped (ghātaḥ),</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तद्वैयावृत्यकराणामर्धदण्डाः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tadvaiyāvṛtyakarāṇām ardhadaṇḍāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>while his abettors shall receive half the punishment;</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिभाषणमविज्ञाते ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">paribhāṣaṇam avijñāte ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>if the loss is due to ignorance, he shall be censured.</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चोराणामभिप्रधर्षणे चित्रो घातः ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">corāṇām abhipradharṣaṇe citro ghātaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>If, with the intention of giving a hint, robbers are frightened (by the guards), (the latter) shall be tortured to death.</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मादाप्तपुरुषाधिष्ठितः सम्निधाता निचयाननुतिष्ठेत् ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmād āptapuruṣādhiṣṭhitaḥ samnidhātā nicayān anutiṣṭhet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence assisted by trustworthy persons, the chamberlain shall attend to the business of revenue collection.</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बाह्यमभ्यन्तरं चायं विद्याद्वर्षशतादपि ।<br>यथा पृष्टो न सज्जेत व्यये शेषे च संचये ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bāhyam abhyantaraṃ cāyaṃ vidyād varṣaśatād api |<br>yathā pṛṣṭo na sajjeta vyaye śeṣe ca saṃcaye ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>He shall have so thorough a knowledge of both external and internal incomes running even for a hundred years that, when questioned, he can point out without hesitation the exact amount of net balance that remains after expenditure has been met with.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-4.html"><span>Before</span> Planning the streets and quarters of the fort</a>
+<a rel="next" href="2-6.html"><span>After</span> Where revenue comes from and where it goes</a>
+</nav>
 </article>
 </main>
 </body>

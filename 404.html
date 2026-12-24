@@ -5,6 +5,10 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found — Vimal Vivegananda</title>
+    <script>
+        // the Indic Library is a site of its own, and so is its page for what it does not hold
+        if (location.pathname.startsWith('/vamsha/')) location.replace('/vamsha/404.html');
+    </script>
     <link rel="stylesheet" href="/site.css">
     <style>
         body {

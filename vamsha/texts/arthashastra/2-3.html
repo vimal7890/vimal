@@ -1,99 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 2.3 · Indic Library</title>
+<title>Arthaśāstra 2.3: Building forts, walls and towers · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 2, chapter 3: 35 sūtras in Sanskrit and transliteration, with an English translation. It begins: caturdiśaṃ janapadānte sāmparāyikaṃ daivakṛtaṃ durgaṃ kārayet, antardvīpaṃ….">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 2, chapter 3: Building forts, walls and towers. 35 sūtras in Sanskrit and transliteration, with an English translation. “On all the four quarters of the boundaries of the kingdom, defensive fortifications against an enemy in war…”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/2-3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 2.3 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 2, chapter 3: 35 sūtras in Sanskrit and transliteration, with an English translation. It begins: caturdiśaṃ janapadānte sāmparāyikaṃ daivakṛtaṃ durgaṃ kārayet, antardvīpaṃ….">
+<meta property="og:title" content="Arthaśāstra 2.3: Building forts, walls and towers · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 2, chapter 3: Building forts, walls and towers. 35 sūtras in Sanskrit and transliteration, with an English translation. “On all the four quarters of the boundaries of the kingdom, defensive fortifications against an enemy in war…”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/2-3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="2-2.html">
+<link rel="next" href="2-4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">2.3</span> <span class="ref-sa" lang="sa">२.३</span></h1>
-<p class="ch-sub">Book 2, chapter 3: 35 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="2.3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् २, अध्यायः ३</p>
+<p class="over">Book 2, chapter 3</p>
+<h1>Building forts, walls and towers</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">2.3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्दिशं जनपदान्ते साम्परायिकं दैवकृतं दुर्गं कारयेत्, अन्तर्द्वीपं स्थलं वा निम्नावरुद्धमौदकम्, प्रास्तरं गुहां वा पार्वतम्, निरुदकस्तम्बमिरिणं वा धान्वनम्, खञ्जनोदकं स्तम्बगहनं वा वनदुर्गम् ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturdiśaṃ janapadānte sāmparāyikaṃ daivakṛtaṃ durgaṃ kārayet, antardvīpaṃ sthalaṃ vā nimnāvaruddham audakam, prāstaraṃ guhāṃ vā pārvatam, nirudakastambam iriṇaṃ vā dhānvanam, khañjanodakaṃ stambagahanaṃ vā vanadurgam ||</p></div><div class="bv-en" data-show="en"><p>On all the four quarters of the boundaries of the kingdom, defensive fortifications against an enemy in war shall be constructed on grounds best fitted for the purpose: a water-fortification (audaka) such as an island in the midst of a river, or a plain surrounded by low ground;</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">2.3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तेषां नदीपर्वतदुर्गं जनपदारक्षस्थानम्, धान्वनवनदुर्गमटवीस्थानमापद्यपसारो वा ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ nadīparvatadurgaṃ janapadārakṣasthānam, dhānvanavanadurgam aṭavīsthānam āpady apasāro vā ||</p></div><div class="bv-en" data-show="en"><p>a mountainous fortification (pārvata) such as a rocky tract or a cave; a desert (dhānvana) such as a wild tract devoid of water and overgrown with thicket growing in barren soil; or a forest fortification (vanadurga) full of wagtail (khajana), water and thickets. Of these, water and mountain fortifications are best suited to defend populous centres; and desert and forest fortifications are habitations in wilderness (aṭavīsthānam).</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">2.3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">जनपदमध्ये समुदयस्थानं स्थानीयं निवेशयेत्, वास्तुकप्रशस्ते देशे नदीसङ्गमे ह्रदस्याविशोषस्याङ्के सरसस्तटाकस्य वा, वृत्तं दीर्घं चतुरश्रं वा वास्तुवशेन वा प्रदक्षिणोदकं पण्यपुटभेदनमंसपथवारिपथाभ्यामुपेतम् ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">janapadamadhye samudayasthānaṃ sthānīyaṃ niveśayet, vāstukapraśaste deśe nadīsaṅgame hradasyāviśoṣasyāṅke sarasas taṭākasya vā, vṛttaṃ dīrghaṃ caturaśraṃ vā vāstuvaśena vā pradakṣiṇodakaṃ paṇyapuṭabhedanam aṃsapathavāripathābhyām upetam ||</p></div><div class="bv-en" data-show="en"><p>Or with ready preparations for flight the king may have his fortified capital (sthānīya) as the seat of his sovereignty (samudayāsthānam) in the centre of his kingdom: in a locality naturally best fitted for the purpose, such as the bank of the confluence of rivers, a deep pool of perennial water, or of a lake or tank, a fort, circular, rectangular, or square in form, surrounded with an artificial canal of water, and connected with both land and water paths (may be constructed).</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">2.3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्य परिखास्तिस्रो दण्डान्तराः कारयेत्चतुर्दश द्वादश दशेति दण्डान्विस्तीर्णाः, विस्तारादवगाढाः पादोनमर्धं वा, त्रिभागमूलाः, मूलचतुरश्रा वा, पाषाणोपहिताः पाषाणेष्टकाबद्धपार्श्वा वा, तोयान्तिकीरागन्तुतोयपूर्णा वा सपरिवाहाः पद्मग्राहवतीश्च ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasya parikhās tisro daṇḍāntarāḥ kārayet caturdaśa dvādaśa daśeti daṇḍān vistīrṇāḥ, vistārād avagāḍhāḥ pādonam ardhaṃ vā, tribhāgamūlāḥ, mūlacaturaśrā vā, pāṣāṇopahitāḥ pāṣāṇeṣṭakābaddhapārśvā vā, toyāntikīr āgantutoyapūrṇā vā saparivāhāḥ padmagrāhavatīś ca ||</p></div><div class="bv-en" data-show="en"><p>Round this fort, three ditches with an intermediate space of one daṇḍa (6 ft.) from each other, fourteen, twelve and ten daṇḍas respectively in width, with depth less by one quarter or by one-half of their width, square at their bottom and one-third as wide as at their top, with sides built of stones or bricks, filled with perennial flowing water or with water drawn from some other source, and possessing crocodiles and lotus plants shall be constructed.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">2.3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चतुर्दण्डापकृष्टं परिखायाः षड्दण्डोच्छ्रितमवरुद्धं तद्द्विगुणविष्कम्भं खाताद्वप्रं कारयेदूर्ध्वचयं मञ्चपृष्ठं कुम्भकुक्षिकं वा हस्तिभिर्गोभिश्च क्षुण्णं कण्टकिगुल्मविषवल्लीप्रतानवन्तम् ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">caturdaṇḍāpakṛṣṭaṃ parikhāyāḥ ṣaḍdaṇḍocchritam avaruddhaṃ taddviguṇaviṣkambhaṃ khātād vapraṃ kārayed ūrdhvacayaṃ mañcapṛṣṭhaṃ kumbhakukṣikaṃ vā hastibhir gobhiś ca kṣuṇṇaṃ kaṇṭakigulmaviṣavallīpratānavantam ||</p></div><div class="bv-en" data-show="en"><p>At a distance of four daṇḍas (24 ft.) from the (innermost) ditch, a rampart six daṇḍas high and twice as much broad shall be erected by heaping mud upwards and by making it square at the bottom, oval at the centre pressed by the trampling of elephants and bulls, and planted with thorny and poisonous plants in bushes.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">2.3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पांसुशेषेण वास्तुच्छिद्रं राजभवनं वा पूरयेत् ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pāṃsuśeṣeṇa vāstucchidraṃ rājabhavanaṃ vā pūrayet ||</p></div><div class="bv-en" data-show="en"><p>Gaps in the rampart shall be filled up with fresh earth.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">2.3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वप्रस्योपरि प्राकारं विष्कम्भद्विगुणोत्सेधमैष्टकं द्वादशहस्तादूर्ध्वमोजं युग्मं वा आ चतुर्विंशतिहस्तादिति कारयेत् - ।<br>रथचर्यासंचारं तालमूलं मुरजकैः कपिशीर्षकैश्चाचिताग्रम् ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaprasyopari prākāraṃ viṣkambhadviguṇotsedham aiṣṭakaṃ dvādaśahastād ūrdhvam ojaṃ yugmaṃ vā ā caturviṃśatihastād iti kārayet - |<br>rathacaryāsaṃcāraṃ tālamūlaṃ murajakaiḥ kapiśīrṣakaiś cācitāgram ||</p></div><div class="bv-en" data-show="en"><p>Above the rampart, parapets in odd or even numbers and with an intermediate, space of from 12 to 24 hastas from each other shall be built of bricks and raised to a height of twice their breadth. The passage for chariots shall be made of trunks of palm trees or of broad and thick slabs of stones with spheres like the head of a monkey carved on their surface;</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">2.3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पृथुशिलासंहतं वा शैलं कारयेत्, न त्वेव काष्टमयम् ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pṛthuśilāsaṃhataṃ vā śailaṃ kārayet, na tv eva kāṣṭamayam ||</p></div><div class="bv-en" data-show="en"><p>but never of wood as fire finds a happy abode in it.</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">2.3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अग्निरवहितो हि तस्मिन्वसति ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">agnir avahito hi tasmin vasati ||</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">2.3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">विष्कम्भचतुरश्रमट्टालकमुत्सेधसमावक्षेपसोपानं कारयेत्त्रिंशद्दण्डान्तरं च ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">viṣkambhacaturaśram aṭṭālakam utsedhasamāvakṣepasopānaṃ kārayet triṃśaddaṇḍāntaraṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Towers, square throughout and with moveable staircase or ladder equal to its height, shall also be constructed.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">2.3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वयोरट्टालकयोर्मध्ये सहर्म्यद्वितलामध्यर्धायायामां प्रतोलीं कारयेत् ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvayor aṭṭālakayor madhye saharmyadvitalām adhyardhāyāyāmāṃ pratolīṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>In the intermediate space measuring thirty daṇḍas between two towers, there shall be formed a broad street in two compartments covered over with a roof and two-and-half times as long as it is broad.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">2.3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अट्टालकप्रतोलीमध्ये त्रिधानुष्काधिष्ठानं सअपिधानच्छिद्रफलकसंहतमिन्द्रकोशं कारयेत् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aṭṭālakapratolīmadhye tridhānuṣkādhiṣṭhānaṃ sa-apidhānacchidraphalakasaṃhatam indrakośaṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>Between the tower and the broad street there shall be constructed an Indrakośa which is made up of covering pieces of wooden planks affording seats for three archers.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">2.3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अन्तरेषु द्विहस्तविष्कम्भं पार्श्वे चतुर्गुणायामं देवपथं कारयेत् ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">antareṣu dvihastaviṣkambhaṃ pārśve caturguṇāyāmaṃ devapathaṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>There shall also be made a road for Gods which shall measure two hastas inside (the towers?), four times as much by the sides, and eight hastas along the parapet.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">2.3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दण्डान्तरा द्विदण्डान्तरा वा चर्याः कारयेत्, अग्राह्ये देशे प्रधावनिकां निष्किरद्वारं च ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daṇḍāntarā dvidaṇḍāntarā vā caryāḥ kārayet, agrāhye deśe pradhāvanikāṃ niṣkiradvāraṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Paths (cārya, to ascend the parapet?) as broad as a daṇḍa (6 ft.) or two shall also be made. In an unassailable part (of the rampart), a passage for flight (pradhāvitikām), and a door for exit (niṣkuradvāram) shall be made.</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">2.3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">बहिर्जानुभञ्जनीशूलप्रकरकूपकूटावपातकण्टकप्रतिसराहिपृष्ठतालपत्त्रशृङ्गाटकश्वदंष्ट्रार्गलोपस्कन्दनपादुकाम्बरीषोदपानकैः प्रतिच्छन्नं छन्नपथं कारयेत् ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">bahirjānubhañjanīśūlaprakarakūpakūṭāvapātakaṇṭakapratisarāhipṛṣṭhatālapattraśṛṅgāṭakaśvadaṃṣṭrārgalopaskandanapādukāmbarīṣodapānakaiḥ praticchannaṃ channapathaṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>Outside the rampart, passages for movements shall be closed by forming obstructions such as a knee-breaker (jānubhañjanī), a trident, mounds of earth, pits, wreaths of thorns, instruments made like the tail of a snake, palm leaf, triangle, and of dog’s teeth, rods, ditches filled with thorns and covered with sand, frying pans and water-pools.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">2.3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राकारमुभयतो मेण्ढकमध्यर्धदण्डं कृत्वा प्रतोलीषट्तुलान्तरं द्वारं निवेशयेत्पञ्चदण्डादेकोत्तरमाष्टदण्डादिति चतुरश्रं षड्भागमायामादधिकमष्टभागं वा ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākāram ubhayato meṇḍhakam adhyardhadaṇḍaṃ kṛtvā pratolīṣaṭtulāntaraṃ dvāraṃ niveśayet pañcadaṇḍād ekottaram āṣṭadaṇḍād iti caturaśraṃ ṣaḍbhāgam āyāmādadhikam aṣṭabhāgaṃ vā ||</p></div><div class="bv-en" data-show="en"><p>Having made on both sides of the rampart a circular hole of a daṇḍa-and-a-half in diameter, an entrance gate (to the fort) one-sixth as broad as the width of the street shall be fixed. A square (caturaśra) is formed by successive addition of one daṇḍa up to eight daṇḍas commencing from five, or in the proportion, one-sixth of the length up to one-eighth.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">2.3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चदशहस्तादेकोत्तरमाष्टादशहस्तादिति तलोत्सेधः ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcadaśahastād ekottaram āṣṭādaśahastād iti talotsedhaḥ ||</p></div><div class="bv-en" data-show="en"><p>The rise in level (talotsedhaḥ) shall be made by successive addition of one hasta up to 18 hastas commencing from 15 hastas.</p></div></div></div>
-<div class="bv prose" id="v18"><p class="bv-n"><a href="#v18">2.3.18</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्तम्भस्य परिक्षेपः षडायामो, द्विगुणो निखातः, चूलिकायाश्चतुर्भागः ॥ १८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">stambhasya parikṣepaḥ ṣaḍāyāmo, dviguṇo nikhātaḥ, cūlikāyāś caturbhāgaḥ ||</p></div><div class="bv-en" data-show="en"><p>In fixing a pillar, six parts are to form its height, on the floor, twice as much (12 parts) to be entered into the ground, and one-fourth for its capital.</p></div></div></div>
-<div class="bv prose" id="v19"><p class="bv-n"><a href="#v19">2.3.19</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">आदितलस्य पञ्चभागाः शाला वापी सीमागृहं च ॥ १९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">āditalasya pañcabhāgāḥ śālā vāpī sīmāgṛhaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>Of the first floor, five parts (are to be taken) for the formation of a hall (śālā), a well, and a boundary-house;</p></div></div></div>
-<div class="bv prose" id="v20"><p class="bv-n"><a href="#v20">2.3.20</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">दशभागिकौ द्वौ प्रतिमञ्चौ, अन्तरमाणीहर्म्यं च ॥ २० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">daśabhāgikau dvau pratimañcau, antaram āṇīharmyaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>two-tenths of it for the formation of two platforms opposite to each other (pratimañcau); an upper storey twice as high as its width; carvings of images;</p></div></div></div>
-<div class="bv prose" id="v21"><p class="bv-n"><a href="#v21">2.3.21</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">समुच्छ्रयादर्धतले स्थूणाबन्धश्च ॥ २१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">samucchrayād ardhatale sthūṇābandhaś ca ||</p></div><div class="bv-en" data-show="en"><p>an upper-most storey, half or three-fourths as broad as the first floor;</p></div></div></div>
-<div class="bv prose" id="v22"><p class="bv-n"><a href="#v22">2.3.22</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अर्धवास्तुकमुत्तमागारम्, त्रिभागान्तरं वा, इष्टकावबद्धपार्श्वम्, वामतः प्रदक्षिणसोपानं गूढभित्तिसोपानमितरतः ॥ २२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">ardhavāstukam uttamāgāram, tribhāgāntaraṃ vā, iṣṭakāvabaddhapārśvam, vāmataḥ pradakṣiṇasopānaṃ gūḍhabhittisopānam itarataḥ ||</p></div><div class="bv-en" data-show="en"><p>side walls built of bricks; on the left side, a staircase circumambulating from left to right; on the right, a secret staircase hidden in the wall;</p></div></div></div>
-<div class="bv prose" id="v23"><p class="bv-n"><a href="#v23">2.3.23</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्विहस्तं तोरणशिरः ॥ २३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvihastaṃ toraṇaśiraḥ ||</p></div><div class="bv-en" data-show="en"><p>a top-support of ornamental arches (toraṇaśiraḥ) projecting as far as two hastas;</p></div></div></div>
-<div class="bv prose" id="v24"><p class="bv-n"><a href="#v24">2.3.24</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिपञ्चभागिकौ द्वौ कपाटयोगौ ॥ २४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tripañcabhāgikau dvau kapāṭayogau ||</p></div><div class="bv-en" data-show="en"><p>two door-panels, (each) occupying three-fourths of the space;</p></div></div></div>
-<div class="bv prose" id="v25"><p class="bv-n"><a href="#v25">2.3.25</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">द्वौ परिघौ ॥ २५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">dvau parighau ||</p></div><div class="bv-en" data-show="en"><p>two and two cross-bars (parigha, to fasten the door);</p></div></div></div>
-<div class="bv prose" id="v26"><p class="bv-n"><a href="#v26">2.3.26</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अरत्निरिन्द्रकीलः ॥ २६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">aratnir indrakīlaḥ ||</p></div><div class="bv-en" data-show="en"><p>an iron-bolt (indrakīla) as long as an aratni (24 aṅgulas);</p></div></div></div>
-<div class="bv prose" id="v27"><p class="bv-n"><a href="#v27">2.3.27</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">पञ्चहस्तमाणिद्वारम् ॥ २७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">pañcahastam āṇidvāram ||</p></div><div class="bv-en" data-show="en"><p>a boundary gate (āṇidvāram) five hastas in width;</p></div></div></div>
-<div class="bv prose" id="v28"><p class="bv-n"><a href="#v28">2.3.28</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">चत्वारो हस्तिपरिघाः ॥ २८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">catvāro hastiparighāḥ ||</p></div><div class="bv-en" data-show="en"><p>four beams to shut the door against elephants;</p></div></div></div>
-<div class="bv prose" id="v29"><p class="bv-n"><a href="#v29">2.3.29</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">निवेशार्धं हस्तिनखम् ॥ २९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">niveśārdhaṃ hastinakham ||</p></div><div class="bv-en" data-show="en"><p>and turrets (hastinakha) (outside the rampart) raised up to the height of the face of a man, removable or irremovable, or made of earth in places devoid of water.</p></div></div></div>
-<div class="bv prose" id="v30"><p class="bv-n"><a href="#v30">2.3.30</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">मुखसमः संक्रमः संहार्यो भूमिमयो वा निरुदके ॥ ३० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">mukhasamaḥ saṃkramaḥ saṃhāryo bhūmimayo vā nirudake ||</p></div></div></div>
-<div class="bv prose" id="v31"><p class="bv-n"><a href="#v31">2.3.31</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राकारसमं मुखमवस्थाप्य त्रिभागगोधामुखं गोपुरं कारयेत् ॥ ३१ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākārasamaṃ mukham avasthāpya tribhāgagodhāmukhaṃ gopuraṃ kārayet ||</p></div><div class="bv-en" data-show="en"><p>A turret above the gate and starting from the top of the parapet shall be constructed, its front resembling an alligator up to three-fourths of its height.</p></div></div></div>
-<div class="bv prose" id="v32"><p class="bv-n"><a href="#v32">2.3.32</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">प्राकारमध्ये वापीं कृत्वा पुष्करिणीद्वारम्, चतुःशालमध्यर्धान्तरं साणिकं कुमारीपुरम्, मुण्डहर्म्यद्वितलं मुण्डकद्वारम्, भूमिद्रव्यवशेन वा निवेशयेत् ॥ ३२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">prākāramadhye vāpīṃ kṛtvā puṣkariṇīdvāram, catuḥśālam adhyardhāntaraṃ sāṇikaṃ kumārīpuram, muṇḍaharmyadvitalaṃ muṇḍakadvāram, bhūmidravyavaśena vā niveśayet ||</p></div><div class="bv-en" data-show="en"><p>In the centre of the parapets, there shall be constructed a deep lotus pool; a rectangular building of four compartments, one within the other; an abode of the Goddess Kumārī (Kumārīpuram), having its external area one-and-a-half times as broad as that of its innermost room; a circular building with an arch way;</p></div></div></div>
-<div class="bv prose" id="v33"><p class="bv-n"><a href="#v33">2.3.33</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">त्रिभागाधिकायामा भाण्डवाहिनीः कुल्याः कारयेत् ॥ ३३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tribhāgādhikāyāmā bhāṇḍavāhinīḥ kulyāḥ kārayet ||</p></div><div class="bv-en" data-show="en"><p>and in accordance with available space and materials, there shall also be constructed canals (kulyā) to hold weapons and three times as long as broad.</p></div></div></div>
-<div class="bv prose" id="v34"><p class="bv-n"><a href="#v34">2.3.34</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तासु पाषाणकुद्दालाः कुठारीकाण्डकल्पनाः ।<br>मुषुण्ढीमुद्गरा दण्डाश्चक्रयन्त्रशतघ्नयः ॥ ३४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tāsu pāṣāṇakuddālāḥ kuṭhārīkāṇḍakalpanāḥ |<br>muṣuṇḍhīmudgarā daṇḍāś cakrayantraśataghnayaḥ ||</p></div><div class="bv-en" data-show="en"><p>In those canals, there shall be collected stones, spades (kuddāla), axes (kuṭhārī), varieties of staffs, cudgel (musṛṇṭhi), hammers (mudgara), clubs, discus, machines (yantra), and such weapons as can destroy a hundred persons at once (śataghni),</p></div></div></div>
-<div class="bv prose" id="v35"><p class="bv-n"><a href="#v35">2.3.35</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">कार्याः कार्मारिकाः शूला वेधनाग्राश्च वेणवः ।<br>उष्ट्रग्रीव्यो अग्निसम्योगाः कुप्यकल्पे च यो विधिः ।<br>ए ॥ ३५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kāryāḥ kārmārikāḥ śūlā vedhanāgrāś ca veṇavaḥ |<br>uṣṭragrīvyo agnisamyogāḥ kupyakalpe ca yo vidhiḥ |<br>e ||</p></div><div class="bv-en" data-show="en"><p>together with spears, tridents, bamboo-sticks with pointed edges made of iron, camel-necks, explosives (agnisaṃyogas), and whatever else can be devised and formed from available materials.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्दिशं जनपदान्ते साम्परायिकं दैवकृतं दुर्गं कारयेत्, अन्तर्द्वीपं स्थलं वा निम्नावरुद्धमौदकम्, प्रास्तरं गुहां वा पार्वतम्, निरुदकस्तम्बमिरिणं वा धान्वनम्, खञ्जनोदकं स्तम्बगहनं वा वनदुर्गम् ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturdiśaṃ janapadānte sāmparāyikaṃ daivakṛtaṃ durgaṃ kārayet, antardvīpaṃ sthalaṃ vā nimnāvaruddham audakam, prāstaraṃ guhāṃ vā pārvatam, nirudakastambam iriṇaṃ vā dhānvanam, khañjanodakaṃ stambagahanaṃ vā vanadurgam ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="2-2.html">← 2.2</a><a class="next" rel="next" href="2-4.html">2.4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>On all the four quarters of the boundaries of the kingdom, defensive fortifications against an enemy in war shall be constructed on grounds best fitted for the purpose: a water-fortification (audaka) such as an island in the midst of a river, or a plain surrounded by low ground;</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तेषां नदीपर्वतदुर्गं जनपदारक्षस्थानम्, धान्वनवनदुर्गमटवीस्थानमापद्यपसारो वा ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">teṣāṃ nadīparvatadurgaṃ janapadārakṣasthānam, dhānvanavanadurgam aṭavīsthānam āpady apasāro vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a mountainous fortification (pārvata) such as a rocky tract or a cave; a desert (dhānvana) such as a wild tract devoid of water and overgrown with thicket growing in barren soil; or a forest fortification (vanadurga) full of wagtail (khajana), water and thickets. Of these, water and mountain fortifications are best suited to defend populous centres; and desert and forest fortifications are habitations in wilderness (aṭavīsthānam).</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">जनपदमध्ये समुदयस्थानं स्थानीयं निवेशयेत्, वास्तुकप्रशस्ते देशे नदीसङ्गमे ह्रदस्याविशोषस्याङ्के सरसस्तटाकस्य वा, वृत्तं दीर्घं चतुरश्रं वा वास्तुवशेन वा प्रदक्षिणोदकं पण्यपुटभेदनमंसपथवारिपथाभ्यामुपेतम् ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">janapadamadhye samudayasthānaṃ sthānīyaṃ niveśayet, vāstukapraśaste deśe nadīsaṅgame hradasyāviśoṣasyāṅke sarasas taṭākasya vā, vṛttaṃ dīrghaṃ caturaśraṃ vā vāstuvaśena vā pradakṣiṇodakaṃ paṇyapuṭabhedanam aṃsapathavāripathābhyām upetam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Or with ready preparations for flight the king may have his fortified capital (sthānīya) as the seat of his sovereignty (samudayāsthānam) in the centre of his kingdom: in a locality naturally best fitted for the purpose, such as the bank of the confluence of rivers, a deep pool of perennial water, or of a lake or tank, a fort, circular, rectangular, or square in form, surrounded with an artificial canal of water, and connected with both land and water paths (may be constructed).</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्य परिखास्तिस्रो दण्डान्तराः कारयेत्चतुर्दश द्वादश दशेति दण्डान्विस्तीर्णाः, विस्तारादवगाढाः पादोनमर्धं वा, त्रिभागमूलाः, मूलचतुरश्रा वा, पाषाणोपहिताः पाषाणेष्टकाबद्धपार्श्वा वा, तोयान्तिकीरागन्तुतोयपूर्णा वा सपरिवाहाः पद्मग्राहवतीश्च ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasya parikhās tisro daṇḍāntarāḥ kārayet caturdaśa dvādaśa daśeti daṇḍān vistīrṇāḥ, vistārād avagāḍhāḥ pādonam ardhaṃ vā, tribhāgamūlāḥ, mūlacaturaśrā vā, pāṣāṇopahitāḥ pāṣāṇeṣṭakābaddhapārśvā vā, toyāntikīr āgantutoyapūrṇā vā saparivāhāḥ padmagrāhavatīś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Round this fort, three ditches with an intermediate space of one daṇḍa (6 ft.) from each other, fourteen, twelve and ten daṇḍas respectively in width, with depth less by one quarter or by one-half of their width, square at their bottom and one-third as wide as at their top, with sides built of stones or bricks, filled with perennial flowing water or with water drawn from some other source, and possessing crocodiles and lotus plants shall be constructed.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चतुर्दण्डापकृष्टं परिखायाः षड्दण्डोच्छ्रितमवरुद्धं तद्द्विगुणविष्कम्भं खाताद्वप्रं कारयेदूर्ध्वचयं मञ्चपृष्ठं कुम्भकुक्षिकं वा हस्तिभिर्गोभिश्च क्षुण्णं कण्टकिगुल्मविषवल्लीप्रतानवन्तम् ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">caturdaṇḍāpakṛṣṭaṃ parikhāyāḥ ṣaḍdaṇḍocchritam avaruddhaṃ taddviguṇaviṣkambhaṃ khātād vapraṃ kārayed ūrdhvacayaṃ mañcapṛṣṭhaṃ kumbhakukṣikaṃ vā hastibhir gobhiś ca kṣuṇṇaṃ kaṇṭakigulmaviṣavallīpratānavantam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>At a distance of four daṇḍas (24 ft.) from the (innermost) ditch, a rampart six daṇḍas high and twice as much broad shall be erected by heaping mud upwards and by making it square at the bottom, oval at the centre pressed by the trampling of elephants and bulls, and planted with thorny and poisonous plants in bushes.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पांसुशेषेण वास्तुच्छिद्रं राजभवनं वा पूरयेत् ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pāṃsuśeṣeṇa vāstucchidraṃ rājabhavanaṃ vā pūrayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Gaps in the rampart shall be filled up with fresh earth.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वप्रस्योपरि प्राकारं विष्कम्भद्विगुणोत्सेधमैष्टकं द्वादशहस्तादूर्ध्वमोजं युग्मं वा आ चतुर्विंशतिहस्तादिति कारयेत् ।<br>रथचर्यासंचारं तालमूलं मुरजकैः कपिशीर्षकैश्चाचिताग्रम् ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaprasyopari prākāraṃ viṣkambhadviguṇotsedham aiṣṭakaṃ dvādaśahastād ūrdhvam ojaṃ yugmaṃ vā ā caturviṃśatihastād iti kārayet |<br>rathacaryāsaṃcāraṃ tālamūlaṃ murajakaiḥ kapiśīrṣakaiś cācitāgram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Above the rampart, parapets in odd or even numbers and with an intermediate, space of from 12 to 24 hastas from each other shall be built of bricks and raised to a height of twice their breadth. The passage for chariots shall be made of trunks of palm trees or of broad and thick slabs of stones with spheres like the head of a monkey carved on their surface;</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v8">8–9</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v8" data-n="8">
+<p class="sloka" lang="sa" data-show="sa">पृथुशिलासंहतं वा शैलं कारयेत्, न त्वेव काष्टमयम् ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pṛthuśilāsaṃhataṃ vā śailaṃ kārayet, na tv eva kāṣṭamayam ||</p>
+</div>
+<div class="bv-part" id="v9" data-n="9">
+<p class="sloka" lang="sa" data-show="sa">अग्निरवहितो हि तस्मिन्वसति ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">agnir avahito hi tasmin vasati ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>but never of wood as fire finds a happy abode in it.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">विष्कम्भचतुरश्रमट्टालकमुत्सेधसमावक्षेपसोपानं कारयेत्त्रिंशद्दण्डान्तरं च ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">viṣkambhacaturaśram aṭṭālakam utsedhasamāvakṣepasopānaṃ kārayet triṃśaddaṇḍāntaraṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Towers, square throughout and with moveable staircase or ladder equal to its height, shall also be constructed.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वयोरट्टालकयोर्मध्ये सहर्म्यद्वितलामध्यर्धायायामां प्रतोलीं कारयेत् ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvayor aṭṭālakayor madhye saharmyadvitalām adhyardhāyāyāmāṃ pratolīṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the intermediate space measuring thirty daṇḍas between two towers, there shall be formed a broad street in two compartments covered over with a roof and two-and-half times as long as it is broad.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अट्टालकप्रतोलीमध्ये त्रिधानुष्काधिष्ठानं सअपिधानच्छिद्रफलकसंहतमिन्द्रकोशं कारयेत् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aṭṭālakapratolīmadhye tridhānuṣkādhiṣṭhānaṃ sa-apidhānacchidraphalakasaṃhatam indrakośaṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Between the tower and the broad street there shall be constructed an Indrakośa which is made up of covering pieces of wooden planks affording seats for three archers.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अन्तरेषु द्विहस्तविष्कम्भं पार्श्वे चतुर्गुणायामं देवपथं कारयेत् ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">antareṣu dvihastaviṣkambhaṃ pārśve caturguṇāyāmaṃ devapathaṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>There shall also be made a road for Gods which shall measure two hastas inside (the towers?), four times as much by the sides, and eight hastas along the parapet.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दण्डान्तरा द्विदण्डान्तरा वा चर्याः कारयेत्, अग्राह्ये देशे प्रधावनिकां निष्किरद्वारं च ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daṇḍāntarā dvidaṇḍāntarā vā caryāḥ kārayet, agrāhye deśe pradhāvanikāṃ niṣkiradvāraṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Paths (cārya, to ascend the parapet?) as broad as a daṇḍa (6 ft.) or two shall also be made. In an unassailable part (of the rampart), a passage for flight (pradhāvitikām), and a door for exit (niṣkuradvāram) shall be made.</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">बहिर्जानुभञ्जनीशूलप्रकरकूपकूटावपातकण्टकप्रतिसराहिपृष्ठतालपत्त्रशृङ्गाटकश्वदंष्ट्रार्गलोपस्कन्दनपादुकाम्बरीषोदपानकैः प्रतिच्छन्नं छन्नपथं कारयेत् ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">bahirjānubhañjanīśūlaprakarakūpakūṭāvapātakaṇṭakapratisarāhipṛṣṭhatālapattraśṛṅgāṭakaśvadaṃṣṭrārgalopaskandanapādukāmbarīṣodapānakaiḥ praticchannaṃ channapathaṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Outside the rampart, passages for movements shall be closed by forming obstructions such as a knee-breaker (jānubhañjanī), a trident, mounds of earth, pits, wreaths of thorns, instruments made like the tail of a snake, palm leaf, triangle, and of dog’s teeth, rods, ditches filled with thorns and covered with sand, frying pans and water-pools.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राकारमुभयतो मेण्ढकमध्यर्धदण्डं कृत्वा प्रतोलीषट्तुलान्तरं द्वारं निवेशयेत्पञ्चदण्डादेकोत्तरमाष्टदण्डादिति चतुरश्रं षड्भागमायामादधिकमष्टभागं वा ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākāram ubhayato meṇḍhakam adhyardhadaṇḍaṃ kṛtvā pratolīṣaṭtulāntaraṃ dvāraṃ niveśayet pañcadaṇḍād ekottaram āṣṭadaṇḍād iti caturaśraṃ ṣaḍbhāgam āyāmādadhikam aṣṭabhāgaṃ vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Having made on both sides of the rampart a circular hole of a daṇḍa-and-a-half in diameter, an entrance gate (to the fort) one-sixth as broad as the width of the street shall be fixed. A square (caturaśra) is formed by successive addition of one daṇḍa up to eight daṇḍas commencing from five, or in the proportion, one-sixth of the length up to one-eighth.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चदशहस्तादेकोत्तरमाष्टादशहस्तादिति तलोत्सेधः ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcadaśahastād ekottaram āṣṭādaśahastād iti talotsedhaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The rise in level (talotsedhaḥ) shall be made by successive addition of one hasta up to 18 hastas commencing from 15 hastas.</p></div>
+</div>
+<div class="bv prose" id="v18">
+<p class="bv-n"><a href="#v18">18</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्तम्भस्य परिक्षेपः षडायामो, द्विगुणो निखातः, चूलिकायाश्चतुर्भागः ॥⁠ १८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">stambhasya parikṣepaḥ ṣaḍāyāmo, dviguṇo nikhātaḥ, cūlikāyāś caturbhāgaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In fixing a pillar, six parts are to form its height, on the floor, twice as much (12 parts) to be entered into the ground, and one-fourth for its capital.</p></div>
+</div>
+<div class="bv prose" id="v19">
+<p class="bv-n"><a href="#v19">19</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">आदितलस्य पञ्चभागाः शाला वापी सीमागृहं च ॥⁠ १९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">āditalasya pañcabhāgāḥ śālā vāpī sīmāgṛhaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Of the first floor, five parts (are to be taken) for the formation of a hall (śālā), a well, and a boundary-house;</p></div>
+</div>
+<div class="bv prose" id="v20">
+<p class="bv-n"><a href="#v20">20</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">दशभागिकौ द्वौ प्रतिमञ्चौ, अन्तरमाणीहर्म्यं च ॥⁠ २० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">daśabhāgikau dvau pratimañcau, antaram āṇīharmyaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>two-tenths of it for the formation of two platforms opposite to each other (pratimañcau); an upper storey twice as high as its width; carvings of images;</p></div>
+</div>
+<div class="bv prose" id="v21">
+<p class="bv-n"><a href="#v21">21</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">समुच्छ्रयादर्धतले स्थूणाबन्धश्च ॥⁠ २१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">samucchrayād ardhatale sthūṇābandhaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>an upper-most storey, half or three-fourths as broad as the first floor;</p></div>
+</div>
+<div class="bv prose" id="v22">
+<p class="bv-n"><a href="#v22">22</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अर्धवास्तुकमुत्तमागारम्, त्रिभागान्तरं वा, इष्टकावबद्धपार्श्वम्, वामतः प्रदक्षिणसोपानं गूढभित्तिसोपानमितरतः ॥⁠ २२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">ardhavāstukam uttamāgāram, tribhāgāntaraṃ vā, iṣṭakāvabaddhapārśvam, vāmataḥ pradakṣiṇasopānaṃ gūḍhabhittisopānam itarataḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>side walls built of bricks; on the left side, a staircase circumambulating from left to right; on the right, a secret staircase hidden in the wall;</p></div>
+</div>
+<div class="bv prose" id="v23">
+<p class="bv-n"><a href="#v23">23</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्विहस्तं तोरणशिरः ॥⁠ २३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvihastaṃ toraṇaśiraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a top-support of ornamental arches (toraṇaśiraḥ) projecting as far as two hastas;</p></div>
+</div>
+<div class="bv prose" id="v24">
+<p class="bv-n"><a href="#v24">24</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिपञ्चभागिकौ द्वौ कपाटयोगौ ॥⁠ २४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tripañcabhāgikau dvau kapāṭayogau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>two door-panels, (each) occupying three-fourths of the space;</p></div>
+</div>
+<div class="bv prose" id="v25">
+<p class="bv-n"><a href="#v25">25</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">द्वौ परिघौ ॥⁠ २५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">dvau parighau ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>two and two cross-bars (parigha, to fasten the door);</p></div>
+</div>
+<div class="bv prose" id="v26">
+<p class="bv-n"><a href="#v26">26</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अरत्निरिन्द्रकीलः ॥⁠ २६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">aratnir indrakīlaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>an iron-bolt (indrakīla) as long as an aratni (24 aṅgulas);</p></div>
+</div>
+<div class="bv prose" id="v27">
+<p class="bv-n"><a href="#v27">27</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">पञ्चहस्तमाणिद्वारम् ॥⁠ २७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">pañcahastam āṇidvāram ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>a boundary gate (āṇidvāram) five hastas in width;</p></div>
+</div>
+<div class="bv prose" id="v28">
+<p class="bv-n"><a href="#v28">28</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">चत्वारो हस्तिपरिघाः ॥⁠ २८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">catvāro hastiparighāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>four beams to shut the door against elephants;</p></div>
+</div>
+<div class="bv prose">
+<p class="bv-n"><a href="#v29">29–30</a></p>
+<div class="bv-sa">
+<div class="bv-part" id="v29" data-n="29">
+<p class="sloka" lang="sa" data-show="sa">निवेशार्धं हस्तिनखम् ॥⁠ २९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">niveśārdhaṃ hastinakham ||</p>
+</div>
+<div class="bv-part" id="v30" data-n="30">
+<p class="sloka" lang="sa" data-show="sa">मुखसमः संक्रमः संहार्यो भूमिमयो वा निरुदके ॥⁠ ३० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">mukhasamaḥ saṃkramaḥ saṃhāryo bhūmimayo vā nirudake ||</p>
+</div>
+</div>
+<div class="bv-en" data-show="en"><p>and turrets (hastinakha) (outside the rampart) raised up to the height of the face of a man, removable or irremovable, or made of earth in places devoid of water.</p></div>
+</div>
+<div class="bv prose" id="v31">
+<p class="bv-n"><a href="#v31">31</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राकारसमं मुखमवस्थाप्य त्रिभागगोधामुखं गोपुरं कारयेत् ॥⁠ ३१ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākārasamaṃ mukham avasthāpya tribhāgagodhāmukhaṃ gopuraṃ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>A turret above the gate and starting from the top of the parapet shall be constructed, its front resembling an alligator up to three-fourths of its height.</p></div>
+</div>
+<div class="bv prose" id="v32">
+<p class="bv-n"><a href="#v32">32</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">प्राकारमध्ये वापीं कृत्वा पुष्करिणीद्वारम्, चतुःशालमध्यर्धान्तरं साणिकं कुमारीपुरम्, मुण्डहर्म्यद्वितलं मुण्डकद्वारम्, भूमिद्रव्यवशेन वा निवेशयेत् ॥⁠ ३२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">prākāramadhye vāpīṃ kṛtvā puṣkariṇīdvāram, catuḥśālam adhyardhāntaraṃ sāṇikaṃ kumārīpuram, muṇḍaharmyadvitalaṃ muṇḍakadvāram, bhūmidravyavaśena vā niveśayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In the centre of the parapets, there shall be constructed a deep lotus pool; a rectangular building of four compartments, one within the other; an abode of the Goddess Kumārī (Kumārīpuram), having its external area one-and-a-half times as broad as that of its innermost room; a circular building with an arch way;</p></div>
+</div>
+<div class="bv prose" id="v33">
+<p class="bv-n"><a href="#v33">33</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">त्रिभागाधिकायामा भाण्डवाहिनीः कुल्याः कारयेत् ॥⁠ ३३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tribhāgādhikāyāmā bhāṇḍavāhinīḥ kulyāḥ kārayet ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>and in accordance with available space and materials, there shall also be constructed canals (kulyā) to hold weapons and three times as long as broad.</p></div>
+</div>
+<div class="bv prose" id="v34">
+<p class="bv-n"><a href="#v34">34</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तासु पाषाणकुद्दालाः कुठारीकाण्डकल्पनाः ।<br>मुषुण्ढीमुद्गरा दण्डाश्चक्रयन्त्रशतघ्नयः ॥⁠ ३४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tāsu pāṣāṇakuddālāḥ kuṭhārīkāṇḍakalpanāḥ |<br>muṣuṇḍhīmudgarā daṇḍāś cakrayantraśataghnayaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>In those canals, there shall be collected stones, spades (kuddāla), axes (kuṭhārī), varieties of staffs, cudgel (musṛṇṭhi), hammers (mudgara), clubs, discus, machines (yantra), and such weapons as can destroy a hundred persons at once (śataghni),</p></div>
+</div>
+<div class="bv prose" id="v35">
+<p class="bv-n"><a href="#v35">35</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">कार्याः कार्मारिकाः शूला वेधनाग्राश्च वेणवः ।<br>उष्ट्रग्रीव्यो अग्निसम्योगाः कुप्यकल्पे च यो विधिः ॥⁠ ३५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kāryāḥ kārmārikāḥ śūlā vedhanāgrāś ca veṇavaḥ |<br>uṣṭragrīvyo agnisamyogāḥ kupyakalpe ca yo vidhiḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>together with spears, tridents, bamboo-sticks with pointed edges made of iron, camel-necks, explosives (agnisaṃyogas), and whatever else can be devised and formed from available materials.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="2-2.html"><span>Before</span> Pastures, game parks and elephant forests</a>
+<a rel="next" href="2-4.html"><span>After</span> Planning the streets and quarters of the fort</a>
+</nav>
 </article>
 </main>
 </body>

@@ -1,5 +1,5 @@
 {
-  "_about": "What a person's own page (people/<id>.html) adds beyond data/people.json, keyed by person id. image: a freely licensed picture kept in people-images/ (file, w, h, alt, title, artist, date, licence, source = its Commons page); credited on the page and in attributions.html. abode: [{place, src}]. life: [{text, src}]: short paragraphs saying only what the cited chapters say. src uses the same citations as people.json: MBh book.section (Ganguli's own numbering), VR book.canto (Griffith).",
+  "_about": "What a person's own page (people/<id>.html) adds beyond data/people.json, keyed by person id. image: a freely licensed picture kept in people-images/ (file, w, h, alt, title, artist, date, licence, source = its Commons page); credited on the page and in attributions.html. abode: [{place, src}]. life: [{text, src}]: short paragraphs saying only what the cited chapters say. src uses the same citations as people.json: MBh book.section (Ganguli's own numbering), VR book.chapter as in the library’s Rāmāyaṇa (the critical edition).",
   "bhishma": {
     "image": {"file": "people-images/bhishma.webp", "w": 500, "h": 669, "alt": "Bhīṣma, in white, raising his hand as he swears his vow before the chief of the fishermen, Satyavatī's father", "title": "Bhishma's Resolve", "artist": "Raja Ravi Varma", "date": "print of 1907", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Bhishma%27s_Resolve_-_Raja_Ravi_Varma.jpg"},
     "life": [
@@ -42,7 +42,7 @@
   "draupadi": {
     "image": {"file": "people-images/draupadi.webp", "w": 500, "h": 748, "alt": "Draupadī as the maid Sairandhrī, in a pink sari, carrying a golden vessel through a palace doorway with a hand raised to her head", "title": "Sairandhri", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Sairandhri,_by_Raja_Ravi_Varma.jpg"},
     "life": [
-      {"text": "At King Drupada's sacrifice she rose from the centre of the sacrificial platform, and was called Pāñcālī, the princess of Pāñcāla.", "src": ["MBh 1.169"]},
+      {"text": "At King Drupada's sacrifice she rose from the centre of the sacrificial platform, and was called Pāñcālī, the princess of Pañcāla.", "src": ["MBh 1.169"]},
       {"text": "Arjuna won her at her choosing of a husband, by piercing the mark set up in the arena.", "src": ["MBh 1.1"]},
       {"text": "After the game of dice she was seized by the hair and dragged into the assembly hall, as she reminded Kṛṣṇa when he set out to make peace with the Kauravas.", "src": ["MBh 5.82"]}
     ]
@@ -73,7 +73,13 @@
     "image": {"file": "people-images/arjuna-and-subhadra.webp", "w": 330, "h": 501, "alt": "Arjuna, dressed as an ascetic, and Subhadrā in an embrace", "title": "Arjuna and Subhadra", "artist": "Raja Ravi Varma", "date": "1890", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Arjuna_and_Subhadra.jpg"}
   },
   "krishna": {
-    "image": {"file": "people-images/krishna.webp", "w": 500, "h": 731, "alt": "Kṛṣṇa, blue-skinned, crowned and garlanded, in a yellow robe, one arm raised to hold up Mount Govardhana", "title": "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj (detail)", "artist": "attributed to Miskin", "date": "c. 1590–95", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Krishna_Holds_Up_Mount_Govardhan_(MET_70694)_cropped.png"}
+    "image": {"file": "people-images/krishna.webp", "w": 500, "h": 731, "alt": "Kṛṣṇa, blue-skinned, crowned and garlanded, in a yellow robe, one arm raised to hold up Mount Govardhana", "title": "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj (detail)", "artist": "attributed to Miskin", "date": "c. 1590–95", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Krishna_Holds_Up_Mount_Govardhan_(MET_70694)_cropped.png"},
+    "life": [
+      {"text": "He was born at midnight in Mathurā, where Kaṃsa held his parents captive. That night his father carried him across the Yamunā, which made way for them, laid him beside the sleeping Yaśodā, and brought back her newborn daughter in his place.", "src": ["BhP 10.1", "BhP 10.3"]},
+      {"text": "As an infant he killed the demoness Pūtanā, who had come to poison him at her breast. When Indra sent a storm against the cowherds, he held up Mount Govardhana over them for seven days.", "src": ["BhP 10.6", "BhP 10.25"]},
+      {"text": "He killed Kaṃsa in the arena at Mathurā. Later he built Dvārakā, a fortress in the sea, for the Yadus, and there he married Rukmiṇī, whom he had carried off on the day she was to marry another king.", "src": ["BhP 10.44", "BhP 10.50", "BhP 10.53", "BhP 10.54"]},
+      {"text": "At the end, as he sat alone beneath a tree, a hunter took his foot for a deer and shot it. Kṛṣṇa told him not to be afraid, sent him to heaven, and went to his own abode.", "src": ["BhP 11.30", "BhP 11.31"]}
+    ]
   },
   "shakuntala": {
     "image": {"file": "people-images/shakuntala.webp", "w": 500, "h": 708, "alt": "Śakuntalā seated in the forest with her two companions", "title": "Shakuntala", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Shakuntala.jpg"}
@@ -82,35 +88,35 @@
     "image": {"file": "people-images/rama.webp", "w": 500, "h": 767, "alt": "Rāma bending and breaking the great bow in Janaka's court", "title": "Rama breaking the bow", "artist": "Raja Ravi Varma", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Rama-breaking-bow.jpg"},
     "abode": [{"place": "Ayodhyā", "src": ["VR 1.5"]}],
     "life": [
-      {"text": "At Janaka's court in Mithilā he lifted and broke the great bow that no king had been able to string, and so won Sītā, whom he married.", "src": ["VR 1.66", "VR 1.67", "VR 1.73"]},
-      {"text": "When Queen Kaikeyī demanded it, Rāma promised to go to the forest and spend fourteen years there.", "src": ["VR 2.19"]},
-      {"text": "Rāvaṇa carried Sītā away. Rāma slew him in battle and was reunited with her.", "src": ["VR 3.49", "VR 6.110", "VR 6.116"]}
+      {"text": "At Janaka's court in Mithilā he lifted and broke the great bow that no king had been able to string, and so won Sītā, whom he married.", "src": ["VR 1.65", "VR 1.66", "VR 1.72"]},
+      {"text": "When Queen Kaikeyī demanded it, Rāma promised to go to the forest and spend fourteen years there.", "src": ["VR 2.16"]},
+      {"text": "Rāvaṇa carried Sītā away. Rāma slew him in battle and was reunited with her.", "src": ["VR 3.47", "VR 6.97", "VR 6.102"]}
     ]
   },
   "sita": {
     "image": {"file": "people-images/sita.webp", "w": 500, "h": 723, "alt": "Sītā in a red sari, seated on a stool on a terrace, holding out her hand to a dove, with more doves at her feet", "title": "Sita", "artist": "Raja Ravi Varma (Ravi Varma Press print)", "date": "", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Sita(1).jpg"},
     "life": [
-      {"text": "Janaka called her his daughter “not of woman born”, and promised her to whoever could string the great bow. Rāma broke it, and married her.", "src": ["VR 1.66", "VR 1.67", "VR 1.73"]},
-      {"text": "Rāvaṇa carried her away; after Rāma had slain him, she was brought back to him.", "src": ["VR 3.49", "VR 6.110", "VR 6.116"]}
+      {"text": "Janaka called her his daughter “not of woman born”, and promised her to whoever could string the great bow. Rāma broke it, and married her.", "src": ["VR 1.65", "VR 1.66", "VR 1.72"]},
+      {"text": "Rāvaṇa carried her away; after Rāma had slain him, she was brought back to him.", "src": ["VR 3.47", "VR 6.97", "VR 6.102"]}
     ]
   },
   "janaka": {
     "image": {"file": "people-images/janaka.webp", "w": 700, "h": 448, "alt": "Janaka sits beneath a tree with the infant Sītā in his lap, his plough and oxen beside him and the gods showering flowers from the clouds", "title": "The Birth of Sita: Raja Janaka of Mithila carrying her in his lap", "artist": "unknown artist, from the Shangri Ramayana", "date": "early 18th century", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:The_Birth_of_Sita_-_Raja_Janaka_of_Mithila_carrying_her_in_his_lap.jpg"},
-    "abode": [{"place": "Mithilā", "src": ["VR 1.49"]}]
+    "abode": [{"place": "Mithilā", "src": ["VR 1.47"]}]
   },
   "yudhishthira": {
     "image": {"file": "people-images/pandavas-and-draupadi.webp", "w": 500, "h": 681, "alt": "Yudhiṣṭhira, in red and gold, enthroned beside Draupadī, with Bhīma and Arjuna seated below them and the twins standing behind", "title": "Draupadi and the Pandavas", "artist": "Ravi Varma Press", "date": "c. 1910", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Draupadi_and_Pandavas.jpg"},
     "life": [
       {"text": "The eldest of the Pāṇḍavas. Kuntī called on Dharma, the god of justice, with the formula Durvāsas had taught her, a year after Gāndhārī had conceived, and bore him.", "src": ["MBh 1.123"]},
       {"text": "At the game of dice he lost his wealth, his brothers and then himself, and after that staked Draupadī.", "src": ["MBh 2.65", "MBh 2.66"]},
-      {"text": "In the forest a Yakṣa who claimed a lake slew his brothers for drinking from it against his word, and then put his questions to Yudhiṣṭhira, who answered them.", "src": ["MBh 3.310", "MBh 3.311"]}
+      {"text": "In the forest a yakṣa who claimed a lake slew his brothers for drinking from it against his word, and then put his questions to Yudhiṣṭhira, who answered them.", "src": ["MBh 3.310", "MBh 3.311"]}
     ]
   },
   "bhima": {
     "image": {"file": "people-images/bhima.webp", "w": 500, "h": 730, "alt": "Bhīma, crowned, in a purple lower garment, strides barefoot across an orange ground with a long spear", "title": "Bhimasena", "artist": "unknown artist, probably Nurpur", "date": "c. 1700", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Bhimasena.jpg"},
     "life": [
       {"text": "The second of the Pāṇḍavas, Kuntī's son by Marut, the god of wind.", "src": ["MBh 1.63"]},
-      {"text": "In the forest he won Hiḍimbā, the sister of the Rākṣasa he killed, and she bore him Ghaṭotkaca.", "src": ["MBh 1.61", "MBh 1.63"]},
+      {"text": "In the forest he won Hiḍimbā, the sister of the rākṣasa he killed, and she bore him Ghaṭotkaca.", "src": ["MBh 1.61", "MBh 1.63"]},
       {"text": "For Draupadī's sake he secretly killed Kīcaka with all his kin.", "src": ["MBh 8.50"]},
       {"text": "At the war's end his mace broke Duryodhana's thighs, as he had vowed in the assembly that it would.", "src": ["MBh 9.58", "MBh 9.60"]}
     ]
@@ -126,7 +132,7 @@
     "image": {"file": "people-images/abhimanyu.webp", "w": 500, "h": 669, "alt": "Abhimanyu, dressed for war, takes leave of Uttarā on the palace steps, with a tent and flag behind", "title": "Abhimanyu bids farewell to his wife Uttara", "artist": "Chore Bagan Art Studio", "date": "c. 1895", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Abhimanyu_bids_farewell_to_his_wife_Uttara..jpg"},
     "life": [
       {"text": "The son of Arjuna and Subhadrā. He married Uttarā, the daughter of Virāṭa.", "src": ["MBh 1.95"]},
-      {"text": "When Droṇa drew up the circular array, none on the Pāṇḍava side but he could break into it, and he pierced it in many places.", "src": ["MBh 7.31", "MBh 7.72"]},
+      {"text": "When Droṇa drew up the circular array and Arjuna was away, none of the others on the Pāṇḍava side could break into it but he, and he pierced it in many places.", "src": ["MBh 7.31", "MBh 7.72"]},
       {"text": "Surrounded there, he was struck on the crown of the head with a mace by Duḥśāsana's son as he rose, and fell dead: one slain by many.", "src": ["MBh 7.47"]}
     ]
   },
@@ -182,31 +188,30 @@
     "image": {"file": "people-images/dasharatha.webp", "w": 500, "h": 697, "alt": "Daśaratha, white-bearded and crowned, starts back at finding Kaikeyī lying on the palace floor", "title": "Dasharatha and Kaikeyi", "artist": "Ravi Varma Press", "date": "c. 1895", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Kaikeyi_vilap.jpg"},
     "life": [
       {"text": "King of Ayodhyā. For sons he shared the heavenly food that rose from his sacrifice among his queens: half to Kausalyā, and the rest to Sumitrā and Kaikeyī.", "src": ["VR 1.15"]},
-      {"text": "When the gods fought the Titans, Kaikeyī saved his life and he promised her two boons. On the eve of Rāma's consecration she claimed them: the throne for Bharata, and fourteen years in the Daṇḍaka forest for Rāma.", "src": ["VR 2.18"]},
-      {"text": "He died of grief after Rāma had gone.", "src": ["VR 2.64"]}
+      {"text": "When the gods fought the asuras, Kaikeyī saved his life and he promised her two boons. On the eve of Rāma's consecration she claimed them: the throne for Bharata, and fourteen years in the Daṇḍaka forest for Rāma.", "src": ["VR 2.16"]},
+      {"text": "He died of grief after Rāma had gone.", "src": ["VR 2.58"]}
     ]
   },
   "kaikeyi": {
     "image": {"file": "people-images/kaikeyi.webp", "w": 500, "h": 715, "alt": "Kaikeyī, seated on a couch, listens to her maid Mantharā, who bends towards her to speak", "title": "Kaikeyi and Manthara", "artist": "M. V. Dhurandhar", "date": "1909", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Kaikeyi_and_Manthara_-_M._V._Dhurandhar.jpg"},
     "life": [
-      {"text": "Daśaratha's youngest queen; she bore Bharata.", "src": ["VR 1.1", "VR 1.19"]},
-      {"text": "Having once saved Daśaratha's life in the war of the gods and Titans, she held two boons from him. On the eve of Rāma's consecration she claimed them: the throne for Bharata, and for Rāma fourteen years in the Daṇḍaka forest.", "src": ["VR 2.18"]}
+      {"text": "Daśaratha's youngest queen; she bore Bharata.", "src": ["VR 1.1", "VR 1.17"]},
+      {"text": "Having once saved Daśaratha's life in the war of the gods and asuras, she held two boons from him. On the eve of Rāma's consecration she claimed them: the throne for Bharata, and for Rāma fourteen years in the Daṇḍaka forest.", "src": ["VR 2.16"]}
     ]
   },
   "bharata": {
     "image": {"file": "people-images/bharata.webp", "w": 330, "h": 474, "alt": "Bharata, in a yellow robe, embraces Rāma, while Sītā, Hanumān and the kneeling Lakṣmaṇa look on; a pair of sandals lies on the empty throne in front", "title": "Bharat Milap", "artist": "Raja Ravi Varma", "date": "before 1910", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Bharat_Milap_(Lithographic_Print).jpg"},
     "life": [
-      {"text": "The son of Daśaratha and Kaikeyī.", "src": ["VR 1.19"]},
-      {"text": "He went to the forest to bring Rāma home. When Rāma would not return, Bharata asked for his sandals, and vowed to live as a hermit for the fourteen years.", "src": ["VR 2.112"]},
-      {"text": "Carrying the sandals on his head, he went back, and waited at Nandigrāma for Rāma to return and rule.", "src": ["VR 2.113", "VR 2.115"]}
+      {"text": "The son of Daśaratha and Kaikeyī.", "src": ["VR 1.17"]},
+      {"text": "He went to the forest to bring Rāma home. When Rāma would not return, Bharata asked for his sandals, and vowed to live as a hermit for the fourteen years.", "src": ["VR 2.104"]},
+      {"text": "Carrying the sandals on his head, he went back, and waited at Nandigrāma for Rāma to return and rule.", "src": ["VR 2.105", "VR 2.107"]}
     ]
   },
   "lakshmana": {
-    "image": {"file": "people-images/rama-sita-lakshmana.webp", "w": 500, "h": 705, "alt": "Lakṣmaṇa standing with Rāma and Sītā in a public-domain nineteenth-century lithograph", "title": "Rama, Sita, Lakshmana", "artist": "Unknown artist", "date": "c. 1880–1900", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Rama,_Sita,_Lakshmana.jpg"},
+    "image": {"file": "people-images/rama-sita-lakshmana.webp", "w": 500, "h": 705, "alt": "Lakṣmaṇa standing with Rāma and Sītā in a public-domain nineteenth-century lithograph", "title": "Rama, Sita, Lakshmana", "artist": "unknown artist", "date": "c. 1880–1900", "licence": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Rama,_Sita,_Lakshmana.jpg"},
     "life": [
-      {"text": "Rāma's brother and the son of Sumitrā.", "src": ["VR 1.19"]},
-      {"text": "He was Śatrughna's twin.", "src": ["VR 1.19"]},
-      {"text": "At the double wedding in Mithilā, Ūrmilā, Janaka's daughter, became his wife.", "src": ["VR 1.71"]}
+      {"text": "He was Śatrughna's twin.", "src": ["VR 1.17"]},
+      {"text": "At the wedding of the four brothers in Mithilā, Ūrmilā, Janaka's daughter, became his wife.", "src": ["VR 1.73"]}
     ]
   },
   "brahma": {

@@ -1,81 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--cloth:#1d3b2c">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthaśāstra 1.3 · Indic Library</title>
+<title>Arthaśāstra 1.3: Duties of the four classes and life stages · Indic Library</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/sebsan/bagnard/Bagnard.otf" as="font" type="font/otf" crossorigin>
-<meta name="description" content="Arthaśāstra, Book 1, chapter 3: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: sāmargyajurvedās trayas trayī.">
+<link rel="stylesheet" href="../../book.css">
+<script>(function(h){h.classList.add('book');try{h.dataset.turn=sessionStorage.turn||'';sessionStorage.removeItem('turn')}catch(e){}})(document.documentElement);['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){})})})})</script>
+<link rel="preload" href="../../fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Arthaśāstra, book 1, chapter 3: Duties of the four classes and life stages. 17 sūtras in Sanskrit and transliteration, with an English translation. “The three Vedas, Sāma, Ṛk and Yajuṣ, constitute the triple Vedas.”">
 <link rel="canonical" href="https://vimal.my/vamsha/texts/arthashastra/1-3">
 <meta property="og:site_name" content="Indic Library">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthaśāstra 1.3 · Indic Library">
-<meta property="og:description" content="Arthaśāstra, Book 1, chapter 3: 17 sūtras in Sanskrit and transliteration, with an English translation. It begins: sāmargyajurvedās trayas trayī.">
+<meta property="og:title" content="Arthaśāstra 1.3: Duties of the four classes and life stages · Indic Library">
+<meta property="og:description" content="Arthaśāstra, book 1, chapter 3: Duties of the four classes and life stages. 17 sūtras in Sanskrit and transliteration, with an English translation. “The three Vedas, Sāma, Ṛk and Yajuṣ, constitute the triple Vedas.”">
 <meta property="og:url" content="https://vimal.my/vamsha/texts/arthashastra/1-3">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
-<script src="../../reader.js" defer></script>
+<meta name="theme-color" content="#2a170c">
+<script src="../../reader.js" defer blocking="render"></script>
+<link rel="prev" href="1-2.html">
+<link rel="next" href="1-4.html">
+<script src="../../leaf.js" defer blocking="render"></script>
+<script src="../../book.js" defer blocking="render" onerror="document.documentElement.classList.remove('book')"></script>
 </head>
-<body class="reader-page">
+<body>
 <header class="top">
-<a class="brand" href="../../index.html"><span class="brand-en">Indic Library</span></a>
-<nav class="menu" aria-label="Site">
-<ul>
-<li class="menu-dropdown"><a href="../../texts/index.html" aria-current="page">All Texts</a><ul class="menu-submenu"><li><a href="../../rigveda/index.html">Ṛgveda</a></li><li><a href="../../upanisad/index.html">Upaniṣads</a></li><li><a href="../../gita/index.html">Bhagavad Gītā</a></li><li><a href="../../ramayana/index.html">Rāmāyaṇa</a></li><li><a href="../../harivamsha/index.html">Harivaṃśa</a></li><li><a href="../../bhagavata/index.html">Bhāgavata Purāṇa</a></li></ul></li>
-<li><a href="../../family-trees.html">Family Trees</a></li>
-<li><a href="../../kali-yuga.html">Kali Yuga</a></li>
-<li class="menu-search"><a class="search-open" href="../../search.html" title="Search (/)" aria-label="Search texts and people"><svg class="icon-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></li>
-</ul>
-</nav>
-</header>
-<script src="../../search.js" defer></script>
-<main class="page reader tx-chapter">
-<div class="reader-bar">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All Texts</a> › <a href="index.html">Arthaśāstra</a></nav>
+<a class="brand" href="../../index.html">Indic Library</a>
+<nav class="menu" aria-label="Site"><ul><li><a href="../../texts/index.html" aria-current="page">All Texts</a></li><li><a href="../../family-trees.html">Family Trees</a></li><li><a href="../../kali-yuga.html">Kali Yuga</a></li></ul></nav>
+<nav class="crumbs" aria-label="The way back"><a href="index.html#contents">Arthaśāstra</a></nav>
 <div class="reader-tools">
-<div class="jump"  hidden><label>Sūtra <select></select></label></div>
+<label class="jump" hidden>Sūtra <select></select></label>
 <details class="show">
-    <summary>Choose what to show</summary>
-    <div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
-        <fieldset>
-            <legend>Each sūtra</legend>
-            <label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
-            <label><input type="checkbox" id="show-iast" checked> Transliteration</label>
-            <label><input type="checkbox" id="show-en" checked> English translation</label>
-        </fieldset>
-    </div>
+<summary>Show</summary>
+<div class="show-form" role="group" aria-label="What to show" data-key="vamsha-texts-show">
+<fieldset>
+<label><input type="checkbox" id="show-sa" checked> Sanskrit</label>
+<label><input type="checkbox" id="show-iast" checked> Transliteration</label>
+<label><input type="checkbox" id="show-en" checked> English</label>
+</fieldset>
+</div>
 </details>
 </div>
-</div>
-<article class="reader-main">
-<h1>Arthaśāstra <span class="ref">1.3</span> <span class="ref-sa" lang="sa">१.३</span></h1>
-<p class="ch-sub">Book 1, chapter 3: 17 sūtras.</p>
+<a class="glass" href="../../search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<script src="../../search.js" defer></script>
+<main class="page reader">
+<article class="reader-main" data-book="Arthaśāstra" data-sa="अर्थशास्त्रम्" data-ref="1.3">
+<header class="ch-head">
+<p class="ch-sa" lang="sa">अधिकरणम् १, अध्यायः ३</p>
+<p class="over">Book 1, chapter 3</p>
+<h1>Duties of the four classes and life stages</h1>
+<p class="by by-sa" data-show="sa">Sanskrit: <a href="../../attributions.html#text-arthashastra">R. P. Kangle’s edition, from GRETIL</a></p>
+<p class="by by-en" data-show="en">English: <a href="../../attributions.html#text-arthashastra">R. Shamasastry, 1915</a></p>
+</header>
 <div class="bverses">
-<div class="bv prose" id="v1"><p class="bv-n"><a href="#v1">1.3.1</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सामर्ग्यजुर्वेदास्त्रयस्त्रयी ॥ १ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sāmargyajurvedās trayas trayī ||</p></div><div class="bv-en" data-show="en"><p>The three Vedas, Sāma, Ṛk and Yajuṣ, constitute the triple Vedas.</p></div></div></div>
-<div class="bv prose" id="v2"><p class="bv-n"><a href="#v2">1.3.2</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">अथर्ववेदेतिहासवेदौ च वेदाः ॥ २ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">atharvavedetihāsavedau ca vedāḥ ||</p></div><div class="bv-en" data-show="en"><p>These together with Atharvaveda and the Itihāsaveda are (known as) the Vedas.</p></div></div></div>
-<div class="bv prose" id="v3"><p class="bv-n"><a href="#v3">1.3.3</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शिक्षा कल्पो व्याकरणं निरुक्तं छन्दोविचितिर्ज्योतिषमिति चाङ्गानि ॥ ३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śikṣā kalpo vyākaraṇaṃ niruktaṃ chandovicitir jyotiṣam iti cāṅgāni ||</p></div><div class="bv-en" data-show="en"><p>Śikṣā (Phonetics), Kalpa (ceremonial injunctions), Vyākaraṇa (grammar), Nirukta (glossarial explanation of obscure Vedic terms), Chandas (Prosody), and Astronomy form the Aṅgas.</p></div></div></div>
-<div class="bv prose" id="v4"><p class="bv-n"><a href="#v4">1.3.4</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">एष त्रयीधर्मश्चतुर्णां वर्णानामाश्रमाणां च स्वधर्मस्थापनादौपकारिकः ॥ ४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">eṣa trayīdharmaś caturṇāṃ varṇānām āśramāṇāṃ ca svadharmasthāpanād aupakārikaḥ ||</p></div><div class="bv-en" data-show="en"><p>As the triple Vedas definitely determine the respective duties of the four castes and of the four orders of religious life, they are the most useful.</p></div></div></div>
-<div class="bv prose" id="v5"><p class="bv-n"><a href="#v5">1.3.5</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वधर्मो ब्राह्मणस्य अध्ययनमध्यापनं यजनं याजनं दानं प्रतिग्रहश्च ॥ ५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadharmo brāhmaṇasya adhyayanam adhyāpanaṃ yajanaṃ yājanaṃ dānaṃ pratigrahaś ca ||</p></div><div class="bv-en" data-show="en"><p>The duty of the Brahman is study, teaching, performance of sacrifice, officiating in others’ sacrificial performance and the giving and receiving of gifts.</p></div></div></div>
-<div class="bv prose" id="v6"><p class="bv-n"><a href="#v6">1.3.6</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">क्षत्रियस्याध्ययनं यजनं दानं शस्त्राजीवो भूतरक्षणं च ॥ ६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">kṣatriyasyādhyayanaṃ yajanaṃ dānaṃ śastrājīvo bhūtarakṣaṇaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>That of a Kṣatriya is study, performance of sacrifice, giving gifts, military occupation, and protection of life.</p></div></div></div>
-<div class="bv prose" id="v7"><p class="bv-n"><a href="#v7">1.3.7</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वैश्यस्याध्ययनं यजनं दानं कृषिपाशुपाल्ये वणिज्या च ॥ ७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vaiśyasyādhyayanaṃ yajanaṃ dānaṃ kṛṣipāśupālye vaṇijyā ca ||</p></div><div class="bv-en" data-show="en"><p>That of a Vaiśya is study, performance of sacrifice, giving gifts, agriculture, cattle breeding, and trade.</p></div></div></div>
-<div class="bv prose" id="v8"><p class="bv-n"><a href="#v8">1.3.8</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">शूद्रस्य द्विजातिशुश्रूषा वार्त्ता कारुकुशीलवकर्म च ॥ ८ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">śūdrasya dvijātiśuśrūṣā vārttā kārukuśīlavakarma ca ||</p></div><div class="bv-en" data-show="en"><p>That of a Śūdra is the serving of twice-born (dvijāti), agriculture, cattle-breeding, and trade (vārttā), the profession of artizans and court-bards (kārukuśīlavakarma).</p></div></div></div>
-<div class="bv prose" id="v9"><p class="bv-n"><a href="#v9">1.3.9</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">गृहस्थस्य स्वधर्माजीवस्तुल्यैरसमानर्षिभिर्वैवाह्यमृतुगामित्वं देवपित्रतिथिपूजा भृत्येषु त्यागः शेषभोजनं च ॥ ९ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">gṛhasthasya svadharmājīvas tulyair asamānarṣibhir vaivāhyam ṛtugāmitvaṃ devapitratithipūjā bhṛtyeṣu tyāgaḥ śeṣabhojanaṃ ca ||</p></div><div class="bv-en" data-show="en"><p>The duty of a householder is earning livelihood by his own profession, marriage among his equals of different ancestral Ṛṣis, intercourse with his wedded wife after her monthly ablution, gifts to gods, ancestors, guests, and servants, and the eating of the remainder.</p></div></div></div>
-<div class="bv prose" id="v10"><p class="bv-n"><a href="#v10">1.3.10</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">ब्रह्मचारिणः स्वाध्यायो अग्निकार्याभिषेकौ भैक्षव्रतित्वमाचार्ये प्राणान्तिकी वृत्तिस्तदभावे गुरुपुत्रे सब्रह्मचारिणि वा ॥ १० ॥</p><p class="iast" lang="sa-Latn" data-show="iast">brahmacāriṇaḥ svādhyāyo agnikāryābhiṣekau bhaikṣavratitvam ācārye prāṇāntikī vṛttis tadabhāve guruputre sa-brahmacāriṇi vā ||</p></div><div class="bv-en" data-show="en"><p>That of a student (Brahmacārin) is learning the Vedas, fire-worship, ablution, living by begging, and devotion to his teacher even at the cost of his own life, or in the absence of his teacher, to the teacher’s son, or to an elder classmate.</p></div></div></div>
-<div class="bv prose" id="v11"><p class="bv-n"><a href="#v11">1.3.11</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">वानप्रस्थस्य ब्रह्मचर्यं भूमौ शय्या जटाजिनधारणमग्निहोत्राभिषेकौ देवतापित्रतिथिपूजा वन्यश्चाहारः ॥ ११ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vānaprasthasya brahmacaryaṃ bhūmau śayyā jaṭājinadhāraṇam agnihotrābhiṣekau devatāpitratithipūjā vanyaś cāhāraḥ ||</p></div><div class="bv-en" data-show="en"><p>That of a Vānaprastha (forest-recluse) is observance of chastity, sleeping on the bare ground, keeping twisted locks, wearing deer-skin, fire-worship, ablution, worship of gods, ancestors, and guests, and living upon food stuffs procurable in forests.</p></div></div></div>
-<div class="bv prose" id="v12"><p class="bv-n"><a href="#v12">1.3.12</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">परिव्राजकस्य जितेन्द्रियत्वमनारम्भो निष्किंचनत्वं सङ्गत्यागो भैक्षव्रतमनेकत्रारण्ये च वासो बाह्याभ्यन्तरं च शौचम् ॥ १२ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">parivrājakasya jitendriyatvam anārambho niṣkiṃcanatvaṃ saṅgatyāgo bhaikṣavratam anekatrāraṇye ca vāso bāhyābhyantaraṃ ca śaucam ||</p></div><div class="bv-en" data-show="en"><p>That of an ascetic retired from the world (Parivrājaka) is complete control of the organs of sense, abstaining from all kinds of work, disowning money, keeping from society, begging in many places, dwelling in forests, and purity both internal and external.</p></div></div></div>
-<div class="bv prose" id="v13"><p class="bv-n"><a href="#v13">1.3.13</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">सर्वेषामहिंसा सत्यं शौचमनसूय आनृशंस्यं क्षमा च ॥ १३ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">sarveṣām ahiṃsā satyaṃ śaucam anasūya ānṛśaṃsyaṃ kṣamā ca ||</p></div><div class="bv-en" data-show="en"><p>Harmlessness, truthfulness, purity, freedom from spite, abstinence from cruelty, and forgiveness are duties common to all.</p></div></div></div>
-<div class="bv prose" id="v14"><p class="bv-n"><a href="#v14">1.3.14</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">स्वधर्मः स्वर्गायानन्त्याय च ॥ १४ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">svadharmaḥ svargāyānantyāya ca ||</p></div><div class="bv-en" data-show="en"><p>The observance of one’s own duty leads one to Svarga and infinite bliss (Ānantya).</p></div></div></div>
-<div class="bv prose" id="v15"><p class="bv-n"><a href="#v15">1.3.15</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्यातिक्रमे लोकः संकरादुच्छिद्येत ॥ १५ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasyātikrame lokaḥ saṃkarād ucchidyeta ||</p></div><div class="bv-en" data-show="en"><p>When it is violated, the world will come to an end owing to confusion of castes and duties.</p></div></div></div>
-<div class="bv prose" id="v16"><p class="bv-n"><a href="#v16">1.3.16</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">तस्मात्स्वधर्मं भूतानां राजा न व्यभिचारयेत् ।<br>स्वधर्मं संदधानो हि प्रेत्य चेह च नन्दति ॥ १६ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">tasmāt svadharmaṃ bhūtānāṃ rājā na vyabhicārayet |<br>svadharmaṃ saṃdadhāno hi pretya ceha ca nandati ||</p></div><div class="bv-en" data-show="en"><p>Hence the king shall never allow people to swerve from their duties; for whoever upholds his own duty, ever adhering to the customs of the Āryas, and following the rules of caste and divisions of religious life, will surely be happy both here and hereafter.</p></div></div></div>
-<div class="bv prose" id="v17"><p class="bv-n"><a href="#v17">1.3.17</a></p><div class="bv-body"><div class="bv-sa"><p class="sloka" lang="sa" data-show="sa">व्यवस्थितार्यमर्यादः कृतवर्णाश्रमस्थितिः ।<br>त्रय्याभिरक्षितो लोकः प्रसीदति न सीदति ।<br>ए ॥ १७ ॥</p><p class="iast" lang="sa-Latn" data-show="iast">vyavasthitāryamaryādaḥ kṛtavarṇāśramasthitiḥ |<br>trayyābhirakṣito lokaḥ prasīdati na sīdati |<br>e ||</p></div><div class="bv-en" data-show="en"><p>For the world, when maintained in accordance with injunctions of the triple Vedas, will surely progress, but never perish.</p></div></div></div>
+<div class="bv prose" id="v1">
+<p class="bv-n"><a href="#v1">1</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सामर्ग्यजुर्वेदास्त्रयस्त्रयी ॥⁠ १ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sāmargyajurvedās trayas trayī ||</p>
 </div>
-<nav class="pager" aria-label="Before and after"><a class="prev" rel="prev" href="1-2.html">← 1.2</a><a class="next" rel="next" href="1-4.html">1.4 →</a></nav>
-<footer class="bhp-credits">
-<p class="lic">Sanskrit e-text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kauTilya-arthazAstra.xml">GRETIL</a>, data entry by Muneo Tokunaga, proofread by the Kyoto Joint Seminar on Law and Society, from R. P. Kangle’s edition (Bombay, 1969); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shown in Devanagari and transliterated. The file’s makers, the Kyoto Joint Seminar, allow it to be freely distributed and used for scholarly purposes, and ask that anyone wishing to use it commercially apply to them. <a href="../../attributions.html#text-arthashastra">About this text</a>.</p>
-<p class="lic">English by R. Shamasastry, from <a href="https://archive.org/details/r.-shamasastry-kautilyas-arthashastra-1915">Kautilya’s Arthashastra (Bangalore: Government Press, 1915)</a>; in the public domain. <a href="../../attributions.html#text-arthashastra">About the translation</a>.</p>
-</footer>
+<div class="bv-en" data-show="en"><p>The three Vedas, Sāma, Ṛk and Yajuṣ, constitute the triple Vedas.</p></div>
+</div>
+<div class="bv prose" id="v2">
+<p class="bv-n"><a href="#v2">2</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">अथर्ववेदेतिहासवेदौ च वेदाः ॥⁠ २ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">atharvavedetihāsavedau ca vedāḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>These together with Atharvaveda and the Itihāsaveda are (known as) the Vedas.</p></div>
+</div>
+<div class="bv prose" id="v3">
+<p class="bv-n"><a href="#v3">3</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शिक्षा कल्पो व्याकरणं निरुक्तं छन्दोविचितिर्ज्योतिषमिति चाङ्गानि ॥⁠ ३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śikṣā kalpo vyākaraṇaṃ niruktaṃ chandovicitir jyotiṣam iti cāṅgāni ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Śikṣā (Phonetics), Kalpa (ceremonial injunctions), Vyākaraṇa (grammar), Nirukta (glossarial explanation of obscure Vedic terms), Chandas (Prosody), and Astronomy form the Aṅgas.</p></div>
+</div>
+<div class="bv prose" id="v4">
+<p class="bv-n"><a href="#v4">4</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">एष त्रयीधर्मश्चतुर्णां वर्णानामाश्रमाणां च स्वधर्मस्थापनादौपकारिकः ॥⁠ ४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">eṣa trayīdharmaś caturṇāṃ varṇānām āśramāṇāṃ ca svadharmasthāpanād aupakārikaḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>As the triple Vedas definitely determine the respective duties of the four castes and of the four orders of religious life, they are the most useful.</p></div>
+</div>
+<div class="bv prose" id="v5">
+<p class="bv-n"><a href="#v5">5</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वधर्मो ब्राह्मणस्य अध्ययनमध्यापनं यजनं याजनं दानं प्रतिग्रहश्च ॥⁠ ५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadharmo brāhmaṇasya adhyayanam adhyāpanaṃ yajanaṃ yājanaṃ dānaṃ pratigrahaś ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The duty of the Brahman is study, teaching, performance of sacrifice, officiating in others’ sacrificial performance and the giving and receiving of gifts.</p></div>
+</div>
+<div class="bv prose" id="v6">
+<p class="bv-n"><a href="#v6">6</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">क्षत्रियस्याध्ययनं यजनं दानं शस्त्राजीवो भूतरक्षणं च ॥⁠ ६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">kṣatriyasyādhyayanaṃ yajanaṃ dānaṃ śastrājīvo bhūtarakṣaṇaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of a Kṣatriya is study, performance of sacrifice, giving gifts, military occupation, and protection of life.</p></div>
+</div>
+<div class="bv prose" id="v7">
+<p class="bv-n"><a href="#v7">7</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वैश्यस्याध्ययनं यजनं दानं कृषिपाशुपाल्ये वणिज्या च ॥⁠ ७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vaiśyasyādhyayanaṃ yajanaṃ dānaṃ kṛṣipāśupālye vaṇijyā ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of a Vaiśya is study, performance of sacrifice, giving gifts, agriculture, cattle breeding, and trade.</p></div>
+</div>
+<div class="bv prose" id="v8">
+<p class="bv-n"><a href="#v8">8</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">शूद्रस्य द्विजातिशुश्रूषा वार्त्ता कारुकुशीलवकर्म च ॥⁠ ८ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">śūdrasya dvijātiśuśrūṣā vārttā kārukuśīlavakarma ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of a Śūdra is the serving of twice-born (dvijāti), agriculture, cattle-breeding, and trade (vārttā), the profession of artizans and court-bards (kārukuśīlavakarma).</p></div>
+</div>
+<div class="bv prose" id="v9">
+<p class="bv-n"><a href="#v9">9</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">गृहस्थस्य स्वधर्माजीवस्तुल्यैरसमानर्षिभिर्वैवाह्यमृतुगामित्वं देवपित्रतिथिपूजा भृत्येषु त्यागः शेषभोजनं च ॥⁠ ९ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">gṛhasthasya svadharmājīvas tulyair asamānarṣibhir vaivāhyam ṛtugāmitvaṃ devapitratithipūjā bhṛtyeṣu tyāgaḥ śeṣabhojanaṃ ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The duty of a householder is earning livelihood by his own profession, marriage among his equals of different ancestral Ṛṣis, intercourse with his wedded wife after her monthly ablution, gifts to gods, ancestors, guests, and servants, and the eating of the remainder.</p></div>
+</div>
+<div class="bv prose" id="v10">
+<p class="bv-n"><a href="#v10">10</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">ब्रह्मचारिणः स्वाध्यायो अग्निकार्याभिषेकौ भैक्षव्रतित्वमाचार्ये प्राणान्तिकी वृत्तिस्तदभावे गुरुपुत्रे सब्रह्मचारिणि वा ॥⁠ १० ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">brahmacāriṇaḥ svādhyāyo agnikāryābhiṣekau bhaikṣavratitvam ācārye prāṇāntikī vṛttis tadabhāve guruputre sa-brahmacāriṇi vā ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of a student (Brahmacārin) is learning the Vedas, fire-worship, ablution, living by begging, and devotion to his teacher even at the cost of his own life, or in the absence of his teacher, to the teacher’s son, or to an elder classmate.</p></div>
+</div>
+<div class="bv prose" id="v11">
+<p class="bv-n"><a href="#v11">11</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">वानप्रस्थस्य ब्रह्मचर्यं भूमौ शय्या जटाजिनधारणमग्निहोत्राभिषेकौ देवतापित्रतिथिपूजा वन्यश्चाहारः ॥⁠ ११ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vānaprasthasya brahmacaryaṃ bhūmau śayyā jaṭājinadhāraṇam agnihotrābhiṣekau devatāpitratithipūjā vanyaś cāhāraḥ ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of a Vānaprastha (forest-recluse) is observance of chastity, sleeping on the bare ground, keeping twisted locks, wearing deer-skin, fire-worship, ablution, worship of gods, ancestors, and guests, and living upon food stuffs procurable in forests.</p></div>
+</div>
+<div class="bv prose" id="v12">
+<p class="bv-n"><a href="#v12">12</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">परिव्राजकस्य जितेन्द्रियत्वमनारम्भो निष्किंचनत्वं सङ्गत्यागो भैक्षव्रतमनेकत्रारण्ये च वासो बाह्याभ्यन्तरं च शौचम् ॥⁠ १२ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">parivrājakasya jitendriyatvam anārambho niṣkiṃcanatvaṃ saṅgatyāgo bhaikṣavratam anekatrāraṇye ca vāso bāhyābhyantaraṃ ca śaucam ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>That of an ascetic retired from the world (Parivrājaka) is complete control of the organs of sense, abstaining from all kinds of work, disowning money, keeping from society, begging in many places, dwelling in forests, and purity both internal and external.</p></div>
+</div>
+<div class="bv prose" id="v13">
+<p class="bv-n"><a href="#v13">13</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">सर्वेषामहिंसा सत्यं शौचमनसूय आनृशंस्यं क्षमा च ॥⁠ १३ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">sarveṣām ahiṃsā satyaṃ śaucam anasūya ānṛśaṃsyaṃ kṣamā ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Harmlessness, truthfulness, purity, freedom from spite, abstinence from cruelty, and forgiveness are duties common to all.</p></div>
+</div>
+<div class="bv prose" id="v14">
+<p class="bv-n"><a href="#v14">14</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">स्वधर्मः स्वर्गायानन्त्याय च ॥⁠ १४ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">svadharmaḥ svargāyānantyāya ca ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>The observance of one’s own duty leads one to Svarga and infinite bliss (Ānantya).</p></div>
+</div>
+<div class="bv prose" id="v15">
+<p class="bv-n"><a href="#v15">15</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्यातिक्रमे लोकः संकरादुच्छिद्येत ॥⁠ १५ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasyātikrame lokaḥ saṃkarād ucchidyeta ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>When it is violated, the world will come to an end owing to confusion of castes and duties.</p></div>
+</div>
+<div class="bv prose" id="v16">
+<p class="bv-n"><a href="#v16">16</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">तस्मात्स्वधर्मं भूतानां राजा न व्यभिचारयेत् ।<br>स्वधर्मं संदधानो हि प्रेत्य चेह च नन्दति ॥⁠ १६ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">tasmāt svadharmaṃ bhūtānāṃ rājā na vyabhicārayet |<br>svadharmaṃ saṃdadhāno hi pretya ceha ca nandati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>Hence the king shall never allow people to swerve from their duties; for whoever upholds his own duty, ever adhering to the customs of the Āryas, and following the rules of caste and divisions of religious life, will surely be happy both here and hereafter.</p></div>
+</div>
+<div class="bv prose" id="v17">
+<p class="bv-n"><a href="#v17">17</a></p>
+<div class="bv-sa">
+<p class="sloka" lang="sa" data-show="sa">व्यवस्थितार्यमर्यादः कृतवर्णाश्रमस्थितिः ।<br>त्रय्याभिरक्षितो लोकः प्रसीदति न सीदति ॥⁠ १७ ॥</p>
+<p class="iast" lang="sa-Latn" data-show="iast">vyavasthitāryamaryādaḥ kṛtavarṇāśramasthitiḥ |<br>trayyābhirakṣito lokaḥ prasīdati na sīdati ||</p>
+</div>
+<div class="bv-en" data-show="en"><p>For the world, when maintained in accordance with injunctions of the triple Vedas, will surely progress, but never perish.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Before and after">
+<a rel="prev" href="1-2.html"><span>Before</span> The four sciences and the light of philosophy</a>
+<a rel="next" href="1-4.html"><span>After</span> Farming, trade, and the rod of punishment</a>
+</nav>
 </article>
 </main>
 </body>
