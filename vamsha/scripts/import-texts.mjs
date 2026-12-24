@@ -35,7 +35,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { avagraha } from "./mend.mjs";
-import { count, left, right } from "./slips.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const [src, ...only] = process.argv.slice(2);
 if (!src) { console.error("usage: node vamsha/scripts/import-texts.mjs SOURCE_DIR [KEY …]"); process.exit(1); }
@@ -389,7 +389,7 @@ for (const w of works) {
         if (v.sp) v.sp = l.shift();
         const parted = apart[c.id]?.[v.id]; // the same letters, with their words set apart
         if (parted && parted.join("/").replace(/[ -]/g, "") !== l.join("/").replace(/[ -]/g, "")) { console.error(`${w.key} ${c.id} ${v.id}: data/texts/divided has other letters than the verse`); failed = true; }
-        v.l = parted || l;
+        v.l = w.key === "kaushitaki-brahmana" ? l : level(parted || l); // that file writes m throughout
         if (apart[c.id]) delete apart[c.id][v.id];
     }
     const unmet = Object.entries(apart).filter(([c]) => c !== "_about").flatMap(([c, verses]) => Object.keys(verses).map((v) => `${c} ${v}`));

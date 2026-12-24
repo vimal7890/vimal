@@ -32,7 +32,7 @@ import { fileURLToPath } from "node:url";
 import { parseAnvaya } from "./anvaya.mjs";
 import { divide } from "./divide.mjs";
 import { mend, unused } from "./mend.mjs";
-import { count, left, right as slips } from "./slips.mjs";
+import { count, left, level, right as slips } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-upanisad.mjs SOURCE_DIR"); process.exit(1); }
@@ -349,7 +349,7 @@ for (const u of UPANISADS) {
             if (words[v.id]) v.l = v.l.map((l) => divide(l, words[v.id]));
             const given = GIVEN[`${u.key} ${p.n} ${v.id}`];
             if (given) v.l = given(v.l);
-            v.l = slips(`upanisad/${u.key}`, String(p.n), v.id, v.l);
+            v.l = level(slips(`upanisad/${u.key}`, String(p.n), v.id, v.l));
         }
     }
     const unmet = left(`upanisad/${u.key}`);

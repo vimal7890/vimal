@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { count, left, right } from "./slips.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-ramayana.mjs SOURCE_DIR"); process.exit(1); }
@@ -63,7 +63,7 @@ while ((m = lgRe.exec(body))) {
         l.push(line);
     }
     if (!l.length) throw new Error(`${k}.${s}.${v}: no lines`);
-    sarga.verses.push({ v: String(v), id: `v${v}`, l: right("ramayana", `${k}.${s}`, `v${v}`, l) });
+    sarga.verses.push({ v: String(v), id: `v${v}`, l: level(right("ramayana", `${k}.${s}`, `v${v}`, l)) });
     verses++;
 }
 for (const book of books) {

@@ -29,7 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mend, unused } from "./mend.mjs";
-import { count, left, right } from "./slips.mjs";
+import { count, left, level, right } from "./slips.mjs";
 
 const sourceDir = process.argv[2];
 if (!sourceDir) {
@@ -432,12 +432,12 @@ if (errors.length) {
 for (const chapter of chapters) {
     for (const item of chapter.items) {
         delete item.key;
-        for (const part of (item.parts ?? []).flatMap((p) => [p, ...(p.parts ?? [])])) { // spelt another way in ten places
-            if (part.text) part.text = part.text.replace(/vaiśa(?:mpāyan|ṃpāyaṇ)(?=a)/g, "vaiśaṃpāyan");
+        for (const part of (item.parts ?? []).flatMap((p) => [p, ...(p.parts ?? [])])) { // speakers spelt another way in eleven places
+            if (part.text) part.text = part.text.replace(/vaiśa(?:mpāyan|ṃpāyaṇ)(?=a)/g, "vaiśaṃpāyan").replace("yudhiśṭhira", "yudhiṣṭhira");
         }
         if (item.type === "verse") {
             const lines = item.parts.filter((part) => part.type === "line"); // its slips of typing (data/slips.json)
-            right("harivamsha", chapter.chapter, item.id, lines.map((part) => part.text)).forEach((text, i) => { lines[i].text = text; });
+            level(right("harivamsha", chapter.chapter, item.id, lines.map((part) => part.text))).forEach((text, i) => { lines[i].text = text; });
             for (const part of item.parts) if (part.type === "star") {
                 delete part.key;
                 delete part.lineNumbers;

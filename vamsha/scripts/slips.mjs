@@ -18,6 +18,21 @@ export function right(work, chapter, verse, lines) {
     return lines;
 }
 
+/** A word's final m, which the files write now one way and now the other: ṃ before a consonant,
+ * m before a vowel and where a line ends. A line that is a quarter of a verse runs on into the
+ * next (kuṇḍalaṃ | prabhā-), and oṃ and the seed syllables stay as they are. A v that stands by
+ * itself is the vowel u (kim v anyad), and two mantras have the Vedic -āṃ, which is an -ān. */
+const SEED = /(?:^|\s)(?:[ou]|[hskgśṭdc]?[rlv]?[āīūe]|[hkś][rl]a|ai|h?au)ṃ$/;
+const VEDIC = /^(?:madhumāṃ astu|amṛtāṃ ṛtāvṛdh)/;
+export function level(lines) {
+    return lines.map((l, i) => {
+        l = l.replace(/m (?!v )(?=['’]?[^\W\daeiou_]|['’]?[ṭḍṅñṇśṣ])/g, "ṃ ").replace(/ṃ(?= v )/g, "m")
+            .replace(/\S*ṃ(?= [aāiīuūṛṝḷeo])/g, (w, at, all) => (SEED.test(w) || VEDIC.test(all.slice(at)) ? w : `${w.slice(0, -1)}m`));
+        const on = lines.length > 3 && /^\s*['’]?[^aāiīuūṛṝḷeo\s]/.test(lines[i + 1] || "");
+        return on || !/ṃ$/.test(l) || SEED.test(l) ? l : `${l.slice(0, -1)}m`;
+    });
+}
+
 /** The verses on a work's list that right() never saw. */
 export const left = (work) => Object.entries(SLIPS[work] || {}).flatMap(([c, verses]) =>
     Object.keys(verses).filter((v) => !met.has(`${work} ${c} ${v}`)).map((v) => `${c} ${v}`));

@@ -1,14 +1,24 @@
 {
  "_about": "Slips of typing in GRETIL's files of the Sanskrit, put right for this site: letters doubled, dropped or changed places so that they make no word or break the sentence (kālalsya for kālasya), and in the Rāmāyaṇa a few words typed for others that look like them. Readings that could be the edition's own are left as they stand. By work, chapter and verse, as on the pages: [as in the file, as it should be]. scripts/slips.mjs puts them in when a text is imported, and stops the import if a word here does not stand exactly once in its verse.",
  "harivamsha": {
+  "1": {
+   "v27": [["śakalyor", "śakalayor"]]
+  },
   "2": {
+   "v14": [["chambur", "chambhur"]],
    "v18": [["ūror'janayat", "ūror ajanayat"]],
    "v47": [["palścād", "paścād"], ["darmāya", "dharmāya"]]
   },
   "3": {
    "v12": [["'bhnisaṃdhiṃ", "'bhisaṃdhiṃ"]],
+   "v28": [["mūhūrtajāḥ", "muhūrtajāḥ"]],
+   "v47": [["cākṣuṣasyāntre", "cākṣuṣasyāntare"]],
+   "v62": [["edvamādayaḥ", "evamādayaḥ"]],
    "v68": [["sasrvajic", "sarvajic"]],
-   "v86": [["balilnaḥ", "balinaḥ"]]
+   "v86": [["balilnaḥ", "balinaḥ"]],
+   "v91": [["'bjās", "'bjāś"]],
+   "v92": [["yakṣaraksāṃsi", "yakṣarakṣāṃsi"]],
+   "v104": [["partavāyaiva", "parvatāyaiva"]]
   },
   "6": {
    "v16": [["dugdhhā", "dugdhā"]]
@@ -17,14 +27,25 @@
    "v20": [["paramṭapaḥ", "paraṃtapaḥ"]]
   },
   "9": {
+   "v2": [["prāṃśūr", "prāṃśur"]],
    "v41": [["athāsṭau", "athāṣṭau"]],
    "v47": [["Ṭrājā", "rājā"]]
   },
   "10": {
    "v6": [["parityktaṃ", "parityaktaṃ"]]
   },
+  "11": {
+   "v12": [["piṇḍeśu", "piṇḍeṣu"], ["pituṣ", "pituś"]]
+  },
+  "12": {
+   "v14": [["lokāṇ", "lokān"]]
+  },
   "13": {
    "v41": [["viṣrutāḥ", "viśrutāḥ"]]
+  },
+  "18": {
+   "v6": [["maṇīṣiṇā", "manīṣiṇā"]],
+   "v9": [["pārṣvataḥ", "pārśvataḥ"]]
   },
   "19": {
    "v22": [["brāḥmaṇaṃ", "brāhmaṇaṃ"]]
@@ -32,82 +53,181 @@
   "20": {
    "v16": [["tābhiṛ", "tābhir"]]
   },
+  "21": {
+   "v7": [["manorarathaphaladrumān", "manorathaphaladrumān"]]
+  },
   "28": {
+   "v26": [["ekaviṃsatim", "ekaviṃśatim"]],
    "v44": [["śraviṣṭḥāśravaṇe", "śraviṣṭhāśravaṇe"]]
   },
   "30": {
    "v5": [["divvyam", "divyam"]]
   },
   "31": {
+   "v27": [["upākarmeṣṭharucakaḥ", "upākarmoṣṭharucakaḥ"]],
    "v41": [["yakṣoragarākṣsāḥ", "yakṣoragarākṣasāḥ"]],
    "v88": [["sarvāndaiteyān", "sarvān daiteyān"], ["mahābhīṃaṃ", "mahābhīmaṃ"]],
    "v141": [["'saumahābalaḥ", "'sau mahābalaḥ"]]
   },
+  "32": {
+   "v18": [["diṣo", "diśo"]]
+  },
   "35": {
-   "v26": [["brahmaṝṣayo", "brahmaṛṣayo"]]
+   "v26": [["brahmaṝṣayo", "brahmaṛṣayo"]],
+   "v36": [["suduṣcaraiḥ", "suduścaraiḥ"]]
+  },
+  "36": {
+   "v19": [["ivāgrayaḥ", "ivāgnayaḥ"]]
+  },
+  "37": {
+   "v2": [["trailoyāntaragataṃ", "trailokyāntaragataṃ"]]
+  },
+  "38": {
+   "v17": [["śairaiḥ", "śaraiḥ"]]
   },
   "43": {
    "v28": [["'bhigamyāṛṇavo", "'bhigamyārṇavo"]]
   },
+  "45": {
+   "v24": [["sagārān", "sāgarān"]]
+  },
   "46": {
+   "v3": [["nirgajāmāsuraḥ", "nirjagāmāsuraḥ"]],
+   "v20": [["pakāśadaśanaś", "prakāśadaśanaś"]],
    "v26": [["pṭhivīṃ", "pṛthivīṃ"]]
   },
   "47": {
+   "v1": [["garabhakṛntane", "garbhakṛntane"]],
+   "v11": [["ṣadgarbhā", "ṣaḍgarbhā"]],
    "v19": [["dasttvā", "dattvā"]],
    "v29": [["bhavīṣyasi", "bhaviṣyasi"]],
+   "v36": [["śasane", "śāsane"]],
    "v48": [["sthānasahasreais", "sthānasahasrais"]],
+   "v49": [["sumbhanisumbhau a", "sumbhanisumbhau ca"], ["nagacārtiṇau", "nagacāriṇau"]],
    "v53": [["mganānāṃ", "magnānāṃ"]]
+  },
+  "48": {
+   "v6": [["karsaṇenāsya", "karṣaṇenāsya"]],
+   "v15": [["jyotīṃsi", "jyotīṃṣi"]]
   },
   "49": {
    "v22": [["paryanteśv", "paryanteṣv"]]
   },
   "52": {
    "v1": [["kṛṣṇasaṃkarṣalṇāvubhau", "kṛṣṇasaṃkarṣaṇāv ubhau"]],
-   "v32": [["pancabaddhāś", "pañcabaddhāś"]]
+   "v5": [["gopaveṇaupravādakau", "gopaveṇupravādakau"]],
+   "v32": [["pancabaddhāś", "pañcabaddhāś"]],
+   "v36": [["vyāghratilyaparākramaiḥ", "vyāghratulyaparākramaiḥ"]]
+  },
+  "53": {
+   "v24": [["kilair", "kīlair"]]
   },
   "54": {
+   "v3": [["śakracāpāṅktitodarāḥ", "śakracāpāṅkitodarāḥ"]],
    "v33": [["cābhivṛṣtayaḥ", "cābhivṛṣṭayaḥ"]],
    "v38": [["śītāh", "śītāḥ"]]
+  },
+  "55": {
+   "v37": [["mīnanirmalamakhalām", "mīnanirmalamekhalām"]],
+   "v38": [["jhāṣanakrānuliptāṅgīṃ", "jhaṣanakrānuliptāṅgīṃ"]],
+   "v48": [["dārunaḥ", "dāruṇaḥ"]]
+  },
+  "56": {
+   "v39": [["garudaḥ", "garuḍaḥ"]]
   },
   "58": {
    "v17": [["adbhutavikramamḥ", "adbhutavikramam"]]
   },
   "59": {
-   "v53": [["asanāh", "asanāḥ"]]
+   "v53": [["asanāh", "asanāḥ"]],
+   "v55": [["vrajepu", "vrajeṣu"]]
   },
   "61": {
-   "v15": [["dāruṇaih", "dāruṇaiḥ"]]
+   "v15": [["dāruṇaih", "dāruṇaiḥ"]],
+   "v32": [["ghūṇamānaiś", "ghūrṇamānaiś"]]
   },
   "65": {
    "v91": [["dadhyuttarsya", "dadhyuttarasya"]]
   },
+  "67": {
+   "v18": [["hitauṣiṇaḥ", "hitaiṣiṇaḥ"]],
+   "v42": [["sravaṇaikākṣināsike", "śravaṇaikākṣināsike"]],
+   "v54": [["darṣṭuṃ", "draṣṭuṃ"]]
+  },
+  "68": {
+   "v18": [["avyaktayuvanaṃ", "avyaktayauvanaṃ"]]
+  },
+  "69": {
+   "v8": [["sidantīṃ", "sīdantīṃ"]]
+  },
+  "71": {
+   "v36": [["rājaveṣma", "rājaveśma"]],
+   "v48": [["nīlapitāmbaradharau", "nīlapītāmbaradharau"]]
+  },
+  "74": {
+   "v14": [["prākhaṅmuś", "prāṅmukhaś"]],
+   "v28": [["bhṛtvā", "bhūtvā"]]
+  },
+  "75": {
+   "v22": [["sarīreṇa", "śarīreṇa"]],
+   "v32": [["cāsmanirghoṣaiḥ", "cāśmanirghoṣaiḥ"]]
+  },
   "77": {
    "v3": [["hatāṣā", "hatāśā"], ["vīraptnyo", "vīrapatnyo"]],
+   "v24": [["śurās", "śūrās"]],
+   "v28": [["akṣokhyaṃ", "akṣobhyaṃ"]],
    "v55": [["parityajyya", "parityajya"]]
+  },
+  "78": {
+   "v3": [["kaṃsārīpralopāṃś", "kaṃsanārīpralāpāṃś"]],
+   "v47": [["viviṣur", "viviśur"]]
   },
   "79": {
    "v4": [["svādhyāyām", "svādhyāyam"], ["śuśrūśū", "śuśrūṣū"], ["tāu", "tau"]]
   },
+  "81": {
+   "v30": [["rājaśasanāt", "rājaśāsanāt"]],
+   "v39": [["pārvatīyaṣ", "pārvatīyaś"]]
+  },
+  "82": {
+   "v9": [["kṣīnaśastrau", "kṣīṇaśastrau"]]
+  },
   "83": {
-   "v47": [["drṣṭvā", "dṛṣṭvā"]]
+   "v47": [["drṣṭvā", "dṛṣṭvā"]],
+   "v50": [["savre", "sarve"]]
+  },
+  "84": {
+   "v3": [["śatravaṣ", "śatravaś"]],
+   "v23": [["sakhapriyāḥ", "sukhapriyāḥ"]]
   },
   "85": {
+   "v20": [["matrurām", "mathurām"]],
    "v50": [["nicrācchedena", "nidrācchedena"]],
    "v55": [["athālakśya", "athālakṣya"]]
   },
   "86": {
+   "v18": [["niveṣārthaṃ", "niveśārthaṃ"]],
+   "v20": [["saṃsthāpayiśyati", "saṃsthāpayiṣyati"]],
+   "v21": [["tridaṣābhimukhaḥ", "tridaśābhimukhaḥ"]],
    "v23": [["kśipraṃ", "kṣipraṃ"]]
   },
   "87": {
+   "v8": [["kasyāṇvavāye", "kasyānvavāye"]],
    "v35": [["bhaviśyāṃ", "bhaviṣyāṃ"], ["durnirīkśyāṃ", "durnirīkṣyāṃ"]],
    "v69": [["samkruddho", "saṃkruddho"]]
   },
   "88": {
+   "v8": [["śraiḥ", "śaraiḥ"]],
    "v22": [["mhābalaḥ", "mahābalaḥ"]],
    "v43": [["kāmaih", "kāmaiḥ"]]
   },
   "89": {
    "v45": [["samkarṣaṇas", "saṃkarṣaṇas"]]
+  },
+  "92": {
+   "v7": [["ratnasaṃnicyas", "ratnasaṃnicayas"]],
+   "v55": [["śaśaṃśa", "śaśaṃsa"], ["kama", "karma"]],
+   "v59": [["adhṛsyaḥ", "adhṛṣyaḥ"]]
   },
   "93": {
    "v45": [["padmvarṇaṃ", "padmavarṇaṃ"]]
@@ -118,31 +238,66 @@
   "96": {
    "v15": [["krṣṇaḥ", "kṛṣṇaḥ"]]
   },
+  "97": {
+   "v35": [["nāsin", "nāsīn"]]
+  },
+  "100": {
+   "v71": [["pratūcus", "pratyūcus"]]
+  },
+  "102": {
+   "v2": [["parikṣitya", "parikṣipya"]]
+  },
   "103": {
+   "v2": [["sākād", "sākṣād"]],
    "v22": [["ūttamam", "uttamam"]]
+  },
+  "104": {
+   "v23": [["kṣṛṇena", "kṛṣṇena"]]
   },
   "106": {
    "v17": [["prātsyase", "prāpsyase"]],
+   "v22": [["śṛlapāṇinā", "śūlapāṇinā"]],
    "v29": [["śañkhasvanapurojavam", "śaṅkhasvanapurojavam"]]
+  },
+  "107": {
+   "v29": [["nirāśreyā", "nirāśrayā"]]
+  },
+  "108": {
+   "v12": [["divramālyāmbaradharo", "divyamālyāmbaradharo"]]
+  },
+  "109": {
+   "v62": [["cācintañ", "cācintayañ"]]
+  },
+  "110": {
+   "v29": [["madhāmṛdhe", "mahāmṛdhe"]]
   },
   "111": {
    "v10": [["krṭaṃ", "kṛtaṃ"], ["priaṃ", "priyaṃ"]]
   },
   "112": {
-   "v7": [["palāyadhyvaṃ", "palāyadhvaṃ"]]
+   "v7": [["palāyadhyvaṃ", "palāyadhvaṃ"]],
+   "v98": [["antarghānam", "antardhānam"]],
+   "v120": [["bheved", "bhaved"]]
   },
   "113": {
    "v71": [["'vatīirṇo", "'vatīrṇo"]]
+  },
+  "114": {
+   "v9": [["apāśya", "apāsya"]]
   },
   "115": {
    "v37": [["akīrttyā", "akīrtyā"]],
    "v45": [["yugāmte", "yugānte"]]
   },
+  "116": {
+   "v9": [["rākānaś", "rājānaś"]]
+  },
   "117": {
    "v4": [["āyurhārnyā", "āyurhānyā"]]
   },
   "118": {
-   "v33": [["vapuṣtamām", "vapuṣṭamām"]]
+   "v2": [["chotraṃ", "chrotraṃ"]],
+   "v33": [["vapuṣtamām", "vapuṣṭamām"], ["ātmāṇaṃ", "ātmānaṃ"]]
   }
  },
  "ramayana": {
@@ -171,10 +326,15 @@
   "1.18": {
    "v4": [["ātiṣṭha", "ātiṣṭhe"]]
   },
+  "1.20": {
+   "v1": [["pratyuvaca", "pratyuvāca"]]
+  },
   "1.21": {
    "v9": [["madhurā ", "madhurāṃ "]]
   },
   "1.23": {
+   "v21": [["sthītau", "sthitau"]],
+   "v23": [["sthītau", "sthitau"]],
    "v29": [["śakroty", "śaknoty"]]
   },
   "1.24": {
@@ -184,11 +344,30 @@
    "v17": [["kauśike", "kauśika"]],
    "v18": [["prajāpater kṛśāśvasya", "prajāpateḥ kṛśāśvasya"]]
   },
+  "1.26": {
+   "v1": [["viśvāmiro", "viśvāmitro"]]
+  },
+  "1.32": {
+   "v4": [["bhṛṣam", "bhṛśam"]]
+  },
   "1.38": {
    "v2": [["ichāmi", "icchāmi"]]
   },
+  "1.42": {
+   "v19": [["dhūpapāpāḥ", "dhūtapāpāḥ"]]
+  },
+  "1.44": {
+   "v25": [["putrāṇa sūdayan", "putrān asūdayan"]]
+  },
   "1.45": {
    "v18": [["bidhyamānas", "bhidyamānas"]]
+  },
+  "1.47": {
+   "v13": [["chrutā", "chrutvā"]]
+  },
+  "1.54": {
+   "v3": [["mecchāś", "mlecchāś"]],
+   "v9": [["saṃdura", "samudra"]]
   },
   "1.58": {
    "v21": [["dūṣiṭaḥ", "dūṣitaḥ"]]
@@ -197,7 +376,8 @@
    "v15": [["naraśreṣṭhaṃ", "naraśreṣṭha"]]
   },
   "1.65": {
-   "v2": [["śāstradṛṣṭtena", "śāstradṛṣṭena"]]
+   "v2": [["śāstradṛṣṭtena", "śāstradṛṣṭena"]],
+   "v23": [["munireṣṭha", "muniśreṣṭha"]]
   },
   "1.69": {
    "v4": [["iṃmāṃ", "imāṃ"]]
@@ -239,7 +419,8 @@
    "v21": [["saṃprasuto", "saṃprasupto"]]
   },
   "2.14": {
-   "v6": [["dādarśa", "dadarśa"], ["sauvaṇo", "sauvarṇe"]]
+   "v6": [["dādarśa", "dadarśa"], ["sauvaṇo", "sauvarṇe"]],
+   "v13": [["mantreyete", "mantrayete"]]
   },
   "2.16": {
    "v3": [["vāṣpaparyākulekṣaṇaḥ", "bāṣpaparyākulekṣaṇaḥ"]],
@@ -268,10 +449,20 @@
    "v16": [["vṛṣīṇvaikam", "vṛṇīṣvaikam"]]
   },
   "2.33": {
+   "v11": [["akuṣalā", "akuśalā"]],
    "v19": [["janamīṃ", "jananīṃ"]]
   },
   "2.34": {
    "v19": [["mūdhny", "mūrdhny"]]
+  },
+  "2.36": {
+   "v16": [["juhus", "jahus"]]
+  },
+  "2.39": {
+   "v14": [["meghalekeva", "meghalekheva"]]
+  },
+  "2.42": {
+   "v24": [["saṃniṣṛṣṭāḥ", "saṃnisṛṣṭāḥ"]]
   },
   "2.44": {
    "v18": [["kūśalaṃ", "kuśalaṃ"]]
@@ -296,7 +487,8 @@
    "v13": [["rāmapravrājanātulā", "rāmapravrājanāturā"]]
   },
   "2.56": {
-   "v8": [["mūdrhṇi", "mūrdhni"]]
+   "v8": [["mūdrhṇi", "mūrdhni"]],
+   "v9": [["nitatitāsmi", "nipatitāsmi"]]
   },
   "2.57": {
    "v39": [["kṛcchān", "kṛcchrān"]]
@@ -304,7 +496,12 @@
   "2.58": {
    "v50": [["satyaparākyamam", "satyaparākramam"]]
   },
+  "2.59": {
+   "v7": [["saṃvepamanānāṃ", "saṃvepamānānāṃ"]]
+  },
   "2.60": {
+   "v1": [["svargathaṃ", "svargasthaṃ"]],
+   "v6": [["rāghavāṇān", "rāghavāṇāṃ"]],
    "v8": [["tahā", "tathā"]]
   },
   "2.61": {
@@ -314,6 +511,7 @@
    "v16": [["bhrātaru", "bhrātarau"]]
   },
   "2.65": {
+   "v14": [["saptarātroṣiṭaḥ", "saptarātroṣitaḥ"]],
    "v21": [["sīdati te", "sīdati me"]]
   },
   "2.66": {
@@ -322,6 +520,9 @@
   "2.67": {
    "v1": [["bhrātaru", "bhrātarau"]],
    "v2": [["nuṇkāryaṃ", "nu kāryaṃ"]]
+  },
+  "2.70": {
+   "v14": [["śibilāyām", "śibikāyām"]]
   },
   "2.83": {
    "v2": [["śatrughottiṣṭha", "śatrughnottiṣṭha"]],
@@ -341,14 +542,16 @@
    "v13": [["vihāhasva", "vigāhasva"]]
   },
   "2.90": {
+   "v3": [["śuśrava", "śuśrāva"]],
    "v12": [["ukktas", "uktas"], ["lakṣmāṇo", "lakṣmaṇo"]]
   },
   "2.91": {
    "v11": [["eśa", "eṣa"]]
   },
   "2.93": {
-   "v3": [["rāmadārśanajas", "rāmadarśanajas"]],
+   "v3": [["rāmadārśanajas", "rāmadarśanajas"], ["śatughnam", "śatrughnam"]],
    "v7": [["gacchan eva", "gacchann eva"]],
+   "v22": [["āsāktaiś", "āsaktaiś"]],
    "v27": [["darbhasasmtīrṇe", "darbhasaṃstīrṇe"]]
   },
   "2.94": {
@@ -364,8 +567,14 @@
    "v32": [["dhārmeṇa", "dharmeṇa"]],
    "v37": [["vadatāmv", "vadatāṃ"]]
   },
+  "2.99": {
+   "v1": [["pratyuvaca", "pratyuvāca"]]
+  },
   "2.100": {
    "v10": [["daśarataḥs", "daśarathas"]]
+  },
+  "2.101": {
+   "v20": [["kṣudraur", "kṣudrair"]]
   },
   "2.102": {
    "v25": [["agnivarṣasya", "agnivarṇasya"]]
@@ -382,6 +591,7 @@
   },
   "3.1": {
    "v2": [["durdharśaṃ", "durdarśaṃ"]],
+   "v7": [["puṇyaiś a", "puṇyaiś ca"]],
    "v16": [["nivedayītvā", "nivedayitvā"]]
   },
   "3.2": {
@@ -404,6 +614,7 @@
   "3.10": {
    "v13": [["asmakaṃ", "asmākaṃ"]],
    "v22": [["pūrjyamāno", "pūjyamāno"]],
+   "v43": [["parvapāṃś", "parvatāṃś"]],
    "v50": [["svayam ārjitaiḥ", "svayam arjitaiḥ"]],
    "v57": [["bhitvā", "bhittvā"]],
    "v83": [["vindhyaśaulo", "vindhyaśailo"]]
@@ -412,7 +623,11 @@
    "v3": [["praptā", "prāptā"]]
   },
   "3.13": {
-   "v23": [["ṛṣkāś", "ṛkṣāś"]]
+   "v23": [["ṛṣkāś", "ṛkṣāś"]],
+   "v32": [["nāgasahaskraṃ", "nāgasahasraṃ"]]
+  },
+  "3.14": {
+   "v6": [["lakmaṇaḥ", "lakṣmaṇaḥ"]]
   },
   "3.15": {
    "v32": [["anuvarntante", "anuvartante"]]
@@ -430,9 +645,15 @@
   "3.23": {
    "v20": [["vispharayatāṃ", "visphārayatāṃ"]]
   },
+  "3.25": {
+   "v14": [["raghunaṅganaḥ", "raghunandanaḥ"]]
+  },
   "3.32": {
    "v13": [["dakṣiṇe", "dakṣiṇo"], ["bahiṣcaraḥ", "bahiścaraḥ"]],
    "v23": [["rāghava", "rāvaṇa"]]
+  },
+  "3.33": {
+   "v15": [["cāmaṇaiś", "cāraṇaiś"]]
   },
   "3.37": {
    "v3": [["tīkṣṇaśṛṇgo", "tīkṣṇaśṛṅgo"]]
@@ -453,11 +674,20 @@
   "3.48": {
    "v25": [["mahaṣīṃ", "mahiṣīṃ"]]
   },
+  "3.49": {
+   "v34": [["daśakrīvaḥ", "daśagrīvaḥ"]]
+  },
   "3.50": {
-   "v20": [["vacanaṃ", "vadanaṃ"]]
+   "v19": [["vyapamṛṣṭāstraṃ", "vyapamṛṣṭāsraṃ"]],
+   "v20": [["vacanaṃ", "vadanaṃ"]],
+   "v28": [["kaṣyeva", "kakṣyeva"]]
   },
   "3.51": {
-   "v10": [["samartaḥs", "samarthas"]]
+   "v10": [["samartaḥs", "samarthas"]],
+   "v18": [["vairataṇīṃ", "vaitaraṇīṃ"]]
+  },
+  "3.55": {
+   "v14": [["jeṣṭho", "jyeṣṭho"]]
   },
   "3.56": {
    "v8": [["kaccin", "kaccit"]]
@@ -480,7 +710,11 @@
    "v18": [["pūrvma", "pūrvaṃ"]]
   },
   "3.65": {
-   "v19": [["ṛṣkān", "ṛkṣān"]]
+   "v19": [["ṛṣkān", "ṛkṣān"]],
+   "v29": [["sarvabhuteṣu", "sarvabhūteṣu"]]
+  },
+  "3.69": {
+   "v6": [["saṃjātavālūkāṃ", "saṃjātavālukāṃ"]]
   },
   "3.70": {
    "v24": [["āśraṃmo", "āśramo"]]
@@ -489,6 +723,9 @@
    "v34": [["pradīpā", "pradīptā"], ["kuṃśukaiḥ", "kiṃśukaiḥ"]],
    "v44": [["pampāvikūjadbhir", "pampā vikūjadbhir"]]
   },
+  "4.13": {
+   "v8": [["vañjūlair", "vañjulair"]]
+  },
   "4.17": {
    "v3": [["haryṛṣāṇāṃ", "haryṛkṣāṇāṃ"]],
    "v43": [["prapnuyād", "prāpnuyād"]]
@@ -496,8 +733,17 @@
   "4.18": {
    "v55": [["dharmadṛṣṭtena", "dharmadṛṣṭena"]]
   },
+  "4.19": {
+   "v11": [["cāndagam", "cāṅgadam"]]
+  },
   "4.21": {
    "v8": [["haryṛṣkapatirājyaṃ", "haryṛkṣapatirājyaṃ"]]
+  },
+  "4.24": {
+   "v27": [["aṅgadam aprigṛhyāśu", "aṅgadaṃ parigṛhyāśu"]]
+  },
+  "4.25": {
+   "v37": [["kṣikindhā", "kiṣkindhā"]]
   },
   "4.27": {
    "v3": [["bhāskārasya", "bhāskarasya"]],
@@ -516,6 +762,9 @@
   "4.30": {
    "v9": [["so' grajen", "so 'grajen"]],
    "v17": [["kalṣmaṇaḥ", "lakṣmaṇaḥ"]]
+  },
+  "4.32": {
+   "v15": [["puṣṭitair", "puṣpitair"]]
   },
   "4.34": {
    "v14": [["samāneṣvyati", "samāneṣyati"], ["rohiṣyā", "rohiṇyā"]],
@@ -544,6 +793,9 @@
   "4.50": {
    "v3": [["dhiraṇyā", "dharaṇyā"]]
   },
+  "4.54": {
+   "v18": [["parivāryāṅgado", "parivāryāṅgadaṃ"]]
+  },
   "4.56": {
    "v5": [["babhūvur kṣarajo", "babhūvarkṣarajo"]],
    "v11": [["bahīyasā", "balīyasā"]],
@@ -568,10 +820,16 @@
    "v31": [["nātiṣṭhūlān", "nātisthūlān"]]
   },
   "5.4": {
-   "v4": [["rājatapañjurasthaḥ", "rājatapañjarasthaḥ"]]
+   "v4": [["rājatapañjurasthaḥ", "rājatapañjarasthaḥ"]],
+   "v11": [["sūpūjitaiś", "supūjitaiś"]],
+   "v16": [["manadābhiviṣṭāḥ", "madanābhiviṣṭāḥ"]]
   },
   "5.5": {
    "v1": [["vināmeṣu", "vimāneṣu"]]
+  },
+  "5.7": {
+   "v15": [["sthāṭikair", "sphāṭikair"]],
+   "v62": [["vyativeṣṭitasuskantham", "vyativeṣṭitasuskandham"]]
   },
   "5.8": {
    "v37": [["aṃśaṃ", "vaṃśaṃ"]]
@@ -580,17 +838,21 @@
    "v5": [["tathāstaraṇamukhyyeṣu", "tathāstaraṇamukhyeṣu"]]
   },
   "5.10": {
-   "v20": [["dṛṭā", "dṛṣṭā"]]
+   "v20": [["dṛṭā", "dṛṣṭā"]],
+   "v24": [["vānarendrāṇaṃ", "vānarendrāṇāṃ"]]
   },
   "5.11": {
    "v19": [["karye", "kārye"]],
-   "v21": [["praveśaś civa", "praveśaś caiva"]]
+   "v21": [["praveśaś civa", "praveśaś caiva"]],
+   "v69": [["sudāruṇālāṃkṛtaveṣadhāriṇā", "sudāruṇālaṃkṛtaveṣadhāriṇā"]]
   },
   "5.12": {
    "v1": [["dhyatvā", "dhyātvā"]],
+   "v36": [["śiṃśupām", "śiṃśapām"]],
    "v50": [["jivati", "jīvati"]]
   },
   "5.13": {
+   "v18": [["niḥśvasāntīṃ", "niḥśvasantīṃ"]],
    "v24": [["akodivām", "akovidām"]],
    "v41": [["'vnakīrtayat", "'nvakīrtayat"]]
   },
@@ -602,6 +864,9 @@
   },
   "5.23": {
    "v17": [["tīṣkṇaṃ", "tīkṣṇaṃ"]]
+  },
+  "5.25": {
+   "v18": [["kṛṣyapāṇaḥ", "kṛṣyamāṇaḥ"]]
   },
   "5.27": {
    "v8": [["śītānśunā", "śītāṃśunā"]]
@@ -615,13 +880,19 @@
   "5.34": {
    "v5": [["parituṭṣā", "parituṣṭā"]],
    "v15": [["kaccin puruṣakāryāṇi", "kaccit puruṣakāryāṇi"]],
+   "v28": [["rājyāṃ", "rājyaṃ"]],
    "v33": [["haryṛṣkagaṇasaṃkulām", "haryṛkṣagaṇasaṃkulām"]]
+  },
+  "5.35": {
+   "v11": [["nama", "nāma"]],
+   "v39": [["sanathāṃ", "sanāthāṃ"]]
   },
   "5.36": {
    "v22": [["śvasān", "śvasan"]],
    "v40": [["durdharṣo", "durdharṣau"]]
   },
   "5.37": {
+   "v36": [["mahotsahaiḥ", "mahotsāhaiḥ"]],
    "v43": [["prajvajantam", "prajvalantam"], ["ivānilam", "ivānalam"]]
   },
   "5.39": {
@@ -635,6 +906,11 @@
   "5.42": {
    "v13": [["caturbhir ciccheda", "caturbhiś ciccheda"]]
   },
+  "5.45": {
+   "v6": [["śaśisūryavarvasā", "śaśisūryavarcasā"]],
+   "v31": [["talaprahālaiḥ", "talaprahāraiḥ"]],
+   "v36": [["asṛn", "asṛṅ"]]
+  },
   "5.46": {
    "v7": [["nihatā iṃkarāḥ", "nihatāḥ kiṃkarāḥ"]]
   },
@@ -644,7 +920,11 @@
   "5.51": {
    "v10": [["rākasair", "rākṣasair"]]
   },
+  "5.52": {
+   "v14": [["hanūmātaḥ", "hanūmataḥ"]]
+  },
   "5.53": {
+   "v11": [["kapitam", "kapitvam"]],
    "v19": [["dharmān manas", "dharmātmanas"]]
   },
   "5.56": {
@@ -653,7 +933,9 @@
    "v118": [["sakyaṃ", "sakhyaṃ"]]
   },
   "5.60": {
-   "v9": [["madhūcciṣṭena", "madhūcchiṣṭena"]]
+   "v4": [["andagasya", "aṅgadasya"]],
+   "v9": [["madhūcciṣṭena", "madhūcchiṣṭena"]],
+   "v25": [["madāndhaś a", "madāndhaś ca"]]
   },
   "5.64": {
    "v13": [["timironmukho", "timironmukto"]]
@@ -661,9 +943,17 @@
   "5.65": {
    "v9": [["samavaikṣatāḥ", "samavaikṣathāḥ"]]
   },
+  "5.66": {
+   "v1": [["sauhāryād", "sauhārdād"]]
+  },
+  "6.2": {
+   "v4": [["kṛtvātmevārthadūṣaṇīm", "kṛtātmevārthadūṣaṇīm"]]
+  },
   "6.4": {
+   "v33": [["darīmikhaḥ", "darīmukhaḥ"]],
    "v44": [["iṣkvākūṇāṃ", "ikṣvākūṇāṃ"]],
    "v79": [["ivākrīrṇaṃ", "ivākīrṇaṃ"]],
+   "v80": [["drugam", "durgam"]],
    "v85": [["vīcci mālākulasya", "vīcimālākulasya"]]
   },
   "6.5": {
@@ -674,6 +964,16 @@
   },
   "6.8": {
    "v12": [["paramakurddho", "paramakruddho"]]
+  },
+  "6.12": {
+   "v6": [["anumanāc", "anumānāc"]]
+  },
+  "6.14": {
+   "v7": [["raṇamūdhani", "raṇamūrdhani"]]
+  },
+  "6.15": {
+   "v16": [["tikalais", "tilakais"]],
+   "v27": [["abhighatārtham", "abhighātārtham"]]
   },
   "6.17": {
    "v15": [["surgrīveṇābhiṣecitaḥ", "sugrīveṇābhiṣecitaḥ"]]
@@ -692,6 +992,7 @@
    "v15": [["bhartṛbadhaṃ", "bhartṛvadhaṃ"]]
   },
   "6.25": {
+   "v1": [["pṛtivīṃ", "pṛthivīṃ"]],
    "v23": [["artahm", "artham"]]
   },
   "6.28": {
@@ -701,16 +1002,23 @@
    "v4": [["paṭālaiś", "pāṭalaiś"]]
   },
   "6.31": {
-   "v61": [["aurdhvadekikam", "aurdhvadehikam"]]
+   "v61": [["aurdhvadekikam", "aurdhvadehikam"]],
+   "v75": [["utpāpātāṅgadas", "utpapātāṅgadas"]],
+   "v76": [["bhumau", "bhūmau"]]
   },
   "6.32": {
    "v22": [["ṛṣkāṇāṃ", "ṛkṣāṇāṃ"]]
   },
   "6.33": {
-   "v26": [["suptighno", "suptaghno"]]
+   "v26": [["suptighno", "suptaghno"]],
+   "v39": [["abhijagnānāśu", "abhijaghānāśu"]]
   },
   "6.34": {
    "v10": [["karṇanetrāṇiṇyudhyatāṃ", "karṇanetrāṇi yudhyatāṃ"]]
+  },
+  "6.35": {
+   "v4": [["mārgāmāṇā", "mārgamāṇā"]],
+   "v23": [["nāracair", "nārācair"]]
   },
   "6.37": {
    "v16": [["sinyaṃ", "sainyaṃ"]]
@@ -728,25 +1036,34 @@
   },
   "6.41": {
    "v5": [["tīṣkṇair", "tīkṣṇair"]],
+   "v7": [["etaṣāṃ", "eteṣāṃ"]],
    "v18": [["rākasaṃ", "rākṣasaṃ"]]
   },
   "6.42": {
    "v22": [["harirākasa", "harirākṣasa"]]
   },
   "6.43": {
-   "v4": [["rākasaiḥ", "rākṣasaiḥ"]]
+   "v4": [["rākasaiḥ", "rākṣasaiḥ"]],
+   "v14": [["vinardātāṃ", "vinardatāṃ"]]
   },
   "6.44": {
    "v2": [["dhnuvan", "dhunvan"]]
   },
+  "6.46": {
+   "v3": [["khaḍgaśaktyaṣṭibāṇāś", "khaḍgaśaktyṛṣṭibāṇāś"]]
+  },
   "6.47": {
    "v39": [["visaṃjmaṃ", "visaṃjñaṃ"]],
-   "v61": [["dṛṣṭva", "dṛṣṭvā"]]
+   "v61": [["dṛṣṭva", "dṛṣṭvā"]],
+   "v104": [["brāmyā", "brāhmyā"]]
   },
   "6.48": {
    "v4": [["vikprekṣamāṇo", "viprekṣamāṇo"]],
    "v71": [["guṇadoṣu", "guṇadoṣau"]],
    "v81": [["rājṣasā", "rākṣasā"]]
+  },
+  "6.49": {
+   "v5": [["parvatasaṃkaśaḥ", "parvatasaṃkāśaḥ"]]
   },
   "6.51": {
    "v30": [["kartavvyaṃ", "kartavyaṃ"]]
@@ -756,12 +1073,28 @@
    "v32": [["bahuvyāmāṃś ca vipulān kṣepaṇīyān durāsadān", "bahuvyāmāṃś ca parighān gadāś ca musalāni ca"]],
    "v43": [["gṛdhre", "gṛdhro"]]
   },
+  "6.55": {
+   "v11": [["tadābhibūto", "tadābhibhūto"]],
+   "v47": [["janaum", "jānum"]],
+   "v126": [["tasmir", "tasmin"]]
+  },
+  "6.56": {
+   "v18": [["prāto", "prāpto"]]
+  },
   "6.57": {
+   "v13": [["pravarajijñānāḥ", "pravaravijñānāḥ"]],
    "v29": [["uklābhaṃ", "ulkābhaṃ"]],
-   "v34": [["mahātmāno kumārāḥ", "mahātmānaḥ kumārāḥ"]]
+   "v34": [["mahātmāno kumārāḥ", "mahātmānaḥ kumārāḥ"]],
+   "v52": [["jagnus", "jaghnus"]]
+  },
+  "6.58": {
+   "v28": [["varjābhihato", "vajrābhihato"]]
   },
   "6.59": {
    "v32": [["rakṣāmi", "rakṣāṃsi"]],
+   "v41": [["bāṇabarṣeṇa", "bāṇavarṣeṇa"]],
+   "v43": [["rāṣasendro", "rākṣasendro"]],
+   "v74": [["śvāghanīyo", "ślāghanīyo"]],
    "v78": [["rāvaṇānujaḥ", "rāghavānujaḥ"]],
    "v82": [["tīṣṇam", "tīkṣṇam"]]
   },
@@ -778,6 +1111,9 @@
   "6.66": {
    "v32": [["mahokleva", "maholkeva"]]
   },
+  "6.68": {
+   "v12": [["stitāṃ", "sthitāṃ"]]
+  },
   "6.70": {
    "v3": [["ṛṣkapate", "ṛkṣapate"]],
    "v6": [["ṛṣkabalam", "ṛkṣabalam"]]
@@ -785,26 +1121,48 @@
   "6.72": {
    "v9": [["hantavyaś", "hantavyāś"]]
   },
+  "6.73": {
+   "v17": [["dharaṇīdharasaṃkāśī", "dharaṇīdharasaṃkāśo"]]
+  },
+  "6.75": {
+   "v14": [["samijiṃjaya", "samitiṃjaya"]]
+  },
+  "6.76": {
+   "v28": [["śālmalikuṃśukau", "śālmalikiṃśukau"]]
+  },
   "6.77": {
    "v14": [["cakśuś", "cakṣuś"]]
   },
   "6.78": {
+   "v20": [["mahedrajid", "mahendrajid"]],
+   "v29": [["durdharśaḥ", "durdharṣaḥ"]],
    "v44": [["śāntarakśmir", "śāntaraśmir"]]
   },
   "6.79": {
+   "v10": [["pāriṣvajya", "pariṣvajya"]],
    "v12": [["kṛṣa vānarasainyānāṃ", "ṛkṣavānarasainyānāṃ"]]
   },
   "6.80": {
-   "v11": [["śūṇyeva", "śūnyeva"]]
+   "v11": [["śūṇyeva", "śūnyeva"]],
+   "v47": [["saṃsramiṣyati", "saṃsmariṣyati"]]
   },
   "6.81": {
    "v26": [["śarīraṃ", "śarāraṃ"]]
+  },
+  "6.83": {
+   "v17": [["karmomy", "karomy"]],
+   "v30": [["kālāntakayamomapaḥ", "kālāntakayamopamaḥ"]]
+  },
+  "6.84": {
+   "v15": [["bhīmanirhrālaṃ", "bhīmanirhrādaṃ"]],
+   "v31": [["vinardāntaṃ", "vinardantaṃ"]]
   },
   "6.86": {
    "v3": [["cicheda", "ciccheda"]]
   },
   "6.87": {
    "v14": [["rāmavispharitena", "rāmavisphāritena"]],
+   "v26": [["śūravṛṣṭibhiḥ", "śaravṛṣṭibhiḥ"]],
    "v37": [["rāvaṇapratikūlatāḥ", "rāvaṇapratikūlitāḥ"]]
   },
   "6.88": {
@@ -820,6 +1178,7 @@
    "v1": [["rāvaṇo sūtam", "rāvaṇaḥ sūtam"]]
   },
   "6.94": {
+   "v2": [["ivānbudam", "ivāmbudam"]],
    "v17": [["saṃpradīteva", "saṃpradīpteva"]]
   },
   "6.101": {
@@ -834,14 +1193,24 @@
   "6.106": {
    "v7": [["tvakcittā", "tvaccittā"]]
   },
+  "6.107": {
+   "v35": [["patiśuśrūvaṇaṃ", "patiśuśrūṣaṇaṃ"]]
+  },
+  "6.114": {
+   "v24": [["praviverśa", "praviveśa"]]
+  },
   "6.115": {
    "v32": [["pariṣaṣvaje", "pariṣasvaje"]]
   },
   "6.116": {
-   "v30": [["prayayū", "prayayau"]]
+   "v30": [["prayayū", "prayayau"]],
+   "v89": [["tuṣṭhāḥ", "tuṣṭāḥ"]]
   },
   "7.1": {
    "v8": [["saṃprātam", "saṃprāptam"]]
+  },
+  "7.5": {
+   "v35": [["dhūmrākśaś", "dhūmrākṣaś"]]
   },
   "7.6": {
    "v55": [["tatha", "tataḥ"]]
@@ -865,6 +1234,9 @@
   "7.13": {
    "v13": [["pṛṣṭhaś", "pṛṣṭaś"]]
   },
+  "7.15": {
+   "v12": [["śukraproṣṭaḥpadābhyāṃ", "śukraproṣṭhapadābhyāṃ"]]
+  },
   "7.17": {
    "v2": [["kṛṣṭājinajaṭādharām", "kṛṣṇājinajaṭādharām"]],
    "v11": [["pitāḥ", "pitā"]],
@@ -883,11 +1255,17 @@
   "7.30": {
    "v16": [["śakrakrato", "śatakrato"]]
   },
+  "7.31": {
+   "v24": [["prahasān", "prahasan"]]
+  },
   "7.32": {
    "v7": [["saṃpreṣiṭa", "saṃpreṣita"]],
+   "v14": [["bṛhatsālapratīkaśaṃ", "bṛhatsālapratīkāśaṃ"]],
+   "v41": [["margaṃ", "mārgaṃ"]],
    "v66": [["rākasaiḥ", "rākṣasaiḥ"]]
   },
   "7.34": {
+   "v21": [["pīḍdayamānas", "pīḍayamānas"]],
    "v33": [["śramalokanirīkṣaṇaḥ", "śramalolanirīkṣaṇaḥ"]]
   },
   "7.35": {
@@ -915,7 +1293,11 @@
    "v5": [["prāviveśānivāritaḥ", "praviveśānivāritaḥ"]]
   },
   "7.56": {
+   "v7": [["dhanuṣpānis", "dhanuṣpāṇis"]],
    "v16": [["rāṇeṇa", "rāmeṇa"]]
+  },
+  "7.57": {
+   "v30": [["chrutā", "chrutvā"]]
   },
   "7.58": {
    "v1": [["śatrughna ", "śatrughnaḥ "]],
@@ -964,7 +1346,8 @@
    "v29": [["māmaṃ", "māsaṃ"]]
   },
   "7.79": {
-   "v4": [["kākutṣṭhas", "kākutsthas"]]
+   "v4": [["kākutṣṭhas", "kākutsthas"]],
+   "v10": [["yaśak saraṃ", "yaśaskaraṃ"]]
   },
   "7.82": {
    "v1": [["bhrātṛhyām", "bhrātṛbhyām"], ["punār", "punar"]],
@@ -1034,7 +1417,7 @@
    "v56": [["evamādiatulabalaparākramair", "evamādyatulabalaparākramair"], ["nibarhaṇair 'śeṣasyāsya", "nibarhaṇair aśeṣasyāsya"]]
   },
   "4-5": {
-   "v12": [["saṃtiṣṭate", "saṃtiṣṭhate"]]
+   "v12": [["saṃtiṣṭate", "saṃtiṣṭhate"], ["supārvas", "supārśvas"]]
   },
   "4-6": {
    "v34": [["kenāpy'pahriyate", "kenāpy apahriyate"], ["upayāmīty v iti ākarṇya", "upayāmīty ākarṇya"], ["apahriyamāṇasyaśabdam ākarṇya'kāśe", "apahriyamāṇasya śabdam ākarṇyākāśe"]]
@@ -1042,14 +1425,21 @@
   "4-8": {
    "v7": [["vatso sāv 'bhavat", "vatso 'sāv abhavat"]]
   },
+  "4-9": {
+   "v6": [["bavān", "bhavān"]]
+  },
   "4-13": {
    "v13": [["karṇākarṇy'kathayat", "karṇākarṇy akathayat"]],
    "v39": [["durbhikṣamarakānāvṛṣtyādikaṃ", "durbhikṣamarakānāvṛṣṭyādikaṃ"]],
+   "v43": [["aparādhānveṣaneneti", "aparādhānveṣaṇeneti"]],
    "v51": [["pragaṭī", "prakaṭī"]],
    "v56": [["tvadsthaṃ", "tvatsthaṃ"]]
   },
   "4-14": {
    "v12": [["bhagavatāeva", "bhagavataiva"]]
+  },
+  "4-15": {
+   "v6": [["evāsin", "evāsīn"]]
   },
   "4-24": {
    "v7": [["tasyāpy'nu", "tasyāpy anu"]]
@@ -1057,11 +1447,20 @@
   "5-1": {
    "v10": [["asyāudarodbhavān", "asyā udarodbhavān"]]
   },
+  "5-7": {
+   "v70": [["saṃhrīyate", "saṃhriyate"]]
+  },
+  "5-15": {
+   "v11": [["kuvalāyāpīḍo", "kuvalayāpīḍo"]]
+  },
   "5-18": {
    "v19": [["eṣaeṣa", "eṣa eṣa"]]
   },
   "5-20": {
    "v31": [["simhau", "siṃhau"]]
+  },
+  "5-29": {
+   "v15": [["tridiśālayam", "tridaśālayam"]]
   }
  },
  "texts/markandeya-purana": {
@@ -2301,7 +2700,11 @@
  },
  "texts/narada-pancharatra": {
   "1-1": {
+   "v15": [["kāraṇaṇ", "kāraṇañ"]],
    "v53": [["baddha-citaṃ", "baddha-cittaṃ"], ["niranratam", "nirantaram"]],
+   "v57": [["vāsiṣṭaṃ", "vāsiṣṭhaṃ"]],
+   "v67": [["varṣānāṃ", "varṣāṇāṃ"]],
+   "v71": [["guruṇāṃ", "gurūṇāṃ"]],
    "v74": [["laksmīś", "lakṣmīś"]]
   },
   "1-2": {
@@ -2311,26 +2714,42 @@
   "1-3": {
    "v8": [["paṇgkaja", "paṅkaja"]],
    "v10": [["vṛdhho", "vṛddho"]],
+   "v27": [["ca ca kaścana", "ca kaścana"]],
+   "v39": [["mṛtuñjayaḥ", "mṛtyuñjayaḥ"]],
    "v40": [["svayṃ", "svayaṃ"]],
+   "v50": [["arhatuṃ", "āhartuṃ"]],
    "v63": [["śārdulaṃ", "śārdūlaṃ"], ["pādāravaindam", "pādāravindam"]],
+   "v77": [["kausthubhena", "kaustubhena"]],
    "v83": [["darśnaṃ", "darśanaṃ"]]
   },
   "1-4": {
+   "v31": [["triṃṣat-sahasra-varṣaṃ", "triṃśat-sahasra-varṣaṃ"]],
+   "v34": [["cāśya", "cāsya"]],
    "v57": [["darpaṇāir", "darpaṇair"]],
    "v64": [["siṃḥāsanaṃ", "siṃhāsanaṃ"]]
   },
   "1-5": {
    "v2": [["bramovāca", "brahmovāca"]],
+   "v13": [["radheśvaraḥ", "rādheśvaraḥ"]],
    "v19": [["narottmaḥ", "narottamaḥ"]]
   },
   "1-6": {
    "v2": [["vyāso uvāca", "vyāsa uvāca"]],
+   "v16": [["śākhoṭikais", "śākhoṭakais"]],
+   "v46": [["kanyā-vikriyibhis", "kanyā-vikrayibhis"]],
    "v55": [["guruh", "guruḥ"]],
    "v57": [["pratiśhṭhāyāṃ", "pratiṣṭhāyāṃ"]],
    "v61": [["mithyāiva", "mithyaiva"]]
   },
   "1-7": {
    "v6": [["mārkaṇḍeyo uvāca", "mārkaṇḍeya uvāca"]],
+   "v12": [["durlaghyaṃ", "durlaṅghyaṃ"], ["vilaghyaṃ", "vilaṅghyaṃ"]],
+   "v19": [["śophalī", "śephālī"], ["nāga-punnāga-kuṭajapāṭalājñiṇṭjñijjñikā", "nāga-punnāga-kuṭajapāṭalājhiṇṭījhijjhikā"]],
+   "v21": [["palāsair", "palāśair"]],
+   "v29": [["puṃs-kokola-kulānāṃ", "puṃs-kokila-kulānāṃ"]],
+   "v39": [["śuddha-sphaṭika-saṃkāsāṃ", "śuddha-sphaṭika-saṃkāśāṃ"]],
+   "v50": [["pārijāṭa-prasūtānāṃ", "pārijāta-prasūtānāṃ"]],
+   "v57": [["durlaghyābhirā-mitrāṇāṃ", "durlaṅghyābhir amitrāṇāṃ"]],
    "v74": [["dvāṛam", "dvāram"], ["kṛtima", "kṛtrima"]],
    "v75": [["kṛtimaṃ", "kṛtrimaṃ"], ["ḥa", "ha"]],
    "v76": [["dvāṛaṃ", "dvāraṃ"]]
@@ -2339,28 +2758,50 @@
    "v19": [["gaṅādhara", "gaṅgādhara"]]
   },
   "1-9": {
-   "v13": [["jñānaṃm", "jñānam"]]
+   "v2": [["upāsānāṃ", "upāsanāṃ"]],
+   "v13": [["jñānaṃm", "jñānam"]],
+   "v25": [["tat-praśūṃ", "tat-prasūṃ"]],
+   "v33": [["kapla-taru-varaṃ", "kalpa-taru-varaṃ"]]
   },
   "1-10": {
    "v13": [["rogaāṇām", "rogāṇām"]],
+   "v38": [["kandarer", "kandare"]],
+   "v39": [["puṣpodyane", "puṣpodyāne"], ["taru-dyāne", "tarūdyāne"]],
+   "v45": [["suraṅhre", "surandhre"]],
+   "v46": [["madhūre", "madhure"]],
    "v55": [["sankādibhiḥ", "sanakādibhiḥ"]],
+   "v64": [["ṛśayaśṛṅgaṃ", "ṛṣyaśṛṅgaṃ"], ["parāśāram", "parāśaram"]],
+   "v77": [["bhrūṇā-ghnaś", "bhrūṇa-ghnaś"]],
    "v79": [["saṃkīrtna", "saṃkīrtana"]]
   },
   "1-11": {
    "v3": [["mūrcchnāyuktaṃ", "mūrcchanāyuktaṃ"]],
+   "v10": [["cāru-kuṇḍāla-yugmakam", "cāru-kuṇḍala-yugmakam"]],
+   "v14": [["īsvarecchā-vinirmitam", "īśvarecchā-vinirmitam"], ["maṇi-nirmāṇā-mañjoraṃ", "maṇi-nirmāṇa-mañjīraṃ"]],
+   "v16": [["maṇi-mānikya-hīrāḍhyaṃ", "maṇi-māṇikya-hīrāḍhyaṃ"]],
    "v22": [["cābhyaṃ nityaṃ hisra", "cābhayaṃ nityaṃ hiṃsra"]],
    "v23": [["vighn-rājaś", "vighna-rājaś"]]
   },
   "1-12": {
+   "v6": [["nanṛtyuś", "nanṛtuś"]],
+   "v12": [["sarvāśi-cakra-puttalikā", "sarvāś citra-puttalikā"]],
    "v51": [["munayaḥ ūcuḥ", "munaya ūcuḥ"]]
   },
   "1-13": {
    "v20": [["dāna-malaṃ", "dānam alaṃ"]]
   },
   "1-14": {
+   "v7": [["naṣṭhāste", "naṣṭāste"]],
    "v33": [["bhvatv", "bhavatv"]],
    "v37": [["bhvatv", "bhavatv"]],
-   "v67": [["yoṣitah", "yoṣitaḥ"]]
+   "v39": [["uṣaram", "ūṣaram"]],
+   "v65": [["saspitaḥ", "sasmitaḥ"]],
+   "v67": [["yoṣitah", "yoṣitaḥ"]],
+   "v96": [["cāṣṭa-gunaḥ", "cāṣṭa-guṇaḥ"]],
+   "v104": [["rohinī", "rohiṇī"]],
+   "v110": [["prṛthak", "pṛthak"]],
+   "v111": [["abhogecchadhame", "abhogecchādhame"]],
+   "v117": [["pati-vratāṇāṃ", "pati-vratānāṃ"]]
   },
   "1-15": {
    "v7": [["sankādayaḥ", "sanakādayaḥ"]]
@@ -2368,19 +2809,28 @@
  },
  "texts/manusmriti": {
   "1": {
+   "v42": [["yādṛṣaṃ", "yādṛśaṃ"]],
+   "v59": [["aśesataḥ", "aśeṣataḥ"]],
    "v69": [["varsāṇāṃ", "varṣāṇāṃ"]]
   },
   "2": {
-   "v45": [["pailavāudumbarau", "pailavaudumbarau"]]
+   "v24": [["etāṇ", "etān"]],
+   "v45": [["pailavāudumbarau", "pailavaudumbarau"]],
+   "v63": [["dakṣine", "dakṣiṇe"]],
+   "v240": [["śīlpāni", "śilpāni"]]
   },
   "3": {
+   "v9": [["bhīṣananāmikām", "bhīṣaṇanāmikām"]],
    "v71": [["mahāayajñān", "mahāyajñān"]],
    "v161": [["ganḍamālī", "gaṇḍamālī"]],
-   "v169": [["pravaksyāmy", "pravakṣyāmy"]]
+   "v169": [["pravaksyāmy", "pravakṣyāmy"]],
+   "v206": [["dakṣināpravaṇaṃ", "dakṣiṇāpravaṇaṃ"]],
+   "v264": [["praksālya", "prakṣālya"]]
   },
   "4": {
    "v13": [["vratāṇīmāni", "vratānīmāni"]],
    "v25": [["paurṇāmāsena", "paurṇamāsena"]],
+   "v30": [["pāṣāṇḍino", "pāṣaṇḍino"]],
    "v58": [["dakṣinaṃ", "dakṣiṇaṃ"]],
    "v61": [["nopasṣṛṭe", "nopasṛṣṭe"]],
    "v189": [["tilāh", "tilāḥ"]],
@@ -2389,6 +2839,8 @@
   "5": {
    "v18": [["caikatodatah", "caikatodataḥ"]],
    "v20": [["cāndrāyāṇaṃ", "cāndrāyaṇaṃ"]],
+   "v21": [["viṣeśataḥ", "viśeṣataḥ"]],
+   "v63": [["upaspṛsyaiva", "upaspṛśyaiva"]],
    "v123": [["ṣṭhīvanaih", "ṣṭhīvanaiḥ"]],
    "v157": [["ksapayed", "kṣapayed"]],
    "v158": [["ksāntā", "kṣāntā"]],
@@ -2397,12 +2849,18 @@
   "6": {
    "v13": [["sthalajāudakaśākāni", "sthalajaudakaśākāni"]],
    "v14": [["śleśmātaka", "śleṣmātaka"]],
-   "v29": [["cāupaniṣadīr", "caupaniṣadīr"]]
+   "v16": [["mūlāṇi", "mūlāni"]],
+   "v29": [["cāupaniṣadīr", "caupaniṣadīr"]],
+   "v54": [["etāṇi", "etāni"]],
+   "v57": [["viṣadī", "viṣādī"]],
+   "v60": [["rāgadveśakṣayeṇa", "rāgadveṣakṣayeṇa"]]
   },
   "7": {
+   "v72": [["triṇy", "trīṇy"]],
+   "v77": [["rūpaguṇānvītām", "rūpaguṇānvitām"]],
    "v134": [["acirenaiva", "acireṇaiva"]],
    "v135": [["ivāurasam", "ivaurasam"]],
-   "v139": [["āṭmānaṃ", "ātmānaṃ"]],
+   "v139": [["āṭmānaṃ", "ātmānaṃ"], ["pīdayet", "pīḍayet"]],
    "v212": [["ksemyāṃ", "kṣemyāṃ"]]
   },
   "8": {
@@ -2410,10 +2868,12 @@
    "v246": [["sīṃāvṛkṣāṃś", "sīmāvṛkṣāṃś"]],
    "v253": [["sṃśaya", "saṃśaya"]],
    "v256": [["śāpithāḥ", "śāpitāḥ"]],
+   "v287": [["vraṇaśonitayos", "vraṇaśoṇitayos"]],
    "v360": [["saṃbhāṣanaṃ", "saṃbhāṣaṇaṃ"]]
   },
   "9": {
    "v59": [["prajepsitāādhigantavyā", "prajepsitādhigantavyā"]],
+   "v108": [["pūtrān", "putrān"], ["bhrātṝṇ", "bhrātṝn"]],
    "v145": [["yathāurasaḥ", "yathaurasaḥ"]],
    "v150": [["viprasyāuddhārikaṃ", "viprasyauddhārikaṃ"]],
    "v163": [["evāurasaḥ", "evaurasaḥ"]],
@@ -2421,10 +2881,12 @@
    "v288": [["pāpakāriṇah", "pāpakāriṇaḥ"]]
   },
   "10": {
+   "v27": [["pravārāsu", "pravarāsu"]],
    "v83": [["ksatriyo", "kṣatriyo"]]
   },
   "11": {
    "v16": [["tathāaiva", "tathaiva"]],
+   "v173": [["amānuṣīṣū", "amānuṣīṣu"]],
    "v204": [["tvamkāraṃ", "tvaṃkāraṃ"]],
    "v216": [["cāṇdrāyaṇaṃ", "cāndrāyaṇaṃ"]]
   },
@@ -2439,6 +2901,9 @@
    "v240": [["iṣtaṃ", "iṣṭaṃ"]],
    "v278": [["sarvāuṣadhaiḥ", "sarvauṣadhaiḥ"]]
   },
+  "2": {
+   "v237": [["pitṛputrasvasṛbhātṛdaṃpatyācāryaśiṣyakāḥ", "pitṛputrasvasṛbhrātṛdaṃpatyācāryaśiṣyakāḥ"]]
+  },
   "3": {
    "v15": [["ācāryapitṛupādhyāyān", "ācāryapitrupādhyāyān"]],
    "v17": [["vaitānāupāsanāḥ", "vaitānaupāsanāḥ"]],
@@ -2450,54 +2915,111 @@
   }
  },
  "texts/parashara-smriti": {
+  "1": {
+   "v6": [["phalavṛṣkair", "phalavṛkṣair"]],
+   "v49": [["cātitihir", "cātithir"]]
+  },
+  "3": {
+   "v17": [["naiṣikī", "naiśikī"]]
+  },
   "6": {
+   "v1": [["parāśarena", "parāśareṇa"]],
    "v22": [["divjasaṃbhāṣaṇaṃ", "dvijasaṃbhāṣaṇaṃ"]]
   },
   "9": {
-   "v19": [["prāyaścitttaṃ", "prāyaścittaṃ"]]
+   "v19": [["prāyaścitttaṃ", "prāyaścittaṃ"]],
+   "v30": [["dahānāt", "dahanāt"]],
+   "v39": [["kūpakhāṭe", "kūpakhāte"]],
+   "v41": [["svakāryagṛhakhateṣu", "svakāryagṛhakhāteṣu"]]
+  },
+  "10": {
+   "v12": [["gurupātnīṃ", "gurupatnīṃ"]]
+  },
+  "12": {
+   "v32": [["caaivānadhīyānāḥ", "caivānadhīyānāḥ"]]
   }
  },
  "texts/narada-smriti": {
-  "p20": {
-   "v38": [["sprṣṭvānumoditaḥ", "spṛṣṭvānumoditaḥ"]]
+  "v1": {
+   "v31": [["chiṣuḥ", "chiśuḥ"]],
+   "v62": [["tatsāmāḥ", "tatsamāḥ"]]
   },
   "v6": {
    "v12": [["cīṛṇāḥ", "cīrṇāḥ"]]
   },
+  "v7": {
+   "v7": [["bhūñjīta", "bhuñjīta"]]
+  },
+  "v11": {
+   "v15": [["dvididho", "dvividho"]],
+   "v30": [["smṛṭas", "smṛtas"]]
+  },
   "v12": {
+   "v68": [["bruyāt", "brūyāt"]],
+   "v70": [["dvyāṅgulasyāvakartanam", "dvyaṅgulasyāvakartanam"]],
    "v91": [["cāvaskaroñjhanam", "cāvaskarojjhanam"]]
+  },
+  "v13": {
+   "v24": [["bhrātām", "bhrātṝṇām"]],
+   "v28": [["nirmaṇuṣye", "nirmanuṣye"]],
+   "v39": [["kūryur", "kuryur"], ["nāvibhaktā", "nāvibhaktāḥ"]]
+  },
+  "v15-16": {
+   "v26": [["kṛṭāṅko", "kṛtāṅko"]]
+  },
+  "p20": {
+   "v12": [["nātre", "nātra"]],
+   "v38": [["sprṣṭvānumoditaḥ", "spṛṣṭvānumoditaḥ"]]
   }
  },
  "texts/vishnu-smriti": {
   "1": {
+   "v7": [["prāgvaṃṣakāyo", "prāgvaṃśakāyo"]],
    "v16": [["sānṅān", "sāṅgān"]]
   },
   "3": {
    "v16": [["ākaraśulkataranāgavaneśv", "ākaraśulkataranāgavaneṣv"]],
-   "v57": [["dvitīym", "dvitīyam"]]
+   "v57": [["dvitīym", "dvitīyam"]],
+   "v90": [["bhruṃkuṭīm", "bhrukuṭīm"]]
   },
   "5": {
    "v36": [["hīnavarṇākṛośane", "hīnavarṇākrośane"]]
   },
   "6": {
-   "v25": [["likhtārthe", "likhitārthe"]]
+   "v25": [["likhtārthe", "likhitārthe"]],
+   "v27": [["prevrajite", "pravrajite"]]
   },
   "7": {
    "v13": [["yatraṛṇī", "yatra ṛṇī"]]
+  },
+  "8": {
+   "v2": [["rājaśrotriyapravrajitakitavataskaraparādhīnastrībālasāhasikātivṛddhamattonmatābhiśastapatitakṣuttṛṣṇārtavyasanirāgāndhāḥ", "rājaśrotriyapravrajitakitavataskaraparādhīnastrībālasāhasikātivṛddhamattonmattābhiśastapatitakṣuttṛṣṇārtavyasanirāgāndhāḥ"]]
+  },
+  "13": {
+   "v2": [["sārvāṇi", "sarvāṇi"], ["viṣāny", "viṣāṇy"]]
+  },
+  "15": {
+   "v4": [["putrīkāputras", "putrikāputras"]]
   },
   "19": {
    "v6": [["saṃṣkṛtyāpradakṣiṇena", "saṃskṛtyāpradakṣiṇena"]]
   },
   "20": {
+   "v19": [["paurūṣeyāṇām", "pauruṣeyāṇām"]],
    "v25": [["vinaṣtānīha", "vinaṣṭānīha"]],
    "v33": [["sapiṇdīkaraṇāt", "sapiṇḍīkaraṇāt"]],
    "v44": [["saṃṣpṛṣṭaḥ", "saṃspṛṣṭaḥ"]],
+   "v45": [["nauśadhāni", "nauṣadhāni"]],
    "v49": [["tahtā", "tathā"]]
   },
   "21": {
    "v18": [["karṣūtrayasaṃnikrṣe", "karṣūtrayasaṃnikarṣe"]]
   },
+  "22": {
+   "v22": [["kṣatriviṭśūdreṣu", "kṣatraviṭśūdreṣu"]]
+  },
   "23": {
+   "v48": [["brāhamaṇāntaritaṃ", "brāhmaṇāntaritaṃ"]],
    "v58": [["yjñaṃ", "yajñaṃ"]]
   },
   "26": {
@@ -2509,8 +3031,23 @@
   "30": {
    "v5": [["naṛtvantaragrahasūtake", "na ṛtvantaragrahasūtake"]]
   },
+  "31": {
+   "v8": [["gārhaptyo", "gārhapatyo"], ["dakṣināgnir", "dakṣiṇāgnir"]]
+  },
+  "32": {
+   "v6": [["gotrotsādanāñjanakeśasaṃyamanapādaprakṣālanādīni", "gātrotsādanāñjanakeśasaṃyamanapādaprakṣālanādīni"]]
+  },
+  "33": {
+   "v6": [["jyayet", "tyajet"]]
+  },
   "35": {
    "v4": [["bhojanāśana", "bhojanāsana"]]
+  },
+  "43": {
+   "v42": [["bānaughair", "bāṇaughair"]]
+  },
+  "44": {
+   "v24": [["cīvivāk", "cīrivāk"]]
   },
   "45": {
    "v6": [["gurutarlpago", "gurutalpago"]]
@@ -2521,10 +3058,17 @@
   "50": {
    "v47": [["anashthnāṃ", "anasthnāṃ"]]
   },
+  "54": {
+   "v2": [["brāhamaṇas", "brāhmaṇas"]]
+  },
+  "59": {
+   "v28": [["kuḍumbibhyas", "kuṭumbibhyas"]]
+  },
   "60": {
    "v15": [["nodyānodkasamīpayoḥ", "nodyānodakasamīpayoḥ"]]
   },
   "63": {
+   "v25": [["prakakṣiṇīkuryāt", "pradakṣiṇīkuryāt"]],
    "v27": [["vanasptīn", "vanaspatīn"]]
   },
   "64": {
@@ -2534,20 +3078,31 @@
   "65": {
    "v7": [["vrṣabhasya", "vṛṣabhasya"]]
   },
+  "67": {
+   "v7": [["nitantī", "nitatnī"]],
+   "v36": [["vipresu", "vipreṣu"]]
+  },
   "71": {
    "v78": [["kṛīḍet", "krīḍet"]]
   },
   "73": {
+   "v17": [["dakṣināgreṣu", "dakṣiṇāgreṣu"]],
    "v25": [["kṣeṣthety", "kṣeṣṭhety"]]
   },
   "78": {
    "v48": [["sāubhāgyaṃ", "saubhāgyaṃ"]]
+  },
+  "84": {
+   "v4": [["jijñeya", "vijñeya"]]
   },
   "86": {
    "v19": [["tasyopatisṭhati", "tasyopatiṣṭhati"]]
   },
   "94": {
    "v3": [["tayānugmyamāno", "tayānugamyamāno"]]
+  },
+  "95": {
+   "v16": [["duṣcaraṃ", "duścaraṃ"]]
   },
   "96": {
    "v55": [["ṣaṣtyadhikair", "ṣaṣṭyadhikair"]],
@@ -2562,13 +3117,19 @@
    "v29": [["mārktika", "mārttika"]]
   },
   "2": {
+   "v15": [["niṣṭhīvitahasitaviṣkambhitāvasphotanāni", "niṣṭhīvitahasitaviṣkambhitāvasphoṭanāni"]],
    "v20": [["nityaṃbrāhmaṇaḥ", "nityaṃ brāhmaṇaḥ"]]
+  },
+  "3": {
+   "v3": [["itereṣām", "itareṣām"]],
+   "v23": [["varjeyed", "varjayed"]]
   },
   "5": {
    "v38": [["sadṛkśreyasoḥsamānāni", "sadṛkśreyasoḥ samānāni"]]
   },
   "6": {
-   "v1": [["pādopasamgrahaṇaṃ", "pādopasaṃgrahaṇaṃ"]]
+   "v1": [["pādopasamgrahaṇaṃ", "pādopasaṃgrahaṇaṃ"]],
+   "v15": [["daśavarśavṛddhaḥ", "daśavarṣavṛddhaḥ"]]
   },
   "8": {
    "v18": [["pākayajñasamsthāḥ", "pākayajñasaṃsthāḥ"]],
@@ -2581,7 +3142,9 @@
    "v4": [["brahmaṇaḥsaṃpradānam", "brahmaṇaḥ saṃpradānam"]]
   },
   "12": {
-   "v42": [["naṣṭāh", "naṣṭāḥ"]]
+   "v38": [["śrotriyapravrajitarājapurṣaiḥ", "śrotriyapravrajitarājapuruṣaiḥ"]],
+   "v42": [["naṣṭāh", "naṣṭāḥ"]],
+   "v43": [["iyātkarmācakṣānaḥ", "iyātkarmācakṣāṇaḥ"], ["prakīrṇakeṣo", "prakīrṇakeśo"]]
   },
   "13": {
    "v29": [["dhenvanaḍutstrīprajananasaṃyuṃkte caśīghram", "dhenvanaḍutstrīprajananasaṃyukte ca śīghram"]]
@@ -2592,6 +3155,9 @@
   "18": {
    "v18": [["yavīyānkanyāgnyupayameṣu", "yavīyān kanyāgnyupayameṣu"]],
    "v28": [["cābhuktvāanicayāya", "cābhuktvānicayāya"]]
+  },
+  "19": {
+   "v12": [["rājatarauhine", "rājatarauhiṇe"]]
   },
   "20": {
    "v10": [["śuddheśātakumbhamayaṃ", "śuddhe śātakumbhamayaṃ"], ["dhradāt", "hradāt"], ["sravantībhyovā", "sravantībhyo vā"]],
@@ -2606,23 +3172,31 @@
   },
   "27": {
    "v12": [["bhuktvāekāpacayenāparapakṣam", "bhuktvaikāpacayenāparapakṣam"]]
+  },
+  "28": {
+   "v24": [["apratiṣṭhitāṇāṃ", "apratiṣṭhitānāṃ"], ["duhitṛṛṇām", "duhitṝṇām"]]
   }
  },
  "texts/baudhayana-dharmasutra": {
   "1-1": {
    "v1-5": [["kumbhīdhānyāalolupā", "kumbhīdhānyā alolupā"]],
+   "v1-11": [["tamasmūḍhā", "tamomūḍhā"]],
    "v2-4": [["ubhayatasdadbhirvyavahāra", "ubhayatodadbhir vyavahāra"]]
   },
   "1-2": {
    "v3-33": [["guruptnīnāṃ", "gurupatnīnāṃ"]],
    "v3-34": [["cādoṣamsahāsanam", "cādoṣaṃ sahāsanam"]],
+   "v3-35": [["snāpanocchiṣṭabojanānīti", "snāpanocchiṣṭabhojanānīti"]],
    "v3-45": [["ṛtvijśvaśurapitṛvyamātulānāṃ", "ṛtvikśvaśurapitṛvyamātulānāṃ"], ["yavīyasāṃpratyutthāyābhibhāṣaṇam", "yavīyasāṃ pratyutthāyābhibhāṣaṇam"]],
    "v4-4": [["nāharātaīti", "nāharātā iti"]],
-   "v4-5": [["āyuṣaeva", "āyuṣa eva"]]
+   "v4-5": [["āyuṣaeva", "āyuṣa eva"]],
+   "v4-6": [["dīrgasattraṃ", "dīrghasattraṃ"], ["vayeṣa", "vā eṣa"]]
   },
   "1-5": {
    "v8-48": [["mūtrapurīṣāsṛjśukrakuṇapaspṛṣṭānāṃ", "mūtrapurīṣāsṛkśukrakuṇapaspṛṣṭānāṃ"], ["anyatamenatriḥsaptakṛtvaḥ", "anyatamena triḥsaptakṛtvaḥ"]],
-   "v11-24": [["udkam", "udakam"]]
+   "v8-52": [["bhūtāṇāṃ", "bhūtānāṃ"]],
+   "v11-24": [["udkam", "udakam"]],
+   "v11-35": [["asyaivratāni", "asyai vratāni"]]
   },
   "1-6": {
    "v14-17": [["ucchiṣṭasamanvārabdheudake", "ucchiṣṭasamanvārabdhe udake"]]
@@ -2634,6 +3208,10 @@
   "1-8": {
    "v16-15": [["saṃjñāḥkrameṇa", "saṃjñāḥ krameṇa"]]
   },
+  "1-11": {
+   "v20-3": [["prājāptyaḥ", "prājāpatyaḥ"]],
+   "v21-13": [["yadavācīṇaṃ", "yadavācīnaṃ"]]
+  },
   "2-1": {
    "v1-3": [["araṇyaniketanaḥśmaśāne", "araṇyaniketanaḥ śmaśāne"]],
    "v1-38": [["maātmano", "ma ātmano"]],
@@ -2642,6 +3220,9 @@
   "2-2": {
    "v3-27": [["tasyāṃpunarbhvāṃ", "tasyāṃ punarbhvāṃ"]],
    "v4-23": [["vasantejyotiṣtoma", "vasante jyotiṣṭoma"]]
+  },
+  "2-3": {
+   "v6-33": [["tatparipurṇa", "tatparipūrṇa"]]
   },
   "2-6": {
    "v11-32": [["nasutekarāsaḥ", "na sutekarāsaḥ"], ["tanvateaprajajñaye", "tanvate aprajajñaye"]]
@@ -2847,19 +3428,34 @@
   }
  },
  "texts/ashtavakra-gita": {
+  "1": {
+   "v9": [["vītasokaḥ", "vītaśokaḥ"]]
+  },
+  "4": {
+   "v1": [["mūḍaiḥ", "mūḍhaiḥ"]]
+  },
   "7": {
    "v4": [["niranjane", "nirañjane"]]
   },
+  "8": {
+   "v1": [["ṣocati", "śocati"]]
+  },
   "17": {
+   "v5": [["mahāśāyaḥ", "mahāśayaḥ"]],
    "v12": [["vadanvrajan", "vadan vrajan"]]
   },
   "19": {
-   "v4": [["kvāsubhaṃ", "kvāśubhaṃ"]]
+   "v4": [["kvāsubhaṃ", "kvāśubhaṃ"]],
+   "v6": [["bahyaṃ", "bāhyaṃ"]]
   }
  },
  "texts/gheranda-samhita": {
   "1": {
-   "v1": [["paripṛcchhati", "paripṛcchati"]]
+   "v1": [["paripṛcchhati", "paripṛcchati"]],
+   "v23": [["vimarjayet", "visarjayet"], ["kārābhyāṃ", "karābhyāṃ"]]
+  },
+  "3": {
+   "v92": [["cālinaṃ", "cānilaṃ"]]
   },
   "4": {
    "v16": [["sarvāṅgān īva", "sarvāṅgānīva"]]
@@ -2870,11 +3466,30 @@
  },
  "texts/surya-siddhanta": {
   "1": {
-   "v49": [["pṛthakṣthās", "pṛthaksthās"]]
+   "v36": [["sāvahāhāni", "sāvanāhāni"]],
+   "v49": [["pṛthakṣthās", "pṛthaksthās"]],
+   "v61": [["svadeśajā", "svadeśajāḥ"]],
+   "v70": [["madhyavikeṣepaliptikāḥ", "madhyavikṣepaliptikāḥ"]]
   },
   "2": {
+   "v35": [["gajābdayaḥ", "gajābdhayaḥ"]],
+   "v50": [["taccheśaṃ", "taccheṣaṃ"]],
    "v52": [["savyetarākṛṣtatanur", "savyetarākṛṣṭatanur"]],
+   "v60": [["kramotkrammajye", "kramotkramajye"]],
    "v62": [["pṛthakṣthite", "pṛthaksthite"]]
+  },
+  "3": {
+   "v6": [["unaṇḍale", "unmaṇḍale"]],
+   "v17": [["dikṣāmye", "diksāmye"]],
+   "v20": [["dikṣāmye", "diksāmye"]],
+   "v51": [["adhikke", "adhike"]]
+  },
+  "4": {
+   "v13": [["ṣaṣṭhyā", "ṣaṣṭyā"]],
+   "v21": [["ccheṣaṃ", "cheṣaṃ"]]
+  },
+  "5": {
+   "v12": [["senduvikṣepadikṣāmye", "senduvikṣepadiksāmye"]]
   },
   "7": {
    "v19": [["aṇuh", "aṇuḥ"]],
@@ -2882,20 +3497,33 @@
    "v23": [["udakṣtho", "udakstho"]]
   },
   "9": {
+   "v1": [["aplatejasām", "alpatejasām"], ["divākarakarākrāntamūrtinām", "divākarakarākrāntamūrtīnām"]],
    "v3": [["pascād", "paścād"]],
    "v8": [["astmayodayau", "astamayodayau"]],
    "v18": [["udakṣthatvān", "udaksthatvān"]]
   },
   "10": {
-   "v13": [["tanmadkhyasūtrasaṃyogād", "tanmadhyasūtrasaṃyogād"]]
+   "v13": [["tanmadkhyasūtrasaṃyogād", "tanmadhyasūtrasaṃyogād"]],
+   "v14": [["tiryakṣūtrānte", "tiryaksūtrānte"]]
+  },
+  "11": {
+   "v20": [["śasāṅkārkayuter", "śaśāṅkārkayuter"]]
   },
   "12": {
+   "v17": [["sāmānyustrāmūrtir", "sāmāny usrā mūrtir"]],
+   "v18": [["bhagavāṇ", "bhagavān"]],
    "v31": [["adhoadhaḥsthāḥ siddhhavidyādharā", "adho'dhaḥsthāḥ siddhavidyādharā"]],
+   "v32": [["bibhrānaḥ", "bibhrāṇaḥ"]],
    "v37": [["dvīpiṣu", "dvīpeṣu"]],
+   "v44": [["nākṣatrocchrayas", "nākṣocchrayas"]],
+   "v56": [["śarvadī", "śarvarī"]],
    "v79": [["adhoadhaḥ", "adho'dhaḥ"]]
   }
  },
  "texts/arthashastra": {
+  "1-1": {
+   "v11": [["duṣyaśatrusamyuktāḥ", "dūṣyaśatrusamyuktāḥ"]]
+  },
   "1-4": {
    "v12": [["kiṃaṅga", "kim aṅga"]]
   },
@@ -2905,9 +3533,12 @@
   "1-9": {
    "v5": [["drṣṭaṃ", "dṛṣṭaṃ"]]
   },
+  "1-11": {
+   "v1": [["sattritīṣkṇarasada", "sattritīkṣṇarasada"]]
+  },
   "1-12": {
    "v3": [["nihsnehāḥ", "niḥsnehāḥ"]],
-   "v10": [["bhikṣkyaḥ", "bhikṣukyaḥ"]],
+   "v10": [["bhikṣkyaḥ", "bhikṣukyaḥ"], ["aprayeyuḥ", "arpayeyuḥ"]],
    "v13": [["dvāhsthaparamparā", "dvāḥsthaparamparā"]]
   },
   "1-14": {
@@ -2917,9 +3548,16 @@
   "1-15": {
    "v3": [["anihśrāvī", "aniḥśrāvī"]]
   },
+  "1-21": {
+   "v7": [["āstaraṇapravaraṇānāṃ", "āstaraṇaprāvaraṇānāṃ"]]
+  },
   "2-1": {
    "v4": [["catuhśatagrāmyā", "catuḥśatagrāmyā"]],
-   "v15": [["caitebbhyaḥ", "caitebhyaḥ"]]
+   "v15": [["caitebbhyaḥ", "caitebhyaḥ"]],
+   "v28": [["bhrātṛṛn", "bhrātṝn"]]
+  },
+  "2-2": {
+   "v3": [["mārgayukahastihastinīkalabhaṃ", "mārgāyukahastihastinīkalabhaṃ"]]
   },
   "2-4": {
    "v8": [["bhāgm", "bhāgaṃ"]]
@@ -2931,10 +3569,17 @@
    "v7": [["kharoṣtram", "kharoṣṭram"]],
    "v10": [["klptam", "kḷptam"]]
   },
+  "2-7": {
+   "v1": [["prānmukham udanmukhaṃ", "prāṅmukham udaṅmukhaṃ"]]
+  },
+  "2-10": {
+   "v42": [["nṛpter", "nṛpater"]]
+  },
   "2-11": {
    "v35": [["śśukticūrṇakaḥ", "śukticūrṇakaḥ"]]
   },
   "2-12": {
+   "v3": [["ṣaṅkamalagrāhiṇaś", "paṅkamalagrāhiṇaś"]],
    "v22": [["āakaraṃ", "ākaraṃ"]]
   },
   "2-14": {
@@ -2946,14 +3591,19 @@
   "2-20": {
    "v4": [["aṣtau", "aṣṭau"]]
   },
+  "2-21": {
+   "v1": [["prānmukham udanmukhaṃ", "prāṅmukham udaṅmukhaṃ"]],
+   "v10": [["paṇyapramāṇa", "paṇyapramāṇaṃ"]]
+  },
   "2-22": {
    "v8": [["sthāpaytet", "sthāpayet"]]
   },
   "2-24": {
    "v24": [["dauhrdaṃ", "dauhṛdaṃ"]],
-   "v27": [["bījeṣu ca dhaneṣu ca", "bījeṣu ca dhaneṣu ca\""]]
+   "v27": [["bījeṣu ca dhaneṣu ca", "bījeṣu ca dhaneṣu ca\""], ["sarvajījānāṃ", "sarvabījānāṃ"]]
   },
   "2-25": {
+   "v3": [["tīṣkṇānām", "tīkṣṇānām"], ["ñjirdiṣṭānām", "nirdiṣṭānām"]],
    "v15": [["vaṇijaśs", "vaṇijas"]]
   },
   "2-26": {
@@ -2964,20 +3614,38 @@
    "v19": [["labheeta", "labheta"]]
   },
   "2-28": {
+   "v17": [["kaivartakāṣṭatṛṇabhārapuṣpaphalavāṭaṣaṇḍagopālakānām", "kaivartakāṣṭhatṛṇabhārapuṣpaphalavāṭaṣaṇḍagopālakānām"]],
+   "v21": [["labhuyānam", "laghuyānam"], ["panyabhāraḥ", "paṇyabhāraḥ"]],
+   "v25": [["atirthe", "atīrthe"]],
    "v26": [["nāvadhhyakṣo", "nāvadhyakṣo"]]
   },
+  "2-29": {
+   "v8": [["pṛṣṭaskandhavāhinaś", "pṛṣṭhaskandhavāhinaś"], ["paṣṭahuhī", "paṣṭhauhī"]],
+   "v43": [["mukhalavanam", "mukhalavaṇam"]]
+  },
+  "2-30": {
+   "v8": [["prajatāyās", "prajātāyās"]],
+   "v30": [["tīṣkṇabhadramandavaśena", "tīkṣṇabhadramandavaśena"]]
+  },
   "2-31": {
+   "v10": [["vyāthito", "vyādhito"]],
    "v18": [["bhadrma", "bhadraṃ"]]
   },
   "2-32": {
+   "v6": [["mārgayukaś", "mārgāyukaś"]],
    "v16": [["pādapāśikakuṭīrrakṣakaupaśayaikādir", "pādapāśikakuṭīrakṣakaupaśayaikādir"]]
   },
   "2-35": {
-   "v1": [["janāpdaṃ", "janapadaṃ"]]
+   "v1": [["janāpdaṃ", "janapadaṃ"]],
+   "v4": [["cāturvārṇyam", "cāturvarṇyam"], ["hiraṇyalviṣṭiśulkadaṇḍaṃ", "hiraṇyaviṣṭiśulkadaṇḍaṃ"]],
+   "v12": [["sāraphalgupuṇyānāṃ", "sāraphalgupaṇyānāṃ"]]
   },
   "2-36": {
    "v18": [["kumbhadroṇinihśreṇīparaśu", "kumbhadroṇīniḥśreṇīparaśu"]],
    "v35": [["sapādapaṇaṃakṣaṇatāḍanaṃ", "sapādapaṇam akṣaṇatāḍanaṃ"]]
+  },
+  "3-1": {
+   "v12": [["niṣṛṣṭavyavahārebhyaḥ", "nisṛṣṭavyavahārebhyaḥ"]]
   },
   "3-5": {
    "v3": [["svayaṃārjitam", "svayamārjitam"]]
@@ -2990,13 +3658,17 @@
    "v26": [["daṇdaḥ", "daṇḍaḥ"]]
   },
   "3-11": {
+   "v21": [["bhrātṛṛṇāṃ", "bhrātṝṇāṃ"]],
    "v43": [["duhśrutaṃ", "duḥśrutaṃ"]]
   },
   "3-12": {
    "v11": [["dvādaśaṇpaṇo", "dvādaśapaṇo"]],
-   "v34": [["nikṣpitam", "nikṣiptam"]]
+   "v21": [["vyakahyātam", "vyākhyātam"]],
+   "v34": [["nikṣpitam", "nikṣiptam"]],
+   "v50": [["anyatartādāne", "anyatarādāne"]]
   },
   "3-13": {
+   "v12": [["taddvuguṇaś", "taddviguṇaś"]],
    "v35": [["niṣtīrṇaḥ", "niṣṭīrṇaḥ"]],
    "v37": [["atiyācnā", "atiyācñā"]]
   },
@@ -3007,14 +3679,30 @@
    "v13": [["cca", "ca"]],
    "v28": [["pīnaśākhāccchedane", "pīnaśākhācchedane"]]
   },
+  "3-20": {
+   "v17": [["aniṣṛṣṭaṃ", "anisṛṣṭaṃ"]]
+  },
+  "4-2": {
+   "v23": [["yanniṣṛṣṭam", "yannisṛṣṭam"]]
+  },
+  "4-4": {
+   "v20": [["aṅgārabhasmāsaṃdaṃśamuṣṭikādhikaraṇībimbaṭaṅkamūṣāṇām", "aṅgārabhastrāsaṃdaṃśamuṣṭikādhikaraṇībimbaṭaṅkamūṣāṇām"]]
+  },
   "4-5": {
    "v13": [["pāpācārah", "pāpācāraḥ"]]
   },
   "4-7": {
+   "v2": [["pīṭananiruddhocchvāsahataṃ", "pīḍananiruddhocchvāsahataṃ"]],
    "v19": [["svayaṃādiṣṭapuruṣair", "svayamādiṣṭapuruṣair"]]
   },
   "4-9": {
    "v9": [["pañcaśatah", "pañcaśataḥ"], ["sāhasrah", "sāhasraḥ"], ["it dviśatah", "iti dviśataḥ"], ["sāhasadaṇḍah", "sāhasadaṇḍaḥ"], ["ṣaṭtriṃśatpaṇah", "ṣaṭtriṃśatpaṇaḥ"]]
+  },
+  "4-10": {
+   "v7": [["dviśāto", "dviśato"]]
+  },
+  "4-13": {
+   "v14": [["smaghaṭṭane", "saṃghaṭṭane"], ["daṃyaraśmiharaṇe", "damyaraśmiharaṇe"]]
   },
   "5-1": {
    "v39": [["preṣayet, gaccha, amuṣmin", "preṣayet, \"gaccha, amuṣmin"]],
@@ -3033,6 +3721,7 @@
    "v4": [["evaṃādidh", "evamādiḥ"]],
    "v5": [["evaṃādir", "evamādir"]],
    "v13": [["mahābhogam anityaṃ śreyaḥ", "\"mahābhogam anityaṃ śreyaḥ"]],
+   "v26": [["pruṣabhogaṃ", "puruṣabhogaṃ"]],
    "v52": [["mahāml", "mahāṃl"]]
   },
   "7-10": {
@@ -3049,30 +3738,40 @@
    "v44": [["nihsaṃśayaṃ", "niḥsaṃśayaṃ"]]
   },
   "7-14": {
-   "v6": [["udddūṣayeyuḥ", "uddūṣayeyuḥ"]]
+   "v6": [["udddūṣayeyuḥ", "uddūṣayeyuḥ"]],
+   "v27": [["yathālābbham", "yathālābham"]]
   },
   "7-15": {
-   "v12": [["svayaṃadhiṣṭhitena", "svayamadhiṣṭhitena"]]
+   "v12": [["svayaṃadhiṣṭhitena", "svayamadhiṣṭhitena"], ["kārṇair", "kāraṇair"]]
   },
   "7-16": {
    "v21": [["svayaṃāgatānāṃ", "svayamāgatānāṃ"]]
   },
+  "7-17": {
+   "v7": [["agnyudakasītāprākāraloṣṭahastiskandhāśvapṛṣṭarathopasthaśastraratnabījagandharasasuvarṇahiraṇyāny", "agnyudakasītāprākāraloṣṭahastiskandhāśvapṛṣṭharathopasthaśastraratnabījagandharasasuvarṇahiraṇyāny"]]
+  },
   "8-4": {
-   "v16": [["prakṛitivivādaḥ", "prakṛtivivādaḥ"]]
+   "v13": [["praiyoddhum", "pratiyoddhum"]],
+   "v16": [["prakṛitivivādaḥ", "prakṛtivivādaḥ"]],
+   "v41": [["śatasahasrāhapāriṇaḥ", "śatasahasrāpahāriṇaḥ"]],
+   "v43": [["pramattasyāparahanti", "pramattasyāpaharanti"]]
   },
   "9-1": {
    "v43": [["anaikānntikatvād", "anaikāntikatvād"]]
   },
   "9-2": {
    "v3": [["tanukṣayavyayah", "tanukṣayavyayaḥ"], ["hantavyah", "hantavyaḥ"]],
-   "v5": [["kāryasiddhih", "kāryasiddhiḥ"]]
+   "v5": [["kāryasiddhih", "kāryasiddhiḥ"]],
+   "v15": [["vaśyaṃ va", "vaśyaṃ ca"]]
   },
   "9-3": {
-   "v2": [["prayātassya", "prayātasya"]]
+   "v2": [["prayātassya", "prayātasya"]],
+   "v3": [["purastāllāham", "purastāllābham"]]
   },
   "9-4": {
    "v16": [["hrasvakālah", "hrasvakālaḥ"]],
-   "v18": [["alpavyayah", "alpavyayaḥ"]]
+   "v18": [["alpavyayah", "alpavyayaḥ"]],
+   "v27": [["prajigajair", "pratigajair"], ["arthair arthā prabadhyante", "arthair arthāḥ prabadhyante"]]
   },
   "9-5": {
    "v27": [["tad asyākhyātavyam iti", "tad asyākhyātavyam\" iti"]]
@@ -3082,15 +3781,21 @@
   },
   "9-7": {
    "v12": [["jāyasā", "jyāyasā"]],
-   "v26": [["samantto", "samantato"]]
+   "v26": [["samantto", "samantato"]],
+   "v83": [["daivatabrāhmaṇarpaṇipātataḥ", "daivatabrāhmaṇapraṇipātataḥ"]]
   },
   "10-1": {
    "v6": [["daṇṣiṇataḥ", "dakṣiṇataḥ"]]
   },
+  "10-2": {
+   "v20": [["svabhumau", "svabhūmau"]]
+  },
   "10-3": {
    "v8": [["abhihatyā", "abhihatya"]],
+   "v9": [["pārśvābhigātau", "pārśvābhighātau"]],
    "v30": [["suyuddheṣu parityajantaḥ", "suyuddheṣu parityajantaḥ\""]],
-   "v31": [["kṛte na yudhyet — iti", "kṛte na yudhyet\" — iti"]]
+   "v31": [["kṛte na yudhyet — iti", "kṛte na yudhyet\" — iti"]],
+   "v41": [["syāt t adhirohayet", "syāt tad adhirohayet"]]
   },
   "10-4": {
    "v8": [["nihśarkareti", "niḥśarkareti"]],
@@ -3099,13 +3804,20 @@
   },
   "10-5": {
    "v24": [["yuddhasambādhanm", "yuddhasambādhanaṃ"]],
-   "v40": [["traṅgabalavibhāgo", "tryaṅgabalavibhāgo"]]
+   "v40": [["traṅgabalavibhāgo", "tryaṅgabalavibhāgo"]],
+   "v42": [["stairyam", "sthairyam"]],
+   "v52": [["yatot", "yato"]],
+   "v54": [["hasityuddhāni", "hastiyuddhāni"]]
   },
   "10-6": {
    "v2": [["urasym", "urasyaṃ"], ["bārhasptyaḥ", "bārhaspatyaḥ"]]
   },
   "11-1": {
+   "v38": [["kriḍāgṛhe", "krīḍāgṛhe"]],
    "v53": [["evaṃādiṣu", "evamādiṣu"]]
+  },
+  "12-1": {
+   "v22": [["dūṭaṃ", "dūtaṃ"]]
   },
   "12-2": {
    "v25": [["\"śūnyapālenoktā", "śūnyapālenoktā"]]
@@ -3115,29 +3827,49 @@
    "v7": [["\"uktaḥ śūnyapālo rājñā", "uktaḥ śūnyapālo rājñā"]],
    "v9": [["\"uktaḥ śūnyapālo rājñā", "uktaḥ śūnyapālo rājñā"]]
   },
+  "12-4": {
+   "v11": [["paṇyavireyeṇāhartāro", "paṇyavikrayeṇāhartāro"]],
+   "v23": [["ena mlecchāṭavikadaṇṭacāriṇaḥ", "enaṃ mlecchāṭavikadaṇḍacāriṇaḥ"]]
+  },
   "12-5": {
    "v51": [["dvāhsthān", "dvāḥsthān"]]
+  },
+  "13-2": {
+   "v11": [["kramābhīnītaṃ", "kramābhinītaṃ"]],
+   "v33": [["naimititkamauhūrtikavyañjanāḥ", "naimittikamauhūrtikavyañjanāḥ"]]
   },
   "13-3": {
    "v2": [["āśrtya", "āśritya"]],
    "v35": [["ceṣteta", "ceṣṭeta"]],
    "v40": [["dvāhsthā", "dvāḥsthā"]],
-   "v44": [["vvā", "vā"]]
+   "v44": [["vvā", "vā"]],
+   "v48": [["daṇaḍatinayanam", "daṇḍātinayanam"]]
   },
   "13-4": {
+   "v16": [["gūḍhapurṣāś", "gūḍhapuruṣāś"]],
+   "v42": [["āsāravyañjñano", "āsāravyañjano"]],
    "v44": [["āṭavvikaṃ", "āṭavikaṃ"]]
   },
   "14-1": {
    "v4": [["uccidiṇgakambalīśatakanda", "uccidiṅgakambalīśatakanda"]],
-   "v27": [["bhavti", "bhavati"]]
+   "v10": [["pūkikīṭamastyakaṭutumbīśatakardamedhmendragopacūrṇaṃ", "pūtikīṭamatsyakaṭutumbīśatakardamedhmendragopacūrṇaṃ"]],
+   "v17": [["madnakodravakvāthayukto", "madanakodravakvāthayukto"]],
+   "v27": [["bhavti", "bhavati"]],
+   "v30": [["ballātakayātudhānāvānudhāmārgavabāṇānāṃ", "bhallātakayātudhānāvānudhāmārgavabāṇānāṃ"]]
   },
   "14-2": {
    "v6": [["mūtraleṇdarasasiddhaṃ", "mūtraleṇḍarasasiddhaṃ"]],
    "v9": [["gataṃardhamāsasthitaṃ", "gatam ardhamāsasthitaṃ"]],
    "v10": [["piṣtenābhyaktāḥ", "piṣṭenābhyaktāḥ"]],
-   "v17": [["śakunakaṇgutailayuktā", "śakunakaṅgutailayuktā"]]
+   "v17": [["śakunakaṇgutailayuktā", "śakunakaṅgutailayuktā"]],
+   "v20": [["pāribhadrakatvanmaṣī", "pāribhadrakatvaṅmaṣī"]],
+   "v22": [["pīlutvanmaṣīmayaḥ", "pīlutvaṅmaṣīmayaḥ"]],
+   "v32": [["culluyāṃ", "cullyāṃ"]],
+   "v34": [["mukhyād", "mukhād"]]
   },
   "14-3": {
+   "v6": [["triratropoṣitaḥ", "trirātropoṣitaḥ"]],
+   "v41": [["samidhāmir", "samidhābhir"]],
    "v54": [["trirātroposṣitaḥ", "trirātropoṣitaḥ"]],
    "v57": [["abhyantarm", "abhyantaram"]]
   },
@@ -3429,7 +4161,12 @@
  },
  "texts/kaushitaki-brahmana": {
   "1": {
-   "v5-12": [["vāka āvāha", "vākāv āha"]]
+   "v1-4": [["agir", "agnir"]],
+   "v2-10": [["pauś", "paśu"]],
+   "v4-17": [["it", "iti"]],
+   "v5-12": [["vāka āvāha", "vākāv āha"]],
+   "v5-13": [["kruyāt", "kuryāt"]],
+   "v5-22": [["saṃvyāhaḥ", "saṃvyāyaḥ"]]
   },
   "2": {
    "v3-13": [["dṣip", "dviṣ"]],
@@ -3439,10 +4176,15 @@
   },
   "3": {
    "v5-3": [["havihṣu", "haviḥṣu"]],
+   "v6-5": [["tribṛtau", "trivṛtau"]],
+   "v6-12": [["yadāvatyoṇ", "yadāvatyo"]],
    "v9-14": [["utttara", "uttara"]]
   },
   "4": {
-   "v5-11": [["yajane", "yajeta"]]
+   "v4-27": [["dīṣkita", "dīkṣita"]],
+   "v5-11": [["yajane", "yajeta"]],
+   "v8-6": [["pauruṇamāsī", "paurṇamāsī"]],
+   "v8-10": [["sadvāntāv", "sadvantāv"]]
   },
   "5": {
    "v10-13": [["antāi vaiśvadekikāni", "antāni vaiśvadevikāni"]]
@@ -3453,12 +4195,15 @@
    "v9-16": [["bhṣajam", "bheṣajam"]]
   },
   "7": {
-   "v10-2": [["prāyṇīyāyām", "prāyaṇīyāyām"]]
+   "v10-2": [["prāyṇīyāyām", "prāyaṇīyāyām"]],
+   "v11-1": [["samyvantam", "śamyvantam"]]
   },
   "8": {
    "v1-12": [["prsūtasya", "prasūtasya"]],
    "v3-7": [["ātithyya", "ātithya"]],
-   "v4-3": [["prthama", "prathama"]]
+   "v4-3": [["prthama", "prathama"]],
+   "v6-10": [["ahiṣṭuyāt", "abhiṣṭuyāt"]],
+   "v7-24": [["agniya", "agriya"]]
   },
   "9": {
    "v4-28": [["prathāam", "prathamam"]]
@@ -3467,6 +4212,7 @@
    "v3-4": [["anvāaha", "anvāha"]],
    "v3-21": [["pragātahsya", "pragāthasya"]],
    "v4-9": [["keo", "eko"]],
+   "v5-18": [["ālbhate", "ālabhate"]],
    "v8-9": [["kṛtibhirś", "kṛtibhiś"]],
    "v10-3": [["havihṣu", "haviḥṣu"]]
   },
@@ -3476,22 +4222,28 @@
   "12": {
    "v3-4": [["trihsamṛddham", "triḥsamṛddham"]],
    "v5-19": [["āupāṃśv", "upāṃśv"]],
-   "v7-15": [["tīvṛī", "tīvrī"]]
+   "v7-15": [["tīvṛī", "tīvrī"]],
+   "v10-36": [["parihṛhṇāno", "parigṛhṇāno"]]
   },
   "13": {
+   "v1-4": [["pasrapsyan", "prasrapsyan"]],
    "v5-23": [["camasha", "camasaḥ"]]
   },
   "14": {
+   "v1-15": [["saṃśati", "śaṃsati"]],
    "v3-34": [["āhtīnām", "āhutīnām"]]
   },
   "15": {
    "v3-5": [["agnīiṣomau", "agnīṣomau"]]
   },
   "16": {
+   "v2-27": [["triṣpubham", "triṣṭubham"]],
+   "v7-1": [["āgmimārutam", "āgnimārutam"]],
    "v9-3": [["prtyuvāca", "pratyuvāca"]]
   },
   "17": {
    "v1-20": [["nabavhir", "navabhir"]],
+   "v1-27": [["anbuṣṭubhaḥ", "anuṣṭubhaḥ"]],
    "v6-31": [["astutaṃv", "astutam"]]
   },
   "18": {
@@ -3499,32 +4251,44 @@
    "v2-29": [["sampannātḥ", "sampannāḥ"]],
    "v5-25": [["pñjūlāni", "piñjūlāni"]],
    "v7-24": [["havihṣu", "haviḥṣu"]],
-   "v8-21": [["ṃriyeta", "mriyeta"]]
+   "v8-21": [["ṃriyeta", "mriyeta"]],
+   "v9-2": [["phālī", "phalī"]]
   },
   "19": {
    "v6-2": [["nakirnv", "nakir nv"]],
+   "v7-20": [["upāpadyera", "upāpadyeran"]],
    "v7-22": [["prravocāma", "pravocāma"]]
   },
   "20": {
    "v1-17": [["jyotiu", "jyotir"]]
   },
   "21": {
+   "v2-2": [["suṃram", "sumnam"]],
    "v3-14": [["gavuaṃta", "gavyanta"]],
    "v6-1": [["devatyāi", "devatyāni"]]
   },
   "22": {
-   "v5-22": [["devatātāa", "devatātā"]]
+   "v2-1": [["yujñate", "yuñjate"]],
+   "v5-13": [["ratahvat", "rathavat"], ["rathīri", "rathīr"]],
+   "v5-22": [["devatātāa", "devatātā"], ["manuṣī", "manuṣo"]]
   },
   "23": {
    "v5-10": [["prtyuvāca", "pratyuvāca"]],
+   "v6-14": [["va", "vā"]],
    "v10-10": [["ivd", "id"]]
   },
   "24": {
+   "v2-16": [["ekāhaha", "ekāhaḥ"]],
    "v4-25": [["anuṣtabdham", "anuṣṭabdham"]],
+   "v6-10": [["prūravaso", "purūvaso"]],
+   "v7-2": [["dvecāṃś", "dvṛcāṃś"]],
    "v8-4": [["nṝnḥ", "nṝṃḥ"]]
   },
   "25": {
+   "v4-5": [["saruyaḥ", "sauryaḥ"]],
    "v5-20": [["ṛbmiyam", "ṛgmiyam"]],
+   "v7-3": [["caṃriṣa", "camriṣa"]],
+   "v7-17": [["paṅgī", "paiṅgī"]],
    "v10-8": [["pṣṭhāni", "pṛṣṭhāni"]],
    "v11-15": [["tāi", "tāni"]],
    "v14-22": [["pratiṣṭhtyā", "pratiṣṭhityā"]]
@@ -3537,16 +4301,21 @@
    "v7-27": [["prjātyai", "prajātyai"]],
    "v12-40": [["ṛklptās", "kḷptās"]],
    "v13-36": [["prruvyas", "pūrvyas"]],
-   "v13-37": [["saprbhṛti", "saprabhṛti"]]
+   "v13-37": [["saprbhṛti", "saprabhṛti"]],
+   "v14-44": [["adhī", "adhi"]]
   },
   "27": {
    "v1-8": [["avnetoḥ", "anvetoḥ"]],
+   "v4-1": [["aidrīṣu", "aindrīṣu"]],
    "v7-1": [["ukhtyam", "ukthyam"]],
    "v7-5": [["saṃrpasarpanti", "saṃprasarpanti"]],
    "v7-9": [["saṃrpasṛpya", "saṃprasṛpya"]],
    "v7-15": [["rājñīi", "rājñī"]],
    "v11-7": [["pāañca", "prāñca"]],
+   "v11-10": [["visṛjñante", "visṛjante"]],
+   "v11-14": [["prapādyeyuḥ", "prapādayeyuḥ"]],
    "v11-18": [["sarveām", "sarveṣām"]],
+   "v12-2": [["gayatra", "gāyatra"]],
    "v12-4": [["gāyatr", "gāyatra"]]
   },
   "28": {
@@ -3557,8 +4326,10 @@
    "v3-8": [["maitrāvaruṇāaya", "maitrāvaruṇāya"]],
    "v3-11": [["prthame", "prathame"]],
    "v3-12": [["tt", "tat"]],
+   "v4-2": [["pragigṛhṇāti", "pratigṛhṇāti"]],
    "v5-12": [["pratyuācacakṣire", "pratyācacakṣire"]],
    "v6-10": [["iem", "ime"]],
+   "v6-15": [["asambhināḥ", "asambhinnāḥ"]],
    "v7-10": [["dviparyāsua", "dviparyāsau"]],
    "v8-30": [["krvanty", "kurvanty"]],
    "v9-26": [["pratiṣṭhityaī", "pratiṣṭhityai"]]
@@ -3667,7 +4438,9 @@
  "texts/kaivalya-upanishad": {
   "1": {
    "v13": [["svapna sa", "svapne sa"]],
-   "v14-2": [["dhāramānandam", "ādhāram ānandam"]]
+   "v14-2": [["dhāramānandam", "ādhāram ānandam"]],
+   "v20": [["aṇiyān", "aṇīyān"]],
+   "v24": [["śatarūdrīyam", "śatarudrīyam"]]
   }
  },
  "texts/nadabindu-upanishad": {
@@ -3826,7 +4599,7 @@
    "v6-8": [["ceṣṭa devakāmānāṃ", "ceṣṭe devakāmānāṃ"]],
    "v7-5": [["tau tau goṣṇau", "tau geṣṇau"]],
    "v8-2": [["prāvahaṇo", "pravāhaṇo"], ["bhrāmaṇayor", "brāhmaṇayor"]],
-   "v10-8": [["tatrodgātḥn", "tatrodgātṝn"], ["prastotaram", "prastotāram"]],
+   "v10-8": [["prastotaram", "prastotāram"]],
    "v11-5": [["vipatiṣyat", "vyapatiṣyat"]],
    "v11-9": [["bhūtany", "bhūtāny"]],
    "v12-3": [["upasamīyateti", "upasamīyāteti"]],
@@ -3838,6 +4611,7 @@
    "v9-7": [["astam ayāt", "astamayāt"]],
    "v15-2": [["surūpaṃś", "surūpāṃś"]],
    "v21-4": [["upāsita", "upāsīta"]],
+   "v23-2": [["saṃprasrvanta", "saṃprāsravanta"]],
    "v24-3": [["odāṅmukha", "odaṅmukha"]],
    "v24-4": [["lo 3 kadvāram apāvā 3 rṇū 33", "lo3kadvāram apāvā3rṇū33"], ["rā 33333 hu 3 m ā 33 jyā 3 yo 3 ā 32111 iti", "rā33333 hu3m ā33 jyā3yo3 ā32111 iti"]],
    "v24-8": [["lo 3 kadvāramapāvār 3 ṇū 33", "lo3kadvāram apāvā3rṇū33"], ["vairā 33333 hu 3 m ā 33 jyā 3 yo 3 ā 32111 iti", "vairā33333 hu3m ā33 jyā3yo3 ā32111 iti"]],
@@ -3867,12 +4641,15 @@
   },
   "5": {
    "v3-4": [["anu śiṣṭho", "anuśiṣṭo"]],
-   "v12-2": [["kule ye etam", "kule ya etam"], ["mūdhā", "mūrdhā"]]
+   "v6-1": [["samvatsara", "saṃvatsara"]],
+   "v12-2": [["kule ye etam", "kule ya etam"], ["mūdhā", "mūrdhā"]],
+   "v17-1": [["upassa", "upāssa"]]
   },
   "6": {
    "v1-1": [["somyāsmat kulīno", "somyāsmatkulīno"]],
    "v8-6": [["sad āyatanāḥ", "sadāyatanāḥ"]],
    "v8-7": [["'ṇimaitad ātmyam", "'ṇimaitadātmyam"]],
+   "v9-3": [["vyaghro", "vyāghro"]],
    "v9-4": [["'ṇimaitad ātmyam", "'ṇimaitadātmyam"]],
    "v10-3": [["'ṇimaitad ātmyam", "'ṇimaitadātmyam"]],
    "v11-3": [["'ṇimaitad ātmyam", "'ṇimaitadātmyam"]],
@@ -3884,14 +4661,15 @@
    "v16-3": [["etad ātmyam", "aitadātmyam"]]
   },
   "7": {
+   "v12-1": [["pratisṛṇoti", "pratiśṛṇoti"]],
    "v13-1": [["āsīrann a smaranto", "āsīran na smaranto"]]
   },
   "8": {
+   "v1-6": [["anivudya", "anuvidya"], ["etaṃś", "etāṃś"]],
    "v3-3": [["dhṛd ayam", "dhṛdayam"]],
    "v3-5": [["sattdamṛtam", "sat tad amṛtam"]],
    "v6-1": [["vādityaḥ", "vā ādityaḥ"]],
-   "v7-2": [["ātmaānam", "ātmānam"]],
-   "v7-4": [["sarveṣvannteṣu", "sarveṣv anteṣu"]],
+   "v7-4": [["sarveṣvannteṣu", "sarveṣv anteṣu"], ["dṛṣyata", "dṛśyata"]],
    "v8-3": [["sādhvallaṃkṛtau", "sādhvalaṃkṛtau"]],
    "v8-5": [["apyaddyehādadānam", "apy adyehādadānam"], ["ammuṃ", "amuṃ"]],
    "v9-2": [["khalvayyaṃ", "khalv ayaṃ"]]
@@ -3900,14 +4678,14 @@
  "upanisad/brhadaranyaka": {
   "1": {
    "v4-10": [["tatharṣīnām", "tatharṣīṇām"]],
-   "v5-1": [["ūṛjam", "ūrjam"]]
+   "v5-1": [["ūṛjam", "ūrjam"]],
+   "v5-6": [["mānuṣyāḥ", "manuṣyāḥ"]]
   },
   "2": {
-   "v1-3": [["pāṇdara", "pāṇḍara"]],
    "v1-8": [["pratirupo", "pratirūpo"]],
-   "v1-15": [["pāṇdara", "pāṇḍara"]],
    "v1-17": [["vijnānam", "vijñānam"]],
    "v1-19": [["nāma nādyo", "nāma nāḍyo"]],
+   "v2-3": [["prāṇāṇ", "prāṇān"]],
    "v2-4": [["autrir", "atrir"]],
    "v3-3": [["cāntarikṣaś", "cāntarikṣaṃ"]],
    "v4-10": [["vyākhyānani", "vyākhyānāni"]],
@@ -3925,7 +4703,7 @@
    "v1-8": [["jayatyi", "jayati"]],
    "v5-1": [["brāmaṇaḥ", "brāhmaṇaḥ"]],
    "v6-1": [["antarikṣalokā otaś ca protaś", "antarikṣalokā otāś ca protāś"], ["adityalokeṣu", "ādityalokeṣu"]],
-   "v7-2": [["hovaca", "hovāca"]],
+   "v7-2": [["hovaca", "hovāca"], ["samdṛbdhāni", "saṃdṛbdhāni"]],
    "v7-15": [["bhutāni", "bhūtāni"]],
    "v7-23": [["mantāvijñato", "mantāvijñāto"]],
    "v8-5": [["hovaca", "hovāca"]],
@@ -3937,6 +4715,7 @@
    "v1-1": [["aṇvantānīti", "aṇvantān iti"]],
    "v1-3": [["vaidehah", "vaidehaḥ"]],
    "v1-6": [["yājñāvalkya", "yājñavalkya"]],
+   "v3-14": [["evāsyaisa", "evāsyaiṣa"]],
    "v3-19": [["antāya dhavati", "antāya dhāvati"]],
    "v3-22": [["cāṇḍyālo 'caṇḍyālaḥ", "cāṇḍālo 'cāṇḍālaḥ"]],
    "v3-33": [["manūṣyāṇāṃ", "manuṣyāṇāṃ"]],
@@ -3955,6 +4734,7 @@
    "v12-1": [["praṇa", "prāṇa"]],
    "v13-1": [["dhasmād", "dhāsmād"]],
    "v14-2": [["yajūṣi", "yajūṃṣi"]],
+   "v14-5": [["ānubrūyāt", "anubrūyāt"]],
    "v14-7": [["catuṣpadi", "catuṣpadī"]]
   },
   "6": {
@@ -3980,6 +4760,7 @@
  },
  "bhagavata": {
   "1.1": {
+   "v4": [["īśayaḥ", "ṛṣayaḥ"]],
    "v13": [["śuṣrūṣamāṇānām", "śuśrūṣamāṇānām"]]
   },
   "1.6": {
@@ -3988,9 +4769,93 @@
   "2.2": {
    "v26": [["siddheśvarayuṣṭa", "siddheśvarajuṣṭa"]]
   },
+  "2.3": {
+   "v8": [["tantuḥ", "tantuṃ"], ["pitn", "pitṝn"]]
+  },
+  "2.6": {
+   "v43": [["pitṇāṃ", "pitṝṇāṃ"]]
+  },
+  "2.7": {
+   "v25": [["dantairviḍambitakakubjuṣa", "dantair viḍambitakakubjuṣa"]],
+   "v36": [["nṇāṃ", "nṝṇāṃ"]]
+  },
+  "3.1": {
+   "v20": [["eka cakrāml", "ekacakrām"]]
+  },
+  "3.6": {
+   "v38": [["yoga-vipakkayā", "yoga-vipakvayā"]]
+  },
+  "3.13": {
+   "v35": [["addhayas", "adhvarās"]]
+  },
+  "3.15": {
+   "v48": [["kimv anyad", "kim v anyad"]]
+  },
+  "3.31": {
+   "v24": [["asṛṅ-miśraḥ viṣṭhā-bhūr", "asṛṅ-miśro viṣṭhā-bhūr"]]
+  },
+  "4.2": {
+   "v6": [["viriñcāṃ", "viriñcaṃ"]]
+  },
+  "4.9": {
+   "v47": [["bhagavānguṇair", "bhagavān guṇair"]]
+  },
+  "4.30": {
+   "v30": [["apavargaḥ gurur", "apavargo gurur"]]
+  },
+  "5.7": {
+   "v12": [["pravardhamānā-nurāga", "pravardhamānānurāga"]]
+  },
+  "5.9": {
+   "v9": [["yācñyā", "yācñayā"]]
+  },
+  "5.12": {
+   "v2": [["kudeha-mānāhi-vidaṣṭa-dṛṣṭeḥ brahman", "kudeha-mānāhi-vidaṣṭa-dṛṣṭer brahman"]]
+  },
+  "5.14": {
+   "v1": [["kuśalāku-śala", "kuśalākuśala"]]
+  },
+  "5.20": {
+   "v4": [["suptabhātā", "suprabhātā"]]
+  },
   "6.7": {
    "v6": [["paulamyā", "paulomyā"]],
-   "v34": [["paurahitye", "paurohitye"]]
+   "v34": [["paurahitye", "paurohitye"]],
+   "v38": [["paurahityaṃ", "paurohityaṃ"]]
+  },
+  "6.19": {
+   "v7": [["viṣṇorāvāhanārghyapādyopasparśanasnānavāsaupavītavibhūṣaṇagandhapuṣpadhūpadīpopahārādyupacārān", "viṣṇor āvāhanārghyapādyopasparśanasnānavāsaupavītavibhūṣaṇagandhapuṣpadhūpadīpopahārādyupacārān"]]
+  },
+  "7.14": {
+   "v27": [["dharmādiśreyāavahān", "dharmādiśreyaāvahān"]]
+  },
+  "8.2": {
+   "v18": [["kūṭajeṅgudaiḥ", "kuṭajeṅgudaiḥ"]]
+  },
+  "8.13": {
+   "v29": [["sunṛtāyāḥ", "sūnṛtāyāḥ"]]
+  },
+  "8.15": {
+   "v28": [["chatrorunnater", "chatror unnater"]]
+  },
+  "8.18": {
+   "v2": [["balayāṅgadollasat", "valayāṅgadollasat"]]
+  },
+  "8.22": {
+   "v13": [["śubhagarṣabham", "subhagarṣabham"]],
+   "v28": [["agranīḥ", "agraṇīḥ"]]
+  },
+  "8.24": {
+   "v1": [["chrotumicchāmi", "chrotum icchāmi"]]
+  },
+  "9.5": {
+   "v2": [["sodyamamāvīkṣya", "sodyamam āvīkṣya"]]
+  },
+  "9.6": {
+   "v1": [["chambhurambarīṣasutās", "chambhur ambarīṣasutās"]]
+  },
+  "9.8": {
+   "v24": [["tvāṃ ahaṃ", "tvām ahaṃ"]]
   },
   "9.10": {
    "v6": [["sajjyīkṛtaṃ", "sajjīkṛtaṃ"]]
@@ -3998,76 +4863,402 @@
   "9.14": {
    "v30": [["biddhaḥ", "viddhaḥ"]]
   },
+  "9.15": {
+   "v31": [["tataś tatas", "tatas tataś"]]
+  },
+  "9.18": {
+   "v30": [["charmiṣṭhāmādhās", "charmiṣṭhām ādhās"]]
+  },
+  "10.15": {
+   "v11": [["kāla-haṃsānām", "kala-haṃsānām"]]
+  },
+  "10.16": {
+   "v7": [["viṣa-kaṣāya-bibhīṣaṇormir", "viṣa-kaṣāya-vibhīṣaṇormir"]]
+  },
   "10.20": {
-   "v12": [["śaṣya-sampadbhiḥ", "śasya-sampadbhiḥ"]]
+   "v12": [["śaṣya-sampadbhiḥ", "śasya-sampadbhiḥ"]],
+   "v48": [["pakva-śaṣyāḍhyā", "pakva-śasyāḍhyā"]]
+  },
+  "10.22": {
+   "v6": [["ūṣasy", "uṣasy"]],
+   "v8": [["kṛṣno", "kṛṣṇo"]],
+   "v30": [["nidaghārkātape", "nidāghārkātape"]],
+   "v38": [["abravan", "abruvan"]]
+  },
+  "10.23": {
+   "v29": [["nr-śaṃsaṃ", "nṛ-śaṃsaṃ"], ["pada-mūlam", "pāda-mūlam"]],
+   "v37": [["nr-lokam", "nṛ-lokam"]]
   },
   "10.27": {
    "v5": [["'budha-linga", "'budha-liṅga"]]
   },
+  "10.29": {
+   "v29": [["bhuvaḥ", "bhuvaṃ"]],
+   "v38": [["'nghri-mūlaṃ", "'ṅghri-mūlaṃ"]]
+  },
   "10.30": {
-   "v43": [["nātmagārāṇi", "nātmāgārāṇi"]]
+   "v30": [["bhunkte", "bhuṅkte"]],
+   "v43": [["nātmagārāṇi", "nātmāgārāṇi"], ["tad-alāpās", "tad-ālāpās"]]
   },
   "10.33": {
    "v23": [["īdyamāno", "īḍyamāno"]]
   },
   "10.34": {
+   "v21": [["sragvinau", "sragviṇau"]],
    "v29": [["viṣṛjya", "visṛjya"]]
   },
+  "10.35": {
+   "v10": [["gītām", "gītam"]],
+   "v11": [["cāru-gītā-hṛta-cetasa", "cāru-gīta-hṛta-cetasa"]]
+  },
   "10.36": {
+   "v8": [["āsphotyācyuto", "āsphoṭyācyuto"]],
+   "v15": [["stūyamānaḥ dvijātibhiḥ", "stūyamāno dvijātibhiḥ"]],
    "v40": [["viṣṛjya", "visṛjya"]]
   },
+  "10.37": {
+   "v5": [["saḥ labdha-saṃjñaḥ", "sa labdha-saṃjñaḥ"]]
+  },
   "10.38": {
+   "v6": [["yogi-dhyeyānghri-paṅkajam", "yogi-dhyeyāṅghri-paṅkajam"]],
+   "v12": [["su-maṅgalaiḥ vāco", "su-maṅgalair vāco"]],
+   "v16": [["kāla-bhujāṅga-raṃhasā", "kāla-bhujaṅga-raṃhasā"]],
+   "v23": [["praveṣyāpta-samasta-satkṛtaṃ", "praveśyāpta-samasta-satkṛtaṃ"]],
    "v28": [["śarad-amburahekṣaṇau", "śarad-amburuhekṣaṇau"]],
    "v39": [["āḍṛtaḥ", "ādṛtaḥ"]]
   },
   "10.39": {
+   "v1": [["rama-kṛṣṇoru-mānitaḥ", "rāma-kṛṣṇoru-mānitaḥ"]],
    "v30": [["smita-katākṣa", "smita-kaṭākṣa"]],
-   "v49": [["bṛhat-kati-tata-śroṇi", "bṛhat-kaṭi-taṭa-śroṇi"]]
+   "v35": [["sva-prasthāṇe", "sva-prasthāne"]],
+   "v46": [["ghana-syāmaṃ", "ghana-śyāmaṃ"]],
+   "v47": [["caru-karṇaṃ", "cāru-karṇaṃ"]],
+   "v49": [["bṛhat-kati-tata-śroṇi", "bṛhat-kaṭi-taṭa-śroṇi"]],
+   "v53": [["parṣadaiḥ", "pārṣadaiḥ"]]
+  },
+  "10.41": {
+   "v20": [["sphāṭika-tuṇga-gopura-dvārāṃ", "sphāṭika-tuṅga-gopura-dvārāṃ"]],
+   "v36": [["jijīvīṣā", "jijīviṣā"]]
+  },
+  "10.42": {
+   "v36": [["vādyamānesu", "vādyamāneṣu"], ["sv-alaṅkṛtāḥ dṛptāḥ", "sv-alaṅkṛtā dṛptāḥ"]]
   },
   "10.44": {
    "v1": [["caṇūraṃ", "cāṇūraṃ"], ["muṣṭtikaṃ", "muṣṭikaṃ"]],
-   "v20": [["vajra-nīṣpeṣa", "vajra-niṣpeṣa"]]
+   "v13": [["vikrīdayāñcati", "vikrīḍayāñcati"]],
+   "v20": [["vajra-nīṣpeṣa", "vajra-niṣpeṣa"]],
+   "v37": [["calat-kirītaṃ", "calat-kirīṭaṃ"]]
   },
   "10.45": {
+   "v15": [["jñati-sambandhān", "jñāti-sambandhān"]],
+   "v23": [["vrajaṃn", "vrajaṃ"]],
+   "v33": [["saṅgopaniṣado", "sāṅgopaniṣado"]],
    "v37": [["saṃlokṣya", "saṃlakṣya"]],
    "v38": [["kṣanaṃ", "kṣaṇaṃ"], ["viditvārhanam", "viditvārhaṇam"]]
   },
   "10.46": {
+   "v4": [["tṛṣṭ-prāṇā", "mat-prāṇā"]],
+   "v22": [["īkṣyamāṇānāṃ", "īkṣamāṇānāṃ"]],
    "v32": [["kṣanaṃ", "kṣaṇaṃ"]]
   },
   "10.47": {
+   "v12": [["spṛśaṅghriṃ", "spṛśāṅghriṃ"]],
    "v16": [["cātu-kārair", "cāṭu-kārair"], ["viṣṛṣṭāpatya", "visṛṣṭāpatya"]],
-   "v26": [["hitvāvṛnīta", "hitvāvṛṇīta"]]
+   "v26": [["hitvāvṛnīta", "hitvāvṛṇīta"]],
+   "v62": [["bhagavataḥ caraṇāravindaṃ", "bhagavataś caraṇāravindaṃ"]]
+  },
+  "10.48": {
+   "v12": [["akrūra-prīya-kāmyayā", "akrūra-priya-kāmyayā"]]
+  },
+  "10.49": {
+   "v2": [["karnaṃ", "karṇaṃ"]],
+   "v5": [["cikīṛṣitam", "cikīrṣitam"]],
+   "v12": [["īsvarasyāpavargikāt", "īśvarasyāpavargikāt"]]
   },
   "10.50": {
+   "v20": [["balīyasāvṛnot", "balīyasāvṛṇot"]],
+   "v21": [["śucārditaḥ", "śucārditāḥ"]],
    "v23": [["niśaṅgād", "niṣaṅgād"]],
+   "v24": [["padāyataś", "padātayaś"]],
    "v27": [["saṅkarṣaṇenāparīmeya", "saṅkarṣaṇenāparimeya"]],
+   "v32": [["sā mukto", "sa mukto"]],
+   "v35": [["trīdaśair", "tridaśair"]],
+   "v47": [["āvayoḥ yudhyator", "āvayor yudhyator"]],
    "v52": [["ratna-kūtair", "ratna-kūṭair"]]
   },
   "10.51": {
-   "v7": [["harīṇā", "hariṇā"]]
+   "v7": [["harīṇā", "hariṇā"]],
+   "v39": [["śṛnuṣva", "śṛṇuṣva"]],
+   "v56": [["jñāpti-mātraṃ", "jñapti-mātraṃ"]]
+  },
+  "10.52": {
+   "v8": [["padbhyāṃ palāśābhyāṃ", "padbhyāṃ padma-palāśābhyāṃ"]],
+   "v21": [["pancābhavan", "pañcābhavan"]]
+  },
+  "10.53": {
+   "v53": [["vrīdāvaloka", "vrīḍāvaloka"]]
+  },
+  "10.54": {
+   "v6": [["saṅkarṣanādayaḥ", "saṅkarṣaṇādayaḥ"]],
+   "v46": [["casataḥ", "cāsataḥ"]]
+  },
+  "10.55": {
+   "v21": [["maya-darśitam", "maya-darśitām"]],
+   "v35": [["mīmāṃsamaṇāyāṃ", "mīmāṃsamānāyāṃ"]]
+  },
+  "10.56": {
+   "v13": [["mṛgāyāṃ", "mṛgayāṃ"]],
+   "v24": [["aṣṭā-vimśāham", "aṣṭā-viṃśāham"]]
+  },
+  "10.57": {
+   "v35": [["vijñatākhila", "vijñātākhila"]],
+   "v40": [["vāsasācchannaḥ", "vāsasācchannaṃ"]]
+  },
+  "10.58": {
+   "v1": [["śṛīmān", "śrīmān"]],
+   "v9": [["jñatīn", "jñātīn"]],
+   "v16": [["bibhatsur", "bībhatsur"]],
+   "v20": [["āsthitaḥ", "āsthitā"]],
+   "v24": [["paramādbutam", "paramādbhutam"]],
+   "v28": [["sātyaki-pramakhair", "sātyaki-pramukhair"]],
+   "v37": [["śṛīr", "śrīr"], ["abya-jaḥ", "abja-jaḥ"]],
+   "v46": [["vyakarsal", "vyakarṣal"]]
+  },
+  "10.59": {
+   "v1": [["yene", "yena"]],
+   "v6": [["yugāntaśani-bhīṣaṇam", "yugāntāśani-bhīṣaṇam"]],
+   "v17": [["trībhiḥ", "tribhiḥ"]],
+   "v18": [["gurutmatā", "garutmatā"], ["tuṇḍa-pakṣa-nakher", "tuṇḍa-pakṣa-nakhair"]],
+   "v22": [["ha heti", "hā heti"], ["īdire", "īḍire"]],
+   "v26": [["tepaṅkajāṅghraye", "te paṅkajāṅghraye"]],
+   "v30": [["bhagavan", "bhagavann"]],
+   "v36": [["mahāt", "mahat"]],
+   "v39": [["pārījātaṃ", "pārijātaṃ"]],
+   "v45": [["varārhaṇa-pada-śauca", "varārhaṇa-pāda-śauca"], ["keśa-prasāra-śayana-snapanopahāryaiḥ dāsī-śatā", "keśa-prasāra-śayana-snapanopahāryair dāsī-śatā"]]
+  },
+  "10.60": {
+   "v9": [["śrīyam", "śriyam"]],
+   "v14": [["tasmā tprāyeṇa", "tasmāt prāyeṇa"]],
+   "v23": [["nakhāruṇa-śrīyā", "nakhāruṇa-śriyā"]],
+   "v36": [["nr-paśubhir", "nṛ-paśubhir"]],
+   "v41": [["'nga-vainya-jāyanta-nāhuṣa-gayādaya", "'ṅga-vainya-jāyanta-nāhuṣa-gayādaya"]],
+   "v42": [["artha-viviita-dṛṣṭiḥ", "artha-vivikta-dṛṣṭiḥ"]],
+   "v50": [["nityada", "nityadā"]],
+   "v59": [["gṛhesu", "gṛheṣu"]]
+  },
+  "10.61": {
+   "v1": [["daśa-daśābaāḥ", "daśa-daśābalāḥ"]],
+   "v4": [["śoḍaśa-sahasram", "ṣoḍaśa-sahasram"]],
+   "v6": [["keśa-prasāra-śayana-snapanopahāryaiḥ dāsī-śatā", "keśa-prasāra-śayana-snapanopahāryair dāsī-śatā"]],
+   "v18": [["pradyamnāc", "pradyumnāc"]],
+   "v22": [["anaṇgo", "anaṅgo"], ["'ṇga-yutas", "'ṅga-yutas"]],
+   "v39": [["rakmiṇī-balayo", "rukmiṇī-balayo"]]
+  },
+  "10.62": {
+   "v3": [["bānaḥ", "bāṇaḥ"]],
+   "v4": [["tāṇdave", "tāṇḍave"]],
+   "v27": [["āpṛītāṃ", "āprītāṃ"]]
+  },
+  "10.63": {
+   "v16": [["tad-anīkani", "tad-anīkāni"]],
+   "v19": [["dhanūṃsi", "dhanūṃṣi"]],
+   "v23": [["nārāyaṇaḥ devaḥ taṃ", "nārāyaṇo devas taṃ"]],
+   "v28": [["'nghri-mūlaṃ", "'ṅghri-mūlaṃ"]],
+   "v33": [["bhaktānakampy", "bhaktānukampy"]],
+   "v44": [["prasāntaṃ", "praśāntaṃ"]]
+  },
+  "10.64": {
+   "v13": [["hema-sṛṅgīḥ", "hema-śṛṅgīḥ"]],
+   "v23": [["bhuṅkṣa", "bhuṅkṣva"]]
+  },
+  "10.65": {
+   "v8": [["samāśrītāḥ", "samāśritāḥ"]]
+  },
+  "10.66": {
+   "v2": [["avatīṛno", "avatīrṇo"]],
+   "v5": [["'vatīrno", "'vatīrṇo"]],
+   "v15": [["harīḥ", "hariḥ"]],
+   "v19": [["astraṇy", "astrāṇy"]],
+   "v20": [["śaranaṃ", "śaraṇaṃ"]],
+   "v40": [["rathānga-pāṇer", "rathāṅga-pāṇer"]],
+   "v41": [["vārānasīṃ", "vārāṇasīṃ"]]
+  },
+  "10.67": {
+   "v1": [["bhuyo", "bhūyo"]],
+   "v7": [["kṣmābhṛd-dronī-guhāsu", "kṣmābhṛd-droṇī-guhāsu"]]
+  },
+  "10.68": {
+   "v8": [["siṃha", "siṃhaḥ"]],
+   "v30": [["kurūnāṃ", "kurūṇāṃ"]],
+   "v42": [["kauravāḥ jāta-sambhramāḥ", "kauravā jāta-sambhramāḥ"]]
+  },
+  "10.69": {
+   "v8": [["viveśaikatomaṃ", "viveśaikatamaṃ"]]
+  },
+  "10.72": {
+   "v16": [["brahma-linga-dharās", "brahma-liṅga-dharās"]],
+   "v41": [["sañcintyārī-vadhopāyaṃ", "sañcintyāri-vadhopāyaṃ"]],
+   "v43": [["śākham", "śākhām"]]
+  },
+  "10.73": {
+   "v28": [["sunṛtair", "sūnṛtair"]]
+  },
+  "10.74": {
+   "v20": [["mantrā", "mantrāḥ"]],
+   "v47": [["dakṣināṃ", "dakṣiṇāṃ"]]
+  },
+  "10.75": {
+   "v14": [["sv-alaṇkṛtā", "sv-alaṅkṛtā"]],
+   "v18": [["āruḍhaḥ", "ārūḍhaḥ"]],
+   "v19": [["patnī-samyājāvabhṛthyaiś", "patnī-saṃyājāvabhṛthyaiś"]],
+   "v23": [["abhīkṣnaṃ", "abhīkṣṇaṃ"]],
+   "v25": [["brahma-kṣatriya-viṭ-śudrā-rājāno", "brahma-kṣatriya-viṭ-śūdrā-rājāno"]],
+   "v35": [["pārameṣṭhya-śrīyā", "pārameṣṭhya-śriyā"]],
+   "v38": [["pare", "'pare"]]
+  },
+  "10.76": {
+   "v28": [["labdha-samjño", "labdha-saṃjño"]]
+  },
+  "10.77": {
+   "v3": [["dvābhyaṃ", "dvābhyāṃ"]],
+   "v12": [["kṛṣṇa-sūtaya", "kṛṣṇa-sūtāya"]],
+   "v14": [["bānaiḥ", "bāṇaiḥ"]],
+   "v19": [["paurusaṃ", "pauruṣaṃ"]],
+   "v23": [["mānusīṃ", "mānuṣīṃ"]]
+  },
+  "10.78": {
+   "v39": [["pūya-śoṇita-vin-mūtra-surā-māṃsābhivarṣiṇam", "pūya-śoṇita-viṇ-mūtra-surā-māṃsābhivarṣiṇam"]]
+  },
+  "10.79": {
+   "v14": [["śrī-rangākhyaṃ", "śrī-raṅgākhyaṃ"]],
+   "v24": [["tuṣṇīṃ", "tūṣṇīṃ"]]
+  },
+  "10.81": {
+   "v3": [["bhury", "bhūry"]]
+  },
+  "10.83": {
+
+  },
+  "10.84": {
+   "v61": [["nṛnāṃ", "nṛṇāṃ"]]
+  },
+  "10.85": {
+   "v6": [["vaisādṛṣyād", "vaisādṛśyād"]],
+   "v23": [["dvārakāukasaḥ", "dvārakaukasaḥ"]]
+  },
+  "10.86": {
+   "v15": [["kriyā cakre", "kriyāś cakre"]],
+   "v20": [["nr-nāryaḥ", "nṛ-nāryaḥ"]],
+   "v23": [["prīty-utphulānanāśayāḥ", "prīty-utphullānanāśayāḥ"]],
+   "v46": [["ṇṛṇāṃ", "nṛṇāṃ"]]
+  },
+  "10.87": {
+   "v3": [["pūrveśāṃ", "pūrveṣāṃ"]],
+   "v13": [["saṃrājaṃ", "samrājaṃ"]]
+  },
+  "10.88": {
+   "v1": [["devāsura-manuṣyesu", "devāsura-manuṣyeṣu"]],
+   "v17": [["gni-mukhaṃ", "'gni-mukhaṃ"]]
+  },
+  "10.89": {
+   "v29": [["prajāḥ vāṃ", "prajā vāṃ"]]
+  },
+  "10.90": {
+   "v36": [["nāgāyata-balānvitaḥ", "nāgāyuta-balānvitaḥ"]]
+  },
+  "11.3": {
+   "v12": [["utsṛjy", "utsṛjya"]],
+   "v48": [["labdhvānugraha", "labdhānugraha"]]
   },
   "11.4": {
    "v17": [["kalayāvatirṇas", "kalayāvatīrṇas"]]
   },
   "11.6": {
-   "v12": [["saṃspārdhinī", "saṃspardhinī"]]
+   "v1": [["brahmātma-jaiḥ devaiḥ", "brahmātma-jair devaiḥ"]],
+   "v11": [["yas cintyate", "yaś cintyate"]],
+   "v12": [["saṃspārdhinī", "saṃspardhinī"]],
+   "v13": [["padaḥ", "pādaḥ"]],
+   "v44": [["nṛnāṃ", "nṛṇāṃ"]]
   },
   "11.7": {
+   "v10": [["atmānubhava-tuṣṭātmā", "ātmānubhava-tuṣṭātmā"]],
    "v46": [["dātṛṇāṃ", "dātṝṇāṃ"]]
   },
+  "11.9": {
+   "v26": [["puṣnāti", "puṣṇāti"]]
+  },
   "11.10": {
+   "v13": [["gunāṃś", "guṇāṃś"], ["śāṃyaty", "śāmyaty"]],
    "v25": [["kiṅkinī", "kiṅkiṇī"]],
    "v26": [["kṣīṇa-punyaḥ", "kṣīṇa-puṇyaḥ"]]
   },
+  "11.12": {
+   "v7": [["avratātapta-tapasaḥ mat-saṅgān", "avratātapta-tapaso mat-saṅgān"]]
+  },
+  "11.16": {
+   "v29": [["kimpuruṣānāṃ", "kimpuruṣāṇāṃ"]]
+  },
   "11.17": {
-   "v15": [["nṝnāṃ", "nṝṇāṃ"]]
+   "v15": [["nṝnāṃ", "nṝṇāṃ"]],
+   "v32": [["upasīta", "upāsīta"]]
   },
   "11.19": {
-   "v14": [["īkṣetāthāikam", "īkṣetāthaikam"]]
+   "v1": [["vidyā-śruta-sampannaḥ ātmavān", "vidyā-śruta-sampanna ātmavān"]],
+   "v14": [["īkṣetāthāikam", "īkṣetāthaikam"]],
+   "v27": [["guṇesv", "guṇeṣv"]]
+  },
+  "11.20": {
+   "v4": [["pitṛ-deva-manuṣyānāṃ", "pitṛ-deva-manuṣyāṇāṃ"]]
+  },
+  "11.22": {
+   "v60": [["su-duḥṣaham", "su-duḥsaham"]]
+  },
+  "11.23": {
+   "v8": [["duhśīlasya", "duḥśīlasya"]]
+  },
+  "11.26": {
+   "v8": [["mūṣito", "muṣito"]],
+   "v34": [["cakṣūṃsi", "cakṣūṃṣi"]],
+   "v35": [["loka-niṣpṛhaḥ", "loka-niḥspṛhaḥ"]]
   },
   "11.27": {
+   "v7": [["samarcaret", "samarcayet"]],
+   "v29": [["viṣvakṣenaṃ", "viṣvaksenaṃ"]],
    "v43": [["viṣvakṣenāya", "viṣvaksenāya"]]
+  },
+  "12.2": {
+   "v30": [["parākrantuṃ", "parākrāntuṃ"]]
+  },
+  "12.3": {
+   "v7": [["bhrātṛṇāṃ", "bhrātṝṇāṃ"]]
+  },
+  "12.4": {
+   "v6": [["vighāṭa", "vighāta"]]
+  },
+  "12.6": {
+   "v16": [["sankruddho", "saṅkruddho"]],
+   "v26": [["kṣut-tṛd-vyādhy-ādibhir", "kṣut-tṛḍ-vyādhy-ādibhir"]]
+  },
+  "12.7": {
+   "v15": [["rṣayo", "ṛṣayo"]],
+   "v16": [["vaṃśa-dharās", "vaṃśa-dharāś"]],
+   "v21": [["yogerla", "yogena"]]
+  },
+  "12.8": {
+   "v18": [["puṇya-dvija-kulākīṛnaṃ", "puṇya-dvija-kulākīrṇaṃ"]]
+  },
+  "12.11": {
+   "v43": [["satajid", "śatajid"]]
+  },
+  "12.12": {
+   "v25": [["niḥkṣatṛī-karaṇaṃ", "niḥkṣatrī-karaṇaṃ"]],
+   "v27": [["yatrāvatīṛṇo", "yatrāvatīrṇo"]],
+   "v51": [["dhvāṅkṣa-tīṛthaṃ", "dhvāṅkṣa-tīrthaṃ"]]
+  }
+ },
+ "texts/brahma-sutra": {
+  "1-2": {
+   "v7": [["arbhakaustvāt", "arbhakaukastvāt"]]
   }
  }
 }

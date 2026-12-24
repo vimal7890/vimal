@@ -13,8 +13,8 @@
  * - avagraha(), quotations(): two habits of the files with Śaṅkara on the Upaniṣads.
  * - one dash (—) for "-", "--" and "---" between words, one ellipsis (…) for a row of dots.
  *
- * The single slips of Śaṅkara's commentary on the Upaniṣads are in data/slips-upanisad.json, and
- * go in before the rules here. */
+ * The single slips, one word at a time, are in data/slips-upanisad.json (Śaṅkara on the Upaniṣads)
+ * and data/slips-gita.json (the six commentaries on the Gītā), and go in before the rules here. */
 import fs from "node:fs";
 
 const SLIPS = {
@@ -87,8 +87,10 @@ const SLIPS = {
     ],
 };
 
-const { _about, ...ONE_BY_ONE } = JSON.parse(fs.readFileSync(new URL("../data/slips-upanisad.json", import.meta.url), "utf8"));
-for (const [key, list] of Object.entries(ONE_BY_ONE)) SLIPS[`upanisad/${key}`] = [...list, ...(SLIPS[`upanisad/${key}`] || [])];
+for (const of of ["upanisad", "gita"]) {
+    const { _about, ...lists } = JSON.parse(fs.readFileSync(new URL(`../data/slips-${of}.json`, import.meta.url), "utf8"));
+    for (const [key, list] of Object.entries(lists)) SLIPS[`${of}/${key}`] = [...list, ...(SLIPS[`${of}/${key}`] || [])];
+}
 
 /** The avagraha where it belongs: the r or ṃ that Devanagari writes above a letter comes after it
  *  ("yor'thaḥ" is yo 'rthaḥ), and no space ("lomaśo ' haṃ"). */
