@@ -12,10 +12,13 @@
  *   "Bṛhadāraṇyakopaniṣad 4.4.22".
  * - avagraha(), quotations(): two habits of the files with Śaṅkara on the Upaniṣads.
  * - one dash (—) for "-", "--" and "---" between words, one ellipsis (…) for a row of dots.
+ * - spaced(), closed(): a space after a comma and its like, and one form for the number that closes a comment.
+ * - a final m before a vowel is m, not ṃ, as in the verses.
  *
  * The single slips, one word at a time, are in data/slips-upanisad.json (Śaṅkara on the Upaniṣads)
  * and data/slips-gita.json (the six commentaries on the Gītā), and go in before the rules here. */
 import fs from "node:fs";
+import { beforeVowel } from "./slips.mjs";
 
 const SLIPS = {
     "gita/sankara": [
@@ -65,7 +68,7 @@ const SLIPS = {
         ["āha- vikāra", "āha - vikāra"], ["saṅkalpatā -lakṣaṇena", "saṅkalpatā-lakṣaṇena"], ["vastu -yāthātmya", "vastu-yāthātmya"], 
     ],
     "upanisad/brhadaranyaka": [
-        [/\(\? ?\)/g, ""], ["svam (ātmānam) apīto", "svam apīto"], ["tavā'tmava (tmā vi) lakṣaṇa", "tavā'tmā vilakṣaṇa"], ["sādṛśyamiti (tiḥ)", "sādṛśyamitiḥ"], ["vina(naṃ)ṣṭuṃ", "vinaṃṣṭuṃ"], ["//22..//", "//22//"], ["cet! na", "cet, na"],
+        [/\(\? ?\)/g, ""], ["svam (ātmānam) apīto", "svam apīto"], ["vina(naṃ)ṣṭuṃ", "vinaṃṣṭuṃ"], ["//22..//", "//22//"], ["cet! na", "cet, na"],
         ["prakāśyate / to tvaipaniṣadam", "prakāśyate / taṃ tvaupaniṣadam"], [/^ADHYAYA \d$/, ""], ["4 -14", "4-14"],
         [/(?<=\(tai\.u\.2 \/ 1 \/ 1) \/ (?=\))/g, ""], ["gītā.4", "gītā 4"],
         ["'kuruteti:", "'kuruteti"], ["/ di pārivrājyam", "/ yadi pārivrājyam"],
@@ -146,8 +149,20 @@ const dashes = (text) => text
 /** A hyphen that touches one word only: a dash too, once the compounds broken in two are mended (SLIPS). */
 const loose = (text) => text.replace(/([^\s\d-])-(?=\s|$)/g, "$1 —").replace(/(\s)-(?=[^\s\d-])/g, "$1— ").replace(/(\?|\/|\||")\s*-(?=\S)/g, "$1 — ");
 
+/** The space a mark needs, where a file leaves it out or has it on the wrong side: after a comma, a semicolon, a question
+ *  mark; round a dash, a daṇḍa, a reference in brackets. (Quotation marks are seen to when the page is made: quoted().) */
+export const spaced = (text) => dashes(text.replace(/—{2,}/g, "—").replace(/(?<=[^\s—])—(?=\s|$)/g, " —"))
+    .replace(/(?<=\S)[^\S\n]+(?=[;,](?:\s|$|["\p{L}]))/gu, "").replace(/([;,?!])(?=[\p{L}'])/gu, "$1 ")
+    .replace(/(?<=[\p{L}\p{M}])(\/\/?|\|\|?)(?=["\s]|$)/gu, " $1").replace(/(?<=\s)(\/\/?|\|\|?)(?=[\p{L}[(])/gu, "$1 ")
+    .replace(/(?<=[\p{L}\p{M}/|])(\[[^\]\n]*\d[^\]\n]*\])/gu, " $1").replace(/(\[[^\]\n]*\d[^\]\n]*\])(?=\p{L})/gu, "$1 ");
+/** Śaṅkara on the Upaniṣads: his compounds are typed without hyphens, so that one between two words is a dash ("āha-yathā");
+ *  a full stop is a daṇḍa; and the number that closes a comment has one form, "//21//" or "//8-9//" ("//4,4.21//", "//21 // //"). */
+const closed = (text) => text.replace(/(?<=[\p{L}\p{M}?!"”)\]])-(?=[\p{L}"“'(])/gu, " — ").replace(/(?<=[\p{L}\p{M}])\.(?=\s+\p{L}|\s*$)/gu, " /")
+    .replace(/\s*\/\/\s*(?:[\d.,]*[.,])?(\d+)((?:\s*[-–—]+\s*\d+)*)\s*\/\/(?:\s*\/\/)?/g, (m, one, more) => ` //${one}${more ? `-${/\d+$/.exec(more)[0]}` : ""}//`);
+
 const used = new Set();
-export function mend(work, text) {
+/** `verse`: a line of the text itself, whose marks are left as the file has them. */
+export function mend(work, text, verse = false) {
     let t = text.normalize("NFC").replace(/(?<=^|\s|asaṃ)k p(?=t)/g, "kḷp"); // a lost ḷ
     (SLIPS[work] || []).forEach(([from, to], i) => { const was = t; t = typeof from === "string" ? t.split(from).join(to) : t.replace(from, to); if (t !== was) used.add(`${work} ${i}`); });
     if (work === "harivamsha") return t;
@@ -156,7 +171,9 @@ export function mend(work, text) {
     t = cited(t).replace(/\.{2,}/g, "…").replace(/,,/g, ",");
     // a compound of the four commentaries broken by a space ("pūjya- pūjya-pūjā") is one again
     if (/^gita\/(?:sridhara|madhusudana|visvanatha|baladeva)$/.test(work)) t = t.replace(/([\p{L}\p{M}])- (?=\p{L})/gu, "$1-");
-    return dashes(loose(t)).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    t = loose(t);
+    if (work.startsWith("upanisad/") && !verse) t = closed(t);
+    return beforeVowel(verse ? dashes(t) : spaced(t)).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 /** The slips of these works that nothing needed: the file has changed, or the entry is wrong. */
 export const unused = (...works) => works.flatMap((w) => (SLIPS[w] || []).filter((s, i) => s[2] !== 0 && !used.has(`${w} ${i}`)).map((s) => `${w}: ${s[0]}`));

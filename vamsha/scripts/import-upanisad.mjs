@@ -21,9 +21,10 @@
  * kept. What it mends, each described where it is done: the Kaṭha's
  * unnumbered verses; five Chāndogya passages numbered only "//5//" after a
  * reference outside the bold, and 4.17.10 typed twice; Bṛhadāraṇyaka 3.9.28's
- * ślokas (3.9.28:1 to :8) and numbers opened with a single bar; two
- * Taittirīya comments set apart from their passage; and three verses with
- * something in them that is not theirs (GIVEN). Slips of typing in the verses are put
+ * ślokas (3.9.28:1 to :8, the seventh typed twice, the first time without its
+ * last words) and numbers opened with a single bar; two Taittirīya comments set
+ * apart from their passage; and verses with something in them that is not
+ * theirs, or with something lost (GIVEN). Slips of typing in the verses are put
  * right from data/slips.json, those of the commentary from data/slips-upanisad.json.
  * attributions.html says the same for readers. */
 import fs from "node:fs";
@@ -51,13 +52,36 @@ const tidy = (s) => s.replace(/\s+/g, " ").trim();
 /* A line of the text: no daṇḍas at either end (the page sets its own). */
 const line = (s) => tidy(s).replace(/^[|/\s]+/, "").replace(/[|/\s]+$/, "");
 
-/* Three verses given as they are always read. The file has words of Śaṅkara's commentary typed
- * into Praśna 2.9; it breaks Praśna 6.8 one word too late; and it gives the last line of
- * Taittirīya 1.4.2 twice over, the second time misspelt (śāmāyantu). */
+/* Verses given as they are always read. The file has words of Śaṅkara's commentary typed into
+ * Praśna 2.9; it breaks Praśna 6.8 one word too late; and it gives the last line of Taittirīya
+ * 1.4.2 twice over, the second time misspelt (śāmāyantu). In the others it has lost something,
+ * restored from the Sringeri edition: the first words of Taittirīya 3.10.2; "breath" in Chāndogya
+ * 1.8.4, where it asks about food twice; one Gautama in Bṛhadāraṇyaka 2.6.3 (4.6.3 has him); the
+ * question in 3.4.1, as in 3.5.1; the close of 3.7.14; and the second half of 4.4.22, on which
+ * Śaṅkara's commentary stands in the file complete. 3.7.16 has two lines run into one. */
 const GIVEN = {
     "prasna 2 v9": () => ["indras tvaṃ prāṇa tejasā rudro 'si parirakṣitā", "tvam antarikṣe carasi sūryas tvaṃ jyotiṣāṃ patiḥ"],
     "prasna 6 v8": (l) => l.join(" / ").replace("tārayasīti namaḥ / paramaṛṣibhyo", "tārayasīti / namaḥ paramaṛṣibhyo").split(" / "),
     "taittiriya 1 v4-2": (l) => l.filter((x) => !x.startsWith("śāmāyantu")),
+    "taittiriya 3 v10-2": (l) => ["ya evaṃ veda", ...l],
+    "chandogya 1 v8-4": (l) => l.with(4, "prāṇasya kā gatir iti"),
+    "brhadaranyaka 2 v6-3": (l) => l.toSpliced(l.indexOf("māṇṭir gautamāt") + 1, 0, "gautamo gautamāt"),
+    "brhadaranyaka 3 v4-1": (l) => l.toSpliced(3, 0, "katamo yājñavalkya sarvāntaraḥ"),
+    "brhadaranyaka 3 v7-14": (l) => [...l, "ity adhidaivatam"],
+    "brhadaranyaka 3 v7-16": (l) => l.flatMap((x) => x.split(" | ")),
+    "brhadaranyaka 4 v4-22": (l) => [...l,
+        "etad dha sma vai tat pūrve vidvāṃsaḥ prajāṃ na kāmayante kiṃ prajayā kariṣyāmo yeṣāṃ no 'yam ātmāyaṃ loka iti",
+        "te ha sma putraiṣaṇāyāś ca vittaiṣaṇāyāś ca lokaiṣaṇāyāś ca vyutthāyātha bhikṣācaryaṃ caranti",
+        "yā hy eva putraiṣaṇā sā vittaiṣaṇā yā vittaiṣaṇā sā lokaiṣaṇā",
+        "ubhe hy ete eṣaṇe eva bhavataḥ",
+        "sa eṣa neti nety ātmā",
+        "agṛhyo na hi gṛhyate",
+        "aśīryo na hi śīryate",
+        "asaṅgo na hi sajyate",
+        "asito na vyathate na riṣyati",
+        "etam u haivaite na tarata ity ataḥ pāpam akaravam ity ataḥ kalyāṇam akaravam iti",
+        "ubhe u haivaiṣa ete tarati",
+        "nainaṃ kṛtākṛte tapataḥ"],
 };
 
 /* The body as a list of runs {bold, text, block}: block changes at every <p>,
@@ -235,9 +259,9 @@ function taittiriya(file) {
             (intros[next ? next[1] : vall] ||= []).push(...paras);
             continue;
         }
-        const last = t[1].trim().split(/\s+/).pop().replace(/^#TaittU_/, "");
-        // the note on "2.1.5" explains the end of 2.1, which the file gives as one paragraph, 2.1.1
-        const u = units.find((x) => x.ref === last) || [...units].reverse().find((x) => x.ref.split(".").slice(0, 2).join(".") === last.split(".").slice(0, 2).join("."));
+        // the note the file numbers 2.1.5 stands after the text of 2.8.5, and is on it ("sa yaś cāyaṃ puruṣe")
+        const last = t[1].trim().split(/\s+/).pop().replace(/^#TaittU_/, "").replace(/^2\.1\.5$/, "2.8.5");
+        const u = units.find((x) => x.ref === last);
         // a note set before the text it introduces (on 1.6.1) goes before its commentary
         if (!u) { (lead[last] ||= []).push(...paras); continue; }
         u.bh = [...(lead[last] || []), ...(u.bh || []), ...paras];
@@ -310,7 +334,10 @@ function split(key, ref) {
         case "prasna": case "svetasvatara": return { part: n[0], ref: `${n[0]}.${n[1]}`, id: `v${n[1]}` };
         // the Aitareya's second and third adhyāyas are one khaṇḍa each, numbered 2.1 to 2.6 in the file
         default: if (n.length === 2) n.splice(1, 0, 1);
-            // Bṛhadāraṇyaka 3.9.28 is seven ślokas, numbered 3.9.28:1 to :8 in the file
+            // Bṛhadāraṇyaka 3.9.28 is seven ślokas, numbered 3.9.28:1 to :8 in the file: its seventh is
+            // there twice, and the first time (:7) without its last words
+            if (n[3] === 7) return null;
+            if (n[3] === 8) n[3] = 7;
             return n[3] ? { part: n[0], ref: `${n[0]}.${n[1]}.${n[2]} (${n[3]})`, id: `v${n[1]}-${n[2]}-${n[3]}` } : { part: n[0], ref: `${n[0]}.${n[1]}.${n[2]}`, id: `v${n[1]}-${n[2]}` };
     }
 }
@@ -326,6 +353,7 @@ for (const u of UPANISADS) {
     const seen = new Set();
     for (const x of units) {
         const s = split(u.key, x.ref);
+        if (!s) continue;
         if (seen.has(`${s.part}:${s.id}`)) throw new Error(`${u.key}: ${x.ref} twice`);
         seen.add(`${s.part}:${s.id}`);
         let p = parts.find((q) => q.n === s.part);
@@ -338,8 +366,8 @@ for (const u of UPANISADS) {
     parts.forEach((p, i) => { if (p.n !== i + 1) throw new Error(`${u.key}: part ${i + 1} is missing`); });
     if (intro.length) parts[0].intro = intro;
     for (const [k, v] of Object.entries(intros)) parts[+k - 1].intro = v;
-    const right = (list) => list.map((x) => mend(`upanisad/${u.key}`, x)).filter(Boolean);
-    for (const p of parts) { if (p.intro) p.intro = right(p.intro); for (const v of p.verses) { v.l = right(v.l); if (v.bh) v.bh = right(v.bh); if (v.bh && !v.bh.length) delete v.bh; } }
+    const right = (list, verse) => list.map((x) => mend(`upanisad/${u.key}`, x, verse)).filter(Boolean);
+    for (const p of parts) { if (p.intro) p.intro = right(p.intro); for (const v of p.verses) { v.l = right(v.l, true); if (v.bh) v.bh = right(v.bh); if (v.bh && !v.bh.length) delete v.bh; } }
     const idle = unused(`upanisad/${u.key}`);
     if (idle.length) throw new Error(`scripts/mend.mjs has slips that are no longer in the file: ${idle.join("; ")}`);
     // the Taittirīya's file runs its words together, and the others a few: the anvaya's words set them apart

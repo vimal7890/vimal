@@ -300,7 +300,7 @@ ${c.items.map((x) => item(x, w)).join("\n")}
 ${c.after || ""}${c.doubts?.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
 <h2 id="h-notes">Notes on the text</h2>
 <ul>
-${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(x)}</li>` : `<li id="note-${x.id}"><a href="#${x.id}">${esc(x.n)}</a> ${x.html}</li>`)).join("\n")}
+${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(curly(x))}</li>` : `<li id="note-${x.id}"><a href="#${x.id}">${esc(x.n)}</a> ${x.html}</li>`)).join("\n")}
 </ul>
 </section>
 ` : ""}${pager(file, all[i - 1], all[i + 1])}</article>

@@ -24,10 +24,10 @@ export function right(work, chapter, verse, lines) {
  * itself is the vowel u (kim v anyad), and two mantras have the Vedic -āṃ, which is an -ān. */
 const SEED = /(?:^|\s)(?:[ou]|[hskgśṭdc]?[rlv]?[āīūe]|[hkś][rl]a|ai|h?au)ṃ$/;
 const VEDIC = /^(?:madhumāṃ astu|amṛtāṃ ṛtāvṛdh)/;
+export const beforeVowel = (l) => l.replace(/\S*ṃ(?= [aāiīuūṛṝḷeo])/g, (w, at, all) => (SEED.test(w) || VEDIC.test(all.slice(at)) ? w : `${w.slice(0, -1)}m`));
 export function level(lines) {
     return lines.map((l, i) => {
-        l = l.replace(/m (?!v )(?=['’]?[^\W\daeiou_]|['’]?[ṭḍṅñṇśṣ])/g, "ṃ ").replace(/ṃ(?= v )/g, "m")
-            .replace(/\S*ṃ(?= [aāiīuūṛṝḷeo])/g, (w, at, all) => (SEED.test(w) || VEDIC.test(all.slice(at)) ? w : `${w.slice(0, -1)}m`));
+        l = beforeVowel(l.replace(/m (?!v )(?=['’]?[^\W\daeiou_]|['’]?[ṭḍṅñṇśṣ])/g, "ṃ ").replace(/ṃ(?= v )/g, "m"));
         const on = lines.length > 3 && /^\s*['’]?[^aāiīuūṛṝḷeo\s]/.test(lines[i + 1] || "");
         return on || !/ṃ$/.test(l) || SEED.test(l) ? l : `${l.slice(0, -1)}m`;
     });

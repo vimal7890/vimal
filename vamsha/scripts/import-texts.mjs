@@ -27,10 +27,11 @@
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
  * so in `notes`, which the page shows. Slips of typing are put right one word at a time
  * (data/slips.json), or line by line from a printed edition (data/texts/fixes/<key>.json),
- * with what the file has. In the catalogue stand `fix`, a slip in one line, and `first`, what must
- * be mended in the file before its verses can be told apart, or a verse that it lacks. What the
- * file sets outside its verses (headings, colophons, variants) is left out, and counted in the
- * report: run with REPORT=<file> to read all of it. */
+ * with what the file has. Where a file runs its words together, data/texts/divided/<key>.json has
+ * its lines with the words set apart, in the same letters. In the catalogue stand `fix`, a slip in
+ * one line, and `first`, what must be mended in the file before its verses can be told apart, or a
+ * verse that it lacks. What the file sets outside its verses (headings, colophons, variants) is
+ * left out, and counted in the report: run with REPORT=<file> to read all of it. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

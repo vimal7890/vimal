@@ -107,11 +107,11 @@ suite(async ({ browser, ok, watch, V }) => {
     await choose(p, 'aruna', false);
 
     // the notes on the text of a commentary go with it
-    await p.goto(B + '6/26.html');
-    ok('a note on the text stands under the commentary it is about', await p.evaluate(() => { const n = document.querySelector('.flow #notes-sankara'); return !!n && n.closest('[data-show]').dataset.show === 'sankara-en' && /twice over/.test(n.textContent); }));
-    await p.goto(B + '18/66.html#notes-sridhara');
+    await p.goto(B + '12/12.html');
+    ok('a note on the text stands under the commentary it is about', await p.evaluate(() => { const n = document.querySelector('.flow #notes-sankara'); return !!n && n.closest('[data-show]').dataset.show === 'sankara-en' && /ranked below knowledge/.test(n.textContent); }));
+    await p.goto(B + '8/28.html#notes-sridhara');
     ok('a link to one shows its commentary, this once', await p.evaluate(() => { const n = document.querySelector('.flow #notes-sridhara'); return !!n && getComputedStyle(n.closest('[data-show]')).display !== 'none' && !n.closest('.flow').hidden; }));
-    await p.goto(B + '18/65.html');
+    await p.goto(B + '8/27.html');
     ok('…and does not change what is remembered', await p.evaluate(() => !document.querySelector('#show-sridhara-en').checked));
     ok('no script errors', !errs.length, [...new Set(errs)].join(' / '));
 

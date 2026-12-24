@@ -16,7 +16,8 @@
  *   - a long ṝ lost from a noun like pitṛ, leaving a hyphen (pit-n, n-ṇāṃ,
  *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back;
  *   - seven slips in the lines that say who speaks (SPEAKERS below) are put right, and
- *     slips of typing in the verses from data/slips.json.
+ *     slips of typing in the verses from data/slips.json;
+ *   - four passages that the file lacks (LOST below) are put in from other copies.
  *
  * Six of the books have their words run together, as Devanagari does
  * (manurāsīditi); divide.mjs sets them apart by the words of the anvaya, so

@@ -116,11 +116,14 @@ mended is written down where the import finds it.
 
 - **Sanskrit** comes from GRETIL (the Gītā's verses from Besant's book) by `scripts/import-*.mjs SOURCE_DIR`,
   run by hand; the comment at the top of each says which files it wants and what it
-  mends. The mends are in `data/slips.json` (slips of typing, a word at a time:
-  `slips.mjs`), `data/slips-upanisad.json` (the same for Śaṅkara's commentary on the Upaniṣads),
-  `data/texts/fixes/<key>.json` (lines put right from a printed edition, and
-  `apart`, words run together), `fix` in the catalogue (what must be mended before the verses can
-  be told apart) and `mend.mjs` (the commentaries). An import stops if a mend no longer fits.
+  mends. The mends are in `data/slips.json` (slips of typing in the verses, a word at a time:
+  `slips.mjs`, which also spells a final m one way), `data/slips-upanisad.json` and
+  `data/slips-gita.json` (the same for the commentaries, which `mend.mjs` puts in with its own
+  rules), `data/texts/fixes/<key>.json` (lines put right from a printed edition, and `apart`, pairs
+  of words that the file runs together), `data/texts/divided/<key>.json` (whole works that it runs
+  together, with their words set apart), `fix` in the catalogue (what must be mended before the
+  verses can be told apart), and `LOST` and `GIVEN` in the Bhāgavata's and the Upaniṣads' importers
+  (passages that the file lacks or garbles). An import stops if a mend no longer fits.
   Mend only what is plainly a slip; a reading that may be the edition's own stays.
 - **English** is one file per text: `data/texts/en/<key>.json`, `data/harivamsha/en.json`,
   `data/bhagavata/en-NN.json`, `data/upanisad/<key>-en.json`, `data/gita/besant.json`, `aruna.json`

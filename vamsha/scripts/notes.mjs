@@ -44,7 +44,9 @@ export function noteProblems(n, sa, en, paragraphs) {
     if (!paragraphs && n.p) bad.push("p is for the commentaries only");
     if (bad.length) return bad;
     const at = (t) => flat(paragraphs ? t[n.p - 1] || "" : t.join(" "));
-    if (n.sa && !at(sa).includes(n.sa)) bad.push(`“${n.sa}” is not in the Sanskrit`);
+    // (where the reading only adds a letter, the word it corrects is still found inside the mended one)
+    const text = n.sa && n.read?.includes(n.sa) ? at(sa).split(n.read).join(" ") : at(sa);
+    if (n.sa && !text.includes(n.sa)) bad.push(`“${n.sa}” is not in the Sanskrit${n.read && at(sa).includes(n.read) ? `, which has “${n.read}” already` : ""}`);
     if (n.read && n.read === n.sa) bad.push("read is the same as sa");
     if (n.en && !at(en).includes(n.en)) bad.push(`“${n.en}” is not in the English`);
     return bad;
@@ -89,10 +91,11 @@ export const mended = (list, notes = []) => ({
     notes: notes.filter((n) => n.kind !== "slip"),
 });
 
+const roman = (s) => esc(s.replace(/'/g, "’")); // the avagraha, as in the verses
 /** One note as HTML (without its <li>). */
 export function noteHtml(n) {
-    const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${esc(n.sa)}</i>)</span>` : "";
-    const read = n.read ? `<i lang="sa-Latn">${esc(n.read)}</i>` : "";
+    const word = n.sa ? `<span class="w"><span lang="sa">${esc(toDevanagari(n.sa))}</span> (<i lang="sa-Latn">${roman(n.sa)}</i>)</span>` : "";
+    const read = n.read ? `<i lang="sa-Latn">${roman(n.read)}</i>` : "";
     // its own quotation marks become single ones inside ours
     const en = n.en ? ` (“${esc(curly(n.en.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’")))}”)` : "";
     const say = n.note ? ` ${esc(curly(n.note))}` : "";

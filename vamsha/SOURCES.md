@@ -10,11 +10,27 @@ off that day; they and what was known of their sources are in git at `10c3dcd18`
 What holds for all of them:
 
 - **Slips of typing in the Sanskrit** are put right where a word is plainly not a word, or not the word
-  that the sentence needs, and nothing else is touched: `data/slips.json` lists 958 of them by verse,
-  as the file has them and as they should be, for the Rāmāyaṇa, the Harivaṃśa and the works under
-  All Texts; `data/gita/notes.json` 168 in the Gītā's commentaries and `data/bhagavata/notes.json` 327 in
-  the Bhāgavata (`"kind": "slip"`). A doubtful word that may be the edition's own reading stays, and
-  has a note on its page.
+  that the sentence needs, and nothing else is touched; some 12,800 in all. `data/slips.json` lists 3,643
+  by verse, as the file has them and as they should be; `data/slips-upanisad.json` 4,939 in Śaṅkara's
+  commentary on the Upaniṣads; `data/slips-gita.json` 3,909 in the commentaries on the Gītā; and
+  `data/bhagavata/notes.json` and `data/gita/notes.json` 327 and 15 more (`"kind": "slip"`). Claude read
+  the commentaries right through for them, and looked in the verses for what is no word, breaks the
+  metre or goes against the English; each was then judged in its sentence. More are surely left. A
+  doubtful word that may be the edition's own reading stays, and in the Gītā and the Bhāgavata has a
+  note on its page.
+- **Words that had dropped out** are put back where the metre, the sense and the English show what stood
+  there: in the Mārkaṇḍeya 8.111 *pautra*, 8.119 *kva*, 8.173 *daṣṭaṃ*, 28.24 *dehasya*, 29.19 *ca*,
+  35.45 *anvakṣam icchayā*, 74.1 *bhuvi* and the last words of 87.15; in the Devī Gītā 1.74 *śrutvā*,
+  5.40 *arkapatraiś* and 8.42 *mama*; *bhūta* in Vivekacūḍāmaṇi 97; and in Vaiśeṣika Sūtra 1.1.12
+  and 2.2.17. What the Bhāgavata, the Upaniṣads and Śaṅkara's commentaries had lost is from other
+  copies, which are named below.
+- **A final m** is written one way: ṃ before a consonant, m before a vowel and at the end of a line
+  (`level()` in `scripts/slips.mjs`). The files have it now one way and now the other; only the
+  Kauṣītaki Brāhmaṇa's writes m throughout, and stays so.
+- **Words run together** in the files of seven works, as Devanagari writes them, are set apart in the
+  transliteration: Claude divided the Mārkaṇḍeya Purāṇa, the Devī Gītā, the Ṛtusaṃhāra, the
+  Vivekacūḍāmaṇi and the Sāṃkhya, Nyāya and Vaiśeṣika Sūtras by eye (`data/texts/divided/`), and the
+  import checks that no letter is changed.
 - **Verses that a translation lacks**, 299 in all, are in Claude's English, made from the Sanskrit and
   not checked by a scholar: `data/ours.json`. A chapter that has some says which they are. Only
   fifteen sūtras of the Kāma Sūtra have no English, by choice (see there).
@@ -48,9 +64,11 @@ GRETIL's files were normalised by Reinhold Grünendahl and converted to TEI by M
 
 The works that the commentators quote are named in full here (“Bṛhadāraṇyakopaniṣad 4.4.22” for the files' “BAU 4.4.22” or “bṛ.u.4 / 4 / 22”), since Devanagari has no way to print the abbreviations; the typists' own notes and signs are taken out, and signs that the files lost are put back. `scripts/mend.mjs` lists all of it.
 
+Claude read all six right through in December 2026, and 3,909 slips of typing are put right (`data/slips-gita.json`: 457 in Śaṅkara's, 402 in Rāmānuja's, 532 in Śrīdhara's, 1,064 in Madhusūdana's, 531 in Viśvanātha's and 923 in Baladeva's). Śaṅkara's was then compared with [the edition of the Sringeri Maṭha](https://advaitasharada.sringeri.net/), and what the file had lost is put back from it: the whole introduction to chapter 5, and a line or more on 2.55, 2.69, 7.23, 11.21, 11.35, 13.23 and 16.1. In the other five, places where words seem to be missing are left as they are, many of them with a note.
+
 ### Śaṅkara on chapter 18
 
-GRETIL's text of Śaṅkara's commentary stops at chapter 17 (“BhG 18 not included”). Chapter 18 is transcribed for this site from *The Works of Sri Sankaracharya*, vol. 12 (Sri Vani Vilas Press, Srirangam, 1910), which is in the public domain: pages 488 to 572 of the [Internet Archive's scan](https://archive.org/details/BhagavadGitaBhashyaAdiSankara2). The transcription was made from the page images by Claude, an AI model made by Anthropic, with the scan's own OCR only as an aid, and it has not been checked by a scholar. Each of the 78 verses as printed was compared letter by letter with the verse shown on this site; where they differ, it is the edition's reading. That copy lacks two stretches: page 563, and the end of the comment on 18.1 with verse 2 and the start of its comment (between pages 488 and 489). These are transcribed in the same way from the edition of Hari Raghunath Bhagavat (Ashtekar & Co., Poona, 1929; [Internet Archive](https://archive.org/details/iorq_gita-bhashya-of-shankara-acharya-edited-by-hari-raghunath-1929-ashtekar-co.-puna)), pages 255–256 and 296, without the catchwords that edition puts before each comment. Forty-eight evident misprints of the 1910 edition are corrected (*anātmavit* for *aṃnātmavit*, *guhyataraṃ* for *guhyanaraṃ* and the like); each is listed in `vamsha/data/gita/sankara-18.json`. As in GRETIL, the colophons are left out. The text is kept in Roman transliteration and shown in Devanagari, like the rest.
+GRETIL's text of Śaṅkara's commentary stops at chapter 17 (“BhG 18 not included”). Chapter 18 is transcribed for this site from *The Works of Sri Sankaracharya*, vol. 12 (Sri Vani Vilas Press, Srirangam, 1910), which is in the public domain: pages 488 to 572 of the [Internet Archive's scan](https://archive.org/details/BhagavadGitaBhashyaAdiSankara2). The transcription was made from the page images by Claude, an AI model made by Anthropic, with the scan's own OCR only as an aid, and it has not been checked by a scholar. Each of the 78 verses as printed was compared letter by letter with the verse shown on this site; where they differ, it is the edition's reading. That copy lacks two stretches: page 563, and the end of the comment on 18.1 with verse 2 and the start of its comment (between pages 488 and 489). These are transcribed in the same way from the edition of Hari Raghunath Bhagavat (Ashtekar & Co., Poona, 1929; [Internet Archive](https://archive.org/details/iorq_gita-bhashya-of-shankara-acharya-edited-by-hari-raghunath-1929-ashtekar-co.-puna)), pages 255–256 and 296, without the catchwords that edition puts before each comment. Fifty-five evident misprints of the 1910 edition are corrected (*anātmavit* for *aṃnātmavit*, *guhyataraṃ* for *guhyanaraṃ* and the like); each is listed in `vamsha/data/gita/sankara-18.json`. As in GRETIL, the colophons are left out. It is shown in the Devanagari of the print, which keeps more of the words apart than the rest does, and also kept in Roman transliteration.
 
 ### The commentaries in English
 
@@ -82,9 +100,11 @@ GRETIL marks the file as under revision. Its verse numbers are kept, with these 
 
 - **Words run together:** six of the books have their words run together, as Devanagari writes them (*manurāsīditi*). In the transliteration they are set apart by the words of the anvaya (*manur āsīd iti*: `scripts/divide.mjs`); no letter changes.
 
-- **Speakers:** seven slips in the lines that say who speaks are put right.
+- **Speakers:** seven slips in the lines that say who speaks are put right, and three speakers typed into the line of a verse, or on to the end of the verse before (10.59.1, 11.19.28 and 11.19.33), stand above it.
 
-Where GRETIL skips a number (3.25.33, 4.21.45, 8.7.5, 11.11.13), gives two verses one number (4.29.46, 47, 76 and 77, and 5.26.2), or repeats a verse word for word (10.89.56), the chapter says so.
+- **Lost passages:** four that the file lacks are put in from other copies. Since the numbers here are the file's, 5.1.33, on the seven seas, is a second 5.1.32, and 5.3.20, the birth of Ṛṣabha, is 5.3.19; they and 5.21.19 are as [SanskritSahitya.org](https://www.sanskritsahitya.org/) has them. Where 10.89.56 should be, the file has 10.89.55 a second time; it is as [Vedabase](https://vedabase.io/en/library/sb/10/89/54-56/) has it.
+
+Where GRETIL skips a number (3.25.33, 4.21.45, 8.7.5, 11.11.13), or gives two verses one number (4.29.46, 47, 76 and 77, and 5.26.2), the chapter says so.
 
 ### The English translation
 
@@ -104,7 +124,7 @@ The English is a new translation made for this site by Claude, an AI model made 
 
 The text is GRETIL's e-text of the Rāmāyaṇa, [sa_rAmAyaNa](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml): the constituted text of the Baroda critical edition (1960–75), from John Smith's Rāmāyaṇa-Page. Its data entry is by Muneo Tokunaga, its first revision by John Smith, and it was proofread by Robert Chen, Yves Codet, James L. Fitzgerald, Giulio Geymonat, Arlo Griffiths, Krešimir Krnic, Kirti Kulkarni, Christopher Minkowski, Sven Sellmer and Michael Slouber. Reinhold Grünendahl normalised it and Maximilian Mehner converted it to TEI. It is distributed under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licence, and the reader's pages are shared under the same licence. The Devanagari, and the daṇḍas of both scripts, are set mechanically.
 
-The numbering is clean: its seven kāṇḍas have 76, 111, 71, 66, 66, 116 and 100 sargas, 606 in all, and 18,761 verses, numbered without a gap or a repeat; the import stops if that ever changes. In 5.15 two lines share one line id in GRETIL's file; the reader anchors by verse, not by line id, so nothing is affected. The words are not quite so clean: 377 slips of typing are put right.
+The numbering is clean: its seven kāṇḍas have 76, 111, 71, 66, 66, 116 and 100 sargas, 606 in all, and 18,761 verses, numbered without a gap or a repeat; the import stops if that ever changes. In 5.15 two lines share one line id in GRETIL's file; the reader anchors by verse, not by line id, so nothing is affected. The words are not quite so clean: 504 slips of typing are put right.
 
 The numbering is the critical edition's, which is shorter than the vulgate. The family trees cite the Rāmāyaṇa by Ralph T. H. Griffith's book and canto, which follow the vulgate, and those citations are left as they are; the numbers differ in places.
 
@@ -132,7 +152,7 @@ The legacy header labels this as text with pāda markers and points to a separat
 
 GRETIL distributes the e-text under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and the reader pages are shared under the same licence. GRETIL's licence statement is accompanied by a notice that the file was provided in good faith and will be removed pending resolution if a copyright claim is made. That unresolved notice is disclosed here; the reader follows the licence GRETIL publishes and does not include the edition's apparatus or introduction.
 
-The importer checks the 118 chapters, 6,072 numbered verses, 1,633 star passages and 4,650 star-passage lines against this source version, including their order and line numbering. It corrects seven unmistakable reference slips, without changing Sanskrit: `HV_58` to 58.58 between 58.57 and 59.1; `HV_24` to 64.24 between 64.23 and 65.1; `HV_70-18` (with `n="HV_70,18"`) to 70.18 between 70.17 and 70.19; the second `HV_105.6` after 106.5 to 106.6, before 106.7; `HV_108.4` between 109.3 and 109.5 to 109.4; `HV_09.29` between 109.28 and 109.30 to 109.29; and `*HV_197.85*1201` between 107.85 and 107.86 to `*HV_107.85*1201`. Chapter 65 has no main verse 65.28; the source instead places star passage `*HV_65.28*742` within verse 65.29, and the reader preserves that numbering gap. The unusual chapter-108 IDs `xHV_108x1205.3x1205A` and `xHV_108x1259.3x1259A` are retained. The source splits `*HV_113.44cd*1512` around other star passages; its unsuffixed lead and its :1 and :2 lines remain separate and in source order. Sixty slips of typing in the verses are put right; one line of a star passage in 113, “śrāvayitvā tu pā.ne”, is broken in the file and could not be made out.
+The importer checks the 118 chapters, 6,072 numbered verses, 1,633 star passages and 4,650 star-passage lines against this source version, including their order and line numbering. It corrects seven unmistakable reference slips, without changing Sanskrit: `HV_58` to 58.58 between 58.57 and 59.1; `HV_24` to 64.24 between 64.23 and 65.1; `HV_70-18` (with `n="HV_70,18"`) to 70.18 between 70.17 and 70.19; the second `HV_105.6` after 106.5 to 106.6, before 106.7; `HV_108.4` between 109.3 and 109.5 to 109.4; `HV_09.29` between 109.28 and 109.30 to 109.29; and `*HV_197.85*1201` between 107.85 and 107.86 to `*HV_107.85*1201`. Chapter 65 has no main verse 65.28; the source instead places star passage `*HV_65.28*742` within verse 65.29, and the reader preserves that numbering gap. The unusual chapter-108 IDs `xHV_108x1205.3x1205A` and `xHV_108x1259.3x1259A` are retained. The source splits `*HV_113.44cd*1512` around other star passages; its unsuffixed lead and its :1 and :2 lines remain separate and in source order. 155 slips of typing in the verses are put right; one line of a star passage in 113, “śrāvayitvā tu pā.ne”, is broken in the file and could not be made out.
 
 ### The English translation
 
@@ -170,17 +190,23 @@ GRETIL's numbering is kept, written as the Upaniṣads are usually cited (Kaṭh
 
 - **Kaṭha:** thirteen verses have no number in the file. Twelve end in the refrain “etad vai tat”, set as a line of its own with the number, which is joined to the verse; the other, 1.2.15, takes the number after the verse before it.
 
-- **Chāndogya:** five passages (3.15.5, 4.7.1, 4.7.2, 6.2.4 and 8.3.5) are given only in a second typing, numbered “//5//” after a reference outside the text; they are taken from it. Passage 4.17.10 is typed twice, once without its number; it is shown once.
+- **Chāndogya:** five passages (3.15.5, 4.7.1, 4.7.2, 6.2.4 and 8.3.5) are given only in a second typing, numbered “//5//” after a reference outside the text; they are taken from it. Passage 4.17.10 is typed twice, once without its number; it is shown once. In 1.8.4 a word that had dropped out (*prāṇasya*, “breath”) is put back.
 
-- **Bṛhadāraṇyaka:** the ślokas of 3.9.28 are numbered 3.9.28 (1) to (8) as in the file; the eighth repeats the seventh and adds its last words, “tiṣṭhamānasya tadvida iti”. A half-line repeated after 3.8.9 is shown once.
+- **Praśna:** some words of the commentary, typed into the text of 2.9, are taken out, and the lines of 6.8 part where they should.
 
-- **Taittirīya:** Śaṅkara's comment that begins 1.6 stands before its text in the file, and his comment on the end of 2.1 is numbered 2.1.5; both are shown with the passage they explain.
+- **Bṛhadāraṇyaka:** the ślokas of 3.9.28 are numbered 3.9.28 (1) to (7) as in the file, which gives the seventh a second time with its last words, “tiṣṭhamānasya tadvida iti”; it is shown once, whole. A half-line repeated after 3.8.9 is shown once. What the file had lost is put back from the Sringeri edition (see below): the second half of 4.4.22, the question in 3.4.1, “ity adhidaivatam” at the end of 3.7.14 and one of the two Gautamas in the line of teachers in 2.6.3.
 
-The commentary is GRETIL's, shown in Devanagari, with its own numbering taken out. The Bṛhadāraṇyaka's was typed from a poor copy, with letters taken for others that look like them in the script, and in several files one sign stands for both the avagraha and quotation marks. What the sentence settles is put right when the text is imported: 336 single places, listed in `data/slips-upanisad.json` as the file has them and as they should be (310 of them in the Bṛhadāraṇyaka), and the letters that file confuses throughout (`scripts/mend.mjs`: *ttk* for *kt*, *dv* for *ddh*). They were found by looking for sequences of letters that are rare in the rest of the library's Sanskrit, and each was read in its sentence; more are surely left. One stood in an Upaniṣad's own text: Īśa 8 has *yāthātathyato 'rthān*, where the file sets the avagraha after the *r*. It is the commentary tradition ascribes to Śaṅkara; whether he wrote every part of it is not settled here.
+- **Taittirīya:** Śaṅkara's comment that begins 1.6 stands before its text in the file, and his comment on the end of 2.1 is numbered 2.1.5; both are shown with the passage they explain, as is his comment on 2.8.5, which the file has elsewhere. The last line of 1.4.2, typed twice, is given once, and 3.10.2 has its first words, “ya evaṃ veda”.
+
+The commentary is GRETIL's, shown in Devanagari. The files were typed from poor copies, the Bṛhadāraṇyaka's above all: letters are taken for others that look like them in the script, words and whole lines are left out, and in several files one sign stands for both the avagraha and quotation marks. In December 2026 Claude read them through, and then compared them, and the Upaniṣads they explain, with [the edition of the Sringeri Maṭha](https://advaitasharada.sringeri.net/), as one would with a printed book. What the sentence settles is put right when the text is imported: 4,939 places in the commentary, listed in `data/slips-upanisad.json` as the file has them and as they should be (3,188 of them in the Bṛhadāraṇyaka), 411 in the Upaniṣads themselves (`data/slips.json`), and the letters that the Bṛhadāraṇyaka's file confuses throughout (`scripts/mend.mjs`: *ttk* for *kt*, *dv* for *ddh*). Where the edition reads otherwise and both make sense, GRETIL's reading stays.
+
+What the files had lost of the commentary is put back from that edition: a line or more in 121 places, the longest in the introduction to the Taittirīya and in the comments on Māṇḍūkya 7, Chāndogya 2.2.1, 2.23.1, 3.6.1 and 8.7.1, and Bṛhadāraṇyaka 5.1.1, 5.2.3, 6.4.1 and 6.4.3. The edition's site reserves its rights; what is taken from it is only the words of texts many centuries old, and nothing of its own.
+
+The marks are set by rule: a space after a comma and its like, a dash where a hyphen stood between two words, and one form for the number that closes a comment. It is the commentary tradition ascribes to Śaṅkara; whether he wrote every part of it is not settled here.
 
 ### The English translation
 
-The English is a new translation made for this site by Claude, an AI model made by Anthropic. It was made passage by passage from GRETIL's Sanskrit, to a written style guide, without consulting any published translation. It has not been checked by a scholar: read it with the Sanskrit, and trust the Sanskrit where they differ. Where the text itself is at fault (the verb “smells” given twice in Bṛhadāraṇyaka 2.4.14), the English follows the evident reading. Where words are missing, the English gives the sense in square brackets. As a translation of a CC BY-NC-SA text, it is shared under the same licence. Śaṅkara's commentary is not translated yet.
+The English is a new translation made for this site by Claude, an AI model made by Anthropic. It was made passage by passage from GRETIL's Sanskrit, to a written style guide, without consulting any published translation. It has not been checked by a scholar: read it with the Sanskrit, and trust the Sanskrit where they differ. Words in square brackets are supplied for the sense. As a translation of a CC BY-NC-SA text, it is shared under the same licence. Śaṅkara's commentary is not translated yet.
 
 ### What is not here, and why
 
@@ -212,7 +238,7 @@ The import takes the text and leaves out what surrounds it: headings, colophons,
 
 - **[Viṣṇu Purāṇa](https://vimal.my/vamsha/texts/vishnu-purana/)**: [sa_viSNupurANa-crit](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_viSNupurANa-crit.xml), data entry by Peter Schreiner, from M. M. Pathak’s critical edition (Vadodara, 1997–99). The star passages and two insertions (after 5.38.53 and 6.1.1), which the critical edition sets outside its text, and its list of variants are left out. English by Manmatha Nath Dutt, from [A Prose English Translation of Vishnupuranam (Calcutta, 1896), based on H. H. Wilson’s](https://www.gutenberg.org/ebooks/66208); in the public domain. From Project Gutenberg. He translated the text printed in his day, in prose and without verse numbers. His English was matched to the critical edition for this site, so a sentence may stand a verse early or late, most often in the genealogies of book 4, and the few passages the edition does not have are left out. One verse, 2.14.26, is in Claude's English. His footnotes are left out and plain misprints corrected.
 
-- **[Mārkaṇḍeya Purāṇa](https://vimal.my/vamsha/texts/markandeya-purana/)**: [sa_mArkaNDeyapurANa1-93](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mArkaNDeyapurANa1-93.xml), data entry by members of the SANSKNET project. GRETIL has chapters 1–93, through the Devī Māhātmya. In 69.53 the file has some letters garbled; they are left out and shown as …. English by F. Eden Pargiter, from [The Mārkaṇḍeya Purāṇa (Bibliotheca Indica, Calcutta: Asiatic Society, 1904)](https://archive.org/details/cu31924022991974); in the public domain. He translated the Calcutta edition of 1862. Thirteen verses here are not in it and are in Claude's English: 52.32, 74.61, 75.77, 76.58, 82.19, 83.20, 83.41, 83.42, 85.27, 85.31, 85.33, 87.20 and 91.11. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site.
+- **[Mārkaṇḍeya Purāṇa](https://vimal.my/vamsha/texts/markandeya-purana/)**: [sa_mArkaNDeyapurANa1-93](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mArkaNDeyapurANa1-93.xml), data entry by members of the SANSKNET project. GRETIL has chapters 1–93, through the Devī Māhātmya. In 69.53 the file has some letters garbled; they are left out and shown as …. In 89.10 it has 89.9 a second time; what should stand there is from the usual text of the Devī Māhātmya. It was typed carelessly: 1,076 slips are put right. English by F. Eden Pargiter, from [The Mārkaṇḍeya Purāṇa (Bibliotheca Indica, Calcutta: Asiatic Society, 1904)](https://archive.org/details/cu31924022991974); in the public domain. He translated the Calcutta edition of 1862. Thirteen verses here are not in it and are in Claude's English: 52.32, 74.61, 75.77, 76.58, 82.19, 83.20, 83.41, 83.42, 85.27, 85.31, 85.33, 87.20 and 91.11. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site.
 
 - **[Devī Gītā](https://vimal.my/vamsha/texts/devi-gita/)**: [sa_devIgItA](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_devIgItA.xml). English by Swami Vijnanananda, from [The Srimad Devi Bhagawatam (Sacred Books of the Hindus 26, Allahabad, 1921–22)](https://archive.org/details/SrimadDeviBhagavatamEnglish); in the public domain. The e-text is by sacred-texts.com. This is chapters 31 to 40 of book 7. His translation is free and expanded, with explanations of his own worked into it, so it often says more than the Sanskrit. His separate notes are left out. Matched to the verses here for this site.
 
