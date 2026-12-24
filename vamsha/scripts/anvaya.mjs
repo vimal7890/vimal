@@ -18,9 +18,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const ANVAYA_SHOW = { key: "anvaya", label: "Anvaya (word by word)", on: true };
-
-export const ANVAYA_CREDIT = (up) => `Anvaya (the words in prose order, each with its meaning) made for this site by Claude, an AI model made by Anthropic; not checked by a scholar. <a href="${up}attributions.html#anvaya">About the anvaya</a>.`;
 
 /** {v1: [[word, meaning], …], …} from the text of a file; throws on a line it cannot read. */
 export function parseAnvaya(text, name = "anvaya") {
@@ -54,10 +51,6 @@ export function loadAnvaya(text, part, verses) {
     if (wrong.length) throw new Error(`${name}:\n  ${wrong.join("\n  ")}`);
     return data;
 }
-
-/** The words as a running paragraph: “word… meaning; word… meaning.” */
-export const anvayaHtml = (words, esc, lang = "sa-Latn") =>
-    `<p class="anvaya">${words.map(([w, m]) => `<span class="aw"><i lang="${lang}">${esc(w)}</i>… ${esc(m)}</span>`).join("; ")}.</p>`;
 
 export function checkPart(data, verses) {
     const ids = new Set(verses.map((v) => v.id));

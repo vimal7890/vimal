@@ -17,6 +17,9 @@ const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/texts/${f}`, imp
 /** Whose the English is, and of what year: "Georg Bühler, 1886". */
 const translator = (e) => `${e.short || e.by}, ${/(\d{4}(?:–\d{2,4})?)(?!.*\d{4})/.exec(e.from)[1]}`;
 
+/** Whose the Sanskrit is, and the anvaya where there is one. */
+const sanskrit = (w, words) => `${w.edition ? `${w.edition.replace(/ \([^)]*\)/g, "")}, from GRETIL` : "GRETIL’s text"}${words ? "; anvaya by Claude, an AI model" : ""}`;
+
 function chapters(w) {
     const en = read(`en/${w.key}.json`).chapters, all = read(`${w.key}.json`).chapters, single = all.length === 1;
     const stray = Object.keys(en).filter((id) => !all.some((c) => c.id === id));
@@ -34,7 +37,8 @@ function chapters(w) {
             .map(({ from, to, en, own }) => (from === to ? { ...verses[from], en: html(en), none: !en, own } : { verses: verses.slice(from, to + 1), en: html(en) }));
         return {
             n: c.ref.split(".").pop(), ref: c.ref, id: c.id, file: `texts/${w.key}/${single ? "index" : c.id}.html`,
-            title: single ? "" : titleOf(`texts/${w.key}/${c.id}`), doubts: c.notes, items, ...creditOf(translator(w.english), items, w.unit),
+            title: single ? "" : titleOf(`texts/${w.key}/${c.id}`), doubts: c.notes, items, glossed: !!words,
+            credit: { sa: sanskrit(w, words), ...creditOf(translator(w.english), items, w.unit).credit },
         };
     });
 }
@@ -46,7 +50,7 @@ function divisions(w, list) {
         over: en, title: "", sa,
         chapters: list.filter((c) => c.ref.startsWith(letter)).map((c) => {
             const n = c.ref.slice(letter.length).replace("-", "–");
-            return { ...c, n, ref: letter === "m" ? `${en.toLowerCase()} ${n}` : n, over: cap(one ? `${one} ${n}` : `${en}, ${n}`), sa: `${sa} ${devNum(n)}` };
+            return { ...c, n, ref: letter === "m" ? `${en.toLowerCase()} ${n}` : n, over: cap(one ? `${one}${n.includes("–") ? "s" : ""} ${n}` : `${en}, ${n}`), sa: `${sa} ${devNum(n)}` };
         }),
     }));
     if (!w.part) return [{ chapters: list }];
@@ -55,14 +59,18 @@ function divisions(w, list) {
 }
 
 let made = null;
-export const texts = () => (made ||= read("catalogue.json").works.map((w) => ({
-    at: `texts/${w.key}`, key: "vamsha-texts-show", source: `text-${w.key}`, unit: w.unit, prose: !!w.unit, note: w.partial,
-    layers: ["sa", "iast", "anvaya", "en"],
-    division: w.part && ["book", w.part], chapter: w.ch && [w.ch === "Sarga" ? "canto" : "chapter", w.ch],
-    credit: { sa: w.edition ? `${w.edition.replace(/ \([^)]*\)/g, "")}, from GRETIL` : "GRETIL’s text", en: translator(w.english) },
-    divisions: divisions(w, chapters(w)),
-    from: w,
-})));
+export const texts = () => (made ||= read("catalogue.json").works.map(work));
+function work(w) {
+    const list = chapters(w);
+    return {
+        at: `texts/${w.key}`, key: "vamsha-texts-show", source: `text-${w.key}`, unit: w.unit, prose: !!w.unit, note: w.partial,
+        layers: ["sa", "iast", "anvaya", "en"],
+        division: w.part && ["book", w.part], chapter: w.ch && [w.ch === "Sarga" ? "canto" : "chapter", w.ch],
+        credit: { sa: sanskrit(w, list.some((c) => c.glossed)), en: translator(w.english) },
+        divisions: divisions(w, list),
+        from: w,
+    };
+}
 
 /** The list of all the books, in the bookcase's groups and in its order. */
 export const booksList = (from) => GROUPS.map((g) => `<h2 class="toc-part">${esc(g.en)}</h2>

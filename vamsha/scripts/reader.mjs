@@ -2,7 +2,7 @@
  * credit looks and works the same in all of them. A reader's script (ramayana.mjs, texts.mjs …)
  * only says what its text is, as one or more works:
  *
- *   { at, key, layers, division, chapter, unit, credit, source, note, hint, divisions }
+ *   { at, key, layers, division, chapter, unit, credit, source, note, divisions }
  *
  *   at         the folder of its pages: "ramayana", "texts/yoga-sutra". Its names and the one line
  *              about it are those of the bookcase (BOOKS in book.mjs)
@@ -14,7 +14,6 @@
  *   credit     { sa, en }: whose each text is, in a few words
  *   source     the text's entry in attributions.html
  *   note       a sentence the title page needs, where the text is not whole
- *   hint       what a reader should know of how the book works, said after the facts on its title page
  *   divisions  [{ n, title, sa, about, dir, chapters }]: one, without a title, for a text that is not
  *              divided. With `dir` ("1") a division has a page of its own, which lists its chapters;
  *              without, its chapters are listed under its name in the book's contents
@@ -50,7 +49,7 @@ export const count = (n, one) => `${num(n)} ${one}${n === 1 ? "" : "s"}`;
 export const short = (s, n) => (s.length <= n ? s : `${s.slice(0, n + 1).replace(/[\s,;:.–—-]*\s\S*$/, "")}…`);
 /** One typography for every translation: straight quotation marks and apostrophes are made curly,
  *  two hyphens a dash, with no space about it (but where a line ends), and three stops an ellipsis. */
-export const curly = (s) => s.replace(/\s*--+\s*/g, "—").replace(/(?<=\S)[^\S\n]*—[^\S\n]*(?=\S)/g, "—").replace(/\.{3,}/g, "…")
+export const curly = (s) => s.replace(/\s*--+\s*/g, "—").replace(/(?<=\S)[^\S\n]*—[^\S\n]*(?=\S)/g, "—").replace(/(\S)[^\S\n]+—$/, "$1—").replace(/\.{3,}/g, "…")
     .replace(/(^|[\s([{—–‘-])"(?=\S)/g, "$1“").replace(/"/g, "”")
     .replace(/(^|[\s([{—–“-])'(?=(?:tis|twas|twere|twill|twixt|neath|gainst|tween|mid|mongst)\b)/gi, "$1’")
     .replace(/(^|[\s([{—–“-])'(?=\S)/g, "$1‘").replace(/'/g, "’");
@@ -184,7 +183,7 @@ function item(x, { prose, href, english }) {
     const verses = x.verses || [x], [a] = verses, z = verses[verses.length - 1], one = verses.length === 1;
     const n = one ? a.n : `${a.n}–${z.n.split(".").pop()}`, to = href?.(a);
     return `<div class="bv${prose || a.prose ? " prose" : ""}"${one ? ` id="${a.id}"` : ""}>
-<p class="bv-n"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
+<p class="bv-n${n.length > 6 && /[^\d.–-]/.test(n) ? " named" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
 <div class="bv-sa">
 ${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-n="${esc(v.n)}">\n${sanskrit(v)}\n</div>`).join("\n")}
 </div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en">${x.enSp ? `<p class="speaker">${esc(curly(x.enSp))}</p>` : ""}<p>${x.en}</p></div>` : x.none ? `\n<div class="bv-en" data-show="en"><p class="range">Not translated here.</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
@@ -273,7 +272,7 @@ export function workPages(w, site) {
         return credits(`Sanskrit: <a href="${to}">${esc(sa)}</a>`, `English: <a href="${to}">${esc(en)}</a>`);
     };
     const facts = `${[divided && w.division ? count(w.divisions.length, w.division[0]) : "", single ? "" : count(all.filter(({ c }) => !c.extra).length, w.chapter[0]), count(sum(all, ({ c }) => versesOf(c)), unit)].filter(Boolean).join(", ")}.${w.note ? ` ${esc(w.note)}` : ""}`;
-    const front = (file, c) => titlePage({ sa: book.sa, en: book.en, about: book.about, facts: w.hint ? `${facts}<br>${w.hint}` : facts, by: by(file, c) });
+    const front = (file, c) => titlePage({ sa: book.sa, en: book.en, about: book.about, facts, by: by(file, c) });
     const partFile = (d) => `${w.at}/${d.dir}/index.html`;
 
     /* ---- the chapters ---- */

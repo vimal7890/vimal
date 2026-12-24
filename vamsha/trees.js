@@ -36,7 +36,9 @@
         return name;
     }
     function fromHash() {
-        const el = /^#[tlc]-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        let id = '';
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a % by itself cannot be read */ }
+        const el = /^[tlc]-/.test(id) && document.getElementById(id);
         if (!el) return;
         const fold = el.closest('details');
         if (fold) fold.open = true;

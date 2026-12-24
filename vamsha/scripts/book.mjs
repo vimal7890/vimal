@@ -70,7 +70,7 @@ export const GROUPS = [
     ] },
     { key: "law", en: "Law and statecraft", books: [
         { at: "texts/manusmriti", en: "Manusmṛti", sa: "मनुस्मृतिः", w: 62, h: 90, cloth: "#3f2015", about: "Manu on the creation, the stages of life, kings and law." },
-        { at: "texts/yajnavalkya-smriti", en: "Yājñavalkya Smṛti", sa: "याज्ञवल्क्यस्मृतिः", w: 48, h: 86, cloth: "#5e1f1f", about: "Conduct, legal procedure and penance, in three books." },
+        { at: "texts/yajnavalkya-smriti", en: "Yājñavalkya Smṛti", sa: "याज्ञवल्क्यस्मृतिः", w: 48, h: 86, cloth: "#5e1f1f", about: "Conduct, legal procedure and penance." },
         { at: "texts/parashara-smriti", en: "Parāśara Smṛti", sa: "पराशरस्मृतिः", w: 44, h: 83, cloth: "#5a4420", about: "The law-book that names itself the one for the Kali age." },
         { at: "texts/narada-smriti", en: "Nārada Smṛti", sa: "नारदस्मृतिः", w: 46, h: 85, cloth: "#3f2a3c", about: "Courts, evidence, and the eighteen titles of dispute." },
         { at: "texts/vishnu-smriti", en: "Viṣṇu Smṛti", sa: "विष्णुस्मृतिः", w: 54, h: 86, cloth: "#1f3a52", about: "A hundred chapters of law, spoken by Viṣṇu to the Earth." },

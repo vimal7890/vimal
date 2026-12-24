@@ -105,6 +105,14 @@ suite(async ({ browser, ok, watch, V }) => {
     await choose(p, 'iast');
     await choose(p, 'en');
     ok('…until it is ticked again', await shown('.iast') && await shown('.bv-en'));
+    const ticks = await p.evaluate(() => {
+        const boxes = [...document.querySelectorAll('.show-form input:not(:disabled)')];
+        for (const b of boxes) if (b.checked) b.click();
+        const last = boxes.filter((b) => b.checked).length;
+        for (const b of boxes) if (!b.checked) b.click();
+        return last;
+    });
+    ok('the last one cannot be unticked: there is always a text on the page', ticks === 1, String(ticks));
     await p.goto(V + 'upanisad/isa/index.html');
     ok('Śaṅkara’s commentary on the Upaniṣads is shown at first', await p.evaluate(() => document.querySelector('#show-bh').checked && !!document.querySelector('.said')));
 

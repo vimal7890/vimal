@@ -88,7 +88,7 @@
 
     // a place in a book: its name, or none, and its numbers
     function places(raw) {
-        const m = /^(\D*)((?:\d+[\s.,:/-]*)+)$/.exec(raw.replace(/\b(chapter|verse|book|hymn|canto|passage)s?\b/g, ' '));
+        const m = /^(\D*)(\d+(?:[\s.,:/-]+\d+)*)[\s.,:/-]*$/.exec(raw.replace(/\b(chapter|verse|book|hymn|canto|passage)s?\b/g, ' '));
         if (!m) return [];
         const nums = m[2].split(/\D+/).filter(Boolean).map(Number), asked = spellings(m[1]).map(close).filter(Boolean);
         let among = books;
@@ -185,7 +185,7 @@
 
     /* ---- The panel, on every other page -------------------------------------------------------------- */
 
-    let dialog = null, field, list, at = -1;
+    let dialog = null, field, list, status, at = -1;
 
     function mark(i) {
         const rows = list.querySelectorAll('a');
@@ -194,26 +194,34 @@
         if (rows[i]) { field.setAttribute('aria-activedescendant', rows[i].id); rows[i].scrollIntoView({ block: 'nearest' }); } else field.removeAttribute('aria-activedescendant');
     }
 
+    // for those who do not see the list: whether there is one, and how long it is
+    function tell(some, words) {
+        field.setAttribute('aria-expanded', some);
+        status.textContent = words;
+    }
+
     function render() {
         const q = field.value.trim();
-        if (!q) { list.innerHTML = ''; mark(-1); return; }
+        if (!q) { list.innerHTML = ''; tell(false, ''); mark(-1); return; }
         if (!items) list.innerHTML = waiting;
         load().then(() => {
             if (field.value.trim() !== q) return;
             const r = search(q), some = r.hits.slice(0, 8), option = (i) => ` role="option" id="found-${i}" tabindex="-1"`;
             list.innerHTML = !some.length ? nothing(q) : `${r.close ? CLOSE : ''}<div role="listbox" id="found" aria-label="Results">${some.map((it, i) => link(it, option(i))).join('')}${r.hits.length > 8 ? `<a class="more" href="${esc(all(q))}"${option(8)}>All ${r.hits.length.toLocaleString('en-GB')} results</a>` : ''}</div>`;
+            tell(some.length > 0, some.length ? `${r.hits.length.toLocaleString('en-GB')} result${r.hits.length > 1 ? 's' : ''}` : 'Nothing found');
             mark(some.length ? 0 : -1);
-        }).catch(() => { list.innerHTML = failed; });
+        }).catch(() => { list.innerHTML = failed; tell(false, 'The search could not be loaded'); });
     }
 
     function build() {
         dialog = document.createElement('dialog');
         dialog.className = 'search';
         dialog.setAttribute('aria-label', 'Search');
-        dialog.innerHTML = `<form role="search" action="${esc(PAGE.href)}"><input class="field" name="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="found" aria-expanded="true"><button type="button" class="close" aria-label="Close">×</button></form><div class="found" aria-live="polite"></div>`;
+        dialog.innerHTML = `<form role="search" action="${esc(PAGE.href)}"><input class="field" name="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="found" aria-expanded="false"><button type="button" class="close" aria-label="Close">×</button></form><div class="found"></div><p class="visually-hidden" role="status"></p>`;
         document.body.append(dialog);
         field = dialog.querySelector('.field');
         list = dialog.querySelector('.found');
+        status = dialog.querySelector('[role="status"]');
         field.addEventListener('input', render);
         field.addEventListener('keydown', (e) => {
             const rows = list.querySelectorAll('a'), n = rows.length;

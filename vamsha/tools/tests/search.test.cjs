@@ -34,6 +34,10 @@ suite(async ({ browser, ok, watch, V }) => {
     await find('zzqqxx');
     ok('nothing found says so', await p.evaluate(() => /Nothing found/.test(document.querySelector('dialog .found').textContent)));
 
+    const t0 = Date.now();
+    r = await find('1'.repeat(60) + 'x');
+    ok('a long run of digits is answered as soon as anything else', !r.length && Date.now() - t0 < 2000, `${Date.now() - t0} ms, ${r.length} found`);
+
     // the keyboard
     const open = () => p.evaluate(() => document.querySelector('dialog.search').open);
     await p.keyboard.press('Escape');

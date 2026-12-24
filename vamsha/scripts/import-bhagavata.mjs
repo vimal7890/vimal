@@ -15,7 +15,8 @@
  *   - a half-line typed twice in a row is kept once;
  *   - a long ṝ lost from a noun like pitṛ, leaving a hyphen (pit-n, n-ṇāṃ,
  *     bhrāt-ṃs: 17 words in Books 3, 4, 5 and 9), is put back;
- *   - seven slips in the lines that say who speaks (SPEAKERS below) are put right.
+ *   - seven slips in the lines that say who speaks (SPEAKERS below) are put right, and
+ *     slips of typing in the verses from data/slips.json.
  *
  * Six of the books have their words run together, as Devanagari does
  * (manurāsīditi); divide.mjs sets them apart by the words of the anvaya, so
@@ -33,6 +34,7 @@ import { fileURLToPath } from "node:url";
 import { parseAnvaya } from "./anvaya.mjs";
 import { divide } from "./divide.mjs";
 import { avagraha } from "./mend.mjs";
+import { count, left, right } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-bhagavata.mjs SOURCE_DIR"); process.exit(1); }
@@ -164,11 +166,14 @@ for (const book of books) {
             vs.l = vs.l.map((l) => divide(l, words[vs.id]));
             if (vs.sp) vs.sp = divide(vs.sp, words[vs.id]);
         }
+        for (const vs of ch.verses) vs.l = right("bhagavata", `${book.n}.${ch.n}`, vs.id, vs.l);
         verses += ch.verses.length;
         delete ch.s; delete ch.c;
         if (!ch.notes.length) delete ch.notes;
     });
 }
+
+if (left("bhagavata").length) throw new Error(`data/slips.json has verses that the file does not: ${left("bhagavata").join("; ")}`);
 
 for (const book of books) {
     const file = path.join(out, `text-${String(book.n).padStart(2, "0")}.json`);
@@ -178,5 +183,5 @@ for (const book of books) {
         chapters: book.chapters,
     }, null, 1) + "\n");
 }
-console.log(`${books.reduce((a, b) => a + b.chapters.length, 0)} chapters, ${verses} verses; ${mended} mended:`);
+console.log(`${books.reduce((a, b) => a + b.chapters.length, 0)} chapters, ${verses} verses; ${count("bhagavata")} slips of typing put right; ${mended} mended:`);
 for (const l of log) console.log("  " + l);

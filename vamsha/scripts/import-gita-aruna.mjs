@@ -15,7 +15,7 @@
  *     1.28–29 are one passage;
  *   - he divides Sanskrit words with hyphens ("Dhṛta-rāṣṭra", "kṣetra-jña"): a name or a
  *     single word is written whole, as everywhere here, and only karma-yoga and the like
- *     keep theirs. "Draupatī" and "Iśvara" are misprints, put right;
+ *     keep theirs. "Draupatī", "Iśvara" and "the pairs the opposites" (5.3) are misprints, put right;
  *   - his dashes ( – ) are set as everywhere here (—).
  * Sanskrit words he sets in italics are kept so, as <i>…</i>. */
 import fs from "node:fs";
@@ -36,7 +36,7 @@ const strip = (s) => decode(s.replace(/<[^>]+>/g, ""));
 const refs = (s) => s.replace(/BhG-T\./g, "").replace(/\b13\.(\d+)(–\d+)?/g, (m, a, b) => `13.${+a + 1}${b ? `–${+b.slice(1) + 1}` : ""}`);
 
 const APART = /^(?:non-)?(?:karma|jñāna|buddhi|aṣṭāṅga|rāga|ātma|nimitta|iṣṭa|viśva|mat|satya|mahā|Īśvara)-/;
-const whole = (t) => t.replace(/<i>\[/g, "[<i>").replace(/<i>([^<]*)<\/i>/g, (m, w) => `<i>${w.replace(/Draupatī/g, "Draupadī").replace(/Iśvara/g, "Īśvara").replace(/a-sat/g, "asat")
+const whole = (t) => t.replace("the pairs the opposites", "the pairs of opposites").replace(/<i>\[/g, "[<i>").replace(/<i>([^<]*)<\/i>/g, (m, w) => `<i>${w.replace(/Draupatī/g, "Draupadī").replace(/Iśvara/g, "Īśvara").replace(/a-sat/g, "asat")
     .replace(/[^\s(),]+/g, (x) => (APART.test(x) || x.startsWith("sat-") ? x : x.replace(/(?<=.)-(.)/g, (h, c) => c.toLowerCase())))}</i>`);
 
 /* A passage's paragraphs: a line of its own for "Arjuna said:", then the translation. */

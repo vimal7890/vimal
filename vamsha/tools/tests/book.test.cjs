@@ -103,6 +103,9 @@ suite(async ({ browser, ok, watch, V }) => {
     t = await long();
     ok('…nor when something else has been shown and it is set again', t.spilt > 5 && !t.blank && t.same, JSON.stringify(t));
     await p.evaluate(() => localStorage.clear());
+    await p.goto(V + 'upanisad/chandogya/7.html');
+    t = await long();
+    ok('…nor where a short passage and a short commentary are alone on their page', !t.blank && t.same, JSON.stringify(t));
 
     // a long chapter is set a little at a time, from the place that is asked for; whatever comes
     // first, nothing of it is missed
@@ -143,6 +146,33 @@ suite(async ({ browser, ok, watch, V }) => {
         ok('…without script errors', !more.length, more.join(' / '));
         await s.close();
     }));
+
+    // back from a chapter, the contents are open where they were left
+    await p.goto(V + 'ramayana/2/index.html');
+    for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight');
+    n = await leaf(p);
+    await p.evaluate(() => { const b = document.querySelector('.pg-l').getBoundingClientRect(); [...document.querySelectorAll('.flow .toc a')].find((a) => [...a.getClientRects()].some((r) => r.left > b.left && r.right < b.right)).click(); });
+    await p.waitForURL(/ramayana\/2\/\d+\.html/);
+    await p.goBack();
+    t = await leaf(p);
+    ok('back from a chapter, the contents are open at the same page', n[0] === 4 && t[0] === 4, `${n} / ${t}`);
+
+    // a damaged address opens the chapter all the same
+    await p.goto(V + 'bhagavata/1/2.html#%');
+    ok('an address with a damaged end opens the chapter at its first page', (await leaf(p))[0] === 1);
+
+    // on paper it is the plain page, whole; then it is a book again
+    await p.goto(V + 'ramayana/1/1.html');
+    const paper = await p.evaluate(async () => {
+        const text = (r) => [...r.querySelectorAll('.bv')].map((e) => e.textContent).join('').replace(/\s+/g, '');
+        const file = text(new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'));
+        dispatchEvent(new Event('beforeprint'));
+        const plain = !document.documentElement.classList.contains('book') && !document.querySelector('.flow') && text(document.querySelector('.reader-main')) === file;
+        dispatchEvent(new Event('afterprint'));
+        window.book.through();
+        return { plain, book: document.documentElement.classList.contains('book') && document.querySelectorAll('.flow .bv:not(.twin)').length > 50 };
+    });
+    ok('for the printer it is the plain page, and afterwards a book again', paper.plain && paper.book, JSON.stringify(paper));
 
     // if book.js cannot be had, or there are no scripts at all, the page is the plain one, whole
     for (const javaScriptEnabled of [true, false]) {

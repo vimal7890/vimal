@@ -1,7 +1,7 @@
 /* The slips of typing in GRETIL's files of the Sanskrit which data/slips.json puts right, one
  * word in one verse at a time (kālalsya → kālasya). The importers of the Rāmāyaṇa, the
- * Harivaṃśa and the works of the catalogue pass each finished verse through right(), and ask
- * left() at the end whether anything on the list was not met. */
+ * Harivaṃśa, the Bhāgavata, the Upaniṣads and the works of the catalogue pass each finished
+ * verse through right(), and ask left() at the end whether anything on the list was not met. */
 import fs from "node:fs";
 
 const SLIPS = JSON.parse(fs.readFileSync(new URL("../data/slips.json", import.meta.url), "utf8"));

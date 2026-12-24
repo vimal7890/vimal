@@ -28,6 +28,17 @@ const SLIPS = {
         ["āha - -prīti", "āha - prīti"], ["ucyate ]", "ucyate]"],
     ],
     "gita/ramanuja": [
+        // quotation marks that the file leaves out
+        ["paramaṃ padam // iti paravidyā", 'paramaṃ padam //" iti paravidyā'], ['mayopadiṣṭam, "tadyuktakarmaṇi', "mayopadiṣṭam, tadyuktakarmaṇi"],
+        ["nirviṣayaṃ manaḥ // iti //", 'nirviṣayaṃ manaḥ //" iti //'], ["labhate parām // iti saṃkṣipya", 'labhate parām //" iti saṃkṣipya'],
+        ['pūrvoktajñānitvāt, bhūmir āpaḥ" ity', 'pūrvoktajñānitvāt, "bhūmir āpaḥ" ity'], ["teṣu te mayi // iti prakṛtidvayasya", 'teṣu te mayi //" iti prakṛtidvayasya'],
+        ["paramāṃ gatim // ity anantaram", 'paramāṃ gatim //" ity anantaram'], ["jñānadīpena bhāsvatā // iti //", 'jñānadīpena bhāsvatā //" iti //'],
+        ['sāpekṣatvāt", na karmāvibhāgād', 'sāpekṣatvāt", "na karmāvibhāgād'], ["māyinaṃ tu mheśvaram // iti //", 'māyinaṃ tu maheśvaram //" iti //'],
+        ["nāśantamānaso", "nāśāntamānaso"], ["prajñānenainam āpnuyāt // ityādi", 'prajñānenainam āpnuyāt //" ityādi'],
+        ["mano budhir eva ca / ahaṃkāra itīyaṃ me bhinnā prakṛtir aṣṭadhā // ityādinā", 'mano buddhir eva ca / ahaṃkāra itīyaṃ me bhinnā prakṛtir aṣṭadhā //" ityādinā'], ['sarvabhūtāśayasthitaḥ", ādityānām', 'sarvabhūtāśayasthitaḥ", "ādityānām'],
+        ["sa me yuktatamo mataḥ // ity atroktam", 'sa me yuktatamo mataḥ //" ity atroktam'], ['viddhy anādī ubhāv api "mama yonir', 'viddhy anādī ubhāv api", "mama yonir'],
+        ["ity ārabhya, yo 'kṣaram antare", 'ity ārabhya, "yo \'kṣaram antare'], ['jñānabalakriyā ca, "vijñātāram', 'jñānabalakriyā ca", "vijñātāram'],
+        ['paśyanti sūrayaḥ, "te ha nākaṃ', 'paśyanti sūrayaḥ", "te ha nākaṃ'],
         ['pratiṣṭhitā"+iti', 'pratiṣṭhitā" iti'], ["ih+eva", "ihaiva"], ["asminn+eveti", "asminn eveti"], [/ā ?\+[aā]/g, "ā"],
         [/evo=\s*pādeyam/, "evopādeyam"], ["punar pi", "punar api"], ["bhavanti,;", "bhavanti;"], ["viduḥ ,,, te", "viduḥ ... te"], ["phalaviśeṣaḥ.", "phalaviśeṣaḥ;"],
     ],
@@ -47,6 +58,8 @@ const SLIPS = {
         ["ruddha- sroto", "ruddha-sroto"], ["koṭi- koṭīṣv", "koṭi-koṭīṣv"], ["VEṛṣE ity", "sāttvikaḥ kārako 'saṅgī rāgāndho rājasaḥ smṛtaḥ | tāmasaḥ smṛti-vibhraṣṭo nirguṇo mad-apāśrayaḥ [BhP 11.25.26] ity"], ["īkṣ(y)ate", "īkṣyate"], [/\n*\|\|\d+\|\|\s*$/, "", "a chapter's number after its last comment"],
     ],
     "gita/baladeva": [
+        // quotation marks that the file leaves out
+        ["brahma-sadanam ity ādi-śravaṇād", 'brahma-sadanam" ity ādi-śravaṇād'],
         ["ato 'not 'pi", "ato 'nto 'pi"], ["yathā̆akula", "yathā kula"], ["jī̀iānī", "jñānī"], ["prabhāva`acābhidhāsyann", "prabhāvaṃ cābhidhāsyann"], ["abhīṣā̆tāni", "abhīṣṭāni"], ["tathī̀a", "tathā"], ["bubhī̀uṣā", "bubhūṣā"], ["tamo ætaḥ", "tamo 'taḥ"],
         ["p”ryann", "pūrayann"], [/ \[\?\]/g, ""], ["GTU 2.79?", "GTU 2.79"], ["parāt tat tac chakteḥ (? parāt tac-chruteḥ, 2.3.40)", "parāt tu tac-chruteḥ (Vs 2.3.40)"], ["yajña-dattasya,, pitā", "yajña-dattasya, pitā"],
         ["āha- vikāra", "āha - vikāra"], ["saṅkalpatā -lakṣaṇena", "saṅkalpatā-lakṣaṇena"], ["vastu -yāthātmya", "vastu-yāthātmya"], 

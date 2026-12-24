@@ -13,6 +13,7 @@
     'use strict';
     const root = document.documentElement;
     if (!root.classList.contains('book')) return;
+    if (!getComputedStyle(root).getPropertyValue('--stage')) { root.classList.remove('book'); return; } // book.css has not come
     const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const make = (cls, tag = 'div') => { const el = document.createElement(tag); el.className = cls; return el; };
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), two = matchMedia('(min-width: 760px)');
@@ -353,11 +354,17 @@
     /* ---- Two pages: verses side by side, as many as fit, then the next opening --------------- */
 
     function begin() {
-        open = { l: flow(winL, []), r: flow(winR, []), rows: [], parts: [] };
+        open = { l: flow(winL, []), r: flow(winR, []), rows: [], parts: [], few: [] };
         openings.push(open);
         used = 0;
     }
-    function close() { open = null; used = 0; }
+    // a few lines have been set on the left alone (pour): if nothing has come on the page facing, they are divided
+    function close() {
+        const facing = open && open.r;
+        if (facing && facing.isConnected) while (open.few.length && !$$('p, h1, h2', facing).some(shown)) open.few.shift()();
+        open = null;
+        used = 0;
+    }
 
     function* facing(piece) {
         // with only one language chosen there is nothing to set side by side: it fills both pages
@@ -448,8 +455,8 @@
         for (const s of sides) if (s.from < col) s.el.style.breakBefore = 'column';
     }
 
-    // when one side of a long passage has ended, what is left of the other runs over both pages, so
-    // that neither is empty: returns that. What is cut is a copy. (Verses under one passage of
+    // when one side of a long passage has ended, what is left of the other is set on its own, over both
+    // pages if it is long (pour), so that neither is empty: returns that. What is cut is a copy. (Verses under one passage of
     // English stay as they are: each of them can be linked to.)
     function spill(r) {
         const sides = [r.node, r.twin].map((el) => [el, el.closest('.flow')]), n = Math.min(...sides.map(([, f]) => columns(f)));
@@ -506,14 +513,23 @@
                 return over;
             };
             rest = set(room);
+            if (rest && rest.textContent.length < 240) { // a few lines too many are not given pages of their own: all is set a little closer
+                const closer = (yes) => { for (const p of parts) p.classList.toggle('snug', yes); return set(room); };
+                rest = closer(true) && closer(false);
+            }
             if (!rest) {
-                const foot = (p) => { const range = document.createRange(); range.selectNodeContents(p); return Math.ceil(range.getBoundingClientRect().bottom - p.getBoundingClientRect().top); };
-                const both = foot(parts[0]) + foot(parts[1]); // (a few lines stay together, on the left)
-                let h = Math.min(room, Math.max(least, both < 0.1 * ch ? both : Math.ceil(both / 2)));
-                while (set(h) && h < room) h = Math.min(room, h + 12);
-                h = Math.min(room, Math.max(least, ...parts.map(foot)) + 14);
-                for (const p of parts) p.style.height = h + 'px';
-                used += h;
+                const foot = (p) => { const range = document.createRange(); range.selectNodeContents(p); return Math.max(0, Math.ceil(range.getBoundingClientRect().bottom - p.getBoundingClientRect().top)); };
+                const both = foot(parts[0]) + foot(parts[1]), few = both < (text.matches('.bv-sa') ? 0.5 : 0.1) * ch, tall = least;
+                const divide = (to) => {
+                    let h = Math.min(room, Math.max(tall, to));
+                    while (set(h) && h < room) h = Math.min(room, h + 12);
+                    h = Math.min(room, Math.max(tall, ...parts.map(foot)) + 14);
+                    for (const p of parts) p.style.height = h + 'px';
+                    return h;
+                };
+                // (a few lines stay together, on the left, and more of them where it is the Sanskrit)
+                used += divide(few ? both : Math.ceil(both / 2));
+                if (few) open.few.push(() => divide(Math.ceil(both / 2)));
             } else close();
             l = rr = null;
             least = 0;
@@ -577,7 +593,10 @@
             openings.push({ l: pages[0], r: pages[1] });
             return;
         }
-        const left = sa.length ? core('core-l', ...sa) : null, right = en.length ? core('core-r', ...en) : null;
+        // these are copies as well: they may be cut where a page ends
+        store.append(...texts);
+        const dup = (els) => els.map((el) => copy(el.cloneNode(true)));
+        const left = sa.length ? core('core-l', ...dup(sa)) : null, right = en.length ? core('core-r', ...dup(en)) : null;
         const text = make('text-of-notes'), row = { node: text, l: left || right, r: left && right, h: 0 };
         if (saNotes.length && enNotes.length) {
             const l = flow(winL, [left, ...saNotes], 'glossed'), r = flow(winR, [right, ...enNotes], 'glossed'), sides = [l, r];
@@ -668,6 +687,7 @@
     const idOf = (node) => node.id || ($('.bv-part', node) || node).id;
     const nagari = (s) => s.replace(/\d/g, (d) => String.fromCharCode(0x966 + +d));
     let lit = null, link = '', begun = false;
+    let entries = []; // the rows of a list of contents, by which its pages are found again
     let named = ''; // the verse in the address, once it has been turned to
 
     function paint() {
@@ -718,11 +738,11 @@
         if (menu && verse && document.activeElement !== menu) menu.value = '#' + idOf($('.here', verse.node) || verse.node);
     }
 
-    // the verse at the head of the page is kept for a refresh, or for coming back; the address
-    // names a verse only while it is on the page
+    // the verse at the head of the page (in a list of contents the row) is kept for a refresh, or for
+    // coming back; the address names a verse only while it is on the page
     function remember(marked) {
         if (!begun) return;
-        const verses = kind === 'verses', id = spot && verses ? idOf(spot) : '', gone = verses && !marked && named && location.hash === named;
+        const verses = kind === 'verses', row = entries.indexOf(spot), id = spot && verses ? idOf(spot) : row > 0 ? String(row) : '', gone = verses && !marked && named && location.hash === named;
         if (id === link && !gone) return;
         link = id;
         if (gone) { named = ''; for (const el of $$('.here', main)) el.classList.remove('here'); }
@@ -879,14 +899,16 @@
         if (form) form.addEventListener('change', layout);
         addEventListener('hashchange', () => goTo(true));
         let wait;
-        addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (size !== innerWidth + 'x' + innerHeight) layout(); }, 120); });
+        addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (!stage.hidden && size !== innerWidth + 'x' + innerHeight) layout(); }, 120); });
     }
+
+    const fragment = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }; // (a % by itself cannot be read)
 
     // the verse named in the address, marked on both pages
     function goTo(move) {
         for (const el of $$('.here', main)) el.classList.remove('here');
         named = location.hash;
-        const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const el = location.hash.length > 1 && document.getElementById(fragment());
         if (!el || !main.contains(el)) return;
         const r = rows.find((x) => x.node && x.node.contains(el));
         if (r && r.node.matches('.bv')) for (const x of [el, r.node === el && r.twin]) if (x) x.classList.add('here');
@@ -895,9 +917,23 @@
         paint();
     }
 
+    // on paper it is the plain page
+    addEventListener('beforeprint', () => {
+        undo();
+        root.classList.remove('book', 'set');
+        stage.hidden = true;
+        (article || main).prepend(...store.childNodes);
+    });
+    addEventListener('afterprint', () => {
+        stage.hidden = false;
+        root.classList.add('book', 'set');
+        layout();
+    });
+
     furnish();
     read();
-    const kept = history.state && history.state.spot && document.getElementById(history.state.spot);
+    entries = kind === 'contents' ? $$('li, h2', main) : [];
+    const saved = history.state && history.state.spot, kept = saved && (entries[saved] || document.getElementById(saved));
     start();
     begun = true;
     if (location.hash) goTo(false);

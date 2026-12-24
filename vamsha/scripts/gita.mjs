@@ -69,7 +69,6 @@ export function gita() {
         at: "gita", key: KEY, source: "gita",
         layers: ["sa", "iast", "anvaya", BESANT, ARUNA],
         chapter: ["chapter", "Adhyāya"],
-        hint: "The number of a verse opens its commentaries.",
         credit: { sa: "Annie Besant’s text; anvaya by Claude, an AI model", en: "Annie Besant, 1922; A. K. Aruna, 2019" },
         from: {
             sanskrit: `the verses as Annie Besant prints them, <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)">from Wikisource</a>, with a misprint corrected in thirteen; their transliteration parts the words as GRETIL’s files do. The commentaries are GRETIL’s: <a href="${GRETIL}sa_rAmAnuja-bhagavadgItAbhASya.xml">Rāmānuja’s</a> was typed by Sadanori Ishitobi, and <a href="${GRETIL}sa_bhagavadgItA-comm.xml">Śaṅkara’s</a> and <a href="${GRETIL}sa_bhagavadgItA-4comm.xml">the other four</a> by the Gaudiya Grantha Mandira; 168 slips of typing in them are corrected. Śaṅkara’s on chapter 18, which GRETIL lacks, was transcribed for this site by <a href="#claude">Claude</a> from <a href="https://archive.org/details/BhagavadGitaBhashyaAdiSankara2">the Srirangam edition of 1910</a>.`,
@@ -97,7 +96,7 @@ function introductions() {
     const sa = read("intros.json"), doubts = gitaNotes();
     const by = COMMENTARIES.filter(({ key }) => sa[key]);
     return {
-        extra: true, n: "", ref: "introductions", file: "gita/introductions.html", over: "Before the first verse", sa: "भाष्योपोद्घातौ", name: "भाष्योपोद्घातौ",
+        extra: true, n: "", ref: "introductions", file: "gita/introductions.html", over: "The commentaries", sa: "भाष्योपोद्घातौ", name: "भाष्योपोद्घातौ",
         title: "Śaṅkara’s and Rāmānuja’s introductions", layers: ["sa", "iast"],
         credit: { sa: "GRETIL’s text", en: "Claude, an AI model; not checked by a scholar" },
         items: by.flatMap(({ key, name, sa: work }) => {
@@ -142,7 +141,7 @@ ${body}
         }
         pages[file] = page(site, file, {
             title: `${NAME} ${name}`,
-            description: `${NAME} ${name} in Sanskrit, word by word and in English, with six commentaries. “${short(plainBesant(b), 150)}”`,
+            description: `${NAME} ${name} in Sanskrit, word by word and in English, with six commentaries. “${short(curly(plainBesant(b)).replace(/“/g, "‘").replace(/”/g, "’"), 150)}”`,
             bar: readerBar({
                 up: [["../index.html", NAME], [`index.html#v${v.n}`, `Chapter ${c}`]], key: KEY,
                 groups: GROUPS.map(([legend, items]) => [legend, items.map((s) => ({ ...s, na: !avail.has(s.key) }))]),

@@ -17,7 +17,8 @@
         // no-iast, no-en…: site.css leaves them out
         var mark = function () { boxes.forEach(function (b) { document.documentElement.classList.toggle('no-' + b.id.slice(5), !b.checked); }); };
         mark();
-        form.addEventListener('change', function () {
+        form.addEventListener('change', function (event) {
+            if (!boxes.some(function (b) { return b.checked; })) event.target.checked = true; // something is always shown
             mark();
             var state = read();
             boxes.forEach(function (b) { state[b.id] = b.checked; });
@@ -25,7 +26,9 @@
         });
         // a link to something in a text that is not shown shows it, this once
         var reveal = function () {
-            var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            var id = '';
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a % by itself cannot be read */ }
+            var target = id && document.getElementById(id);
             var text = target && target.closest('[data-show]');
             var box = text && document.getElementById('show-' + text.dataset.show);
             if (box && !box.checked && !box.disabled) { box.checked = true; mark(); target.scrollIntoView(); }

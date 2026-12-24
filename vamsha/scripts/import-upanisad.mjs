@@ -21,15 +21,18 @@
  * kept. What it mends, each described where it is done: the Kaṭha's
  * unnumbered verses; five Chāndogya passages numbered only "//5//" after a
  * reference outside the bold, and 4.17.10 typed twice; Bṛhadāraṇyaka 3.9.28's
- * ślokas (3.9.28:1 to :8) and numbers opened with a single bar; and two
- * Taittirīya comments set apart from their passage. attributions.html says
- * the same for readers. */
+ * ślokas (3.9.28:1 to :8) and numbers opened with a single bar; two
+ * Taittirīya comments set apart from their passage; and three verses with
+ * something in them that is not theirs (GIVEN). Slips of typing in the verses are put
+ * right from data/slips.json, those of the commentary from data/slips-upanisad.json.
+ * attributions.html says the same for readers. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnvaya } from "./anvaya.mjs";
 import { divide } from "./divide.mjs";
 import { mend, unused } from "./mend.mjs";
+import { count, left, right as slips } from "./slips.mjs";
 
 const src = process.argv[2];
 if (!src) { console.error("usage: node vamsha/scripts/import-upanisad.mjs SOURCE_DIR"); process.exit(1); }
@@ -47,6 +50,15 @@ const read = (f) => {
 const tidy = (s) => s.replace(/\s+/g, " ").trim();
 /* A line of the text: no daṇḍas at either end (the page sets its own). */
 const line = (s) => tidy(s).replace(/^[|/\s]+/, "").replace(/[|/\s]+$/, "");
+
+/* Three verses given as they are always read. The file has words of Śaṅkara's commentary typed
+ * into Praśna 2.9; it breaks Praśna 6.8 one word too late; and it gives the last line of
+ * Taittirīya 1.4.2 twice over, the second time misspelt (śāmāyantu). */
+const GIVEN = {
+    "prasna 2 v9": () => ["indras tvaṃ prāṇa tejasā rudro 'si parirakṣitā", "tvam antarikṣe carasi sūryas tvaṃ jyotiṣāṃ patiḥ"],
+    "prasna 6 v8": (l) => l.join(" / ").replace("tārayasīti namaḥ / paramaṛṣibhyo", "tārayasīti / namaḥ paramaṛṣibhyo").split(" / "),
+    "taittiriya 1 v4-2": (l) => l.filter((x) => !x.startsWith("śāmāyantu")),
+};
 
 /* The body as a list of runs {bold, text, block}: block changes at every <p>,
  * <lg> and <head>; </l> and <lb/> are line breaks. */
@@ -333,11 +345,19 @@ for (const u of UPANISADS) {
     // the Taittirīya's file runs its words together, and the others a few: the anvaya's words set them apart
     for (const p of parts) {
         const file = path.join(out, "anvaya", `${u.key}-${p.n}.txt`), words = fs.existsSync(file) ? parseAnvaya(fs.readFileSync(file, "utf8")) : {};
-        for (const v of p.verses) if (words[v.id]) v.l = v.l.map((l) => divide(l, words[v.id]));
+        for (const v of p.verses) {
+            if (words[v.id]) v.l = v.l.map((l) => divide(l, words[v.id]));
+            const given = GIVEN[`${u.key} ${p.n} ${v.id}`];
+            if (given) v.l = given(v.l);
+            v.l = slips(`upanisad/${u.key}`, String(p.n), v.id, v.l);
+        }
     }
+    const unmet = left(`upanisad/${u.key}`);
+    if (unmet.length) throw new Error(`data/slips.json has verses that the file does not: ${unmet.join("; ")}`);
     const data = { _about: "Made by scripts/import-upanisad.mjs from GRETIL; see the comment at its top.", key: u.key, source: u.file.replace(/\.xml$/, ""), parts };
     fs.writeFileSync(path.join(out, `${u.key}.json`), JSON.stringify(data, null, 1) + "\n");
     const n = parts.reduce((a, p) => a + p.verses.length, 0);
+    const put = count(`upanisad/${u.key}`);
     const withBh = parts.reduce((a, p) => a + p.verses.filter((v) => v.bh).length, 0);
-    console.log(`${u.key}: ${parts.length} parts, ${n} units${withBh ? `, ${withBh} with commentary` : ""}; parts: ${parts.map((p) => p.verses.length).join(" ")}${stray.length ? `; ${stray.length} bold lines without a number: ${stray.slice(0, 6).map((s) => JSON.stringify(s.slice(0, 50))).join(", ")}` : ""}`);
+    console.log(`${u.key}: ${parts.length} parts, ${n} units${withBh ? `, ${withBh} with commentary` : ""}${put ? `, ${put} slips put right in the text` : ""}; parts: ${parts.map((p) => p.verses.length).join(" ")}${stray.length ? `; ${stray.length} bold lines without a number: ${stray.slice(0, 6).map((s) => JSON.stringify(s.slice(0, 50))).join(", ")}` : ""}`);
 }

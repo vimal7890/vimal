@@ -72,6 +72,22 @@ suite(async ({ browser, ok, watch, V }) => {
         return { n, empty, all: ['sankara', 'sankara-en'].every((k) => text(doc.querySelectorAll(`[data-show="${k}"]`)) === text(document.querySelectorAll(`.flow [data-show="${k}"]`))) };
     });
     ok('no page of a long commentary is empty, and no word of it is lost', pages.n > 5 && !pages.empty.length && pages.all, JSON.stringify(pages));
+    // both translations are long here: none of either is lost when the window changes
+    await p.goto(B + '14/25.html');
+    await choose(p, 'aruna');
+    const both = [];
+    for (const width of [1400, 1180, 1300]) {
+        await p.setViewportSize({ width, height: 900 });
+        await p.waitForTimeout(400);
+        both.push(await p.evaluate(async () => {
+            window.book.through();
+            const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'), text = (els) => [...[...els].map((e) => e.textContent).join('').replace(/\s+/g, '')].sort().join('');
+            return ['besant', 'aruna'].every((k) => { const a = text(doc.querySelectorAll(`[data-show="${k}"]`)); return a.length > 100 && a === text(document.querySelectorAll(`.flow [data-show="${k}"]`)); });
+        }));
+    }
+    await p.setViewportSize({ width: 1400, height: 900 });
+    await choose(p, 'aruna', false);
+    ok('no word of a translation is lost when the window changes', both.every(Boolean), both.join());
     await p.goto(B + 'introductions.html');
     ok('Śaṅkara’s and Rāmānuja’s introductions are there with their English', await p.evaluate(() => { const v = [...document.querySelectorAll('.flow .bv:not(.twin)')]; return v.length > 8 && v.every((x) => T.twin(x).querySelector('.bv-en').textContent.trim()); }));
 

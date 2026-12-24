@@ -38,5 +38,9 @@ export const list = (words) => words.join(", ").replace(/, ([^,]+)$/, " and $1")
  *  and 12 to 40 by Claude, an AI model". */
 export function creditOf(translator, items, unit = "verse") {
     const verses = items.flatMap((x) => (x.h ? [] : x.verses || [x])), ours = verses.filter((v) => v.own).length;
-    return ours ? { credit: { en: `${translator}; ${unit}${ours === 1 ? "" : "s"} ${list(runs(verses, (v) => v.own))} by Claude, an AI model` } } : {};
+    if (!ours) return {};
+    // (a verse before the first has a name, not a number)
+    const [first] = verses, opening = first.own && first.n === "Opening" ? [`the opening ${unit}`] : [], rest = ours - opening.length;
+    const numbered = rest ? [`${unit}${rest === 1 ? "" : "s"} ${list(runs(verses, (v) => v.own && (v !== first || !opening.length)))}`] : [];
+    return { credit: { en: `${translator}; ${[...opening, ...numbered].join(" and ")} by Claude, an AI model` } };
 }

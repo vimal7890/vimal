@@ -199,6 +199,7 @@ a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines st
 .ch-head h1 { font-size: 1.55rem; }
 .ch-head .by { margin-top: 6px; }
 html:not(.book) .reader { width: min(100% - 48px, 72rem); }
+html:not(.book) .reader > * { max-width: none; }
 .reader-main > * + * { margin-top: 18px; }
 
 /* a verse: its number, the Sanskrit, and the English beside it or under it */
@@ -207,6 +208,7 @@ html:not(.book) .reader { width: min(100% - 48px, 72rem); }
 .bv-n, .bv-n a { color: var(--rubric); font-size: 0.86rem; line-height: 1.6; text-decoration: none; white-space: nowrap; }
 .bv-n a { display: inline-block; min-width: 28px; padding-block: 2px; }
 .bv-n a[aria-label] { text-decoration: underline; }
+.bv-n.named { position: static; } /* a word, not a number: it has no room beside the verse */
 .bv-part + .bv-part { margin-top: 10px; }
 .bv:target, .bv-part:target, .here { background: var(--tint); box-shadow: 0 0 0 5px var(--tint); }
 
@@ -287,6 +289,14 @@ a.chip:hover, .card:hover { border-color: var(--rubric); color: var(--rubric); }
 .tree .before, .tree .pupil { --style: dashed; }
 .tree .before::before, .tree .pupil::before { border-style: dashed !important; }
 
+/* under a finger the names of the outline are taller, and the lines still meet their middles */
+@media (pointer: coarse) {
+    .scroll:not(.chart) .card { padding-block: 6px 7px; }
+    .scroll:not(.chart) .chip { padding-block: 6px; }
+    .tree li li::before { height: 23px; }
+    .tree li li:not(:last-child)::after { top: 17px; }
+}
+
 /* the chart: every generation on a line of its own */
 .chart .tree { width: max-content; max-width: none; zoom: var(--zoom, 1); }
 .chart .tree ul { position: relative; display: flex; justify-content: center; padding-top: 20px; }
@@ -349,6 +359,7 @@ dl.facts dt { color: var(--rubric); }
 .search .field { padding-right: 48px; }
 .search .close { top: 14px; right: 14px; }
 .found { margin-top: 10px; }
+.search-page .found > p { text-align: center; }
 .search-page:has(.found h2) .lede { display: none; }
 .found h2 { margin-top: 16px; padding-left: 8px; color: var(--rubric); font-size: 1rem; line-height: 1.4; text-align: start; }
 .found ul { list-style: none; }
@@ -356,7 +367,6 @@ dl.facts dt { color: var(--rubric); }
 .found a:hover, .found .on { background: var(--tint); color: inherit; }
 .found .s { margin-left: 8px; color: var(--muted); }
 .found .d { display: block; overflow: hidden; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
-.found mark { background: none; color: var(--rubric); }
 .found .more { color: var(--rubric); }
 
 @media (max-width: 640px) {
@@ -378,6 +388,9 @@ dl.facts dt { color: var(--rubric); }
 @media (max-width: 640px) { .credits { columns: 1; } }
 
 @media print {
-    .top, .pager, .stage .turn { display: none; }
+    .top, .pager { display: none; }
     body { background: none !important; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    .ch-head.visually-hidden { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+    .plate, .flame { display: none !important; }
 }

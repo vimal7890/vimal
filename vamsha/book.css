@@ -58,7 +58,7 @@ html:has(.case) { background: #1c0d05; }
 }
 
 /* engraved on the brass */
-.plate { display: none; place-items: center; margin: 0; padding: 0 5%; background: radial-gradient(closest-side, rgba(255, 216, 150, 0.35), rgba(255, 216, 150, 0.15) 70%, transparent); color: #1f0e02; font-size: 1.28vw; line-height: 1.15; text-align: center; text-shadow: 0 1px 0 rgba(255, 232, 180, 0.5); }
+.plate { z-index: 3; display: none; place-items: center; margin: 0; padding: 0 5%; background: radial-gradient(closest-side, rgba(255, 216, 150, 0.35), rgba(255, 216, 150, 0.15) 70%, transparent); color: #1f0e02; font-size: 1.28vw; line-height: 1.15; text-align: center; text-shadow: 0 1px 0 rgba(255, 232, 180, 0.5); pointer-events: none; }
 .plate.on-desk { display: grid; }
 .plate.says { font-size: clamp(11.5px, 0.96vw, 18px); }
 
@@ -218,7 +218,7 @@ html:has(.case) { background: #1c0d05; }
 .frontis img { width: min(100% - 14px, (var(--ch) - var(--under, 100px)) * var(--r)); height: auto; margin-top: 6px; vertical-align: top; box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
 .frontis figcaption { max-width: 36em; margin: 16px auto 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; text-wrap: balance; }
 
-.contents .toc-h, .contents .toc-part { margin: 0; padding: 2px 0 10px; font-size: 1.2rem; text-align: center; break-after: avoid; }
+.contents .toc-h, .contents .toc-part { margin: 0; padding: 2px 0 10px; font-size: 1.2rem; text-align: center; break-inside: avoid; break-after: avoid; }
 .contents .toc-part { padding: 18px 0 6px; }
 .contents .toc-h + .toc-part { padding-top: 0; }
 .title-page .contents { width: 100%; margin-top: 26px; text-align: left; }
@@ -246,7 +246,7 @@ html:has(.case) { background: #1c0d05; }
     .turn::before { opacity: 1; }
     .book .reader-tools { position: fixed; right: 56px; bottom: env(safe-area-inset-bottom); left: 56px; z-index: 6; justify-content: center; gap: 10px; height: 48px; }
     .book .show-form { position: fixed; inset: auto 10px calc(var(--foot) + 6px); width: auto; max-width: none; max-height: calc(var(--stage) - 12px); gap: 14px; }
-    .book .show-form label { min-height: 44px; }
+    .turning { clip-path: inset(0); } /* the bar at the foot stays clear of the leaf */
 
     /* the number on a line of its own, so that every line begins at the same edge */
     .flow .bv { padding: 3px 0 14px; }
@@ -256,6 +256,7 @@ html:has(.case) { background: #1c0d05; }
     .flow .bv-en { margin-top: 9px; font-size: 1.1rem; }
     .flow .anvaya { font-size: 0.96rem; }
     .flow .comm { margin-top: 8px; font-size: 1.03rem; line-height: 1.5; }
+    .flow .ch-head + .bv:not(.long, .runs) .bv-sa { break-inside: auto; } /* or the title may stand alone */
     .flow .verse { text-align: center; }
     .flow .verse-anvaya { text-align: left; }
     .flow .text { margin-top: 14px; }
@@ -295,4 +296,18 @@ html:has(.case) { background: #1c0d05; }
 }
 @media (max-width: 759.98px) and (max-height: 440px) {
     .title-page { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (max-width: 759.98px) and (max-height: 300px) {
+    .title-page { display: flex; }
+    .title-page .frontis { display: none; }
+}
+
+/* under a finger the choices are taller, however the phone is held */
+@media (pointer: coarse) {
+    .book .show-form label { min-height: 44px; }
+}
+
+/* where the system sets the colours, the pictures of wood under the letters go */
+@media (forced-colors: active) {
+    .top, .stage, .book body::after { background: Canvas; }
 }
