@@ -902,6 +902,29 @@
         addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (!stage.hidden && size !== innerWidth + 'x' + innerHeight) layout(); }, 120); });
     }
 
+    /* The leaves are heard as they turn, in every book, until the reader says otherwise: with a tick in
+       the panel "Show" of any chapter, which is there only where leaves do turn. */
+    function voice() {
+        if (!window.leaf || calm.matches) return;
+        const KEY = 'vamsha-sound', form = $('.show-form'), set = make('sounds', 'fieldset');
+        set.innerHTML = '<label><input type="checkbox" id="page-sound" checked> Sound of the pages</label>';
+        const box = $('input', set);
+        // what was said last, on whichever page
+        const heed = () => {
+            try { box.checked = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* private mode: it is not remembered */ }
+            leaf.sound(box.checked, !!root.dataset.turn);
+        };
+        box.addEventListener('change', (event) => {
+            event.stopPropagation(); // it is not one of the texts, which are set again when they change
+            try { localStorage.setItem(KEY, box.checked ? 'on' : 'off'); } catch (e) { /* as above */ }
+            leaf.sound(box.checked);
+        });
+        heed();
+        addEventListener('pageshow', (event) => { if (event.persisted) heed(); });
+        addEventListener('storage', (event) => { if (event.key === KEY) heed(); });
+        if (form) form.append(set);
+    }
+
     const fragment = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }; // (a % by itself cannot be read)
 
     // the verse named in the address, marked on both pages
@@ -944,9 +967,14 @@
     root.classList.add('set');
     // turned to from another chapter, whose last page comes with it
     const was = root.dataset.turn && window.leaf && !calm.matches && leaf.kept(book, two.matches);
+    voice();
     if (was) lift(root.dataset.turn, was); else delete root.dataset.turn;
     // the browser may keep the page to come back to: it is not being turned any more
     addEventListener('pageshow', (event) => { if (event.persisted) delete root.dataset.turn; });
+    // if you go to the library from here, it puts the book back on its shelf (shelf.js)
+    for (const type of ['pageswap', 'pagehide']) addEventListener(type, () => {
+        try { sessionStorage.left = JSON.stringify({ from: location.href, cloth: root.style.getPropertyValue('--cloth'), when: Date.now() }); } catch (e) { /* then it is there already */ }
+    });
     // the letters themselves, once they have loaded, move the lines
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(layout);
     window.book = { show, through: () => { while (!whole()) step(); paint(); } }; // for the tests
