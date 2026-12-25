@@ -2,11 +2,15 @@
    site.css by scripts/book.mjs. The pictures are in library/; the pages wait for none of them.
    book.js does the paging, and leaf.js the turning. */
 
+/* From the shelf to a book and back: the new page comes in over the old one, which stays till then. */
+@view-transition { navigation: auto; }
+@keyframes arrive { from { opacity: 0; } }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+::view-transition-new(root) { animation: arrive 0.2s; }
+
 /* ---- Turning a leaf (leaf.js) ------------------------------------------------
    Over the book while a leaf is in the air: each page as it was, the shadow on it, and the
    leaf itself in upright strips, each with a front and a back. */
-@view-transition { navigation: auto; } /* from the shelf to a book: the one fades into the other */
-
 .turning, .turning .half, .turning .air, .turning .strip, .turning .face, .turning .sheet, .turning .dark, .turning .shadow, .turning span, .turning i { position: absolute; }
 
 .turning { inset: 0; z-index: 3; pointer-events: none; user-select: none; }
@@ -41,14 +45,16 @@ html:has(.case) { background: #1c0d05; }
 .strip img { display: block; width: 100%; max-width: none; height: 100%; }
 .shelf { list-style: none; }
 
-.spine { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 3px; color: transparent; font-size: 1px; -webkit-tap-highlight-color: transparent; }
+.spine { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 3px; color: transparent; font-size: 1px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 /* the lamplight falls on the book that you point at; where there is a pointer it also comes
    forward (shelf.js), in a picture of its own laid over this one */
 .spine::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent, rgba(255, 205, 130, 0.42) 45%, transparent); opacity: 0; transition: opacity 0.2s; }
+.spine:hover { color: transparent; }
 .spine:hover::before, .spine:active::before { opacity: 1; }
 .spine:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .out { position: absolute; z-index: 2; max-width: none; opacity: 0; transition: opacity 0.18s ease; pointer-events: none; }
 .out.on { opacity: 1; }
+.case:has(> .gap) > .out { opacity: 0; } /* (a book is on its way) */
 
 /* the lamp's flame is not quite still */
 .flame::before { content: ''; position: absolute; top: 0; left: 0; width: clamp(260px, 34vw, 640px); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 176, 80, 0.4), rgba(255, 140, 50, 0.13) 45%, transparent); transform: translate(-50%, -50%); animation: flicker 5.3s ease-in-out infinite; pointer-events: none; }
@@ -81,24 +87,34 @@ html:has(.case) { background: #1c0d05; }
     .strip, .shelf li, .flame { inset: var(--phone); }
     .plate.on-tablet { display: none; }
     .plate.on-phone { display: grid; font-size: 4vw; }
+    .plate.on-phone.short { padding: 0; font-size: 3.4vw; }
     .page > .home-note { height: 12.3vw; margin-top: -12.3vw; }
 }
 
-/* the book that has been taken down, opening on the table */
-.taken { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #3a2012 url(library/table.webp) center / 1024px; perspective: 1800px; animation: dim 0.25s ease both; }
-.taken-book { position: relative; width: min(38vw, 420px, 56vh); aspect-ratio: var(--ar, 0.7); border-radius: 2px 5px 5px 2px; background: linear-gradient(90deg, rgba(90, 65, 20, 0.25), transparent 40px), var(--paper); box-shadow: 6px 0 0 -1px var(--edge), 9px 3px 0 1px var(--cloth), 0 24px 44px -8px rgba(0, 0, 0, 0.75); transform-style: preserve-3d; animation: open-book 0.75s ease-in-out both; }
-.taken-cover { position: absolute; inset: -3px -10px -3px 0; border-radius: 2px 6px 6px 2px; background: var(--cloth) center / 100% 100%; transform-origin: left; transform-style: preserve-3d; animation: open-cover 0.75s ease-in-out both; }
-/* its lining, seen as it opens */
-.taken-cover::after { content: ''; position: absolute; inset: 5px; border-radius: 5px 2px 2px 5px; background: linear-gradient(to left, rgba(90, 65, 20, 0.25), transparent 40px), var(--paper); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; }
-
-@keyframes dim { from { opacity: 0; } }
-@keyframes open-book { from { transform: translateX(0) scale(0.72); } to { transform: translateX(50%) scale(1); } }
-@keyframes open-cover { 0%, 22% { transform: rotateY(0); } 100% { transform: rotateY(-176deg); } }
-
-@media (max-width: 759.98px) {
-    .taken-book { width: min(74vw, 50vh); animation-name: open-near; }
-    @keyframes open-near { from { transform: scale(0.72); } to { transform: scale(1.12); } }
-}
+/* A book on its way between its shelf and the table (shelf.js). Over the page lies the table, with
+   the book open on it as on its own page; then the book itself, which has its two pages, the
+   cover that closes over them, its back and its shadow. In the bookcase, a picture of its empty
+   place, and what stands on it in a pile, which comes down as it goes out. (It is as wide as the page
+   of the book, which has no scroll bar.) */
+.taken { position: fixed; inset: 0 auto 0 0; z-index: 4; width: 100vw; overflow: hidden; pointer-events: none; }
+.table { position: absolute; inset: 0; pointer-events: auto; cursor: pointer; background: #3a2012 url(library/table.webp) center var(--bar) / 1024px; }
+.tome, .tome i, .tome-shade, .case > .gap, .case > .over { position: absolute; }
+.tome, .tome-shade { top: 0; left: 0; }
+.tome, .tome-turn, .tome-in, .tome-front { transform-origin: 0 50%; }
+.tome-turn, .tome-in, .tome-front { transform-style: preserve-3d; } /* (not .tome: Safari would sort it with the table and the shadow by depth) */
+.tome-turn, .tome-in, .tome-board, .tome-front, .tome-lining, .tome-cover { inset: 0; }
+.tome-board, .tome-lining { background: url(library/leather.webp) 0 0 / 160px, var(--cloth); background-blend-mode: multiply; }
+.tome-board { border-radius: 0 4px 4px 0; }
+.tome-lining { border-radius: 4px 0 0 4px; }
+.tome-board > .tome-paper { inset: 5px 5px 5px 0; background: linear-gradient(to right, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 14px, transparent 34px), var(--paper); }
+.tome-lining > .tome-paper { inset: 5px 0 5px 5px; background: linear-gradient(to left, rgba(90, 65, 20, 0.2), rgba(90, 65, 20, 0.05) 14px, transparent 34px), var(--paper); }
+.tome-lining, .tome-cover { backface-visibility: hidden; }
+.tome-lining { transform: rotateY(180deg); }
+.tome-cover { border-radius: 2px 5px 5px 2px; background: var(--cloth) center / 100% 100%; transform: translateZ(0.6px); }
+.tome-back { height: 100%; overflow: hidden; background: var(--cloth); transform: rotateY(-90deg); transform-origin: 100% 50%; }
+.tome-shade { border-radius: 8px; background: rgba(16, 6, 1, 0.55); box-shadow: 0 0 30px 16px rgba(16, 6, 1, 0.55); forced-color-adjust: none; }
+.case > .gap { z-index: 1; max-width: none; pointer-events: none; }
+.case > .over { z-index: 2; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .out, .spine::before { transition: none; }
@@ -154,6 +170,9 @@ html:has(.case) { background: #1c0d05; }
 .flow.measure { position: absolute; height: auto; column-width: auto; visibility: hidden; }
 .flow .part { column-width: var(--cw); column-gap: 40px; column-fill: auto; break-inside: avoid; overflow: hidden; }
 .flow .pager { display: none; }
+
+/* under the texts to be shown: whether the leaves are heard */
+.sounds { padding-top: 8px; box-shadow: 0 -1px 0 var(--rule); }
 
 .turn { position: absolute; top: 0; bottom: 0; width: var(--side); border: 0; background: none; color: var(--cream); cursor: pointer; }
 .turn::before { content: ''; display: block; width: 13px; height: 13px; margin: auto; border: solid; border-width: 0 0 2px 2px; opacity: 0.75; transform: rotate(45deg); }

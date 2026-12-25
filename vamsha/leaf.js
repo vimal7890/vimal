@@ -6,9 +6,12 @@
    text out again and again, the page is first read off the screen as a list of words with
    their places (`picture`), of which each strip gets the few that fall on it.
 
-   window.leaf = { picture, turn, clear, keep, kept }. Without this script the pages change at once. */
+   It can be heard, too: `sound`.
+
+   window.leaf = { picture, turn, clear, keep, kept, sound }. Without this script the pages change at once. */
 (function () {
     'use strict';
+    var here = document.currentScript.src;
     var root = document.documentElement;
     var make = function (cls) { var el = document.createElement('div'); el.className = cls; return el; };
 
@@ -280,7 +283,7 @@
             mine.frame = busy ? requestAnimationFrame(tick) : 0;
             if (!busy && stack === mine) clear();
         }
-        if (!held) fly(0, 1, TIME);
+        if (!held) { fly(0, 1, TIME); rustle(way, two, 0); }
         return {
             /** Brings the free edge `px` along from where it lay. Returns how far over the leaf is. */
             move: function (px) {
@@ -293,9 +296,97 @@
             },
             drop: function (on, then) {
                 if (then) mine.end.push(then);
-                if (stack === mine) fly(leaf.e, on ? 1 : 0, Math.max(160, TIME * 0.75 * (on ? 1 - leaf.e : leaf.e)));
+                if (stack !== mine) return;
+                if (on) rustle(way, two, leaf.e);
+                fly(leaf.e, on ? 1 : 0, Math.max(160, TIME * 0.75 * (on ? 1 - leaf.e : leaf.e)));
             }
         };
+    }
+
+    /* ---- Its sound ----------------------------------------------------------------------
+       Leaves of a real book, recorded (tools/sound/): TAKES of them in one small file, SLOT seconds
+       apart, of which each leaf that goes over gets one. The file is fetched when the page is
+       there to be read, and what plays it is made then too, for that takes a moment. Browsers let a
+       page be heard only once it has been touched, so the leaf that brings in a new chapter may be silent. */
+
+    var TAKES = 6, SLOT = 1.2, SOFT = 0.4, REST = 5000, Ear = window.AudioContext || window.webkitAudioContext;
+    var on = false, takes = null, asked = false, ear = null, open = false, last = -1, began = -1e3, playing = [], rest = 0;
+
+    /** Whether the leaves are heard. With `soon`, a leaf is in the air already. */
+    function sound(yes, soon) {
+        on = yes && !!Ear;
+        if (!on) { playing.forEach(fade); return; }
+        if (asked) return;
+        asked = true;
+        var get = function () {
+            fetch(new URL('library/pages.mp3', here)).then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (file) {
+                if (!ear) {
+                    if (navigator.audioSession) try { navigator.audioSession.type = 'ambient'; } catch (e) { /* the music you have on goes on, if it can */ }
+                    ear = new Ear();
+                    ear.suspend();
+                }
+                return new Promise(function (done, no) { var too = ear.decodeAudioData(file, done, no); if (too) too.catch(no); }); // (an old Safari has only the callbacks)
+            }).then(function (sounds) { takes = sounds; if (late) late(); }).catch(function () { asked = false; /* they are silent, then */ });
+        };
+        var wait = function () { (window.requestIdleCallback || setTimeout)(get); };
+        if (soon) get(); else if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait);
+    }
+
+    /** Has it play, if the browser lets it, and rest again when no leaf has turned for a few seconds. */
+    function wake() {
+        clearTimeout(rest);
+        rest = setTimeout(function () { ear.suspend(); }, REST);
+        return ear.resume().then(function () { open = true; });
+    }
+    // Safari lets it begin only while it deals with a press or a key, and neither the wheel nor a swipe is one: the first on the page will do
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (type) { window.addEventListener(type, function () { if (on && ear && !open) wake().catch(function () { /* not yet, then */ }); }, true); });
+    // what is still heard as you leave is not to go on when you come back
+    window.addEventListener('pagehide', function () { playing.forEach(function (one) { one.source.stop(); }); });
+
+    var late = null; // a leaf that went before its sound was there
+
+    function rustle(way, two, from) {
+        var asks = performance.now(), quick = asks - began < 110;
+        if (!on || quick || document.hidden) return;
+        late = takes ? null : function () { late = null; if (on && performance.now() - asks < 300) play(); };
+        if (takes) play();
+
+        function play() {
+            var runs = ear.state === 'running', woken = wake();
+            if (runs) start(); else woken.then(function () { if (performance.now() - asks < 700) start(); }, function () { /* not yet touched */ });
+        }
+        function start() {
+            var take, now = ear.currentTime, source = ear.createBufferSource(), level = ear.createGain(), out = level;
+            // it begins where the leaf is: one that was let go is over in part, and some headphones take their time to wake
+            var gone = Math.min(SLOT - 0.3, from * 0.6 + Math.max(0, (performance.now() - asks) / 1000 - 0.15));
+            do take = Math.floor(Math.random() * TAKES); while (take === last);
+            last = take;
+            began = asks;
+            while (playing.length > 2) fade(playing.shift());
+            source.buffer = takes;
+            source.playbackRate.value = (two ? 1 : 1.18) * (0.96 + Math.random() * 0.08); // one page alone is turned faster
+            level.gain.setValueAtTime(0, now);
+            level.gain.linearRampToValueAtTime(SOFT * (0.85 + Math.random() * 0.15), now + 0.012);
+            source.connect(level);
+            if (two && ear.createStereoPanner) { // it goes over from the one side to the other
+                var side = way === 'next' ? 0.35 : -0.35;
+                out = ear.createStereoPanner();
+                out.pan.setValueAtTime(side, now);
+                out.pan.linearRampToValueAtTime(-side, now + 0.8);
+                level.connect(out);
+            }
+            out.connect(ear.destination);
+            var one = { source: source, level: level };
+            playing.push(one);
+            source.onended = function () { playing = playing.filter(function (p) { return p !== one; }); };
+            source.start(now, take * SLOT + gone, SLOT - 0.05 - gone);
+        }
+    }
+    function fade(one) {
+        var now = ear.currentTime;
+        one.level.gain.cancelScheduledValues(now);
+        one.level.gain.setTargetAtTime(0, now, 0.03);
+        one.source.stop(now + 0.2);
     }
 
     var pages = function (book, two) { return { l: two ? picture(book.querySelector('.pg-l')) : null, r: picture(book.querySelector('.pg-r')) }; };
@@ -313,5 +404,5 @@
         return was && !was.l === !two && Math.abs(was.r.w - r.width) < 1 && Math.abs(was.r.h - r.height) < 1 ? was : null;
     }
 
-    window.leaf = { picture: pages, turn: turn, clear: clear, keep: keep, kept: kept };
+    window.leaf = { picture: pages, turn: turn, clear: clear, keep: keep, kept: kept, sound: sound };
 })();

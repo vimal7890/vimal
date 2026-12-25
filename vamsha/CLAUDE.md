@@ -43,13 +43,15 @@ These stand until he says otherwise. The site is judged by them.
   them. Follow `ADDING-A-TEXT.md`; `data/layers.json` records what each text has, and the
   build checks it.
 - **Hindu texts and secular classics only** (21 December). No Buddhist, Jain or Sikh text.
-- **No audio** (22 December). Do not add a recording, or look for one. The site with
-  them is commit `bdcd694b5`.
+- **No recitations** (22 December). Do not add a recording of a text, or look for one. The site with
+  them is commit `bdcd694b5`. The one sound is that of a page turning, which he asked for on
+  25 December; it is soft, and can be turned off in the "Show" panel of any chapter.
 - **Minimal, so that the text is what people see** (21 December). One way to do each thing;
   only links are underlined; pages have no footer. Before adding a button or a link, check that
   nothing on the page goes there already.
 - **The visual library** (22 December): a realistic, rustic bookcase that is the whole home page
-  with as little else as can be; books that open on a picture and are turned like real paper;
+  with as little else as can be; books that open on a picture and are turned like real paper; some of
+  the books lying in piles, and a book put back on its shelf before your eyes when you leave it (25 December);
   the Sanskrit on one page and the English on the other; the anvaya with the Sanskrit, on the
   left; a commentary set round its verse as in the Talmud or a glossed Bible. A book reads
   from its picture to its last page by the right arrow alone. Quick on a phone and a computer
@@ -100,8 +102,12 @@ In the browser:
   block in `reader.mjs` must be given a place in its `read()`, or it is not in the book.
   Where one side of a long passage ends before the other, the rest runs over both pages (`spill`).
 - `leaf.js` turns the leaf. What is on a page and is neither text, a ground, a border nor an
-  `<img>` must be added to its `picture`, or it is missing from the leaf while it turns.
-- `shelf.js` the bookcase, `search.js` the search, `trees.js` the trees and their panel.
+  `<img>` must be added to its `picture`, or it is missing from the leaf while it turns. It also has the
+  sound of it (`rustle`), from `library/pages.mp3`, which `tools/sound/pages.py` makes.
+- `shelf.js` the bookcase, and the one movement (`between`) by which a book is taken from its place and,
+  the other way round, put back. `book.js` leaves a note of the book you come from, and the home page
+  begins with that book lying open on the table (`lying` in `scripts/book.mjs`).
+- `search.js` the search, `trees.js` the trees and their panel.
 - Without scripts, or if one of them cannot be had, the plain page is there, whole. Keep that.
 
 `site.css` has the tokens and everything that every page has; `book.css` is the bookcase and
@@ -143,8 +149,8 @@ mended is written down where the import finds it.
 - **Notes**: `data/bhagavata/notes.json`, `data/gita/notes.json`. The build stops if the words a note
   is about are no longer in the Sanskrit or the English: change the note with the text.
 - `data/titles.json`: a title for every chapter. `data/frontispieces.json`: the picture each
-  book opens on, CC0 from museums. `data/library.json`: where each book stands in the pictures of the
-  bookcase, written by `tools/library/`.
+  book opens on, CC0 from museums. `data/library.json`: where each book stands or lies in the pictures
+  of the bookcase, and its empty place when it is out, written by `tools/library/`.
 - `data/people.json`, `trees.json`, `works.json`, `lives.json`: the people. `_about` in each file
   explains its fields.
 - The **Kāma Sūtra** leaves some verses without an anvaya (`noAnvaya` in the catalogue), and fifteen
