@@ -20,6 +20,9 @@ Gītā commentaries) followed these guides:
   `anvaya.mjs` prints a part's verses (`show`), checks its file (`check`) and says what
   is made (`status`).
 
+- `not-direct.tsv`: the verses whose English was found not to be direct on 27 December 2026, in every book, with
+  what is wrong in each (`english-plan.md` has the figures). `shifted` marks words that stand a verse early or late.
+
 To translate or redo a part, from the repository root:
 
 ```bash

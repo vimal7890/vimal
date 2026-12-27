@@ -29,6 +29,85 @@ length in `SOURCES.md`. Two of them need the rule above: Swami Madhavananda (Viv
 6 October 1965, and M. R. Kale (Raghuvaṃśa, Ṛtusaṃhāra) is called "late" on the 1961 title page of his
 grammar; both published in India.
 
+## How direct the English is
+
+Measured on 27 December 2026, when Vimal asked how much of each text's English is direct. Claude read
+13,301 verses of the 45 books against the Sanskrit: 25 books whole, the others by stretches spread over
+the whole text. Two readers worked apart, the second translating each verse before it saw the English,
+and a fault counts when another reader confirmed it. A verse is not direct when a statement, a clause or
+one item of a list is missing or wrong; words that stand a verse early or late are no fault. The sampled
+figures can be off by one or two in the hundred, the Viṣṇu Purāṇa's, the Arthaśāstra's and the Kāma
+Sūtra's by four or five. As a test, 40 mistakes were hidden in four of the AI translations: the readers
+found 39, and faulted none of the 92 right lines around them.
+
+Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`.
+
+| Text | Direct | Verses read |
+| --- | --- | --- |
+| Aitareya Upaniṣad | 100.0% | all 33 |
+| Bhāgavata Purāṇa | 100.0% | 200 of 14,099 |
+| Brahmabindu Upaniṣad | 100.0% | all 22 |
+| Bṛhadāraṇyaka Upaniṣad | 100.0% | 200 of 441 |
+| Chāndogya Upaniṣad | 100.0% | 200 of 628 |
+| Īśa Upaniṣad | 100.0% | all 18 |
+| Kaṭha Upaniṣad | 100.0% | all 119 |
+| Māṇḍūkya Upaniṣad | 100.0% | all 12 |
+| Praśna Upaniṣad | 100.0% | all 67 |
+| Rāmāyaṇa | 100.0% | 200 of 18,761 |
+| Ṛtusaṃhāra | 100.0% | all 158 |
+| Śvetāśvatara Upaniṣad | 100.0% | all 113 |
+| Taittirīya Upaniṣad | 100.0% | all 51 |
+| Brahma Sūtra | 99.5% | 200 of 545 |
+| Manusmṛti | 99.5% | 200 of 2,688 |
+| Sāṃkhya Sūtra | 99.5% | 200 of 526 |
+| Sūrya Siddhānta | 99.5% | 200 of 501 |
+| Vaiśeṣika Sūtra | 99.2% | all 369 |
+| Bhagavad Gītā | 99.0% | 200 of 701 |
+| Gautama Dharmasūtra | 99.0% | 200 of 1,019 |
+| Raghuvaṃśa | 99.0% | 200 of 1,570 |
+| Ṛgveda | 98.7% | 600 of 10,552 |
+| Viṣṇu Smṛti | 98.5% | 200 of 2,854 |
+| Yoga Sūtra | 98.5% | all 195 |
+| Baudhāyana Dharmasūtra | 98.0% | 200 of 1,260 |
+| Vivekacūḍāmaṇi | 97.9% | all 580 |
+| Nyāya Sūtra | 97.2% | all 533 |
+| Kaivalya Upaniṣad | 96.2% | all 26 |
+| Sāṃkhya Kārikā | 95.9% | all 73 |
+| Kauṣītaki Brāhmaṇa | 95.8% | 601 of 6,914 |
+| Aṣṭāvakra Gītā | 95.0% | all 298 |
+| Yājñavalkya Smṛti | 94.7% | all 1,011 |
+| Mārkaṇḍeya Purāṇa | 94.1% | 700 of 4,532 |
+| Nārada Smṛti | 94.1% | all 929 |
+| Parāśara Smṛti | 93.7% | all 583 |
+| Gauḍapāda Kārikā | 93.0% | all 215 |
+| Gheraṇḍa Saṃhitā | 93.0% | all 369 |
+| Harivaṃśa | 92.7% | 601 of 6,073 |
+| Viṣṇu Purāṇa | 91.0% | 301 of 5,648 |
+| Nāradapañcarātra | 90.8% | all 1,005 |
+| Nādabindu Upaniṣad | 90.0% | all 20 |
+| Arthaśāstra | 89.0% | 200 of 5,399 |
+| Devī Gītā | 88.0% | all 510 |
+| Meghadūta | 87.4% | all 111 |
+| Kāma Sūtra | 80.9% | 278 of 1,550 |
+
+Of the texts that were taken off, those that had some English (some sixty verses of each, read once,
+with a second opinion on each fault):
+
+| Text | Verses with English | Direct, of all its verses |
+| --- | --- | --- |
+| Matsya Purāṇa | 100% | about 92% |
+| Nirukta | 89% | about 89% |
+| Kumārasambhava | 85% | about 76% |
+| Śivamahimnastava | 76% | about 70% |
+| Garbha Upaniṣad | 92% | about 67% |
+| Agni Purāṇa | 94% | about 63% |
+| Bṛhaspati Smṛti | 57% | about 54% |
+| Garuḍa Purāṇa | 56% | about 49% |
+| Saundaryalaharī | 40% | about 33% |
+| Atharvaveda (Paippalāda) | 26% | about 26% |
+| Mīmāṃsā Sūtra | 24% | about 23% |
+| Kirātārjunīya | 16% | about 16% |
+
 ## Off the shelf, and what would bring them back
 
 These had some English, but less than 95 in a hundred verses. They were taken off on 23 December 2026 and
