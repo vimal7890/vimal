@@ -8,8 +8,9 @@ in the pictures: the links on the home page are laid over them from there.
 
 Make them again when a book is added to `BOOKS` in `scripts/book.mjs`, or its title, size or cloth
 changes. The build stops for a book that is not in the pictures. It needs Blender's Python
-(`pip install bpy pillow numpy`), Playwright for the lettering, and patience: on four cores without a
-graphics card the times are those at the right.
+(`pip install bpy pillow numpy`), Playwright for the lettering, 8 GB of memory for each run (more, if
+`gap:all` is made in one go: do it in parts), and patience: on four cores without a graphics card the
+times are those at the right.
 
 ```bash
 export LIBRARY_WORK=/some/empty/folder NODE_PATH=$(npm root -g)
@@ -21,18 +22,27 @@ python3 scene.py desk scene 2560 44                # each bookcase:   29 min
 python3 scene.py tablet scene 1600 44              #                  22 min
 python3 scene.py phone scene 1170 40               #                  22 min
 python3 scene.py desk hover:all 1920 32            # every book drawn half out of the wide one: 17 min
+python3 scene.py desk gap:all 1600 20              # every book's empty place, for when it is out: 25 min
+python3 scene.py tablet gap:all 1000 20            #                                               18 min
+python3 scene.py phone gap:all 780 20              #                                               21 min
 python3 scene.py desk front:all 880 28             # the front boards: about 1.3 min each
 python3 pack.py                                    # writes library/*.webp and data/library.json
 ```
 
 Then run the build, and the tests `shelf` and `book`.
 
-- **One new book** needs the three bookcases, `hover:` for the books of the shelf it moves, and one front:
-  `hover:gita+ramayana` and `front:gita` do only those. Keep the pictures of the others with
-  `LIBRARY_KEEP=1`, which skips what has been rendered already (`scene.py`) and leaves in `library/`
-  what this run did not make (`pack.py`).
-- **Which books stand on which shelf** is said near the end of `scene.py`, once for each of the three; a
-  brass plate goes under the books of each group.
+- **One new book** needs the three bookcases, `hover:` and `gap:` for the books of the shelf it moves, and
+  one front: `hover:gita+ramayana`, `gap:gita+ramayana` and `front:gita` do only those. Then
+  `LIBRARY_KEEP=1 python3 pack.py`, which leaves everything as it is that this run did not make.
+  (With `scene.py` it skips what is in the working folder already, to go on after a run that was cut
+  short: leave it out where that has older pictures of the same books.)
+- **Which books stand on which shelf** is said in the middle of `scene.py` (`ROWS`), once for each of the
+  three; a brass plate goes under the books of each group. `flat_([…], 'pot')` is a pile of books lying
+  flat, from the top down, with something on it. No more than four to a pile, so that a finger can still
+  find each one on a phone.
+- **When a book is out**, the page lays `gap-<case>-<id>` over its place. If it lies in a pile, what is on it
+  is not in that picture: the page moves it down by the book's thickness, cut out of the bookcase itself
+  along the outline in `over-<case>-<id>`.
 - **Try it first**: `scene.py desk places 700 16` only writes where everything is, in a few seconds;
   `scene.py desk scene 700 16` is a trial in under a minute; `scene.py desk crop:0.2:0.5:0.6:0.9 2560 44`
   renders one part at full size (left, right, bottom, top, from 0 to 1).

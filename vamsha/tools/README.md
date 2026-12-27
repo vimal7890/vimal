@@ -1,7 +1,7 @@
 # Tools
 
-What made the site's own translations, its transcription, its pictures and its letters,
-and what tests it. Nothing here is part of a page, and the build does not use it.
+What made the site's own translations, its transcription, its pictures, its letters and its one
+sound, and what tests it. Nothing here is part of a page, and the build does not use it.
 
 ## translation/
 
@@ -52,6 +52,11 @@ The bookcase on the home page, as a 3D scene, and what turns it into pictures. I
 ## fonts/
 
 Makes the four font files of the site out of Tiro. See its `README.md`.
+
+## sound/
+
+`pages.py` makes `library/pages.mp3`, the sound of a leaf turning, out of six recordings of
+real ones. Its first lines say how.
 
 ## tests/
 

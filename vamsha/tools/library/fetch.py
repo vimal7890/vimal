@@ -4,7 +4,7 @@ R=os.environ['LIBRARY_WORK']+'/ph'
 UA={'User-Agent':'Mozilla/5.0'}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90).read()
 jobs=[]
-for m in 'brass_diya_lantern carved_wooden_elephant brass_vase_01'.split():
+for m in 'brass_diya_lantern carved_wooden_elephant brass_vase_01 brass_vase_03 brass_pot_01 brass_pot_02'.split():
     f=json.loads(get('https://api.polyhaven.com/files/'+m))
     g=f['gltf'].get('2k' if m in('brass_diya_lantern','carved_wooden_elephant') else '1k') or f['gltf']['1k']; g=g['gltf']; d=f'{R}/m/{m}'
     jobs.append((g['url'],f'{d}/{m}.gltf'))

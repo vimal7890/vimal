@@ -1,5 +1,5 @@
 """The library, as a scene: python scene.py <desk|tablet|phone> <what> <px wide> <samples>
-what: scene | hover:<books> | front:<books>, joined with commas; <books> is all, or their ids joined with +. Run by Blender's Python (see README.md). Writes out/*.png and, with scene, out/<layout>.json (where each book is)."""
+what: scene | hover:<books> | gap:<books> | front:<books>, joined with commas; <books> is all, or their ids joined with +. Run by Blender's Python (see README.md). Writes out/*.png and, with scene, out/<layout>.json (where each book is)."""
 import bpy, sys, json, math, random, os
 from mathutils import Vector, noise, Matrix
 from bpy_extras.object_utils import world_to_camera_view as proj
@@ -173,34 +173,46 @@ def light(kind, loc, energy, color, size=.1, rot=None):
 
 # ---- the case
 DEPTH = .27; BACK = wood('back', 'wood_cabinet_worn_long', 1.5, (1.5, 1.3, 1.15, 1)); PLANK = wood('plank', 'wood_table', 1.3, (.95, .85, .76, 1), loc=(.2, .3, .1)); POST = wood('post', 'wood_cabinet_worn_long', 1.7, (.95, .85, .78, 1), loc=(.4, 0, .3))
+SPAN, PILE = {}, {}  # where a book begins and ends along its shelf; and for one that lies flat, those above it
+def flat_(ids, *on_top): return ('flat', ids, *on_top)
+def wide(i): return B[i]['w'] + .0012 if isinstance(i, str) else i[1] if i[0] == 'gap' else max(B[k]['h'] for k in i[1]) + .016
 def row(items, x0, x1, z, props):
-    """books left to right with gaps; an item is a book id, or ('gap', metres)"""
-    tot = sum(B[i]['w'] + .0012 if isinstance(i, str) else i[1] for i in items); x = x0 + (x1 - x0 - tot) / 2
+    """what stands on a shelf, left to right: a book's id, ('gap', metres[, what stands there]), or a
+    pile of books lying flat, ('flat', ids from the top down[, what stands on it])"""
+    x = x0 + (x1 - x0 - sum(map(wide, items))) / 2
     for i in items:
-        if not isinstance(i, str):
+        if isinstance(i, str):
+            rnd = random.Random(i + 'p'); w = B[i]['w']; e = book(B[i]); e.location = (x + w / 2, .035 + rnd.uniform(-.006, .012), z); e.rotation_euler = (0, 0, math.radians(rnd.uniform(-1.1, 1.1))); SPAN[i] = (x, x + w)
+        elif i[0] == 'gap':
             if len(i) > 2: props[i[2]] = (x + i[1] / 2, z)
-            x += i[1]; continue
-        rnd = random.Random(i + 'p'); w = B[i]['w']; e = book(B[i]); e.location = (x + w / 2, .035 + rnd.uniform(-.006, .012), z); e.rotation_euler = (0, 0, math.radians(rnd.uniform(-1.1, 1.1))); x += w + .0012
+        else:  # their backs to you and their front boards up, so that the titles read level; near the edge, or it hides the lowest of a high shelf
+            up = z
+            for k in reversed(i[1]):
+                rnd = random.Random(k + 'q'); w, h = B[k]['w'], B[k]['h']; e = book(B[k]); yaw = math.radians(rnd.uniform(-3, 3))
+                c = x + wide(i) / 2 + rnd.uniform(-1, 1) * (wide(i) - h) * .5; e.rotation_euler = (0, -math.pi / 2, yaw)
+                e.location = (c + h / 2 * math.cos(yaw), .010 + rnd.uniform(-.005, .007) + h / 2 * math.sin(yaw), up + w / 2); up += w + .0004; SPAN[k] = (c - h / 2, c + h / 2); PILE[k] = i[1][:i[1].index(k)]
+            if len(i) > 2: props[i[2]] = (x + wide(i) / 2, up, tuple(i[1]))
+        x += wide(i)
 G = {g: [b['id'] for b in BOOKS if b['group'] == g] for g in ('veda', 'epics', 'poetry', 'philosophy', 'law')}; V, E, P_, F, D = G.values()
 # what stands on each shelf, from the top: books, and what is between them. `P` is how far the
 # shelves are apart, `T` how thick, `B0` and `B1` how much of the case shows below and above them
 if layout == 'desk':
     W, P, T, B0, B1, side = 1.38, .465, .06, .085, .05, .05
-    ROWS = [[('gap', .125, 'vase')] + V[:10] + [('gap', .17, 'lamp')] + V[10:] + [('gap', .22, 'elephant')],
-            [('gap', .175, 'pot')] + E + [('gap', .125, 'carved')] + P_ + [('gap', .085)],
-            [('gap', .03)] + F + [('gap', .175, 'leaves')] + D + [('gap', .15, 'bowl')]]
+    ROWS = [[('gap', .11, 'vase')] + V[:1] + [flat_(V[1:5])] + V[5:10] + [('gap', .17, 'lamp')] + V[13:] + [flat_(V[10:13], 'elephant')],
+            E[:6] + [flat_(E[6:], 'pot')] + [('gap', .03)] + P_[:1] + [flat_(P_[1:3], 'carved')] + P_[3:],
+            [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .06)] + D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]
 elif layout == 'tablet':
     W, P, T, B0, B1, side = .77, .44, .046, .07, .045, .02
-    ROWS = [[('gap', .11, 'vase')] + V[:10], V[10:] + [('gap', .17, 'lamp')] + E[:3], [('gap', .175, 'pot')] + E[3:], P_ + [('gap', .06), ('gap', .22, 'elephant')], [('gap', .14, 'carved')] + F, D + [('gap', .17, 'bowl')]]
+    ROWS = [V[:1] + [flat_(V[1:5])] + V[5:10], V[13:] + [flat_(V[10:13], 'elephant'), ('gap', .17, 'lamp')] + E[:2], E[2:6] + [flat_(E[6:], 'pot')], P_[:1] + [flat_(P_[1:3])] + P_[3:] + [('gap', .02), ('gap', .13, 'vase')], [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .13, 'carved')], D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]
 else:
     W, P, T, B0, B1, side = .43, .372, .043, .055, .04, .02
-    ROWS = [V[:7], V[7:], [('gap', .118, 'lamp')] + E[:3], E[3:], P_ + [('gap', .115, 'elephant')], [('gap', .066, 'vase')] + F[:7], F[7:] + [('gap', .06, 'carved')] + D[:3], D[3:] + [('gap', .088, 'bowl')]]
+    ROWS = [V[:1] + [flat_(V[1:5])], V[5:10] + [('gap', .07, 'vase')], V[13:] + [flat_(V[10:13], 'elephant')], [('gap', .118, 'lamp')] + E[:3], E[3:], P_ + [('gap', .10, 'bowl')], [flat_(F[:4])] + F[4:6], F[6:] + [('gap', .06, 'carved')] + D[:2], D[2:]]
 at, plates = {}, []
 for n_, items in enumerate(ROWS):
     z_ = (len(ROWS) - 1 - n_) * P; row(items, -W / 2, W / 2, z_, at)
     for g in G:  # a plate under the books of each group
-        on = [bpy.data.objects[i] for i in items if isinstance(i, str) and B[i]['group'] == g]
-        if on: lo, hi = min(o.location.x - B[o.name]['w'] / 2 for o in on), max(o.location.x + B[o.name]['w'] / 2 for o in on); plates.append((g, (lo + hi) / 2, z_, hi - lo))
+        on = [k for i in items for k in ([i] if isinstance(i, str) else i[1] if i[0] == 'flat' else []) if B[k]['group'] == g]
+        if on: lo, hi = min(SPAN[o][0] for o in on), max(SPAN[o][1] for o in on); plates.append((g, (lo + hi) / 2, z_, hi - lo))
 shelves = [(z * P - T, z * P) for z in range(len(ROWS) + 1)]; H0, H1 = -T - B0, len(ROWS) * P - T + B1
 for i, (a, b_) in enumerate(shelves): box(f'plank{i}', (-W / 2 - .2, -.012, a), (W / 2 + .2, DEPTH, b_), PLANK, .004, .0035)
 box('back', (-W / 2 - .3, DEPTH, H0 - .3), (W / 2 + .3, DEPTH + .02, H1 + .3), BACK, 0)
@@ -224,7 +236,7 @@ def dome(name, x, z, y, m, w):  # the face of a plate, a little proud in the mid
     for f in o.data.polygons: f.use_smooth = True
 for g, x, z, span in plates:
     # two on one shelf are as narrow as it takes to stand apart, and none runs into the side of the case
-    w = min([PW] + [abs(x - o[1]) - .02 for o in plates if o[2] == z and o[0] != g]); m = W / 2 - .012 - w / 2; x = max(-m, min(m, x))
+    w = min([PW] + [min(abs(x - o[1]) - .02, W / 2 - .022) for o in plates if o[2] == z and o[0] != g]); m = W / 2 - .012 - w / 2; x = max(-m, min(m, x))
     pz = z - T / 2; PLATES.append((g, x, pz, w)); box(f'plate-{g}-{pz:.2f}', (x - w / 2, -.0165, pz - PH / 2), (x + w / 2, -.008, pz + PH / 2), BR, .0012); dome(f'face-{g}-{pz:.2f}', x, pz, -.0165, BR, w)
     for sx in (-1, 1):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.0026, location=(x + sx * (w / 2 - .0095), -.0172, pz), scale=(1, .5, 1)); bpy.context.object.data.materials.append(BR); bpy.ops.object.shade_smooth()
@@ -240,16 +252,20 @@ def pothi(x, z, L_, h):  # a palm-leaf manuscript between its boards, tied with 
         o = bpy.data.objects.new('cord', cu); S.collection.objects.link(o); cu.materials.append(k.m)
 
 # ---- what else is on it
-small = layout == 'phone'
-def on(name): return at.get(name)
-if on('vase'): x, z = at['vase']; place('brass_vase_01', .2 if small else .27, (x, .11, z), 20)
-if on('pot'): x, z = at['pot']; place('brass_pot_01', .118, (x, .12, z), 25)
-if on('carved'): x, z = at['carved']; place('brass_vase_03', .11 if small else .215, (x, .10, z), 30)
-if on('bowl'): x, z = at['bowl']; place('brass_pot_02', .045 if small else .072, (x, .115, z), 14)
-if on('elephant'): x, z = at['elephant']; EH, EL = (.024, .104) if small else (.036, .186); pothi(x, z, EL, EH); z += EH; place('carved_wooden_elephant', .09 if small else .135, (x, .09, z), 0)
-if on('leaves'):
-    x, z = at['leaves']
-    for L_, h_, dx in ((.160, .034, 0), (.150, .030, .004), (.138, .026, -.004)): pothi(x + dx, z, L_, h_); z += h_ + .0004
+small = layout == 'phone'; TOPS = {}  # what stands on a pile of books, by the books
+def thing(name, put):
+    """puts a thing where `row` has left a place for it: on the shelf, or on a pile of books"""
+    if name not in at: return
+    x, z, *pile = at[name]; had = set(bpy.data.objects); put(x, z)
+    if pile: TOPS[pile[0]] = [o for o in bpy.data.objects if o not in had]
+def leaves(x, z):
+    for L_, h_, dx in ((.160, .034, .012), (.146, .028, -.006)): pothi(x + dx, z, L_, h_); z += h_ + .0004
+thing('vase', lambda x, z: place('brass_vase_01', .2 if small else .27, (x, .11, z), 20))
+thing('pot', lambda x, z: place('brass_pot_01', .118, (x, .12, z), 25))
+thing('carved', lambda x, z: place('brass_vase_03', .11 if small else .215, (x, .10, z), 30))
+thing('bowl', lambda x, z: place('brass_pot_02', .052 if small else .072, (x, .115, z), 14))
+thing('elephant', lambda x, z: place('carved_wooden_elephant', .09 if small else .135, (x, .09, z), 0))
+thing('leaves', leaves)
 x, z = at['lamp']
 ms, k = place('brass_diya_lantern', {'desk': .62, 'tablet': .62, 'phone': .5}[layout], (x, .10, z + (.05 if layout != 'phone' else .004)), 15)
 # the chain ends at the shelf that it hangs from
@@ -305,6 +321,7 @@ def render(path):
 info = {'w': S.render.resolution_x, 'h': S.render.resolution_y, 'books': {b['id']: front(bpy.data.objects[b['id']]) for b in BOOKS}, 'hover': {}}
 def flat(x0, x1, za, zb, y): a = proj(S, cam, Vector((x0, y, zb))); b_ = proj(S, cam, Vector((x1, y, za))); return [a.x, 1 - a.y, b_.x, 1 - b_.y]
 info['flame'] = flat(at['lamp'][0], at['lamp'][0], at['lamp'][1] + (.13 if layout != 'phone' else .066), at['lamp'][1] + .13, .098)[:2]
+info['over'] = [k for k in B if PILE.get(k) or any(k in on for on in TOPS)]  # those with something on them: each needs its outline (gap:)
 info['plates'] = [[g] + flat(x - pw / 2, x + pw / 2, pz - PH / 2, pz + PH / 2, -.0165) for g, x, pz, pw in PLATES]
 info['under'] = [1 - proj(S, cam, Vector((0, -.012, a))).y for a, b_ in shelves][::-1]  # the under side of each shelf, from the top: where the picture may be cut
 if 'scene' in whats or 'places' in whats: json.dump(info, open(R + f'out/{layout}.json', 'w'))
@@ -317,11 +334,30 @@ for w_ in whats:
         for id in (B if w_ == 'hover:all' else w_[6:].split('+')):
             if os.environ.get('LIBRARY_KEEP') and os.path.exists(R + f'out/{layout}-{id}.json'): continue
             e = bpy.data.objects[id]; keep = e.location.copy(), e.rotation_euler.copy()
-            e.location = (keep[0].x, -.105, keep[0].z + .004); e.rotation_euler = (math.radians(1.5), 0, math.radians(-19)); bpy.context.view_layer.update()
+            if id in PILE: a = math.radians(-7); h = B[id]['h'] / 2; mid = keep[0].x - h * math.cos(keep[1].z); e.location = (mid + h * math.cos(a), -.085 + h * math.sin(a), keep[0].z); e.rotation_euler = (0, -math.pi / 2, a)  # lying as it lay
+            else: e.location = (keep[0].x, -.105, keep[0].z + .004); e.rotation_euler = (math.radians(1.5), 0, math.radians(-19))
+            bpy.context.view_layer.update()
             r = rect(e); m = .012; r = [max(0, r[0] - m), max(0, r[1] - m * 2), min(1, r[2] + m * 1.6), min(1, r[3] + m * 3)]
             S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = r[0], r[2], 1 - r[3], 1 - r[1]
             render(R + f'out/{layout}-{id}.png'); json.dump(r, open(R + f'out/{layout}-{id}.json', 'w'))
             e.location, e.rotation_euler = keep
+
+    if w_.startswith('gap:'):  # its place without it, for when it is put back; and in a pile without those above it, which stand lower then: `over` is their outline
+        S.render.use_persistent_data = True; S.render.use_border = S.render.use_crop_to_border = True; every = [o for o in bpy.data.objects if o.type in ('MESH', 'CURVE') and not o.hide_render]
+        def crop(objs, name, m=0.0):
+            P = [proj(S, cam, o.matrix_world @ Vector(c)) for o in objs for c in o.bound_box]; k = S.render.resolution_y / S.render.resolution_x
+            r = [max(0, min(p.x for p in P) - m), max(0, 1 - max(p.y for p in P) - m / k), min(1, max(p.x for p in P) + m), min(1, 1 - min(p.y for p in P) + m / k)]
+            S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = r[0], r[2], 1 - r[3], 1 - r[1]; render(R + f'out/{name}.png'); json.dump(r, open(R + f'out/{name}.json', 'w'))
+        for id in (B if w_ == 'gap:all' else w_[4:].split('+')):
+            if os.environ.get('LIBRARY_KEEP') and os.path.exists(R + f'out/gap-{layout}-{id}.json'): continue
+            over = [o for o in every if o.parent and o.parent.name in PILE.get(id, ()) or any(id in k and o in v for k, v in TOPS.items())]; gone = [*bpy.data.objects[id].children, *over]
+            if over:
+                for o in every: o.is_holdout = o not in over
+                S.render.film_transparent = True; S.cycles.samples = 12; crop(over, f'over-{layout}-{id}', .004); S.render.film_transparent = False; S.cycles.samples = SAMP
+                for o in every: o.is_holdout = False
+            for o in every: o.hide_render = o in gone
+            crop(gone, f'gap-{layout}-{id}', .008)
+            for o in every: o.hide_render = False
 
     if w_.startswith('front:'):  # each front board, square on, for the book as it comes to be opened
         for o in bpy.data.objects: o.hide_render = True

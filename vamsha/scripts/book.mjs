@@ -151,11 +151,36 @@ export function asBooks(pages) {
 /** What the bookcase needs in the home page's head. */
 export const SHELF = [`<link rel="stylesheet" href="book.css">`, `<script>${QUIET}</script>`, `<script src="shelf.js" defer></script>`];
 
+/** Run before the bookcase is painted. If you come from a book, the page begins as the table with that
+ *  book lying open on it, just as you left it (book.js says which and when), and shelf.js puts it back.
+ *  (If that does not come, the table goes. What was left before `since` belongs to an earlier visit.) */
+function lying(since = performance.timeOrigin - 50) {
+    try {
+        const left = JSON.parse(sessionStorage.left || "null");
+        sessionStorage.removeItem("left");
+        return left && left.when > since && !matchMedia("(prefers-reduced-motion: reduce)").matches ? lying.lay(left.cloth, left.from) : null;
+    } catch (e) { return null; }
+}
+lying.lay = (cloth, from) => {
+    const table = document.createElement("div");
+    table.className = "taken book";
+    table.from = from;
+    table.style.setProperty("--cloth", cloth);
+    table.setAttribute("aria-hidden", "true");
+    table.innerHTML = '<div class="table"><div class="stage"><div class="boards"><div class="pg pg-l"></div><div class="pg pg-r"></div></div></div></div>';
+    document.body.append(table);
+    return table;
+};
+const LYING = `${lying};lying.lay=${lying.lay};lying.now=lying();setTimeout(()=>lying.known||!lying.now||lying.now.remove(),3000)`.replace(/\s*\n\s*/g, " ");
+
 /** The bookcase, for the home page. Each of its pictures is sent in strips, from the top. */
 export const shelves = (esc) => {
     const srcset = (c, i) => SCENE[c].widths.map((w) => `library/${c}-${i + 1}-${w}.webp ${w}w`).join(", ");
     const { desk } = SCENE, box = ([top, height]) => [0, top, 1, top + height];
+    // where the picture of a book's empty place goes, and what stands on the book, in the bookcases that have it
+    const there = (what, id) => CASES.filter(([c]) => SCENE[c][what][id]).map(([c]) => `${c}:${inset(SCENE[c][what][id])}`).join(";");
     return [
+        `<script>${LYING}</script>`,
         `<div class="case" style="${CASES.map(([c]) => `--${c}:${SCENE[c].w}/${SCENE[c].h}`).join(";")}">`,
         ...desk.strips.map((s, i) => `<picture class="strip" style="${places((c) => box(c.strips[i]))}">${CASES.filter(([, media]) => media).map(([c, media]) =>
             // (a phone's screen is finer than the eye, so it is sent three fifths of what it could show)
@@ -165,13 +190,13 @@ export const shelves = (esc) => {
             `<h2 class="visually-hidden">${esc(g.en)}</h2>`,
             `<ul class="shelf">`,
             ...BOOKS.filter((b) => b.group === g.key).map((b) => {
-                if (!CASES.every(([c]) => SCENE[c].books[b.id])) throw new Error(`${b.en} is not in the pictures of the bookcase: see tools/library/README.md`);
-                return `<li style="${places((s) => s.books[b.id])}"><a class="spine" href="${b.at}/index.html" style="--cloth:${b.cloth};--ar:${(59.4 / b.h).toFixed(3)}" data-id="${b.id}" data-group="${g.key}" data-out="${inset(desk.out[b.id])}" data-about="${esc(b.about)}"><span lang="sa">${b.sa}</span> <span class="en">${esc(b.en)}</span></a></li>`;
+                if (!CASES.every(([c]) => SCENE[c].books[b.id] && SCENE[c].gap[b.id])) throw new Error(`${b.en} is not in the pictures of the bookcase: see tools/library/README.md`);
+                return `<li style="${places((s) => s.books[b.id])}"><a class="spine" href="${b.at}/index.html" style="--cloth:${b.cloth};--ar:${(59.4 / b.h).toFixed(3)}" data-id="${b.id}" data-group="${g.key}" data-out="${inset(desk.out[b.id])}" data-gap="${there("gap", b.id)}"${there("over", b.id) && ` data-over="${there("over", b.id)}"`} data-about="${esc(b.about)}"><span lang="sa">${b.sa}</span> <span class="en">${esc(b.en)}</span></a></li>`;
             }),
             `</ul>`,
         ]),
         // the brass plate under each group, with its name (shelf.js: and what the book is that you point at)
-        ...CASES.flatMap(([c]) => SCENE[c].plates.map(([g, ...at]) => `<p class="plate on-${c}" data-group="${g}" style="inset:${inset(at)}" aria-hidden="true">${esc(GROUPS.find((x) => x.key === g).en)}</p>`)),
+        ...CASES.flatMap(([c]) => SCENE[c].plates.map(([g, ...at]) => `<p class="plate on-${c}${at[2] - at[0] < 0.9 * Math.max(...SCENE[c].plates.map((p) => p[3] - p[1])) ? " short" : ""}" data-group="${g}" style="inset:${inset(at)}" aria-hidden="true">${esc(GROUPS.find((x) => x.key === g).en)}</p>`)),
         `</div>`,
     ];
 };

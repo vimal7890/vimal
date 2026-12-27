@@ -1,11 +1,18 @@
 /* The turning of a leaf (leaf.js), with motion: by a key, by the edge, by a finger, and from one
-   chapter to the next. */
+   chapter to the next; and its sound. */
 const { suite, leaf, sleep } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     await Promise.all([['two pages', 1280, 800, false], ['one page', 390, 844, true]].map(async ([name, width, height, touch]) => {
         const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference', hasTouch: touch, isMobile: touch });
         const errs = await watch(ctx);
+        // how often a sound is played, and whether it is there to be played yet
+        await ctx.addInitScript(() => {
+            const { start } = AudioBufferSourceNode.prototype, { decodeAudioData } = BaseAudioContext.prototype;
+            window.heard = 0;
+            AudioBufferSourceNode.prototype.start = function (...a) { window.heard++; return start.apply(this, a); };
+            BaseAudioContext.prototype.decodeAudioData = function (file, done, no) { return decodeAudioData.call(this, file, (sounds) => { done(sounds); window.decoded = true; }, no); };
+        });
         const p = await ctx.newPage(), cdp = await ctx.newCDPSession(p);
         const page = async () => (await leaf(p))[0];
         const down = () => p.waitForFunction(() => !document.querySelector('.turning') && !document.documentElement.dataset.turn, null, { timeout: 6000 }).then(() => true, () => false);
@@ -55,6 +62,34 @@ suite(async ({ browser, ok, watch, V }) => {
         await down();
         const [n, of] = await leaf(p);
         ok(`${name}: …and back to the last page of the one before`, n === of && n > 3, `${n} / ${of}`);
+
+        // each leaf is heard, unless that is turned off, and then it stays off
+        const heard = () => p.evaluate(() => window.heard), there = () => p.waitForFunction(() => window.decoded, null, { timeout: 8000 }).catch(() => {}), listen = async (on) => { await p.click('.show summary'); await p.setChecked('#page-sound', on); await p.keyboard.press('Escape'); };
+        await p.goto(V + 'bhagavata/2/1.html');
+        ok(`${name}: the sound of the pages is on`, await p.evaluate(() => document.querySelector('#page-sound').checked) && await heard() === 0);
+        await there();
+        await p.keyboard.press('ArrowRight');
+        await down();
+        ok(`${name}: a leaf is heard once as it turns`, await page() === 2 && await heard() === 1, `${await page()}, ${await heard()}`);
+        await listen(false);
+        await p.keyboard.press('ArrowRight');
+        ok(`${name}: …and not when that is turned off`, await down() && await page() === 3 && await heard() === 1, `${await page()}, ${await heard()}`);
+        await p.goto(V + 'bhagavata/1/3.html');
+        await p.keyboard.press('ArrowRight');
+        await down();
+        ok(`${name}: …nor in the next book you open`, await heard() === 0 && !await p.evaluate(() => document.querySelector('#page-sound').checked));
+        await listen(true);
+        await there();
+        await p.keyboard.press('ArrowRight');
+        await down();
+        ok(`${name}: …until it is turned on again`, await heard() === 1, String(await heard()));
+        const other = await ctx.newPage(); // (in another tab)
+        await other.goto(V + 'bhagavata/1/3.html');
+        await other.click('.show summary');
+        await other.uncheck('#page-sound');
+        await p.keyboard.press('ArrowRight');
+        await down();
+        ok(`${name}: …or off in another page that is open`, await heard() === 1 && !await p.evaluate(() => document.querySelector('#page-sound').checked), String(await heard()));
         ok(`${name}: no script errors`, !errs.length, errs.join(' / '));
         await ctx.close();
     }));

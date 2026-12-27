@@ -330,3 +330,11 @@ A verse's words belong to nobody, and arranging them in prose order is an old ex
 
 In the Kāma Sūtra, 126 sūtras are left without an anvaya by choice, among them the whole of chapter 3.3: they describe sexual contact with, or harm to, a child, a young girl or someone unwilling. Each chapter says at its foot which they are.
 
+## The sound of the pages
+
+Six recordings of a page being turned (2, 4, 6, 14, 16 and 19) from
+["Book sound effects"](https://archive.org/details/book-sound-effects), put on the Internet Archive on
+3 October 2017 by someone who gives no name, and released under CC0 1.0. `tools/sound/pages.py` cuts
+each to the turning itself, takes out its rumble, makes it a little darker, as thick paper is, and
+brings all six to one loudness, in one file: `library/pages.mp3`. The other recordings there are not
+used: they are longer or shorter than a leaf takes here, or have a snap in them.
