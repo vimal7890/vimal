@@ -21,7 +21,7 @@ export const LAYERS = {
     commentaryEn: "commentary in English",
 };
 // here before the rule: only these may have a layer that is simply not made yet
-const OLDER = ["gita", "ramayana", "harivamsha", "rigveda"];
+const OLDER = ["gita", "harivamsha", "rigveda"];
 const OLDER_WORKS = 30; // in older_works: a work leaves that list for an entry of its own, none joins it
 
 const load = () => {

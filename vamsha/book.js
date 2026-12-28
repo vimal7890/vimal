@@ -715,7 +715,7 @@
         return $$('li, h2, .text, p', f).find((el) => shown(el) && reach(el, f)[0] >= col) || null;
     }
 
-    // what is on the open pages: "रामायणम् १.१.१–५" and "Rāmāyaṇa 1.1.1–5"; nothing over a title
+    // what is on the open pages: "विष्णुपुराणम् १.१.१–५" and "Viṣṇu Purāṇa 1.1.1–5"; nothing over a title
     function heads(o, page, list) {
         const name = article && !(o.head && !page) && !(o.rows && o.rows[0] && o.rows[0].head && !page) ? article.dataset : null;
         const ref = name && name.ref || '', digits = /\d$/.test(ref) || !ref;

@@ -4,14 +4,16 @@
 English translation of it that may be used here and that gives a direct translation of at least
 95 in a hundred of its verses: one that can be set against that verse, or against the two or
 three it is run together with. A summary, a selection, a free retelling or a translation of another
-recension will not do. If there is none, say so and stop: he took fifty texts off the site that
-day for want of one, and "fewer is better".
+recension will not do. If there is none, say so and stop: "fewer is better".
 
-**And it may not be Claude's.** (28 December 2026: "Get rid of all texts that are majority claude".) The
-Bhāgavata and nine Upaniṣads were taken off for that. Do not translate a text to get it in, or bring one
-back in Claude's English, unless he asks for just that. What stays Claude's work is the rest of what a
-text comes with: the anvaya, the commentaries in English, and the few verses that a translation lacks.
-The build stops for a text that has English for less than 95% of its verses, Claude's not counted.
+**And no AI may have made it.** (28 December 2026: "Get rid of all texts that are majority claude".) Do not
+translate a text to get it in, or take one in with an AI's English, unless he asks for just that. What is
+Claude's work is the rest of what a text comes with: the anvaya, the commentaries in English, and the few
+verses that a translation lacks. The build stops for a text that has English for less than 95% of its
+verses, an AI's not counted. It cannot tell how direct the English is: read some of it against the Sanskrit.
+
+**Do not suggest a text that he has taken off** (the same day: "do not bring them up again"). If he asks
+for one himself, look in git first (`5e5795eb1`, `10c3dcd18`): its Sanskrit and more are there.
 
 **Then, all of it.** (Vimal's standing instruction, 21 December 2026.) When he asks for a text to be
 added, he is asking for every layer below, wherever it can be done, without his having to name
@@ -99,7 +101,7 @@ Use the tradition's own name under "Show", with "word by word" after it:
    `data/titles.json`, a picture for it to open on in `data/frontispieces.json`, and a place on the
    bookcase (`tools/library/README.md`; the pictures are rendered again, which takes a while).
    A work in the catalogue needs nothing more: `texts.mjs` and `reader.mjs` make its pages. A text
-   with a script of its own hands `reader.mjs` the same kind of description, as `ramayana.mjs` does,
+   with a script of its own hands `reader.mjs` the same kind of description, as `harivamsha.mjs` does,
    and is added to `works` in `build.mjs` and to the link check in
    `.github/workflows/site-quality.yml`.
 5. **Anvaya**: written to `tools/translation/STYLE-anvaya.md`, a file per chapter:
@@ -110,7 +112,7 @@ Use the tradition's own name under "Show", with "word by word" after it:
    word taken out.
 6. **Commentaries**: in the original (a verse's `gloss`, for `reader.mjs`; no text has one there now,
    and `scripts/upanisad.mjs` in git at `5e5795eb1` shows how), then in English to
-   `STYLE-commentaries.md`. Notes on doubtful places to `STYLE-notes.md`.
+   `STYLE-commentaries.md`. On an Upaniṣad he wants Śaṅkara's shown from the start. Notes on doubtful places to `STYLE-notes.md`.
 7. **Register, credit, test**: `data/layers.json`, `SOURCES.md`, `CLAUDE.md` and `README.md` (which say
    how many books there are), and a check in `tools/tests/` for anything the book has that others have
    not. Then the build, `--check`, the tests, and a look at its pages on a wide screen and a phone.

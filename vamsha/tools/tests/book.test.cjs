@@ -36,7 +36,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('…and widened, two again', await p.waitForFunction(() => { const v = document.getElementById('v20'); return document.querySelector('.pg-l').getClientRects().length > 0 && T.twin(v) !== v && !v.closest('.flow').hidden; }, null, { timeout: 3000 }).then(() => true, () => false));
 
     // a book is turned through from its picture to its end, by one key, and back
-    await share(ctx, [['ramayana/index', 'ramayana/1/index', 1], ['ramayana/1/index', 'ramayana/1/1', 1], ['ramayana/1/76', 'ramayana/2/index', 1], ['ramayana/2/index', 'ramayana/1/76', -1], ['gita/index', 'gita/1/index', 1], ['gita/2/48', 'gita/2/49', 1], ['gita/2/48', 'gita/2/47', -1], ['texts/manusmriti/index', 'texts/manusmriti/1', 1], ['texts/vishnu-purana/1-22', 'texts/vishnu-purana/2-1', 1]], async (s, [from, to, by]) => {
+    await share(ctx, [['rigveda/index', 'rigveda/1/index', 1], ['rigveda/2/index', 'rigveda/2/1', 1], ['rigveda/1/191', 'rigveda/2/index', 1], ['rigveda/2/index', 'rigveda/1/191', -1], ['gita/index', 'gita/1/index', 1], ['gita/2/48', 'gita/2/49', 1], ['gita/2/48', 'gita/2/47', -1], ['texts/manusmriti/index', 'texts/manusmriti/1', 1], ['texts/vishnu-purana/1-22', 'texts/vishnu-purana/2-1', 1]], async (s, [from, to, by]) => {
         const key = by > 0 ? 'ArrowRight' : 'ArrowLeft';
         await s.goto(V + from + '.html');
         if (!/index$/.test(from)) await s.keyboard.press(by > 0 ? 'End' : 'Home');
@@ -47,8 +47,8 @@ suite(async ({ browser, ok, watch, V }) => {
     });
     await p.goto(V + 'texts/kaivalya-upanishad/index.html');
     ok('before the picture there is nothing', await p.evaluate(() => document.querySelector('.turn.prev').disabled));
-    await p.goto(V + 'ramayana/1/1.html'); await p.click('.crumbs a');
-    ok('the way up from a chapter is to the contents', await p.waitForFunction(() => /ramayana\/index\.html#contents$/.test(location.href) && document.querySelector('.set .flow:not([hidden]) #contents'), null, { timeout: 3000 }).then(() => true, () => false), p.url());
+    await p.goto(V + 'rigveda/1/1.html'); await p.click('.crumbs a');
+    ok('the way up from a chapter is to the contents', await p.waitForFunction(() => /rigveda\/index\.html#contents$/.test(location.href) && document.querySelector('.set .flow:not([hidden]) #contents'), null, { timeout: 3000 }).then(() => true, () => false), p.url());
 
     // the commentaries
     await p.goto(V + 'gita/18/66.html');
@@ -149,21 +149,21 @@ suite(async ({ browser, ok, watch, V }) => {
     }));
 
     // back from a chapter, the contents are open where they were left
-    await p.goto(V + 'ramayana/2/index.html');
+    await p.goto(V + 'rigveda/1/index.html');
     for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight');
     n = await leaf(p);
     await p.evaluate(() => { const b = document.querySelector('.pg-l').getBoundingClientRect(); [...document.querySelectorAll('.flow .toc a')].find((a) => [...a.getClientRects()].some((r) => r.left > b.left && r.right < b.right)).click(); });
-    await p.waitForURL(/ramayana\/2\/\d+\.html/);
+    await p.waitForURL(/rigveda\/1\/\d+\.html/);
     await p.goBack();
     t = await leaf(p);
     ok('back from a chapter, the contents are open at the same page', n[0] === 4 && t[0] === 4, `${n} / ${t}`);
 
     // a damaged address opens the chapter all the same
-    await p.goto(V + 'ramayana/1/2.html#%');
+    await p.goto(V + 'rigveda/1/2.html#%');
     ok('an address with a damaged end opens the chapter at its first page', (await leaf(p))[0] === 1);
 
     // on paper it is the plain page, whole; then it is a book again
-    await p.goto(V + 'ramayana/1/1.html');
+    await p.goto(V + 'texts/manusmriti/1.html');
     const paper = await p.evaluate(async () => {
         const text = (r) => [...r.querySelectorAll('.bv')].map((e) => e.textContent).join('').replace(/\s+/g, '');
         const file = text(new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html'));
@@ -179,7 +179,7 @@ suite(async ({ browser, ok, watch, V }) => {
     for (const javaScriptEnabled of [true, false]) {
         const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled }), bare = await c.newPage();
         await bare.route(/(book|leaf)\.js$/, (r) => r.abort());
-        await bare.goto(V + 'ramayana/1/1.html');
+        await bare.goto(V + 'texts/manusmriti/1.html');
         const box = await bare.locator('.reader-main').boundingBox();
         ok(javaScriptEnabled ? 'without book.js there is the plain page, whole' : '…and so there is without any script', box.height > 2000 && await bare.locator('.pager a[rel="next"]').isVisible(), String(box.height));
         await c.close();

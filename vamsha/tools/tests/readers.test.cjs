@@ -80,7 +80,7 @@ suite(async ({ browser, ok, watch, V }) => {
 
     // verses that are what they should be, with their English
     for (const [f, id, sa, en] of [
-        ['rigveda/10/90', 'v1', /^स॒हस्र/, /^A thousand heads/], ['ramayana/5/1', 'v1', /^ततो रावणनीतायाः/, /Hanumān/], ['harivamsha/2', 'v1', /./, /./],
+        ['rigveda/10/90', 'v1', /^स॒हस्र/, /^A thousand heads/], ['texts/raghuvamsha/1', 'v1', /^वागर्थाविव/, /Pārvatī/], ['harivamsha/2', 'v1', /./, /./],
         ['texts/manusmriti/1', 'v1', /^मनुमेकाग्रमासीन/, /Manu/], ['texts/yoga-sutra/1', 'v1', /^अथ योगानुशासनम्/, /yoga/i], ['texts/meghaduta/index', 'v1', /^कश्चित्कान्ता/, /^On Rāma’s shady peak/],
     ]) {
         await p.goto(`${V}${f}.html#${id}`);
@@ -92,13 +92,13 @@ suite(async ({ browser, ok, watch, V }) => {
     }
 
     // what is shown is chosen under Show, and remembered
-    await p.goto(V + 'ramayana/2/1.html');
+    await p.goto(V + 'rigveda/2/1.html');
     ok('the choices are closed until pressed', await p.evaluate(() => !document.querySelector('details.show').open));
     const shown = (s) => p.evaluate((s) => [...document.querySelectorAll('.flow ' + s)].some((e) => getComputedStyle(e).display !== 'none'), s);
     await choose(p, 'iast', false);
     await choose(p, 'en', false);
     ok('what is unticked is put away', !await shown('.iast') && !await shown('.bv-en') && await shown('.sloka'));
-    await p.goto(V + 'ramayana/2/2.html');
+    await p.goto(V + 'rigveda/2/2.html');
     ok('…and stays away in the next chapter', !await shown('.iast') && !await shown('.bv-en') && await p.evaluate(() => !document.querySelector('#show-en').checked));
     await choose(p, 'iast');
     await choose(p, 'en');

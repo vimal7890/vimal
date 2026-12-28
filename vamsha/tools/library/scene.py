@@ -196,13 +196,13 @@ G = {g: [b['id'] for b in BOOKS if b['group'] == g] for g in ('veda', 'epics', '
 # shelves are apart, `T` how thick, `B0` and `B1` how much of the case shows below and above them
 if layout == 'desk':
     W, P, T, B0, B1, side = 1.38, .465, .06, .085, .05, .05
-    ROWS = [V[:1] + [flat_(V[1:4], 'elephant')] + V[4:] + [('gap', .17, 'lamp')] + E[:5] + [flat_(E[5:], 'pot')],
+    ROWS = [V[:1] + [flat_(V[1:4], 'elephant')] + V[4:] + [('gap', .21, 'lamp')] + E[:4] + [flat_(E[4:], 'pot')],
             P_[:1] + [flat_(P_[1:3], 'carved')] + P_[3:] + [('gap', .07), flat_(F[:4], 'leaves')] + F[4:8] + [flat_(F[8:])],
             [('gap', .13, 'vase')] + D[:3] + [flat_(D[3:5]), ('gap', .05), flat_(D[5:7], 'bowl')] + D[7:]]
 elif layout == 'tablet':
     W, P, T, B0, B1, side = .77, .44, .046, .07, .045, .02
     ROWS = [V[:1] + [flat_(V[1:4], 'elephant')] + V[4:] + [('gap', .19, 'lamp')],
-            E[:5] + [flat_(E[5:], 'pot')],
+            E[:4] + [flat_(E[4:], 'pot')],
             P_[:1] + [flat_(P_[1:3])] + P_[3:] + [('gap', .02), ('gap', .13, 'vase')],
             [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .13, 'carved')],
             D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]

@@ -32,13 +32,15 @@ python3 pack.py                                    # writes library/*.webp and d
 Then run the build, and the tests `shelf` and `book`.
 
 - **One new book** needs the three bookcases, `hover:` and `gap:` for the books of the shelf it moves, and
-  one front: `hover:gita+ramayana`, `gap:gita+ramayana` and `front:gita` do only those. Then
+  one front: `hover:gita+rigveda`, `gap:gita+rigveda` and `front:gita` do only those. Then
   `LIBRARY_KEEP=1 python3 pack.py`, which leaves everything as it is that this run did not make.
   (With `scene.py` it skips what is in the working folder already, to go on after a run that was cut
   short: leave it out where that has older pictures of the same books.)
-- **Books taken away** stay in the pictures until they are made again. Go through `ROWS` (below), make
-  everything but the fronts, and run `pack.py` without `LIBRARY_KEEP`, so that the pictures of the books
-  that went go too.
+- **Books taken away** stay in the pictures until they are made again. Go through `ROWS` (below) and, if a
+  case has fewer shelves, `SIZES` in `pack.py`; make everything but the fronts, and run `pack.py` without
+  `LIBRARY_KEEP`, so that the pictures of the books that went go too. Where only one shelf has changed, it
+  is enough to render that (`crop:`) and to set it into the picture of the whole case, along the planks
+  (`under` in the case's `.json`).
 - **Which books stand on which shelf** is said in the middle of `scene.py` (`ROWS`), once for each of the
   three; a brass plate goes under the books of each group. `flat_([…], 'pot')` is a pile of books lying
   flat, from the top down, with something on it. No more than four to a pile, so that a finger can still

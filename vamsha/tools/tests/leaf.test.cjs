@@ -19,7 +19,7 @@ suite(async ({ browser, ok, watch, V }) => {
         // the letters of the page that is open, and of the leaf that is in the air
         const read = (s) => p.evaluate((s) => [...document.querySelectorAll(s)].map((e) => e.textContent).join('').replace(/\s+/g, ''), s);
 
-        await p.goto(V + 'ramayana/1/1.html');
+        await p.goto(V + 'texts/manusmriti/1.html');
         await p.keyboard.press('ArrowRight');
         const air = await p.evaluate(() => { const t = document.querySelector('.turning'); return t && { hidden: t.getAttribute('aria-hidden'), strips: t.querySelectorAll('.strip').length, words: t.textContent.length }; });
         ok(`${name}: the leaf is lifted, bent, with its words on it, and hidden from a reader of the screen`, air && air.hidden === 'true' && air.strips > 5 && air.words > 200, JSON.stringify(air));
@@ -55,17 +55,17 @@ suite(async ({ browser, ok, watch, V }) => {
         await p.keyboard.press('End');
         await down();
         await p.keyboard.press('ArrowRight');
-        await p.waitForURL(/ramayana\/1\/2\.html$/, { timeout: 5000 });
+        await p.waitForURL(/manusmriti\/2\.html$/, { timeout: 5000 });
         ok(`${name}: the last leaf turns into the next chapter`, await down() && await page() === 1 && await p.evaluate(() => !!document.querySelector('.flow:not([hidden]) h1')));
         await p.keyboard.press('ArrowLeft');
-        await p.waitForURL(/ramayana\/1\/1\.html$/, { timeout: 5000 });
+        await p.waitForURL(/manusmriti\/1\.html$/, { timeout: 5000 });
         await down();
         const [n, of] = await leaf(p);
         ok(`${name}: …and back to the last page of the one before`, n === of && n > 3, `${n} / ${of}`);
 
         // each leaf is heard, unless that is turned off, and then it stays off
         const heard = () => p.evaluate(() => window.heard), there = () => p.waitForFunction(() => window.decoded, null, { timeout: 8000 }).catch(() => {}), listen = async (on) => { await p.click('.show summary'); await p.setChecked('#page-sound', on); await p.keyboard.press('Escape'); };
-        await p.goto(V + 'ramayana/2/1.html');
+        await p.goto(V + 'harivamsha/3.html');
         ok(`${name}: the sound of the pages is on`, await p.evaluate(() => document.querySelector('#page-sound').checked) && await heard() === 0);
         await there();
         await p.keyboard.press('ArrowRight');

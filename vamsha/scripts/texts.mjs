@@ -80,7 +80,7 @@ ${contents(from, g.books.map((b) => ({ n: "", file: `${b.at}/index.html`, title:
 export const allTexts = (site) => ({
     "texts/index.html": page(site, "texts/index.html", {
         title: "All Texts",
-        description: `The ${BOOKS.length} books of the Indic Library: the Ṛgveda, the epics and Purāṇas, poetry, philosophy, yoga and law, each in Sanskrit and transliteration with an English translation beside it.`,
+        description: `The ${BOOKS.length} books of the Indic Library: the Ṛgveda, the Gītā and Purāṇas, poetry, philosophy, yoga and law, each in Sanskrit and transliteration with an English translation beside it.`,
         script: "",
         body: `<main class="page front all">
 <h1>All Texts</h1>

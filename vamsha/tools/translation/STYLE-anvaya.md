@@ -8,8 +8,8 @@ there, in its right form, with the meaning it has in that verse.
 
 ## The format
 
-One text file per chapter (part), `vamsha/data/<text>/anvaya/<part>.txt`. A block per
-verse, headed by its id exactly as the input gives it; a line per word, `word = meaning`:
+One text file per chapter (part): `vamsha/data/texts/anvaya/<key>/<chapter id>.txt` for a work in
+the catalogue, otherwise `vamsha/data/<text>/anvaya/<part>.txt`. A block per verse, headed by its id exactly as the input gives it; a line per word, `word = meaning`:
 
     [v1]
     dhṛtarāṣṭraḥ uvāca = Dhṛtarāṣṭra said
@@ -69,8 +69,8 @@ no comments, no full stop at the end of a line.
    priest or the god Brahmā where that is meant), ātman (self, or the Self when the
    supreme is meant), prakṛti (nature), puruṣa (person, spirit, by the sense).
 6. Where the English on the site takes a word one way, keep to that unless the Sanskrit
-   is plainly against it: the reader has both in view. Do not copy its wording;
-   Besant's English in particular is of 1922.
+   is plainly against it: the reader has both in view. If it is plainly wrong, give the right
+   sense and report the place. Do not copy its wording; Besant's English in particular is of 1922.
 7. If the text itself looks corrupt, give the word the site's text has, split as well as
    it can be, with its likeliest sense, and report the place. A plain slip of typing
    (jayatyi, brāmaṇaḥ) may be given in its right form (jayati, brāhmaṇaḥ).
@@ -90,5 +90,3 @@ place. It cannot judge meanings or order: read your own lines over for those.
 
 - Some e-texts write words together across sandhi, as Devanagari does (satyaṃ paraṃ dhīmahi,
   papracchuridam, śrotum icchāmahe): divide them all.
-- A vocative that opens a verse takes "(he)" before it: (he) mune = O sage.
-- If the site's English is plainly wrong, give the right sense and report the place.

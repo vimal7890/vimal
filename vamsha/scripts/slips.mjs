@@ -1,6 +1,6 @@
 /* The slips of typing in GRETIL's files of the Sanskrit which data/slips.json puts right, one
- * word in one verse at a time (kālalsya → kālasya). The importers of the Rāmāyaṇa, the
- * Harivaṃśa and the works of the catalogue pass each finished verse through right(), and ask
+ * word in one verse at a time (kālalsya → kālasya). The importers of the
+ * Harivaṃśa and of the works of the catalogue pass each finished verse through right(), and ask
  * left() at the end whether anything on the list was not met. */
 import fs from "node:fs";
 
@@ -21,9 +21,9 @@ export function right(work, chapter, verse, lines) {
 /** A word's final m, which the files write now one way and now the other: ṃ before a consonant,
  * m before a vowel and where a line ends. A line that is a quarter of a verse runs on into the
  * next (kuṇḍalaṃ | prabhā-), and oṃ and the seed syllables stay as they are. A v that stands by
- * itself is the vowel u (kim v anyad), and two mantras have the Vedic -āṃ, which is an -ān. */
+ * itself is the vowel u (stutam v anuśastam), and one mantra has the Vedic -āṃ, which is an -ān. */
 const SEED = /(?:^|\s)(?:[ou]|[hskgśṭdc]?[rlv]?[āīūe]|[hkś][rl]a|ai|h?au)ṃ$/;
-const VEDIC = /^(?:madhumāṃ astu|amṛtāṃ ṛtāvṛdh)/;
+const VEDIC = /^amṛtāṃ ṛtāvṛdh/;
 export const beforeVowel = (l) => l.replace(/\S*ṃ(?= [aāiīuūṛṝḷeo])/g, (w, at, all) => (SEED.test(w) || VEDIC.test(all.slice(at)) ? w : `${w.slice(0, -1)}m`));
 export function level(lines) {
     return lines.map((l, i) => {

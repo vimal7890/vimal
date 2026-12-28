@@ -5,7 +5,7 @@ file from CLAUDE.md: change that one.
 
 ## What this is
 
-Indic Library: the scriptures and classics of Hinduism as 35 books on one bookcase, each in
+Indic Library: the scriptures and classics of Hinduism as 34 books on one bookcase, each in
 Sanskrit with an English translation beside it, with the family trees of the two epics and a
 Kali Yuga clock. By Vimal Vivegananda. It is a site of its own inside the vimal.my repository
 (vimal7890/vimal), in the `vamsha/` folder, and GitHub Pages serves it at
@@ -37,13 +37,15 @@ These stand until he says otherwise. The site is judged by them.
 - **Only what can be read in English** (23 December 2026). A text is here only if at least 95
   in a hundred of its verses have a direct English translation, set against that verse or the few
   it translates with, that may be used here. One without is taken off, not translated to
-  save it, and "fewer is better". The build stops below 95%. Fifty texts went that day: they are in
-  git at `10c3dcd18`.
-- **No text whose English is mostly Claude's** (28 December: "Get rid of all texts that are majority
-  claude"). The Bhāgavata and nine Upaniṣads went that day: they are in git at `5e5795eb1`, and
-  `english-plan.md` says what would bring them back. The build does not count Claude's English towards
-  the 95%. The Rāmāyaṇa stayed: its English is Google's Gemini's, and Claude corrected a seventh of it.
-  (Should the Upaniṣads come back: he wanted Śaṅkara's commentary on them shown at first.)
+  save it, and "fewer is better". The build stops below 95%.
+- **No text whose English an AI made** (28 December: "Get rid of all texts that are majority claude",
+  and then the one whose English was Gemini's). The build does not count an AI's English towards
+  the 95%. What Claude made that stays: the English of the commentaries on the Gītā, whose verses are
+  in Besant's and Aruna's, and the few lines that a translation lacks.
+- **What he has taken off is not brought up again** (28 December: "all of the texts that you get rid off
+  do not bring them up again"). Do not name such a text to him in a table, a suggestion or a list of what
+  could come back, unless he asks about it, and keep no such list here. They are in git: fifty at
+  `10c3dcd18`, eleven at `5e5795eb1`.
 - **All layers** (21 December): when he asks for a text to be added he means all of it,
   the original script, transliteration, anvaya, English and the commentaries, without naming
   them. Follow `ADDING-A-TEXT.md`; `data/layers.json` records what each text has, and the
@@ -66,7 +68,6 @@ These stand until he says otherwise. The site is judged by them.
   library off: set it to `false`, run the build, and the same pages are plain ones with a list
   of the books for a home page. Keep both ways working, and look at both after a change to
   `site.css` or `reader.mjs`.
-- **Ask before translating** anything that `english-plan.md` lists as without a usable English.
 - **The site stays non-commercial**: the commentaries, A. K. Aruna's Gītā and GRETIL's texts are
   CC BY-NC-SA.
 
@@ -81,7 +82,7 @@ what it does and what its data looks like, so what follows is only where to look
 | Script | What it makes |
 | --- | --- |
 | `reader.mjs` | every page of every text: title pages, contents, chapters, the bar, the credits. **A change to how texts look or read goes here, once** |
-| `rigveda.mjs`, `ramayana.mjs`, `harivamsha.mjs`, `gita.mjs`, `texts.mjs` | say what a text is and hand it to `reader.mjs`. `texts.mjs` does it for the 31 works in `data/texts/catalogue.json`; `gita.mjs` also writes a page for each verse with its six commentaries |
+| `rigveda.mjs`, `harivamsha.mjs`, `gita.mjs`, `texts.mjs` | say what a text is and hand it to `reader.mjs`. `texts.mjs` does it for the 31 works in `data/texts/catalogue.json`; `gita.mjs` also writes a page for each verse with its six commentaries |
 | `book.mjs` | the books (`BOOKS`: name, group, colour, size, one line about each), the bookcase, and what turns a page into a page of a book |
 | `people.mjs` | the family trees, the people's pages and `who.json` |
 | `credits.mjs` | the entries of `attributions.html`, from what each text says of its sources |
@@ -138,18 +139,15 @@ mended is written down where the import finds it.
   `data/gita/besant.json`, `aruna.json` and `<commentary>-en.json`. Where a translator runs verses
   together, a chapter is a list of passages, `[{"v": ["<first id>", "<last id>"], "en": "text"}]`, and
   the verses share it.
-  - The **Rāmāyaṇa**'s is SanskritSahitya.org's, a line for every verse, made by
-    Google's Gemini and read against the Sanskrit by Claude: `import-ramayana-en.mjs` writes
-    `en-N.json`, and a correction goes in `data/ramayana/ours.json`.
   - The **Ṛgveda**'s is Griffith's, proofread against scans of his book: corrections go in
     `data/rigveda/en-mends.json`, and where his lines begin in `en-lines.json`; `import-rigveda-en.mjs`
     writes `en.json`.
   - `data/ours.json` has Claude's lines for verses that a translation lacks. The pages and
     Attributions say which they are.
-- **Anvaya**: `data/<text>/anvaya/<part>.txt`, for the Gītā and the Kāma Sūtra. The build stops if a
-  word is not in its verse or part of a verse has no word, so after mending a text bring its anvaya into
-  line. `divide()` in `divide.mjs` sets the words of a transliteration apart by it, for a text whose
-  source runs them together.
+- **Anvaya**: `data/gita/anvaya/<chapter>.txt`, and for a work in the catalogue (the Kāma Sūtra)
+  `data/texts/anvaya/<key>/<chapter id>.txt`. The build stops if a word is not in its verse or part of a
+  verse has no word, so after mending a text bring its anvaya into line. `divide()` in `divide.mjs` sets
+  the words of a transliteration apart by it, for a text whose source runs them together (none here now).
 - **Notes**: `data/gita/notes.json`. The build stops if the words a note is about are no longer in the
   Sanskrit or the English: change the note with the text.
 - `data/titles.json`: a title for every chapter. `data/frontispieces.json`: the picture each
@@ -164,10 +162,9 @@ mended is written down where the import finds it.
 
 Translations by others are shown as they were printed, but for misprints and the names: one form
 for each name throughout the library, with its accents (Himālaya, Hanumān, Durvāsas, Savitṛ).
-In what is made for the site, and in the Rāmāyaṇa's English:
+In what is made for the site:
 
-- British spelling. Speech in “double” marks, what is quoted within it in ‘single’ ones; a speech is
-  brought in by “Śuka said:” on a line of its own where the Sanskrit does so.
+- British spelling. Speech in “double” marks, what is quoted within it in ‘single’ ones.
 - Small letters for the kinds of beings (rākṣasa, gandharva, brahmin); Brāhmaṇa only for the texts.
 - A text's parts are books, chapters and verses in English, whatever its own words for them, which
   stand on the Sanskrit side.
@@ -181,7 +178,7 @@ In what is made for the site, and in the Rāmāyaṇa's English:
 - `attributions.html` says where everything comes from and on what terms, and `SOURCES.md` what
   was done to each source, what was looked for and not used, and why. Keep both up to date.
 - Every person in the trees needs a source, written `MBh 1.95` (Mahābhārata, Ganguli's book and
-  section), `VR 1.70` (Rāmāyaṇa, book and chapter as they are here, and linked) or `BhP 10.3`
+  section), `VR 1.70` (Rāmāyaṇa, book and chapter of the critical edition) or `BhP 10.3`
   (Bhāgavata, book and chapter). Add a family line only from a text you have read. Where texts
   disagree, follow one, cite it, and say in the note what the other says; where they do not agree on a
   stretch of generations, use a `gap`.

@@ -3,17 +3,14 @@
 Where the Sanskrit and the English of the Indic Library come from, what was mended in them, and
 what was looked for and not used. The site's own page, [Attributions](https://vimal.my/vamsha/attributions),
 has a short entry for each book, written by the build; this is the long account, which says why each
-choice was made. The rule for what is here is Vimal's, of 23 December 2026: a text whose English
-covers at least 95 in a hundred of its verses directly. Fifty texts that had none, or less, were taken
-off that day; they and what was known of their sources are in git at `10c3dcd18`. Ten more were taken
-off on 28 December 2026 because their English was Claude's: the Bhāgavata Purāṇa and the Īśa, Kaṭha,
-Praśna, Māṇḍūkya, Taittirīya, Aitareya, Chāndogya, Bṛhadāraṇyaka and Śvetāśvatara Upaniṣads. They are in
-git at `5e5795eb1`, where this page says what was done to each of them.
+choice was made. The rule for what is here is Vimal's, of December 2026: a text with an English
+translation, not made by an AI, that covers at least 95 in a hundred of its verses directly. What is no
+longer here is in git, with what was known of its sources, at `10c3dcd18` and `5e5795eb1`.
 
-What holds for all of them:
+What holds for all the texts that are here:
 
 - **Slips of typing in the Sanskrit** are put right where a word is plainly not a word, or not the word
-  that the sentence needs, and nothing else is touched; some 6,900 in all. `data/slips.json` lists 2,960
+  that the sentence needs, and nothing else is touched; some 6,400 in all. `data/slips.json` lists 2,456
   by verse, as the file has them and as they should be; `data/slips-gita.json` 3,909 in the commentaries
   on the Gītā; and `data/gita/notes.json` 15 more (`"kind": "slip"`). Claude read the commentaries right
   through for them, and looked in the verses for what is no word, breaks the metre or goes against the
@@ -62,7 +59,7 @@ The six Sanskrit commentaries are e-texts from [GRETIL](https://gretil.sub.uni-g
 
 GRETIL's files were normalised by Reinhold Grünendahl and converted to TEI by Maximilian Mehner. GRETIL writes them in Roman transliteration; here they are converted to Devanagari mechanically. GRETIL numbers chapter 13 from “idaṃ śarīram”, which Besant counts as 13.2, so each passage is placed by matching the verse it comments on, not by its number. Two faults of encoding are mended: a Q that stands for a lost ṝ in five words of Rāmānuja's file (“pitQn” for “pitṝn”), and a garbled “Gītā” in four of Śaṅkara's references in chapter 3. In Rāmānuja's file, verse 10.12 is tagged as 1.10 (its comment is tagged correctly); it is shown under 10.12. In the file of four commentaries, two names that open a commentator's part are mistyped (“ṃadhusūdanaḥ” at 3.17 and “vīśvāṇaṭḥaḥ” at 14.19); those parts are shown under Madhusūdana and Viśvanātha, not run on into the commentary before them. In several places a verse, or the start of a comment, stands in the files as a line on its own outside the usual markup; these lines are read too, so that each comment is shown under its own verse. In the file of four commentaries, sixteen verses lack the heading that opens their group (“BhG 10.26”), one has its verse inside the heading (8.11), one its heading inside the verse (13.35), once (8.23) Viśvanātha’s part begins inside Madhusūdana’s paragraph, and where Viśvanātha quotes Madhusūdana by name (14.27, 15.18) the quotation stays in Viśvanātha’s comment; each is placed by its verse number and words, so its comments are not run on into the verse before.
 
-The works that the commentators quote are named in full here (“Bṛhadāraṇyakopaniṣad 4.4.22” for the files' “BAU 4.4.22” or “bṛ.u.4 / 4 / 22”), since Devanagari has no way to print the abbreviations; the typists' own notes and signs are taken out, and signs that the files lost are put back. `scripts/mend.mjs` lists all of it.
+The works that the commentators quote are named in full here (“Bṛhadāraṇyakopaniṣad 4.4.22” for the files' “BAU 4.4.22”), since Devanagari has no way to print the abbreviations; the typists' own notes and signs are taken out, and signs that the files lost are put back. `scripts/mend.mjs` lists all of it.
 
 Claude read all six right through in December 2026, and 3,909 slips of typing are put right (`data/slips-gita.json`: 457 in Śaṅkara's, 402 in Rāmānuja's, 532 in Śrīdhara's, 1,064 in Madhusūdana's, 531 in Viśvanātha's and 923 in Baladeva's). Śaṅkara's was then compared with [the edition of the Sringeri Maṭha](https://advaitasharada.sringeri.net/), and what the file had lost is put back from it: the whole introduction to chapter 5, and a line or more on 2.55, 2.69, 7.23, 11.21, 11.35, 13.23 and 16.1. In the other five, places where words seem to be missing are left as they are, many of them with a note.
 
@@ -81,30 +78,6 @@ The Gita Supersite of IIT Kanpur, its successor Heritage IITKanpur and Gita Onli
 - **Translations:** Swami Sivananda, Swami Gambhirananda, Swami Tejomayananda, Swami Ramsukhdas and others.
 
 These belong to their authors and publishers. Those sites show them by permission, which does not extend to anyone else. So they are not reproduced here.
-
-## Rāmāyaṇa
-
-### The Sanskrit
-
-The text is GRETIL's e-text of the Rāmāyaṇa, [sa_rAmAyaNa](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml): the constituted text of the Baroda critical edition (1960–75), from John Smith's Rāmāyaṇa-Page. Its data entry is by Muneo Tokunaga, its first revision by John Smith, and it was proofread by Robert Chen, Yves Codet, James L. Fitzgerald, Giulio Geymonat, Arlo Griffiths, Krešimir Krnic, Kirti Kulkarni, Christopher Minkowski, Sven Sellmer and Michael Slouber. Reinhold Grünendahl normalised it and Maximilian Mehner converted it to TEI. It is distributed under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licence, and the reader's pages are shared under the same licence. The Devanagari, and the daṇḍas of both scripts, are set mechanically.
-
-The numbering is clean: its seven kāṇḍas have 76, 111, 71, 66, 66, 116 and 100 sargas, 606 in all, and 18,761 verses, numbered without a gap or a repeat; the import stops if that ever changes. In 5.15 two lines share one line id in GRETIL's file; the reader anchors by verse, not by line id, so nothing is affected. The words are not quite so clean: 504 slips of typing are put right.
-
-The numbering is the critical edition's, which is shorter than the vulgate. The family trees cite the Rāmāyaṇa by it too, so that each citation opens its chapter.
-
-### The English translation
-
-The English is that of [SanskritSahitya.org](https://www.sanskritsahitya.org/), a site by Antariksh Bothale: a sentence or two for each of the 18,761 verses of this same critical edition, made with Google's Gemini 2.5 Pro. The site says of its data: “All data is available free to use on our GitHub” ([sanskritsahitya-com/data](https://github.com/sanskritsahitya-com/data)). That is a permission in words, with no licence file beside it. It is used here with this credit and will be taken down if he asks.
-
-Claude, an AI model made by Anthropic, read all of it against the Sanskrit, and changed or remade the English of 2,703 verses: what was wrong, incomplete or unclear, and the 194 verses in which the source repeats another translation's words (that of IIT Kanpur's site, which is in copyright) or breaks off. `data/ramayana/ours.json` has them all. The spelling, the names and the words for the kinds of beings (rākṣasa, not “demon”) are brought to this library's use; `scripts/import-ramayana-en.mjs` says how. Neither the machine's translation nor the corrections have been checked by a scholar.
-
-Until 23 December 2026 the English was Manmatha Nath Dutt's (1891–94). It translates the vulgate, which is longer and otherwise divided, in prose without verse numbers, so that it could only be laid over the critical edition's verses roughly, and 107 verses had none. It is in git at `10c3dcd18`.
-
-### What is not here, and why
-
-- **The public domain's translations:** Dutt's (above) and Ralph T. H. Griffith's in verse (1870–74), [The Rámáyan of Válmíki](https://www.gutenberg.org/ebooks/24869), which leaves out many cantos and most of the last book. Both are of the vulgate, and neither can be set against this text verse by verse.
-
-- **In copyright:** Robert Goldman's and his collaborators' translation of the critical edition (Princeton, 1984–), the best there is; those of Hari Prasad Shastri, Makhan Lal Sen, N. Raghunathan, C. Rajagopalachari, Arshia Sattar and Bibek Debroy; and the verse-by-verse translation on IIT Kanpur's site. None is used.
 
 ## Harivaṃśa
 
@@ -249,6 +222,15 @@ It was made for this site by Claude, an AI model made by Anthropic, word by word
 A verse's words belong to nobody, and arranging them in prose order is an old exercise. A particular author's word-by-word translation, though, is that author's writing, with its choice of meanings and wording, and is in copyright like any other translation. So the modern ones, such as those of Swami Sivananda and A. C. Bhaktivedanta Swami Prabhupāda, are not reproduced. Annie Besant and Bhagavān Dās's word-for-word Gītā (1905) is in the public domain in the United States, but the e-texts found of it are machine readings of the scan in which the Sanskrit is unreadable, so it was not used either.
 
 In the Kāma Sūtra, 126 sūtras are left without an anvaya by choice, among them the whole of chapter 3.3: they describe sexual contact with, or harm to, a child, a young girl or someone unwilling. Each chapter says at its foot which they are.
+
+## The family trees
+
+Every line of the trees, and every sentence of a life, names the place it comes from. The Mahābhārata is
+cited by book and section of Kisari Mohan Ganguli's translation (1883–96), whose sections are not the
+critical edition's; the Rāmāyaṇa by book and chapter of the critical edition (Baroda, 1960–75), as in
+GRETIL's [sa_rAmAyaNa](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml); and the
+Bhāgavata Purāṇa by book and chapter, as in GRETIL's
+[sa_bhAgavatapurANa](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhAgavatapurANa.xml).
 
 ## The sound of the pages
 

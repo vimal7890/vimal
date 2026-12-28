@@ -198,7 +198,7 @@ a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines st
 .ch-sa { color: var(--rubric); font-size: 1.25rem; line-height: 1.5; }
 .ch-head h1 { font-size: 1.55rem; }
 .ch-head .by { margin-top: 6px; }
-html:not(.book) .reader { width: min(100% - 48px, 72rem); }
+@media (min-width: 760px) { html:not(.book) .reader { width: min(100% - 48px, 72rem); } }
 html:not(.book) .reader > * { max-width: none; }
 .reader-main > * + * { margin-top: 18px; }
 

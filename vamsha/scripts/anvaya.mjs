@@ -82,7 +82,7 @@ const near = (a, b) => { const A = CLASS[a], B = CLASS[b]; if (A && B) for (cons
 /* A change counts little at a word's edges, where sandhi works, and fully inside it. */
 const swap = (a, b, edge) => (a === b ? 0 : near(a, b) ? (edge ? 0.15 : 0.5) : VOWEL.has(a) && VOWEL.has(b) ? (edge ? 0.4 : 0.9) : 1);
 
-/* The build looks for half a million words in their verses, so the sounds are numbered (`coded`) and the
+/* The build looks for every word of an anvaya in its verse, so the sounds are numbered (`coded`) and the
  * cost of every pair is worked out once. */
 const NUMBER = new Map(), EDGE = [], INSIDE = [], MOST = 128;
 function number(x) {

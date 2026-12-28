@@ -30,8 +30,7 @@ export const GROUPS = [
         { at: "texts/nadabindu-upanishad", en: "Nādabindu Upaniṣad", sa: "नादबिन्दूपनिषद्", w: 36, h: 76, cloth: "#7d4a18", about: "The syllable Om as a bird, and the worlds it leads to." },
         { at: "texts/kaushitaki-brahmana", en: "Kauṣītaki Brāhmaṇa", sa: "कौषीतकिब्राह्मणम्", w: 60, h: 90, cloth: "#58241a", about: "The fire offerings and the Soma sacrifice, explained." },
     ] },
-    { key: "epics", en: "Epics and Purāṇas", books: [
-        { at: "ramayana", en: "Rāmāyaṇa", sa: "रामायणम्", w: 104, h: 99, cloth: "#1f4634", about: "Vālmīki’s story of Rāma, in seven books." },
+    { key: "epics", en: "Gītā and Purāṇas", books: [
         { at: "gita", en: "Bhagavad Gītā", sa: "श्रीमद्भगवद्गीता", w: 62, h: 88, cloth: "#1f2f56", about: "Kṛṣṇa and Arjuna on the field, with six commentaries." },
         { at: "harivamsha", en: "Harivaṃśa", sa: "हरिवंशः", w: 74, h: 92, cloth: "#4a2347", about: "The supplement to the Mahābhārata: Kṛṣṇa’s family and life." },
         { at: "texts/vishnu-purana", en: "Viṣṇu Purāṇa", sa: "विष्णुपुराणम्", w: 78, h: 94, cloth: "#22425f", spine: ["विष्णु<br>पुराणम्", "Viṣṇu<br>Purāṇa"], about: "Creation, the lines of the kings and Kṛṣṇa’s life, in six books." },
