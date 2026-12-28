@@ -75,7 +75,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('it follows what is typed, and so does its address', /q=sita$/.test(p.url()) && await p.evaluate(() => /people\/sita\.html$/.test(document.querySelector('#results a').href)), p.url());
     ok('no script errors', !errs.length, errs.join(' / '));
 
-    for (const [width, url] of [[390, 'index.html'], [320, 'family-trees.html'], [320, 'gita/2/47.html'], [390, 'kali-yuga.html']]) {
+    for (const [width, url] of [[390, 'index.html'], [320, 'family-trees.html'], [320, 'gita/2/47.html'], [390, 'attributions.html']]) {
         const s = await browser.newPage({ viewport: { width, height: 800 } });
         await watch(s);
         await s.goto(V + url);

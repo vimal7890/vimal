@@ -8,7 +8,6 @@
 @font-face { font-family: Tiro; src: url(fonts/tiro.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Tiro; font-style: italic; src: url(fonts/tiro-italic.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Tiro; src: url(fonts/tiro-devanagari.woff2) format('woff2'); font-display: swap; unicode-range: U+900-97F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
-@font-face { font-family: Tiro; src: url(fonts/tiro-tamil.woff2) format('woff2'); font-display: swap; unicode-range: U+B80-BFF; }
 /* what stands in for it until it has come, made to take the same room */
 @font-face { font-family: 'Near Tiro'; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Noto Serif'); size-adjust: 112.7%; ascent-override: 67%; descent-override: 21.7%; line-gap-override: 29.3%; }
 
@@ -159,10 +158,9 @@ h1 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.2; text-al
 }
 
 @media (max-width: 640px) {
-    html:not(.book) .top { flex-wrap: wrap; height: auto; }
-    .menu { order: 1; width: 100%; margin: 0; }
-    .menu ul { justify-content: space-between; height: 44px; font-size: min(1em, 4.4vw); white-space: nowrap; }
-    .glass { margin-left: auto; }
+    .brand { padding: 0 6px; font-size: min(1.2rem, 5vw); }
+    .menu ul { font-size: min(1em, 4.2vw); white-space: nowrap; }
+    .menu a { padding: 0 min(12px, 2vw); }
 }
 
 /* ---- The title of a text, and its contents ---------------------------------------------- */

@@ -74,5 +74,4 @@ They need Playwright and its Chromium (`npm install --no-save playwright`, then
 checks that passed; `BASE=https://vimal.my` tests the live site. The suites are
 `shelf` (the bookcase), `book` (how a chapter is set and read, with and without scripts),
 `leaf` (how a page turns), `pages` (every kind of page at every width), `readers` (all the
-books, one by one), `gita`, `search`, `people`, `trees` and `timer` (the Kali Yuga
-Tracker). They block every other host.
+books, one by one), `gita`, `search`, `people`, `trees` and `timer` (that the Kali Yuga timer is gone). They block every other host.

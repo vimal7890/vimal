@@ -20,7 +20,7 @@ suite(async ({ browser, ok, watch, V }) => {
 
     // every plain page and every person, on a wide screen and on a phone
     const here = path.join(__dirname, '../..'), people = fs.readdirSync(path.join(here, 'people')).filter((f) => f.endsWith('.html')).map((f) => `people/${f}`);
-    const pages = ['texts/index.html', 'family-trees.html', 'kali-yuga.html', 'search.html', 'attributions.html', '404.html', ...people];
+    const pages = ['texts/index.html', 'family-trees.html', 'search.html', 'attributions.html', '404.html', ...people];
     for (const [width, height] of [[1280, 900], [390, 844], [320, 640]]) {
         const c = await browser.newContext({ viewport: { width, height } }), more = await watch(c), bad = [];
         await share(c, pages, async (page, f) => {
@@ -29,7 +29,7 @@ suite(async ({ browser, ok, watch, V }) => {
                 const $$ = (s) => [...document.querySelectorAll(s)], out = [];
                 if (document.documentElement.scrollWidth > innerWidth) out.push('scrolls sideways');
                 if ($$('h1').length !== 1) out.push(`${$$('h1').length} titles`);
-                if ($$('header.top .brand').length !== 1 || $$('header.top .menu a').length !== 3 || $$('header.top .glass').length !== 1) out.push('another bar');
+                if ($$('header.top .brand').length !== 1 || $$('header.top .menu a').length !== 2 || $$('header.top .glass').length !== 1) out.push('another bar');
                 if (new Set($$('header.top .menu a').map((a) => Math.round(a.getBoundingClientRect().top))).size !== 1) out.push('the menu is on two lines');
                 const cut = $$('main h1, main h2, main p, main dd, main li, main figcaption').find((e) => { const b = e.getBoundingClientRect(); return b.width && (b.left < -1 || b.right > innerWidth + 1); });
                 if (cut) out.push(`cut off: ${cut.textContent.trim().slice(0, 40)}`);
