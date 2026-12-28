@@ -95,9 +95,9 @@ const NAMED = new Map(), named = (w) => {
     if (!NAMED.has(w)) { const l = w.toLowerCase(); NAMED.set(w, WORKS.find(([re]) => new RegExp(`^(?:${re.source})$`).test(l))); }
     return NAMED.get(w)?.[1];
 };
-/** Every reference in brackets with its work named in full and its numbers as "4.4.22". */
+/** Every reference in brackets with its work named in full. */
 const cited = (text) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a, inside, b) => {
-    const s = inside.replace(/(\d)\s*[/,]\s*(?=\d)/g, (m, d, i, t) => (/,\s/.test(m) ? m : `${d}.`)).replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1–").replace(/\s+/g, " ").trim();
+    const s = inside.replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1–").replace(/\s+/g, " ").trim();
     let known = false;
     const parts = s.split(/\s*[;,]\s*/).map((p) => {
         const m = /^(\D*?)\s*(\d[\d.–]*[ab]?)?\.?$/u.exec(p), w = m && m[1] && (named(m[1].trim()) || named(`${m[1].trim()}.`));
@@ -108,7 +108,7 @@ const cited = (text) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a,
 });
 
 const dashes = (text) => text
-    .replace(/(^|[ \n])-+(?=[ \n]|$)/g, "$1—").replace(/([^\s-])-{2,}(?=\s|$)/g, "$1 —").replace(/(\s)-{2,}(?=\S)/g, "$1— ").replace(/([^\s-])-{2,}(?=[^\s-])/g, "$1 — ")
+    .replace(/(^|[ \n])-+(?=[ \n]|$)/g, "$1—").replace(/([^\s-])-{2,}(?=\s|$)/g, "$1 —").replace(/(\s)-{2,}(?=\S)/g, "$1— ")
     .replace(/([^\s—]) ?—(?=\S)/g, "$1 — ").replace(/—(?: —)+/g, "—");
 /** A hyphen that touches one word only: a dash too, once the compounds broken in two are mended (SLIPS). */
 const loose = (text) => text.replace(/([^\s\d-])-(?=\s|$)/g, "$1 —").replace(/(\s)-(?=[^\s\d-])/g, "$1— ").replace(/(\?|\/|\||")\s*-(?=\S)/g, "$1 — ");

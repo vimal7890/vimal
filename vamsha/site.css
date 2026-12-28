@@ -190,7 +190,6 @@ a.by, .by a, figcaption a { padding-block: 5px; } /* more to press; the lines st
 .toc .t { line-height: 1.35; }
 .toc .s { color: var(--muted); font-size: 0.98em; text-align: right; }
 .toc .d { grid-column: 1 / -1; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
-.toc a:has(.n) .d { grid-column: 2 / -1; }
 
 /* ---- A chapter --------------------------------------------------------------------------- */
 

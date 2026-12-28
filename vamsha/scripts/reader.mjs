@@ -14,7 +14,7 @@
  *   credit     { sa, en }: whose each text is, in a few words
  *   source     the text's entry in attributions.html
  *   note       a sentence the title page needs, where the text is not whole
- *   divisions  [{ n, title, sa, about, dir, chapters }]: one, without a title, for a text that is not
+ *   divisions  [{ n, title, sa, dir, chapters }]: one, without a title, for a text that is not
  *              divided. With `dir` ("1") a division has a page of its own, which lists its chapters;
  *              without, its chapters are listed under its name in the book's contents
  *   chapters   [{ n, ref, file, over, title, sa, name, items, intro, doubts, credit, layers, extra }]:
@@ -325,7 +325,7 @@ ${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(curly(x))}</li>` : `<l
         body: `<main class="page front">
 ${front(index)}
 <h2 class="toc-h" id="contents">Contents</h2>
-${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFile(d), title: d.title, about: d.about })))
+${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFile(d), title: d.title })))
         : w.divisions.map((d) => `${divided ? `<h3 class="toc-part">${esc(d.over ?? cap(named(w.division, d.n)))}${d.title ? `<span>${esc(d.title)}</span>` : ""}</h3>\n` : ""}${contents(index, rows(d))}`).join("\n")}
 </main>`,
     });
@@ -334,10 +334,10 @@ ${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFil
         const facts = `${count(d.chapters.length, w.chapter[0])}, ${count(sum(d.chapters, versesOf), unit)}.`;
         pages[file] = page(site, file, {
             title: `${book.en}, ${named(w.division, d.n)}: ${d.title}`,
-            description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${d.about ? `${d.about} ` : ""}${facts} In Sanskrit and transliteration, with an English translation.`,
+            description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${facts} In Sanskrit and transliteration, with an English translation.`,
             bar: crumbs([["../index.html", esc(book.en)]]),
             body: `<main class="page part">
-${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, about: d.about, facts })}
+${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, facts })}
 ${contents(file, rows(d))}
 ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
         });
