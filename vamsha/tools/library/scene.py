@@ -331,7 +331,7 @@ if 'scene' in whats or 'places' in whats: json.dump(info, open(R + f'out/{layout
 if 'scene' in whats: render(R + f'out/{layout}.png')
 for w_ in whats:
     if w_.startswith('crop:'):
-        a = [float(q) for q in w_[5:].split(':')]; S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = a; render(R + f'out/{layout}-crop.png'); S.render.use_border = False
+        a = [float(q) for q in w_[5:].split(':')]; S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = a; render(R + f'out/{layout}-crop-{w_[5:].replace(":", "_")}.png'); S.render.use_border = False
 for w_ in whats:
     if w_.startswith('hover:'):
         for id in (B if w_ == 'hover:all' else w_[6:].split('+')):

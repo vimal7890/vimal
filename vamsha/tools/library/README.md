@@ -8,9 +8,10 @@ in the pictures: the links on the home page are laid over them from there.
 
 Make them again when a book is added to `BOOKS` in `scripts/book.mjs`, or its title, size or cloth
 changes. The build stops for a book that is not in the pictures. It needs Blender's Python
-(`pip install bpy pillow numpy`), Playwright for the lettering, 8 GB of memory for each run (more, if
+(`pip install bpy pillow numpy`), Playwright for the lettering, 6 to 7 GB of memory for each run (more, if
 `gap:all` is made in one go: do it in parts), and patience: the times at the right are those of four
-cores without a graphics card, for 45 books.
+cores without a graphics card, for 45 books. In 16 GB run no more than two at once, and no browser tests
+beside them: where the memory gives out, a run is stopped and its work is lost.
 
 ```bash
 export LIBRARY_WORK=/some/empty/folder NODE_PATH=$(npm root -g)
@@ -40,7 +41,7 @@ Then run the build, and the tests `shelf` and `book`.
   case has fewer shelves, `SIZES` in `pack.py`; make everything but the fronts, and run `pack.py` without
   `LIBRARY_KEEP`, so that the pictures of the books that went go too. Where only one shelf has changed, it
   is enough to render that (`crop:`) and to set it into the picture of the whole case, along the planks
-  (`under` in the case's `.json`).
+  (`under` in the case's `.json`). In the same way a whole case can be made in parts that overlap a little.
 - **Which books stand on which shelf** is said in the middle of `scene.py` (`ROWS`), once for each of the
   three; a brass plate goes under the books of each group. `flat_([…], 'pot')` is a pile of books lying
   flat, from the top down, with something on it. No more than four to a pile, so that a finger can still
