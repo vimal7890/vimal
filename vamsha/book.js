@@ -643,9 +643,9 @@
 
     // the first and the last column of its flow that a thing is in
     function reach(el, f) {
-        const off = f.hidden, home = f.getBoundingClientRect();
-        f.hidden = false;
-        const boxes = [...el.getClientRects()].map((b) => Math.max(0, Math.floor((b.left - home.left + 1) / (cw + GAP))));
+        const off = f.hidden;
+        f.hidden = false; // (as the page loads, this may be when the browser moves the text to the verse in the address)
+        const home = f.getBoundingClientRect(), boxes = [...el.getClientRects()].map((b) => Math.max(0, Math.floor((b.left - home.left + 1) / (cw + GAP))));
         if (off) hide(f);
         return boxes.length ? [boxes[0], boxes[boxes.length - 1]] : [0, 0];
     }
@@ -660,6 +660,7 @@
         for (const o of view) {
             if (holds(o, f)) {
                 const [col] = reach(el, f);
+                winL.scrollLeft = winR.scrollLeft = 0; // the browser may have moved the text to it already
                 i += Math.min(o.n - 1, o.run ? col >> 1 : col);
                 if (still || far) at = i; else if (i !== at) go(i);
                 if (far && !still) paint();
@@ -883,7 +884,7 @@
             win.addEventListener('scroll', () => {
                 const by = Math.round(win.scrollLeft / (cw + GAP));
                 win.scrollLeft = 0;
-                if (!by || location.hash && location.hash !== named) return; // (goTo comes next)
+                if (!by || location.hash && (location.hash !== named || document.fonts.status === 'loading')) return; // (goTo or layout comes next)
                 at = Math.max(0, Math.min(total() - 1, at + (place(at).o.run ? Math.floor((by + (win === winR ? 1 : 0)) / 2) : by)));
                 paint();
             });
@@ -936,7 +937,6 @@
         if (!el || !main.contains(el)) return;
         const r = rows.find((x) => x.node && x.node.contains(el));
         if (r && r.node.matches('.bv')) for (const x of [el, r.node === el && r.twin]) if (x) x.classList.add('here');
-        winL.scrollLeft = winR.scrollLeft = 0; // the browser has moved the text to it already
         show(el, !move);
         paint();
     }
@@ -976,7 +976,7 @@
     for (const type of ['pageswap', 'pagehide']) addEventListener(type, () => {
         try { sessionStorage.left = JSON.stringify({ from: location.href, cloth: root.style.getPropertyValue('--cloth'), when: Date.now() }); } catch (e) { /* then it is there already */ }
     });
-    // the letters themselves, once they have loaded, move the lines
-    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(layout);
+    // the letters themselves, once they have loaded, move the lines (and some are only asked for by what is shown later)
+    document.fonts.addEventListener('loadingdone', () => { if (!stage.hidden) layout(); });
     window.book = { show, through: () => { while (!whole()) step(); paint(); } }; // for the tests
 })();
