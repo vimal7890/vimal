@@ -46,7 +46,8 @@ The sampled figures can be off by one or two in the hundred, the Viṣṇu Purā
 the Kāma Sūtra's by four or five. As a test of the readers, 40 mistakes were hidden among lines known to
 be right: they found 39, and faulted none of the 92 right lines around them.
 
-Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`.
+Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`. The Kāma
+Sūtra's figure also counts its fifteen sūtras without English as not direct.
 
 | Text | Direct | Verses read |
 | --- | --- | --- |
@@ -69,11 +70,11 @@ Every verse at fault, with what is wrong in it, is in `tools/translation/not-dir
 | Kaivalya Upaniṣad | 96.2% | all 26 |
 | Sāṃkhya Kārikā | 95.9% | all 73 |
 | Kauṣītaki Brāhmaṇa | 95.8% | 601 of 6,914 |
-| Aṣṭāvakra Gītā | 95.0% | all 298 |
+| Aṣṭāvakra Gītā | 94.97% | all 298 |
 | Yājñavalkya Smṛti | 94.7% | all 1,011 |
 | Mārkaṇḍeya Purāṇa | 94.1% | 700 of 4,532 |
 | Nārada Smṛti | 94.1% | all 929 |
-| Parāśara Smṛti | 93.7% | all 583 |
+| Parāśara Smṛti | 93.5% | all 583 |
 | Gauḍapāda Kārikā | 93.0% | all 215 |
 | Gheraṇḍa Saṃhitā | 93.0% | all 369 |
 | Harivaṃśa | 92.7% | 601 of 6,073 |
@@ -83,6 +84,7 @@ Every verse at fault, with what is wrong in it, is in `tools/translation/not-dir
 | Arthaśāstra | 89.0% | 200 of 5,399 |
 | Devī Gītā | 88.0% | all 510 |
 | Meghadūta | 87.4% | all 111 |
-| Kāma Sūtra | 80.9% | 278 of 1,550 |
+| Kāma Sūtra | 79.4% | 278 of 1,550 |
 
-Fourteen are below 95 by this measure. Whether they stay is for Vimal to say.
+Fifteen are below 95 by this measure, the Aṣṭāvakra Gītā by a single verse. Whether they stay is for
+Vimal to say.

@@ -9,7 +9,7 @@
  *   key        where the reader's choice of what to show is remembered
  *   layers     what there is to show, in order: the names of LAYERS below, or layers of its own
  *   division   what its largest parts are called, in English and by its own word: ["book", "Aṃśa"];
- *   chapter    its chapters likewise, ["chapter", "Sarga"], and
+ *   chapter    its chapters likewise, ["chapter", "Adhyāya"], and
  *   unit       its verses, in English: "verse" when nothing is said
  *   credit     { sa, en }: whose each text is, in a few words
  *   source     the text's entry in attributions.html
@@ -66,7 +66,7 @@ export const named = (what, n) => (what ? `${what[0]} ${n}` : "");
 const namedSa = (what, n) => (what ? `${TERMS[what[1]] || fail(`no Sanskrit for ${what[1]}: see TERMS in reader.mjs`)} ${devNum(n)}` : "");
 
 const TITLES = JSON.parse(readFileSync(new URL("../data/titles.json", import.meta.url), "utf8"));
-/** The title of a chapter ("rigveda/1/1") or of a book of a text ("texts/manusmriti"), from data/titles.json. */
+/** The title of a chapter ("rigveda/1/1") or of a book of a text ("rigveda/1"), from data/titles.json. */
 export const titleOf = (id) => TITLES[id] || fail(`data/titles.json has no title for ${id}`);
 function fail(m) { throw new Error(m); }
 
