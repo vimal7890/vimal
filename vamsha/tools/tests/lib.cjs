@@ -6,6 +6,7 @@
  *   verse itself where there is one page. T.read(selector) are the things on the pages of the book in
  *   the order they are read: what is left of a long passage opens its two pages, the left one first.
  * The process ends with 1 if a check failed or the suite broke off. */
+const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const { start } = require('./serve.cjs');
 
@@ -21,6 +22,28 @@ exports.turnTo = (page, selector) => page.evaluate((s) => window.book.show(docum
 
 /** Which page is open, and of how many: [2, 15]. */
 exports.leaf = (page) => page.evaluate(() => { window.book.through(); return document.querySelector('.fo').textContent.split(' / ').map(Number); });
+
+/** No book here has a commentary set round its passages (`gloss` in reader.mjs) at present. This makes a page that
+ *  has: the second chapter of the Gītā with Śaṅkara's, as a book that is all on one page. Returns its address. */
+exports.glossed = async (page, V) => {
+    const { workPages, esc, curly } = await import('../../scripts/reader.mjs'), { asBooks } = await import('../../scripts/book.mjs');
+    const gita = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/gita', f), 'utf8'));
+    const said = gita('sankara.json'), english = gita('besant.json'), paras = (t) => t.split(/\n\n+/), file = 'gita/glossed.html';
+    // verses that he comments on together are one passage here; the first, 2.1–10, is too tall to have it round it
+    const items = [];
+    for (const { v, sa } of gita('verses.json').chapters[1].verses) {
+        const by = said[`2.${v}`], en = english[`2.${v}`] ? esc(curly(english[`2.${v}`].text)) : '', last = items[items.length - 1];
+        if (by && by.from < v) Object.assign(last, { n: `${by.from}–${v}`, l: [...last.l, ...sa], en: `${last.en} ${en}` });
+        else items.push({ id: `v${v}`, n: String(v), l: sa, en, gloss: by && paras(by.text) });
+    }
+    const work = {
+        at: 'gita', key: 'test', source: 'gita', layers: ['sa', 'iast', 'bh', 'en'], chapter: ['chapter', 'Adhyāya'], credit: { sa: 'GRETIL', en: 'Annie Besant' },
+        divisions: [{ chapters: [{ n: 2, ref: '2', file, title: 'With its commentary', intro: paras(gita('intros.json').sankara), items }] }],
+    };
+    const html = asBooks(workPages(work, { seoLines: () => [], headerLines: (f, current, bar) => ['<header class="top">', bar, '</header>'] }))[file];
+    await page.route(`${V}${file}*`, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
+    return V + file;
+};
 
 exports.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

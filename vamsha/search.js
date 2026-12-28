@@ -5,7 +5,7 @@
    Names are found however they are spelt: with accents or without (Kṛṣṇa, Krsna), in the usual
    English way (Krishna, Shiva, Bheeshma), in Devanagari, or, when nothing matches, one letter off.
    A place in a book is found by its numbers, by one rule for every book: "gita 2.47",
-   "rig veda 10.90", "chandogya 6.8.7", "ramayana book 1 chapter 5". */
+   "rig veda 10.90", "vishnu purana 5.13.4", "vishnu purana book 1 chapter 5". */
 (() => {
     'use strict';
     const base = new URL('.', document.currentScript.src), PAGE = new URL('search.html', base);
@@ -52,7 +52,8 @@
         // names and others: what it is called; words: what is said in it
         const item = (kind, name, side, note, url, { others = [], words = '', sa = '' } = {}) => ({ kind, name, side, note, sa, url: new URL(url, base).href, names: name ? spellings(name) : [], others: others.flatMap(spellings), words: words ? spellings(words) : [] });
         books = data.books.map(([en, sa, also, about, at, chapters, parts]) => {
-            const b = { at, en, names: [en, ...also].flatMap(spellings).map(close), places: new Map(), verses: new Map() };
+            // (a name in brackets is that of what the book is a part of, where its places have other numbers)
+            const b = { at, en, names: [en, ...also.filter((n) => n[0] !== '(')].flatMap(spellings).map(close), places: new Map(), verses: new Map() };
             b.item = item('book', en, sa, about, `${at}/index.html`, { others: also, sa });
             b.chapters = [...parts.map(([ref, title, file]) => {
                 b.places.set(ref, { title, file: `${at}/${file}` });

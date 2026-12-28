@@ -6,7 +6,7 @@
  *   edition   the edition it was made from, if it says
  *   input     who typed it, if that is known
  *   mends     sentences on what was changed in it
- *   english   { by, from, url, terms, notes }, or { own: true } for one made for the site
+ *   english   { by, from, url, terms, notes }
  *
  * or, where that does not fit, `sanskrit` and `translation`, a sentence of HTML each. */
 import { readFileSync } from "node:fs";
@@ -24,7 +24,6 @@ const sanskrit = ({ file, edition, input, mends = [] }) =>
 
 /** "Georg Bühler, The Laws of Manu (Sacred Books of the East 25, Oxford, 1886)", its name a link to the source. */
 function translation({ english: e }) {
-    if (e.own) return `made for this site by ${link("#claude", "Claude")}.`;
     const [, title, rest = ""] = /^([^(]+?)(\s*\(.*)?$/.exec(e.from);
     return `${esc(e.by)}, ${link(e.url, `<i>${esc(title)}</i>`)}${esc(rest)}${e.terms === "in the public domain" ? "" : `; ${esc(e.terms)}`}.${e.notes ? ` ${say(e.notes)}` : ""}`;
 }

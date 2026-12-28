@@ -44,7 +44,9 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await browser.newPage();
     await watch(p);
     await p.goto(V + 'kali-yuga.html');
-    await p.click('cite[data-l="en"] a');
-    await p.waitForURL(/bhagavata\/12\/2\.html#v33$/);
-    ok('its verse leads to Bhāgavata 12.2.33', await p.evaluate(() => document.getElementById('v33').classList.contains('here')));
+    ok('its verse says where it is from, and leads there, where it reads the same', await p.evaluate(async () => {
+        const quote = document.querySelector('blockquote'), a = quote.querySelector('cite[data-l="en"] a'), bare = (s) => s.textContent.replace(/[^\p{L}\p{M}]/gu, '');
+        const v = new DOMParser().parseFromString(await (await fetch(a.href)).text(), 'text/html').querySelector(a.hash);
+        return a.textContent === 'Viṣṇu Purāṇa 4.24.32' && bare(v.querySelector('.sloka')) === bare(quote.querySelector('.sloka')) && bare(v.querySelector('.iast')) === bare(quote.querySelector('.sounded[data-l="en"]')) && bare(v.querySelector('.bv-en')) === bare(quote.querySelector('p[data-l="en"]:not(.sounded)'));
+    }));
 });

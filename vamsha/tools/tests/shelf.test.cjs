@@ -15,10 +15,10 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('…and a picture of its empty place in each of the three', process.env.BASE || spines.length * 3 === await p.evaluate(() => [...document.querySelectorAll('.spine')].flatMap((a) => ['gap', 'over'].flatMap((k) => (a.dataset[k] || '').split(';').filter(Boolean).map((x) => `${k}-${x.split(':')[0]}-${a.dataset.id}.webp`)))).then((l) => (l.every((f) => fs.existsSync(path.join(__dirname, '../../library', f))) ? l.filter((f) => f.startsWith('gap')).length : 0)));
     ok('each shelf has its name on a plate', await p.evaluate((n) => { const l = [...document.querySelectorAll('.plate.on-desk')]; return new Set(l.map((x) => x.textContent)).size === n; }, GROUPS.length));
 
-    await p.hover('.spine[href="ramayana/index.html"]');
-    ok('pointing at a book says on the plate what it is', /Vālmīki/.test(await p.locator('.plate.says').textContent()));
-    ok('…has its first page fetched', await p.evaluate(() => !!document.querySelector('link[rel="prefetch"][href$="ramayana/index.html"]')));
-    ok('…and brings it forward', await p.waitForFunction(() => { const i = document.querySelector('.out.on'); return i && i.complete && i.naturalWidth && /ramayana/.test(i.src); }, null, { timeout: 8000 }).then(() => true, () => false));
+    await p.hover('.spine[href="rigveda/index.html"]');
+    ok('pointing at a book says on the plate what it is', /oldest Veda/.test(await p.locator('.plate.says').textContent()));
+    ok('…has its first page fetched', await p.evaluate(() => !!document.querySelector('link[rel="prefetch"][href$="rigveda/index.html"]')));
+    ok('…and brings it forward', await p.waitForFunction(() => { const i = document.querySelector('.out.on'); return i && i.complete && i.naturalWidth && /rigveda/.test(i.src); }, null, { timeout: 8000 }).then(() => true, () => false));
 
     // the picture is one of three, and in each the links lie over the books and can be pressed
     for (const [w, h, name] of [[1440, 900, 'desk'], [1920, 960, 'desk'], [1100, 700, 'desk'], [1024, 768, 'tablet'], [844, 390, 'tablet'], [768, 1024, 'tablet'], [390, 844, 'phone'], [320, 640, 'phone']]) {
@@ -30,13 +30,13 @@ suite(async ({ browser, ok, watch, V }) => {
                 inside: box.every((b) => b.left >= 0 && b.right <= innerWidth && b.top >= s.top && b.bottom <= s.bottom + 1), edges: s.left <= 0 && s.right >= innerWidth,
                 missed: a.filter((e) => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !(hit && e.contains(hit)); }).map((e) => e.dataset.id) };
         });
-        ok(`${w}×${h}: the ${name} bookcase from edge to edge, with every book under its link`, c.src.includes(`/${name}-`) && c.wide <= 0 && c.thin >= 24 && c.lying > 8 && c.lying < 24 && c.inside && c.edges && !c.missed.length, JSON.stringify(c));
+        ok(`${w}×${h}: the ${name} bookcase from edge to edge, with every book under its link`, c.src.includes(`/${name}-`) && c.wide <= 0 && c.thin >= 24 && c.lying >= 8 && c.lying < 24 && c.inside && c.edges && !c.missed.length, JSON.stringify(c));
     }
 
     // with motion, a book comes to you from its place, and goes back there
     const more = [], rect = (q, sel) => q.evaluate((sel) => { const e = document.querySelector(sel), b = e && e.getBoundingClientRect(); return b && [b.left, b.top, b.width, b.height].map(Math.round).join(' '); }, sel);
     const back = (q) => q.waitForFunction(() => !document.querySelector('.taken, .gap, .over'), null, { timeout: 6000 }).then(() => true, () => false);
-    await Promise.all([['desk', 1280, 800, false], ['phone', 390, 844, true]].flatMap((c) => [[...c, 'gita', 'standing'], [...c, 'upanisad/katha', 'lying']]).map(async ([c, width, height, touch, home, how]) => {
+    await Promise.all([['desk', 1280, 800, false], ['phone', 390, 844, true]].flatMap((c) => [[...c, 'gita', 'standing'], [...c, 'texts/brahmabindu-upanishad', 'lying']]).map(async ([c, width, height, touch, home, how]) => {
         const ctx = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch, reducedMotion: 'no-preference' }), q = await ctx.newPage(), spine = `.spine[href="${home}/index.html"]`, is = `${c}, a ${how} book`;
         more.push(await watch(ctx));
         await q.goto(V + 'index.html');
@@ -62,12 +62,12 @@ suite(async ({ browser, ok, watch, V }) => {
     await q.waitForSelector('.tome', { state: 'attached' });
     await q.mouse.click(4, 400);
     ok('a press ends it at once', await q.evaluate(() => !document.querySelector('.taken, .gap, .over')));
-    await q.route('**/ramayana/index.html', async (r) => { await sleep(1500); await r.fallback(); }); // (even if its page is slow)
+    await q.route('**/rigveda/index.html', async (r) => { await sleep(1500); await r.fallback(); }); // (even if its page is slow)
     await q.click('.spine[href="gita/index.html"]', { noWaitAfter: true });
     await q.waitForSelector('.tome', { state: 'attached' });
-    await q.click('.spine[href="ramayana/index.html"]', { noWaitAfter: true, force: true });
-    await q.waitForURL(/(ramayana|gita)\/index\.html$/, { timeout: 8000 });
-    ok('another book, chosen while one is coming, comes instead', /ramayana/.test(q.url()), q.url());
+    await q.click('.spine[href="rigveda/index.html"]', { noWaitAfter: true, force: true });
+    await q.waitForURL(/(rigveda|gita)\/index\.html$/, { timeout: 8000 });
+    ok('another book, chosen while one is coming, comes instead', /rigveda/.test(q.url()), q.url());
     await q.goto(V + 'gita/2/index.html');
     await q.goto(V + 'family-trees.html');
     await q.click('.brand');

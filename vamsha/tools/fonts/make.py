@@ -5,7 +5,8 @@
 Three things are done to the faces as Tiro Typeworks made them: the Ṛgveda's accents over and
 under the roman letters are given their places (and U+030D, the upright stroke of the svarita,
 is drawn: the faces have none), the glyphs that no page of the site needs are left out, and
-what is left is packed as woff2.
+what is left is packed as woff2. At the end every word in Devanagari is set in both, the whole
+face and what is left of it, and it stops if one is not set the same.
 """
 import copy, io, os, re, sys
 import uharfbuzz as hb
@@ -26,7 +27,7 @@ def pages():
     for folder, dirs, files in os.walk(SITE):
         dirs[:] = [d for d in dirs if d not in ("data", "tools", "scripts", "library", "node_modules")]
         for f in files:
-            if f.endswith((".html", ".js")):
+            if f.endswith((".html", ".js", ".json")):
                 yield open(os.path.join(folder, f), encoding="utf8").read()
 
 
@@ -105,6 +106,7 @@ def pack(data, name, unicodes=None, glyphs=None):
     s = subset.Subsetter(o); s.populate(unicodes=unicodes, gids=glyphs) if glyphs is not None else s.populate(unicodes=unicodes); s.subset(font)
     os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, name); subset.save_font(font, path, o)
     print(f"{name}: {os.path.getsize(path) / 1024:.0f} KB, {font['maxp'].numGlyphs} glyphs")
+    return path, s.glyph_index_map  # and the number each glyph has now, by the one it had
 
 
 def saved(font):
@@ -112,10 +114,23 @@ def saved(font):
 
 
 def shaped(data, words):
-    """The glyphs these words are set with, once their letters have joined."""
-    f = hb.Font(hb.Face(data)); used = set()
+    """The glyphs each of these words is set with, once its letters have joined."""
+    f = hb.Font(hb.Face(data)); out = {}
     for w in words:
-        b = hb.Buffer(); b.add_str(w); b.guess_segment_properties(); hb.shape(f, b); used.update(i.codepoint for i in b.glyph_infos)
+        b = hb.Buffer(); b.add_str(w); b.guess_segment_properties(); hb.shape(f, b); out[w] = [i.codepoint for i in b.glyph_infos]
+    return out
+
+
+def steps(font, used):
+    """These glyphs, and those that they are joined from. A half letter that only ever stands within a joining
+    is in no finished word, and without it the joining is not made: ध्य then falls into ध, a virāma and य."""
+    order = {n: k for k, n in enumerate(font.getGlyphOrder())}; rules = []
+    for l in font["GSUB"].table.LookupList.Lookup:
+        for st in l.SubTable:
+            st = getattr(st, "ExtSubTable", st)
+            if st.LookupType == 1: rules += [(order[made], {order[of]}) for of, made in st.mapping.items()]
+            if st.LookupType == 4: rules += [(order[x.LigGlyph], {order[g] for g in (first, *x.Component)}) for first, all_ in st.ligatures.items() for x in all_]
+    while more := set().union(*(of for made, of in rules if made in used)) - used: used = used | more
     return used
 
 
@@ -131,8 +146,12 @@ def main(regular, italic, tamil):
     pack(r, "tiro.woff2", latin); pack(i, "tiro-italic.woff2", latin)
     # every Devanagari letter by itself, and every joining of letters the texts have
     letters = {c for c in has if 0x900 <= c <= 0x97F or 0x1CD0 <= c <= 0x1CFF or c in (0x200C, 0x200D, 0x25CC)}
-    order = {n: k for k, n in enumerate(TTFont(io.BytesIO(r)).getGlyphOrder())}; cm = TTFont(io.BytesIO(r)).getBestCmap()
-    pack(r, "tiro-devanagari.woff2", letters, shaped(r, deva) | {order[cm[c]] for c in letters})
+    whole = TTFont(io.BytesIO(r)); order = {n: k for k, n in enumerate(whole.getGlyphOrder())}; cm = whole.getBestCmap()
+    words = shaped(r, deva); used = {g for w in words.values() for g in w}
+    path, now = pack(r, "tiro-devanagari.woff2", letters, steps(whole, used) | {order[cm[c]] for c in letters})
+    cut = TTFont(path); cut.flavor = None; cut = shaped(saved(cut), deva)
+    wrong = sorted(w for w in deva if cut[w] != [now.get(g) for g in words[w]])
+    if wrong: sys.exit(f"{len(wrong)} words are not set as in the whole face: {' '.join(wrong[:20])}")
     if tamil: pack(open(tamil, "rb").read(), "tiro-tamil.woff2", {ord(c) for w in ta for c in w})
 
 

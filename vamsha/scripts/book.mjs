@@ -25,25 +25,14 @@ const places = (box) => CASES.map(([c]) => `--${c}:${inset(box(SCENE[c]))}`).joi
 export const GROUPS = [
     { key: "veda", en: "Veda and Upaniṣads", books: [
         { at: "rigveda", en: "Ṛgveda", sa: "ऋग्वेदः", w: 88, h: 97, cloth: "#6f2418", about: "The hymns of the oldest Veda, with their Vedic accents." },
-        { at: "upanisad/isa", en: "Īśa Upaniṣad", sa: "ईशोपनिषद्", w: 36, h: 78, cloth: "#9a5a17", about: "The Lord in all that moves, with Śaṅkara’s commentary." },
-        { at: "upanisad/katha", en: "Kaṭha Upaniṣad", sa: "कठोपनिषद्", w: 42, h: 80, cloth: "#8a4a14", about: "Death teaches the boy Naciketas what lies beyond it." },
-        { at: "upanisad/prasna", en: "Praśna Upaniṣad", sa: "प्रश्नोपनिषद्", w: 40, h: 78, cloth: "#9a5a17", about: "Six questions put to the sage Pippalāda." },
-        { at: "upanisad/mandukya", en: "Māṇḍūkya Upaniṣad", sa: "माण्डूक्योपनिषद्", w: 36, h: 80, cloth: "#8a4a14", about: "Twelve passages on Om and the four states of the self." },
-        { at: "upanisad/taittiriya", en: "Taittirīya Upaniṣad", sa: "तैत्तिरीयोपनिषद्", w: 42, h: 78, cloth: "#9a5a17", about: "From food to bliss: the sheaths of the self." },
-        { at: "upanisad/aitareya", en: "Aitareya Upaniṣad", sa: "ऐतरेयोपनिषद्", w: 38, h: 80, cloth: "#8a4a14", about: "How the self made the worlds and entered them." },
-        { at: "upanisad/chandogya", en: "Chāndogya Upaniṣad", sa: "छान्दोग्योपनिषद्", w: 64, h: 82, cloth: "#9a5a17", about: "“You are that”: Uddālaka teaches his son Śvetaketu." },
-        { at: "upanisad/brhadaranyaka", en: "Bṛhadāraṇyaka Upaniṣad", sa: "बृहदारण्यकोपनिषद्", w: 72, h: 84, cloth: "#8a4a14", about: "The great forest book of Yājñavalkya." },
-        { at: "upanisad/svetasvatara", en: "Śvetāśvatara Upaniṣad", sa: "श्वेताश्वतरोपनिषद्", w: 42, h: 78, cloth: "#9a5a17", about: "The one God, Rudra, who rules the worlds with his powers." },
         { at: "texts/kaivalya-upanishad", en: "Kaivalya Upaniṣad", sa: "कैवल्योपनिषद्", w: 36, h: 76, cloth: "#7d4a18", about: "Brahmā teaches the way to the aloneness of the self." },
         { at: "texts/brahmabindu-upanishad", en: "Brahmabindu Upaniṣad", sa: "ब्रह्मबिन्दूपनिषद्", w: 36, h: 78, cloth: "#94591f", about: "The mind binds when it clings, and frees when it lets go." },
         { at: "texts/nadabindu-upanishad", en: "Nādabindu Upaniṣad", sa: "नादबिन्दूपनिषद्", w: 36, h: 76, cloth: "#7d4a18", about: "The syllable Om as a bird, and the worlds it leads to." },
         { at: "texts/kaushitaki-brahmana", en: "Kauṣītaki Brāhmaṇa", sa: "कौषीतकिब्राह्मणम्", w: 60, h: 90, cloth: "#58241a", about: "The fire offerings and the Soma sacrifice, explained." },
     ] },
-    { key: "epics", en: "Epics and Purāṇas", books: [
-        { at: "ramayana", en: "Rāmāyaṇa", sa: "रामायणम्", w: 104, h: 99, cloth: "#1f4634", about: "Vālmīki’s story of Rāma, in seven books." },
+    { key: "epics", en: "Gītā and Purāṇas", books: [
         { at: "gita", en: "Bhagavad Gītā", sa: "श्रीमद्भगवद्गीता", w: 62, h: 88, cloth: "#1f2f56", about: "Kṛṣṇa and Arjuna on the field, with six commentaries." },
         { at: "harivamsha", en: "Harivaṃśa", sa: "हरिवंशः", w: 74, h: 92, cloth: "#4a2347", about: "The supplement to the Mahābhārata: Kṛṣṇa’s family and life." },
-        { at: "bhagavata", en: "Bhāgavata Purāṇa", sa: "श्रीमद्भागवतपुराणम्", w: 98, h: 95, cloth: "#7a1f2b", spine: ["श्रीमद्भागवत<br>पुराणम्", "Bhāgavata<br>Purāṇa"], about: "From the creation to the Kali Yuga, in twelve books." },
         { at: "texts/vishnu-purana", en: "Viṣṇu Purāṇa", sa: "विष्णुपुराणम्", w: 78, h: 94, cloth: "#22425f", spine: ["विष्णु<br>पुराणम्", "Viṣṇu<br>Purāṇa"], about: "Creation, the lines of the kings and Kṛṣṇa’s life, in six books." },
         { at: "texts/markandeya-purana", en: "Mārkaṇḍeya Purāṇa", sa: "मार्कण्डेयपुराणम्", w: 74, h: 91, cloth: "#1d4a47", spine: ["मार्कण्डेय<br>पुराणम्", "Mārkaṇḍeya<br>Purāṇa"], about: "Hariścandra, Madālasā, and the goddess’s victories." },
         { at: "texts/devi-gita", en: "Devī Gītā", sa: "देवीगीता", w: 44, h: 82, cloth: "#8c2a1c", about: "The goddess teaches her father, the mountain Himālaya." },

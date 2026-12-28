@@ -8,15 +8,14 @@
  *   the typists' and editors' own notes, taken out. An import stops if one of them is no longer
  *   in its file (unused()).
  * - cited(): the works that a commentator quotes, named in full instead of by an abbreviation
- *   that Devanagari cannot carry: "[BAU 4.4.22]" and "(bṛ.u.4 / 4 / 22)" are both
- *   "Bṛhadāraṇyakopaniṣad 4.4.22".
- * - avagraha(), quotations(): two habits of the files with Śaṅkara on the Upaniṣads.
+ *   that Devanagari cannot carry: "[BAU 4.4.22]" is "[Bṛhadāraṇyakopaniṣad 4.4.22]".
+ * - avagraha(): that sign where it belongs.
  * - one dash (—) for "-", "--" and "---" between words, one ellipsis (…) for a row of dots.
- * - spaced(), closed(): a space after a comma and its like, and one form for the number that closes a comment.
+ * - spaced(): a space after a comma and its like.
  * - a final m before a vowel is m, not ṃ, as in the verses.
  *
- * The single slips, one word at a time, are in data/slips-upanisad.json (Śaṅkara on the Upaniṣads)
- * and data/slips-gita.json (the six commentaries on the Gītā), and go in before the rules here. */
+ * The single slips, one word at a time, are in data/slips-gita.json, and go in before the rules here.
+ * (Rules for files that are no longer used are in git at 5e5795eb1.) */
 import fs from "node:fs";
 import { beforeVowel } from "./slips.mjs";
 
@@ -67,76 +66,41 @@ const SLIPS = {
         ["p”ryann", "pūrayann"], [/ \[\?\]/g, ""], ["GTU 2.79?", "GTU 2.79"], ["parāt tat tac chakteḥ (? parāt tac-chruteḥ, 2.3.40)", "parāt tu tac-chruteḥ (Vs 2.3.40)"], ["yajña-dattasya,, pitā", "yajña-dattasya, pitā"],
         ["āha- vikāra", "āha - vikāra"], ["saṅkalpatā -lakṣaṇena", "saṅkalpatā-lakṣaṇena"], ["vastu -yāthātmya", "vastu-yāthātmya"], 
     ],
-    "upanisad/brhadaranyaka": [
-        [/\(\? ?\)/g, ""], ["svam (ātmānam) apīto", "svam apīto"], ["vina(naṃ)ṣṭuṃ", "vinaṃṣṭuṃ"], ["//22..//", "//22//"], ["cet! na", "cet, na"],
-        ["prakāśyate / to tvaipaniṣadam", "prakāśyate / taṃ tvaupaniṣadam"], [/^ADHYAYA \d$/, ""], ["4 -14", "4-14"],
-        [/(?<=\(tai\.u\.2 \/ 1 \/ 1) \/ (?=\))/g, ""], ["gītā.4", "gītā 4"],
-        ["'kuruteti:", "'kuruteti"], ["/ di pārivrājyam", "/ yadi pārivrājyam"],
-        // letters taken for others that look like them, all through the file
-        [/ttk/g, "kt"], [/(?<=viru|[bv]u|bo|śra|śu|ba|sami|ṣi|[^ā]si|khānuvi)dv/g, "ddh"], [/vuddh/g, "buddh"], [/vidhn/g, "vighn"], [/amiprāy/g, "abhiprāy"], [/śaḍk/g, "śaṅk"], [/vipay/g, "viṣay"], [/apu(?= )/g, "api"], [/cv/g, "ttv"], [/(?<= )ithi(?= )/g, "iti"],
-    ],
-    "upanisad/aitareya": [["(bṛ,u.", "(bṛ.u."]],
-    "upanisad/chandogya": [
-        ["yajūṃ#yeva", "yajūṃṣyeva"], ["vā#agvartanīṃ", "vāgvartanīṃ"], ["úāṇaśarīranetā", "prāṇaśarīranetā"], ["IN REE NICHT ZULÄSSIGE ZEICHEN:", ""],
-        ["etaṃ (tamu eva) mukhyaṃ", "etaṃ mukhyaṃ"], ["vivṛtā[vivṛttā]", "vivṛtā"], ["dakṣiṇā(ṇa) diksambandhācca", "dakṣiṇadiksambandhācca"], ["divā(dyvā) kāśayos", "dyvākāśayos"],
-        ["āstīrṇāni (na) dṛśyante", "āstīrṇāni dṛśyante"], ["bhūtastana (nya) pāna", "bhūtastanyapāna"], ["pratibhāntīti (taṃ hovāca) yathā", "pratibhāntīti taṃ hovāca yathā"], ["ulbaṃ (sa) samegho", "ulbaṃ sa megho"],
-        [/[()](?=vyabhicarati tvaśvaṃ)|(?<=vā gām)\)/g, ""], [/[()](?=te cā'huḥ)|(?<=dhanasyeti)\)/g, ""], ["nivṛtte:,sa", "nivṛtteḥ, sa"], ["saptavidh.am", "saptavidhaṃ"], ["na as/iṣyāmi iti", "nāśiṣyāmi iti"], [/(?<=brahmavarcasy|tejasvy): annādo/g, " annādo"],
-    ],
-    "upanisad/mandukya": [[/\s*\(iti māṇḍūkyamūlamantrabhāṣyam\)/, ""]],
-    "upanisad/svetasvatara": [[/ %$/, ""]],
     harivamsha: [
         [/\+ \+/g, ""], [/^\+|\+(?= ?\||$)/g, ""], ["vasasi*iha", "vasasīha"], ["tava*anugāḥ", "tavānugāḥ"], [/(?<=[ṃā])\*(?=\s)/g, ""], ["ām_āsa", "ām āsa"], [/ \((?:sic|\?)\)/g, ""],
         ["(gargaś ca) [gargo]", "gargo"], [/\[(pra|hi|nūnaṃ)\]/g, "$1"], ["bhāṇd.aṃ", "bhāṇḍaṃ"], ["vīrah. sa", "vīraḥ sa"], ["dhvajāh.", "dhvajāḥ"], ["śūrasenā? śaśāsa", "śūrasenāñ śaśāsa"], [/^\. (?=yāny ahaṃ)/, ""],
     ],
 };
 
-for (const of of ["upanisad", "gita"]) {
-    const { _about, ...lists } = JSON.parse(fs.readFileSync(new URL(`../data/slips-${of}.json`, import.meta.url), "utf8"));
-    for (const [key, list] of Object.entries(lists)) SLIPS[`${of}/${key}`] = [...list, ...(SLIPS[`${of}/${key}`] || [])];
-}
+const { _about, ...lists } = JSON.parse(fs.readFileSync(new URL("../data/slips-gita.json", import.meta.url), "utf8"));
+for (const [key, list] of Object.entries(lists)) SLIPS[`gita/${key}`] = [...list, ...(SLIPS[`gita/${key}`] || [])];
 
 /** The avagraha where it belongs: the r or ṃ that Devanagari writes above a letter comes after it
  *  ("yor'thaḥ" is yo 'rthaḥ), and no space ("lomaśo ' haṃ"). */
 export const avagraha = (text) => text.replace(/([eo])([rṃ]) ?'(?=\p{L})/gu, "$1 '$2").replace(/([eo]) ' (?=\p{L})/gu, "$1 '");
-/** One sign typed for the avagraha and for quotation marks. An avagraha follows e, o or ā and goes before a letter. The
- *  others are marks: one at the end of a word or before "iti" closes a quotation, and the last one that began a word opened it. */
-function quotations(text, work) {
-    const marks = []; let open = -1;
-    const stop = (i) => { throw new Error(`${work}: is the apostrophe an avagraha or a quotation mark? …${text.slice(Math.max(0, i - 60), i + 40)}…`); };
-    for (const { index: i } of text.matchAll(/(?<!')'(?!')/g)) {
-        const before = text.slice(0, i).replace(/"$/, ""), after = text.slice(i + 1), vowel = /[eo][23]?\s*$|ā[23]?$/.test(before); // 2 and 3 mark a drawled vowel
-        if (/^(?:$|[^\p{L}]|it[iyī])/u.test(after) ? !(/[eo]\s+$/.test(before) && /^\s+(?!iti)\p{L}/u.test(after)) : /[iīea]$/.test(before) && /^t(?:i(?!\p{L})|y)/u.test(after)) {
-            if (open < 0) stop(i);
-            marks.push(open, i); open = -1;
-        } else if (!vowel) { if (open >= 0) stop(open); open = i; }
-    }
-    if (open >= 0) stop(open);
-    return marks.sort((a, b) => b - a).reduce((t, i) => `${t.slice(0, i)}"${t.slice(i + 1)}`, text);
-}
 
-/* Each work under every abbreviation the files have for it, the longer ones first, and its name in Sanskrit and (where that is another) in English. */
+/* Each work under every abbreviation the files have for it, the longer ones first, and its name. */
 const WORKS = [
-    [/bṛhat\.?\s*vā\.?/, "Bṛhadāraṇyakavārttika", "Bṛhadāraṇyaka Vārttika"], [/bṛh\. vā\. sa\./, "Sambandhavārttika", "Sambandha Vārttika"], [/b[ṛa]u|bāu|bṛh?a?\. ?u\.?/, "Bṛhadāraṇyakopaniṣad", "Bṛhadāraṇyaka Upaniṣad"],
-    [/chā(?:nd)?u?|chu|cha?ā?\. ?u\./, "Chāndogyopaniṣad", "Chāndogya Upaniṣad"], [/śvetu|śvu|śve\. ?u\./, "Śvetāśvataropaniṣad", "Śvetāśvatara Upaniṣad"], [/kaṭha?u|kau|ka\. ?u\.?/, "Kaṭhopaniṣad", "Kaṭha Upaniṣad"], [/[mṃ]uṇḍu|mu\. ?u\.|mu/, "Muṇḍakopaniṣad", "Muṇḍaka Upaniṣad"],
-    [/taittu|tai\. ?u\./, "Taittirīyopaniṣad", "Taittirīya Upaniṣad"], [/īśau|īśopaniṣad|īśo|īś[āa]\.(?:u\.)?|īu|ī\. ?u\./, "Īśopaniṣad", "Īśa Upaniṣad"], [/kenau|ke\. ?u\./, "Kenopaniṣad", "Kena Upaniṣad"], [/praśnau|praśu|pra\. ?u\./, "Praśnopaniṣad", "Praśna Upaniṣad"], [/aitu|ai\. ?u\./, "Aitareyopaniṣad", "Aitareya Upaniṣad"],
-    [/[mṃ]nāu|mahānāru?|mahānārāyaṇau|mahānārāyaṇa upaniṣad|mahānā|mahā\. ?u\./, "Mahānārāyaṇopaniṣad", "Mahānārāyaṇa Upaniṣad"], [/gtu/, "Gopālatāpanyupaniṣad", "Gopālatāpanī Upaniṣad"], [/nāu/, "Nārāyaṇopaniṣad", "Nārāyaṇa Upaniṣad"], [/jāvāu|jā\. ?u\./, "Jābālopaniṣad", "Jābāla Upaniṣad"],
-    [/kṣu|kauṣī\. ?u?\.?|kau\. ?u\./, "Kauṣītakyupaniṣad", "Kauṣītaki Upaniṣad"], [/kaivalya\./, "Kaivalyopaniṣad", "Kaivalya Upaniṣad"], [/maitryu\./, "Maitryupaniṣad", "Maitrī Upaniṣad"], [/nṛsi\. ?pū\./, "Nṛsiṃhapūrvatāpanyupaniṣad", "Nṛsiṃhapūrvatāpanī Upaniṣad"],
-    [/māṇḍū\. ?kā\.|[mṃ]ā\. ?kā\./, "Māṇḍūkyakārikā", "Māṇḍūkya Kārikā"], [/mā\. ?u\./, "Māṇḍūkyopaniṣad", "Māṇḍūkya Upaniṣad"], [/vs\.?|bs/, "Brahmasūtra", "Brahma Sūtra"], [/gītā|bhg/, "Gītā"], [/bhp/, "Bhāgavatapurāṇa", "Bhāgavata Purāṇa"], [/vip/, "Viṣṇupurāṇa", "Viṣṇu Purāṇa"], [/skandap(?: kāśī-khaṇḍe)?/, "Skandapurāṇa", "Skanda Purāṇa"],
-    [/[mṃ]bh/, "Mahābhārata"], [/hv|hari\./, "Harivaṃśa"], [/manus?\.?/, "Manusmṛti"], [/parāśara-smṛti/, "Parāśarasmṛti", "Parāśara Smṛti"], [/yajñ\.|yājñavalkya/, "Yājñavalkyasmṛti", "Yājñavalkya Smṛti"], [/yoga?s|ys/, "Yogasūtra", "Yoga Sūtra"], [/pāṇ/, "Aṣṭādhyāyī"],
-    [/rv|ṛk|ṛ\. ?saṃ\./, "Ṛgveda"], [/yajuḥ\.saṃ\.|yaju[ḥ.]/, "Yajurveda"], [/taitt\.? ?br?\.?/, "Taittirīyabrāhmaṇa", "Taittirīya Brāhmaṇa"], [/taitt[āa]/, "Taittirīyāraṇyaka", "Taittirīya Āraṇyaka"], [/taitts/, "Taittirīyasaṃhitā", "Taittirīya Saṃhitā"], [/ai\. ?ā\.|aitā/, "Aitareyāraṇyaka", "Aitareya Āraṇyaka"], [/aitbr/, "Aitareyabrāhmaṇa", "Aitareya Brāhmaṇa"],
-    [/śatapathab|śata\. ?brāhma\.|śbr/, "Śatapathabrāhmaṇa", "Śatapatha Brāhmaṇa"], [/lbhāg/, "Laghubhāgavatāmṛta"], [/brs/, "Bhaktirasāmṛtasindhu"], [/sa\. ?k\./, "Sāṃkhyakārikā", "Sāṃkhya Kārikā"], [/nyāyad/, "Nyāyasūtra", "Nyāya Sūtra"], [/saṃ\. ?śārī/, "Saṃkṣepaśārīraka"], [/[mṃ]ī\. ?da/, "Mīmāṃsāsūtra", "Mīmāṃsā Sūtra"],
-    [/śaṅkara-bhāṣya/, "Śaṅkarabhāṣya", "Śaṅkara’s commentary"], [/nirukta/, "Nirukta"], [/gautama-dharma-sūtra/, "Gautamadharmasūtra", "Gautama Dharmasūtra"], [/baudh[aā]yana-dharma-sūtra/, "Baudhāyanadharmasūtra", "Baudhāyana Dharmasūtra"], [/ap\. ?śr\. ?s\./, "Āpastambaśrautasūtra", "Āpastamba Śrautasūtra"], [/puruṣa-bodhinī/, "Puruṣabodhinī"],
+    [/bṛhat\.?\s*vā\.?/, "Bṛhadāraṇyakavārttika"], [/bṛh\. vā\. sa\./, "Sambandhavārttika"], [/bau/, "Bṛhadāraṇyakopaniṣad"],
+    [/chā(?:nd)?u?/, "Chāndogyopaniṣad"], [/śvetu/, "Śvetāśvataropaniṣad"], [/kaṭha?u/, "Kaṭhopaniṣad"], [/[mṃ]uṇḍu/, "Muṇḍakopaniṣad"],
+    [/taittu/, "Taittirīyopaniṣad"], [/īśau|īśopaniṣad|īśo/, "Īśopaniṣad"], [/kenau/, "Kenopaniṣad"], [/praśnau/, "Praśnopaniṣad"],
+    [/[mṃ]nāu|mahānāru?|mahānārāyaṇau|mahānārāyaṇa upaniṣad|mahānā/, "Mahānārāyaṇopaniṣad"], [/gtu/, "Gopālatāpanyupaniṣad"], [/nāu/, "Nārāyaṇopaniṣad"], [/jāvāu/, "Jābālopaniṣad"],
+    [/[mṃ]ā\. ?kā\./, "Māṇḍūkyakārikā"], [/vs\.?|bs/, "Brahmasūtra"], [/gītā/, "Gītā"], [/bhp/, "Bhāgavatapurāṇa"], [/vip/, "Viṣṇupurāṇa"], [/skandap(?: kāśī-khaṇḍe)?/, "Skandapurāṇa"],
+    [/[mṃ]bh/, "Mahābhārata"], [/hv/, "Harivaṃśa"], [/manus?\.?/, "Manusmṛti"], [/parāśara-smṛti/, "Parāśarasmṛti"], [/yajñ\.|yājñavalkya/, "Yājñavalkyasmṛti"], [/yoga?s|ys/, "Yogasūtra"], [/pāṇ/, "Aṣṭādhyāyī"],
+    [/rv|ṛk/, "Ṛgveda"], [/yajuḥ/, "Yajurveda"], [/taitt\.? ?br?\.?/, "Taittirīyabrāhmaṇa"], [/taitt[āa]/, "Taittirīyāraṇyaka"], [/taitts/, "Taittirīyasaṃhitā"], [/ai\. ?ā\./, "Aitareyāraṇyaka"],
+    [/śatapathab/, "Śatapathabrāhmaṇa"], [/lbhāg/, "Laghubhāgavatāmṛta"], [/brs/, "Bhaktirasāmṛtasindhu"], [/sa\. ?k\./, "Sāṃkhyakārikā"], [/nyāyad/, "Nyāyasūtra"], [/saṃ\. ?śārī/, "Saṃkṣepaśārīraka"], [/[mṃ]ī\. ?da/, "Mīmāṃsāsūtra"],
+    [/śaṅkara-bhāṣya/, "Śaṅkarabhāṣya"], [/nirukta/, "Nirukta"], [/gautama-dharma-sūtra/, "Gautamadharmasūtra"], [/baudh[aā]yana-dharma-sūtra/, "Baudhāyanadharmasūtra"], [/ap\. ?śr\. ?s\./, "Āpastambaśrautasūtra"], [/puruṣa-bodhinī/, "Puruṣabodhinī"],
 ];
-const NAMED = new Map(), named = (w, en) => {
+const NAMED = new Map(), named = (w) => {
     if (!NAMED.has(w)) { const l = w.toLowerCase(); NAMED.set(w, WORKS.find(([re]) => new RegExp(`^(?:${re.source})$`).test(l))); }
-    const e = NAMED.get(w); return e && (en && e[2] || e[1]);
+    return NAMED.get(w)?.[1];
 };
-/** Every reference in brackets with its work named in full (`en`: in English) and its numbers as "4.4.22". */
-export const cited = (text, en = false) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a, inside, b) => {
-    const s = inside.replace(/(\d)\s*[/,]\s*(?=\d)/g, (m, d, i, t) => (/,\s/.test(m) ? m : `${d}.`)).replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1–").replace(/\s+/g, " ").trim();
+/** Every reference in brackets with its work named in full. */
+const cited = (text) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a, inside, b) => {
+    const s = inside.replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1–").replace(/\s+/g, " ").trim();
     let known = false;
     const parts = s.split(/\s*[;,]\s*/).map((p) => {
-        const m = /^(\D*?)\s*(\d[\d.–]*[ab]?)?\.?$/u.exec(p), w = m && m[1] && (named(m[1].trim(), en) || named(`${m[1].trim()}.`, en));
+        const m = /^(\D*?)\s*(\d[\d.–]*[ab]?)?\.?$/u.exec(p), w = m && m[1] && (named(m[1].trim()) || named(`${m[1].trim()}.`));
         if (w) known = true;
         return w ? w + (m[2] ? ` ${m[2]}` : "") : p;
     });
@@ -144,7 +108,7 @@ export const cited = (text, en = false) => text.replace(/([[(])([^[\]()]{1,160})
 });
 
 const dashes = (text) => text
-    .replace(/(^|[ \n])-+(?=[ \n]|$)/g, "$1—").replace(/([^\s-])-{2,}(?=\s|$)/g, "$1 —").replace(/(\s)-{2,}(?=\S)/g, "$1— ").replace(/([^\s-])-{2,}(?=[^\s-])/g, "$1 — ")
+    .replace(/(^|[ \n])-+(?=[ \n]|$)/g, "$1—").replace(/([^\s-])-{2,}(?=\s|$)/g, "$1 —").replace(/(\s)-{2,}(?=\S)/g, "$1— ")
     .replace(/([^\s—]) ?—(?=\S)/g, "$1 — ").replace(/—(?: —)+/g, "—");
 /** A hyphen that touches one word only: a dash too, once the compounds broken in two are mended (SLIPS). */
 const loose = (text) => text.replace(/([^\s\d-])-(?=\s|$)/g, "$1 —").replace(/(\s)-(?=[^\s\d-])/g, "$1— ").replace(/(\?|\/|\||")\s*-(?=\S)/g, "$1 — ");
@@ -155,25 +119,16 @@ export const spaced = (text) => dashes(text.replace(/—{2,}/g, "—").replace(/
     .replace(/(?<=\S)[^\S\n]+(?=[;,](?:\s|$|["\p{L}]))/gu, "").replace(/([;,?!])(?=[\p{L}'])/gu, "$1 ")
     .replace(/(?<=[\p{L}\p{M}])(\/\/?|\|\|?)(?=["\s]|$)/gu, " $1").replace(/(?<=\s)(\/\/?|\|\|?)(?=[\p{L}[(])/gu, "$1 ")
     .replace(/(?<=[\p{L}\p{M}/|])(\[[^\]\n]*\d[^\]\n]*\])/gu, " $1").replace(/(\[[^\]\n]*\d[^\]\n]*\])(?=\p{L})/gu, "$1 ");
-/** Śaṅkara on the Upaniṣads: his compounds are typed without hyphens, so that one between two words is a dash ("āha-yathā");
- *  a full stop is a daṇḍa; and the number that closes a comment has one form, "//21//" or "//8-9//" ("//4,4.21//", "//21 // //"). */
-const closed = (text) => text.replace(/(?<=[\p{L}\p{M}?!"”)\]])-(?=[\p{L}"“'(])/gu, " — ").replace(/(?<=[\p{L}\p{M}])\.(?=\s+\p{L}|\s*$)/gu, " /")
-    .replace(/\s*\/\/\s*(?:[\d.,]*[.,])?(\d+)((?:\s*[-–—]+\s*\d+)*)\s*\/\/(?:\s*\/\/)?/g, (m, one, more) => ` //${one}${more ? `-${/\d+$/.exec(more)[0]}` : ""}//`);
 
 const used = new Set();
-/** `verse`: a line of the text itself, whose marks are left as the file has them. */
-export function mend(work, text, verse = false) {
+export function mend(work, text) {
     let t = text.normalize("NFC").replace(/(?<=^|\s|asaṃ)k p(?=t)/g, "kḷp"); // a lost ḷ
     (SLIPS[work] || []).forEach(([from, to], i) => { const was = t; t = typeof from === "string" ? t.split(from).join(to) : t.replace(from, to); if (t !== was) used.add(`${work} ${i}`); });
     if (work === "harivamsha") return t;
-    t = avagraha(t);
-    if (work.startsWith("upanisad/")) t = quotations(t.replace(/ār'(?=\p{L})/gu, "ā'r"), work);
-    t = cited(t).replace(/\.{2,}/g, "…").replace(/,,/g, ",");
+    t = cited(avagraha(t)).replace(/\.{2,}/g, "…").replace(/,,/g, ",");
     // a compound of the four commentaries broken by a space ("pūjya- pūjya-pūjā") is one again
     if (/^gita\/(?:sridhara|madhusudana|visvanatha|baladeva)$/.test(work)) t = t.replace(/([\p{L}\p{M}])- (?=\p{L})/gu, "$1-");
-    t = loose(t);
-    if (work.startsWith("upanisad/") && !verse) t = closed(t);
-    return beforeVowel(verse ? dashes(t) : spaced(t)).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    return beforeVowel(spaced(loose(t))).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 /** The slips of these works that nothing needed: the file has changed, or the entry is wrong. */
 export const unused = (...works) => works.flatMap((w) => (SLIPS[w] || []).filter((s, i) => s[2] !== 0 && !used.has(`${w} ${i}`)).map((s) => `${w}: ${s[0]}`));

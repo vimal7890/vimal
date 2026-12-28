@@ -233,7 +233,7 @@ html:has(.case) { background: #1c0d05; }
    the words beneath it (book.js) */
 .title-page { display: flex; flex-direction: column; align-items: center; justify-content: safe center; height: var(--ch); break-after: column; text-align: center; }
 .title-page .title { max-width: 30em; }
-.frontis { width: 100%; margin: 0; text-align: center; }
+.frontis { width: 100%; margin: 0 auto; text-align: center; }
 .frontis img { width: min(100% - 14px, (var(--ch) - var(--under, 100px)) * var(--r)); height: auto; margin-top: 6px; vertical-align: top; box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.5), 0 0 0 5px var(--paper), 0 0 0 6px rgba(160, 125, 60, 0.6); }
 .frontis figcaption { max-width: 36em; margin: 16px auto 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; text-wrap: balance; }
 
@@ -296,7 +296,7 @@ html:has(.case) { background: #1c0d05; }
 @media (min-width: 760px) and (max-width: 1000px) {
     .flow .sloka { font-size: 1.08rem; }
     .flow .iast { font-size: 0.92rem; }
-    .flow .bv { padding-left: 30px; }
+    .flow :is(.bv, .spill):not(.prose) { padding-left: 30px; } /* (prose has longer numbers, "10.24") */
 }
 
 /* a phone on its side: two pages broader than they are high, and everything a little smaller */

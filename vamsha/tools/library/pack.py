@@ -6,7 +6,7 @@ W = os.environ['LIBRARY_WORK']; V = os.path.join(os.path.dirname(os.path.abspath
 L = os.path.join(V, 'library'); os.makedirs(L, exist_ok=True)
 # the widths each bookcase is sent in, and the shelves after which its picture is cut: a tall
 # case is sent in strips, so that the shelves you see come first
-SIZES = {'desk': ([1600, 2560], [1, 2], 68), 'tablet': ([900, 1600], [2, 4], 62), 'phone': ([780, 1170], [3, 6], 60)}
+SIZES = {'desk': ([1600, 2560], [1, 2], 68), 'tablet': ([900, 1600], [2, 4], 62), 'phone': ([780, 1170], [3, 5], 60)}
 LAP = 6  # rows of the next strip that each carries, so that no seam can show
 r4 = lambda v: [round(x, 4) for x in v]
 def save(im, name, q): im.convert('RGB').save(f'{L}/{name}.webp', quality=q, method=6); print(name, im.size, os.path.getsize(f'{L}/{name}.webp') // 1024, 'KB'); return name + '.webp'

@@ -221,10 +221,12 @@ const clean = (t) => t
     .replace(/\[kraītā (?=\d)/g, "[Gītā ") // Śaṅkara, chapter 3: the reference garbled
     .trim();
 
-/** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all. */
+/** Commentary keyed "c.v": {from, to, text}; a passage after a run of verses goes to them all, and so does
+ *  what follows it under some of them again ("BhG 1.20-23", and then "BhG 1.21-23"). */
 function addPassage(map, c, from, to, paras) {
     const textOut = paras.map(clean).flatMap((p) => p.split(/\n\n+/)).filter((p) => p && !APPARATUS.test(p.trim())).join("\n\n");
     if (!textOut) return;
+    if (map[`${c}.${from}`]) ({ from, to } = map[`${c}.${from}`]);
     const rec = { from, to, text: textOut };
     for (let v = from; v <= to; v++) {
         if (map[`${c}.${v}`]) map[`${c}.${v}`].text += "\n\n" + textOut;

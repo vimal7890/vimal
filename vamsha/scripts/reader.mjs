@@ -1,31 +1,31 @@
 /* Every page of every text is made here, so that a title, a verse, a list of contents or a
- * credit looks and works the same in all of them. A reader's script (ramayana.mjs, texts.mjs …)
+ * credit looks and works the same in all of them. A reader's script (rigveda.mjs, texts.mjs …)
  * only says what its text is, as one or more works:
  *
  *   { at, key, layers, division, chapter, unit, credit, source, note, divisions }
  *
- *   at         the folder of its pages: "ramayana", "texts/yoga-sutra". Its names and the one line
+ *   at         the folder of its pages: "rigveda", "texts/yoga-sutra". Its names and the one line
  *              about it are those of the bookcase (BOOKS in book.mjs)
  *   key        where the reader's choice of what to show is remembered
  *   layers     what there is to show, in order: the names of LAYERS below, or layers of its own
- *   division   what its largest parts are called, in English and by its own word: ["book", "Kāṇḍa"];
- *   chapter    its chapters likewise, ["chapter", "Sarga"], and
+ *   division   what its largest parts are called, in English and by its own word: ["book", "Aṃśa"];
+ *   chapter    its chapters likewise, ["chapter", "Adhyāya"], and
  *   unit       its verses, in English: "verse" when nothing is said
  *   credit     { sa, en }: whose each text is, in a few words
  *   source     the text's entry in attributions.html
  *   note       a sentence the title page needs, where the text is not whole
- *   divisions  [{ n, title, sa, about, dir, chapters }]: one, without a title, for a text that is not
+ *   divisions  [{ n, title, sa, dir, chapters }]: one, without a title, for a text that is not
  *              divided. With `dir` ("1") a division has a page of its own, which lists its chapters;
  *              without, its chapters are listed under its name in the book's contents
- *   chapters   [{ n, ref, file, over, title, sa, name, items, intro, doubts, after, credit, layers, extra }]:
+ *   chapters   [{ n, ref, file, over, title, sa, name, items, intro, doubts, credit, layers, extra }]:
  *              `ref` is how it is cited ("1.2"), `over` and `sa` the lines over its title, English and
  *              Sanskrit, where its number does not make them, `name` its Sanskrit name for the contents,
  *              and `extra` a chapter that is not part of the text and is not counted with it
  *   items      in the order they are read:
  *              { h, sa, id }                                 a heading within the chapter
- *              { id, n, l, sp, iast, words, en, enSp, own, gloss, prose }
+ *              { id, n, l, sp, iast, words, en, own, gloss, prose }
  *                                                            a verse: its number, its lines in IAST (or
- *                                                            Devanagari), who speaks (in both languages),
+ *                                                            Devanagari), who speaks,
  *                                                            its anvaya ([[word, meaning], …]), its
  *                                                            English (HTML) and whether that is Claude's
  *                                                            where the rest is not, its commentary
@@ -57,17 +57,16 @@ export const curly = (s) => s.replace(/\s*--+\s*/g, "—").replace(/(?<=\S)[^\S\
 /** The texts' own words for their parts. In English they are books, chapters and verses,
  *  whatever the text calls them; its own word stands on the Sanskrit side. */
 const TERMS = {
-    Aṃśa: "अंशः", Skandha: "स्कन्धः", Kāṇḍa: "काण्डम्", Maṇḍala: "मण्डलम्", Rātra: "रात्रम्", Praśna: "प्रश्नः", Adhikaraṇa: "अधिकरणम्",
-    Adhyāya: "अध्यायः", Pāda: "पादः", Āhnika: "आह्निकम्", Prakaraṇa: "प्रकरणम्", Upadeśa: "उपदेशः", Prapāṭhaka: "प्रपाठकः",
-    Vallī: "वल्ली", Sarga: "सर्गः", Sūkta: "सूक्तम्", Khaṇḍa: "खण्डः", Brāhmaṇa: "ब्राह्मणम्", Anuvāka: "अनुवाकः",
+    Aṃśa: "अंशः", Maṇḍala: "मण्डलम्", Rātra: "रात्रम्", Praśna: "प्रश्नः", Adhikaraṇa: "अधिकरणम्", Adhyāya: "अध्यायः",
+    Pāda: "पादः", Āhnika: "आह्निकम्", Prakaraṇa: "प्रकरणम्", Upadeśa: "उपदेशः", Sarga: "सर्गः", Sūkta: "सूक्तम्",
 };
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-/** ["book", "Kāṇḍa"], 2 → "book 2", "काण्डम् २". */
+/** ["book", "Aṃśa"], 2 → "book 2", "अंशः २". */
 export const named = (what, n) => (what ? `${what[0]} ${n}` : "");
-export const namedSa = (what, n) => (what ? `${TERMS[what[1]] || fail(`no Sanskrit for ${what[1]}: see TERMS in reader.mjs`)} ${devNum(n)}` : "");
+const namedSa = (what, n) => (what ? `${TERMS[what[1]] || fail(`no Sanskrit for ${what[1]}: see TERMS in reader.mjs`)} ${devNum(n)}` : "");
 
 const TITLES = JSON.parse(readFileSync(new URL("../data/titles.json", import.meta.url), "utf8"));
-/** The title of a chapter ("ramayana/1/1") or of a book of a text ("ramayana/1"), from data/titles.json. */
+/** The title of a chapter ("rigveda/1/1") or of a book of a text ("rigveda/1"), from data/titles.json. */
 export const titleOf = (id) => TITLES[id] || fail(`data/titles.json has no title for ${id}`);
 function fail(m) { throw new Error(m); }
 
@@ -78,7 +77,9 @@ export const LAYERS = {
     iast: { key: "iast", label: "Transliteration", on: true },
     anvaya: { key: "anvaya", label: "Anvaya, word by word", on: true },
     en: { key: "en", label: "English", on: true },
-    bh: { key: "bh", label: "Śaṅkara’s commentary", on: LIBRARY }, // (it needs the page of a book)
+    // set round its passage, for which it needs the page of a book. No text here has one now (the Gītā’s are on
+    // pages of their own, made in gita.mjs); lib.cjs in tools/tests makes a page with one
+    bh: { key: "bh", label: "Śaṅkara’s commentary", on: LIBRARY },
 };
 
 /** What a page of a text has in the bar at the top: the way back up; the verse menu and what to show.
@@ -172,21 +173,26 @@ function sanskrit(v) {
 <p class="iast" lang="sa-Latn" data-show="iast">${t.iast.map(esc).join("<br>")}</p>${v.words ? `\n${anvaya(v.words)}` : ""}`;
 }
 
-export const gloss = (paras, name = "") => `<div class="bv-bh comm" data-show="bh">
-${name ? `<p class="bh-h">${name}</p>\n` : ""}${quoted(paras).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
+const gloss = (paras) => `<div class="bv-bh comm" data-show="bh">
+${quoted(paras).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </div>`;
+
+// the number of a passage: 5.16–17, or 6.31–7.1 where it runs on into the next section
+const span = (a, z) => (a === z ? a : `${a}–${z.startsWith(a.replace(/[^.]+$/, "")) ? z.split(".").pop() : z}`);
+// a number that has no room in the margin beside its verse ("40–41"), or a word, stands above it
+const wide = (n) => !/^(\d\d?(\.\d\d?)?|\d{3}|\d\d?[a-z]{1,2}|\d–\d\d?|–)$/.test(n);
 
 /** A verse, a passage of several, or a heading. A work may give a verse's number somewhere else to
  *  lead than to itself (`href`), and write its English its own way where it has more than one (`english`). */
 function item(x, { prose, href, english }) {
     if (x.h) return `<h2 class="sec" id="${x.id}">${x.sa ? `<span class="sec-sa" lang="sa">${x.sa}</span> ` : ""}<span class="sec-en">${esc(x.h)}</span></h2>`;
     const verses = x.verses || [x], [a] = verses, z = verses[verses.length - 1], one = verses.length === 1;
-    const n = one ? a.n : `${a.n}–${z.n.split(".").pop()}`, to = href?.(a);
+    const n = span(a.n, z.n), to = href?.(a);
     return `<div class="bv${prose || a.prose ? " prose" : ""}"${one ? ` id="${a.id}"` : ""}>
-<p class="bv-n${n.length > 6 && /[^\d.–-]/.test(n) ? " named" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
+<p class="bv-n${wide(n) ? " wide" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
 <div class="bv-sa">
 ${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-n="${esc(v.n)}">\n${sanskrit(v)}\n</div>`).join("\n")}
-</div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en">${x.enSp ? `<p class="speaker">${esc(curly(x.enSp))}</p>` : ""}<p>${x.en}</p></div>` : x.none ? `\n<div class="bv-en" data-show="en"><p class="range">Not translated here.</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
+</div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en"><p>${x.en}</p></div>` : x.none ? `\n<div class="bv-en" data-show="en"><p class="range">Not translated here.</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}
 </div>`;
 }
 
@@ -252,13 +258,14 @@ const bookOf = (w) => BOOKS.find((b) => b.at === w.at) || fail(`${w.at} is not o
 const versesIn = (x) => (x.h ? 0 : x.verses ? x.verses.length : 1);
 const versesOf = (c) => (c.extra ? 0 : sum(c.items, versesIn));
 export const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-/** What part of a work's verses have English: 0.996. The build asks for 95 in a hundred. */
+/** What part of a work's verses have English that no AI made: 0.996. The build asks for 95 in a hundred. An AI is
+ *  known by its name, in the line of credit or as the translator (`by`) in Attributions. */
 export function inEnglish(w) {
     const items = w.divisions.flatMap((d) => d.chapters).filter((c) => !c.extra).flatMap((c) => c.items);
-    return sum(items.filter((x) => x.en), versesIn) / sum(items, versesIn);
+    return /\bAI\b|Claude|Gemini|GPT|Google|DeepL/.test(`${w.credit.en} ${w.from.english?.by}`) ? 0 : sum(items.filter((x) => x.en && !x.own), versesIn) / sum(items, versesIn);
 }
 /** The words of a piece of HTML. */
-const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>|<a class="nref"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 /** How a chapter begins, in English. */
 const opening = (c, n) => { const x = c.items.find((i) => i.en); return x ? short(plain(x.en), n) : ""; };
 
@@ -291,13 +298,13 @@ export function workPages(w, site) {
             body: `<main class="page reader">
 <article class="reader-main" data-book="${esc(book.en)}" data-sa="${book.sa}"${single ? "" : ` data-ref="${esc(c.ref)}"`}>
 ${single ? front(file, c) : chapterHead({ sa, over, title: c.title, by: by(file, c) })}
-${c.intro?.length ? `<section class="intro comm" data-show="bh" aria-label="Śaṅkara’s introduction">
+${c.intro?.length ? `<section class="intro comm" data-show="bh" aria-label="The commentator’s introduction">
 ${quoted(c.intro).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </section>
 ` : ""}<div class="bverses">
 ${c.items.map((x) => item(x, w)).join("\n")}
 </div>
-${c.after || ""}${c.doubts?.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
+${c.doubts?.length ? `<section class="tnotes" id="notes" aria-labelledby="h-notes">
 <h2 id="h-notes">Notes on the text</h2>
 <ul>
 ${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(curly(x))}</li>` : `<li id="note-${x.id}"><a href="#${x.id}">${esc(x.n)}</a> ${x.html}</li>`)).join("\n")}
@@ -318,7 +325,7 @@ ${c.doubts.map((x) => (typeof x === "string" ? `<li>${esc(curly(x))}</li>` : `<l
         body: `<main class="page front">
 ${front(index)}
 <h2 class="toc-h" id="contents">Contents</h2>
-${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFile(d), title: d.title, about: d.about })))
+${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFile(d), title: d.title })))
         : w.divisions.map((d) => `${divided ? `<h3 class="toc-part">${esc(d.over ?? cap(named(w.division, d.n)))}${d.title ? `<span>${esc(d.title)}</span>` : ""}</h3>\n` : ""}${contents(index, rows(d))}`).join("\n")}
 </main>`,
     });
@@ -327,10 +334,10 @@ ${dirs.length ? contents(index, dirs.map((d) => ({ n: String(d.n), file: partFil
         const facts = `${count(d.chapters.length, w.chapter[0])}, ${count(sum(d.chapters, versesOf), unit)}.`;
         pages[file] = page(site, file, {
             title: `${book.en}, ${named(w.division, d.n)}: ${d.title}`,
-            description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${d.about ? `${d.about} ` : ""}${facts} In Sanskrit and transliteration, with an English translation.`,
+            description: `${cap(named(w.division, d.n))} of the ${book.en}: ${d.title}. ${facts} In Sanskrit and transliteration, with an English translation.`,
             bar: crumbs([["../index.html", esc(book.en)]]),
             body: `<main class="page part">
-${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, about: d.about, facts })}
+${titlePage({ sa: d.sa || namedSa(w.division, d.n), over: cap(named(w.division, d.n)), en: d.title, facts })}
 ${contents(file, rows(d))}
 ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
         });
@@ -338,10 +345,10 @@ ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
     return pages;
 }
 
-/** What else a book is called by those who look for it. */
+/** What else a book is called by those who look for it; in brackets, what it is a part of. */
 const ALSO = {
-    rigveda: ["Rig Veda", "Rik Veda", "RV"], ramayana: ["Valmiki Ramayana", "Ramayan", "VR"], gita: ["Gītā", "Srimad Bhagavad Gita", "BG"], harivamsha: ["HV"],
-    bhagavata: ["Śrīmad Bhāgavatam", "Bhagavatam", "Srimad Bhagavata Purana", "SB", "BhP"], "texts/vishnu-purana": ["VP"], "texts/devi-gita": ["Devi Bhagavata"],
+    rigveda: ["Rig Veda", "Rik Veda", "RV"], gita: ["Gītā", "Srimad Bhagavad Gita", "BG"], harivamsha: ["HV"],
+    "texts/vishnu-purana": ["VP"], "texts/devi-gita": ["(Devibhagavata)"],
     "texts/manusmriti": ["Manu Smriti", "Laws of Manu", "Manava Dharmashastra"], "texts/yajnavalkya-smriti": ["Yagyavalkya Smriti"], "texts/brahma-sutra": ["Vedanta Sutra"],
     "texts/yoga-sutra": ["Yoga Sutras of Patanjali", "Patanjali", "YS"], "texts/gaudapada-karika": ["Mandukya Karika", "Agama Shastra"], "texts/vivekachudamani": ["Viveka Chudamani", "Crest Jewel of Discrimination"],
     "texts/meghaduta": ["Cloud Messenger", "Meghdoot"], "texts/raghuvamsha": ["Raghuvansh"], "texts/narada-pancharatra": ["Narada Pancharatra"], "texts/arthashastra": ["Kautilya", "Chanakya"],

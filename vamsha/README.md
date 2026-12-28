@@ -1,20 +1,18 @@
 # Indic Library
 
-The scriptures and classics of Hinduism as 45 books on one bookcase, each in Sanskrit with an
+The scriptures and classics of Hinduism as 34 books on one bookcase, each in Sanskrit with an
 English translation beside it: https://vimal.my/vamsha/
 
 A text is here if at least 95 in a hundred of its verses have a direct English translation that
-may be used. Each is shown in Devanagari and in transliteration, and is read as a book, two pages
-at a time or one on a phone.
+may be used and that no AI made. Each is shown in Devanagari and in transliteration, and is
+read as a book, two pages at a time or one on a phone.
 
 ## The books
 
-- **Veda and Upaniṣads**: the Ṛgveda with its Vedic accents (Griffith's English), nine Upaniṣads
-  with an anvaya, seven of them with Śaṅkara's commentary (English by Claude, an AI model), three
-  short later Upaniṣads and the Kauṣītaki Brāhmaṇa.
-- **Epics and Purāṇas**: the Rāmāyaṇa, all 18,761 verses of the critical edition; the Bhagavad Gītā
-  with two translations, an anvaya and six commentaries, each also in English; the Harivaṃśa; the
-  Bhāgavata, whole, with an anvaya; the Viṣṇu and Mārkaṇḍeya Purāṇas, the Devī Gītā and the
+- **Veda and Upaniṣads**: the Ṛgveda with its Vedic accents (Griffith's English), three short
+  later Upaniṣads and the Kauṣītaki Brāhmaṇa.
+- **Gītā and Purāṇas**: the Bhagavad Gītā with two translations, an anvaya and six commentaries, each
+  also in English; the Harivaṃśa; the Viṣṇu and Mārkaṇḍeya Purāṇas, the Devī Gītā and the
   Nāradapañcarātra.
 - **Poetry and the arts**: Kālidāsa's Raghuvaṃśa, Meghadūta and Ṛtusaṃhāra, the Kāma Sūtra and the
   Sūrya Siddhānta.

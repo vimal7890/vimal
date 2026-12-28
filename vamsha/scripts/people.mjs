@@ -132,15 +132,10 @@ const who = (id, up) => `<a href="${hrefOf(id, up)}" data-p="${id}">${esc(people
 const all = (set, up) => [...set].map((id) => who(id, up)).join(", ");
 const and = (list, word = "and") => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} ${word} ${list[list.length - 1]}`);
 
-/* "BhP 1.4.21" is read as book 1, chapter 4, verse 21: a text that is on the bookcase is linked there. */
-const SOURCES = { MBh: ["Mahābhārata"], VR: ["Rāmāyaṇa", "ramayana"], BhP: ["Bhāgavata Purāṇa", "bhagavata"] };
-function ref(c, up) {
-    const [text, n] = c.split(" "), at = SOURCES[text][1], [book, chapter, verse] = n.split(".");
-    return at ? `<a href="${up}${at}/${book}/${chapter || "index"}.html${verse ? `#v${verse}` : ""}">${n}</a>` : n;
-}
+const SOURCES = { MBh: "Mahābhārata", VR: "Rāmāyaṇa", BhP: "Bhāgavata Purāṇa" };
 /** A list of sources, those of one text together: "Mahābhārata 1.95, 1.100; Rāmāyaṇa 1.69". */
-const sources = (list, up = "") => Object.keys(SOURCES).map((k) => [k, [...new Set(list)].filter((c) => c.startsWith(`${k} `))]).filter(([, l]) => l.length)
-    .map(([k, l]) => `${SOURCES[k][0]} ${l.map((c) => ref(c, up)).join(", ")}`).join("; ");
+const sources = (list) => Object.entries(SOURCES).map(([k, name]) => [name, [...new Set(list)].filter((c) => c.startsWith(`${k} `)).map((c) => c.slice(k.length + 1))])
+    .filter(([, l]) => l.length).map(([name, l]) => `${name} ${l.join(", ")}`).join("; ");
 
 /* ---- the trees ---------------------------------------------------------------------------------- */
 
@@ -213,10 +208,10 @@ function facts(id, up) {
         ["Brothers and sisters", all(siblings, up)],
         ["Teacher", all(r.teachers, up)],
         ["Pupils", all(r.pupils, up)],
-        ["Home", (life.abode || []).map((a) => `${say(a.place)} <span class="src">(${sources(a.src, up)})</span>`).join("<br>")],
+        ["Home", (life.abode || []).map((a) => `${say(a.place)} <span class="src">(${sources(a.src)})</span>`).join("<br>")],
         ["Texts", r.works.map(({ work: w, role }) => `${w.at ? `<a href="${up}${w.at}/index.html">${esc(w.en)}</a>` : esc(w.en)} <span class="src">(${ROLE[role] || esc(role)})</span>`).join("<br>")],
         ["Family trees", [...r.trees].map(([t, anchor]) => `<a href="${up ? `${up}family-trees.html` : ""}#${anchor}">${esc(trees.find((x) => x.id === t).title)}</a>`).join(", ")],
-        ["Sources", sources([...p.src, ...(life.life || []).flatMap((x) => x.src)], up)],
+        ["Sources", sources([...p.src, ...(life.life || []).flatMap((x) => x.src)])],
     ].filter(([, html]) => html).map(([dt, dd]) => `<dt>${dt}</dt><dd>${dd}</dd>`).join("")}</dl>`;
 }
 const aka = (p) => (p.aka?.length ? `<p class="aka">Also called ${and(p.aka.map(esc), "or")}</p>` : "");
@@ -244,7 +239,7 @@ export const personPages = (site) => Object.fromEntries(Object.entries(lives).ma
 <h1>${esc(heading(p))}</h1>
 ${p.aka?.length ? `${aka(p)}\n` : ""}${p.note ? `<p class="lede">${say(p.note)}</p>\n` : ""}</header>
 ${portrait(life.image, up)}
-${life.life?.length ? `<div class="life">\n${life.life.map((x) => `<p>${say(x.text)} <span class="src">(${sources(x.src, up)})</span></p>`).join("\n")}\n</div>\n` : ""}${facts(id, up)}
+${life.life?.length ? `<div class="life">\n${life.life.map((x) => `<p>${say(x.text)} <span class="src">(${sources(x.src)})</span></p>`).join("\n")}\n</div>\n` : ""}${facts(id, up)}
 </main>`,
     })];
 }));
