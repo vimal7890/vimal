@@ -296,7 +296,7 @@ html:has(.case) { background: #1c0d05; }
 @media (min-width: 760px) and (max-width: 1000px) {
     .flow .sloka { font-size: 1.08rem; }
     .flow .iast { font-size: 0.92rem; }
-    .flow .bv { padding-left: 30px; }
+    .flow :is(.bv, .spill):not(.prose) { padding-left: 30px; } /* (prose has longer numbers, "10.24") */
 }
 
 /* a phone on its side: two pages broader than they are high, and everything a little smaller */

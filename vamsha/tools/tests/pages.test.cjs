@@ -34,7 +34,7 @@ suite(async ({ browser, ok, watch, V }) => {
     }
 
     // every line is whole, on some page, at every size, and none is printed over another
-    const pages = ['texts/vishnu-purana/5-13', 'gita/18/66', 'gita/11/index', 'gita/index', 'gita/glossed', 'texts/kaivalya-upanishad/index', 'rigveda/index', 'texts/raghuvamsha/2', 'rigveda/10/129', 'rigveda/1/index', 'harivamsha/2', 'texts/kama-sutra/2-8', 'texts/meghaduta/index', 'texts/manusmriti/1'];
+    const pages = ['texts/vishnu-purana/5-13', 'gita/18/66', 'gita/11/index', 'gita/index', 'gita/glossed', 'texts/kaivalya-upanishad/index', 'rigveda/index', 'texts/raghuvamsha/2', 'rigveda/10/129', 'rigveda/1/index', 'harivamsha/2', 'texts/kama-sutra/2-8', 'texts/kaushitaki-brahmana/25', 'texts/meghaduta/index', 'texts/manusmriti/1'];
     const jobs = [[1280, 800], [1000, 620], [390, 664], [320, 568], [820, 1180], [844, 390]].flatMap((size) => [false, true].map((all) => [size, all]));
     await Promise.all([0, 1, 2].map(async (k) => {
         for (const [[width, height], all] of jobs.filter((_, i) => i % 3 === k)) {

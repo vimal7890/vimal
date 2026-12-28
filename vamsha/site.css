@@ -208,7 +208,8 @@ html:not(.book) .reader > * { max-width: none; }
 .bv-n, .bv-n a { color: var(--rubric); font-size: 0.86rem; line-height: 1.6; text-decoration: none; white-space: nowrap; }
 .bv-n a { display: inline-block; min-width: 28px; padding-block: 2px; }
 .bv-n a[aria-label] { text-decoration: underline; }
-.bv-n.named { position: static; } /* a word, not a number: it has no room beside the verse */
+.bv-n.wide { position: static; } /* it has no room beside the verse */
+.bv-n.wide + .bv-sa > :first-child { scroll-margin-top: 26px; } /* and is seen when one goes to that verse */
 .bv-part + .bv-part { margin-top: 10px; }
 .bv:target, .bv-part:target, .here { background: var(--tint); box-shadow: 0 0 0 5px var(--tint); }
 
@@ -228,6 +229,7 @@ html:not(.no-besant, .no-aruna) .bv-en[data-show='aruna'].aruna > :nth-child(1 o
 
 @media (min-width: 860px) {
     html:not(.book) .bv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+    html:not(.book) .bv-n.wide { grid-column: 1 / -1; }
     html:not(.book) .bv-en { margin-top: 0; }
     html:not(.book) .aruna { grid-column: 2; }
     html:not(.book) .bv:has(> .aruna) > .bv-sa { grid-row: span 2; }

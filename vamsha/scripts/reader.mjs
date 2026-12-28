@@ -177,6 +177,9 @@ const gloss = (paras) => `<div class="bv-bh comm" data-show="bh">
 ${quoted(paras).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </div>`;
 
+// a number that has no room in the margin beside its verse ("40–41"), or a word, stands above it
+const wide = (n) => !/^(\d\d?(\.\d\d?)?|\d{3}|\d\d?[a-z]{1,2}|\d–\d\d?|–)$/.test(n);
+
 /** A verse, a passage of several, or a heading. A work may give a verse's number somewhere else to
  *  lead than to itself (`href`), and write its English its own way where it has more than one (`english`). */
 function item(x, { prose, href, english }) {
@@ -184,7 +187,7 @@ function item(x, { prose, href, english }) {
     const verses = x.verses || [x], [a] = verses, z = verses[verses.length - 1], one = verses.length === 1;
     const n = one ? a.n : `${a.n}–${z.n.split(".").pop()}`, to = href?.(a);
     return `<div class="bv${prose || a.prose ? " prose" : ""}"${one ? ` id="${a.id}"` : ""}>
-<p class="bv-n${n.length > 6 && /[^\d.–-]/.test(n) ? " named" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
+<p class="bv-n${wide(n) ? " wide" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
 <div class="bv-sa">
 ${one ? sanskrit(a) : verses.map((v) => `<div class="bv-part" id="${v.id}" data-n="${esc(v.n)}">\n${sanskrit(v)}\n</div>`).join("\n")}
 </div>${english ? `\n${english(x)}` : x.en ? `\n<div class="bv-en" data-show="en"><p>${x.en}</p></div>` : x.none ? `\n<div class="bv-en" data-show="en"><p class="range">Not translated here.</p></div>` : ""}${a.gloss ? `\n${gloss(a.gloss)}` : ""}

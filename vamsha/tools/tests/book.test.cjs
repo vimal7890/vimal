@@ -23,7 +23,8 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.selectOption('.jump select', '#v20');
     ok('the verse menu turns to the verse, marked on both pages', await p.waitForFunction(() => { const v = document.getElementById('v20'), t = T.twin(v); return v.classList.contains('here') && t.classList.contains('here') && !v.closest('.flow').hidden && !t.closest('.flow').hidden; }, null, { timeout: 2000 }).then(() => true, () => false));
     await p.keyboard.press('ArrowRight');
-    ok('…and the address lets go of it once it is turned away', !/#/.test(p.url()), p.url());
+    const address = await p.evaluate(() => location.href);
+    ok('…and the address lets go of it once it is turned away', !/#/.test(address), address);
     n = await leaf(p);
     await p.reload();
     ok('a refresh keeps the page', (await leaf(p))[0] === n[0]);
@@ -66,21 +67,28 @@ suite(async ({ browser, ok, watch, V }) => {
     await turnTo(p, '#v16');
     g = await gloss();
     ok('…and set round its passage', g.beside && g.under, JSON.stringify(g));
-    const lost = await p.evaluate(() => {
+    const letters = () => p.evaluate(async () => { // [on the pages, in the file]
+        window.book.through();
+        const file = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html');
         const text = (els) => els.map((e) => e.textContent).join('').replace(/\s+/g, '');
-        const set = text([...document.querySelectorAll('.said:not(.spill)')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c; })), whole = text([...document.querySelectorAll('.store .bv-bh, .store .intro')]);
+        const set = text([...document.querySelectorAll('.said:not(.spill)')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c; })), whole = text([...file.querySelectorAll('.bv-bh, .intro')]);
         return [set.length, whole.length];
     });
+    let lost = await letters();
     ok('…with not a letter of it lost', lost[0] > 5000 && lost[0] === lost[1], lost.join(' of '));
+    await p.open(page + '?end');
+    await p.keyboard.press('End');
+    lost = await letters();
+    ok('…nor when the chapter is opened at its end', lost[0] > 5000 && lost[0] === lost[1], lost.join(' of '));
     const many = (await leaf(p))[1];
     await choose(p, 'bh', false);
-    ok('…and it can be put away', (await leaf(p))[1] < many && await p.evaluate(() => !document.querySelector('.said')));
+    ok('…and it can be put away', (await leaf(p))[1] < many && await p.evaluate(() => !document.querySelector('.said:not(.spill)')));
     await choose(p, 'en', false);
     ok('with the Sanskrit alone, it fills both pages', await p.evaluate(() => { window.book.show(document.getElementById('v1')); return document.querySelectorAll('.pg-r .flow.double:not([hidden]) .sloka').length > 0; }));
     await p.evaluate(() => localStorage.clear());
 
     // a passage longer than its page: when its English has ended, the rest of it runs over both pages
-    await p.goto(V + 'texts/vishnu-purana/4-13.html');
+    await p.goto(V + 'texts/baudhayana-dharmasutra/2-5.html');
     const long = () => p.evaluate(async () => {
         const letters = (els) => [...els].map((e) => e.textContent).join('').replace(/\s+/g, '');
         const file = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
@@ -91,8 +99,9 @@ suite(async ({ browser, ok, watch, V }) => {
         let blank = 0;
         for (let last = ''; ;) {
             const now = document.querySelector('.fo').textContent, [at, n] = now.split(' / ').map(Number);
-            if (now === last || at === n) break;
+            if (now === last) break;
             if (at > 1 && wins.some(empty)) blank++;
+            if (at === n) break;
             last = now;
             press('ArrowRight');
         }
@@ -108,6 +117,9 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.goto(page);
     t = await long();
     ok('…nor where there are commentaries, long and short', !t.blank && t.same, JSON.stringify(t));
+    await p.goto(V + 'texts/vishnu-purana/4-12.html');
+    t = await long();
+    ok('…nor where a few lines are left alone on the last page', !t.blank && t.same, JSON.stringify(t));
 
     // a long chapter is set a little at a time, from the place that is asked for; whatever comes
     // first, nothing of it is missed
@@ -182,6 +194,11 @@ suite(async ({ browser, ok, watch, V }) => {
         await bare.goto(V + 'texts/manusmriti/1.html');
         const box = await bare.locator('.reader-main').boundingBox();
         ok(javaScriptEnabled ? 'without book.js there is the plain page, whole' : '…and so there is without any script', box.height > 2000 && await bare.locator('.pager a[rel="next"]').isVisible(), String(box.height));
+        if (!javaScriptEnabled) {
+            await bare.goto(V + 'texts/markandeya-purana/1.html'); // it begins with passages that have a word for a number
+            const odd = await bare.evaluate(() => [...document.querySelectorAll('.bv')].filter((v) => { const [n, a, b] = ['.bv-n a', '.bv-sa', '.bv-en'].map((s) => v.querySelector(s).getBoundingClientRect()); return Math.abs(a.top - b.top) > 1 || a.right > b.left || n.right > a.left && n.bottom > a.top + 8; }).map((v) => v.id));
+            ok('…with every verse beside its English, and its number clear of both', !odd.length, odd.slice(0, 5).join());
+        }
         await c.close();
     }
     ok('no script errors', !errs.length, [...new Set(errs)].join(' / '));

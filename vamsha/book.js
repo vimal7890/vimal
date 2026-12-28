@@ -470,6 +470,7 @@
         if (!over) return null;
         const rest = text.cloneNode(false);
         rest.classList.add('spill');
+        if (side.matches('.prose')) rest.classList.add('prose');
         rest.append(...over.childNodes);
         side.classList.add('spilt');
         return rest;
