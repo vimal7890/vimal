@@ -46,8 +46,9 @@ The sampled figures can be off by one or two in the hundred, the Viṣṇu Purā
 the Kāma Sūtra's by four or five. As a test of the readers, 40 mistakes were hidden among lines known to
 be right: they found 39, and faulted none of the 92 right lines around them.
 
-Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`. The Kāma
-Sūtra's figure also counts its fifteen sūtras without English as not direct.
+Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`. Three of the
+Kāma Sūtra's there (2.3.29, 3.3.11 and 7.1.24) are not among the 278 that were measured, and its figure
+also counts its fifteen sūtras without English as not direct.
 
 | Text | Direct | Verses read |
 | --- | --- | --- |
@@ -84,7 +85,7 @@ Sūtra's figure also counts its fifteen sūtras without English as not direct.
 | Arthaśāstra | 89.0% | 200 of 5,399 |
 | Devī Gītā | 88.0% | all 510 |
 | Meghadūta | 87.4% | all 111 |
-| Kāma Sūtra | 79.4% | 278 of 1,550 |
+| Kāma Sūtra | 80.5% | 278 of 1,550 |
 
 Fifteen are below 95 by this measure, the Aṣṭāvakra Gītā by a single verse. Whether they stay is for
 Vimal to say.
