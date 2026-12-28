@@ -254,10 +254,10 @@ const bookOf = (w) => BOOKS.find((b) => b.at === w.at) || fail(`${w.at} is not o
 const versesIn = (x) => (x.h ? 0 : x.verses ? x.verses.length : 1);
 const versesOf = (c) => (c.extra ? 0 : sum(c.items, versesIn));
 export const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-/** What part of a work's verses have English: 0.996. The build asks for 95 in a hundred. */
+/** What part of a work's verses have English that is not Claude's: 0.996. The build asks for 95 in a hundred. */
 export function inEnglish(w) {
     const items = w.divisions.flatMap((d) => d.chapters).filter((c) => !c.extra).flatMap((c) => c.items);
-    return sum(items.filter((x) => x.en), versesIn) / sum(items, versesIn);
+    return /^Claude/.test(w.from.english?.by) ? 0 : sum(items.filter((x) => x.en && !x.own), versesIn) / sum(items, versesIn);
 }
 /** The words of a piece of HTML. */
 const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();

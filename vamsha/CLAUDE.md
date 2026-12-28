@@ -40,9 +40,9 @@ These stand until he says otherwise. The site is judged by them.
   git at `10c3dcd18`.
 - **No text whose English is mostly Claude's** (28 December: "Get rid of all texts that are majority
   claude"). The Bhāgavata and nine Upaniṣads went that day: they are in git at `5e5795eb1`, and
-  `english-plan.md` says what would bring them back. The Rāmāyaṇa stayed: its English is Google's
-  Gemini's, and Claude corrected a seventh of it. (Should the Upaniṣads come back: he wanted Śaṅkara's
-  commentary on them shown at first.)
+  `english-plan.md` says what would bring them back. The build does not count Claude's English towards
+  the 95%. The Rāmāyaṇa stayed: its English is Google's Gemini's, and Claude corrected a seventh of it.
+  (Should the Upaniṣads come back: he wanted Śaṅkara's commentary on them shown at first.)
 - **All layers** (21 December): when he asks for a text to be added he means all of it,
   the original script, transliteration, anvaya, English and the commentaries, without naming
   them. Follow `ADDING-A-TEXT.md`; `data/layers.json` records what each text has, and the

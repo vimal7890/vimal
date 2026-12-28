@@ -100,9 +100,9 @@ for him.
 
 When Vimal asks to add a text to the library, he wants every layer of it (original script,
 transliteration, anvaya, English, commentaries and those in English) without having to list
-them; and only a text with an English translation that may be used and that covers at least 95%
-of its verses directly comes in at all. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's build
-enforces it.
+them; and only a text with an English translation that may be used, that is not Claude's, and that
+covers at least 95% of its verses directly comes in at all. Follow `vamsha/ADDING-A-TEXT.md`; Vaṃśa's
+build enforces it.
 
 ## Conventions
 

@@ -132,8 +132,8 @@ function stamp(html, marker, lines, file) {
 
 const works = [rigveda(), ramayana(), gita(), harivamsha(), ...texts()];
 for (const b of BOOKS) if (!works.some((w) => w.at === b.at)) fail(`${b.en} is on the bookcase, but no reader makes ${b.at}/`);
-// Vimal's rule (23 December 2026): a text is here only with English for at least 95 in a hundred of its verses
-for (const w of works) if (inEnglish(w) < 0.95) fail(`${w.at}: only ${(100 * inEnglish(w)).toFixed(1)}% of its verses have English, and a text needs 95% to be in the library`);
+// Vimal's rules: a text is here only with English for at least 95 in a hundred of its verses (23 December 2026), and not in Claude's (28 December)
+for (const w of works) if (inEnglish(w) < 0.95) fail(`${w.at}: only ${(100 * inEnglish(w)).toFixed(1)}% of its verses have English that is not Claude's, and a text needs 95% to be in the library`);
 checkNotes(gitaNotes()).forEach((m) => fail(`notes on the text: ${m}`));
 peopleErrors().forEach(fail);
 
