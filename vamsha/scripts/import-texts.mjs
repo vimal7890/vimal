@@ -22,7 +22,7 @@
  *
  * Nothing is guessed at silently. A verse tagged with another chapter's number in
  * the middle of a chapter stays where it stands; one number out of place in a run
- * (12, 31, 14) is mended; a line without a number goes with the verse after it, and a
+ * (12, 31, 14, or 5.15, 5.18, 5.17) is mended; a line without a number goes with the verse after it, and a
  * whole verse without one stands unnumbered; a number that repeats keeps both
  * verses, the second anchored -2; and a chapter whose numbers skip or repeat says
  * so in `notes`, which the page shows. Slips of typing are put right one word at a time
@@ -342,9 +342,9 @@ for (const w of works) {
     }
     // a number that breaks a run it stands in (12, 31, 14) is a slip of typing for the one that keeps it
     for (let i = 1; i < units.length - 1; i++) {
-        const [a, u, b] = [units[i - 1], units[i], units[i + 1]];
-        if (a.ch !== u.ch || b.ch !== u.ch || ![a, u, b].every((x) => /^\d+$/.test(x.v))) continue;
-        if (+u.v !== +a.v + 1 && +b.v === +a.v + 2) { rep.mended.push(`${u.ref} is ${+a.v + 1}`); u.was = u.v; u.v = String(+a.v + 1); }
+        const u = units[i], near = [units[i - 1], u, units[i + 1]], [a, n, b] = near.map((x) => /^((?:\d+\.)*)(\d+)$/.exec(x.v) || []);
+        if (near.some((x) => x.ch !== u.ch) || a[1] === undefined || n[1] !== a[1] || b[1] !== a[1]) continue;
+        if (+n[2] !== +a[2] + 1 && +b[2] === +a[2] + 2) { u.was = u.v; u.v = `${a[1]}${+a[2] + 1}`; rep.mended.push(`${u.ref} is ${u.v}`); }
     }
     const chapters = [];
     for (const u of units) {

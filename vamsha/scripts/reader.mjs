@@ -177,6 +177,8 @@ const gloss = (paras) => `<div class="bv-bh comm" data-show="bh">
 ${quoted(paras).map((p) => `<p lang="sa">${esc(nagari(p))}</p>`).join("\n")}
 </div>`;
 
+// the number of a passage: 5.16–17, or 6.31–7.1 where it runs on into the next section
+const span = (a, z) => (a === z ? a : `${a}–${z.startsWith(a.replace(/[^.]+$/, "")) ? z.split(".").pop() : z}`);
 // a number that has no room in the margin beside its verse ("40–41"), or a word, stands above it
 const wide = (n) => !/^(\d\d?(\.\d\d?)?|\d{3}|\d\d?[a-z]{1,2}|\d–\d\d?|–)$/.test(n);
 
@@ -185,7 +187,7 @@ const wide = (n) => !/^(\d\d?(\.\d\d?)?|\d{3}|\d\d?[a-z]{1,2}|\d–\d\d?|–)$/.
 function item(x, { prose, href, english }) {
     if (x.h) return `<h2 class="sec" id="${x.id}">${x.sa ? `<span class="sec-sa" lang="sa">${x.sa}</span> ` : ""}<span class="sec-en">${esc(x.h)}</span></h2>`;
     const verses = x.verses || [x], [a] = verses, z = verses[verses.length - 1], one = verses.length === 1;
-    const n = one ? a.n : `${a.n}–${z.n.split(".").pop()}`, to = href?.(a);
+    const n = span(a.n, z.n), to = href?.(a);
     return `<div class="bv${prose || a.prose ? " prose" : ""}"${one ? ` id="${a.id}"` : ""}>
 <p class="bv-n${wide(n) ? " wide" : ""}"><a href="${to || `#${a.id}`}"${to ? ` aria-label="Verse ${a.n}, with its commentaries"` : ""}>${esc(n)}</a></p>
 <div class="bv-sa">
