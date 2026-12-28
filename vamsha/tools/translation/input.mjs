@@ -21,6 +21,7 @@ if (range === "intro") {
     if (text === "sankara") Object.assign(comm, read("gita", "sankara-18.json").passages);
     out = Object.entries(comm).filter(([id]) => id.split(".")[0] === range)
         .map(([, r]) => ({ key: `${range}.${r.from}-${r.to}`, chapter: +range, verses: `${range}.${r.from}${r.to > r.from ? `–${r.to}` : ""}`, paras: split(r.text) }));
+    out = [...new Map(out.map((x) => [x.key, x])).values()]; // (a passage on several verses stands under each of them)
 }
 if (!out.length) throw new Error(`nothing for ${text} ${range}`);
 console.log(JSON.stringify(out, null, 1));

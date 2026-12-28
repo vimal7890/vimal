@@ -29,16 +29,19 @@ exports.glossed = async (page, V) => {
     const { workPages, esc, curly } = await import('../../scripts/reader.mjs'), { asBooks } = await import('../../scripts/book.mjs');
     const gita = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/gita', f), 'utf8'));
     const said = gita('sankara.json'), english = gita('besant.json'), paras = (t) => t.split(/\n\n+/), file = 'gita/glossed.html';
-    const items = gita('verses.json').chapters[1].verses.map(({ v, sa }) => {
-        const by = said[`2.${v}`], en = english[`2.${v}`];
-        return { id: `v${v}`, n: String(v), l: sa, en: en && esc(curly(en.text)), gloss: by && by.to === v ? paras(by.text) : undefined };
-    });
+    // verses that he comments on together are one passage here; the first, 2.1–10, is too tall to have it round it
+    const items = [];
+    for (const { v, sa } of gita('verses.json').chapters[1].verses) {
+        const by = said[`2.${v}`], en = english[`2.${v}`] ? esc(curly(english[`2.${v}`].text)) : '', last = items[items.length - 1];
+        if (by && by.from < v) Object.assign(last, { n: `${by.from}–${v}`, l: [...last.l, ...sa], en: `${last.en} ${en}` });
+        else items.push({ id: `v${v}`, n: String(v), l: sa, en, gloss: by && paras(by.text) });
+    }
     const work = {
         at: 'gita', key: 'test', source: 'gita', layers: ['sa', 'iast', 'bh', 'en'], chapter: ['chapter', 'Adhyāya'], credit: { sa: 'GRETIL', en: 'Annie Besant' },
         divisions: [{ chapters: [{ n: 2, ref: '2', file, title: 'With its commentary', intro: paras(gita('intros.json').sankara), items }] }],
     };
     const html = asBooks(workPages(work, { seoLines: () => [], headerLines: (f, current, bar) => ['<header class="top">', bar, '</header>'] }))[file];
-    await page.route(V + file, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
+    await page.route(`${V}${file}*`, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
     return V + file;
 };
 

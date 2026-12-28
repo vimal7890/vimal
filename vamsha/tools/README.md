@@ -72,7 +72,7 @@ node vamsha/tools/tests/run.cjs gita search  # only these
 They need Playwright and its Chromium (`npm install --no-save playwright`, then
 `npx playwright install chromium`); the site needs neither. `VERBOSE=1` lists the
 checks that passed; `BASE=https://vimal.my` tests the live site. The suites are
-`shelf` (the bookcase), `book` (how a chapter is set and read), `leaf` (how a page
-turns), `pages` (every kind of page at every width, with and without scripts), `readers`
-(all the books, one by one), `gita`, `search`, `people`, `trees` and `timer` (the Kali
-Yuga Tracker). They block every other host.
+`shelf` (the bookcase), `book` (how a chapter is set and read, with and without scripts),
+`leaf` (how a page turns), `pages` (every kind of page at every width), `readers` (all the
+books, one by one), `gita`, `search`, `people`, `trees` and `timer` (the Kali Yuga
+Tracker). They block every other host.

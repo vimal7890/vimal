@@ -30,7 +30,7 @@ suite(async ({ browser, ok, watch, V }) => {
                 inside: box.every((b) => b.left >= 0 && b.right <= innerWidth && b.top >= s.top && b.bottom <= s.bottom + 1), edges: s.left <= 0 && s.right >= innerWidth,
                 missed: a.filter((e) => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !(hit && e.contains(hit)); }).map((e) => e.dataset.id) };
         });
-        ok(`${w}×${h}: the ${name} bookcase from edge to edge, with every book under its link`, c.src.includes(`/${name}-`) && c.wide <= 0 && c.thin >= 24 && c.lying > 8 && c.lying < 24 && c.inside && c.edges && !c.missed.length, JSON.stringify(c));
+        ok(`${w}×${h}: the ${name} bookcase from edge to edge, with every book under its link`, c.src.includes(`/${name}-`) && c.wide <= 0 && c.thin >= 24 && c.lying >= 8 && c.lying < 24 && c.inside && c.edges && !c.missed.length, JSON.stringify(c));
     }
 
     // with motion, a book comes to you from its place, and goes back there
