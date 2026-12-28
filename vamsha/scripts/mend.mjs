@@ -8,15 +8,14 @@
  *   the typists' and editors' own notes, taken out. An import stops if one of them is no longer
  *   in its file (unused()).
  * - cited(): the works that a commentator quotes, named in full instead of by an abbreviation
- *   that Devanagari cannot carry: "[BAU 4.4.22]" and "(bṛ.u.4 / 4 / 22)" are both
- *   "Bṛhadāraṇyakopaniṣad 4.4.22".
+ *   that Devanagari cannot carry: "[BAU 4.4.22]" is "[Bṛhadāraṇyakopaniṣad 4.4.22]".
  * - avagraha(): that sign where it belongs.
  * - one dash (—) for "-", "--" and "---" between words, one ellipsis (…) for a row of dots.
  * - spaced(): a space after a comma and its like.
  * - a final m before a vowel is m, not ṃ, as in the verses.
  *
  * The single slips, one word at a time, are in data/slips-gita.json, and go in before the rules here.
- * (The rules for GRETIL's files of Śaṅkara on the Upaniṣads are in git at 5e5795eb1.) */
+ * (Rules for files that are no longer used are in git at 5e5795eb1.) */
 import fs from "node:fs";
 import { beforeVowel } from "./slips.mjs";
 
@@ -80,29 +79,28 @@ for (const [key, list] of Object.entries(lists)) SLIPS[`gita/${key}`] = [...list
  *  ("yor'thaḥ" is yo 'rthaḥ), and no space ("lomaśo ' haṃ"). */
 export const avagraha = (text) => text.replace(/([eo])([rṃ]) ?'(?=\p{L})/gu, "$1 '$2").replace(/([eo]) ' (?=\p{L})/gu, "$1 '");
 
-/* Each work under every abbreviation the files have for it, the longer ones first, and its name in Sanskrit and (where that is another) in English. */
+/* Each work under every abbreviation the files have for it, the longer ones first, and its name. */
 const WORKS = [
-    [/bṛhat\.?\s*vā\.?/, "Bṛhadāraṇyakavārttika", "Bṛhadāraṇyaka Vārttika"], [/bṛh\. vā\. sa\./, "Sambandhavārttika", "Sambandha Vārttika"], [/b[ṛa]u|bāu|bṛh?a?\. ?u\.?/, "Bṛhadāraṇyakopaniṣad", "Bṛhadāraṇyaka Upaniṣad"],
-    [/chā(?:nd)?u?|chu|cha?ā?\. ?u\./, "Chāndogyopaniṣad", "Chāndogya Upaniṣad"], [/śvetu|śvu|śve\. ?u\./, "Śvetāśvataropaniṣad", "Śvetāśvatara Upaniṣad"], [/kaṭha?u|kau|ka\. ?u\.?/, "Kaṭhopaniṣad", "Kaṭha Upaniṣad"], [/[mṃ]uṇḍu|mu\. ?u\.|mu/, "Muṇḍakopaniṣad", "Muṇḍaka Upaniṣad"],
-    [/taittu|tai\. ?u\./, "Taittirīyopaniṣad", "Taittirīya Upaniṣad"], [/īśau|īśopaniṣad|īśo|īś[āa]\.(?:u\.)?|īu|ī\. ?u\./, "Īśopaniṣad", "Īśa Upaniṣad"], [/kenau|ke\. ?u\./, "Kenopaniṣad", "Kena Upaniṣad"], [/praśnau|praśu|pra\. ?u\./, "Praśnopaniṣad", "Praśna Upaniṣad"], [/aitu|ai\. ?u\./, "Aitareyopaniṣad", "Aitareya Upaniṣad"],
-    [/[mṃ]nāu|mahānāru?|mahānārāyaṇau|mahānārāyaṇa upaniṣad|mahānā|mahā\. ?u\./, "Mahānārāyaṇopaniṣad", "Mahānārāyaṇa Upaniṣad"], [/gtu/, "Gopālatāpanyupaniṣad", "Gopālatāpanī Upaniṣad"], [/nāu/, "Nārāyaṇopaniṣad", "Nārāyaṇa Upaniṣad"], [/jāvāu|jā\. ?u\./, "Jābālopaniṣad", "Jābāla Upaniṣad"],
-    [/kṣu|kauṣī\. ?u?\.?|kau\. ?u\./, "Kauṣītakyupaniṣad", "Kauṣītaki Upaniṣad"], [/kaivalya\./, "Kaivalyopaniṣad", "Kaivalya Upaniṣad"], [/maitryu\./, "Maitryupaniṣad", "Maitrī Upaniṣad"], [/nṛsi\. ?pū\./, "Nṛsiṃhapūrvatāpanyupaniṣad", "Nṛsiṃhapūrvatāpanī Upaniṣad"],
-    [/māṇḍū\. ?kā\.|[mṃ]ā\. ?kā\./, "Māṇḍūkyakārikā", "Māṇḍūkya Kārikā"], [/mā\. ?u\./, "Māṇḍūkyopaniṣad", "Māṇḍūkya Upaniṣad"], [/vs\.?|bs/, "Brahmasūtra", "Brahma Sūtra"], [/gītā|bhg/, "Gītā"], [/bhp/, "Bhāgavatapurāṇa", "Bhāgavata Purāṇa"], [/vip/, "Viṣṇupurāṇa", "Viṣṇu Purāṇa"], [/skandap(?: kāśī-khaṇḍe)?/, "Skandapurāṇa", "Skanda Purāṇa"],
-    [/[mṃ]bh/, "Mahābhārata"], [/hv|hari\./, "Harivaṃśa"], [/manus?\.?/, "Manusmṛti"], [/parāśara-smṛti/, "Parāśarasmṛti", "Parāśara Smṛti"], [/yajñ\.|yājñavalkya/, "Yājñavalkyasmṛti", "Yājñavalkya Smṛti"], [/yoga?s|ys/, "Yogasūtra", "Yoga Sūtra"], [/pāṇ/, "Aṣṭādhyāyī"],
-    [/rv|ṛk|ṛ\. ?saṃ\./, "Ṛgveda"], [/yajuḥ\.saṃ\.|yaju[ḥ.]/, "Yajurveda"], [/taitt\.? ?br?\.?/, "Taittirīyabrāhmaṇa", "Taittirīya Brāhmaṇa"], [/taitt[āa]/, "Taittirīyāraṇyaka", "Taittirīya Āraṇyaka"], [/taitts/, "Taittirīyasaṃhitā", "Taittirīya Saṃhitā"], [/ai\. ?ā\.|aitā/, "Aitareyāraṇyaka", "Aitareya Āraṇyaka"], [/aitbr/, "Aitareyabrāhmaṇa", "Aitareya Brāhmaṇa"],
-    [/śatapathab|śata\. ?brāhma\.|śbr/, "Śatapathabrāhmaṇa", "Śatapatha Brāhmaṇa"], [/lbhāg/, "Laghubhāgavatāmṛta"], [/brs/, "Bhaktirasāmṛtasindhu"], [/sa\. ?k\./, "Sāṃkhyakārikā", "Sāṃkhya Kārikā"], [/nyāyad/, "Nyāyasūtra", "Nyāya Sūtra"], [/saṃ\. ?śārī/, "Saṃkṣepaśārīraka"], [/[mṃ]ī\. ?da/, "Mīmāṃsāsūtra", "Mīmāṃsā Sūtra"],
-    [/śaṅkara-bhāṣya/, "Śaṅkarabhāṣya", "Śaṅkara’s commentary"], [/nirukta/, "Nirukta"], [/gautama-dharma-sūtra/, "Gautamadharmasūtra", "Gautama Dharmasūtra"], [/baudh[aā]yana-dharma-sūtra/, "Baudhāyanadharmasūtra", "Baudhāyana Dharmasūtra"], [/ap\. ?śr\. ?s\./, "Āpastambaśrautasūtra", "Āpastamba Śrautasūtra"], [/puruṣa-bodhinī/, "Puruṣabodhinī"],
+    [/bṛhat\.?\s*vā\.?/, "Bṛhadāraṇyakavārttika"], [/bṛh\. vā\. sa\./, "Sambandhavārttika"], [/bau/, "Bṛhadāraṇyakopaniṣad"],
+    [/chā(?:nd)?u?/, "Chāndogyopaniṣad"], [/śvetu/, "Śvetāśvataropaniṣad"], [/kaṭha?u/, "Kaṭhopaniṣad"], [/[mṃ]uṇḍu/, "Muṇḍakopaniṣad"],
+    [/taittu/, "Taittirīyopaniṣad"], [/īśau|īśopaniṣad|īśo/, "Īśopaniṣad"], [/kenau/, "Kenopaniṣad"], [/praśnau/, "Praśnopaniṣad"],
+    [/[mṃ]nāu|mahānāru?|mahānārāyaṇau|mahānārāyaṇa upaniṣad|mahānā/, "Mahānārāyaṇopaniṣad"], [/gtu/, "Gopālatāpanyupaniṣad"], [/nāu/, "Nārāyaṇopaniṣad"], [/jāvāu/, "Jābālopaniṣad"],
+    [/[mṃ]ā\. ?kā\./, "Māṇḍūkyakārikā"], [/vs\.?|bs/, "Brahmasūtra"], [/gītā/, "Gītā"], [/bhp/, "Bhāgavatapurāṇa"], [/vip/, "Viṣṇupurāṇa"], [/skandap(?: kāśī-khaṇḍe)?/, "Skandapurāṇa"],
+    [/[mṃ]bh/, "Mahābhārata"], [/hv/, "Harivaṃśa"], [/manus?\.?/, "Manusmṛti"], [/parāśara-smṛti/, "Parāśarasmṛti"], [/yajñ\.|yājñavalkya/, "Yājñavalkyasmṛti"], [/yoga?s|ys/, "Yogasūtra"], [/pāṇ/, "Aṣṭādhyāyī"],
+    [/rv|ṛk/, "Ṛgveda"], [/yajuḥ/, "Yajurveda"], [/taitt\.? ?br?\.?/, "Taittirīyabrāhmaṇa"], [/taitt[āa]/, "Taittirīyāraṇyaka"], [/taitts/, "Taittirīyasaṃhitā"], [/ai\. ?ā\./, "Aitareyāraṇyaka"],
+    [/śatapathab/, "Śatapathabrāhmaṇa"], [/lbhāg/, "Laghubhāgavatāmṛta"], [/brs/, "Bhaktirasāmṛtasindhu"], [/sa\. ?k\./, "Sāṃkhyakārikā"], [/nyāyad/, "Nyāyasūtra"], [/saṃ\. ?śārī/, "Saṃkṣepaśārīraka"], [/[mṃ]ī\. ?da/, "Mīmāṃsāsūtra"],
+    [/śaṅkara-bhāṣya/, "Śaṅkarabhāṣya"], [/nirukta/, "Nirukta"], [/gautama-dharma-sūtra/, "Gautamadharmasūtra"], [/baudh[aā]yana-dharma-sūtra/, "Baudhāyanadharmasūtra"], [/ap\. ?śr\. ?s\./, "Āpastambaśrautasūtra"], [/puruṣa-bodhinī/, "Puruṣabodhinī"],
 ];
-const NAMED = new Map(), named = (w, en) => {
+const NAMED = new Map(), named = (w) => {
     if (!NAMED.has(w)) { const l = w.toLowerCase(); NAMED.set(w, WORKS.find(([re]) => new RegExp(`^(?:${re.source})$`).test(l))); }
-    const e = NAMED.get(w); return e && (en && e[2] || e[1]);
+    return NAMED.get(w)?.[1];
 };
-/** Every reference in brackets with its work named in full (`en`: in English) and its numbers as "4.4.22". */
-export const cited = (text, en = false) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a, inside, b) => {
+/** Every reference in brackets with its work named in full and its numbers as "4.4.22". */
+const cited = (text) => text.replace(/([[(])([^[\]()]{1,160})([\])])/g, (all, a, inside, b) => {
     const s = inside.replace(/(\d)\s*[/,]\s*(?=\d)/g, (m, d, i, t) => (/,\s/.test(m) ? m : `${d}.`)).replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1–").replace(/\s+/g, " ").trim();
     let known = false;
     const parts = s.split(/\s*[;,]\s*/).map((p) => {
-        const m = /^(\D*?)\s*(\d[\d.–]*[ab]?)?\.?$/u.exec(p), w = m && m[1] && (named(m[1].trim(), en) || named(`${m[1].trim()}.`, en));
+        const m = /^(\D*?)\s*(\d[\d.–]*[ab]?)?\.?$/u.exec(p), w = m && m[1] && (named(m[1].trim()) || named(`${m[1].trim()}.`));
         if (w) known = true;
         return w ? w + (m[2] ? ` ${m[2]}` : "") : p;
     });
