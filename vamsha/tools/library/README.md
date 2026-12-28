@@ -9,8 +9,8 @@ in the pictures: the links on the home page are laid over them from there.
 Make them again when a book is added to `BOOKS` in `scripts/book.mjs`, or its title, size or cloth
 changes. The build stops for a book that is not in the pictures. It needs Blender's Python
 (`pip install bpy pillow numpy`), Playwright for the lettering, 8 GB of memory for each run (more, if
-`gap:all` is made in one go: do it in parts), and patience: on four cores without a graphics card the
-times are those at the right.
+`gap:all` is made in one go: do it in parts), and patience: the times at the right are those of four
+cores without a graphics card, for 45 books.
 
 ```bash
 export LIBRARY_WORK=/some/empty/folder NODE_PATH=$(npm root -g)
