@@ -1,5 +1,5 @@
 {
-  "_about": "What each reader has of the full set of layers (ADDING-A-TEXT.md). Every folder of a text in data/ is listed, and every work in data/texts/catalogue.json: a new one with an entry of its own under its key, the ones that were here before the rule under older_works, with the text and its transliteration and the rest still to make. For each layer one of: {show, page} it is there, on that page under data-show=show (or mark: some other words of the page that show it is there); the same with part, saying what is covered and what is not; {none} it cannot be had, and why, after a search; {todo} still to make, only in a text marked older, one that was here before the rule. scripts/layers.mjs checks this against the pages, and the build stops when it is not so.",
+  "_about": "What each reader has of the full set of layers (ADDING-A-TEXT.md). Every folder of a text in data/ is listed, and every work in data/texts/catalogue.json: a new one with an entry of its own under its key, the ones that were here before the rule under older_works, with the text and its transliteration and the rest still to make; anvaya_to_write names those of them that have no anvaya yet, and the build says when one can leave that list. For each layer one of: {show, page} it is there, on that page under data-show=show (or mark: some other words of the page that show it is there); the same with part, saying what is covered and what is not; {none} it cannot be had, and why, after a search; {todo} still to make, only in a text marked older, one that was here before the rule. scripts/layers.mjs checks this against the pages, and the build stops when it is not so.",
   "gita": {
     "name": "Bhagavad Gītā", "lang": "Sanskrit", "older": true,
     "original": { "show": "sa", "page": "gita/2/47.html" },
@@ -43,5 +43,13 @@
     "vaisheshika-sutra", "brahma-sutra", "gaudapada-karika", "vivekachudamani", "ashtavakra-gita",
     "gheranda-samhita", "kaushitaki-brahmana", "kaivalya-upanishad", "brahmabindu-upanishad",
     "nadabindu-upanishad", "raghuvamsha", "meghaduta", "ritusamhara", "arthashastra", "surya-siddhanta"
+  ],
+  "anvaya_to_write": [
+    "vishnu-purana", "markandeya-purana", "devi-gita", "narada-pancharatra", "manusmriti",
+    "yajnavalkya-smriti", "parashara-smriti", "narada-smriti", "vishnu-smriti", "gautama-dharmasutra",
+    "baudhayana-dharmasutra", "samkhya-karika", "samkhya-sutra", "nyaya-sutra", "vaisheshika-sutra",
+    "brahma-sutra", "gaudapada-karika", "vivekachudamani", "ashtavakra-gita", "gheranda-samhita",
+    "kaushitaki-brahmana", "kaivalya-upanishad", "brahmabindu-upanishad", "raghuvamsha", "meghaduta",
+    "ritusamhara", "arthashastra", "surya-siddhanta"
   ]
 }

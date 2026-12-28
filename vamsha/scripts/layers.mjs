@@ -25,18 +25,27 @@ const OLDER = ["gita", "harivamsha", "rigveda"];
 const OLDER_WORKS = 30; // in older_works: a work leaves that list for an entry of its own, none joins it
 
 const load = () => {
-    const { _about, older_works, ...texts } = JSON.parse(fs.readFileSync(path.join(root, "data", "layers.json"), "utf8"));
-    return { texts, older: older_works };
+    const { _about, older_works, anvaya_to_write, ...texts } = JSON.parse(fs.readFileSync(path.join(root, "data", "layers.json"), "utf8"));
+    return { texts, older: older_works, unwritten: anvaya_to_write || [] };
 };
+/** The parts of a text that have no anvaya yet. */
+const without = (key) => TEXTS[key]().filter((p) => !fs.existsSync(anvayaFile(key, p.part))).map((p) => p.part);
 const catalogue = () => JSON.parse(fs.readFileSync(path.join(root, "data", "texts", "catalogue.json"), "utf8")).works;
 
 /** Everything wrong with the register, given the readers' pages as {file: html}. */
-export function checkLayers(pages, { texts, older } = load(), folders = null, works = catalogue().map((w) => w.key)) {
+export function checkLayers(pages, { texts, older, unwritten } = load(), folders = null, works = catalogue().map((w) => w.key)) {
     const wrong = [];
     // data/texts/ holds the works of the shared reader, each counted for itself
     folders ||= fs.readdirSync(path.join(root, "data"), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "texts").map((d) => d.name);
     if (older.length > OLDER_WORKS) wrong.push(`data/layers.json: older_works has ${older.length} works; no work may be added to it (see ADDING-A-TEXT.md)`);
     for (const k of older) if (!works.includes(k)) wrong.push(`data/layers.json: older_works: ${k} is not in data/texts/catalogue.json`);
+    for (const k of unwritten) if (!older.includes(k)) wrong.push(`data/layers.json: anvaya_to_write: ${k} is not in older_works`);
+    // of the older works, all have an anvaya but those said to be without
+    for (const k of older) if (works.includes(k)) {
+        const left = without(k);
+        if (left.length && !unwritten.includes(k)) wrong.push(`${k}: no anvaya for ${left.length > 5 ? `${left.length} chapters` : left.join(", ")}`);
+        if (!left.length && unwritten.includes(k)) wrong.push(`data/layers.json: anvaya_to_write: ${k} has its anvaya now: take it out of the list`);
+    }
     for (const k of works) if (!texts[k] && !older.includes(k)) wrong.push(`${k}, in data/texts/catalogue.json, is not in data/layers.json (see ADDING-A-TEXT.md)`);
     for (const f of folders) if (!texts[f]) wrong.push(`data/${f}/ is not in data/layers.json (see ADDING-A-TEXT.md)`);
     for (const [key, t] of Object.entries(texts)) {
@@ -63,7 +72,7 @@ export function checkLayers(pages, { texts, older } = load(), folders = null, wo
             // an anvaya said to be whole has a file for every part
             if (layer === "anvaya" && !l.part) {
                 if (!TEXTS[key]) say("“anvaya”: the text is not in scripts/anvaya-texts.mjs");
-                else for (const p of TEXTS[key]()) if (!fs.existsSync(anvayaFile(key, p.part))) say(`“anvaya”: no file for part ${p.part}`);
+                else for (const p of without(key)) say(`“anvaya”: no file for part ${p}`);
             }
         }
     }
@@ -71,7 +80,7 @@ export function checkLayers(pages, { texts, older } = load(), folders = null, wo
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    const { texts, older } = load();
+    const { texts, older, unwritten } = load();
     for (const t of Object.values(texts)) {
         console.log(`\n${t.name} (${t.lang})`);
         for (const [layer, what] of Object.entries(LAYERS)) {
@@ -81,5 +90,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     const has = (f) => older.filter((k) => fs.existsSync(path.join(root, "data", "texts", f(k)))).length;
     console.log(`\nThe ${older.length} works of the shared reader that were here before the rule`);
-    console.log(`  the text and its transliteration in all; English in ${has((k) => `en/${k}.json`)}; an anvaya in ${has((k) => `anvaya/${k}`)}; the other layers still to do`);
+    console.log(`  the text and its transliteration in all; English in ${has((k) => `en/${k}.json`)}; an anvaya in ${older.length - unwritten.length}${unwritten.length ? ` (not in ${unwritten.join(", ")})` : ""}; the other layers still to do`);
 }

@@ -63,7 +63,7 @@ suite(async ({ browser, ok, watch, V }) => {
         const out = [];
         for (const f of files) {
             const doc = new DOMParser().parseFromString(await (await fetch(`${V}${f}.html`)).text(), 'text/html'), verses = [...doc.querySelectorAll('.bv')];
-            out.push({ f, verses: verses.length, anvaya: verses.filter((v) => v.querySelector('.anvaya')).length, words: doc.querySelectorAll('.anvaya').length, ids: verses.map((v) => v.id) });
+            out.push({ f, verses: verses.length, anvaya: verses.filter((v) => v.querySelector('.anvaya')).length, words: doc.querySelectorAll('.anvaya').length, slokas: doc.querySelectorAll('.sloka').length, ids: verses.map((v) => v.id) });
         }
         return out;
     }, [V, files]);
@@ -76,6 +76,13 @@ suite(async ({ browser, ok, watch, V }) => {
         return has[i].words !== ids.length - out.length;
     });
     ok('…and so has the Kāma Sūtra, but for the sūtras left out by choice', !wrong.length && has.reduce((n, x) => n + x.words, 0) === 1424, wrong.map((c) => c.id).join());
+    // the build sees to every chapter of the others (scripts/layers.mjs): here their first and their last
+    const register = data('layers.json'), made = data('texts/catalogue.json').works.map((w) => w.key).filter((k) => k !== 'kama-sutra' && !(register.anvaya_to_write || []).includes(k));
+    const ends = made.flatMap((k) => { const c = data(`texts/${k}.json`).chapters; return c.length === 1 ? [`texts/${k}/index`] : [c[0], c[c.length - 1]].map((x) => `texts/${k}/${x.id}`); });
+    if (register.harivamsha.anvaya.show) ends.push('harivamsha/1', 'harivamsha/118');
+    if (register.rigveda.anvaya.show) ends.push('rigveda/1/1', 'rigveda/10/191');
+    const bare = (await count(ends)).filter((x) => !x.slokas || x.words !== x.slokas);
+    ok(`…and every verse in the first and the last chapter of the ${made.length} other works that have one`, !bare.length, bare.map((x) => `${x.f}: ${x.words} of ${x.slokas}`).join(', '));
     ok('a number that is given twice has a place of its own', ['v40', 'v40-2'].every((id) => has[kama.findIndex((c) => c.id === '1-2')].ids.includes(id)));
 
     // verses that are what they should be, with their English

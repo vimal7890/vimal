@@ -4,7 +4,7 @@
  * number leads to, is the verse with its six commentaries, and gita/introductions.html what
  * Śaṅkara and Rāmānuja say before the first of them. */
 import fs from "node:fs";
-import { loadAnvaya } from "./anvaya.mjs";
+import { MADE, loadAnvaya } from "./anvaya.mjs";
 import { gitaLines } from "./anvaya-texts.mjs";
 import { speaks } from "./divide.mjs";
 import { gitaNotes, mended, noteHtml } from "./notes.mjs";
@@ -70,7 +70,7 @@ export function gita() {
         at: "gita", key: KEY, source: "gita",
         layers: ["sa", "iast", "anvaya", BESANT, ARUNA],
         chapter: ["chapter", "Adhyāya"],
-        credit: { sa: "Annie Besant’s text; anvaya by Claude, an AI model", en: "Annie Besant, 1922; A. K. Aruna, 2019" },
+        credit: { sa: `Annie Besant’s text${MADE}`, en: "Annie Besant, 1922; A. K. Aruna, 2019" },
         from: {
             sanskrit: `the verses as Annie Besant prints them, <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)">from Wikisource</a>, with a misprint corrected in fourteen; their transliteration parts the words as GRETIL’s files do. The commentaries are GRETIL’s: <a href="${GRETIL}sa_rAmAnuja-bhagavadgItAbhASya.xml">Rāmānuja’s</a> was typed by Sadanori Ishitobi, and <a href="${GRETIL}sa_bhagavadgItA-comm.xml">Śaṅkara’s</a> and <a href="${GRETIL}sa_bhagavadgItA-4comm.xml">the other four</a> by the Gaudiya Grantha Mandira; some ${num(Math.floor(slips / 100) * 100)} slips of typing in them are put right. Śaṅkara’s on chapter 18, which GRETIL lacks, was transcribed for this site by <a href="#claude">Claude</a> from <a href="https://archive.org/details/BhagavadGitaBhashyaAdiSankara2">the Srirangam edition of 1910</a>.`,
             translation: `Annie Besant, <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)"><i>The Bhagavad-Gita</i></a> (fourth edition, 1922); and A. K. Aruna, <a href="https://upasanayoga.org/BhG-T.htm"><i>Bhagavad Gītā</i></a> (2019), under <a href="${LICENCE}">CC BY-NC-SA 4.0</a>, whose explanations in brackets are his. To match the rest, his numbers in chapter 13 are raised by one, the hyphens within his Sanskrit words are taken out, some twenty misprints are put right, and where he takes several verses in one sentence, his words stand beside the verse they translate. The commentaries: made for this site by <a href="#claude">Claude</a>.`,

@@ -6,7 +6,7 @@
  * data/texts/anvaya/<key>/<chapter>.txt its anvaya. scripts/reader.mjs makes their pages, texts/<key>/index.html and
  * texts/<key>/<chapter>.html; allTexts() makes texts/index.html, the list of everything. */
 import fs from "node:fs";
-import { loadAnvaya } from "./anvaya.mjs";
+import { MADE, loadAnvaya } from "./anvaya.mjs";
 import { workVerses } from "./anvaya-texts.mjs";
 import { BOOKS, GROUPS } from "./book.mjs";
 import { creditOf, withOurs } from "./ours.mjs";
@@ -18,7 +18,7 @@ const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/texts/${f}`, imp
 const translator = (e) => `${e.short || e.by}, ${/(\d{4}(?:–\d{2,4})?)(?!.*\d{4})/.exec(e.from)[1]}`;
 
 /** Whose the Sanskrit is, and the anvaya where there is one. */
-const sanskrit = (w, words) => `${w.edition ? `${w.edition.replace(/ \([^)]*\)/g, "")}, from GRETIL` : "GRETIL’s text"}${words ? "; anvaya by Claude, an AI model" : ""}`;
+const sanskrit = (w, words) => `${w.edition ? `${w.edition.replace(/ \([^)]*\)/g, "")}, from GRETIL` : "GRETIL’s text"}${words ? MADE : ""}`;
 
 function chapters(w) {
     const en = read(`en/${w.key}.json`).chapters, all = read(`${w.key}.json`).chapters, single = all.length === 1;

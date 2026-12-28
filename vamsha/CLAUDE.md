@@ -143,9 +143,11 @@ mended is written down where the import finds it.
     writes `en.json`.
   - `data/ours.json` has Claude's lines for verses that a translation lacks. The pages and
     Attributions say which they are.
-- **Anvaya**: `data/gita/anvaya/<chapter>.txt`, and for a work in the catalogue (the Kāma Sūtra)
-  `data/texts/anvaya/<key>/<chapter id>.txt`. The build stops if a word is not in its verse or part of a
-  verse has no word, so after mending a text bring its anvaya into line. `divide()` in `divide.mjs` sets
+- **Anvaya**: `data/texts/anvaya/<key>/<chapter id>.txt` for a work in the catalogue, `data/gita/anvaya/<chapter>.txt`,
+  `data/harivamsha/anvaya/<chapter>.txt` and `data/rigveda/anvaya/<maṇḍala>/<sūkta>.txt`. A chapter shows its
+  anvaya as soon as its file is there; `anvaya_to_write` in `data/layers.json` names the works that have none yet,
+  and is to be emptied. The build stops if a word is not in its verse or part of a verse has no word, so after
+  mending a text bring its anvaya into line. To read or mend one: `tools/translation/anvaya.mjs`. `divide()` in `divide.mjs` sets
   the words of a transliteration apart by it, for a text whose source runs them together; no import uses
   it now.
 - **Notes**: `data/gita/notes.json`. The build stops if the words a note is about are no longer in the

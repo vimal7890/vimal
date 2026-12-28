@@ -18,6 +18,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/** Added to the line that says whose the Sanskrit of a page is, where the page has an anvaya. */
+export const MADE = "; anvaya by Claude, an AI model";
 
 /** {v1: [[word, meaning], …], …} from the text of a file; throws on a line it cannot read. */
 export function parseAnvaya(text, name = "anvaya") {

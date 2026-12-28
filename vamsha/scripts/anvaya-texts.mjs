@@ -12,6 +12,9 @@ const read = (...f) => JSON.parse(fs.readFileSync(path.join(data, ...f), "utf8")
 
 export const gitaLines = (vs) => [...(vs.speaker ? [vs.speaker] : []), ...vs.sa].map(toIAST);
 
+/** The lines of a verse of the Harivaṃśa: its speaker's first, where it has one; not where a star passage stands. */
+export const hariLines = (v) => v.parts.filter((x) => x.type === "speaker" || x.type === "line").map((x) => x.text);
+
 export const TEXTS = {
     gita: () => {
         const besant = read("gita", "besant.json");
@@ -22,6 +25,19 @@ export const TEXTS = {
                 return { id: `v${v.v}`, l: gitaLines(v), en: [b.speaker, b.text].filter(Boolean).join(" ") };
             }),
         }));
+    },
+    harivamsha: () => {
+        const en = read("harivamsha", "en.json").chapters;
+        return Array.from({ length: 118 }, (_, i) => String(i + 1)).map((part) => {
+            const said = byVerse(en[part]); // (by the verses' numbers, not their ids)
+            return { part, verses: read("harivamsha", `text-${part}.json`).items.filter((x) => x.type === "verse").map((v) => ({ id: v.id, l: hariLines(v), en: said[v.v] })) };
+        });
+    },
+    rigveda: () => {
+        const { mandalas: en } = read("rigveda", "en.json");
+        return Array.from({ length: 10 }, (_, i) => i + 1).flatMap((m) => read("rigveda", `text-${m}.json`).suktas.map(({ n, verses }) => ({
+            part: `${m}/${n}`, verses: verses.map((v, i) => ({ id: v.id, l: v.l, en: en[m][n][i].replace(/\n/g, " ") })),
+        })));
     },
 };
 

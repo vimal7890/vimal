@@ -15,9 +15,10 @@ The English made for the site by Claude (the six commentaries on the Gītā) fol
 - `STYLE-notes.md`: how the "Notes on the text" are written; `notes-check.mjs` checks a
   draft of them, and with `--show` prints any passage's Sanskrit beside its English.
 
-- `STYLE-anvaya.md` and `PROMPT-anvaya.txt`: how the anvaya (word by word) is written;
-  `anvaya.mjs` prints a part's verses (`show`), checks its file (`check`) and says what
-  is made (`status`).
+- `STYLE-anvaya.md` and `PROMPT-anvaya.txt`: how the anvaya (word by word) is written, and how the work is
+  shared out; `anvaya.mjs` prints a part's verses (`show`), with their anvaya (`read`), checks its file (`check`),
+  puts lines right (`mend`) and says what is made (`status`); with `pada.mjs` it holds the Ṛgveda's against
+  the padapāṭha (`pada`).
 
 - `not-direct.tsv`: the verses whose English was found not to be direct on 27 December 2026, in every book, with
   what is wrong in each (`english-plan.md` has the figures). `shifted` marks words that stand a verse early or late.
