@@ -70,7 +70,7 @@ jobs:
             "./vamsha/people/*.html"
           fail: true
 
-  # Vaṃśa's readers, trees, search and timer, tried in a real browser. Non-blocking
+  # Vaṃśa's readers, trees and search, tried in a real browser. Non-blocking
   # for now: a red run here is worth reading, but does not hold back a publish.
   browser-tests:
     name: Browser tests (non-blocking)

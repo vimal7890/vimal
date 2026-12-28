@@ -53,10 +53,6 @@ const PAGES = {
         title: "Family Trees",
         description: "Family trees from the Mahābhārata and the Rāmāyaṇa: the Kurus and the Pāṇḍavas, Kṛṣṇa’s Yādavas, Rāma’s Ikṣvākus, Sītā’s kings of Videha, and Vyāsa’s line, each with its sources.",
     },
-    "kali-yuga.html": {
-        title: "Kali Yuga",
-        description: "The time left in the Kali Yuga, the present age of the world, which by tradition began when Kṛṣṇa left the earth in 3102 BCE.",
-    },
     "search.html": {
         title: "Search",
         description: "Search the Indic Library: every book and chapter, every verse of the Bhagavad Gītā, and the people of the family trees.",
@@ -72,7 +68,7 @@ const PAGES = {
         noindex: true,
     },
 };
-const NAV = [["texts/index.html", "All Texts"], ["family-trees.html", "Family Trees"], ["kali-yuga.html", "Kali Yuga"]];
+const NAV = [["texts/index.html", "All Texts"], ["family-trees.html", "Family Trees"]];
 /* A page that was, and where it went: { "old.html": ["texts/index.html", "All Texts"] }. */
 const MOVED = {};
 

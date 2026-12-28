@@ -56,14 +56,11 @@ for him.
   21 December 2026, then Hindu Library until the next day): the scriptures and
   classics of Hinduism as 34 books on one bookcase, each opened and read page by
   page, the Sanskrit on the left and the English on the right, with the family
-  trees and the Kali Yuga Tracker (`vamsha/kali-yuga.html`). A site of its own,
-  served at /vamsha/: it has its own build (`node vamsha/scripts/build.mjs`,
-  which reads `vamsha/data/`), styles, header and sitemap, and the root build
-  does not touch it (it only stamps pages in the root). Parts of it are under
-  CC BY-NC-SA 4.0, so the site stays non-commercial. Its My Work card opens it
+  trees. A site of its own, served at /vamsha/: it has its own build
+  (`node vamsha/scripts/build.mjs`, which reads `vamsha/data/`), styles, header
+  and sitemap, and the root build does not touch it (it only stamps pages in the
+  root). Parts of it are under CC BY-NC-SA 4.0, so the site stays non-commercial. Its My Work card opens it
   in a new tab. Everything else about it is in `vamsha/CLAUDE.md`
-- `kali-yuga-timer.html` — only redirects old links to `vamsha/kali-yuga.html`
-  (keeping `?lang=` and any fragment); `standalone` and `noindex` in `PAGES`
 - `resume.html` — education, experience, selected projects, extra-curricular, and
   skills, languages and interests.
 - `blog.html` — the Blog index: one `.post-list` row per post, newest first

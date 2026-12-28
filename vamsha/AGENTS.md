@@ -6,8 +6,8 @@ file from CLAUDE.md: change that one.
 ## What this is
 
 Indic Library: the scriptures and classics of Hinduism as 34 books on one bookcase, each in
-Sanskrit with an English translation beside it, with the family trees of the two epics and a
-Kali Yuga clock. By Vimal Vivegananda. It is a site of its own inside the vimal.my repository
+Sanskrit with an English translation beside it, with the family trees of the two epics.
+By Vimal Vivegananda. It is a site of its own inside the vimal.my repository
 (vimal7890/vimal), in the `vamsha/` folder, and GitHub Pages serves it at
 https://vimal.my/vamsha/ with the rest of vimal.my. It has its own build, styles, header and
 sitemap; vimal.my's root build does not touch it. Plain HTML, CSS and JavaScript, no framework
@@ -72,7 +72,8 @@ These stand until he says otherwise. The site is judged by them.
   CC BY-NC-SA.
 
 He had the Corpus page (a catalogue of the scriptures) and the Directory (an A to Z of the
-people) removed on 21 December 2026. Do not bring them back.
+people) removed on 21 December 2026, and the Kali Yuga timer, with its old address in the root, on
+28 December. Do not bring them back.
 
 ## How the pages are made
 
@@ -93,8 +94,7 @@ what it does and what its data looks like, so what follows is only where to look
 | `layers.mjs` | checks `data/layers.json` against the pages |
 
 Pages written by hand are in `PAGES` in `build.mjs`: the home page, `family-trees.html`,
-`kali-yuga.html` (its own styles and script inline; each of its three languages uses its own
-numerals), `search.html`, `attributions.html` and `404.html`, where vimal.my's own 404 page sends
+`search.html`, `attributions.html` and `404.html`, where vimal.my's own 404 page sends
 whoever asks for something under /vamsha/ that is not here. The build writes between their marker
 comments only. A page that has moved gets a line in `MOVED`.
 
@@ -199,9 +199,10 @@ In what is made for the site:
 
 `tools/tests/<name>.test.cjs`, one suite for each part of the site, run three at a time by
 `run.cjs`: `shelf`, `book`, `leaf`, `pages` (every kind of page at every width), `readers` (all the
-books), `gita`, `search`, `people`, `trees`, `timer`. They run against the working tree, or against
-the live site with `BASE=https://vimal.my`. Run the suites a change touches before publishing it, and
-when the site should behave differently, change the test in the same commit.
+books), `gita`, `search`, `people`, `trees`, `timer` (that the Kali Yuga timer is gone). They run
+against the working tree, or against the live site with `BASE=https://vimal.my`. Run the suites a
+change touches before publishing it, and when the site should behave differently, change the test in
+the same commit.
 
 ## Publishing
 

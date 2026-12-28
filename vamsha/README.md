@@ -20,7 +20,7 @@ read as a book, two pages at a time or one on a phone.
 - **Law and statecraft**: Manu, Yājñavalkya and five other law-books, and the Arthaśāstra.
 
 With them are seven family trees of the Mahābhārata and the Rāmāyaṇa, in which every line cites the
-chapter it comes from, and a clock of the Kali Yuga in English, Sanskrit and Tamil.
+chapter it comes from.
 
 [Attributions](attributions.html) says whose every text, translation and picture is and on what terms;
 `SOURCES.md` says what was done to each, and what was looked for and not used. The commentaries,

@@ -96,14 +96,6 @@ const PAGES = {
         ogType: "website",
         standalone: true,
     },
-    // The timer moved into Vaṃśa (vamsha/, a site of its own with its own
-    // build); this page only redirects old links there.
-    "kali-yuga-timer.html": {
-        description: "The Kali Yuga timer has moved to the Indic Library, at vimal.my/vamsha/kali-yuga.",
-        ogType: "website",
-        standalone: true,
-        noindex: true,
-    },
     "song-archive.html": {
         description: "An archive of Vimal's Song of the Month picks, with the story behind each one.",
         ogType: "website",

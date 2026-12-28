@@ -1,6 +1,6 @@
-"""Makes the site's four font files (vamsha/fonts/) out of Tiro. See README.md.
+"""Makes the site's three font files (vamsha/fonts/) out of Tiro. See README.md.
 
-    python make.py REGULAR.ttf ITALIC.ttf TAMIL.ttf
+    python make.py REGULAR.ttf ITALIC.ttf
 
 Three things are done to the faces as Tiro Typeworks made them: the Ṛgveda's accents over and
 under the roman letters are given their places (and U+030D, the upright stroke of the svarita,
@@ -134,15 +134,15 @@ def steps(font, used):
     return used
 
 
-def main(regular, italic, tamil):
-    chars, deva, ta = set(), set(), set()
+def main(regular, italic):
+    chars, deva = set(), set()
     for p in pages():
-        chars.update(p); deva.update(re.findall(r"[\u0900-\u097F\u1CD0-\u1CFF\uA8E0-\uA8FF\u200C\u200D]+", p)); ta.update(re.findall(r"[\u0B80-\u0BFF\u200C\u200D]+", p))
-    print(f"{len(deva)} words in Devanagari, {len(ta)} in Tamil")
+        chars.update(p); deva.update(re.findall(r"[\u0900-\u097F\u1CD0-\u1CFF\uA8E0-\uA8FF\u200C\u200D]+", p))
+    print(f"{len(deva)} words in Devanagari")
     latin = {ord(c) for c in chars if ord(c) < 0x900 or 0x1E00 <= ord(c) < 0x2600} | LATIN
     r, i = TTFont(regular), TTFont(italic); accents(r, 0); accents(i, .2)
     r, i = saved(r), saved(i)
-    has = set(TTFont(io.BytesIO(r)).getBestCmap()); print("not in the face:", " ".join(f"{chr(c)} (U+{c:04X})" for c in sorted(({ord(c) for c in chars if ord(c) > 32} - has)) if not 0xB80 <= c <= 0xBFF))
+    has = set(TTFont(io.BytesIO(r)).getBestCmap()); print("not in the face:", " ".join(f"{chr(c)} (U+{c:04X})" for c in sorted(({ord(c) for c in chars if ord(c) > 32} - has))))
     pack(r, "tiro.woff2", latin); pack(i, "tiro-italic.woff2", latin)
     # every Devanagari letter by itself, and every joining of letters the texts have
     letters = {c for c in has if 0x900 <= c <= 0x97F or 0x1CD0 <= c <= 0x1CFF or c in (0x200C, 0x200D, 0x25CC)}
@@ -152,7 +152,6 @@ def main(regular, italic, tamil):
     cut = TTFont(path); cut.flavor = None; cut = shaped(saved(cut), deva)
     wrong = sorted(w for w in deva if cut[w] != [now.get(g) for g in words[w]])
     if wrong: sys.exit(f"{len(wrong)} words are not set as in the whole face: {' '.join(wrong[:20])}")
-    if tamil: pack(open(tamil, "rb").read(), "tiro-tamil.woff2", {ord(c) for w in ta for c in w})
 
 
-main(*(sys.argv[1:] + [None])[:3])
+main(*sys.argv[1:3])
