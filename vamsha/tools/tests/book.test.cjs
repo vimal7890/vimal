@@ -18,6 +18,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('the heads of the pages say where you are', await p.evaluate(() => { const [l, r] = [...document.querySelectorAll('.rh')].map((x) => x.textContent); return /^कामसूत्रम् १\.४\.[०-९]+(–[०-९]+)?$/.test(l) && /^Kāma Sūtra 1\.4\.\d+(–\d+)?$/.test(r); }));
     await p.click('.turn.prev');
     ok('the edge turns it back', (await leaf(p))[0] === 2);
+    await sleep(300); // (at first a wheel is what is left of the push that opened the chapter)
     await p.mouse.move(400, 400); await p.mouse.wheel(0, 120);
     ok('a wheel turns one', await p.waitForFunction(() => /^3 /.test(document.querySelector('.fo').textContent), null, { timeout: 2000 }).then(() => true, () => false));
     await p.selectOption('.jump select', '#v20');
@@ -159,6 +160,39 @@ suite(async ({ browser, ok, watch, V }) => {
         ok('…without script errors', !more.length, more.join(' / '));
         await s.close();
     }));
+
+    // the letters may come after the book is set, as on a first visit, and move the lines: it is set again,
+    // and the browser, which goes to the verse in the address itself as the page loads, does not lead it astray
+    const late = async (address, then) => {
+        const c = await browser.newContext({ viewport: { width: 390, height: 700 } }), more = await watch(c), s = await c.newPage();
+        await c.route('**/*.woff2', async (r) => { await sleep(120); await r.continue().catch(() => {}); });
+        await s.open(V + address);
+        const settled = async () => { await s.evaluate(async () => { await document.fonts.ready; for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); }); await sleep(80); };
+        await settled();
+        const got = await then(s, settled);
+        await c.close();
+        return { ...got, errors: more };
+    };
+    for (const [file, id] of [['texts/raghuvamsha/16.html', 'v80'], ['texts/yajnavalkya-smriti/1.html', 'v185'], ['texts/samkhya-karika/index.html', 'v66']]) {
+        const l = await late(`${file}#${id}`, (s) => s.evaluate((id) => {
+            const v = document.getElementById(id), w = v.closest('.win').getBoundingClientRect();
+            return { marked: v.classList.contains('here'), open: !v.closest('.flow').hidden && [...v.getClientRects()].some((b) => b.left >= w.left && b.right <= w.right + 1), address: location.hash };
+        }, id));
+        ok(`${file} is open at the verse that was asked for, also when its letters come late`, l.marked && l.open && l.address === '#' + id && !l.errors.length, JSON.stringify(l));
+    }
+    const l = await late('texts/gheranda-samhita/5.html', async (s, settled) => {
+        const pages = () => leaf(s).then(([, n]) => n), again = () => s.evaluate(() => { document.querySelector('.show-form').dispatchEvent(new Event('change', { bubbles: true })); });
+        await choose(s, 'iast', false);
+        await s.reload();
+        await settled();
+        const before = await s.evaluate(() => [...document.fonts].find((f) => f.style === 'italic').status);
+        await choose(s, 'iast');
+        await settled();
+        const n = await pages();
+        await again();
+        return { before, n, right: await pages() };
+    });
+    ok('…and its pages are counted anew when letters are first wanted by what is shown later', l.before === 'unloaded' && l.n === l.right && !l.errors.length, JSON.stringify(l));
 
     // back from a chapter, the contents are open where they were left
     await p.goto(V + 'rigveda/1/index.html');
