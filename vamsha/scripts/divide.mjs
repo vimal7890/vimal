@@ -6,7 +6,8 @@
  * row of them, with what sandhi does where they meet, in the way that leaves the fewest letters over;
  * and a space is put in where two of them meet and the first ends in a consonant. So the letters
  * stay, and the Devanagari made from the line is the same. Vowels that have run together stay so
- * (cāpi, rājovāca), as they do in print. */
+ * (cāpi, rājovāca), as they do in print. For the import of a text that has an anvaya and whose file
+ * runs its words together: none of those here now does (the Bhāgavata did). */
 
 const SOUND = /(?:[kgcjṭḍtdpb]h|ai|au|m̐|\p{L}|['’])/gu;
 const VOWEL = new Set("a ā i ī u ū ṛ ṝ ḷ e o ai au".split(" "));

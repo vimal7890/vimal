@@ -5,11 +5,10 @@ sound, and what tests it. Nothing here is part of a page, and the build does not
 
 ## translation/
 
-The English made for the site by Claude (the Bhāgavata, the nine Upaniṣads and the six
-Gītā commentaries) followed these guides:
+The English made for the site by Claude (the six commentaries on the Gītā) followed these guides:
 
-- `STYLE-bhagavata.md` (the Upaniṣads too), `STYLE-sankara.md`, `STYLE-commentaries.md` (the other five
-  commentators; its rule 12 says what was done with doubtful Sanskrit).
+- `STYLE-sankara.md`, `STYLE-commentaries.md` (the other five commentators; its rule 12 says what was
+  done with doubtful Sanskrit).
 - `PROMPT-commentaries.txt`: what each translator was asked; `__KEY__` and the like
   stand for the commentary and the passages, `WORK` for a working folder.
 
@@ -23,12 +22,12 @@ Gītā commentaries) followed these guides:
 - `not-direct.tsv`: the verses whose English was found not to be direct on 27 December 2026, in every book, with
   what is wrong in each (`english-plan.md` has the figures). `shifted` marks words that stand a verse early or late.
 
-To translate or redo a part, from the repository root:
+To translate or redo a part of a commentary, from the repository root:
 
 ```bash
-node vamsha/tools/translation/input.mjs ramanuja 3 > WORK/in.json     # or: bhagavata 7.1-7.5
+node vamsha/tools/translation/input.mjs ramanuja 3 > WORK/in.json
 node vamsha/tools/translation/check.mjs WORK/in.json WORK/out         # after writing WORK/out/<key>.json
-node vamsha/scripts/merge-commentary-en.mjs ramanuja WORK/out         # or: merge-bhagavata-en.mjs WORK/out
+node vamsha/scripts/merge-commentary-en.mjs ramanuja WORK/out
 ```
 
 ## sankara-18/

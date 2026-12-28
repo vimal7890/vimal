@@ -1,9 +1,8 @@
-/* "Notes on the text": where the Sanskrit is doubtful and what the site's English does about
- * it. gita.mjs and bhagavata.mjs show them under the English; the build checks them here.
+/* "Notes on the text": where the Sanskrit of the commentaries on the Gītā is doubtful and what the
+ * site's English does about it. gita.mjs shows them under the English; the build checks them here.
  * A plain slip of typing needs no note: the build sets the right word in its place (mended()).
  *
- *   data/bhagavata/notes.json   {"chapters": {"1.2": {"v14": [note, …]}}}
- *   data/gita/notes.json        {"commentaries": {"sankara": {"2.16-16": [note, …]}}}   (keys as in <key>-en.json)
+ *   data/gita/notes.json   {"commentaries": {"sankara": {"2.16-16": [note, …]}}}   (keys as in <key>-en.json)
  *
  * A note is {kind, sa, read?, en?, p?, note?}:
  *   kind  slip     a typing slip in the e-text; the page has "read" instead, and shows no note
@@ -13,7 +12,7 @@
  *         gap      something missing, repeated or out of place; "note" says what
  *   sa    the words in question, exactly as they stand in the site's Sanskrit, in IAST (a gap may do without)
  *   en    the English for them, exactly as it stands in the site's translation
- *   p     (Gītā) the paragraph they are in, counted from 1
+ *   p     the paragraph they are in, counted from 1
  * The build stops if "sa" is not in that passage's Sanskrit or "en" not in its English, so a
  * note can always be checked against the page, and goes stale loudly when a text is mended. */
 import fs from "node:fs";
@@ -24,14 +23,13 @@ import { toDevanagari } from "./translit.mjs";
 
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
 const load = (...f) => (fs.existsSync(path.join(data, ...f)) ? JSON.parse(fs.readFileSync(path.join(data, ...f), "utf8")) : {});
-export const bhagavataNotes = () => load("bhagavata", "notes.json").chapters || {};
 export const gitaNotes = () => load("gita", "notes.json").commentaries || {};
 
 const KINDS = ["slip", "read", "written", "unclear", "gap"];
 const flat = (s) => s.replace(/\s+/g, " ");
 
 /** What is wrong with one note, given its passage's Sanskrit and English (lists of paragraphs). */
-export function noteProblems(n, sa, en, paragraphs) {
+export function noteProblems(n, sa, en) {
     const bad = [];
     const extra = Object.keys(n).filter((k) => !["kind", "sa", "read", "en", "p", "note"].includes(k));
     if (extra.length) bad.push(`unknown field ${extra.join(", ")}`);
@@ -40,10 +38,9 @@ export function noteProblems(n, sa, en, paragraphs) {
     if (["slip", "read"].includes(n.kind) !== !!n.read) bad.push(n.read ? `a "${n.kind}" note has a reading` : "no read");
     if (n.kind !== "slip" && !n.note) bad.push("no note");
     if (n.note && !/^[^a-z].*[.?!”)]$/s.test(n.note)) bad.push("the note is not a sentence");
-    if (paragraphs && !(n.p >= 1 && n.p <= sa.length)) bad.push(`p is ${n.p}, of ${sa.length}`);
-    if (!paragraphs && n.p) bad.push("p is for the commentaries only");
+    if (!(n.p >= 1 && n.p <= sa.length)) bad.push(`p is ${n.p}, of ${sa.length}`);
     if (bad.length) return bad;
-    const at = (t) => flat(paragraphs ? t[n.p - 1] || "" : t.join(" "));
+    const at = (t) => flat(t[n.p - 1] || "");
     // (where the reading only adds a letter, the word it corrects is still found inside the mended one)
     const text = n.sa && n.read?.includes(n.sa) ? at(sa).split(n.read).join(" ") : at(sa);
     if (n.sa && !text.includes(n.sa)) bad.push(`“${n.sa}” is not in the Sanskrit${n.read && at(sa).includes(n.read) ? `, which has “${n.read}” already` : ""}`);
@@ -56,14 +53,8 @@ const cache = {};
 const cached = (...f) => (cache[f.join("/")] ||= load(...f));
 const split = (s) => s.split(/\n\n+/).filter((p) => p.trim());
 
-/** A passage's Sanskrit and English: ("bhagavata", "1.2", "v14") or ("sankara", "2.16-16"); null if there is none. */
-export function passage(text, key, id) {
-    if (text === "bhagavata") {
-        const [b, c] = key.split("."), nn = b.padStart(2, "0");
-        const ch = (cached("bhagavata", `text-${nn}.json`).chapters || []).find((x) => x.n === +c);
-        const v = ch && ch.verses.find((x) => x.id === id), e = v && cached("bhagavata", `en-${nn}.json`).chapters[c]?.[id];
-        return v && e ? { sa: [v.sp || "", ...v.l].filter(Boolean), en: [e.sp || "", e.en].filter(Boolean) } : null;
-    }
+/** A passage's Sanskrit and English, by its paragraphs: ("sankara", "2.16-16"); null if there is none. */
+export function passage(text, key) {
     const en = (cached("gita", `${text}-en.json`).passages || {})[key];
     if (!en) return null;
     if (key === "intro") return { sa: split(cached("gita", "intros.json")[text]), en };
@@ -72,22 +63,21 @@ export function passage(text, key, id) {
     return rec && `${rec.from}-${rec.to}` === r ? { sa: split(rec.text), en } : null;
 }
 
-/** Everything wrong with a set of notes, one line each; {chapters} or {commentaries} as in the notes.json files. */
-export function checkNotes({ chapters = {}, commentaries = {} }) {
+/** Everything wrong with the notes ({"sankara": {"2.16-16": [note, …]}}), one line each. */
+export function checkNotes(commentaries) {
     const out = [];
-    const check = (where, list, got, paragraphs) => {
-        if (!got) return out.push(`${where}: no such passage in English`);
-        list.forEach((n, i) => noteProblems(n, got.sa, got.en, paragraphs).forEach((m) => out.push(`${where}, note ${i + 1}: ${m}`)));
-    };
-    for (const [ch, vs] of Object.entries(chapters)) for (const [id, list] of Object.entries(vs)) check(`bhagavata ${ch} ${id}`, list, passage("bhagavata", ch, id), false);
-    for (const [k, ps] of Object.entries(commentaries)) for (const [key, list] of Object.entries(ps)) check(`${k} ${key}`, list, passage(k, key), true);
+    for (const [k, ps] of Object.entries(commentaries)) for (const [key, list] of Object.entries(ps)) {
+        const got = passage(k, key);
+        if (!got) out.push(`${k} ${key}: no such passage in English`);
+        else list.forEach((n, i) => noteProblems(n, got.sa, got.en).forEach((m) => out.push(`${k} ${key}, note ${i + 1}: ${m}`)));
+    }
     return out;
 }
 
 /** The text with the slips of typing among its notes mended, and the notes that are left to show:
- *  `list` is a verse's lines, or a commentary's paragraphs (whose notes say which one, `p`). */
+ *  `list` is a commentary's paragraphs. */
 export const mended = (list, notes = []) => ({
-    list: list.map((x, i) => notes.filter((n) => n.kind === "slip" && (!n.p || n.p === i + 1)).reduce((s, n) => s.split(n.sa).join(n.read), x)),
+    list: list.map((x, i) => notes.filter((n) => n.kind === "slip" && n.p === i + 1).reduce((s, n) => s.split(n.sa).join(n.read), x)),
     notes: notes.filter((n) => n.kind !== "slip"),
 });
 

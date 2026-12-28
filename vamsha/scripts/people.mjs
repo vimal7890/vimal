@@ -133,7 +133,7 @@ const all = (set, up) => [...set].map((id) => who(id, up)).join(", ");
 const and = (list, word = "and") => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} ${word} ${list[list.length - 1]}`);
 
 /* "BhP 1.4.21" is read as book 1, chapter 4, verse 21: a text that is on the bookcase is linked there. */
-const SOURCES = { MBh: ["Mahābhārata"], VR: ["Rāmāyaṇa", "ramayana"], BhP: ["Bhāgavata Purāṇa", "bhagavata"] };
+const SOURCES = { MBh: ["Mahābhārata"], VR: ["Rāmāyaṇa", "ramayana"], BhP: ["Bhāgavata Purāṇa"] };
 function ref(c, up) {
     const [text, n] = c.split(" "), at = SOURCES[text][1], [book, chapter, verse] = n.split(".");
     return at ? `<a href="${up}${at}/${book}/${chapter || "index"}.html${verse ? `#v${verse}` : ""}">${n}</a>` : n;

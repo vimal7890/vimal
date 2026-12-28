@@ -1,5 +1,5 @@
 /* A text set as a book (book.js) and the turning of its leaves (leaf.js). */
-const { suite, choose, leaf, share, sleep, turnTo } = require('./lib.cjs');
+const { suite, choose, glossed, leaf, share, sleep, turnTo } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -8,14 +8,14 @@ suite(async ({ browser, ok, watch, V }) => {
     let n;
 
     // turning the pages, without motion
-    await p.goto(V + 'bhagavata/1/1.html');
+    await p.goto(V + 'texts/kama-sutra/1-4.html');
     n = await leaf(p);
     ok('a chapter opens at its first page', n[0] === 1 && n[1] > 3, n.join());
     ok('the Sanskrit is on the left and the English on the right, level with it', await p.evaluate(() => { const v = document.getElementById('v1'), a = v.querySelector('.sloka').getBoundingClientRect(), b = T.twin(v).querySelector('.bv-en').getBoundingClientRect(); return a.right < b.left && Math.abs(a.top - b.top) < 14; }));
     ok('the anvaya is with the Sanskrit', await p.evaluate(() => { const v = document.getElementById('v1'), a = v.querySelector('.anvaya').getBoundingClientRect(), e = T.twin(v).querySelector('.bv-en').getBoundingClientRect(); return a.top >= v.querySelector('.iast').getBoundingClientRect().bottom - 1 && a.right < e.left; }));
     await p.keyboard.press('ArrowRight'); await p.keyboard.press(' ');
     ok('the arrow and the space bar turn the page', (await leaf(p))[0] === 3);
-    ok('the heads of the pages say where you are', await p.evaluate(() => { const [l, r] = [...document.querySelectorAll('.rh')].map((x) => x.textContent); return /^श्रीमद्भागवतपुराणम् १\.१\.[०-९]+–[०-९]+$/.test(l) && /^Bhāgavata Purāṇa 1\.1\.\d+–\d+$/.test(r); }));
+    ok('the heads of the pages say where you are', await p.evaluate(() => { const [l, r] = [...document.querySelectorAll('.rh')].map((x) => x.textContent); return /^कामसूत्रम् १\.४\.[०-९]+(–[०-९]+)?$/.test(l) && /^Kāma Sūtra 1\.4\.\d+(–\d+)?$/.test(r); }));
     await p.click('.turn.prev');
     ok('the edge turns it back', (await leaf(p))[0] === 2);
     await p.mouse.move(400, 400); await p.mouse.wheel(0, 120);
@@ -29,14 +29,14 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('a refresh keeps the page', (await leaf(p))[0] === n[0]);
 
     // one page, and two again
-    await p.goto(V + 'bhagavata/1/1.html#v20');
+    await p.goto(V + 'texts/kama-sutra/1-4.html#v20');
     await p.setViewportSize({ width: 390, height: 760 });
     ok('made narrow, there is one page, at the same place, with the English under its Sanskrit', await p.waitForFunction(() => { const v = document.getElementById('v20'), b = v.getClientRects()[0]; return !document.querySelector('.pg-l').getClientRects().length && b && b.left >= 0 && b.left < 390 && !!v.querySelector('.bv-sa + .bv-en'); }, null, { timeout: 3000 }).then(() => true, () => false));
     await p.setViewportSize({ width: 1280, height: 800 });
     ok('…and widened, two again', await p.waitForFunction(() => { const v = document.getElementById('v20'); return document.querySelector('.pg-l').getClientRects().length > 0 && T.twin(v) !== v && !v.closest('.flow').hidden; }, null, { timeout: 3000 }).then(() => true, () => false));
 
     // a book is turned through from its picture to its end, by one key, and back
-    await share(ctx, [['bhagavata/index', 'bhagavata/1/index', 1], ['bhagavata/1/index', 'bhagavata/1/1', 1], ['bhagavata/1/19', 'bhagavata/2/index', 1], ['bhagavata/2/index', 'bhagavata/1/19', -1], ['gita/index', 'gita/1/index', 1], ['gita/2/48', 'gita/2/49', 1], ['gita/2/48', 'gita/2/47', -1], ['upanisad/katha/index', 'upanisad/katha/1', 1], ['texts/vishnu-purana/1-22', 'texts/vishnu-purana/2-1', 1]], async (s, [from, to, by]) => {
+    await share(ctx, [['ramayana/index', 'ramayana/1/index', 1], ['ramayana/1/index', 'ramayana/1/1', 1], ['ramayana/1/76', 'ramayana/2/index', 1], ['ramayana/2/index', 'ramayana/1/76', -1], ['gita/index', 'gita/1/index', 1], ['gita/2/48', 'gita/2/49', 1], ['gita/2/48', 'gita/2/47', -1], ['texts/manusmriti/index', 'texts/manusmriti/1', 1], ['texts/vishnu-purana/1-22', 'texts/vishnu-purana/2-1', 1]], async (s, [from, to, by]) => {
         const key = by > 0 ? 'ArrowRight' : 'ArrowLeft';
         await s.goto(V + from + '.html');
         if (!/index$/.test(from)) await s.keyboard.press(by > 0 ? 'End' : 'Home');
@@ -45,10 +45,10 @@ suite(async ({ browser, ok, watch, V }) => {
         const at = await leaf(s);
         ok(`${by > 0 ? 'after' : 'before'} ${from} comes ${to}`, s.url().endsWith(to + '.html') && (by > 0 ? at[0] === 1 : at[0] === at[1]), `${s.url()} ${at}`);
     });
-    await p.goto(V + 'upanisad/katha/index.html');
+    await p.goto(V + 'texts/kaivalya-upanishad/index.html');
     ok('before the picture there is nothing', await p.evaluate(() => document.querySelector('.turn.prev').disabled));
-    await p.goto(V + 'bhagavata/1/1.html'); await p.click('.crumbs a');
-    ok('the way up from a chapter is to the contents', await p.waitForFunction(() => /bhagavata\/index\.html#contents$/.test(location.href) && document.querySelector('.set .flow:not([hidden]) #contents'), null, { timeout: 3000 }).then(() => true, () => false), p.url());
+    await p.goto(V + 'ramayana/1/1.html'); await p.click('.crumbs a');
+    ok('the way up from a chapter is to the contents', await p.waitForFunction(() => /ramayana\/index\.html#contents$/.test(location.href) && document.querySelector('.set .flow:not([hidden]) #contents'), null, { timeout: 3000 }).then(() => true, () => false), p.url());
 
     // the commentaries
     await p.goto(V + 'gita/18/66.html');
@@ -60,25 +60,27 @@ suite(async ({ browser, ok, watch, V }) => {
     let g = await gloss();
     ok('a commentary stands beside the verse and runs on beneath it', g.beside && g.under, JSON.stringify(g));
     ok('…its English on the page facing', await p.evaluate(() => !!document.querySelector('.pg-r [data-show="sankara-en"]') && !!document.querySelector('.pg-r .core-r [data-show="besant"]')));
-    await p.goto(V + 'upanisad/isa/index.html');
-    await turnTo(p, '#v1');
+    const page = await glossed(p, V);
+    await p.goto(page);
+    ok('a commentary in the shared reader is shown at first', await p.evaluate(() => document.querySelector('#show-bh').checked && !!document.querySelector('.said')));
+    await turnTo(p, '#v16');
     g = await gloss();
-    ok('Śaṅkara on an Upaniṣad is set round its passage', g.beside && g.under, JSON.stringify(g));
+    ok('…and set round its passage', g.beside && g.under, JSON.stringify(g));
     const lost = await p.evaluate(() => {
         const text = (els) => els.map((e) => e.textContent).join('').replace(/\s+/g, '');
         const set = text([...document.querySelectorAll('.said:not(.spill)')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return c; })), whole = text([...document.querySelectorAll('.store .bv-bh, .store .intro')]);
         return [set.length, whole.length];
     });
-    ok('…with not a letter of him lost', lost[0] > 5000 && lost[0] === lost[1], lost.join(' of '));
+    ok('…with not a letter of it lost', lost[0] > 5000 && lost[0] === lost[1], lost.join(' of '));
     const many = (await leaf(p))[1];
     await choose(p, 'bh', false);
-    ok('…and he can be put away', (await leaf(p))[1] < many && await p.evaluate(() => !document.querySelector('.said')));
-    await choose(p, 'en', false); await choose(p, 'anvaya', false);
+    ok('…and it can be put away', (await leaf(p))[1] < many && await p.evaluate(() => !document.querySelector('.said')));
+    await choose(p, 'en', false);
     ok('with the Sanskrit alone, it fills both pages', await p.evaluate(() => { window.book.show(document.getElementById('v1')); return document.querySelectorAll('.pg-r .flow.double:not([hidden]) .sloka').length > 0; }));
     await p.evaluate(() => localStorage.clear());
 
     // a passage longer than its page: when its English has ended, the rest of it runs over both pages
-    await p.goto(V + 'upanisad/brhadaranyaka/1.html');
+    await p.goto(V + 'texts/vishnu-purana/4-13.html');
     const long = () => p.evaluate(async () => {
         const letters = (els) => [...els].map((e) => e.textContent).join('').replace(/\s+/g, '');
         const file = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
@@ -98,28 +100,27 @@ suite(async ({ browser, ok, watch, V }) => {
     });
     let t = await long();
     ok('a passage longer than a page leaves no page empty, and not a letter is lost', t.spilt > 5 && !t.blank && t.same, JSON.stringify(t));
-    await choose(p, 'anvaya', false);
-    await choose(p, 'anvaya');
+    await choose(p, 'iast', false);
+    await choose(p, 'iast');
     t = await long();
     ok('…nor when something else has been shown and it is set again', t.spilt > 5 && !t.blank && t.same, JSON.stringify(t));
     await p.evaluate(() => localStorage.clear());
-    await p.goto(V + 'upanisad/chandogya/7.html');
+    await p.goto(page);
     t = await long();
-    ok('…nor where a short passage and a short commentary are alone on their page', !t.blank && t.same, JSON.stringify(t));
+    ok('…nor where there are commentaries, long and short', !t.blank && t.same, JSON.stringify(t));
 
     // a long chapter is set a little at a time, from the place that is asked for; whatever comes
     // first, nothing of it is missed
     await Promise.all([390, 1280].map(async (width) => {
         const s = await browser.newPage({ viewport: { width, height: 700 } });
-        const more = await watch(s), long = V + 'upanisad/chandogya/6.html';
+        const more = await watch(s), long = V + 'texts/manusmriti/8.html';
         // is all that is in the file on the pages, once it is all set, and in its order?
         const complete = () => s.evaluate(async () => {
             window.book.through();
             const file = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html');
             const text = (list) => [...list].map((e) => e.textContent).join('').replace(/\s+/g, '');
             const same = (what) => text(file.querySelectorAll(what)) === text(T.read(what));
-            return same('.sloka') && same('.bv-sa') && same('.bv-en')
-                && (!document.querySelector('.said') || text(file.querySelectorAll('.bv-bh')).length === [...document.querySelectorAll('.said:not(.spill)')].reduce((n, e) => { const c = e.cloneNode(true); c.querySelectorAll('.core').forEach((k) => k.remove()); return n + text([c]).length; }, 0));
+            return same('.sloka') && same('.bv-sa') && same('.bv-en');
         });
         // what is open: the number at the head of the page, and some words of it
         const open = () => s.evaluate(() => {
@@ -133,14 +134,14 @@ suite(async ({ browser, ok, watch, V }) => {
         await s.open(long + '?end');
         await s.keyboard.press('End');
         let now = await open();
-        ok('…its last page can be had at once', now.verse === '6.16.3', JSON.stringify(now));
+        ok('…its last page can be had at once', /^8\.(\d+–)?420$/.test(now.verse), JSON.stringify(now));
         const seen = [now];
         for (let i = 0; i < 9; i++) { await s.keyboard.press('ArrowLeft'); seen.push(await open()); }
-        const last = seen.map((x) => +x.verse.split(/[.–]/).slice(1, 3).join('').padEnd(3, 0));
+        const last = seen.map((x) => +/\d+$/.exec(x.verse)[0]);
         ok('…and the pages before it, one by one', new Set(seen.map((x) => x.words)).size === seen.length && last.every((n, i) => !i || n <= last[i - 1]), JSON.stringify(seen));
         ok('…with nothing missed', await complete());
-        await s.open(long + '?to#v14-2');
-        ok('…or a verse in the middle of it', await s.evaluate(() => { const v = document.getElementById('v14-2'); return v.classList.contains('here') && !v.closest('.flow').hidden; }), JSON.stringify(await open()));
+        await s.open(long + '?to#v210');
+        ok('…or a verse in the middle of it', await s.evaluate(() => { const v = document.getElementById('v210'); return v.classList.contains('here') && !v.closest('.flow').hidden; }), JSON.stringify(await open()));
         const words = (await open()).words;
         ok('…with nothing missed, and the page stays', await complete() && (await open()).words === words);
         ok('…without script errors', !more.length, more.join(' / '));
@@ -158,7 +159,7 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('back from a chapter, the contents are open at the same page', n[0] === 4 && t[0] === 4, `${n} / ${t}`);
 
     // a damaged address opens the chapter all the same
-    await p.goto(V + 'bhagavata/1/2.html#%');
+    await p.goto(V + 'ramayana/1/2.html#%');
     ok('an address with a damaged end opens the chapter at its first page', (await leaf(p))[0] === 1);
 
     // on paper it is the plain page, whole; then it is a book again
@@ -178,7 +179,7 @@ suite(async ({ browser, ok, watch, V }) => {
     for (const javaScriptEnabled of [true, false]) {
         const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled }), bare = await c.newPage();
         await bare.route(/(book|leaf)\.js$/, (r) => r.abort());
-        await bare.goto(V + 'bhagavata/1/1.html');
+        await bare.goto(V + 'ramayana/1/1.html');
         const box = await bare.locator('.reader-main').boundingBox();
         ok(javaScriptEnabled ? 'without book.js there is the plain page, whole' : '…and so there is without any script', box.height > 2000 && await bare.locator('.pager a[rel="next"]').isVisible(), String(box.height));
         await c.close();

@@ -13,10 +13,10 @@ suite(async ({ browser, ok, watch, V }) => {
     await p.click('.facts a[href$="kunti.html"]');
     await p.waitForURL(/people\/kunti\.html$/);
     ok('a relative opens their page', true);
-    await p.goto(V + 'people/krishna.html');
-    ok('a source in the Bhāgavata is a link to the chapter', await p.evaluate(() => !!document.querySelector('.facts a[href^="../bhagavata/10/"], .life a[href^="../bhagavata/10/"]')));
-    await p.goto(V + 'people/shuka.html');
-    ok('Śuka’s page leads to the Bhāgavata, which he told', await p.evaluate(() => [...document.querySelectorAll('.facts a')].some((a) => a.getAttribute('href') === '../bhagavata/index.html')));
+    await p.goto(V + 'people/valmiki.html');
+    ok('Vālmīki’s page leads to the Rāmāyaṇa, which he composed, and each source in it to its chapter', await p.evaluate(() => ['../ramayana/index.html', '../ramayana/1/2.html'].every((to) => [...document.querySelectorAll('.facts a')].some((a) => a.getAttribute('href') === to))));
+    await p.goto(V + 'people/devaki.html');
+    ok('a source in a book that is not here is named, without a link', await p.evaluate(() => { const dd = [...document.querySelectorAll('.facts dt')].find((x) => x.textContent === 'Sources').nextElementSibling; return dd.textContent === 'Bhāgavata Purāṇa 10.3' && !dd.querySelector('a'); }));
 
     // every plain page and every person, on a wide screen and on a phone
     const here = path.join(__dirname, '../..'), people = fs.readdirSync(path.join(here, 'people')).filter((f) => f.endsWith('.html')).map((f) => `people/${f}`);

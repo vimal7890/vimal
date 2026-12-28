@@ -1,5 +1,5 @@
 /* Every book, from its title page to its last chapter, on a wide screen and on a phone; then what
-   is particular to some of them: the anvaya, what is chosen, the notes, the numbers. */
+   is particular to some of them: the anvaya, what is chosen, the numbers. */
 const fs = require('fs'), path = require('path');
 const { suite, choose, share } = require('./lib.cjs');
 
@@ -67,11 +67,8 @@ suite(async ({ browser, ok, watch, V }) => {
         }
         return out;
     }, [V, files]);
-    const some = await count(['bhagavata/1/1', 'bhagavata/2/10', 'bhagavata/3/33', 'bhagavata/4/29', 'bhagavata/5/26', 'bhagavata/6/19', 'bhagavata/7/10', 'bhagavata/8/7', 'bhagavata/9/24', 'bhagavata/10/87', 'bhagavata/11/31', 'bhagavata/12/13',
-        'upanisad/isa/index', 'upanisad/katha/1', 'upanisad/prasna/4', 'upanisad/taittiriya/2', 'upanisad/chandogya/6', 'upanisad/brhadaranyaka/4', 'upanisad/svetasvatara/6']);
-    const lacking = some.filter((x) => !x.verses || x.verses !== x.anvaya).map((x) => x.f);
-    ok('every verse of the Bhāgavata and every passage of the Upaniṣads has its anvaya', !lacking.length, lacking.join());
-    ok('a number that is given twice has a place of its own', some[3].ids.includes('v46') && some[3].ids.includes('v46-2'));
+    const gita = await count(Array.from({ length: 18 }, (_, i) => `gita/${i + 1}/index`)), sum = (k) => gita.reduce((n, x) => n + x[k], 0);
+    ok('every verse of the Gītā has its anvaya', sum('verses') === 701 && sum('anvaya') === 701, `${sum('anvaya')} of ${sum('verses')}`);
     const kama = data('texts/kama-sutra.json').chapters, left = data('texts/catalogue.json').works.find((x) => x.key === 'kama-sutra').noAnvaya;
     const has = await count(kama.map((c) => `texts/kama-sutra/${c.id}`));
     const wrong = kama.filter((c, i) => {
@@ -79,10 +76,11 @@ suite(async ({ browser, ok, watch, V }) => {
         return has[i].words !== ids.length - out.length;
     });
     ok('…and so has the Kāma Sūtra, but for the sūtras left out by choice', !wrong.length && has.reduce((n, x) => n + x.words, 0) === 1424, wrong.map((c) => c.id).join());
+    ok('a number that is given twice has a place of its own', ['v40', 'v40-2'].every((id) => has[kama.findIndex((c) => c.id === '1-2')].ids.includes(id)));
 
     // verses that are what they should be, with their English
     for (const [f, id, sa, en] of [
-        ['bhagavata/12/2', 'v33', /यस्मिन्कृष्णो/, /Kali Yuga/], ['rigveda/10/90', 'v1', /^स॒हस्र/, /^A thousand heads/], ['ramayana/5/1', 'v1', /^ततो रावणनीतायाः/, /Hanumān/], ['harivamsha/2', 'v1', /./, /./],
+        ['rigveda/10/90', 'v1', /^स॒हस्र/, /^A thousand heads/], ['ramayana/5/1', 'v1', /^ततो रावणनीतायाः/, /Hanumān/], ['harivamsha/2', 'v1', /./, /./],
         ['texts/manusmriti/1', 'v1', /^मनुमेकाग्रमासीन/, /Manu/], ['texts/yoga-sutra/1', 'v1', /^अथ योगानुशासनम्/, /yoga/i], ['texts/meghaduta/index', 'v1', /^कश्चित्कान्ता/, /^On Rāma’s shady peak/],
     ]) {
         await p.goto(`${V}${f}.html#${id}`);
@@ -94,13 +92,13 @@ suite(async ({ browser, ok, watch, V }) => {
     }
 
     // what is shown is chosen under Show, and remembered
-    await p.goto(V + 'bhagavata/12/2.html');
+    await p.goto(V + 'ramayana/2/1.html');
     ok('the choices are closed until pressed', await p.evaluate(() => !document.querySelector('details.show').open));
     const shown = (s) => p.evaluate((s) => [...document.querySelectorAll('.flow ' + s)].some((e) => getComputedStyle(e).display !== 'none'), s);
     await choose(p, 'iast', false);
     await choose(p, 'en', false);
     ok('what is unticked is put away', !await shown('.iast') && !await shown('.bv-en') && await shown('.sloka'));
-    await p.goto(V + 'bhagavata/12/3.html');
+    await p.goto(V + 'ramayana/2/2.html');
     ok('…and stays away in the next chapter', !await shown('.iast') && !await shown('.bv-en') && await p.evaluate(() => !document.querySelector('#show-en').checked));
     await choose(p, 'iast');
     await choose(p, 'en');
@@ -113,8 +111,6 @@ suite(async ({ browser, ok, watch, V }) => {
         return last;
     });
     ok('the last one cannot be unticked: there is always a text on the page', ticks === 1, String(ticks));
-    await p.goto(V + 'upanisad/isa/index.html');
-    ok('Śaṅkara’s commentary on the Upaniṣads is shown at first', await p.evaluate(() => document.querySelector('#show-bh').checked && !!document.querySelector('.said')));
 
     // the menu of verses; passages whose English is one for several verses
     const turned = (id) => p.waitForFunction((id) => { const el = document.getElementById(id); return el && el.closest('.flow') && !el.closest('.flow').hidden; }, id, { timeout: 2500 }).then(() => true, () => false);
@@ -125,16 +121,6 @@ suite(async ({ browser, ok, watch, V }) => {
     }));
     await p.selectOption('.jump select', '#v18');
     ok('…from which it is found', await turned('v18') && await p.evaluate(() => document.getElementById('v18').classList.contains('here')));
-
-    // the notes on the text
-    await p.goto(V + 'bhagavata/1/3.html');
-    const notes = await p.evaluate(() => {
-        const refs = [...document.querySelectorAll('.nref')];
-        return { refs: refs.length, notes: document.querySelectorAll('.flow li[id^="note-"]').length, dead: refs.filter((a) => !document.querySelector(a.getAttribute('href'))).length };
-    });
-    ok('each “note” has its note at the end of the chapter', notes.refs === 2 && notes.notes === 2 && !notes.dead, JSON.stringify(notes));
-    await p.evaluate(() => { const a = document.querySelector('.nref'); window.book.show(a); a.click(); });
-    ok('…and turns to it', await turned('note-v9'), p.url());
 
     ok('no script errors', !errs.length && !more.length, [...new Set([...errs, ...more])].slice(0, 6).join(' / '));
 });

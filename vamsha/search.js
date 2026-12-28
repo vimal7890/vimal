@@ -5,7 +5,7 @@
    Names are found however they are spelt: with accents or without (Kṛṣṇa, Krsna), in the usual
    English way (Krishna, Shiva, Bheeshma), in Devanagari, or, when nothing matches, one letter off.
    A place in a book is found by its numbers, by one rule for every book: "gita 2.47",
-   "rig veda 10.90", "chandogya 6.8.7", "ramayana book 1 chapter 5". */
+   "rig veda 10.90", "vishnu purana 5.13.4", "ramayana book 1 chapter 5". */
 (() => {
     'use strict';
     const base = new URL('.', document.currentScript.src), PAGE = new URL('search.html', base);

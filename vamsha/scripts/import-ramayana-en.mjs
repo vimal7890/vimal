@@ -10,8 +10,8 @@
  * What is done to it:
  *   - `house`, below: British spelling, curly quotation marks, small letters for the kinds of beings
  *     and for king, queen and lord, one form for each name (the one the rest of the library uses).
- *     A verse that is all speech has no quotation marks of its own, as in the Bhāgavata, and
- *     elsewhere speech stands in double marks (`speech`);
+ *     A verse that is all speech has no quotation marks of its own, and elsewhere speech
+ *     stands in double marks (`speech`);
  *   - `beings`: where the source says "demon", the Sanskrit's own word (rākṣasa, asura, dānava …);
  *   - data/ramayana/ours.json, {"kāṇḍa.sarga.verse": "…"}, is put in its place: the verses that
  *     were read against the Sanskrit and found wrong, incomplete or unclear, and those whose English

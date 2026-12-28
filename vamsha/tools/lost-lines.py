@@ -3,8 +3,8 @@
     python3 -I vamsha/tools/lost-lines.py SOURCE_DIR [key …]
 
 SOURCE_DIR holds GRETIL's TEI files, as the import scripts want it. A key is a work's in
-data/texts/catalogue.json, or one of ramayana, harivamsha, rigveda, bhagavata, gita and an
-Upaniṣad's; without one, every work is looked through (ten seconds or so).
+data/texts/catalogue.json, or one of ramayana, harivamsha, rigveda and gita; without one,
+every work is looked through (ten seconds or so).
 
 A line counts as there when most of its runs of six letters are, so a slip put right or a
 word divided otherwise does not matter. What is printed should be headings, colophons,
@@ -23,17 +23,6 @@ if len(sys.argv) < 2:
     sys.exit(__doc__)
 SRC, only = sys.argv[1], sys.argv[2:]
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-UPANISADS = {
-    "isa": "sa_IzopaniSad-or-IzAvAsyopaniSadkANva-recension-comm",
-    "katha": "sa_kathopaniSad",
-    "prasna": "sa_praznopaniSad-comm",
-    "mandukya": "sa_mANDUkyopaniSad-comm",
-    "taittiriya": "sa_taittirIyopaniSad-zaMkarabhASya",
-    "aitareya": "sa_aitareyopaniSad-comm",
-    "chandogya": "sa_chAndogyopaniSad-comm",
-    "brhadaranyaka": "sa_bRhadAraNyakopaniSadkANva-recension-comm",
-    "svetasvatara": "sa_zvetAzvataropaniSad",
-}
 NOT_SANSKRIT = {"_about", "en", "notes", "note", "w", "anvaya"}
 
 
@@ -78,11 +67,8 @@ def works():
     source = lambda pattern: sorted(glob.glob(os.path.join(SRC, pattern)))
     for w in json.load(open(os.path.join(DATA, "texts", "catalogue.json"), encoding="utf8"))["works"]:
         yield w["key"], [os.path.join(SRC, w["file"] + ".xml")], data(f"texts/{w['key']}.json")
-    for k, f in UPANISADS.items():
-        yield k, [os.path.join(SRC, f + ".xml")], data(f"upanisad/{k}.json")
     yield "harivamsha", source("*harivaM*"), data("harivamsha/*.json", r"^en")
     yield "ramayana", source("*rAmAyaNa*"), data("ramayana/*.json", r"^en|^ours")
-    yield "bhagavata", source("*bhAgavata*"), data("bhagavata/*.json", r"^en|anvaya")
     yield "rigveda", source("*Rgveda*") + source("*Rg-veda*"), data("rigveda/*.json", r"^en")
     yield "gita", source("sa_bhagavadgItA*comm.xml") + source("sa_rAmAnuja-bhagavadgItAbhASya.xml"), data("gita/*.json", r"-en|^(besant|aruna|notes)")
 

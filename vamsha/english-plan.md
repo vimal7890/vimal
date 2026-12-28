@@ -6,8 +6,10 @@ translation". The build stops for a text below that. So this page is no longer a
 is what was found when the translations were looked for, on 21 to 23 December 2026, so that nobody has
 to look again when a text is asked for.
 
-Claude makes no new translation of a text unless Vimal asks for it. What it did make is the
-Bhāgavata, the nine Upaniṣads, the six commentaries on the Gītā, and the lines that the old translations lack (`data/ours.json`).
+**And it is not Claude's** (Vimal, 28 December 2026: “Get rid of all texts that are majority claude”).
+Claude makes no translation of a text to get it in, or to bring it back. What it made that is still here
+is the English of the six commentaries on the Gītā, the lines that the old translations lack
+(`data/ours.json`), and the corrections to the Rāmāyaṇa's.
 
 "PD" is the public domain, in the United States and in countries that count 70 years from the
 translator's death; "PD (US)" is the United States only (published before 1931, the translator died after
@@ -32,31 +34,22 @@ grammar; both published in India.
 ## How direct the English is
 
 Measured on 27 December 2026, when Vimal asked how much of each text's English is direct. Claude read
-13,301 verses of the 45 books against the Sanskrit: 25 books whole, the others by stretches spread over
-the whole text. Two readers worked apart, the second translating each verse before it saw the English,
-and a fault counts when another reader confirmed it. A verse is not direct when a statement, a clause or
-one item of a list is missing or wrong; words that stand a verse early or late are no fault. The sampled
-figures can be off by one or two in the hundred, the Viṣṇu Purāṇa's, the Arthaśāstra's and the Kāma
-Sūtra's by four or five. As a test, 40 mistakes were hidden in four of the AI translations: the readers
-found 39, and faulted none of the 92 right lines around them.
+12,288 verses of these 35 books against the Sanskrit: 18 books whole, the others by stretches spread
+over the whole text. (The ten that were Claude's own, taken off the next day, came out at 100%.) Two
+readers worked apart, the second translating each verse before it saw the English, and a fault counts
+when another reader confirmed it. A verse is not direct when a statement, a clause or one item of a list
+is missing or wrong; words that stand a verse early or late are no fault. The sampled figures can be off
+by one or two in the hundred, the Viṣṇu Purāṇa's, the Arthaśāstra's and the Kāma Sūtra's by four or
+five. As a test, 40 mistakes were hidden in four of the AI translations: the readers found 39, and
+faulted none of the 92 right lines around them.
 
 Every verse at fault, with what is wrong in it, is in `tools/translation/not-direct.tsv`.
 
 | Text | Direct | Verses read |
 | --- | --- | --- |
-| Aitareya Upaniṣad | 100.0% | all 33 |
-| Bhāgavata Purāṇa | 100.0% | 200 of 14,099 |
 | Brahmabindu Upaniṣad | 100.0% | all 22 |
-| Bṛhadāraṇyaka Upaniṣad | 100.0% | 200 of 441 |
-| Chāndogya Upaniṣad | 100.0% | 200 of 628 |
-| Īśa Upaniṣad | 100.0% | all 18 |
-| Kaṭha Upaniṣad | 100.0% | all 119 |
-| Māṇḍūkya Upaniṣad | 100.0% | all 12 |
-| Praśna Upaniṣad | 100.0% | all 67 |
 | Rāmāyaṇa | 100.0% | 200 of 18,761 |
 | Ṛtusaṃhāra | 100.0% | all 158 |
-| Śvetāśvatara Upaniṣad | 100.0% | all 113 |
-| Taittirīya Upaniṣad | 100.0% | all 51 |
 | Brahma Sūtra | 99.5% | 200 of 545 |
 | Manusmṛti | 99.5% | 200 of 2,688 |
 | Sāṃkhya Sūtra | 99.5% | 200 of 526 |
@@ -110,8 +103,19 @@ with a second opinion on each fault):
 
 ## Off the shelf, and what would bring them back
 
-These had some English, but less than 95 in a hundred verses. They were taken off on 23 December 2026 and
-are in git at `10c3dcd18`, with their data and what had been matched.
+Ten were taken off on 28 December 2026 because Claude had translated them. They are whole in git at
+`5e5795eb1`, with their anvaya, Śaṅkara's commentary on seven of the Upaniṣads, the notes and the scripts
+that made their pages (`scripts/upanisad.mjs`, `scripts/bhagavata.mjs` and their importers). They need a
+translation by a person:
+
+| Text | English that may be used | What is wanting |
+| --- | --- | --- |
+| Īśa, Kaṭha, Praśna, Taittirīya, Aitareya, Chāndogya, Bṛhadāraṇyaka and Śvetāśvatara Upaniṣads | F. Max Müller, *Sacred Books of the East* 1 (1879) and 15 (1884); Robert Ernest Hume, *The Thirteen Principal Upanishads* (1921) | nothing but the work: a clean text of either, set against GRETIL's numbering, and a count of how direct it is |
+| Māṇḍūkya Upaniṣad | Hume | the same; Müller left it out |
+| Bhāgavata Purāṇa | M. N. Dutt, 1895–96 | found only as rough scans, of books 1 to 9 and a part of 10; J. M. Sanyal's (1929–41) may still be in copyright |
+
+The rest had some English, but less than 95 in a hundred verses. They were taken off on 23 December 2026
+and are in git at `10c3dcd18`, with their data and what had been matched.
 
 | Text | English that may be used | What is wanting |
 | --- | --- | --- |

@@ -70,8 +70,6 @@ def wood(name, tex, scale, tint=(1, 1, 1, 1), rot=(0, 0, 0), loc=(0, 0, 0), k=1.
 def leather(b, foil=None):
     rnd = random.Random(b['id']); n = N(b['id'] + (foil or '')); off = tuple(rnd.uniform(0, 9) for _ in range(3))
     v = n.coords(5.5, loc=off); base = lin(b['cloth'], rnd.uniform(.85, 1.2))
-    if b['id'].startswith('upanisad'):
-        j = {'isa': 0, 'katha': -.42, 'prasna': .12, 'mandukya': -.2, 'taittiriya': .05, 'aitareya': -.5, 'chandogya': -.12, 'brhadaranyaka': -.36, 'svetasvatara': .1}[b['id'][9:]]; base = (base[0] * (1 + j * .9), base[1] * (1 + j * 1.15), base[2] * (1 + j * .9), 1)
     lum = n.ramp(n.tex('ph/t/leather_white_Diffuse.jpg', v), .25, .75, (.62, .62, .62, 1), (1.0, 1.0, 1.0, 1))
     c = n.mix(1.0, base, lum, 'MULTIPLY')
     w = n.coords(1, loc=off)
@@ -198,15 +196,20 @@ G = {g: [b['id'] for b in BOOKS if b['group'] == g] for g in ('veda', 'epics', '
 # shelves are apart, `T` how thick, `B0` and `B1` how much of the case shows below and above them
 if layout == 'desk':
     W, P, T, B0, B1, side = 1.38, .465, .06, .085, .05, .05
-    ROWS = [[('gap', .11, 'vase')] + V[:1] + [flat_(V[1:5])] + V[5:10] + [('gap', .17, 'lamp')] + V[13:] + [flat_(V[10:13], 'elephant')],
-            E[:6] + [flat_(E[6:], 'pot')] + [('gap', .03)] + P_[:1] + [flat_(P_[1:3], 'carved')] + P_[3:],
-            [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .06)] + D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]
+    ROWS = [V[:1] + [flat_(V[1:4], 'elephant')] + V[4:] + [('gap', .17, 'lamp')] + E[:5] + [flat_(E[5:], 'pot')],
+            P_[:1] + [flat_(P_[1:3], 'carved')] + P_[3:] + [('gap', .07), flat_(F[:4], 'leaves')] + F[4:8] + [flat_(F[8:])],
+            [('gap', .13, 'vase')] + D[:3] + [flat_(D[3:5]), ('gap', .05), flat_(D[5:7], 'bowl')] + D[7:]]
 elif layout == 'tablet':
     W, P, T, B0, B1, side = .77, .44, .046, .07, .045, .02
-    ROWS = [V[:1] + [flat_(V[1:5])] + V[5:10], V[13:] + [flat_(V[10:13], 'elephant'), ('gap', .17, 'lamp')] + E[:2], E[2:6] + [flat_(E[6:], 'pot')], P_[:1] + [flat_(P_[1:3])] + P_[3:] + [('gap', .02), ('gap', .13, 'vase')], [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .13, 'carved')], D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]
+    ROWS = [V[:1] + [flat_(V[1:4], 'elephant')] + V[4:] + [('gap', .19, 'lamp')],
+            E[:5] + [flat_(E[5:], 'pot')],
+            P_[:1] + [flat_(P_[1:3])] + P_[3:] + [('gap', .02), ('gap', .13, 'vase')],
+            [flat_(F[:4], 'leaves')] + F[4:] + [('gap', .13, 'carved')],
+            D[:5] + [flat_(D[5:7], 'bowl')] + D[7:]]
 else:
     W, P, T, B0, B1, side = .43, .372, .043, .055, .04, .02
-    ROWS = [V[:1] + [flat_(V[1:5])], V[5:10] + [('gap', .07, 'vase')], V[13:] + [flat_(V[10:13], 'elephant')], [('gap', .118, 'lamp')] + E[:3], E[3:], P_ + [('gap', .10, 'bowl')], [flat_(F[:4])] + F[4:6], F[6:] + [('gap', .06, 'carved')] + D[:2], D[2:]]
+    ROWS = [V[:1] + [flat_(V[1:], 'elephant')], [('gap', .118, 'lamp')] + E[:3], E[3:] + [('gap', .09, 'vase')], P_ + [('gap', .10, 'bowl')],
+            [flat_(F[:4])] + F[4:6], F[6:] + [('gap', .06, 'carved')] + D[:2], D[2:]]
 at, plates = {}, []
 for n_, items in enumerate(ROWS):
     z_ = (len(ROWS) - 1 - n_) * P; row(items, -W / 2, W / 2, z_, at)

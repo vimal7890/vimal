@@ -1,5 +1,5 @@
 /* The pages of a book at every size: nothing is cut off or lies over anything else, and a verse is level with its English. */
-const { suite } = require('./lib.cjs');
+const { suite, glossed } = require('./lib.cjs');
 
 suite(async ({ browser, ok, watch, V }) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -7,10 +7,9 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await ctx.newPage();
 
     // whatever is chosen, a verse and its English start level, also after one that ran on
-    for (const [f, w, h] of [['bhagavata/1/1', 1100, 700], ['upanisad/taittiriya/1', 1280, 680], ['gita/2/index', 1280, 760], ['texts/vishnu-purana/4-1', 1280, 720]]) {
+    for (const [f, w, h] of [['texts/kama-sutra/1-4', 1100, 700], ['texts/kaivalya-upanishad/index', 1280, 680], ['gita/2/index', 1280, 760], ['texts/vishnu-purana/4-1', 1280, 720]]) {
         await p.setViewportSize({ width: w, height: h });
         await p.goto(V + f + '.html');
-        await p.evaluate(() => { const b = document.getElementById('show-bh'); if (b && b.checked) b.click(); });
         for (const off of [[], ['iast'], ['iast', 'anvaya'], ['sa']]) {
             const bad = await p.evaluate((off) => {
                 for (const k of ['sa', 'iast', 'anvaya']) { const b = document.getElementById(`show-${k}`); if (b && b.checked === off.includes(k)) b.click(); }
@@ -35,14 +34,15 @@ suite(async ({ browser, ok, watch, V }) => {
     }
 
     // every line is whole, on some page, at every size, and none is printed over another
-    const pages = ['bhagavata/10/29', 'gita/18/66', 'gita/11/index', 'gita/index', 'upanisad/prasna/4', 'upanisad/mandukya/index', 'bhagavata/index', 'ramayana/5/1', 'rigveda/10/129', 'rigveda/1/index', 'harivamsha/2', 'texts/kama-sutra/2-8', 'texts/meghaduta/index', 'texts/manusmriti/1'];
+    const pages = ['texts/vishnu-purana/5-13', 'gita/18/66', 'gita/11/index', 'gita/index', 'gita/glossed', 'texts/kaivalya-upanishad/index', 'ramayana/index', 'ramayana/5/1', 'rigveda/10/129', 'rigveda/1/index', 'harivamsha/2', 'texts/kama-sutra/2-8', 'texts/meghaduta/index', 'texts/manusmriti/1'];
     const jobs = [[1280, 800], [1000, 620], [390, 664], [320, 568], [820, 1180], [844, 390]].flatMap((size) => [false, true].map((all) => [size, all]));
     await Promise.all([0, 1, 2].map(async (k) => {
         for (const [[width, height], all] of jobs.filter((_, i) => i % 3 === k)) {
             const s = await browser.newPage({ viewport: { width, height } });
             await watch(s);
+            await glossed(s, V);
             const bad = [];
-            for (const f of all ? ['gita/18/66', 'gita/11/index', 'upanisad/prasna/4'] : pages) {
+            for (const f of all ? ['gita/18/66', 'gita/11/index', 'texts/kama-sutra/1-4'] : pages) {
                 await s.goto(V + f + '.html');
                 const cut = await s.evaluate((all) => {
                     if (all) {

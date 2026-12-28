@@ -54,7 +54,7 @@ for him.
   own paper-and-ink tokens are inline in the page
 - `vamsha/` — Indic Library (Vaṃśa in these notes; Indology 101 until
   21 December 2026, then Hindu Library until the next day): the scriptures and
-  classics of Hinduism as 45 books on one bookcase, each opened and read page by
+  classics of Hinduism as 35 books on one bookcase, each opened and read page by
   page, the Sanskrit on the left and the English on the right, with the family
   trees and the Kali Yuga Tracker (`vamsha/kali-yuga.html`). A site of its own,
   served at /vamsha/: it has its own build (`node vamsha/scripts/build.mjs`,

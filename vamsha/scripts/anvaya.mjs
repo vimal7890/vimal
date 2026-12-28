@@ -58,11 +58,7 @@ export function checkPart(data, verses) {
     for (const v of verses) {
         if (v.without) { if (data[v.id]) wrong.push(`[${v.id}]: has none by choice (noAnvaya in the catalogue)`); }
         else if (!data[v.id]) wrong.push(`[${v.id}]: missing`);
-        else {
-            const found = problems(data[v.id], v.l);
-            // `alt`: the verse as the site's notes mend it
-            if (found.length && !(v.alt && !problems(data[v.id], v.alt).length)) for (const p of found) wrong.push(`[${v.id}]: ${p}`);
-        }
+        else for (const p of problems(data[v.id], v.l)) wrong.push(`[${v.id}]: ${p}`);
     }
     return wrong;
 }

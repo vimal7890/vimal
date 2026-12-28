@@ -36,7 +36,7 @@ suite(async ({ browser, ok, watch, V }) => {
     // with motion, a book comes to you from its place, and goes back there
     const more = [], rect = (q, sel) => q.evaluate((sel) => { const e = document.querySelector(sel), b = e && e.getBoundingClientRect(); return b && [b.left, b.top, b.width, b.height].map(Math.round).join(' '); }, sel);
     const back = (q) => q.waitForFunction(() => !document.querySelector('.taken, .gap, .over'), null, { timeout: 6000 }).then(() => true, () => false);
-    await Promise.all([['desk', 1280, 800, false], ['phone', 390, 844, true]].flatMap((c) => [[...c, 'gita', 'standing'], [...c, 'upanisad/katha', 'lying']]).map(async ([c, width, height, touch, home, how]) => {
+    await Promise.all([['desk', 1280, 800, false], ['phone', 390, 844, true]].flatMap((c) => [[...c, 'gita', 'standing'], [...c, 'texts/brahmabindu-upanishad', 'lying']]).map(async ([c, width, height, touch, home, how]) => {
         const ctx = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch, reducedMotion: 'no-preference' }), q = await ctx.newPage(), spine = `.spine[href="${home}/index.html"]`, is = `${c}, a ${how} book`;
         more.push(await watch(ctx));
         await q.goto(V + 'index.html');

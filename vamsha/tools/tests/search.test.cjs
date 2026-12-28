@@ -18,9 +18,9 @@ suite(async ({ browser, ok, watch, V }) => {
     for (const [q, name, to] of [
         ['krishna', /^Kṛṣṇa/, 'people/krishna.html'], ['Bheeshma', /^Bhīṣma/, 'people/bhishma.html'], ['अर्जुन', /^Arjuna/, 'people/arjuna.html'], ['Krsna', /^Kṛṣṇa/, 'people/krishna.html'],
         ['arthashastra', /^Arthaśāstra/, 'texts/arthashastra/index.html'], ['ramayan', /^Rāmāyaṇa/, 'ramayana/index.html'], ['the kurus', /^The Kurus/, 'family-trees.html#tree-kurus'],
-        ['2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['gita 2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['12.2.33', /12\.2\.33/, 'bhagavata/12/2.html#v33'], ['bhagavata 10.33', /10\.33/, 'bhagavata/10/33.html'],
+        ['2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['gita 2.47', /^Bhagavad Gītā 2\.47/, 'gita/2/47.html'], ['1.2.15', /^Rāmāyaṇa 1\.2\.15/, 'ramayana/1/2.html#v15'], ['vishnu purana 5.13', /5\.13/, 'texts/vishnu-purana/5-13.html'],
         ['rv 3.62.10', /^Ṛgveda 3\.62\.10/, 'rigveda/3/62.html#v10'], ['manusmriti 8.20', /^Manusmṛti 8\.20/, 'texts/manusmriti/8.html#v20'], ['yoga sutra 1.2', /1\.2/, 'texts/yoga-sutra/1.html#v2'],
-        ['vishnu purana 1.2.3', /1\.2\.3/, 'texts/vishnu-purana/1-2.html#v3'], ['samkhya karika 5', /5/, 'texts/samkhya-karika/index.html#v5'], ['ramayana book 1 chapter 5', /1\.5/, 'ramayana/1/5.html'], ['chandogya 6.8.7', /6\.8\.7/, 'upanisad/chandogya/6.html#v8-7'],
+        ['vishnu purana 1.2.3', /1\.2\.3/, 'texts/vishnu-purana/1-2.html#v3'], ['samkhya karika 5', /5/, 'texts/samkhya-karika/index.html#v5'], ['ramayana book 1 chapter 5', /1\.5/, 'ramayana/1/5.html'], ['kaushitaki 6.8.7', /6\.8\.7/, 'texts/kaushitaki-brahmana/6.html#v8-7'],
     ]) {
         const r = await find(q);
         ok(`“${q}” finds ${to}`, r.length > 0 && name.test(r[0][0]) && r[0][1] === to, r.slice(0, 3).join(' | '));
@@ -31,6 +31,8 @@ suite(async ({ browser, ok, watch, V }) => {
     ok('…and so do words of the Sanskrit in English spelling', r.some((x) => x[1] === 'gita/1/1.html'), r.slice(0, 3).join(' | '));
     r = await find('Krihsna');
     ok('a letter that is wrong is forgiven, and it says so', r.some((x) => x[1] === 'people/krishna.html') && await p.evaluate(() => /these are close/.test(document.querySelector('dialog .found').textContent)), r.slice(0, 3).join(' | '));
+    r = await find('bhagavata 10.33');
+    ok('a place in a book that is not here is not looked for in another', !r.length, r.slice(0, 3).join(' | '));
     await find('zzqqxx');
     ok('nothing found says so', await p.evaluate(() => /Nothing found/.test(document.querySelector('dialog .found').textContent)));
 

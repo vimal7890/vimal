@@ -6,9 +6,9 @@ description: Add a text to the Indic Library (vamsha/), or more of one, with eve
 Read `vamsha/ADDING-A-TEXT.md` in full and follow it. In short:
 
 - **First see whether it may come in.** It needs an English translation that already exists, may be
-  used here, and translates at least 95 in a hundred of its verses directly. If there is none, say so and
-  stop; `vamsha/english-plan.md` says what has been looked for already. Do not translate a text to get
-  it in unless he asks for that.
+  used here, is not Claude's, and translates at least 95 in a hundred of its verses directly. If there is
+  none, say so and stop; `vamsha/english-plan.md` says what has been looked for already. Do not translate
+  a text to get it in unless he asks for that.
 - **Then all of its layers**: original script, transliteration, anvaya, English translation,
   commentaries, and the commentaries in English; no recordings. Do them all without asking about each;
   leave one out only when it cannot be had, and record why in `vamsha/data/layers.json`, which the build

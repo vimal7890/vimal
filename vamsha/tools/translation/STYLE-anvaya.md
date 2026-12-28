@@ -86,14 +86,9 @@ put in twice, or a form is wrong. It can be mistaken over a rare sandhi: then se
 the word is right, never bend a word or add a false one to please it, and report the
 place. It cannot judge meanings or order: read your own lines over for those.
 
-## The Bhāgavata
+## A text whose file runs its words together
 
-- Names and terms as in `STYLE-bhagavata.md`, rules 4 and 5. Its English is this site's own,
-  so the anvaya may agree with it word for word where that is the literal sense.
-- `show` prints the site's notes on doubtful places under a verse. Where a note gives a
-  reading ("read …"), the anvaya gives that word, so that all three say the same, and
-  the check accepts it. If the site's English is plainly wrong, give the right sense and
-  report the place: the English is then mended too.
+- Some e-texts write words together across sandhi, as Devanagari does (satyaṃ paraṃ dhīmahi,
+  papracchuridam, śrotum icchāmahe): divide them all.
 - A vocative that opens a verse takes "(he)" before it: (he) mune = O sage.
-- The e-text runs words together across sandhi (satyaṃ paraṃ dhīmahi, papracchuridam,
-  śrotum icchāmahe): divide them all.
+- If the site's English is plainly wrong, give the right sense and report the place.

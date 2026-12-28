@@ -5,8 +5,12 @@ English translation of it that may be used here and that gives a direct translat
 95 in a hundred of its verses: one that can be set against that verse, or against the two or
 three it is run together with. A summary, a selection, a free retelling or a translation of another
 recension will not do. If there is none, say so and stop: he took fifty texts off the site that
-day for want of one, and "fewer is better". Do not translate a whole text to get it in unless he asks
-for that. The build stops for a text below 95%.
+day for want of one, and "fewer is better". The build stops for a text below 95%.
+
+**And it may not be Claude's.** (28 December 2026: "Get rid of all texts that are majority claude".) The
+Bhāgavata and nine Upaniṣads were taken off for that. Do not translate a text to get it in, or bring one
+back in Claude's English, unless he asks for just that. What stays Claude's work is the rest of what a
+text comes with: the anvaya, the commentaries in English, and the few verses that a translation lacks.
 
 **Then, all of it.** (Vimal's standing instruction, 21 December 2026.) When he asks for a text to be
 added, he is asking for every layer below, wherever it can be done, without his having to name
@@ -103,8 +107,9 @@ Use the tradition's own name under "Show", with "word by word" after it:
    Check each part with `tools/translation/anvaya.mjs check`. The check by sound knows Sanskrit;
    for another language extend its sound classes first, and try them on verses with a
    word taken out.
-6. **Commentaries**: in the original (a verse's `gloss`, for `reader.mjs`, as in `upanisad.mjs`), then
-   in English to `STYLE-commentaries.md`. Notes on doubtful places to `STYLE-notes.md`.
+6. **Commentaries**: in the original (a verse's `gloss`, for `reader.mjs`; no text has one there now,
+   and `scripts/upanisad.mjs` in git at `5e5795eb1` shows how), then in English to
+   `STYLE-commentaries.md`. Notes on doubtful places to `STYLE-notes.md`.
 7. **Register, credit, test**: `data/layers.json`, `SOURCES.md`, `CLAUDE.md` and `README.md` (which say
    how many books there are), and a check in `tools/tests/` for anything the book has that others have
    not. Then the build, `--check`, the tests, and a look at its pages on a wide screen and a phone.

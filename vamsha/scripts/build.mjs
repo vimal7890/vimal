@@ -21,20 +21,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bhagavata } from "./bhagavata.mjs";
 import { asBooks, BOOKS, LIBRARY, SHELF, shelves } from "./book.mjs";
 import { booksCredits, picturesCredits } from "./credits.mjs";
 import { gita, gitaRows, gitaVerses } from "./gita.mjs";
 import { harivamsha } from "./harivamsha.mjs";
 import { checkLayers } from "./layers.mjs";
-import { bhagavataNotes, checkNotes, gitaNotes } from "./notes.mjs";
+import { checkNotes, gitaNotes } from "./notes.mjs";
 import { strange } from "./translit.mjs";
 import { peopleCount, peopleErrors, peopleRows, treeRows, personPages, treesHTML, whoJSON } from "./people.mjs";
 import { ramayana } from "./ramayana.mjs";
 import { esc, inEnglish, num, workPages, workRow } from "./reader.mjs";
 import { rigveda } from "./rigveda.mjs";
 import { allTexts, booksList, texts } from "./texts.mjs";
-import { upanisads } from "./upanisad.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkMode = process.argv.includes("--check");
@@ -76,8 +74,8 @@ const PAGES = {
     },
 };
 const NAV = [["texts/index.html", "All Texts"], ["family-trees.html", "Family Trees"], ["kali-yuga.html", "Kali Yuga"]];
-/* A page that was, and where it went. */
-const MOVED = { "upanisad/index.html": ["texts/index.html", "All Texts"] };
+/* A page that was, and where it went: { "old.html": ["texts/index.html", "All Texts"] }. */
+const MOVED = {};
 
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -132,11 +130,11 @@ function stamp(html, marker, lines, file) {
 
 /* ---- The books ----------------------------------------------------------------- */
 
-const works = [rigveda(), ...upanisads(), ramayana(), gita(), harivamsha(), bhagavata(), ...texts()];
+const works = [rigveda(), ramayana(), gita(), harivamsha(), ...texts()];
 for (const b of BOOKS) if (!works.some((w) => w.at === b.at)) fail(`${b.en} is on the bookcase, but no reader makes ${b.at}/`);
 // Vimal's rule (23 December 2026): a text is here only with English for at least 95 in a hundred of its verses
 for (const w of works) if (inEnglish(w) < 0.95) fail(`${w.at}: only ${(100 * inEnglish(w)).toFixed(1)}% of its verses have English, and a text needs 95% to be in the library`);
-checkNotes({ chapters: bhagavataNotes(), commentaries: gitaNotes() }).forEach((m) => fail(`notes on the text: ${m}`));
+checkNotes(gitaNotes()).forEach((m) => fail(`notes on the text: ${m}`));
 peopleErrors().forEach(fail);
 
 const books = asBooks({ ...Object.assign({}, ...works.map((w) => workPages(w, site))), ...gitaVerses(site) });

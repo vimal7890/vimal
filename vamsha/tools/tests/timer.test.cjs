@@ -44,7 +44,5 @@ suite(async ({ browser, ok, watch, V }) => {
     const p = await browser.newPage();
     await watch(p);
     await p.goto(V + 'kali-yuga.html');
-    await p.click('cite[data-l="en"] a');
-    await p.waitForURL(/bhagavata\/12\/2\.html#v33$/);
-    ok('its verse leads to Bhāgavata 12.2.33', await p.evaluate(() => document.getElementById('v33').classList.contains('here')));
+    ok('its verse says where it is from', await p.evaluate(() => document.querySelector('cite[data-l="en"]').textContent === 'Bhāgavata Purāṇa 12.2.33'));
 });

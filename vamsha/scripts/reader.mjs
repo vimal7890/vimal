@@ -78,7 +78,9 @@ export const LAYERS = {
     iast: { key: "iast", label: "Transliteration", on: true },
     anvaya: { key: "anvaya", label: "Anvaya, word by word", on: true },
     en: { key: "en", label: "English", on: true },
-    bh: { key: "bh", label: "Śaṅkara’s commentary", on: LIBRARY }, // (it needs the page of a book)
+    // set round its passage, for which it needs the page of a book. No text here has one now (the Gītā’s are on
+    // pages of their own, made in gita.mjs); lib.cjs in tools/tests makes a page with one
+    bh: { key: "bh", label: "Śaṅkara’s commentary", on: LIBRARY },
 };
 
 /** What a page of a text has in the bar at the top: the way back up; the verse menu and what to show.
@@ -258,7 +260,7 @@ export function inEnglish(w) {
     return sum(items.filter((x) => x.en), versesIn) / sum(items, versesIn);
 }
 /** The words of a piece of HTML. */
-const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>|<a class="nref"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 /** How a chapter begins, in English. */
 const opening = (c, n) => { const x = c.items.find((i) => i.en); return x ? short(plain(x.en), n) : ""; };
 
@@ -341,7 +343,7 @@ ${pager(file, beside(dirs[i - 1]), beside(dirs[i + 1]))}</main>`,
 /** What else a book is called by those who look for it. */
 const ALSO = {
     rigveda: ["Rig Veda", "Rik Veda", "RV"], ramayana: ["Valmiki Ramayana", "Ramayan", "VR"], gita: ["Gītā", "Srimad Bhagavad Gita", "BG"], harivamsha: ["HV"],
-    bhagavata: ["Śrīmad Bhāgavatam", "Bhagavatam", "Srimad Bhagavata Purana", "SB", "BhP"], "texts/vishnu-purana": ["VP"], "texts/devi-gita": ["Devi Bhagavata"],
+    "texts/vishnu-purana": ["VP"],
     "texts/manusmriti": ["Manu Smriti", "Laws of Manu", "Manava Dharmashastra"], "texts/yajnavalkya-smriti": ["Yagyavalkya Smriti"], "texts/brahma-sutra": ["Vedanta Sutra"],
     "texts/yoga-sutra": ["Yoga Sutras of Patanjali", "Patanjali", "YS"], "texts/gaudapada-karika": ["Mandukya Karika", "Agama Shastra"], "texts/vivekachudamani": ["Viveka Chudamani", "Crest Jewel of Discrimination"],
     "texts/meghaduta": ["Cloud Messenger", "Meghdoot"], "texts/raghuvamsha": ["Raghuvansh"], "texts/narada-pancharatra": ["Narada Pancharatra"], "texts/arthashastra": ["Kautilya", "Chanakya"],
