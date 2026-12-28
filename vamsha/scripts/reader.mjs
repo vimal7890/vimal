@@ -256,11 +256,11 @@ const bookOf = (w) => BOOKS.find((b) => b.at === w.at) || fail(`${w.at} is not o
 const versesIn = (x) => (x.h ? 0 : x.verses ? x.verses.length : 1);
 const versesOf = (c) => (c.extra ? 0 : sum(c.items, versesIn));
 export const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-/** What part of a work's verses have English that no AI made, going by what its pages say of it: 0.996. The
- *  build asks for 95 in a hundred. */
+/** What part of a work's verses have English that no AI made: 0.996. The build asks for 95 in a hundred. An AI is
+ *  known by its name, in the line of credit or as the translator (`by`) in Attributions. */
 export function inEnglish(w) {
     const items = w.divisions.flatMap((d) => d.chapters).filter((c) => !c.extra).flatMap((c) => c.items);
-    return /\bAI model/.test(w.credit.en) ? 0 : sum(items.filter((x) => x.en && !x.own), versesIn) / sum(items, versesIn);
+    return /\bAI\b|Claude|Gemini|GPT|Google|DeepL/.test(`${w.credit.en} ${w.from.english?.by}`) ? 0 : sum(items.filter((x) => x.en && !x.own), versesIn) / sum(items, versesIn);
 }
 /** The words of a piece of HTML. */
 const plain = (html) => html.replace(/<sup>[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();

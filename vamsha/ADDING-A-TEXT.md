@@ -10,7 +10,8 @@ recension will not do. If there is none, say so and stop: "fewer is better".
 translate a text to get it in, or take one in with an AI's English, unless he asks for just that. What is
 Claude's work is the rest of what a text comes with: the anvaya, the commentaries in English, and the few
 verses that a translation lacks. The build stops for a text that has English for less than 95% of its
-verses, an AI's not counted. It cannot tell how direct the English is: read some of it against the Sanskrit.
+verses, an AI's not counted: it knows an AI by its name, so say truly whose the English is. It cannot tell
+how direct the English is: read some of it against the Sanskrit.
 
 **Do not suggest a text that he has taken off** (the same day: "do not bring them up again"). If he asks
 for one himself, look in git first (`5e5795eb1`, `10c3dcd18`): its Sanskrit and more are there.
