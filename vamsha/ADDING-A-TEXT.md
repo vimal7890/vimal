@@ -123,8 +123,9 @@ Use the tradition's own name under "Show", with "word by word" after it:
 
 Steps 3, 5 and 6 are independent of one another once the numbering is fixed, and their parts
 independent of each other: give them to several agents at once, each with the style guide and
-its own parts (`PROMPT-anvaya.txt` and `PROMPT-commentaries.txt` are the briefs). Read a
-sample of what comes back yourself: the checks find what is missing, not what is wrong.
+its own parts (`PROMPT-anvaya.txt` and `PROMPT-commentaries.txt` are the briefs). Have all of
+it read over by others, new to the work, and read a sample yourself: the checks find what is
+missing, not what is wrong.
 
 **A very large text** (the Mahābhārata) will not be finished in one session. Say so at the start with
 the size of it, then go book by book with every layer done for each before the next. Publish

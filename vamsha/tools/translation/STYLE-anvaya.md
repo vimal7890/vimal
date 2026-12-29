@@ -22,8 +22,9 @@ right form, with the meaning it has in that verse. Being right matters more than
 5. Skip no verse and shorten none, however much it repeats another. Only a verse that describes a sexual act with a
    child is left out, and reported (`noAnvaya` in the catalogue). A law that names such an offence, or an age for
    marriage, is glossed plainly.
-6. A second reader, who has not seen the work before, goes over it, or over a sample of every writer's: `A read TEXT PART`
-   prints the verses with their English and their anvaya.
+6. A second reader, who has not seen the work before, goes over all of it: `A read TEXT PART` prints the verses with their
+   English and their anvaya. In the first sixteen works, one line in thirty-five had a small slip, and one in two hundred
+   and twenty an error that would have misled a learner.
 
 ## The format
 
@@ -97,6 +98,22 @@ One space each side of a single `=`. No semicolons, angle brackets, markdown, co
    against it. It is often free and sometimes wrong: then give the right sense. Do not copy its wording.
 10. If the text looks corrupt, give the word it has, split as well as it can be, with its likeliest sense, and report the
     place. A plain slip of typing may be given in its right form.
+
+## What second readers have had to mend most
+
+- **A particle on the wrong word.** It stays on the word it follows in the verse, wherever that word is put: phalasiddhiś ca
+  hetutaḥ is phala-siddhiḥ ca and hetutaḥ, never hetutaḥ ca; sukṛtenāpi karmaṇā is sukṛtena api, never karmaṇā api. And it has
+  a meaning: a tu, hi, api, ca or eva is not left without one.
+- **An “and”, a reason or a describing word that joins the wrong thing**, because of where it stands. Read the lines through
+  in order, as an English sentence, and see what a reader would take with what.
+- **A postposition after its noun**: saha, vinā, ṛte, prati, upari, antar go before it, as in English: vinā = without, bhāvaiḥ =
+  the dispositions.
+- **A case that does not show**: kāyasya = of the body, not “the body”. Where two words agree, the first in the order given has
+  the “of”, “by” or “in”: gambhīrāyāḥ = of the Gambhīrā, saritaḥ = river. A locative absolute has its “when”: manasi ātma-sthe =
+  when the mind, resting in the self.
+- **A participle or a describing compound turned into a statement**: “claiming”, not “claims”.
+- **A word of the main clause left before the relative clause.**
+- **A ca that is only sandhi**: puṣpitāṃś cūta- is puṣpitān; no ca stands there.
 
 ## Sūtras
 

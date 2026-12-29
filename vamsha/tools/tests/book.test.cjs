@@ -182,7 +182,7 @@ suite(async ({ browser, ok, watch, V }) => {
     }
     const l = await late('texts/gheranda-samhita/5.html', async (s, settled) => {
         const pages = () => leaf(s).then(([, n]) => n), again = () => s.evaluate(() => { document.querySelector('.show-form').dispatchEvent(new Event('change', { bubbles: true })); });
-        await choose(s, 'iast', false);
+        for (const layer of ['iast', 'anvaya']) await choose(s, layer, false);
         await s.reload();
         await settled();
         const before = await s.evaluate(() => [...document.fonts].find((f) => f.style === 'italic').status);

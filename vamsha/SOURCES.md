@@ -10,24 +10,27 @@ longer here is in git, with what was known of its sources, at `10c3dcd18` and `5
 What holds for all the texts that are here:
 
 - **Slips of typing in the Sanskrit** are put right where a word is plainly not a word, or not the word
-  that the sentence needs, and nothing else is touched; some 6,400 in all. `data/slips.json` lists 2,456
+  that the sentence needs, and nothing else is touched; some 7,100 in all. `data/slips.json` lists 3,162
   by verse, as the file has them and as they should be; `data/slips-gita.json` 3,909 in the commentaries
   on the Gītā; and `data/gita/notes.json` 15 more (`"kind": "slip"`). Claude read the commentaries right
-  through for them, and looked in the verses for what is no word, breaks the metre or goes against the
-  English; each was then judged in its sentence. More are surely left. A doubtful word that may be the
-  edition's own reading stays, and in the commentaries on the Gītā has a note on its page.
+  through for them, looked in the verses for what is no word, breaks the metre or goes against the
+  English, and went through the verses again word by word to write their anvaya; each was then judged in
+  its sentence. More are surely left. A doubtful word that may be the edition's own reading stays, and
+  in the commentaries on the Gītā has a note on its page.
 - **Words that had dropped out** are put back where the metre, the sense and the English show what stood
   there: in the Mārkaṇḍeya 8.111 *pautra*, 8.119 *kva*, 8.173 *daṣṭaṃ*, 28.24 *dehasya*, 29.19 *ca*,
   35.45 *anvakṣam icchayā*, 74.1 *bhuvi* and the last words of 87.15; in the Devī Gītā 1.74 *śrutvā*,
-  5.40 *arkapatraiś* and 8.42 *mama*; *bhūta* in Vivekacūḍāmaṇi 97; and in Vaiśeṣika Sūtra 1.1.12
-  and 2.2.17. What Śaṅkara's commentary on the Gītā had lost is from other copies, which are named below.
+  4.40 *ca*, 5.40 *arkapatraiś* and 8.42 *mama*; *bhūta* in Vivekacūḍāmaṇi 97; in Vaiśeṣika Sūtra 1.1.12
+  and 2.2.17; in the Nyāya Sūtra 5.1.23 *aviśeṣasamaḥ* and 5.1.34 *hetutvāt*; and in the Brahma Sūtra the last
+  words of 4.2.16, *ca hārdānugṛhītaḥ śatādhikayā*. What Śaṅkara's commentary on the Gītā had lost is from other copies, which are named below.
 - **A final m** is written one way: ṃ before a consonant, m before a vowel and at the end of a line
   (`level()` in `scripts/slips.mjs`). The files have it now one way and now the other; only the
   Kauṣītaki Brāhmaṇa's writes m throughout, and stays so.
 - **Words run together** in the files of seven works, as Devanagari writes them, are set apart in the
   transliteration: Claude divided the Mārkaṇḍeya Purāṇa, the Devī Gītā, the Ṛtusaṃhāra, the
   Vivekacūḍāmaṇi and the Sāṃkhya, Nyāya and Vaiśeṣika Sūtras by eye (`data/texts/divided/`), and the
-  import checks that no letter is changed.
+  import checks that no letter is changed. Where the other files do it here and there, the anvaya
+  showed the place, and it is among the slips.
 - **Verses that a translation lacks**, 299 in all, are in Claude's English, made from the Sanskrit and
   not checked by a scholar: `data/ours.json`. A chapter that has some says which they are. Only
   fifteen sūtras of the Kāma Sūtra have no English, by choice (see there).
@@ -179,7 +182,7 @@ The import takes the text and leaves out what surrounds it: headings, colophons,
 
 #### Kāvya
 
-- **[Raghuvaṃśa](https://vimal.my/vamsha/texts/raghuvamsha/)**: [sa_kAlidAsa-raghuvaMza](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-raghuvaMza.xml), from A. Scharpé’s Kālidāsa Lexicon (Bruges, 1964). Mistakes of typing in 508 lines, some forty of them a neighbour's line typed in place of the right one, were corrected for this site from M. R. Kale’s edition (Bombay, 1922–30): `data/texts/fixes/raghuvamsha.json` has each as it was and as it is. The 69 verses that the edition marks as interpolated (with a star or a letter) are left out. Three that the file lacks, 4.52, 16.14 and 16.15, are taken from Kale's edition. English by M. R. Kale, from [The Raghuvaṁśa of Kālidāsa (Bombay, 1922–30)](https://archive.org/details/raghuvamsaofkali00kliduoft); in the public domain. A literal prose translation, made for students; words in brackets are his. Pages of cantos 11, 12, 13 and 15 are missing or cannot be read in the only copy found: 11.7–8, 11.12–40, 12.63–74, 13.53–61, 15.66–69 and 15.90–93, with 10.19, are in Claude's English. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site.
+- **[Raghuvaṃśa](https://vimal.my/vamsha/texts/raghuvamsha/)**: [sa_kAlidAsa-raghuvaMza](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-raghuvaMza.xml), from A. Scharpé’s Kālidāsa Lexicon (Bruges, 1964). Mistakes of typing in 508 lines, some forty of them a neighbour's line typed in place of the right one, were corrected for this site from M. R. Kale’s edition (Bombay, 1922–30): `data/texts/fixes/raghuvamsha.json` has each as it was and as it is. (One more, the second quarter of 6.58, which the file repeats from a verse left out here, was found later and is in `data/slips.json`.) The 69 verses that the edition marks as interpolated (with a star or a letter) are left out. Three that the file lacks, 4.52, 16.14 and 16.15, are taken from Kale's edition. English by M. R. Kale, from [The Raghuvaṁśa of Kālidāsa (Bombay, 1922–30)](https://archive.org/details/raghuvamsaofkali00kliduoft); in the public domain. A literal prose translation, made for students; words in brackets are his. Pages of cantos 11, 12, 13 and 15 are missing or cannot be read in the only copy found: 11.7–8, 11.12–40, 12.63–74, 13.53–61, 15.66–69 and 15.90–93, with 10.19, are in Claude's English. Taken from a scan, corrected and matched to the verses here for this site; his notes are left out, and names are spelt as on the rest of the site.
 
 - **[Meghadūta](https://vimal.my/vamsha/texts/meghaduta/)**: [sa_kAlidAsa-meghadUta](https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-meghadUta.xml). English by Arthur W. Ryder, from [Kalidasa: Translations of Shakuntala and Other Works (London, 1912)](https://archive.org/details/kalidasatranslat00kali); in the public domain. A translation in rhymed verse, so it is free in places. His headings are left out, as are four stanzas (his Latter Cloud 4, 8, 11 and 50) whose Sanskrit is not in the text here; three others stand in the order of the Sanskrit. After Project Gutenberg’s copy, with five lines it lacks added from the printed book.
 
@@ -215,7 +218,7 @@ They are older translations in the public domain, or freely licensed, each named
 
 An anvaya sets the words of a verse in prose order. Under the verses of its texts the site gives one with the sandhi undone, compounds divided by hyphens and the meaning of each word (`data/layers.json` names the works that are still without). Words the verse leaves to be understood are in round brackets.
 
-It was made for this site by Claude, an AI model made by Anthropic, word by word from the text on the page, to a written style guide and without consulting any published word-for-word translation. Each verse is checked mechanically: every word given must be found in the verse, and every part of the verse must have its word. The check works by sound and can miss a short word in a long passage. A second reader, also Claude, new to the work, went over a sample of what each writer had done, and over the rest wherever the sample was not good enough. Where the text has an evident misprint, the anvaya may give the word it stands for. The meanings and the order have not been checked by a scholar, and a verse can often be construed in more than one way. Like the texts they are made from, the anvayas of GRETIL's texts are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+It was made for this site by Claude, an AI model made by Anthropic, word by word from the text on the page, to a written style guide and without consulting any published word-for-word translation. Each verse is checked mechanically: every word given must be found in the verse, and every part of the verse must have its word. The check works by sound and can miss a short word in a long passage. A second reader, also Claude, new to the work, then went over all of it, construing each verse before looking at the lines; in the first sixteen works it mended a small slip in one line of thirty-five, and an error that would have misled a learner in one of two hundred and twenty. Where the text has an evident misprint, the anvaya may give the word it stands for. The meanings and the order have not been checked by a scholar, and a verse can often be construed in more than one way. Like the texts they are made from, the anvayas of GRETIL's texts are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ### What is not here, and why
 
